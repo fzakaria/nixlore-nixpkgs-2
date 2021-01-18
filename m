@@ -1,15 +1,66 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2020.11.11 -> 2021.1.4
-Date: Mon, 18 Jan 2021 16:52:06 +0000
-Message-ID: <109753.merged.1610988726@nixpkgs.nixlore.dev>
-In-Reply-To: <109753@nixpkgs.nixlore.dev>
-References: <109753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.6.2 -> 2.6.3
+Date: Mon, 18 Jan 2021 16:54:39 +0000
+Message-ID: <109800.c762367495@nixpkgs.nixlore.dev>
+In-Reply-To: <109800@nixpkgs.nixlore.dev>
+References: <109800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109800#issuecomment-762367495
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86690bcc685be612a3de5e5b4683dffa83b880d7.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109800` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and already failed to build on hydra master:
+
+- keepassxc: log https://termbin.com/k2sm <https://termbin.com/k2sm>
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+keepassxc:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unused --replace got detected:
+```
+substituteStream(): WARNING: pattern '/usr/local/bin' doesn't match anything in file 'CMakeLists.txt'
+substituteStream(): WARNING: pattern '/usr/local/share/man' doesn't match anything in file 'CMakeLists.txt'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+[1;33mwarning: build-tools-in-build-inputs[0m
+pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/misc/keepassx/community.nix:95:3:
+```
+   |
+95 |   buildInputs = [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+[1;33mwarning: missing-phase-hooks[0m
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/applications/misc/keepassx/community.nix:85:3:
+```
+   |
+85 |   checkPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+[1;33mwarning: unclear-gpl[0m
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/keepassx/community.nix:127:5:
+```
+    |
+127 |     license = licenses.gpl2;
+    |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
