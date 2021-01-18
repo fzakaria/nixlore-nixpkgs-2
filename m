@@ -1,37 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.asyncwhois: 0.2.2 -> 0.2.3
-Date: Mon, 18 Jan 2021 01:32:38 +0000
-Message-ID: <109680.patch.bb316188e21b@nixpkgs.nixlore.dev>
-In-Reply-To: <109680@nixpkgs.nixlore.dev>
-References: <109680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotifyd: 0.2.24 -> 0.3.0
+Date: Mon, 18 Jan 2021 01:43:26 +0000
+Message-ID: <109681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109680/commits/bb316188e21b4eac382106347d09ba4106b21739
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109681
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncwhois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncwhois/default.nix b/pkgs/development/python-modules/asyncwhois/default.nix
-index a6ec6049ca2d..077c5078caae 100644
---- a/pkgs/development/python-modules/asyncwhois/default.nix
-+++ b/pkgs/development/python-modules/asyncwhois/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "asyncwhois";
--  version = "0.2.2";
-+  version = "0.2.3";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "59ed35fbe646491b6c3e1dcf6db9b4870c3d44c6c023a1c3badd6226551d7b7e";
-+    sha256 = "95df90d5be581e3c69398abc6a3ec69a4e568852d9d6df4582bfcc0e22ffb3bb";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+https://github.com/Spotifyd/spotifyd/releases/tag/v0.3.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109681
+base-commit: 3fc28a93b0091a7ec1b6f6e5110a6cfa92d6dd0a
