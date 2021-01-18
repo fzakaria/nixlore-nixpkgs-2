@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gammy: 0.9.59 -> 0.9.62
-Date: Mon, 18 Jan 2021 20:58:51 +0000
-Message-ID: <109823.patch.580dd1b6fbe8@nixpkgs.nixlore.dev>
-In-Reply-To: <109823@nixpkgs.nixlore.dev>
-References: <109823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove kampka as maintainer
+Date: Mon, 18 Jan 2021 21:06:24 +0000
+Message-ID: <109813.c762470520@nixpkgs.nixlore.dev>
+In-Reply-To: <109813@nixpkgs.nixlore.dev>
+References: <109813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109823/commits/580dd1b6fbe8b6351a44647ed1802bb73b6b098c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109813#issuecomment-762470520
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gammy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/gammy/default.nix b/pkgs/tools/misc/gammy/default.nix
-index cb8f491069a8..9f9a73a989e1 100644
---- a/pkgs/tools/misc/gammy/default.nix
-+++ b/pkgs/tools/misc/gammy/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "gammy";
--  version = "0.9.59";
-+  version = "0.9.62";
- in
- 
- stdenv.mkDerivation {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-     owner = "Fushko";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1iz41larqr6ss5kar1pds6zgcrch6ch34cr0ngd71gcaxal0rb72";
-+    sha256 = "sha256-fyr+khLgaX5xbKCW3pqt6fFvZBHGEVs1BsMireZDxP0=";
-   };
- 
-   nativeBuildInputs = [ qmake wrapQtAppsHook ];
+@kampka As a random question, have you tried using [the marvin bot](https://github.com/timokau/marvin-mk2), which is intended to automate the process of fishing for review? Usage can be found [here](https://github.com/timokau/marvin-mk2/blob/master/USAGE.md), for now it is still opt-in due to being still alpha software but I personally have great hopes that it can make all this less painful for the contributor, though it is still to be determined how well it works in practice.
