@@ -1,24 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.forbiddenfruit: 0.1.3 -> 0.1.4
-Date: Mon, 18 Jan 2021 05:05:38 +0000
-Message-ID: <109696.r570172966@nixpkgs.nixlore.dev>
-In-Reply-To: <109696@nixpkgs.nixlore.dev>
-References: <109696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.jupyterhub-systemdspawner: 0.14 -> 0.15.0
+Date: Mon, 18 Jan 2021 05:07:59 +0000
+Message-ID: <109702.r570173610@nixpkgs.nixlore.dev>
+In-Reply-To: <109702@nixpkgs.nixlore.dev>
+References: <109702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109696#pullrequestreview-570172966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109702#pullrequestreview-570173610
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-tests need to be ran in the installed sitepackages for relative paths to work
+LGTM
 
-```
-      from . import ffruit
-  ImportError: cannot import name 'ffruit' from 'tests.unit' (/build/forbiddenfruit-0.1.4/tests/unit/__init__.py)
+Result of nixpkgs-review pr 109702 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-  ----------------------------------------------------------------------
-```
+- python37Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-systemdspawner
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
