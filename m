@@ -1,37 +1,23 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "smcv" <smcv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Mon, 18 Jan 2021 02:40:12 +0000
-Message-ID: <100655.c761942257@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 13:43:20 +0000
+Message-ID: <100655.c762259189@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-761942257
-X-GitHub-Login: LuigiPiucco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-762259189
+X-GitHub-Login: smcv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can't use a `ld.so.cache` from one environment (like the soldier runtime) and expect it to list libraries from a different environment (like yours).
+> bwrap: execve (program): No such file or directory
 
-Yes, I ended up discovering that, and creating an ld.so.cache in the sysroot was much easier then I though, and worked much better than relying on one for another system. I only did that because I thought the cache listed _directories to search in_, instead of _how to match soname to library_, and that assumption was wrong.
+If you're reporting errors like this, please report the whole log message, with some context, so that we can figure out what is happening and why.
 
-> If capsule-capture-libs is told to look in a sysroot (like `$PRESSURE_VESSEL_GRAPHICS_PROVIDER`) then it should already be looking for `/etc/ld.so.cache` relative to that sysroot.
+One wild guess here is that your `/lib64/ld-linux-x86-64.so.2` is a symlink to `/nix/store/SOMETHING/ld-linux-x86-64.so.2`, but when pressure-vessel starts a temporary container in which to run `capsule-capture-libs`, it finds that `/nix` is not present in that temporary container.
 
-Yes, and that's what comment on removing the need for libcapsule modification alluded to: the behavior we need is already what it does, assuming an ld.so.cache is present and properly setup. I created such a cache, and that removed the need for most of what I did, which is great.
+One thing that might help would be: in `pressure-vessel/bwrap.c`, in `pv_bwrap_bind_usr`, where we make directories like `/bin`, `/sbin` and `/lib*` available in the container, try doing the same for `/nix`. (Look for `"sbin"` and duplicate that line for `"nix"`.)
 
-> if you're running Steam and its child processes like `steamwebhelper` in a filesystem namespace via a bwrap container, and pressure-vessel-wrap is another child process of Steam, then surely pressure-vessel-wrap starts in the same filesystem namespace as Steam; therefore if Steam can see `/lib64/ld-linux-x86-64.so.2` (possibly a symlink) in its view of the filesystem, then pressure-vessel-wrap is running in the same view of the filesystem, and so will be run by that same ELF interpreter, without needing to be wrapped specially?
-
-I would think so too, but I'm not super familiar the way we wrap the Steam client, none of what I did required me to understand it, so maybe there's something we're not wrapping? Anyway, what made me add the explicit linker calls was that pretty much every executable it ran returned a cryptic execve error. Something like:
-
-```sh
-bwrap: execve (program): No such file or directory
-```
-
-Edit: don't know if it's relevant, but I think it was actually execvp, not execve.
-
-However, this was very early on, maybe something else I did also happened to fix it. It's quite late now where I live, but tomorrow I'll try and remove the linker to see if it still works. Maybe I could try doing something in the Steam expression, too, so that it propagates its linker? Or maybe it already does, and there's another unrelated problem? This was indeed very confusing.
-
-> If you are running pressure-vessel "by hand" for testing, that's fine, but you will need to be running it in the same environment in which you plan to run Steam when the whole joined-up system is in place.
-
-Yes, this is critical. In my debugging case, the way to do that was ensure the version of nixpkgs from which the sysroot was built is the same as the version my system is running. The premise of nix is that if the inputs are the same, so should the outputs be. Though I believe this wouldn't be a problem when the finished solutions rolls out, as I don't think anyone would like to build their system with one version and override it exclusively for steam.
+Another thing that might help would be to run with `PRESSURE_VESSEL_COPY_RUNTIME_INTO=/path/to/SteamLinuxRuntime_soldier/var`, which puts pressure-vessel into a different mode where it uses `bwrap` less, and instead edits a hard-linked "cheap copy" of the runtime, in-place. We have to do that anyway when running in Flatpak, and it has some advantages even outside Flatpak, so it's possible that this mode will become the default at some point. If it helps you on NixOS, then we can make it always go into this mode whenever `/nix` exists, or something.
