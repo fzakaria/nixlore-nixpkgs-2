@@ -1,62 +1,118 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.flask-sslify: init at 0.1.5
-Date: Mon, 18 Jan 2021 22:32:38 +0000
-Message-ID: <109841.patch.120bc6754b2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.xmlsec: init at 1.3.9
+Date: Mon, 18 Jan 2021 22:32:39 +0000
+Message-ID: <109841.patch.64cfeeffd04e@nixpkgs.nixlore.dev>
 In-Reply-To: <109841@nixpkgs.nixlore.dev>
 References: <109841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841/commits/120bc6754b2f4f89343f7acd924a3398382e9834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841/commits/64cfeeffd04e969fc70ada6ee25c585159b0b7bc
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-sslify/default.nix   | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-sslify/default.nix
+ .../python-modules/xmlsec/default.nix         | 47 +++++++++++++++++++
+ .../xmlsec/reset-lxml-in-tests.patch          | 22 +++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 3 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xmlsec/default.nix
+ create mode 100644 pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch
 
-diff --git a/pkgs/development/python-modules/flask-sslify/default.nix b/pkgs/development/python-modules/flask-sslify/default.nix
+diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
 new file mode 100644
-index 000000000000..ad4bc4dc0523
+index 000000000000..82f4a968ba6e
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-sslify/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, fetchPypi, buildPythonPackage, flask }:
++++ b/pkgs/development/python-modules/xmlsec/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pytestCheckHook
++, libxslt
++, libxml2
++, libtool
++, pkg-config
++, xmlsec
++, pkgconfig
++, setuptools-scm
++, toml
++, lxml
++, hypothesis
++}:
 +
 +buildPythonPackage rec {
-+  pname = "Flask-SSLify";
-+  version = "0.1.5";
++  pname = "xmlsec";
++  version = "1.3.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0gjl1m828z5dm3c5dpc2qjgi4llf84cp72mafr0ib5fd14y1sgnk";
++    sha256 = "1c4k42zv3plm6v65p7z6l5rxyf50h40d02nhc16vq7cjrfvdf4rx";
 +  };
 +
-+  propagatedBuildInputs = [ flask ];
++  # https://github.com/mehcode/python-xmlsec/issues/84#issuecomment-632930116
++  patches = [
++    ./reset-lxml-in-tests.patch
++  ];
 +
-+  doCheck = false;
-+  pythonImportsCheck = [ "flask_sslify" ];
++  nativeBuildInputs = [ pkg-config pkgconfig setuptools-scm toml ];
++
++  buildInputs = [ xmlsec libxslt libxml2 libtool ];
++
++  propagatedBuildInputs = [ lxml ];
++
++  # Full git clone required for test_doc_examples
++  checkInputs = [ pytestCheckHook hypothesis ];
++  disabledTestPaths = [ "tests/test_doc_examples.py" ];
 +
 +  meta = with lib; {
-+    description = "A Flask extension that redirects all incoming requests to HTTPS";
-+    homepage = "https://github.com/kennethreitz42/flask-sslify";
-+    license = licenses.bsd2;
++    description = "Python bindings for the XML Security Library";
++    homepage = "https://github.com/mehcode/python-xmlsec";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ zhaofengli ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch b/pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch
+new file mode 100644
+index 000000000000..0968583faa63
+--- /dev/null
++++ b/pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch
+@@ -0,0 +1,22 @@
++diff --git a/tests/base.py b/tests/base.py
++index b05de1d..5ec356f 100644
++--- a/tests/base.py
+++++ b/tests/base.py
++@@ -94,6 +94,7 @@ class TestMemoryLeaks(unittest.TestCase):
++ 
++     def load_xml(self, name, xpath=None):
++         """returns xml.etree"""
+++        etree.set_default_parser(parser=etree.XMLParser())
++         root = etree.parse(self.path(name)).getroot()
++         if xpath is None:
++             return root
++diff --git a/tests/test_doc_examples.py b/tests/test_doc_examples.py
++index 2fc490f..53d2377 100644
++--- a/tests/test_doc_examples.py
+++++ b/tests/test_doc_examples.py
++@@ -42,3 +42,5 @@ def test_doc_example(example):
++     """
++     with cd(example.parent):
++         runpy.run_path(str(example))
+++    from lxml import etree
+++    etree.set_default_parser(parser=etree.XMLParser())
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 15147e1de829..e4c40bce85a8 100644
+index e4c40bce85a8..131e8c9e8d59 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2392,6 +2392,8 @@ in {
+@@ -8632,6 +8632,10 @@ in {
  
-   flask_sqlalchemy = callPackage ../development/python-modules/flask-sqlalchemy { };
+   xmlschema = callPackage ../development/python-modules/xmlschema { };
  
-+  flask-sslify = callPackage ../development/python-modules/flask-sslify { };
++  xmlsec = callPackage ../development/python-modules/xmlsec {
++    inherit (pkgs) libxslt libxml2 libtool pkg-config xmlsec;
++  };
 +
-   flask-swagger = callPackage ../development/python-modules/flask-swagger { };
+   xmltodict = callPackage ../development/python-modules/xmltodict { };
  
-   flask-swagger-ui = callPackage ../development/python-modules/flask-swagger-ui { };
+   xmodem = callPackage ../development/python-modules/xmodem { };
