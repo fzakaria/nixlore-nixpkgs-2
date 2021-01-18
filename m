@@ -1,33 +1,19 @@
-From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 20.0.4 -> 20.0.5
-Date: Mon, 18 Jan 2021 08:21:36 +0000
-Message-ID: <109712.patch.6fb0c40bbf73@nixpkgs.nixlore.dev>
-In-Reply-To: <109712@nixpkgs.nixlore.dev>
-References: <109712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets.plugins.{alternative,copyartifacts}: fix evaluation
+Date: Mon, 18 Jan 2021 08:38:13 +0000
+Message-ID: <109679.c762083046@nixpkgs.nixlore.dev>
+In-Reply-To: <109679@nixpkgs.nixlore.dev>
+References: <109679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109712/commits/6fb0c40bbf730c98809732986d7a1bdfba687d45
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109679#issuecomment-762083046
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Robbert Gurdeep Singh <git@beardhatcode.be>
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Commit 8c5d371 apparently did not confirm that all its alterations resulted in evaluatable expressions, meaning that these files became unevaluatable
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 75fa1ff08244..3bea50b5620c 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -58,7 +58,7 @@ in {
-   };
- 
-   nextcloud20 = generic {
--    version = "20.0.4";
--    sha256 = "sha256-Jp8WIuMm9dEeOH04YarU4rDnkzSul+7Vp7M1K6dmFCA=";
-+    version = "20.0.5";
-+    sha256 = "5c70dd33024012a1651fd099133d052d129a4dadc6935f44bb9c3e2b360befe3";
-   };
- }
+Thats because it is not evaluated by ofborg. 
+
+@siraben
