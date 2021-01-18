@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quake3hires: init at 2020-05-07
-Date: Mon, 18 Jan 2021 16:15:41 +0000
-Message-ID: <109315.c762346635@nixpkgs.nixlore.dev>
-In-Reply-To: <109315@nixpkgs.nixlore.dev>
-References: <109315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.graphviz: 0.14.1 -> 0.16
+Date: Mon, 18 Jan 2021 16:28:08 +0000
+Message-ID: <109507.c762353493@nixpkgs.nixlore.dev>
+In-Reply-To: <109507@nixpkgs.nixlore.dev>
+References: <109507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109315#issuecomment-762346635
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109507#issuecomment-762353493
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build quake3hires
+@SuperSandro2000 I think this is ready to be merged.
