@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.python-utils: fix for python2.7
 Date: Mon, 18 Jan 2021 11:12:32 +0000
-Message-ID: <107415.c762179022@nixpkgs.nixlore.dev>
+Message-ID: <107415.closed.1610968352@nixpkgs.nixlore.dev>
 In-Reply-To: <107415@nixpkgs.nixlore.dev>
 References: <107415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107415#issuecomment-762179022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107415
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing because python 2 support is slowly being removed.
+Closed without merging.
