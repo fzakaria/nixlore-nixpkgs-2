@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlc: add skin support
-Date: Sun, 17 Jan 2021 12:56:16 +0000
-Message-ID: <109235.merged.1610888176@nixpkgs.nixlore.dev>
-In-Reply-To: <109235@nixpkgs.nixlore.dev>
-References: <109235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: R22 -> R23
+Date: Mon, 18 Jan 2021 00:50:56 +0000
+Message-ID: <109080.c761914810@nixpkgs.nixlore.dev>
+In-Reply-To: <109080@nixpkgs.nixlore.dev>
+References: <109080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109080#issuecomment-761914810
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3c32e66327bf5f41c3f23649110caec70880898.
+@yurrriq @globin @ehamberg perhaps if you have a moment you can take a look at this? If you are not the right person, please forgive me.
