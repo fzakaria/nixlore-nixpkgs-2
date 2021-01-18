@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.debian: 0.1.38 -> 0.1.39
-Date: Mon, 18 Jan 2021 04:58:07 +0000
-Message-ID: <109692.r570170970@nixpkgs.nixlore.dev>
-In-Reply-To: <109692@nixpkgs.nixlore.dev>
-References: <109692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.genpy: 2016.1.3 -> 2021.1
+Date: Mon, 18 Jan 2021 04:58:13 +0000
+Message-ID: <109697.r570171008@nixpkgs.nixlore.dev>
+In-Reply-To: <109697@nixpkgs.nixlore.dev>
+References: <109697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109692#pullrequestreview-570170970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109697#pullrequestreview-570171008
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 109692 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+Result of nixpkgs-review pr 109697 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-- diffoscope
-- python37Packages.debian
-- python38Packages.debian
-- python39Packages.debian
-- reuse
+- python37Packages.genpy
+- python37Packages.loo-py
+- python38Packages.genpy
+- python38Packages.loo-py
+- python39Packages.genpy
+- python39Packages.loo-py
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
