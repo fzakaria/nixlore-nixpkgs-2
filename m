@@ -1,26 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mayavi: 4.7.1 -> 4.7.2; vtk -> vtk_9
-Date: Mon, 18 Jan 2021 21:38:48 +0000
-Message-ID: <97602.c762481745@nixpkgs.nixlore.dev>
-In-Reply-To: <97602@nixpkgs.nixlore.dev>
-References: <97602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: 120 -> unstable-2020-12-27
+Date: Mon, 18 Jan 2021 22:55:21 +0000
+Message-ID: <98011.rc559826754@nixpkgs.nixlore.dev>
+In-Reply-To: <98011.rc559546248@nixpkgs.nixlore.dev>
+References: <98011@nixpkgs.nixlore.dev> <98011.rc559546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97602#issuecomment-762481745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98011#discussion_r559826754
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/compilers/acme/default.nix b/pkgs/development/compilers/acme/default.nix
+> @@ -2,12 +2,12 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "acme";
+> -  version = "120";
+> +  version = "unstable-2020-08-26";
 
-Result of `nixpkgs-review pr 97602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-5 packages built:
-
-- python37Packages.mayavi
-- python37Packages.vtk
-- python38Packages.mayavi
-- python38Packages.vtk
-- python39Packages.vtk
+Oh yeah, svn is a thing, too.
