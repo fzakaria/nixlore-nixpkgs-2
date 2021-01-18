@@ -1,32 +1,28 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wake-On-Lan won't work, after poweroff
-Date: Mon, 04 Jan 2021 07:40:09 +0000
-Message-ID: <91352.c753812176@nixpkgs.nixlore.dev>
-In-Reply-To: <91352@nixpkgs.nixlore.dev>
-References: <91352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doh-proxy-rust: init at 0.3.8
+Date: Mon, 18 Jan 2021 11:59:33 +0000
+Message-ID: <91318.rc559517052@nixpkgs.nixlore.dev>
+In-Reply-To: <91318.patch.20481bd027e3@nixpkgs.nixlore.dev>
+References: <91318@nixpkgs.nixlore.dev> <91318.patch.20481bd027e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91352#issuecomment-753812176
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91318#discussion_r559517052
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the ethtool command is there btw, that means later network initialisation resets it or the command happens too soon (before interface renaming?), there might be traces in journalctl.
+> diff --git a/pkgs/servers/dns/doh-proxy-rust/default.nix b/pkgs/servers/dns/doh-proxy-rust/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  doCheck = false; # no test suite, skip useless compile step
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/jedisct1/doh-server";
+> +    description = "Fast, mature, secure DoH server proxy written in Rust";
+> +    license = with licenses; [ mit ];
+> +    maintainers = with maintainers; [ stephank ];
+> +    platforms = platforms.all;
 
-
-At that point it'll probably be really simpler to define a service like I currently do (note this only does boot, not return from suspend):
-```
-  # The services doesn't actually work atm, define an additional service
-  # see https://github.com/NixOS/nixpkgs/issues/91352
-  systemd.services.wakeonlan = {
-    description = "Reenable wake on lan every boot";
-    after = [ "network.target" ];
-    serviceConfig = {
-      Type = "simple";
-      RemainAfterExit = "true";
-      ExecStart = "${pkgs.ethtool}/sbin/ethtool -s enp3s0 wol g";
-    };
-    wantedBy = [ "default.target" ];
-  };
+```suggestion
 ```
