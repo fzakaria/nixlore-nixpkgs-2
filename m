@@ -1,78 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwanalyzer: init at 1.4.3
-Date: Mon, 18 Jan 2021 22:32:46 +0000
-Message-ID: <109842.patch.cb127b053177@nixpkgs.nixlore.dev>
-In-Reply-To: <109842@nixpkgs.nixlore.dev>
-References: <109842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gruvbox-dark-gtk: init at 1.0.1, gruvbox-dark-icons-gtk: init at 1.0.0
+Date: Mon, 18 Jan 2021 22:33:19 +0000
+Message-ID: <109585.c762498348@nixpkgs.nixlore.dev>
+In-Reply-To: <109585@nixpkgs.nixlore.dev>
+References: <109585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109842/commits/cb127b0531779911f411078858c6d555f070af45
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109585#issuecomment-762498348
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/fwanalyzer/default.nix | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/filesystems/fwanalyzer/default.nix
+(FWIW, `HEAD~9` works fine.)
 
-diff --git a/pkgs/tools/filesystems/fwanalyzer/default.nix b/pkgs/tools/filesystems/fwanalyzer/default.nix
-new file mode 100644
-index 000000000000..002668173902
---- /dev/null
-+++ b/pkgs/tools/filesystems/fwanalyzer/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, e2tools
-+, makeWrapper
-+, mtools
-+}:
-+
-+buildGoModule rec {
-+  pname = "fwanalyzer";
-+  version = "1.4.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "cruise-automation";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1pj6s7lzw7490488a30pzvqy2riprfnhb4nzxm6sh2nsp51xalzv";
-+  };
-+
-+  vendorSha256 = "1cjbqx75cspnkx7fgc665q920dsxnsdhqgyiawkvx0i8akczbflw";
-+
-+  subPackages = [ "cmd/${pname}" ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram "$out/bin/fwanalyzer" --prefix PATH : "${lib.makeBinPath [ e2tools mtools ]}"
-+  '';
-+
-+  # The tests requires an additional setup (unpacking images, etc.)
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Tool to analyze filesystem images";
-+    homepage = "https://github.com/cruise-automation/fwanalyzer";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 346b6790b751..6f06a1f98650 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18731,6 +18731,8 @@ in
-   fscrypt-experimental = callPackage ../os-specific/linux/fscrypt { };
-   fscryptctl-experimental = callPackage ../os-specific/linux/fscryptctl { };
- 
-+  fwanalyzer = callPackage ../tools/filesystems/fwanalyzer { };
-+
-   fwupd = callPackage ../os-specific/linux/firmware/fwupd { };
- 
-   firmware-manager = callPackage ../os-specific/linux/firmware/firmware-manager { };
+You first do the git rebase command you used. Then, you choose the commits you want to squash, but you must order them to come DIRECTLY AFTER the commit you want to squash them into. e.g.
+
+```
+pick asdf1 commit 1
+pick asdf2 commit 2
+pick asdf3 commit 3, intended to become part of commit 1
+pick asdf4 commit 4, intended to become part of commit 2
+pick asdf5 commit 5, intended to become part of commit 1
+pick asdf6 commit 6, intended to become part of commit 1
+pick asdf7 commit 7, intended to become part of commit 2
+```
+
+would become
+
+```
+pick asdf1 commit 1
+squash asdf3 commit 3, intended to become part of commit 1
+squash asdf5 commit 5, intended to become part of commit 1
+squash asdf6 commit 6, intended to become part of commit 1
+pick asdf2 commit 2
+squash asdf4 commit 4, intended to become part of commit 2
+squash asdf7 commit 7, intended to become part of commit 2
+```
+
+I usually use `fixup` instead of `squash`, since I don't care about the commit message most times.
