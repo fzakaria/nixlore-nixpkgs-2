@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] pkgs/tools/compression: cleanup of various packages
-Date: Mon, 18 Jan 2021 18:53:44 +0000
-Message-ID: <104849.rc559749290@nixpkgs.nixlore.dev>
-In-Reply-To: <104849.patch.132496ec8d89@nixpkgs.nixlore.dev>
-References: <104849@nixpkgs.nixlore.dev> <104849.patch.132496ec8d89@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 18:53:50 +0000
+Message-ID: <104849.rc559749321@nixpkgs.nixlore.dev>
+In-Reply-To: <104849.patch.7bc24e464c2c@nixpkgs.nixlore.dev>
+References: <104849@nixpkgs.nixlore.dev> <104849.patch.7bc24e464c2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849#discussion_r559749290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849#discussion_r559749321
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/lhasa/default.nix b/pkgs/tools/compression/lhasa/default.nix
-> @@ -1,21 +1,24 @@
+> diff --git a/pkgs/tools/compression/lrzip/default.nix b/pkgs/tools/compression/lrzip/default.nix
+> @@ -9,13 +9,13 @@ stdenv.mkDerivation rec {
 > [...]
->    src = fetchurl {
-> -    url = "https://soulsphere.org/projects/lhasa/lhasa-0.3.1.tar.gz";
-> +    url = "https://soulsphere.org/projects/lhasa/lhasa-${version}.tar.gz";
->      sha256 = "092zi9av18ma20c6h9448k0bapvx2plnp292741dvfd9hmgqxc1z";
 >    };
+>  
+> -  buildInputs = [ zlib lzo bzip2 nasm perl ];
+> +  nativeBuildInputs = [ nasm perl ];
+> +  buildInputs = [ zlib lzo bzip2 ];
+>  
 > -  meta = {
-> +
 > +  meta = with stdenv.lib; {
 
 ```suggestion
