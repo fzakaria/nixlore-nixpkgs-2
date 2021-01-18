@@ -1,17 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gruvbox-dark-gtk: init at 1.0.1, gruvbox-dark-icons-gtk: init at 1.0.0
-Date: Mon, 18 Jan 2021 20:29:51 +0000
-Message-ID: <109585.r570763013@nixpkgs.nixlore.dev>
-In-Reply-To: <109585@nixpkgs.nixlore.dev>
-References: <109585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.6.2 -> 2.6.3
+Date: Mon, 18 Jan 2021 20:32:49 +0000
+Message-ID: <109800.c762458732@nixpkgs.nixlore.dev>
+In-Reply-To: <109800@nixpkgs.nixlore.dev>
+References: <109800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109585#pullrequestreview-570763013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109800#issuecomment-762458732
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Please squash the package related commits together.
+Result of `nixpkgs-review pr 109800` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- keepassxc
