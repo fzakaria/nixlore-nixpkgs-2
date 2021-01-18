@@ -1,32 +1,28 @@
-From: "BurNiinTRee" <BurNiinTRee@users.noreply.github.com>
+From: =?utf-8?q?Lars_M=C3=BChmel?= <larsmuehmel@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakoune.plugins.kak-auto-pairs: fix lib
-Date: Mon, 18 Jan 2021 18:01:49 +0000
-Message-ID: <109807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune.plugins.kak-auto-pairs: fix lib
+Date: Mon, 18 Jan 2021 18:01:50 +0000
+Message-ID: <109807.patch.f4d0aad70898@nixpkgs.nixlore.dev>
+In-Reply-To: <109807@nixpkgs.nixlore.dev>
+References: <109807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109807/commits/f4d0aad70898c33866efd78cae5be44761d814d8
 X-GitHub-Login: BurNiinTRee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/109455#issuecomment-762110592
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109807
-base-commit: 256576f586905a6038eff761f823b726c8c86e9b
+ pkgs/applications/editors/kakoune/plugins/kak-auto-pairs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/kak-auto-pairs.nix b/pkgs/applications/editors/kakoune/plugins/kak-auto-pairs.nix
+index c81244ba1333..36842f999a56 100644
+--- a/pkgs/applications/editors/kakoune/plugins/kak-auto-pairs.nix
++++ b/pkgs/applications/editors/kakoune/plugins/kak-auto-pairs.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ lib, stdenv, fetchFromGitHub }:
+ stdenv.mkDerivation {
+   name = "kak-auto-pairs";
+   version = "2020-07-14";
