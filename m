@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.mongoengine: 0.21.0 -> 0.22.0
-Date: Mon, 18 Jan 2021 19:27:05 +0000
-Message-ID: <106948.merged.1610998025@nixpkgs.nixlore.dev>
-In-Reply-To: <106948@nixpkgs.nixlore.dev>
-References: <106948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosh: Hermeticize mosh-client path reference from mosh.pl
+Date: Mon, 18 Jan 2021 19:30:34 +0000
+Message-ID: <106876.c762434965@nixpkgs.nixlore.dev>
+In-Reply-To: <106876@nixpkgs.nixlore.dev>
+References: <106876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106876#issuecomment-762434965
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 503e529dd345700a43ac15ed1aa4104f042afdfd.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 106876` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- mosh
