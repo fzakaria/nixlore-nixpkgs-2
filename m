@@ -1,26 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
-Date: Mon, 18 Jan 2021 22:52:20 +0000
-Message-ID: <102922.rc559826052@nixpkgs.nixlore.dev>
-In-Reply-To: <102922.rc531478735@nixpkgs.nixlore.dev>
-References: <102922@nixpkgs.nixlore.dev> <102922.rc531478735@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 23:29:59 +0000
+Message-ID: <102922.c762512751@nixpkgs.nixlore.dev>
+In-Reply-To: <102922@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r559826052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#issuecomment-762512751
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/hdr-plus/default.nix b/pkgs/applications/graphics/hdr-plus/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchFromGitHub
-> +, cmake, halide
-> +, libpng, libjpeg, libtiff, libraw
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "hdr-plus-unstable";
-> +  version = "2020-10-29";
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I don't know. We just keep it how it is now.
+Result of `nixpkgs-review pr 102922` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- hdr-plus
