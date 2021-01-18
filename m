@@ -1,48 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setzer: 0.3.9 -> 0.4.0
-Date: Mon, 18 Jan 2021 08:42:24 +0000
-Message-ID: <109713.patch.629065b91c6a@nixpkgs.nixlore.dev>
-In-Reply-To: <109713@nixpkgs.nixlore.dev>
-References: <109713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scilla: init at 20210118-74dd814
+Date: Mon, 18 Jan 2021 08:42:47 +0000
+Message-ID: <109714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109713/commits/629065b91c6ac5a8729d826ed4baffa28c840686
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/setzer/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Information gathering tool for DNS, ports, subdomains and directories.
 
-diff --git a/pkgs/applications/editors/setzer/default.nix b/pkgs/applications/editors/setzer/default.nix
-index aa1b86d64dbb..5c62dc06a7df 100644
---- a/pkgs/applications/editors/setzer/default.nix
-+++ b/pkgs/applications/editors/setzer/default.nix
-@@ -18,13 +18,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "setzer";
--  version = "0.3.9";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "cvfosammmm";
-     repo = "Setzer";
-     rev = "v${version}";
--    sha256 = "1qmy2bxl8x6pijjaaj91v6rqdipha6iyy0b6b9y1lk3r2p3azd42";
-+    sha256 = "036xbg65h255zlvz9l86sw6w9l4qfyf13x8p8ml7dj52hcdfvyb9";
-   };
- 
-   format = "other";
-@@ -51,7 +51,8 @@ python3.pkgs.buildPythonApplication rec {
-   propagatedBuildInputs = with python3.pkgs; [
-     pygobject3
-     pyxdg
--    pypdf2
-+    pdfminer
-+    pycairo
-   ];
- 
-   meta = with lib; {
+https://github.com/edoardottt/scilla
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109714
+base-commit: 3bdf95ceb5660273a01ed2e5be2676487f7e820e
