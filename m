@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doppler: 3.19.0 -> 3.21.0
-Date: Mon, 18 Jan 2021 14:52:23 +0000
-Message-ID: <109777.patch.35d5f2ebed99@nixpkgs.nixlore.dev>
-In-Reply-To: <109777@nixpkgs.nixlore.dev>
-References: <109777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 2.17.0 -> 2.17.2
+Date: Mon, 18 Jan 2021 14:52:24 +0000
+Message-ID: <109778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109777/commits/35d5f2ebed996d8d3b3bedb7b4dfebcbab87f95a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109778
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/doppler/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
-index 0822828eb90b..08a83f8c9b2d 100644
---- a/pkgs/tools/security/doppler/default.nix
-+++ b/pkgs/tools/security/doppler/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "doppler";
--  version = "3.19.0";
-+  version = "3.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    sha256 = "049x8y7zjvpd1gvkrld69dffnf4pawjwm7by71r6z408hwvfqjpa";
-+    sha256 = "sha256-ll4PabDy5xnyi+cZdjvSySizRCxthRY7uHLzdYP6U5M=";
-   };
- 
--  vendorSha256 = "1s8zwjfk9kcddn8cywr7llh9v5m140kvmi5lmy2glvwh3rwccgxf";
-+  vendorSha256 = "sha256-rQrlnIYYnRc+cqyiyJoh1YqxD61doyjte7ehrX4RDTI=";
- 
-   buildFlagsArray = "-ldflags=-X github.com/DopplerHQ/cli/pkg/version.ProgramVersion=v${version}";
- 
+This PR updates `pulumi-bin` from 2.17.0 -> 2.17.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109778
+base-commit: d3caeb62f5dcaa02ad4bac6740cf0ebc2614ffbf
