@@ -1,22 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.6.2 -> 2.6.3
-Date: Mon, 18 Jan 2021 20:32:49 +0000
-Message-ID: <109800.c762458732@nixpkgs.nixlore.dev>
-In-Reply-To: <109800@nixpkgs.nixlore.dev>
-References: <109800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sphinx-autobuild: init at 2020.9.1
+Date: Mon, 18 Jan 2021 20:33:15 +0000
+Message-ID: <109565.rc559783882@nixpkgs.nixlore.dev>
+In-Reply-To: <109565.patch.ab69a355fe4f@nixpkgs.nixlore.dev>
+References: <109565@nixpkgs.nixlore.dev> <109565.patch.ab69a355fe4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109800#issuecomment-762458732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109565#discussion_r559783882
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3691,6 +3691,12 @@
+>      githubId = 362833;
+>      name = "Hongchang Wu";
+>    };
+> +  holgerpeters = {
 
-Result of `nixpkgs-review pr 109800` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- keepassxc
+Please put this into a separate commit with the message ``maintainers: add holgerpeters``.
