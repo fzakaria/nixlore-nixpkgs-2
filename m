@@ -1,23 +1,23 @@
-From: "tmountain" <tmountain@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootNanoPCT4: Init at 2021.01
-Date: Mon, 18 Jan 2021 03:58:08 +0000
-Message-ID: <109423.c761964058@nixpkgs.nixlore.dev>
-In-Reply-To: <109423@nixpkgs.nixlore.dev>
-References: <109423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmeter: 5.1.1 > 5.4
+Date: Mon, 18 Jan 2021 04:03:49 +0000
+Message-ID: <109498.rc559305919@nixpkgs.nixlore.dev>
+In-Reply-To: <109498.rc558833605@nixpkgs.nixlore.dev>
+References: <109498@nixpkgs.nixlore.dev> <109498.rc558833605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109423#issuecomment-761964058
-X-GitHub-Login: tmountain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109498#discussion_r559305919
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a USB-to-TTL serial cable and used it to capture the boot messages via UART. Here's the full boot log for the image resulting from:
+> diff --git a/pkgs/applications/networking/jmeter/default.nix b/pkgs/applications/networking/jmeter/default.nix
+> @@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+>      wrapProgram $out/bin/jmeter.sh --set JAVA_HOME "${jre}"
+>    '';
+>  
+> -  doInstallCheck = true;
+> +  doInstallCheck = false;
 
-     $ nix-build -A ubootNanoPCT4
-
-https://gist.github.com/tmountain/f3fd939dece80aaeb069c28db7d54e3d
-
-And... here's what a successful boot looks like in case that is helpful (using the pre-built u-boot images from Armbian).
-
-https://gist.github.com/tmountain/6b35dc5890ee15eae3c7ad15752f11c5
+Done.
