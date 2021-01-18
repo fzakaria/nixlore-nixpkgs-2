@@ -1,118 +1,79 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pythonPackages.xmlsec: init at 1.3.9
-Date: Mon, 18 Jan 2021 22:32:39 +0000
-Message-ID: <109841.patch.64cfeeffd04e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.python3-saml: init at 1.10.1
+Date: Mon, 18 Jan 2021 22:32:40 +0000
+Message-ID: <109841.patch.6bc385a122e1@nixpkgs.nixlore.dev>
 In-Reply-To: <109841@nixpkgs.nixlore.dev>
 References: <109841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841/commits/64cfeeffd04e969fc70ada6ee25c585159b0b7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841/commits/6bc385a122e11564ca1a27962dbb8084963d613c
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xmlsec/default.nix         | 47 +++++++++++++++++++
- .../xmlsec/reset-lxml-in-tests.patch          | 22 +++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 3 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/xmlsec/default.nix
- create mode 100644 pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch
+ .../python-modules/python3-saml/default.nix   | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python3-saml/default.nix
 
-diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
+diff --git a/pkgs/development/python-modules/python3-saml/default.nix b/pkgs/development/python-modules/python3-saml/default.nix
 new file mode 100644
-index 000000000000..82f4a968ba6e
+index 000000000000..00774cc40f88
 --- /dev/null
-+++ b/pkgs/development/python-modules/xmlsec/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, pytestCheckHook
-+, libxslt
-+, libxml2
-+, libtool
-+, pkg-config
-+, xmlsec
-+, pkgconfig
-+, setuptools-scm
-+, toml
-+, lxml
-+, hypothesis
-+}:
++++ b/pkgs/development/python-modules/python3-saml/default.nix
+@@ -0,0 +1,40 @@
++{ lib, fetchurl, fetchFromGitHub, buildPythonPackage, isPy3k,
++isodate, lxml, xmlsec, freezegun }:
 +
 +buildPythonPackage rec {
-+  pname = "xmlsec";
-+  version = "1.3.9";
++  pname = "python3-saml";
++  version = "1.10.1";
++  disabled = !isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1c4k42zv3plm6v65p7z6l5rxyf50h40d02nhc16vq7cjrfvdf4rx";
++  src = fetchFromGitHub {
++    owner = "onelogin";
++    repo = "python3-saml";
++    rev = "v${version}";
++    sha256 = "1yk02xq90bm7p6k091av6gapb5h2ccxzgrbm03sj2x8h0wff9s8k";
 +  };
 +
-+  # https://github.com/mehcode/python-xmlsec/issues/84#issuecomment-632930116
 +  patches = [
-+    ./reset-lxml-in-tests.patch
++    # Remove the dependency on defusedxml
++    #
++    # This patch is already merged upstream and does not introduce any
++    # functionality changes.
++    (fetchurl {
++      url = "https://github.com/onelogin/python3-saml/commit/4b6c4b1f2ed3f6eab70ff4391e595b808ace168c.patch";
++      sha256 = "11gqn7ib2hmlx5wp4xhi375v5ajapwmj4lpw0y44bh5ww8cypvqy";
++    })
 +  ];
 +
-+  nativeBuildInputs = [ pkg-config pkgconfig setuptools-scm toml ];
++  propagatedBuildInputs = [
++    isodate lxml xmlsec
++  ];
 +
-+  buildInputs = [ xmlsec libxslt libxml2 libtool ];
-+
-+  propagatedBuildInputs = [ lxml ];
-+
-+  # Full git clone required for test_doc_examples
-+  checkInputs = [ pytestCheckHook hypothesis ];
-+  disabledTestPaths = [ "tests/test_doc_examples.py" ];
++  checkInputs = [ freezegun ];
++  pythonImportsCheck = [ "onelogin.saml2" ];
 +
 +  meta = with lib; {
-+    description = "Python bindings for the XML Security Library";
-+    homepage = "https://github.com/mehcode/python-xmlsec";
++    description = "OneLogin's SAML Python Toolkit for Python 3";
++    homepage = "https://github.com/onelogin/python3-saml";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ zhaofengli ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch b/pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch
-new file mode 100644
-index 000000000000..0968583faa63
---- /dev/null
-+++ b/pkgs/development/python-modules/xmlsec/reset-lxml-in-tests.patch
-@@ -0,0 +1,22 @@
-+diff --git a/tests/base.py b/tests/base.py
-+index b05de1d..5ec356f 100644
-+--- a/tests/base.py
-++++ b/tests/base.py
-+@@ -94,6 +94,7 @@ class TestMemoryLeaks(unittest.TestCase):
-+ 
-+     def load_xml(self, name, xpath=None):
-+         """returns xml.etree"""
-++        etree.set_default_parser(parser=etree.XMLParser())
-+         root = etree.parse(self.path(name)).getroot()
-+         if xpath is None:
-+             return root
-+diff --git a/tests/test_doc_examples.py b/tests/test_doc_examples.py
-+index 2fc490f..53d2377 100644
-+--- a/tests/test_doc_examples.py
-++++ b/tests/test_doc_examples.py
-+@@ -42,3 +42,5 @@ def test_doc_example(example):
-+     """
-+     with cd(example.parent):
-+         runpy.run_path(str(example))
-++    from lxml import etree
-++    etree.set_default_parser(parser=etree.XMLParser())
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4c40bce85a8..131e8c9e8d59 100644
+index 131e8c9e8d59..815a40a6be1e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8632,6 +8632,10 @@ in {
+@@ -6383,6 +6383,8 @@ in {
  
-   xmlschema = callPackage ../development/python-modules/xmlschema { };
+   python-awair = callPackage ../development/python-modules/python-awair { };
  
-+  xmlsec = callPackage ../development/python-modules/xmlsec {
-+    inherit (pkgs) libxslt libxml2 libtool pkg-config xmlsec;
-+  };
++  python3-saml = callPackage ../development/python-modules/python3-saml { };
 +
-   xmltodict = callPackage ../development/python-modules/xmltodict { };
+   python-axolotl = callPackage ../development/python-modules/python-axolotl { };
  
-   xmodem = callPackage ../development/python-modules/xmodem { };
+   python-axolotl-curve25519 = callPackage ../development/python-modules/python-axolotl-curve25519 { };
