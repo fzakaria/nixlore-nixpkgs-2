@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pycocotools: init at 2.0.0
-Date: Mon, 18 Jan 2021 19:46:16 +0000
-Message-ID: <90127.rc559768205@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 19:46:46 +0000
+Message-ID: <90127.rc559768389@nixpkgs.nixlore.dev>
 In-Reply-To: <90127.patch.7c71d09c1532@nixpkgs.nixlore.dev>
 References: <90127@nixpkgs.nixlore.dev> <90127.patch.7c71d09c1532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90127#discussion_r559768205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90127#discussion_r559768389
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pycocotools/default.nix b/pkgs/development/python-modules/pycocotools/default.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +, cython
-> +, fetchPypi
-> +, lib
-> +, matplotlib
-> +, numpy
-> +, pytest
-> +}:
-> +buildPythonPackage rec {
+> +
+> +  nativeBuildInputs = [
+> +    cython
+> +  ];
+> +
+> +  checkInputs = [
+> +    numpy
+> +    pytest
 
 ```suggestion
-}:
-
-buildPythonPackage rec {
+    pytestCheckHook
 ```
