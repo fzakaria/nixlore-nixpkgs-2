@@ -1,15 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tmountain" <tmountain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 2.3.0 -> 3.0.0
-Date: Mon, 18 Jan 2021 03:44:20 +0000
-Message-ID: <109491.merged.1610941460@nixpkgs.nixlore.dev>
-In-Reply-To: <109491@nixpkgs.nixlore.dev>
-References: <109491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootNanoPCT4: Init at 2021.01
+Date: Mon, 18 Jan 2021 03:58:08 +0000
+Message-ID: <109423.c761964058@nixpkgs.nixlore.dev>
+In-Reply-To: <109423@nixpkgs.nixlore.dev>
+References: <109423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109491
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109423#issuecomment-761964058
+X-GitHub-Login: tmountain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd9256a2889ec1ce15ab101d8e5f7ef01b7900ed.
+I got a USB-to-TTL serial cable and used it to capture the boot messages via UART. Here's the full boot log for the image resulting from:
+
+     $ nix-build -A ubootNanoPCT4
+
+https://gist.github.com/tmountain/f3fd939dece80aaeb069c28db7d54e3d
+
+And... here's what a successful boot looks like in case that is helpful (using the pre-built u-boot images from Armbian).
+
+https://gist.github.com/tmountain/6b35dc5890ee15eae3c7ad15752f11c5
