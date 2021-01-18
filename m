@@ -1,16 +1,21 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Octave modules
-Date: Mon, 18 Jan 2021 21:03:05 +0000
-Message-ID: <108562.c762469439@nixpkgs.nixlore.dev>
-In-Reply-To: <108562@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerline-symbols: init at 2.8.1
+Date: Mon, 18 Jan 2021 22:09:50 +0000
+Message-ID: <108916.c762491245@nixpkgs.nixlore.dev>
+In-Reply-To: <108916@nixpkgs.nixlore.dev>
+References: <108916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#issuecomment-762469439
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108916#issuecomment-762491245
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some packages that are quite old and haven't been updated for quite some time and are quite difficult to build. Is there a rule-of-thumb for how old a package should be before we consider dropping it?
-For instance, the `secs2d` package hasn't received a release update since 2009. There are some others like this as well.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
