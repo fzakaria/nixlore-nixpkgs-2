@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] etebase-server: init at 0.7.0
-Date: Sun, 17 Jan 2021 23:39:33 +0000
-Message-ID: <104003.c761901214@nixpkgs.nixlore.dev>
-In-Reply-To: <104003@nixpkgs.nixlore.dev>
-References: <104003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendor-reset: init at unstable-2021-02-16
+Date: Mon, 18 Jan 2021 17:52:26 +0000
+Message-ID: <103816.rc559725292@nixpkgs.nixlore.dev>
+In-Reply-To: <103816.patch.0968946551ab@nixpkgs.nixlore.dev>
+References: <103816@nixpkgs.nixlore.dev> <103816.patch.0968946551ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104003#issuecomment-761901214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103816#discussion_r559725292
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixpkgs-review` succeeds on `x86_64-linux`. I'm not sure how to investigate the issue.
+> diff --git a/pkgs/os-specific/linux/vendor-reset/default.nix b/pkgs/os-specific/linux/vendor-reset/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  installPhase = ''
+> +    install -D vendor-reset.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Linux kernel vendor specific hardware reset module";
+> +    homepage = "https://github.com/gnif/vendor-reset";
+> +    license = licenses.gpl2;
 
-I am not sure whats happening here either. I would suggest to just mark it broken on darwin and then we can merge.
+Only or Plus?
