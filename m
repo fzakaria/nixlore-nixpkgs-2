@@ -1,23 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Qt: Do not require mkDerivation
-Date: Mon, 18 Jan 2021 19:48:17 +0000
-Message-ID: <108888.rc559768939@nixpkgs.nixlore.dev>
-In-Reply-To: <108888.patch.13e3ec0d58a5@nixpkgs.nixlore.dev>
-References: <108888@nixpkgs.nixlore.dev> <108888.patch.13e3ec0d58a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Mon, 18 Jan 2021 21:03:05 +0000
+Message-ID: <108562.c762469439@nixpkgs.nixlore.dev>
+In-Reply-To: <108562@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108888#discussion_r559768939
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#issuecomment-762469439
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -22,6 +22,7 @@
->    libGL,
->    buildExamples ? false,
->    buildTests ? false,
-> +  debug ? false,
->    developerBuild ? false,
-
-What is the difference between debug and developerBuild?
+There are some packages that are quite old and haven't been updated for quite some time and are quite difficult to build. Is there a rule-of-thumb for how old a package should be before we consider dropping it?
+For instance, the `secs2d` package hasn't received a release update since 2009. There are some others like this as well.
