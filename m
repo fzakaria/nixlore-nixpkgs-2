@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-okta: 1.0.8 -> 1.0.11
-Date: Mon, 18 Jan 2021 10:56:31 +0000
-Message-ID: <109727.merged.1610967391@nixpkgs.nixlore.dev>
-In-Reply-To: <109727@nixpkgs.nixlore.dev>
-References: <109727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
+Date: Mon, 18 Jan 2021 11:01:38 +0000
+Message-ID: <109561.c762172208@nixpkgs.nixlore.dev>
+In-Reply-To: <109561@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-762172208
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bddeef88230282f1080df2a7d79b9d9b4ce94cd.
+@Ma27 @rnhmjoj I believe I addressed most of the concerns. Do these default options look ok? I tried to expose the most common settings as options, and the config itself is fairly minimal now.
