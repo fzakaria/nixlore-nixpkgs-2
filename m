@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync-v3: init at 3.2.4.40856
-Date: Mon, 18 Jan 2021 17:18:31 +0000
-Message-ID: <107478.c762379254@nixpkgs.nixlore.dev>
-In-Reply-To: <107478@nixpkgs.nixlore.dev>
-References: <107478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashup-events: init at it's-complicated
+Date: Mon, 18 Jan 2021 18:52:52 +0000
+Message-ID: <107182.c762419831@nixpkgs.nixlore.dev>
+In-Reply-To: <107182@nixpkgs.nixlore.dev>
+References: <107182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107478#issuecomment-762379254
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107182#issuecomment-762419831
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, thank you for the ping. I'll get back to this ASAP
+Force-push is just to squash. No new changes.
