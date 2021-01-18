@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bypass403: init at 1.4.0
-Date: Mon, 18 Jan 2021 22:20:04 +0000
-Message-ID: <109820.c762494522@nixpkgs.nixlore.dev>
-In-Reply-To: <109820@nixpkgs.nixlore.dev>
-References: <109820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corsmisc: init at 1.3.0
+Date: Mon, 18 Jan 2021 22:20:15 +0000
+Message-ID: <109827.c762494582@nixpkgs.nixlore.dev>
+In-Reply-To: <109827@nixpkgs.nixlore.dev>
+References: <109827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109820#issuecomment-762494522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109827#issuecomment-762494582
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,8 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 109820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 109827` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
 1 package built:
 
-- bypass403
+- corsmisc
