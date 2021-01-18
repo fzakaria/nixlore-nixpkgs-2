@@ -1,23 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] acme: 120 -> unstable-2020-12-27
-Date: Mon, 18 Jan 2021 22:55:21 +0000
-Message-ID: <98011.rc559826754@nixpkgs.nixlore.dev>
-In-Reply-To: <98011.rc559546248@nixpkgs.nixlore.dev>
-References: <98011@nixpkgs.nixlore.dev> <98011.rc559546248@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 23:30:12 +0000
+Message-ID: <98011.c762512814@nixpkgs.nixlore.dev>
+In-Reply-To: <98011@nixpkgs.nixlore.dev>
+References: <98011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98011#discussion_r559826754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98011#issuecomment-762512814
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/acme/default.nix b/pkgs/development/compilers/acme/default.nix
-> @@ -2,12 +2,12 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "acme";
-> -  version = "120";
-> +  version = "unstable-2020-08-26";
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Oh yeah, svn is a thing, too.
+Result of `nixpkgs-review pr 98011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- acme
+- cheesecutter
