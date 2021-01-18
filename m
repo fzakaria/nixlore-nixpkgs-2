@@ -1,17 +1,32 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "berberman" <berberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MIDIVisualizer: 6.0 -> 6.2
-Date: Mon, 18 Jan 2021 11:04:56 +0000
-Message-ID: <109719.r570386351@nixpkgs.nixlore.dev>
-In-Reply-To: <109719@nixpkgs.nixlore.dev>
-References: <109719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fcitx5-mozc: init at 2.26.4220.102
+Date: Mon, 18 Jan 2021 11:05:02 +0000
+Message-ID: <109735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109719#pullrequestreview-570386351
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109735
+X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+fcitx5-mozc is a Japanese input method engine based on mozc.
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109735
+base-commit: 6bd55196bb94f8a06830bae071ea6227dc65f08e
