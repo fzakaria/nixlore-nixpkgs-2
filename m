@@ -1,33 +1,59 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.{repr,ppx_repr}: init at 0.2.1
-Date: Mon, 18 Jan 2021 13:34:13 +0000
-Message-ID: <109756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.either: init at 1.0.0
+Date: Mon, 18 Jan 2021 13:34:14 +0000
+Message-ID: <109756.patch.df6b0b96ad13@nixpkgs.nixlore.dev>
+In-Reply-To: <109756@nixpkgs.nixlore.dev>
+References: <109756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109756/commits/df6b0b96ad13d351c8c84975608fde53e1e579d0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Required for `git` >= 3.0.0 and other packages from the MirageOS universe.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109756
-base-commit: 1dc1d962fc8635466945e9348c3fccd700bd2362
+ .../ocaml-modules/either/default.nix          | 20 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/either/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/either/default.nix b/pkgs/development/ocaml-modules/either/default.nix
+new file mode 100644
+index 000000000000..71d16c9674c9
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/either/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildDunePackage, fetchurl }:
++
++buildDunePackage rec {
++  pname = "either";
++  version = "1.0.0";
++
++  src = fetchurl {
++    url = "https://github.com/mirage/either/releases/download/${version}/either-${version}.tbz";
++    sha256 = "bf674de3312dee7b7215f07df1e8a96eb3d679164b8a918cdd95b8d97e505884";
++  };
++
++  useDune2 = true;
++
++  meta = with lib; {
++    description = "Compatibility Either module";
++    license = licenses.mit;
++    homepage = "https://github.com/mirage/either";
++    maintainers = [ maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 97650eca2c6e..351c6dd59e9c 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -277,6 +277,8 @@ let
+ 
+     eigen = callPackage ../development/ocaml-modules/eigen { };
+ 
++    either = callPackage ../development/ocaml-modules/either { };
++
+     elina = callPackage ../development/ocaml-modules/elina { };
+ 
+     eliom = callPackage ../development/ocaml-modules/eliom { };
