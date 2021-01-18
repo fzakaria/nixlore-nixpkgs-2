@@ -1,40 +1,36 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] nixos/nomad: enforce specific data_dir semantics
-Date: Mon, 18 Jan 2021 14:14:50 +0000
-Message-ID: <109768@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] nixos/nomad: add assertion for the value of dropPrivileges and its relation to data_dir
+Date: Mon, 18 Jan 2021 14:14:51 +0000
+Message-ID: <109768.patch.3e00482ba879@nixpkgs.nixlore.dev>
+In-Reply-To: <109768@nixpkgs.nixlore.dev>
+References: <109768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109768/commits/3e00482ba879e3b061d0dcf3f37d3263c48bfa34
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR enforces the semantics discussed here: https://github.com/NixOS/nixpkgs/pull/105739#discussion_r557689413
-
-In summary, the `data_dir` value of the nomad service must be set to
-a specific value if `dropPrivileges` is set to `true`.
-
-The updated unit also includes additional documentation describing
-the responsibilities of the nomad cluster manager given these
-constraints as well as a suggestion for how to go about satisfying them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109768
-base-commit: 5105bf4b2eb842a07856a5230f21fb635cf7bc00
+ nixos/modules/services/networking/nomad.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
+index dafdae0c327b..04f15fe13664 100644
+--- a/nixos/modules/services/networking/nomad.nix
++++ b/nixos/modules/services/networking/nomad.nix
+@@ -135,6 +135,13 @@ in
+       };
+     };
+ 
++    assertions = [
++      {
++        assertion = cfg.dropPrivileges -> cfg.settings.data_dir == "/var/lib/nomad";
++        message = "settings.data_dir must be equal to \"/var/lib/nomad\" if dropPrivileges is true";
++      }
++    ];
++
+     # Docker support requires the Docker daemon to be running.
+     virtualisation.docker.enable = mkIf cfg.enableDocker true;
+   };
