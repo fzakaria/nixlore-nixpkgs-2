@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bypass403: init at 1.4.0
-Date: Mon, 18 Jan 2021 20:42:29 +0000
-Message-ID: <109820.c762462209@nixpkgs.nixlore.dev>
-In-Reply-To: <109820@nixpkgs.nixlore.dev>
-References: <109820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmicfg: 1.30.0 -> 1.32.0
+Date: Mon, 18 Jan 2021 20:44:51 +0000
+Message-ID: <109817.c762463062@nixpkgs.nixlore.dev>
+In-Reply-To: <109817@nixpkgs.nixlore.dev>
+References: <109817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109820#issuecomment-762462209
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109817#issuecomment-762463062
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> LGTM. Maybe add yourself to maintainers as well since I don't really need this package anymore.
 
-  1 package built:
-
-- bypass403
+I'll consider it with the next update.
