@@ -1,27 +1,17 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galene: init at 0.2
-Date: Mon, 18 Jan 2021 15:27:38 +0000
-Message-ID: <109414.rc559643126@nixpkgs.nixlore.dev>
-In-Reply-To: <109414.rc558620139@nixpkgs.nixlore.dev>
-References: <109414@nixpkgs.nixlore.dev> <109414.rc558620139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-geth: 2020.12.02 -> 2021.01.01
+Date: Mon, 18 Jan 2021 15:49:19 +0000
+Message-ID: <109449.c762331524@nixpkgs.nixlore.dev>
+In-Reply-To: <109449@nixpkgs.nixlore.dev>
+References: <109449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r559643126
-X-GitHub-Login: rgrunbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109449#issuecomment-762331524
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +        message = ''
-> +          Galene needs both certFile and keyFile defined for encryption, or
-> +          the insecure flag.
-> +        '';
-> +      }
-> +    ];
-> +
-> +    systemd.tmpfiles.rules = [ ]
+Thanks for catching this, no idea how it happened. Perhaps the tag moved since I fetched it locally?
 
-Hey, did you have the time to look at this ? Thanks !
+I updated the hash and force pushed.
