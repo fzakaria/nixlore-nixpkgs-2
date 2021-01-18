@@ -1,27 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "archseer" <archseer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mimic: init at 0.0.1
-Date: Mon, 18 Jan 2021 09:07:19 +0000
-Message-ID: <109436.rc559410672@nixpkgs.nixlore.dev>
-In-Reply-To: <109436.rc559237617@nixpkgs.nixlore.dev>
-References: <109436@nixpkgs.nixlore.dev> <109436.rc559237617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: stdenv.lib -> lib
+Date: Mon, 18 Jan 2021 09:22:26 +0000
+Message-ID: <109455.c762110592@nixpkgs.nixlore.dev>
+In-Reply-To: <109455@nixpkgs.nixlore.dev>
+References: <109455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109436#discussion_r559410672
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109455#issuecomment-762110592
+X-GitHub-Login: archseer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mimic/default.nix b/pkgs/development/ocaml-modules/mimic/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  # don't install changelogs for other packages
-> +  postPatch = ''
-> +    rm -f CHANGES.md CHANGES.carton.md
-> +  '';
-> +
-> +  propagatedBuildInputs = [
-> +    hmap
+This breaks in certain places where lib wasn't imported:
 
-Removed the dependency.
+```
+error: --- UndefinedVarError ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix
+at: (3:8) in file: /nix/store/qh1497vqx38yl6qcpdgf83jd45i96ahi-source/pkgs/applications/editors/kakoune/plugins/kak-fzf.nix
+
+     2|
+     3| assert lib.asserts.assertOneOf "fzf" fzf.pname [ "fzf" "skim" ];
+      |        ^
+```
+
+https://github.com/NixOS/nixpkgs/blob/3bdf95ceb5660273a01ed2e5be2676487f7e820e/pkgs/applications/editors/kakoune/plugins/kak-fzf.nix#L1-L3
