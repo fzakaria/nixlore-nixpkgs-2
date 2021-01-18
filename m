@@ -1,36 +1,42 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] nixos/nomad: add assertion for the value of dropPrivileges and its relation to data_dir
-Date: Mon, 18 Jan 2021 14:14:51 +0000
-Message-ID: <109768.patch.3e00482ba879@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] nixos/nomad: describe the nomad cluster manager responsibilities
+Date: Mon, 18 Jan 2021 14:14:52 +0000
+Message-ID: <109768.patch.f3aa71b7ec19@nixpkgs.nixlore.dev>
 In-Reply-To: <109768@nixpkgs.nixlore.dev>
 References: <109768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109768/commits/3e00482ba879e3b061d0dcf3f37d3263c48bfa34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109768/commits/f3aa71b7ec19f380192e9e31c6f208988777e341
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nomad.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/modules/services/networking/nomad.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
-index dafdae0c327b..04f15fe13664 100644
+index 04f15fe13664..b58b5c9182c6 100644
 --- a/nixos/modules/services/networking/nomad.nix
 +++ b/nixos/modules/services/networking/nomad.nix
-@@ -135,6 +135,13 @@ in
-       };
-     };
- 
-+    assertions = [
-+      {
-+        assertion = cfg.dropPrivileges -> cfg.settings.data_dir == "/var/lib/nomad";
-+        message = "settings.data_dir must be equal to \"/var/lib/nomad\" if dropPrivileges is true";
-+      }
-+    ];
+@@ -66,6 +66,19 @@ in
+         description = ''
+           Configuration for Nomad. See the <link xlink:href="https://www.nomadproject.io/docs/configuration">documentation</link>
+           for supported values.
 +
-     # Docker support requires the Docker daemon to be running.
-     virtualisation.docker.enable = mkIf cfg.enableDocker true;
-   };
++          Notes about `data_dir`:
++
++          If `data_dir` is set to a value other than the default value of
++          `"/var/lib/nomad"` it is the Nomad cluster manager's responsibility
++          to make sure that this directory exist and has the appropriate
++          permissions. One way to do this is with the `ExecStartPre` feature of
++          systemd.
++
++          Additionally, if `dropPrivileges` is `true` then `data_dir`
++          **cannot** be customized.  Setting `dropPrivileges` to `true` enables
++          the `DynamicUser` feature of systemd which directly manages and
++          operates on `StateDirectory`.
+         '';
+         example = literalExample ''
+           {
