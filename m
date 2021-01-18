@@ -1,27 +1,27 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gruvbox-dark-gtk: init at 1.0.1, gruvbox-dark-icons-gtk: init at 1.0.0
-Date: Mon, 18 Jan 2021 19:20:34 +0000
-Message-ID: <109585.rc559759055@nixpkgs.nixlore.dev>
-In-Reply-To: <109585.rc559753648@nixpkgs.nixlore.dev>
-References: <109585@nixpkgs.nixlore.dev> <109585.rc559753648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
+Date: Mon, 18 Jan 2021 19:21:02 +0000
+Message-ID: <109561.rc559759211@nixpkgs.nixlore.dev>
+In-Reply-To: <109561.rc559554228@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev> <109561.rc559554228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109585#discussion_r559759055
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r559759211
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
+> @@ -0,0 +1,125 @@
 > [...]
-> +  dontDropIconThemeCache = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Gruvbox icons for GTK based desktop environments";
-> +    homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.unix;
-> +    manitainers = [ maintainers.nomisiv ];
+> +        Type = "oneshot";
+> +        DynamicUser = true;
+> +        StateDirectory = cfg.stateDir;
+> +        WorkingDirectory = workingDir;
+> +        RemainAfterExit = true;
+> +      };
+> +      script = lib.strings.concatStringsSep " " [
+> +        "generate-keys"
 
-Oh, silly me 😂
+I just grep'd, it looks like all (but web servers ofc) rely on documenting how to use acme.  Are we still using the old documentation format, or can I write the documentation in markdown somehow?
