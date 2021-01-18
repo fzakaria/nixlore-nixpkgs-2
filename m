@@ -1,34 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nyanotech" <nyanotech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.keyrings-alt: 4.0.1 -> 4.0.2
-Date: Mon, 18 Jan 2021 05:11:16 +0000
-Message-ID: <109704.r570174554@nixpkgs.nixlore.dev>
-In-Reply-To: <109704@nixpkgs.nixlore.dev>
-References: <109704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] charybdis: fix motd option
+Date: Mon, 18 Jan 2021 05:12:16 +0000
+Message-ID: <109705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109704#pullrequestreview-570174554
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109705
+X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+without this change, it looks for the motd file in the etc/ inside the charybdis store path, so `services.charybdis.motd` ends up having no effect
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 109704 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- aws-google-auth
-- jira-cli
-- maestral (python38Packages.maestral)
-- maestral-gui
-- python37Packages.keyrings-alt
-- python37Packages.maestral
-- python37Packages.myfitnesspal
-- python37Packages.pyicloud
-- python38Packages.keyrings-alt
-- python38Packages.myfitnesspal
-- python38Packages.pyicloud
-- python39Packages.keyrings-alt
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109705
+base-commit: 606bf83673a3e623d11da21b517b17107bb3f0ae
