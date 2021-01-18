@@ -1,17 +1,31 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "andyrichardson" <andyrichardson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: 6.6.0 -> 6.8.0
-Date: Mon, 18 Jan 2021 10:06:48 +0000
-Message-ID: <109332.c762138057@nixpkgs.nixlore.dev>
-In-Reply-To: <109332@nixpkgs.nixlore.dev>
-References: <109332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.msjsdiag.debugger-for-chrome: Init at 4.12.11
+Date: Mon, 18 Jan 2021 10:29:47 +0000
+Message-ID: <109531.rc559463918@nixpkgs.nixlore.dev>
+In-Reply-To: <109531.rc558941185@nixpkgs.nixlore.dev>
+References: <109531@nixpkgs.nixlore.dev> <109531.rc558941185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109332#issuecomment-762138057
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109531#discussion_r559463918
+X-GitHub-Login: andyrichardson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @pmeiyu thanks for the heads up it caused an issue. I've reverted that bit over here: #109722
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -389,6 +389,18 @@ let
+> [...]
+> +        mktplcRef = {
+> +          name = "debugger-for-chrome";
+> +          publisher = "msjsdiag";
+> +          version = "4.12.11";
+> +          sha256 = "sha256-9i3TgCFThnFF5ccwzS4ATj5c2Xoe/4tDFGv75jJxeQ4=";
+> +        };
+> +        meta = {
+> +          license = stdenv.lib.licenses.mit;
 
-Can you check if that PR fixes the networking issue you're running into so we can make sure that it's due to that change, and not some other change in libvirt 6.8.0?
+What should the commit name be for this change?
+
+I'd love to amend the previous commit but the last time I tried to commit locally, it took 3 hours (on a fast internet connection w/ ssd) before failing
+
+https://user-images.githubusercontent.com/10779424/104903401-da193f00-5977-11eb-8ffc-f8ed5ec71d2f.png
