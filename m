@@ -1,15 +1,15 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd failed to start on nixos-unstable-small
-Date: Sun, 17 Jan 2021 23:51:29 +0000
-Message-ID: <109537.c761902835@nixpkgs.nixlore.dev>
-In-Reply-To: <109537@nixpkgs.nixlore.dev>
-References: <109537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 2.3.0 -> 3.0.0
+Date: Mon, 18 Jan 2021 03:44:20 +0000
+Message-ID: <109491.merged.1610941460@nixpkgs.nixlore.dev>
+In-Reply-To: <109491@nixpkgs.nixlore.dev>
+References: <109491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109537#issuecomment-761902835
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109491
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ninlives is it solved? I'm on nixos-unstable and it's broken. The libvirtd daemon is running, but the socket path it creates is `/run/libvirt/libvirt-sock`, not `/var/lib/run/libvirt/libvirt-sock` that virsh and virt-manager try to use.
+Merged into master as cd9256a2889ec1ce15ab101d8e5f7ef01b7900ed.
