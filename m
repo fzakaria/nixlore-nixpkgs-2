@@ -1,12 +1,12 @@
 From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Mon, 18 Jan 2021 15:15:00 +0000
-Message-ID: <99330.rc559634721@nixpkgs.nixlore.dev>
-In-Reply-To: <99330.rc559245340@nixpkgs.nixlore.dev>
-References: <99330@nixpkgs.nixlore.dev> <99330.rc559245340@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 16:03:29 +0000
+Message-ID: <99330.rc559667018@nixpkgs.nixlore.dev>
+In-Reply-To: <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
+References: <99330@nixpkgs.nixlore.dev> <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559634721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559667018
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +      #     This can be overidden by specifying -configuration to the wrapper.
-> +      #   -data:
-> +      #     The application stores runtime data here. We set this to <cache-dir>/$PWD
-> +      #     so that projects don't collide with each other.
-> +      #     This can be overidden by specifying -configuration to the wrapper.
-> +      #
-> +      # Java options, such as -Xms and Xmx can be specified by setting JAVA_OPTS.
-> +      makeWrapper ${jdk15}/bin/java $out/bin/jdt-language-server \
+> +        --add-flags "-Dlog.level=ALL" \
+> +        --add-flags "-noverify" \
+> +        --add-flags "\$JAVA_OPTS" \
+> +        --add-flags "-jar $launcher" \
+> +        --add-flags "--add-modules=ALL-SYSTEM" \
+> +        --add-flags "--add-opens java.base/java.util=ALL-UNNAMED" \
+> +        --add-flags "--add-opens java.base/java.lang=ALL-UNNAMED" \
+> +        --add-flags "-configuration \"${runtimePath}/config\"" \
 
-> Do we usually package applications like this in nixpkgs? Is there an example you can point me to? Does jdk always track the latest version? If so, I would agree that it makes sense to use that. @fzakaria suggested to switch to a specific version though above.
-
-I think that the general approach here is to use `jdk` in `default.nix` and to point to a specific jdk version in `all-packages.nix`
-
-I asked the same question here:
-https://discourse.nixos.org/t/package-version-arguments-vs-generic-package-arguments/9071
-this PR introduced that pattern: https://github.com/NixOS/nixpkgs/pull/89731
-
-And here you can see the changes I did for clojure, since it needs to use jdk11:
-https://github.com/NixOS/nixpkgs/pull/106462/files
+Since the logs are also written here, shouldn't be use a different directory per project? In case we have 2 instances of the LS running at the same time
