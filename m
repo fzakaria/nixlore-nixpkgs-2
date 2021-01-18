@@ -1,41 +1,37 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Sun, 17 Jan 2021 23:52:48 +0000
-Message-ID: <100655.c761902995@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 02:40:12 +0000
+Message-ID: <100655.c761942257@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-761902995
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-761942257
+X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it should be soname-match:libGLESv2_*.so.* instead of soname:libGLESv2_*.so.*. The way it is, it will search for a library with literal asterisks, and fail.
+> You can't use a `ld.so.cache` from one environment (like the soldier runtime) and expect it to list libraries from a different environment (like yours).
 
-Yes, thanks, that's certainly a bug. If you have any games that this matters for, I'd be interested to know which ones - I suspect everything on Steam uses "desktop GL" or Vulkan, rather than GLES.
+Yes, I ended up discovering that, and creating an ld.so.cache in the sysroot was much easier then I though, and worked much better than relying on one for another system. I only did that because I thought the cache listed _directories to search in_, instead of _how to match soname to library_, and that assumption was wrong.
 
-> Because the stock cache I was using from the soldier runtime didn't have these, it skipped them
+> If capsule-capture-libs is told to look in a sysroot (like `$PRESSURE_VESSEL_GRAPHICS_PROVIDER`) then it should already be looking for `/etc/ld.so.cache` relative to that sysroot.
 
-You can't use a `ld.so.cache` from one environment (like the soldier runtime) and expect it to list libraries from a different environment (like yours). The reason we're reading the `ld.so.cache` is exactly that (at least on more typical FHS-style systems) it tells us which libraries are available, without us having to hard-code our own idea of which directories are going to be searched.
+Yes, and that's what comment on removing the need for libcapsule modification alluded to: the behavior we need is already what it does, assuming an ld.so.cache is present and properly setup. I created such a cache, and that removed the need for most of what I did, which is great.
 
-If you don't have a `ld.so.cache` in your environment, the only correct way to create it is to run `ldconfig` with appropriate arguments so that it finds *your* libraries, from whatever stack you're interested in (whether that's the "real" NixOS system, or a specially-prepared bwrap environment for Steam, or even a specially-prepared environment solely made to provide graphics drivers).
+> if you're running Steam and its child processes like `steamwebhelper` in a filesystem namespace via a bwrap container, and pressure-vessel-wrap is another child process of Steam, then surely pressure-vessel-wrap starts in the same filesystem namespace as Steam; therefore if Steam can see `/lib64/ld-linux-x86-64.so.2` (possibly a symlink) in its view of the filesystem, then pressure-vessel-wrap is running in the same view of the filesystem, and so will be run by that same ELF interpreter, without needing to be wrapped specially?
 
-> tell pressure-vessel/capsule-capture-libs to also look at `$PRESSURE_VESSEL_GRAPHICS_PROVIDER/etc/ld.so.cache`.
+I would think so too, but I'm not super familiar the way we wrap the Steam client, none of what I did required me to understand it, so maybe there's something we're not wrapping? Anyway, what made me add the explicit linker calls was that pretty much every executable it ran returned a cryptic execve error. Something like:
 
-If capsule-capture-libs is told to look in a sysroot (like `$PRESSURE_VESSEL_GRAPHICS_PROVIDER`) then it should already be looking for `/etc/ld.so.cache` relative to that sysroot. More precisely, it is meant to behave as though the sysroot was the root filesystem - so even an absolute symbolic link to, for example, `/foo/bar` should get interpreted as `${sysroot}/foo/bar` (contrary to how the kernel would normally interpret it). If you find places where this is not the case, then those are bugs.
+```sh
+bwrap: execve (program): No such file or directory
+```
 
-> Unless I'm very mistaken, wrapping the Steam Client does not affect pressure-vessel in this regard. I didn't make any modifications to the Steam expression, and it's still bwraped, but that didn't seem to help. pressure-vessel apparently still needs to find the dynamic linker of its own accord
+Edit: don't know if it's relevant, but I think it was actually execvp, not execve.
 
-Perhaps I'm confused, but if you're running Steam and its child processes like `steamwebhelper` in a filesystem namespace via a bwrap container, and pressure-vessel-wrap is another child process of Steam, then surely pressure-vessel-wrap starts in the same filesystem namespace as Steam; therefore if Steam can see `/lib64/ld-linux-x86-64.so.2` (possibly a symlink) in its view of the filesystem, then pressure-vessel-wrap is running in the same view of the filesystem, and so will be run by that same ELF interpreter, without needing to be wrapped specially?
+However, this was very early on, maybe something else I did also happened to fix it. It's quite late now where I live, but tomorrow I'll try and remove the linker to see if it still works. Maybe I could try doing something in the Steam expression, too, so that it propagates its linker? Or maybe it already does, and there's another unrelated problem? This was indeed very confusing.
 
-(pressure-vessel does also need to be able to find the dynamic linker at that path *in the graphics provider*, if different.)
+> If you are running pressure-vessel "by hand" for testing, that's fine, but you will need to be running it in the same environment in which you plan to run Steam when the whole joined-up system is in place.
 
-If you are running pressure-vessel "by hand" for testing, that's fine, but you will need to be running it in the same environment in which you plan to run Steam when the whole joined-up system is in place.
-
-> VK_ICD_FILENAMES specifically needs to be set to paths that don't reference the sysroot
-
-Yes, they should all be behaving like that: the idea is that if a sysroot is passed to `SrtGraphics`, then *every* filename is looked up as though the sysroot was really the root filesystem.
-
-It's a bit strange that these environment variables are taken into account when looking into a sysroot, and perhaps they should be ignored, or perhaps pressure-vessel-wrap should be building a new environment block that is fed to `SrtGraphics` to find the graphics drivers: we don't really have a coherent story for what environment variables should mean in this case. I did mention that this was more for development/debugging than for production use...
+Yes, this is critical. In my debugging case, the way to do that was ensure the version of nixpkgs from which the sysroot was built is the same as the version my system is running. The premise of nix is that if the inputs are the same, so should the outputs be. Though I believe this wouldn't be a problem when the finished solutions rolls out, as I don't think anyone would like to build their system with one version and override it exclusively for steam.
