@@ -1,26 +1,15 @@
-From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: HeroicGamesLauncher app request
-Date: Mon, 18 Jan 2021 10:53:45 +0000
-Message-ID: <109733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 20.0.4 -> 20.0.5
+Date: Mon, 18 Jan 2021 10:54:34 +0000
+Message-ID: <109712.c762168064@nixpkgs.nixlore.dev>
+In-Reply-To: <109712@nixpkgs.nixlore.dev>
+References: <109712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109733
-X-GitHub-Login: JeremiahSecrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109712#issuecomment-762168064
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**This app is a Linux GUI for the tool [Legendary](https://github.com/derrod/legendary), a Linux native alternative to the Epic Games Launcher.**
-_While this is based on and uses legendary CLI it ads an easy to use GUI interface making it much more convenient for an average user._
-
-Thank-you very much in advance to the individual that ports this to nixos!
-
-**Gaming, Epic Games, GUI, PKGBUILD**
-
-* homepage URL: N/A 
-* source URL: [flavioislima](https://github.com/flavioislima/HeroicGamesLauncher)
-* license: GNU version 3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109733
+Will test-deploy it to my instance and merge/backport after that.
