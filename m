@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add erlang vim plugins
-Date: Mon, 18 Jan 2021 12:15:36 +0000
-Message-ID: <107093.merged.1610972136@nixpkgs.nixlore.dev>
-In-Reply-To: <107093@nixpkgs.nixlore.dev>
-References: <107093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deluge-1_x: add removal warning
+Date: Mon, 18 Jan 2021 13:16:30 +0000
+Message-ID: <107281.c762244441@nixpkgs.nixlore.dev>
+In-Reply-To: <107281@nixpkgs.nixlore.dev>
+References: <107281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107281#issuecomment-762244441
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50b8b330a65b9c2c5ed2e7d64f7895f5a47057d7.
+> I think the right place for this is aliases.nix.
+
+I couldn't figure out how to add a warning via aliases.nix without creating an ofborg eval error
