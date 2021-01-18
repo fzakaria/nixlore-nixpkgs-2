@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enchant: 2.2.13 -> 2.2.15
-Date: Mon, 18 Jan 2021 15:55:42 +0000
-Message-ID: <109792.patch.46c2884ae0be@nixpkgs.nixlore.dev>
-In-Reply-To: <109792@nixpkgs.nixlore.dev>
-References: <109792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bchoppr: 1.8.0 -> 1.10.0
+Date: Mon, 18 Jan 2021 15:57:09 +0000
+Message-ID: <109732.r570615810@nixpkgs.nixlore.dev>
+In-Reply-To: <109732@nixpkgs.nixlore.dev>
+References: <109732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109792/commits/46c2884ae0bea836e81f9c609dcad8e273f6dcc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109732#pullrequestreview-570615810
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/enchant/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index 02215a30418b..0399f701d643 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "enchant";
--  version = "2.2.13";
-+  version = "2.2.15";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "084aqsrkzz2c1ls47p759d9bsi26d0m6wq9901k37483g46zkfga";
-+    sha256 = "sha256-Ow8iFVeBFfKOKmqlSbNRKGADlDBL151vKLDTs9b0bAM=";
-   };
- 
-   nativeBuildInputs = [
+Builds and runs.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
