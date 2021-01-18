@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chafa: 1.4.1 -> 1.6.0
-Date: Mon, 18 Jan 2021 12:48:19 +0000
-Message-ID: <109747.patch.8e45f55ed920@nixpkgs.nixlore.dev>
-In-Reply-To: <109747@nixpkgs.nixlore.dev>
-References: <109747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
+Date: Mon, 18 Jan 2021 12:49:04 +0000
+Message-ID: <109561.rc559543963@nixpkgs.nixlore.dev>
+In-Reply-To: <109561.patch.0123d8c4c29f@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev> <109561.patch.0123d8c4c29f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109747/commits/8e45f55ed92021a91ab814b3754bf1e25b498b11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r559543963
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chafa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/matrix-dendrite/default.nix b/pkgs/servers/matrix-dendrite/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    repo = "dendrite";
+> +    rev = "v${version}";
+> +    sha256 = "0390z5pavhw4jnnd3ddxhp09r4zfl9wp6lj35ks6vjl23fxxw66w";
+> +  };
+> +
+> +  vendorSha256 = "1fjkjjhhm83qlh3mj4nda3r6qnrz3izscxjxgbl7j81w0c2qqkfi";
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
-index f196bb5af03f..51fbba8d706c 100644
---- a/pkgs/tools/misc/chafa/default.nix
-+++ b/pkgs/tools/misc/chafa/default.nix
-@@ -2,14 +2,14 @@
- 
- 
- stdenv.mkDerivation rec {
--  version = "1.4.1";
-+  version = "1.6.0";
-   pname = "chafa";
- 
-   src = fetchFromGitHub {
-     owner = "hpjansson";
-     repo = "chafa";
-     rev = version;
--    sha256 = "13vv2xmfh0dr949bh75448lidvzwxks6f1mjawdg1q8qwzxhzry4";
-+    sha256 = "sha256-GaXVMM23U3M+qNJrWYR+DLiCmILcuX5EIkQqzwN/l1Y=";
-   };
- 
-   nativeBuildInputs = [ autoconf
+Platforms?
