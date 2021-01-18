@@ -1,34 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.vulture: 2.1 -> 2.3
-Date: Mon, 18 Jan 2021 10:01:24 +0000
-Message-ID: <109721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.vulture: 2.1 -> 2.3
+Date: Mon, 18 Jan 2021 10:01:25 +0000
+Message-ID: <109721.patch.f2c5d663b258@nixpkgs.nixlore.dev>
+In-Reply-To: <109721@nixpkgs.nixlore.dev>
+References: <109721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109721/commits/f2c5d663b2585d8de3512e30b3f501e1774b7fc5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.3
-
-Change log: https://github.com/jendrikseipp/vulture/releases/tag/v2.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109721
-base-commit: 2d32864d00d5a74273e106b185380b518f72dad2
+ pkgs/development/python-modules/vulture/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vulture/default.nix b/pkgs/development/python-modules/vulture/default.nix
+index b657d26c706f..64e89cc214cd 100644
+--- a/pkgs/development/python-modules/vulture/default.nix
++++ b/pkgs/development/python-modules/vulture/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "vulture";
+-  version = "2.1";
++  version = "2.3";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "933bf7f3848e9e39ecab6a12faa59d5185471c887534abac13baea6fe8138cc2";
++    sha256 = "0ryrmsm72z3fzaanyblz49q40h9d3bbl4pspn2lvkkp9rcmsdm83";
+   };
+ 
+   checkInputs = [ coverage pytest pytestcov ];
