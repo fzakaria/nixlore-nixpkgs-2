@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corsmisc: init at 1.3.0
-Date: Mon, 18 Jan 2021 21:16:59 +0000
-Message-ID: <109827.c762473975@nixpkgs.nixlore.dev>
-In-Reply-To: <109827@nixpkgs.nixlore.dev>
-References: <109827@nixpkgs.nixlore.dev>
+Subject: Re: GTK apps in GNOME Shell under Wayland use primary keyboard layout for shortcuts instead of the active one
+Date: Mon, 18 Jan 2021 21:17:19 +0000
+Message-ID: <109826.c762474092@nixpkgs.nixlore.dev>
+In-Reply-To: <109826@nixpkgs.nixlore.dev>
+References: <109826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109827#issuecomment-762473975
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109826#issuecomment-762474092
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109827` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- corsmisc
+I have had this buggy behavior in other applications as well. VSCode, for example: https://github.com/Microsoft/vscode/issues/23991
