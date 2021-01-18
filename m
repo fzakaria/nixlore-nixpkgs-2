@@ -1,31 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redo-sh: 4.0.3 -> 4.0.4
-Date: Mon, 18 Jan 2021 15:40:22 +0000
-Message-ID: <109788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redo-sh: 4.0.3 -> 4.0.4
+Date: Mon, 18 Jan 2021 15:40:23 +0000
+Message-ID: <109788.patch.d629ba0fcc1a@nixpkgs.nixlore.dev>
+In-Reply-To: <109788@nixpkgs.nixlore.dev>
+References: <109788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109788/commits/d629ba0fcc1a32f1958e1aab9bfc7428d9374680
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109788
-base-commit: 6be7bfd79b38c1893989404b33cdbafbd841cb69
+ pkgs/development/tools/build-managers/redo-sh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/redo-sh/default.nix b/pkgs/development/tools/build-managers/redo-sh/default.nix
+index 315b74b820e5..71e5a54320a7 100644
+--- a/pkgs/development/tools/build-managers/redo-sh/default.nix
++++ b/pkgs/development/tools/build-managers/redo-sh/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper, coreutils }:
+ 
+ stdenv.mkDerivation {
+-  version = "4.0.3";
++  version = "4.0.4";
+   pname = "redo-sh";
+ 
+   src = fetchurl {
+     url = "http://news.dieweltistgarnichtso.net/bin/archives/redo-sh.tar.gz";
+-    sha256 = "1n84ld4fihqa7a6kn3f177dknz89qcvissfwz1m21bwdq950avia";
++    sha256 = "0d3hz3vy5qmjr9r4f8a5cx9hikpzs8h8f0fsl3dpbialf4wck24g";
+   };
+ 
+   buildInputs = [ makeWrapper ];
