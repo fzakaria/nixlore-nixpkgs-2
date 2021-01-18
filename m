@@ -1,15 +1,21 @@
-From: "nullscm" <nullscm@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] purple-gowhatsapp: init at 0.4.1
-Date: Mon, 18 Jan 2021 14:55:30 +0000
-Message-ID: <107109.c762300578@nixpkgs.nixlore.dev>
-In-Reply-To: <107109@nixpkgs.nixlore.dev>
-References: <107109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
+Date: Mon, 18 Jan 2021 17:00:26 +0000
+Message-ID: <107402.c762370441@nixpkgs.nixlore.dev>
+In-Reply-To: <107402@nixpkgs.nixlore.dev>
+References: <107402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107109#issuecomment-762300578
-X-GitHub-Login: nullscm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107402#issuecomment-762370441
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm just seeing an error that vldn-dev isn't a found maintainer.. or do i missunderstand?
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
