@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rWrapper: use symlinkJoin instead of runCommand
-Date: Mon, 18 Jan 2021 09:39:11 +0000
-Message-ID: <109717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rWrapper: use symlinkJoin instead of runCommand
+Date: Mon, 18 Jan 2021 09:39:12 +0000
+Message-ID: <109717.patch.ef156fb8eda8@nixpkgs.nixlore.dev>
+In-Reply-To: <109717@nixpkgs.nixlore.dev>
+References: <109717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109717/commits/ef156fb8eda84d192b7af389528edeae50e5ca8b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +20,54 @@ could not be found.
 
 the rWrapper was only bringing the R binary without its companion
 library: this fixes it.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109717
-base-commit: 2b014ef903e62145157f3f0a15bd311a40ce7ab6
+ pkgs/development/r-modules/wrapper.nix | 32 +++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/r-modules/wrapper.nix b/pkgs/development/r-modules/wrapper.nix
+index 76e819501a57..12704149666c 100644
+--- a/pkgs/development/r-modules/wrapper.nix
++++ b/pkgs/development/r-modules/wrapper.nix
+@@ -1,21 +1,31 @@
+-{ runCommand, R, makeWrapper, recommendedPackages, packages }:
+-
+-runCommand (R.name + "-wrapper") {
++{ symlinkJoin, R, makeWrapper, recommendedPackages, packages }:
++symlinkJoin {
++  name = R.name + "-wrapper";
+   preferLocalBuild = true;
+   allowSubstitutes = false;
+ 
+   buildInputs = [R] ++ recommendedPackages ++ packages;
++  paths = [ R ];
+ 
+   nativeBuildInputs = [makeWrapper];
+ 
++  postBuild = ''
++    cd ${R}/bin
++    for exe in *; do
++      rm "$out/bin/$exe"
++
++      makeWrapper "${R}/bin/$exe" "$out/bin/$exe" \
++        --prefix "R_LIBS_SITE" ":" "$R_LIBS_SITE"
++    done
++  '';
++
+   # Make the list of recommended R packages accessible to other packages such as rpy2
+   passthru = { inherit recommendedPackages; };
++
++    meta = R.meta // {
++      # To prevent builds on hydra
++      hydraPlatforms = [];
++      # prefer wrapper over the package
++      priority = (R.meta.priority or 0) - 1;
++    };
+ }
+-''
+-mkdir -p $out/bin
+-cd ${R}/bin
+-for exe in *; do
+-  makeWrapper ${R}/bin/$exe $out/bin/$exe \
+-    --prefix "R_LIBS_SITE" ":" "$R_LIBS_SITE"
+-done
+-''
