@@ -1,27 +1,29 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Mon, 18 Jan 2021 16:03:29 +0000
-Message-ID: <99330.rc559667018@nixpkgs.nixlore.dev>
-In-Reply-To: <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
-References: <99330@nixpkgs.nixlore.dev> <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libetpan: 1.9.3 -> 1.9.4
+Date: Mon, 18 Jan 2021 17:09:23 +0000
+Message-ID: <99332.rc559705089@nixpkgs.nixlore.dev>
+In-Reply-To: <99332.patch.a38b1c698b91@nixpkgs.nixlore.dev>
+References: <99332@nixpkgs.nixlore.dev> <99332.patch.a38b1c698b91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559667018
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99332#discussion_r559705089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
-> @@ -0,0 +1,99 @@
+> diff --git a/pkgs/development/libraries/libetpan/default.nix b/pkgs/development/libraries/libetpan/default.nix
+> @@ -1,31 +1,29 @@
 > [...]
-> +        --add-flags "-Dlog.level=ALL" \
-> +        --add-flags "-noverify" \
-> +        --add-flags "\$JAVA_OPTS" \
-> +        --add-flags "-jar $launcher" \
-> +        --add-flags "--add-modules=ALL-SYSTEM" \
-> +        --add-flags "--add-opens java.base/java.util=ALL-UNNAMED" \
-> +        --add-flags "--add-opens java.base/java.lang=ALL-UNNAMED" \
-> +        --add-flags "-configuration \"${runtimePath}/config\"" \
+> -  nativeBuildInputs = [ libtool autoconf automake ];
+> +  nativeBuildInputs = [ autoconf automake libtool pkg-config ];
+>  
+>    buildInputs = [ openssl ];
+>  
+>    configureScript = "./autogen.sh";
+>  
+>    meta = with stdenv.lib; {
 
-Since the logs are also written here, shouldn't be use a different directory per project? In case we have 2 instances of the LS running at the same time
+```suggestion
+  meta = with lib; {
+```
