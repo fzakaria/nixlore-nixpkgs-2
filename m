@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "meatcar" <meatcar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quick-stats: 2.1.4 -> 2.1.5
-Date: Mon, 18 Jan 2021 21:59:23 +0000
-Message-ID: <109831.merged.1611007163@nixpkgs.nixlore.dev>
-In-Reply-To: <109831@nixpkgs.nixlore.dev>
-References: <109831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.sqlite-utils: 3.2 -> 3.3
+Date: Mon, 18 Jan 2021 22:04:57 +0000
+Message-ID: <109830.c762489867@nixpkgs.nixlore.dev>
+In-Reply-To: <109830@nixpkgs.nixlore.dev>
+References: <109830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109831
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109830#issuecomment-762489867
+X-GitHub-Login: meatcar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 967b56c7d09400f81c22c0608680a88140f85785.
+Result of `nixpkgs-review pr 109830` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.sqlite-utils
+- sqlite-utils (python38Packages.sqlite-utils)
+- python39Packages.sqlite-utils
