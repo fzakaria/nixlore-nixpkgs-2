@@ -1,28 +1,22 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Mon, 18 Jan 2021 19:44:48 +0000
-Message-ID: <99330.rc559767672@nixpkgs.nixlore.dev>
-In-Reply-To: <99330.rc554311560@nixpkgs.nixlore.dev>
-References: <99330@nixpkgs.nixlore.dev> <99330.rc554311560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustlive: 2.5.4 -> unstable-dev-2020-08-03
+Date: Mon, 18 Jan 2021 20:20:54 +0000
+Message-ID: <99259.c762454129@nixpkgs.nixlore.dev>
+In-Reply-To: <99259@nixpkgs.nixlore.dev>
+References: <99259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r559767672
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99259#issuecomment-762454129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    # e.g. org.eclipse.equinox.launcher_1.5.800.v20200727-1323.jar
-> +    launcher="$(ls $out/share/java/plugins/org.eclipse.equinox.launcher_* | sort -V | tail -n1)"
-> +
-> +    # jdt-language-server needs to write to the config location, so we create a temp
-> +    # directory each time and copy the config_{linux,mac}/ folders there
-> +    runtime_dir=''${XDG_CACHE_HOME:-$HOME/.cache}/jdt-language-server
-> +
-> +    makeWrapper ${jdk}/bin/java $out/bin/jdt-language-server \
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Now I get it, thanks for clarifying it. I didn't know that the second argument wins. Is that always the case? Not sure if we can rely on that behavior, I didn't find anything about it in jdt.ls documentation.
-What about `JAVA_OPTS`? It also looks like that the second option has preference here, but it seems fragile, I think that relying on the order of the options is not a good idea.
+Result of `nixpkgs-review pr 99259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- faustlive
