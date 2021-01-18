@@ -1,19 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipmicfg: 1.30.0 -> 1.32.0
-Date: Mon, 18 Jan 2021 20:23:01 +0000
-Message-ID: <109817.r570760368@nixpkgs.nixlore.dev>
-In-Reply-To: <109817@nixpkgs.nixlore.dev>
-References: <109817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove kampka as maintainer
+Date: Mon, 18 Jan 2021 20:23:50 +0000
+Message-ID: <109813.merged.1611001430@nixpkgs.nixlore.dev>
+In-Reply-To: <109813@nixpkgs.nixlore.dev>
+References: <109813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109817#pullrequestreview-570760368
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Maybe add yourself to maintainers as well since I don't really need this package anymore.
-
-Reviewed-by: sorki <sorki@users.noreply.github.com>
+Merged into master as f0ec10a8299d825639f939efd632418e6e3f418f.
