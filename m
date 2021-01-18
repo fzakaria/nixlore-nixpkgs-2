@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tangram: init at 1.3.1
-Date: Mon, 18 Jan 2021 22:29:02 +0000
-Message-ID: <100912.rc559819758@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 22:30:25 +0000
+Message-ID: <100912.rc559820143@nixpkgs.nixlore.dev>
 In-Reply-To: <100912.rc559755151@nixpkgs.nixlore.dev>
 References: <100912@nixpkgs.nixlore.dev> <100912.rc559755151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100912#discussion_r559819758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100912#discussion_r559820143
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs =
 > +    [ gdk-pixbuf gjs glib gsettings-desktop-schemas gtk3 webkitgtk ];
 
-Not a 80 line length fan.
+Fair enough, is there a style guide somewhere?
