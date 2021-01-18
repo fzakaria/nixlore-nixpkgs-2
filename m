@@ -1,17 +1,20 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.6.2 -> 2.6.3
-Date: Mon, 18 Jan 2021 20:00:31 +0000
-Message-ID: <109800.c762446223@nixpkgs.nixlore.dev>
-In-Reply-To: <109800@nixpkgs.nixlore.dev>
-References: <109800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove kampka as maintainer
+Date: Mon, 18 Jan 2021 20:03:03 +0000
+Message-ID: <109813.c762447159@nixpkgs.nixlore.dev>
+In-Reply-To: <109813@nixpkgs.nixlore.dev>
+References: <109813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109800#issuecomment-762446223
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109813#issuecomment-762447159
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I fixed the issues detected
+> > In my observation, it has become increasingly difficult to become meaningful code review in a timely fashion.
+> 
+> You can write me a private message on IRC if you need a review/merge.
 
-Are these fixes necessary for the version to progress? If not, can you separate the commits?
+I appreciate the offer, but fishing / begging for review has been my default since I started contributing to NixOS and I honestly don't feel like ti anymore.
+I know you mean well, but I think we both know that that offer will not scale or really solve anything except _maybe_ short term.
