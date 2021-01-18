@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/89] Staging next
-Date: Mon, 18 Jan 2021 07:45:58 +0000
-Message-ID: <109007.merged.1610955958@nixpkgs.nixlore.dev>
-In-Reply-To: <109007@nixpkgs.nixlore.dev>
-References: <109007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: use meta.broken instead of throw when incompatible with kernel
+Date: Mon, 18 Jan 2021 07:57:24 +0000
+Message-ID: <109029.r570240280@nixpkgs.nixlore.dev>
+In-Reply-To: <109029@nixpkgs.nixlore.dev>
+References: <109029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109007
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109029#pullrequestreview-570240280
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7e5fea35effd4fa9adaf747b6ed543b04ae2682.
+Approved.
+
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>
