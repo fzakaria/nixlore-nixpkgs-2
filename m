@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.6.0 -> 0.6.1
-Date: Mon, 18 Jan 2021 19:50:07 +0000
-Message-ID: <109808.merged.1610999407@nixpkgs.nixlore.dev>
-In-Reply-To: <109808@nixpkgs.nixlore.dev>
-References: <109808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [doc] fix shell.nix
+Date: Mon, 18 Jan 2021 19:50:31 +0000
+Message-ID: <109816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109816
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c61c048826b2fe719f97c8be0ecf0712053d04e.
+###### Motivation for this change
+
+The [documentation](https://nixos.org/manual/nixpkgs/stable/#chap-contributing) mentions `nix-shell` usage.
+However, since #105986 the overridden `buildInputs` attribute does not exist the derivation, causing an error.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109816
+base-commit: 3ffc05e1dba2874cbb30b1ebc0e3dfe531e06249
