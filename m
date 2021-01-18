@@ -1,15 +1,27 @@
-From: "nickfraser" <nickfraser@users.noreply.github.com>
+From: "NomisIV" <NomisIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poly2tri-c: updated github repo source location to another mirror
-Date: Mon, 18 Jan 2021 19:17:56 +0000
-Message-ID: <109812.c762429736@nixpkgs.nixlore.dev>
-In-Reply-To: <109812@nixpkgs.nixlore.dev>
-References: <109812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gruvbox-dark-gtk: init at 1.0.1, gruvbox-dark-icons-gtk: init at 1.0.0
+Date: Mon, 18 Jan 2021 19:20:34 +0000
+Message-ID: <109585.rc559759055@nixpkgs.nixlore.dev>
+In-Reply-To: <109585.rc559753648@nixpkgs.nixlore.dev>
+References: <109585@nixpkgs.nixlore.dev> <109585.rc559753648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109812#issuecomment-762429736
-X-GitHub-Login: nickfraser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109585#discussion_r559759055
+X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the current release (20.09) too, so should be backported if it's accepted.
+> diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  dontDropIconThemeCache = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Gruvbox icons for GTK based desktop environments";
+> +    homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.unix;
+> +    manitainers = [ maintainers.nomisiv ];
+
+Oh, silly me 😂
