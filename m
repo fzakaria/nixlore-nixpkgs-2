@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gofer: init at 2.30b
-Date: Mon, 18 Jan 2021 11:11:19 +0000
-Message-ID: <100171.rc559489789@nixpkgs.nixlore.dev>
-In-Reply-To: <100171@nixpkgs.nixlore.dev>
-References: <100171@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 11:18:47 +0000
+Message-ID: <100171.rc559494297@nixpkgs.nixlore.dev>
+In-Reply-To: <100171.rc559489547@nixpkgs.nixlore.dev>
+References: <100171@nixpkgs.nixlore.dev> <100171.rc559489547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100171#discussion_r559489789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100171#discussion_r559494297
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9426,6 +9426,8 @@ in
->      inherit (darwin.apple_sdk.frameworks) Security;
->    };
->  
-> +  gofer = callPackage ../development/compilers/gofer {};
+> diff --git a/pkgs/development/compilers/gofer/default.nix b/pkgs/development/compilers/gofer/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  patchPhase = ''
+> +    substituteInPlace prelude.h --replace 'malloc.h' 'stdlib.h'
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/lib
+> +    # cp $src/standard.prelude $out/lib
 
-```suggestion
-  gofer = callPackage ../development/compilers/gofer { };
-```
+May be needed at run time, need to check.
