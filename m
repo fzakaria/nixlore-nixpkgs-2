@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msglint: init at 1.04
-Date: Mon, 18 Jan 2021 13:32:36 +0000
-Message-ID: <99319.c762253339@nixpkgs.nixlore.dev>
-In-Reply-To: <99319@nixpkgs.nixlore.dev>
-References: <99319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: Properly disable zfs by default
+Date: Mon, 18 Jan 2021 14:35:32 +0000
+Message-ID: <99386.c762288837@nixpkgs.nixlore.dev>
+In-Reply-To: <99386@nixpkgs.nixlore.dev>
+References: <99386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99319#issuecomment-762253339
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99386#issuecomment-762288837
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@apeyroux ping
+@GrahamcOfBorg test zfs
