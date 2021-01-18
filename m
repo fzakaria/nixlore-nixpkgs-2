@@ -1,29 +1,33 @@
-From: "berberman" <berberman@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fcitx5-mozc: init at 2.26.4220.102
-Date: Mon, 18 Jan 2021 13:42:17 +0000
-Message-ID: <109735.rc559574549@nixpkgs.nixlore.dev>
-In-Reply-To: <109735.rc559505208@nixpkgs.nixlore.dev>
-References: <109735@nixpkgs.nixlore.dev> <109735.rc559505208@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
+Date: Mon, 18 Jan 2021 13:42:31 +0000
+Message-ID: <109761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109735#discussion_r559574549
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  };
-> +  x-ken-all = fetchurl {
-> +    url =
-> +      "https://osdn.net/projects/ponsfoot-aur/storage/mozc/x-ken-all-${zipcode_rel}.zip";
-> +    sha256 = "ExS0Cg3rs0I9IOVbZHLt8UEfk8/LmY9oAHPVVlYuTPw=";
-> +  };
-> +  breakpad = fetchgit {
-> +    url = "https://chromium.googlesource.com/breakpad/breakpad";
+###### Motivation for this change
 
-I found it's pretty hard to package breakpad neatly. I'm not sure though, this package and its dependencies look secretly ship libraries. I'm not familiar with C infrastructure, and maybe I need some help :(
+Add the ability to use multiple configuration files with the nomad service.
 
-BTW, I don't think other packages would depend on this, so I don't have strong feelings about that.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109761
+base-commit: 1af6e3aeedce4e7c41738f847923daba186adeb9
