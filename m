@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-20.09 got force push?
-Date: Mon, 18 Jan 2021 10:00:33 +0000
-Message-ID: <109384.c762134193@nixpkgs.nixlore.dev>
-In-Reply-To: <109384@nixpkgs.nixlore.dev>
-References: <109384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvirt: 6.6.0 -> 6.8.0
+Date: Mon, 18 Jan 2021 10:06:48 +0000
+Message-ID: <109332.c762138057@nixpkgs.nixlore.dev>
+In-Reply-To: <109332@nixpkgs.nixlore.dev>
+References: <109332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109384#issuecomment-762134193
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109332#issuecomment-762138057
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Wouldn't that also prevent the channel mirroring script from pushing?
+Hey @pmeiyu thanks for the heads up it caused an issue. I've reverted that bit over here: #109722
+
+Can you check if that PR fixes the networking issue you're running into so we can make sure that it's due to that change, and not some other change in libvirt 6.8.0?
