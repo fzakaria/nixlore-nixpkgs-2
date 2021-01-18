@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vk-messenger:_5.0.1_=E2=86=92_5.2.3,_enable_on_?= =?utf-8?q?darwin?=
-Date: Mon, 18 Jan 2021 17:54:11 +0000
-Message-ID: <102927.c762395310@nixpkgs.nixlore.dev>
-In-Reply-To: <102927@nixpkgs.nixlore.dev>
-References: <102927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.empyrical: init at 0.5.5
+Date: Mon, 18 Jan 2021 19:00:23 +0000
+Message-ID: <102721.rc559751802@nixpkgs.nixlore.dev>
+In-Reply-To: <102721.patch.b3576b20321c@nixpkgs.nixlore.dev>
+References: <102721@nixpkgs.nixlore.dev> <102721.patch.b3576b20321c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102927#issuecomment-762395310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102721#discussion_r559751802
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir please resolve the merge conflict.
+> diff --git a/pkgs/development/python-modules/empyrical/default.nix b/pkgs/development/python-modules/empyrical/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  propagatedBuildInputs = [ numpy pandas scipy pandas-datareader ];
+> +
+> +  checkInputs = [ parameterized ];
+> +  checkPhase = ''
+> +    ${python.interpreter} runtests.py
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+
+```suggestion
+  meta = with lib; {
+```
