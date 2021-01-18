@@ -1,34 +1,35 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thrift: fix for pkgsStatic
-Date: Mon, 18 Jan 2021 14:16:31 +0000
-Message-ID: <109769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thrift: fix for pkgsStatic
+Date: Mon, 18 Jan 2021 14:16:32 +0000
+Message-ID: <109769.patch.38d4c0b2935b@nixpkgs.nixlore.dev>
+In-Reply-To: <109769@nixpkgs.nixlore.dev>
+References: <109769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109769/commits/38d4c0b2935b20e9ac08c64406f7fb5e8e2a6b51
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pkgsStatic.flex` crashed so I moved `flex` and `bison` to `nativeBuildInputs`, where it should have been in the first place.
-Also, building a static lib for python doesn't make a lot of sense, so it is disabled now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109769
-base-commit: 5f9ed9811f32a840c18b53dc185b57acda62e34f
+ pkgs/development/libraries/thrift/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/thrift/default.nix b/pkgs/development/libraries/thrift/default.nix
+index f5c8f64633bb..6abddbbdbe50 100644
+--- a/pkgs/development/libraries/thrift/default.nix
++++ b/pkgs/development/libraries/thrift/default.nix
+@@ -25,9 +25,9 @@ stdenv.mkDerivation rec {
+   # pythonFull.buildEnv.override { extraLibs = [ thrift ]; }
+   pythonPath = [];
+ 
+-  nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ boost zlib libevent openssl python bison flex ]
+-    ++ stdenv.lib.optional (!static) twisted;
++  nativeBuildInputs = [ cmake pkgconfig bison flex ];
++  buildInputs = [ boost zlib libevent openssl ]
++    ++ stdenv.lib.optionals (!static) [ python twisted ];
+ 
+   preConfigure = "export PY_PREFIX=$out";
+ 
