@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 20.0.4 -> 20.0.5
-Date: Mon, 18 Jan 2021 10:54:34 +0000
-Message-ID: <109712.c762168064@nixpkgs.nixlore.dev>
-In-Reply-To: <109712@nixpkgs.nixlore.dev>
-References: <109712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsweeper: 0.10.2 -> 0.11.1
+Date: Mon, 18 Jan 2021 10:56:14 +0000
+Message-ID: <109728.merged.1610967374@nixpkgs.nixlore.dev>
+In-Reply-To: <109728@nixpkgs.nixlore.dev>
+References: <109728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109712#issuecomment-762168064
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will test-deploy it to my instance and merge/backport after that.
+Merged into master as b11e860030493f98276cc718e812b30a2bcd4558.
