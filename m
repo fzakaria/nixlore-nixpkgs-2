@@ -1,27 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msldap: 0.3.22 -> 0.3.24
-Date: Mon, 18 Jan 2021 07:45:50 +0000
-Message-ID: <109710.c762053076@nixpkgs.nixlore.dev>
-In-Reply-To: <109710@nixpkgs.nixlore.dev>
-References: <109710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 20.0.4 -> 20.0.5
+Date: Mon, 18 Jan 2021 08:21:35 +0000
+Message-ID: <109712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109710#issuecomment-762053076
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109712
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Signed-off-by: Robbert Gurdeep Singh <git@beardhatcode.be>
 
-  9 packages built:
+###### Motivation for this change
 
-- python37Packages.lsassy
-- python37Packages.msldap
-- python37Packages.pypykatz
-- python38Packages.lsassy
-- python38Packages.msldap
-- python38Packages.pypykatz
-- python39Packages.lsassy
-- python39Packages.msldap
-- python39Packages.pypykatz
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109712
+base-commit: b7e5fea35effd4fa9adaf747b6ed543b04ae2682
