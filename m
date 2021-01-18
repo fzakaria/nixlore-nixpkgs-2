@@ -1,28 +1,19 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gruvbox-dark-gtk: init at 1.0.1, gruvbox-dark-icons-gtk: init at 1.0.0
-Date: Mon, 18 Jan 2021 18:53:44 +0000
-Message-ID: <109585.rc559749291@nixpkgs.nixlore.dev>
-In-Reply-To: <109585.rc559101482@nixpkgs.nixlore.dev>
-References: <109585@nixpkgs.nixlore.dev> <109585.rc559101482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hug: disable broken marshmallow tests
+Date: Mon, 18 Jan 2021 18:56:58 +0000
+Message-ID: <109615.c762421296@nixpkgs.nixlore.dev>
+In-Reply-To: <109615@nixpkgs.nixlore.dev>
+References: <109615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109585#discussion_r559749291
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109615#issuecomment-762421296
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  '';
-> +
-> +  dontDropIconThemeCache = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Gruvbox icons for GTK based desktop environments";
-> +    homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
-> +    license = licenses.gpl3;
+> Next time please do not add fixup commits because github does not fixup them correctly.
 
-gpl3Only, I think? Is licenses.gpl3 is deprecated, or is licenses.gpl3Olny simply preferred?
-Link: https://github.com/jmattheis/gruvbox-dark-gtk/blob/master/LICENSE
+Apologies for that. I added the `fixup!` prefix more to give an indication that I will rebase before the PR gets merged. I wasn't sure if the commit was good or not so I wanted to keep it separate (so it can be easily reviewed in isolation).
+
+I will from now on force-push all follow-up PR changes into a single commit (squashed) unless told otherwise.
