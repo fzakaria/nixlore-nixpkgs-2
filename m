@@ -1,27 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Mon, 18 Jan 2021 18:16:23 +0000
-Message-ID: <109561.rc559734884@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.rc559554228@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.rc559554228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: 7.2 -> 8.0
+Date: Mon, 18 Jan 2021 18:19:50 +0000
+Message-ID: <109791.merged.1610993990@nixpkgs.nixlore.dev>
+In-Reply-To: <109791@nixpkgs.nixlore.dev>
+References: <109791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r559734884
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109791
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +        Type = "oneshot";
-> +        DynamicUser = true;
-> +        StateDirectory = cfg.stateDir;
-> +        WorkingDirectory = workingDir;
-> +        RemainAfterExit = true;
-> +      };
-> +      script = lib.strings.concatStringsSep " " [
-> +        "generate-keys"
-
-Yes, that's a good point. I'll look into using ACME.
+Merged into master as fdef413dcd78d25dcac70ed3ab88feecbfd298e9.
