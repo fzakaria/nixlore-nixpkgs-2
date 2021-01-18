@@ -1,20 +1,24 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove kampka as maintainer
-Date: Mon, 18 Jan 2021 20:03:03 +0000
-Message-ID: <109813.c762447159@nixpkgs.nixlore.dev>
-In-Reply-To: <109813@nixpkgs.nixlore.dev>
-References: <109813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.waqiasync: init at 1.0.0
+Date: Mon, 18 Jan 2021 20:13:01 +0000
+Message-ID: <109814.c762451009@nixpkgs.nixlore.dev>
+In-Reply-To: <109814@nixpkgs.nixlore.dev>
+References: <109814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109813#issuecomment-762447159
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109814#issuecomment-762451009
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > In my observation, it has become increasingly difficult to become meaningful code review in a timely fashion.
-> 
-> You can write me a private message on IRC if you need a review/merge.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I appreciate the offer, but fishing / begging for review has been my default since I started contributing to NixOS and I honestly don't feel like ti anymore.
-I know you mean well, but I think we both know that that offer will not scale or really solve anything except _maybe_ short term.
+Result of `nixpkgs-review pr 109814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.waqiasync
+- python38Packages.waqiasync
+- python39Packages.waqiasync
