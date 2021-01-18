@@ -1,42 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-chromecast: 0.2.6 -> 0.2.7
-Date: Mon, 18 Jan 2021 22:28:40 +0000
-Message-ID: <109840.patch.1cebb00fa86c@nixpkgs.nixlore.dev>
-In-Reply-To: <109840@nixpkgs.nixlore.dev>
-References: <109840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: use jdk11
+Date: Mon, 18 Jan 2021 22:28:44 +0000
+Message-ID: <109832.r570805571@nixpkgs.nixlore.dev>
+In-Reply-To: <109832@nixpkgs.nixlore.dev>
+References: <109832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109840/commits/1cebb00fa86c0144afef470c8a6cdb7b37807520
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109832#pullrequestreview-570805571
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/go-chromecast/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/go-chromecast/default.nix b/pkgs/applications/video/go-chromecast/default.nix
-index 8dd10fff89a4..782f00161068 100644
---- a/pkgs/applications/video/go-chromecast/default.nix
-+++ b/pkgs/applications/video/go-chromecast/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-chromecast";
--  version = "0.2.6";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "vishen";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0frvj1van1qn7hi96m0l7pzm4jf0v49xl4r4fi2lh1yqzgsgzy9f";
-+    sha256 = "sha256-OCykgy49RZL2aAE0OeHxj8zkFnr32sIYjtoFMwESqLg=";
-   };
- 
--  vendorSha256 = "0vgbmgk07kqmhhmcssy1ibr2hzk07hf32kkdyj2b9jqj9sb49p49";
-+  vendorSha256 = "sha256-idxElk4Sy7SE9G1OMRw8YH4o8orBa80qhBXPA+ar620=";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version} -X main.commit=${src.rev} -X main.date=unknown" ];
- 
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
