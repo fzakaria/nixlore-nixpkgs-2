@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aiowinreg: 0.0.3 -> 0.0.4
-Date: Mon, 18 Jan 2021 01:19:30 +0000
-Message-ID: <109678.patch.39234a9c6798@nixpkgs.nixlore.dev>
-In-Reply-To: <109678@nixpkgs.nixlore.dev>
-References: <109678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beets.plugins.{alternative,copyartifacts}: fix evaluation
+Date: Mon, 18 Jan 2021 01:23:34 +0000
+Message-ID: <109679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109678/commits/39234a9c6798ef3296af0e3d11cf48f19f0c55b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109679
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiowinreg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aiowinreg/default.nix b/pkgs/development/python-modules/aiowinreg/default.nix
-index c6375b21efe7..3b02916d229f 100644
---- a/pkgs/development/python-modules/aiowinreg/default.nix
-+++ b/pkgs/development/python-modules/aiowinreg/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "aiowinreg";
--  version = "0.0.3";
-+  version = "0.0.4";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0gxhx9m45yyr1rmgs7f1jchkgxk2zipk9g3s5ix90d267in8hsn9";
-+    sha256 = "956278a90ef6958f9e2392891b2a305273f695b15b14489cd2097197d6cbe155";
-   };
- 
-   # Project doesn't have tests
+Commit 8c5d37129fc5097d9fb52e95fb07de75392d1c3c apparently did not confirm that all its alterations resulted in evaluatable expressions, meaning that these files became unevaluatable:
+
+    error: undefined variable 'lib' at
+    /var/nixup/nixpkgs/pkgs/tools/audio/beets/plugins/alternatives.nix:22:21
+
+The fix is simply to make sure the required value is available as a function argument.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109679
+base-commit: 3fc28a93b0091a7ec1b6f6e5110a6cfa92d6dd0a
