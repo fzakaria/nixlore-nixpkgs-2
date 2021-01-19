@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
-Date: Tue, 19 Jan 2021 18:55:26 +0000
-Message-ID: <108938.c763051763@nixpkgs.nixlore.dev>
-In-Reply-To: <108938@nixpkgs.nixlore.dev>
-References: <108938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.12 -> 6.0.25
+Date: Tue, 19 Jan 2021 20:00:48 +0000
+Message-ID: <108878.c763093494@nixpkgs.nixlore.dev>
+In-Reply-To: <108878@nixpkgs.nixlore.dev>
+References: <108878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-763051763
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108878#issuecomment-763093494
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @peti!
+> I searched for that typo literally 5 minutes. Please fix the commit, too.
+
+Not kidding but I took me a while to see it as well.
