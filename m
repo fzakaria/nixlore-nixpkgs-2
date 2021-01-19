@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-language-server: do not propagate flake8
-Date: Mon, 18 Jan 2021 23:31:25 +0000
-Message-ID: <109501.c762513113@nixpkgs.nixlore.dev>
-In-Reply-To: <109501@nixpkgs.nixlore.dev>
-References: <109501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/tools: stdenv.lib -> lib
+Date: Tue, 19 Jan 2021 05:09:56 +0000
+Message-ID: <109434.c762605018@nixpkgs.nixlore.dev>
+In-Reply-To: <109434@nixpkgs.nixlore.dev>
+References: <109434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109501#issuecomment-762513113
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109434#issuecomment-762605018
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grwlf can you do me a favor and add flake8 to spyder to fix the regression?
+@mdorman plugins are not covered by ofborg's evaluation, so the error was not caught.
