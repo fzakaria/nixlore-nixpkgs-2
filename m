@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] python3Packages.virtualenv: 20.2.1 -> 20.3.1
-Date: Tue, 19 Jan 2021 09:51:47 +0000
-Message-ID: <109930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.virtualenv: 20.2.1 -> 20.3.1
+Date: Tue, 19 Jan 2021 09:51:48 +0000
+Message-ID: <109930.patch.dbc6a7d83dc3@nixpkgs.nixlore.dev>
+In-Reply-To: <109930@nixpkgs.nixlore.dev>
+References: <109930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109930/commits/dbc6a7d83dc3148e2c295e770439edc1334d1350
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 20.3.1
-
-Change log: https://virtualenv.pypa.io/en/latest/changelog.html#bugfixes-20-3-1
-
-This PR also enables the tests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109930
-base-commit: 1dc1d962fc8635466945e9348c3fccd700bd2362
+ pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index 233101728f85..215cc853101c 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -17,11 +17,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "virtualenv";
+-  version = "20.2.1";
++  version = "20.3.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e0aac7525e880a429764cefd3aaaff54afb5d9f25c82627563603f5d7de5a6e5";
++    sha256 = "sha256-DBEaIjaxkUIrN/6MKLjIKM7TmqtL9WJ/pcMxrv+1cNk=";
+   };
+ 
+   nativeBuildInputs = [
