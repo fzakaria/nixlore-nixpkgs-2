@@ -1,27 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
-Date: Tue, 19 Jan 2021 13:14:43 +0000
-Message-ID: <109711.rc560166803@nixpkgs.nixlore.dev>
-In-Reply-To: <109711.rc559904302@nixpkgs.nixlore.dev>
-References: <109711@nixpkgs.nixlore.dev> <109711.rc559904302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] melpaPackages.telega: Fix build
+Date: Tue, 19 Jan 2021 13:15:32 +0000
+Message-ID: <109630.merged.1611062132@nixpkgs.nixlore.dev>
+In-Reply-To: <109630@nixpkgs.nixlore.dev>
+References: <109630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r560166803
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109630
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/bookstack/default.nix b/pkgs/servers/web-apps/bookstack/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +let
-> +  package = (import ./composition.nix {
-> +    inherit pkgs system;
-> +    noDev = true; # Disable development dependencies
-> +  }).overrideAttrs (attrs : {
-> +    installPhase = attrs.installPhase + ''
-> +      rm -R $out/storage $out/public/uploads
-
-[This issue on laravel/framework](https://github.com/laravel/framework/issues/12526) and [this one at invoiceninja](https://github.com/invoiceninja/invoiceninja/issues/1830) are about laravel having issues with symlinks...
+Merged into master as 34095f8d9670c592ce5433d518aa32b76e4a9244.
