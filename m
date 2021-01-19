@@ -1,54 +1,60 @@
-From: "nxg" <nxg@users.noreply.github.com>
+From: "12Boti" <12Boti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs.pwsafe fails to build (but possibly merely a dependency problem)
-Date: Tue, 19 Jan 2021 12:27:23 +0000
-Message-ID: <109957@nixpkgs.nixlore.dev>
+Subject: Re: Mindustry fails to start
+Date: Tue, 19 Jan 2021 12:34:33 +0000
+Message-ID: <109798.c762813452@nixpkgs.nixlore.dev>
+In-Reply-To: <109798@nixpkgs.nixlore.dev>
+References: <109798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109957
-X-GitHub-Login: nxg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109798#issuecomment-762813452
+X-GitHub-Login: 12Boti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+For me, after
+```nix-shell --pure -p mindustry glew -I nixpkgs=channel:nixos-unstable```
+and running mindustry, it prints:
+```
+[nix-shell:~]$ mindustry
+sh: xdg-mime: command not found
+[I] Initialized Discord rich presence.
+No protocol specified
+arc.backend.sdl.SDLError: No available video device
+	at arc.backend.sdl.SdlApplication.check(SdlApplication.java:180)
+	at arc.backend.sdl.SdlApplication.init(SdlApplication.java:71)
+	at arc.backend.sdl.SdlApplication.<init>(SdlApplication.java:28)
+	at mindustry.desktop.DesktopLauncher.main(DesktopLauncher.java:36)
+[E] Failed to save local crash report.: java.lang.NullPointerException: Cannot invoke "mindustry.mod.Mods.list()" because "mindustry.Vars.mods" is null
+	at mindustry.net.CrashSender.createReport(CrashSender.java:29)
+	at mindustry.net.CrashSender.send(CrashSender.java:87)
+	at mindustry.desktop.DesktopLauncher.handleCrash(DesktopLauncher.java:187)
+	at mindustry.desktop.DesktopLauncher.main(DesktopLauncher.java:45)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls): when I search the pulls for `pwsafe`, I see [pull 73145](https://github.com/NixOS/nixpkgs/pull/73145).  It's not obvious to me why this is relevant, but see below
-
-###### Project name
-`nix search` name: nixpkgs.pwsafe
-
-current version: 3.53.0
-desired version:
-
-###### Notify maintainers
-
-maintainers: @c0bw3b @pjones
-
-This fails to build for me, crashing out on the build of `wxwidgets` (which is presumably where the link to pull 73145 comes from).  Given this is apparently a failure in a dependency, it may be that `pwsafe` will automatically start building again once this is resolved.  If that's so, then this report is redundant; in which case, apologies.  But I'll add it nonetheless in case the fix is not that automatic (I'm a bit vague about how fixes propagate around the wonderful wonderland of Nix).
-
-    clang++ -mmacosx-version-min=10.7 -c -o htmldll_helpdata.o  -D__WXOSX_COCOA__      -DWXBUILDING      -I./src/regex  -DWXUSINGDLL -DWXMAKINGDLL_HTML -dynamic -fPIC -DPIC -Wall -Wundef -Wunused-parameter -Wno-ctor-dtor-privacy -Woverloaded-virtual -Wno-deprecated-declarations -D_FILE_OFFSET_BITS=64 -I/private/tmp/nix-build-wxwidgets-3.0.4.drv-0/source/lib/wx/include/osx_cocoa-unicode-3.0 -I./include -D__ASSERT_MACROS_DEFINE_VERSIONS_WITHOUT_UNDERSCORES=1 -O2 -fno-strict-aliasing -fno-common -fvisibility=hidden -fvisibility-inlines-hidden ./src/html/helpdata.cpp
-    ./src/osx/cocoa/mediactrl.mm:470:9: fatal error: 'AVFoundation/AVFoundation.h' file not found
-    #import <AVFoundation/AVFoundation.h>
-            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    1 error generated.
-    make: *** [Makefile:39594: mediadll_osx_cocoa_mediactrl.o] Error 1
-    make: *** Waiting for unfinished jobs....
-    builder for '/nix/store/wm81bmbkzk2ziyk5v3spdz4647n1v5vn-wxwidgets-3.0.4.drv' failed with exit code 2
-    cannot build derivation '/nix/store/y5b7m6vlp8l5046sf7g41bz88w2dv9gn-pwsafe-3.53.0.drv': 1 dependencies couldn't be built
-    error: build of '/nix/store/y5b7m6vlp8l5046sf7g41bz88w2dv9gn-pwsafe-3.53.0.drv' failed
-
-This is with the unstable channel fully updated:
-
-    $ nix-env -qa --drv-path --out-path pwsafe
-    pwsafe-3.53.0  /nix/store/y5b7m6vlp8l5046sf7g41bz88w2dv9gn-pwsafe-3.53.0.drv  /nix/store/lvikq70mprd98ny90glpsh04llzs77nz-pwsafe-3.53.0
-
-Platform: macOS 10.15.7 (Catalina).
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109957
+[I] Sending crash report.
+java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:660)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:597)
+	at java.base/java.net.Socket.connect(Socket.java:648)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:177)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:474)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:569)
+	at java.base/sun.net.www.http.HttpClient.<init>(HttpClient.java:242)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:341)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:362)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getNewHttpClient(HttpURLConnection.java:1261)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1194)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1082)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1016)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getOutputStream0(HttpURLConnection.java:1375)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getOutputStream(HttpURLConnection.java:1350)
+	at arc.util.NetJavaImpl.lambda$http$0(NetJavaImpl.java:67)
+	at arc.util.async.AsyncExecutor.lambda$submit$2(AsyncExecutor.java:31)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:630)
+	at java.base/java.lang.Thread.run(Thread.java:832)
+```
+Even sending the crash report fails (my internet works fine).
