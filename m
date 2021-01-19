@@ -1,27 +1,17 @@
-From: "ewok-old" <ewok-old@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carps-cups: init at unstable-2018-03-05
-Date: Tue, 19 Jan 2021 15:00:52 +0000
-Message-ID: <107313.rc560240950@nixpkgs.nixlore.dev>
-In-Reply-To: <107313.rc560165595@nixpkgs.nixlore.dev>
-References: <107313@nixpkgs.nixlore.dev> <107313.rc560165595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
+Date: Tue, 19 Jan 2021 15:17:34 +0000
+Message-ID: <107440.c762909295@nixpkgs.nixlore.dev>
+In-Reply-To: <107440@nixpkgs.nixlore.dev>
+References: <107440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107313#discussion_r560240950
-X-GitHub-Login: ewok-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#issuecomment-762909295
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/carps-cups/default.nix b/pkgs/misc/cups/drivers/carps-cups/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  '';
-> +
-> +  buildInputs = [ cups ];
-> +
-> +  meta = with lib; {
-> +    description = "CUPS Linux drivers for Canon printers";
-> +    homepage = "http://www.canon.com/";
-> +    license = licenses.gpl3;
+Again, I apologize for the delay here.
 
-gpl3Plus. Updated, thank you!
+I guess my only question / concern is that in your example in the original ticket, you are giving `mixSha256` as all zeros. Is that actually allowed, or was that just a mistake in the example?
