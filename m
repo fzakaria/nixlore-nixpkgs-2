@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.apache-airflow: 1.10.5 -> 1.10.14
-Date: Tue, 19 Jan 2021 19:23:03 +0000
-Message-ID: <106696.c763072980@nixpkgs.nixlore.dev>
-In-Reply-To: <106696@nixpkgs.nixlore.dev>
-References: <106696@nixpkgs.nixlore.dev>
+Subject: Re: Align JDK packages
+Date: Tue, 19 Jan 2021 23:53:46 +0000
+Message-ID: <106716.c763219264@nixpkgs.nixlore.dev>
+In-Reply-To: <106716@nixpkgs.nixlore.dev>
+References: <106716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106696#issuecomment-763072980
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106716#issuecomment-763219264
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple @costrouc @ingenieroariel Can anyone of you review this? It's a big change and it worries me that it seems to bitrot already, while there a security issue with the whole thing.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-shell-environment-to-debug-a-build-of-an-r-package/11010/3
