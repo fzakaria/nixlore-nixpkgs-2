@@ -1,17 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.url-normalize: init at 1.4.3
-Date: Tue, 19 Jan 2021 19:10:30 +0000
-Message-ID: <109994.r571563841@nixpkgs.nixlore.dev>
-In-Reply-To: <109994@nixpkgs.nixlore.dev>
-References: <109994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
+Date: Tue, 19 Jan 2021 19:10:55 +0000
+Message-ID: <109996.rc560418978@nixpkgs.nixlore.dev>
+In-Reply-To: <109996.patch.fb7a68de6680@nixpkgs.nixlore.dev>
+References: <109996@nixpkgs.nixlore.dev> <109996.patch.fb7a68de6680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109994#pullrequestreview-571563841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996#discussion_r560418978
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin
+```
+
+stdenv.lib is deprecated.
