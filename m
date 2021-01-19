@@ -1,21 +1,43 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bingrep: 0.8.2 -> 0.8.4
-Date: Tue, 19 Jan 2021 11:11:27 +0000
-Message-ID: <109909.c762774070@nixpkgs.nixlore.dev>
-In-Reply-To: <109909@nixpkgs.nixlore.dev>
-References: <109909@nixpkgs.nixlore.dev>
+Subject: Re: Mindustry fails to start
+Date: Tue, 19 Jan 2021 11:13:36 +0000
+Message-ID: <109798.c762775199@nixpkgs.nixlore.dev>
+In-Reply-To: <109798@nixpkgs.nixlore.dev>
+References: <109798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109909#issuecomment-762774070
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109798#issuecomment-762775199
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm that it builds, but I cannot inspect files anymore, everything fails with this error:
+```
+# doesn't work
+nix-shell --pure -p mindustry -I nixpkgs=channel:nixos-unstable
+
+# works
+nix-shell --pure -p mindustry glew -I nixpkgs=channel:nixos-unstable
+
+# now this works as well
+nix-shell --pure -p mindustry -I nixpkgs=channel:nixos-unstable
+
+# attempt to clean up all state:
+rm -rf /tmp/arc
+rm -rf *.so # in case libsd-arc64.so was stored in the working directory
+
+# try again; but how does it still work?!
+nix-shell --pure -p mindustry -I nixpkgs=channel:nixos-unstable
+```
+
+Also this is not right:
 
 ```
-Malformed entity: Section 103 size (4211104) + addr (456) is out of bounds. Overflowed: false
-```
+[pbb@regolith:~]$ patchelf --print-rpath /tmp/arc/61af5066/libsdl-arc64.so | tr ":" "\n"
+/nix/store/lszjxgkxx0j74k2w8s5knma8q5s22gk4-mindustry-122.1/lib64
+/nix/store/lszjxgkxx0j74k2w8s5knma8q5s22gk4-mindustry-122.1/lib
+/nix/store/vbr3p4y2azrgwq2s7h2hbip8x06w50z5-glibc-2.32-24/lib
+/nix/store/xsqxamd86mh21dk0b775acaqgdijgf6p-gcc-10.2.0-lib/lib
 
-Maybe it is fixed with the newer version 0.8.5, I will test it later.
+[pbb@regolith:~]$
+```
