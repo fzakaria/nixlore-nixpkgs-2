@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Tue, 19 Jan 2021 19:11:53 +0000
-Message-ID: <95797.rc560419556@nixpkgs.nixlore.dev>
-In-Reply-To: <95797.patch.983f28360067@nixpkgs.nixlore.dev>
-References: <95797@nixpkgs.nixlore.dev> <95797.patch.983f28360067@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 20:47:36 +0000
+Message-ID: <95797.rc560485293@nixpkgs.nixlore.dev>
+In-Reply-To: <95797.rc560419556@nixpkgs.nixlore.dev>
+References: <95797@nixpkgs.nixlore.dev> <95797.rc560419556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r560419556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r560485293
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Also build the hvl2wav tool
 > +  postBuild = ''
 
-Can't we add that to makeFlags?
+Nope, make doesn't support multiple `-C` flags like that. Unless we can do multiple make invocations within a single makeFlags
