@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TimPut" <TimPut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] itch: init at version v1.24.0
-Date: Tue, 19 Jan 2021 20:37:24 +0000
-Message-ID: <110012.rc560479755@nixpkgs.nixlore.dev>
-In-Reply-To: <110012.patch.49b4917e6b28@nixpkgs.nixlore.dev>
-References: <110012@nixpkgs.nixlore.dev> <110012.patch.49b4917e6b28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kstars: 3.5.0 -> 3.5.1
+Date: Tue, 19 Jan 2021 20:39:42 +0000
+Message-ID: <110002.r571640506@nixpkgs.nixlore.dev>
+In-Reply-To: <110002@nixpkgs.nixlore.dev>
+References: <110002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110012#discussion_r560479755
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110002#pullrequestreview-571640506
+X-GitHub-Login: TimPut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  #   comment = meta.description;
-> +  #   categories = "Games;Game-client";
-> +  #   extraEntries = ''
-> +  #     StartupWMClass=element
-> +  #   '';
-> +  # };
-> +
-> +  meta = with stdenv.lib; {
-
-```suggestion
-  meta = with lib; {
-```
+All good: builds for me and binaries do what I expect them to.
