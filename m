@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gitsigns-nvim: init at 2021-19-01
-Date: Tue, 19 Jan 2021 18:19:24 +0000
-Message-ID: <109991.c763029966@nixpkgs.nixlore.dev>
-In-Reply-To: <109991@nixpkgs.nixlore.dev>
-References: <109991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadd-notification-center: 1.7.2 -> 1.7.3
+Date: Tue, 19 Jan 2021 18:20:07 +0000
+Message-ID: <109901.rc560388148@nixpkgs.nixlore.dev>
+In-Reply-To: <109901.patch.90872de6c4f0@nixpkgs.nixlore.dev>
+References: <109901@nixpkgs.nixlore.dev> <109901.patch.90872de6c4f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109991#issuecomment-763029966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109901#discussion_r560388148
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/misc/deadd-notification-center/default.nix b/pkgs/applications/misc/deadd-notification-center/default.nix
+> @@ -1,44 +1,49 @@
+> [...]
+> -  inherit version;
+>    pname = "deadd-notification-center";
+> -
+> -  src = fetchurl {
+> -    url = "https://github.com/phuhl/linux_notification_center/releases/download/${version}/${pname}";
+> -    sha256 = "13f15slkjiw2n5dnqj13dprhqm3nf1k11jqaqda379yhgygyp9zm";
+> +  version = "1.7.3";
+> +in
 
-Result of `nixpkgs-review pr 109991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- spacevim
-- vimPlugins.gitsigns-nvim
+Can you remove this let in? It is not really required here.
