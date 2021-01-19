@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coq: 8.13+beta1 -> 8.13.0
-Date: Tue, 19 Jan 2021 12:46:22 +0000
-Message-ID: <109479.c762818850@nixpkgs.nixlore.dev>
-In-Reply-To: <109479@nixpkgs.nixlore.dev>
-References: <109479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
+Date: Tue, 19 Jan 2021 13:39:58 +0000
+Message-ID: <109477.c762845156@nixpkgs.nixlore.dev>
+In-Reply-To: <109477@nixpkgs.nixlore.dev>
+References: <109477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109479#issuecomment-762818850
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#issuecomment-762845156
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm totally confused, I downloaded both the zip and the tar.gz, extracted both `diff` does not show a single difference...
+@GRBurst Can we also have your review here?
