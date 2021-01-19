@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
-Date: Tue, 19 Jan 2021 20:18:47 +0000
-Message-ID: <109996.rc560466189@nixpkgs.nixlore.dev>
-In-Reply-To: <109996.rc560418978@nixpkgs.nixlore.dev>
-References: <109996@nixpkgs.nixlore.dev> <109996.rc560418978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse-rest-password-provider: init at unstable-2020-08-02, matrix-synapse-ldap3, matrix-synapse-pam: Add metadata
+Date: Tue, 19 Jan 2021 20:20:43 +0000
+Message-ID: <110004.rc560467231@nixpkgs.nixlore.dev>
+In-Reply-To: <110004.rc560438886@nixpkgs.nixlore.dev>
+References: <110004@nixpkgs.nixlore.dev> <110004.rc560438886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996#discussion_r560466189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110004#discussion_r560467231
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin
+> diff --git a/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix b/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix
+> @@ -0,0 +1,13 @@
+> [...]
+> +  version = "unstable-2020-08-02";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ma1uta";
+> +    repo = pname;
+> +    rev = "c782c84aeab1872e73b6c29aadb99d3852e26bbd";
+> +    sha256 = "0v9900d6919yq05s08ihrc8jclpaixfm8mwi60vhxalmddgwlhjy";
+> +  };
 
-https://github.com/NixOS/nixpkgs/commit/c06b2b3d671da4847f950e7e9041920b40eca0bf
-
-You could have searched that yourself.
+As far as I know this is a package so it requires a meta section.
