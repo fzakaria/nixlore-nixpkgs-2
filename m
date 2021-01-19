@@ -1,38 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ashkan-leo" <ashkan-leo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-io: 0.7.0 -> 0.7.1
-Date: Tue, 19 Jan 2021 06:13:42 +0000
-Message-ID: <109902.patch.e5ad3c2b4e68@nixpkgs.nixlore.dev>
-In-Reply-To: <109902@nixpkgs.nixlore.dev>
-References: <109902@nixpkgs.nixlore.dev>
+Subject: gperftools: can't be installed in mac OS (blocking mongodb)
+Date: Tue, 19 Jan 2021 06:22:03 +0000
+Message-ID: <109903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109902/commits/e5ad3c2b4e682f13046c7dcac896b2a44a248e6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109903
+X-GitHub-Login: ashkan-leo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
+I can't install mongodb in mac OS. I get the following errors when using nix shell
+```
+checking how clang reports undeclared, standard C functions... configure: error: in `/private/tmp/nix-build-gperftools-2.8.drv-0/gperftools-2.8':
+configure: error: cannot detect from compiler exit status or warnings
+See `config.log' for more details
+builder for '/nix/store/31v0wys0dz9clxyvjx3lc3jrnwnl3iqh-gperftools-2.8.drv' failed with exit code 1
+cannot build derivation '/nix/store/zgxzf15h0dbbp9rr04kklgaflqk6pd20-mongodb-3.4.24.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/z25i9ykzh4s75l6q1dffqyvdl9nnyckk-lorri-keep-env-hack-nix-shell.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/z25i9ykzh4s75l6q1dffqyvdl9nnyckk-lorri-keep-env-hack-nix-shell.drv' failed
+```
+and the following if I do a vanilla install `nix-env -i mongodb`
+```
+checking how clang reports undeclared, standard C functions... configure: error: in `/private/tmp/nix-build-gperftools-2.8.drv-0/gperftools-2.8':
+configure: error: cannot detect from compiler exit status or warnings
+See `config.log' for more details
+builder for '/nix/store/31v0wys0dz9clxyvjx3lc3jrnwnl3iqh-gperftools-2.8.drv' failed with exit code 1
+cannot build derivation '/nix/store/zgxzf15h0dbbp9rr04kklgaflqk6pd20-mongodb-3.4.24.drv': 1 dependencies couldn't be built
 
-diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
-index eda87ba2c534..e2074cc835a6 100644
---- a/pkgs/development/libraries/aws-c-io/default.nix
-+++ b/pkgs/development/libraries/aws-c-io/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-io";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0wagc1205r57llqd39wqjasq3bgc8h1mfdqk4r5lcrnn4jbpcill";
-+    sha256 = "sha256-dDvq5clOUaPR7lOCJ/1g0lrCzVOmzwCnqHrBZfBewO4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```
+**To Reproduce**
+try installing mongodb by `nix-env -i mongodb` and observe the error.
+**Expected behavior**
+Should be able to install mongodb on mac os.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@kevincox @mohe2015 @timokau @dasJ @Mic92
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.2.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixpkgs-20.09pre236005.2b7c0dcdaab"`
+ - channels(ashkanaleali): `"darwin, home-manager, nixpkgs-21.03pre264143.7d71001b796, nixpkgs-unstable-21.03pre264143.7d71001b796"`
+ - nixpkgs: `/Users/ashkanaleali/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109903
