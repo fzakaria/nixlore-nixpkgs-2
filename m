@@ -1,34 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gandi-cli: 1.5 -> 1.6
-Date: Tue, 19 Jan 2021 07:18:50 +0000
-Message-ID: <109912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gandi-cli: 1.5 -> 1.6
+Date: Tue, 19 Jan 2021 07:18:51 +0000
+Message-ID: <109912.patch.2f9d71e05c02@nixpkgs.nixlore.dev>
+In-Reply-To: <109912@nixpkgs.nixlore.dev>
+References: <109912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109912/commits/2f9d71e05c028bd9820a8edebd3afdbba5d19eca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.6
-
-Change log: https://github.com/Gandi/gandi.cli/blob/master/CHANGES.rst#16
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109912
-base-commit: dd3238c002f51c2ab8fc325bf4fa330a29c64ed6
+ pkgs/tools/networking/gandi-cli/default.nix | 26 +++++++++++++++------
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/gandi-cli/default.nix b/pkgs/tools/networking/gandi-cli/default.nix
+index 724e367d35dc..d7394ac94d88 100644
+--- a/pkgs/tools/networking/gandi-cli/default.nix
++++ b/pkgs/tools/networking/gandi-cli/default.nix
+@@ -1,21 +1,33 @@
+-{ lib, stdenv, python3Packages, fetchFromGitHub }:
+-
+-with python3Packages;
++{ lib
++, buildPythonApplication
++, click
++, fetchFromGitHub
++, ipy
++, pyyaml
++, requests
++}:
+ 
+ buildPythonApplication rec {
+   pname = "gandi-cli";
+-  version = "1.5";
++  version = "1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Gandi";
+     repo = "gandi.cli";
+     rev = version;
+-    sha256 = "1jcabpphlm6qajw8dz0h4gynm03g1mxi0cn900i3v7wdfww1gfab";
++    sha256 = "sha256-KLeEbbzgqpmBjeTc5RYsFScym8xtMqVjU+H0lyDM0+o=";
+   };
+ 
+-  propagatedBuildInputs = [ click ipy pyyaml requests ];
++  propagatedBuildInputs = [
++    click
++    ipy
++    pyyaml
++    requests
++  ];
+ 
+-  doCheck = false;    # Tests try to contact the actual remote API
++  # Tests try to contact the actual remote API
++  doCheck = false;
++  pythonImportsCheck = [ "gandi" ];
+ 
+   meta = with lib; {
+     description = "Command-line interface to the public Gandi.net API";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 393bb16da568..7f8581938ecf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4272,7 +4272,7 @@ in
+ 
+   gallery-dl = python3Packages.callPackage ../applications/misc/gallery-dl { };
+ 
+-  gandi-cli = callPackage ../tools/networking/gandi-cli { };
++  gandi-cli = python3Packages.callPackage ../tools/networking/gandi-cli { };
+ 
+   gandom-fonts = callPackage ../data/fonts/gandom-fonts { };
+ 
