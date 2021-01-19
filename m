@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 4.2.2 -> 4.3.1
-Date: Mon, 18 Jan 2021 20:16:37 +0000
-Message-ID: <90416.merged.1611000997@nixpkgs.nixlore.dev>
-In-Reply-To: <90416@nixpkgs.nixlore.dev>
-References: <90416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arb: 2.17.0 -> 2.18.0
+Date: Tue, 19 Jan 2021 11:13:25 +0000
+Message-ID: <90466.c762775101@nixpkgs.nixlore.dev>
+In-Reply-To: <90466@nixpkgs.nixlore.dev>
+References: <90466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90416
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90466#issuecomment-762775101
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9b21406182d1c41fcb8a89fa506032667c18ba9.
+@timokau Ack. Thank you for letting us know.
+Now SageMath 9.3 is in beta stage and I expect rc1 would be suitable for starting actual upgrade effort.
