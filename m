@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gperftools: can't be installed in mac OS (blocking mongodb)
-Date: Tue, 19 Jan 2021 18:25:24 +0000
-Message-ID: <109903.c763033772@nixpkgs.nixlore.dev>
-In-Reply-To: <109903@nixpkgs.nixlore.dev>
-References: <109903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notcurses: 2.1.0 -> 2.1.5
+Date: Tue, 19 Jan 2021 18:26:11 +0000
+Message-ID: <109929.c763034220@nixpkgs.nixlore.dev>
+In-Reply-To: <109929@nixpkgs.nixlore.dev>
+References: <109929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109903#issuecomment-763033772
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109929#issuecomment-763034220
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you/someone test?  https://github.com/NixOS/nixpkgs/pull/109996
+Nick Black <notifications@github.com> writes:
+> updated. thanks a lot!
+
+LGTM. ACK 81ca24fb4c969eedb7a62221ed96bef170845d10
+
+I would merge but I can't.
+
+Cheers,
+jb55
