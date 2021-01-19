@@ -1,30 +1,46 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
-Date: Tue, 19 Jan 2021 17:40:29 +0000
-Message-ID: <109711.rc560362963@nixpkgs.nixlore.dev>
-In-Reply-To: <109711.rc560305281@nixpkgs.nixlore.dev>
-References: <109711@nixpkgs.nixlore.dev> <109711.rc560305281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vim: fix galaxyline-nvim branch, add telescope-fzf-writer-nvim
+Date: Tue, 19 Jan 2021 17:41:58 +0000
+Message-ID: <109984.c763006158@nixpkgs.nixlore.dev>
+In-Reply-To: <109984@nixpkgs.nixlore.dev>
+References: <109984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r560362963
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109984#issuecomment-763006158
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-> @@ -0,0 +1,320 @@
-> [...]
-> +      '';
-> +      type = types.str;
-> +    };
-> +
-> +    appURL = mkOption {
-> +      description = ''
-> +        The root URL that you want to host BookStack on. All URLs in BookStack will be generated using this value.
-> +        If you change this in the future you may need to run a command to update stored URLs in the database. Command example: php artisan bookstack:update-url https://old.example.com https://new.example.com
+Result of `nixpkgs-review pr 109984` [1](https://github.com/Mic92/nixpkgs-review)
 
-I've put following line into the package which symlinks that path and for me `php artisan` commands work.
-```
-ln -s ${dataDir}/.env $out/.env
-```
+  28 packages built:
+
+- spacevim
+- vimPlugins.Coqtail
+- vimPlugins.nerdcommenter (vimPlugins.The_NERD_Commenter)
+- vimPlugins.nerdtree (vimPlugins.The_NERD_tree)
+- vimPlugins.coc-explorer
+- vimPlugins.coc-nvim
+- vimPlugins.completion-buffers
+- vimPlugins.deol-nvim
+- vimPlugins.galaxyline-nvim
+- vimPlugins.gruvbox-community
+- vimPlugins.haskell-vim
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-tree-lua
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.vim-clap
+- vimPlugins.vim-erlang-compiler
+- vimPlugins.vim-erlang-omnicomplete
+- vimPlugins.vim-erlang-runtime
+- vimPlugins.vim-erlang-tags
+- vimPlugins.vim-go
+- vimPlugins.vim-lsc
+- vimPlugins.vim-lsp
+- vimPlugins.vim-smoothie
+- vimPlugins.vimtex
+- vimPlugins.zig-vim
