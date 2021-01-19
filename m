@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oven-media-engine: 0.10.8 -> 0.10.9-hotfix
-Date: Mon, 18 Jan 2021 11:08:54 +0000
-Message-ID: <106053.closed.1610968134@nixpkgs.nixlore.dev>
-In-Reply-To: <106053@nixpkgs.nixlore.dev>
-References: <106053@nixpkgs.nixlore.dev>
+Subject: Re: Hyper has missing libraries
+Date: Tue, 19 Jan 2021 12:36:48 +0000
+Message-ID: <105961.c762814481@nixpkgs.nixlore.dev>
+In-Reply-To: <105961@nixpkgs.nixlore.dev>
+References: <105961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105961#issuecomment-762814481
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think it would be "more moral" to build Hyper from source. However, this is an Electron app. Anybody have experience with that?
