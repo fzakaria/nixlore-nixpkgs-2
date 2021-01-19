@@ -1,24 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: init diet, irmin-chunk, mirage-block-combinators, mirage-block-ramdisk, mirage-block-unix, wodan
-Date: Tue, 19 Jan 2021 08:29:41 +0000
-Message-ID: <107667.rc559993139@nixpkgs.nixlore.dev>
-In-Reply-To: <107667.rc559962102@nixpkgs.nixlore.dev>
-References: <107667@nixpkgs.nixlore.dev> <107667.rc559962102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitjacker: init at 0.0.2
+Date: Tue, 19 Jan 2021 23:31:24 +0000
+Message-ID: <107618.rc560571267@nixpkgs.nixlore.dev>
+In-Reply-To: <107618.patch.44f39b8420bf@nixpkgs.nixlore.dev>
+References: <107618@nixpkgs.nixlore.dev> <107618.patch.44f39b8420bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107667#discussion_r559993139
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107618#discussion_r560571267
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mirage-block-unix/default.nix b/pkgs/development/ocaml-modules/mirage-block-unix/default.nix
-> @@ -15,7 +15,8 @@ buildDunePackage rec {
->  
->    minimumOCamlVersion = "4.06";
->  
-> -  propagatedBuildInputs = [ cstruct-lwt logs mirage-block rresult uri ];
-> +  propagatedBuildInputs =
-> +    [ cstruct-lwt io-page-unix logs mirage-block rresult uri ];
+> diff --git a/pkgs/tools/security/gitjacker/default.nix b/pkgs/tools/security/gitjacker/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  preCheck = ''
+> +    export PATH=$TMPDIR/usr/bin:$PATH
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Leak git repositories from misconfigured websites";
+> +    longDecsription = ''
 
-Its listed as a dependency, but somehow not used during the checkPhase: https://opam.ocaml.org/packages/mirage-block-unix/
+```suggestion
+    longDescription = ''
+```
