@@ -1,19 +1,36 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DHCPD service times out multiple times during boot, postponing it by more than a minute
-Date: Tue, 19 Jan 2021 15:19:58 +0000
-Message-ID: <109839.c762910962@nixpkgs.nixlore.dev>
-In-Reply-To: <109839@nixpkgs.nixlore.dev>
-References: <109839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aioflo: init at 0.4.2
+Date: Tue, 19 Jan 2021 15:21:36 +0000
+Message-ID: <109974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109839#issuecomment-762910962
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109974
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, it did solve the problem, thank you very much!
-> 
-> Should I look into how the default installer's auto-generated config file handles the issue? Is there a possibility for a bug there (like in my case, would it still generate wlp3s0?)
+###### Motivation for this change
+Python library for Flo by Moen Smart Water Detectors.
 
-It will generate that line based on the names of the interface the system sees when booting from the install medium. Since the installer doesn't use `iwd` by default, the interface will be different (there is a fundamental difference in naming between the `iwd` setup and the `wpa_supplicant` one). Not sure what the right thing to do is here, since this can not easily be abstracted away I think.
+https://github.com/bachya/aioflo
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109974
+base-commit: a141de9f3a0d3c22f4dd6c8f1b8e7b90c245ea7a
