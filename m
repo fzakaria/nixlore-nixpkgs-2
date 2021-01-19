@@ -1,28 +1,27 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakounePlugins.quickscope-kak: Fix stdenv.lib -> lib breakage
-Date: Tue, 19 Jan 2021 16:02:19 +0000
-Message-ID: <109979.patch.a1bb960c13a0@nixpkgs.nixlore.dev>
-In-Reply-To: <109979@nixpkgs.nixlore.dev>
-References: <109979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
+Date: Tue, 19 Jan 2021 16:05:27 +0000
+Message-ID: <109711.rc560291772@nixpkgs.nixlore.dev>
+In-Reply-To: <109711.rc559903826@nixpkgs.nixlore.dev>
+References: <109711@nixpkgs.nixlore.dev> <109711.rc559903826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109979/commits/a1bb960c13a05c95821a5f44a09881f21325a475
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r560291772
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kakoune/plugins/quickscope.kak.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+> @@ -0,0 +1,319 @@
+> [...]
+> +      default = pkgs.bookstack.override {
+> +        dataDir = cfg.dataDir;
+> +      };
+> +      defaultText = "pkgs.bookstack";
+> +      description = "BookStack package to use.";
+> +    };
+> +
+> +    appKey = mkOption {
 
-diff --git a/pkgs/applications/editors/kakoune/plugins/quickscope.kak.nix b/pkgs/applications/editors/kakoune/plugins/quickscope.kak.nix
-index deeaa8a9f156..8e60e17e7928 100644
---- a/pkgs/applications/editors/kakoune/plugins/quickscope.kak.nix
-+++ b/pkgs/applications/editors/kakoune/plugins/quickscope.kak.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, lua5_3 }:
-+{ lib, stdenv, fetchgit, lua5_3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "quickscope-kak";
+Oh sorry, yeah I missed that! I've now changed it (the same way as I did with the passwordFile).
