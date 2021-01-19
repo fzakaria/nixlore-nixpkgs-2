@@ -1,16 +1,16 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cawbird: 1.2.1 -> 1.3.2
-Date: Tue, 19 Jan 2021 11:19:50 +0000
-Message-ID: <109941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cawbird: 1.2.1 -> 1.3.2
+Date: Tue, 19 Jan 2021 11:19:51 +0000
+Message-ID: <109941.patch.a83e71637668@nixpkgs.nixlore.dev>
+In-Reply-To: <109941@nixpkgs.nixlore.dev>
+References: <109941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109941/commits/a83e71637668ff80b22e0743911c7a1aa98363dd
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 - minor feature and bugfix release
 - adds dependency on liboauth
@@ -18,21 +18,44 @@ Content-Transfer-Encoding: 8bit
     - https://github.com/IBBoard/cawbird/releases/tag/v1.3
     - https://github.com/IBBoard/cawbird/releases/tag/v1.3.1
     - https://github.com/IBBoard/cawbird/releases/tag/v1.3.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109941
-base-commit: 0edf361df779316e690b4baa46230889b05cc5f2
+ pkgs/applications/networking/cawbird/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
+index 445ee89d5cd6..9cf0e715e0e6 100644
+--- a/pkgs/applications/networking/cawbird/default.nix
++++ b/pkgs/applications/networking/cawbird/default.nix
+@@ -5,6 +5,7 @@
+ , json-glib
+ , sqlite
+ , libsoup
++, liboauth
+ , gettext
+ , gspell
+ , vala
+@@ -21,14 +22,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2.1";
++  version = "1.3.2";
+   pname = "cawbird";
+ 
+   src = fetchFromGitHub {
+     owner = "IBBoard";
+     repo = "cawbird";
+     rev = "v${version}";
+-    sha256 = "11s8x48syy5wjj23ab4bn5jxhi7l5sx7aw6q2ggk99v042hxh3h2";
++    sha256 = "1baw3h5wq2ib4bnphazq7n9c9wc94g0n6v4y5kg71n1dir0c3jkh";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
+     json-glib
+     sqlite
+     libsoup
++    liboauth
+     gettext
+     dconf
+     gspell
