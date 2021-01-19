@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.alkimia: 8.0.2 -> 8.0.4
-Date: Tue, 19 Jan 2021 07:02:38 +0000
-Message-ID: <109910.patch.06623ebd6eeb@nixpkgs.nixlore.dev>
-In-Reply-To: <109910@nixpkgs.nixlore.dev>
-References: <109910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] treewide: remove trailing spaces
+Date: Tue, 19 Jan 2021 07:05:54 +0000
+Message-ID: <109911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109910/commits/06623ebd6eeb5fab054e74d09eef33e033e813e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109911
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/alkimia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Just ran
+```
+find . -name '*.nix' -exec sed -i -e 's|\s*$||g' {} +
+```
+targeting staging as I may be editing blocks of code
 
-diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
-index d7d8c268928f..18c40c5b5fb3 100644
---- a/pkgs/development/libraries/alkimia/default.nix
-+++ b/pkgs/development/libraries/alkimia/default.nix
-@@ -5,11 +5,11 @@
- 
- mkDerivation rec {
-   pname = "alkimia";
--  version = "8.0.2";
-+  version = "8.0.4";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/alkimia/${version}/${pname}-${version}.tar.xz";
--    sha256 = "0al5k9irmg9gsjc234qxjsqfzgzsavl18pspqk78mkp8zlv7fvv1";
-+    sha256 = "sha256-AASnBo3/CqLLb0f3DSHBKQc74R8u2yHxRRK8RHBIfR8=";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules doxygen graphviz ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109911
+base-commit: 4f6b8a36113a5c9382dec271e8b35e2eac5185b4
