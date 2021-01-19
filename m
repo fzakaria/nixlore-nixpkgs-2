@@ -1,19 +1,22 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 5.1.0 -> 5.2.0
-Date: Tue, 19 Jan 2021 14:37:38 +0000
-Message-ID: <106988.c762881471@nixpkgs.nixlore.dev>
-In-Reply-To: <106988@nixpkgs.nixlore.dev>
-References: <106988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dstat: 0.7.3 -> 0.7.4
+Date: Tue, 19 Jan 2021 16:57:31 +0000
+Message-ID: <107040.c762977911@nixpkgs.nixlore.dev>
+In-Reply-To: <107040@nixpkgs.nixlore.dev>
+References: <107040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106988#issuecomment-762881471
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107040#issuecomment-762977911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @drewrisinger It might also be a good idea to split the version update from switching the build system, if this is possible.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Not easily possible without patching. I get the following error when I try building without ``ninja`` in the ``configurePhase``, I believe: ``ERROR: Cannot find Ninja``.
+Result of `nixpkgs-review pr 107040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Currently in process of doing a full ``nix-review`` on this with merge conflicts fixed. Will update & fix build errors once that finishes. Sorry for the delay, winter holidays & work commitments.
+1 package built:
+
+- dstat
