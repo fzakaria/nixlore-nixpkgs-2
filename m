@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graph-cli: init at 0.1.7
-Date: Tue, 19 Jan 2021 15:54:46 +0000
-Message-ID: <109562.c762935582@nixpkgs.nixlore.dev>
-In-Reply-To: <109562@nixpkgs.nixlore.dev>
-References: <109562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tecoc: 20150606 -> unstable-2020-11-03
+Date: Tue, 19 Jan 2021 15:56:36 +0000
+Message-ID: <109848.merged.1611071796@nixpkgs.nixlore.dev>
+In-Reply-To: <109848@nixpkgs.nixlore.dev>
+References: <109848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562#issuecomment-762935582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109848
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of nixpkgs-review pr 109562 run on x86_64-linux 1[1]
-
-1 package built:
-
-- graph-cli
-
-[1]: https://github.com/Mic92/nixpkgs-review
+Merged into master as 725a4dafa891e8718ae597277d34b301566d9547.
