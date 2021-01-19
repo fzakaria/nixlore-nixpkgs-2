@@ -1,19 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentabletdriver: 0.4.2 -> 0.5.0
-Date: Tue, 19 Jan 2021 14:46:43 +0000
-Message-ID: <109966.c762887705@nixpkgs.nixlore.dev>
-In-Reply-To: <109966@nixpkgs.nixlore.dev>
-References: <109966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maude: 3.0 -> 3.1
+Date: Tue, 19 Jan 2021 14:46:49 +0000
+Message-ID: <109964.c762887766@nixpkgs.nixlore.dev>
+In-Reply-To: <109964@nixpkgs.nixlore.dev>
+References: <109964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109966#issuecomment-762887705
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109964#issuecomment-762887766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Do you want me to close the pull request and correct the commit message?
 
-  1 package built:
-
-- opentabletdriver
+Please do a force push. It is not required to open a new PR.
