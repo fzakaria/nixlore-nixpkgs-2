@@ -1,59 +1,143 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libfprintd: enable tests
-Date: Tue, 19 Jan 2021 23:07:41 +0000
-Message-ID: <110034.patch.6a5f0cf871d0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_fprintd:_1.90.1_=E2=86=92_1.90.9?=
+Date: Tue, 19 Jan 2021 23:07:42 +0000
+Message-ID: <110034.patch.96f9dad9d381@nixpkgs.nixlore.dev>
 In-Reply-To: <110034@nixpkgs.nixlore.dev>
 References: <110034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110034/commits/6a5f0cf871d0a5846f0459e4613df603d78f0228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110034/commits/96f9dad9d381769e51e2c74070b1ffc3929aaa22
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-virtual-image driver is needed for fprintd tests and enabling it
-required patching shebangs of test-related scripts so I have enabled
-tests here as well.
+https://gitlab.freedesktop.org/libfprint/fprintd/-/blob/v1.90.9/NEWS#L1-73
 ---
- pkgs/development/libraries/libfprint/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/tools/security/fprintd/default.nix | 52 +++++++++++--------------
+ 1 file changed, 23 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-index 0bbfbad8aa10..979ba7eea539 100644
---- a/pkgs/development/libraries/libfprint/default.nix
-+++ b/pkgs/development/libraries/libfprint/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
+index 72c0bc204f8a..0ae04ddb30f2 100644
+--- a/pkgs/tools/security/fprintd/default.nix
++++ b/pkgs/tools/security/fprintd/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv
  , fetchFromGitLab
+-, fetchpatch
  , pkg-config
++, gobject-introspection
  , meson
-+, python3
  , ninja
- , gusb
- , pixman
-@@ -44,10 +45,25 @@ stdenv.mkDerivation rec {
+ , perl
+@@ -11,9 +11,10 @@
+ , libxslt
+ , docbook-xsl-nons
+ , docbook_xml_dtd_412
++, fetchurl
+ , glib
++, gusb
+ , dbus
+-, dbus-glib
+ , polkit
+ , nss
+ , pam
+@@ -24,52 +25,41 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fprintd";
+-  version = "1.90.1";
++  version = "1.90.9";
+   outputs = [ "out" "devdoc" ];
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "libfprint";
+     repo = pname;
+-    rev = version;
+-    sha256 = "0mbzk263x7f58i9cxhs44mrngs7zw5wkm62j5r6xlcidhmfn03cg";
++    rev = "v${version}";
++    sha256 = "rOTVThHOY/Q2IIu2RGiv26UE2V/JFfWWnfKZQfKl5Mg=";
+   };
+ 
+-  patches = [
+-    # Fixes issue with ":" when there is multiple paths (might be the case on NixOS)
+-    # https://gitlab.freedesktop.org/libfprint/fprintd/-/merge_requests/50
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/d7fec03f24d10f88d34581c72f0eef201f5eafac.patch";
+-      sha256 = "0f88dhizai8jz7hpm5lpki1fx4593zcy89iwi4brsqbqc7jp9ls0";
+-    })
+-
+-    # Fix locating libpam_wrapper for tests
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/merge_requests/40.patch";
+-      sha256 = "0qqy090p93lzabavwjxzxaqidkcb3ifacl0d3yh1q7ms2a58yyz3";
+-    })
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/f401f399a85dbeb2de165b9b9162eb552ab6eea7.patch";
+-      sha256 = "1bc9g6kc95imlcdpvp8qgqjsnsxg6nipr6817c1pz5i407yvw1iy";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     meson
+     ninja
+-    perl
++    perl # for pod2man
+     gettext
+     gtk-doc
+     libxslt
+-    dbus
++    # TODO: apply this to D-Bus so that other packages can benefit.
++    # https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/202
++    (dbus.overrideAttrs (attrs: {
++      postInstall = attrs.postInstall or "" + ''
++        ln -s ${fetchurl {
++          url = "https://gitlab.freedesktop.org/dbus/dbus/-/raw/b207135dbd8c09cf8da28f7e3b0a18bb11483663/doc/catalog.xml";
++          sha256 = "1/43XwAIcmRXfM4OXOPephyQyUnW8DSveiZbiPvW72I=";
++        }} $out/share/xml/dbus-1/catalog.xml
++      '';
++    }))
+     docbook-xsl-nons
+     docbook_xml_dtd_412
+   ];
+ 
+   buildInputs = [
+     glib
+-    dbus-glib
+     polkit
      nss
+     pam
+@@ -78,11 +68,13 @@ stdenv.mkDerivation rec {
    ];
  
-+  checkInputs = [
-+    python3
-+  ];
-+
+   checkInputs = with python3.pkgs; [
++    gobject-introspection # for setup hook
+     python-dbusmock
+     dbus-python
+     pygobject3
+     pycairo
+     pypamtest
++    gusb # Required by libfprint’s typelib
+   ];
+ 
    mesonFlags = [
-     "-Dudev_rules_dir=${placeholder "out"}/lib/udev/rules.d"
-+    # Include virtual drivers for fprintd tests
-+    "-Ddrivers=all"
-   ];
+@@ -103,13 +95,15 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
-+  doCheck = true;
-+
-+  postPatch = ''
+   postPatch = ''
+-    patchShebangs po/check-translations.sh
 +    patchShebangs \
-+      tests/test-runner.sh \
-+      tests/unittest_inspector.py \
-+      tests/virtual-image.py
-+  '';
-+
++      po/check-translations.sh \
++      tests/unittest_inspector.py
+   '';
+ 
    meta = with lib; {
      homepage = "https://fprint.freedesktop.org/";
-     description = "A library designed to make it easy to add support for consumer fingerprint readers";
+     description = "D-Bus daemon that offers libfprint functionality over the D-Bus interprocess communication bus";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ abbradar elyhaka ];
+   };
