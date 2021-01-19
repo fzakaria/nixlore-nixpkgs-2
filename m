@@ -1,40 +1,23 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: 0.9.8 -> 0.9.10
-Date: Tue, 19 Jan 2021 20:15:23 +0000
-Message-ID: <110011.patch.a491d9ee016a@nixpkgs.nixlore.dev>
-In-Reply-To: <110011@nixpkgs.nixlore.dev>
-References: <110011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
+Date: Tue, 19 Jan 2021 20:18:47 +0000
+Message-ID: <109996.rc560466189@nixpkgs.nixlore.dev>
+In-Reply-To: <109996.rc560418978@nixpkgs.nixlore.dev>
+References: <109996@nixpkgs.nixlore.dev> <109996.rc560418978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110011/commits/a491d9ee016aa2d5c9ea898a6ae350e829b85e61
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996#discussion_r560466189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index 0937ccb59871..729ab88c680b 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metals";
--  version = "0.9.8";
-+  version = "0.9.10";
- 
-   deps = stdenv.mkDerivation {
-     name = "${pname}-deps-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "1gn7v1478sqhz4hv53pgvaw2nqziyiavvhn5q152lkzyvghq08wk";
-+    outputHash     = "1i91jq1p27kkzxk57mm438sablnrx8j5pfyl0yg64wzrashba1xa";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+https://github.com/NixOS/nixpkgs/commit/c06b2b3d671da4847f950e7e9041920b40eca0bf
+
+You could have searched that yourself.
