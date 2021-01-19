@@ -1,27 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix fcitx5
-Date: Tue, 19 Jan 2021 11:19:34 +0000
-Message-ID: <109649.c762778230@nixpkgs.nixlore.dev>
-In-Reply-To: <109649@nixpkgs.nixlore.dev>
-References: <109649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cawbird: 1.2.1 -> 1.3.2
+Date: Tue, 19 Jan 2021 11:19:50 +0000
+Message-ID: <109941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109649#issuecomment-762778230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109941
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 109649` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- minor feature and bugfix release
+- adds dependency on liboauth
+- changelogs:
+    - https://github.com/IBBoard/cawbird/releases/tag/v1.3
+    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.1
+    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.2
 
-6 packages built:
+###### Things done
 
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-with-addons
-- libsForQt5.fcitx5-qt (libsForQt515.fcitx5-qt)
-- libsForQt512.fcitx5-qt
-- libsForQt514.fcitx5-qt
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109941
+base-commit: 0edf361df779316e690b4baa46230889b05cc5f2
