@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluetooth_battery: init at 1.2.0
-Date: Tue, 19 Jan 2021 13:05:09 +0000
-Message-ID: <103023.c762827434@nixpkgs.nixlore.dev>
-In-Reply-To: <103023@nixpkgs.nixlore.dev>
-References: <103023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klog: init at 1.3.2
+Date: Tue, 19 Jan 2021 23:00:52 +0000
+Message-ID: <102669.r571736424@nixpkgs.nixlore.dev>
+In-Reply-To: <102669@nixpkgs.nixlore.dev>
+References: <102669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103023#issuecomment-762827434
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102669#pullrequestreview-571736424
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mmh yea, so the maintainer of the original code responded to a recent issue of mine, i think you have the same issue right there...
+Approved.
 
-also the same headphones :smile: 
+Looks alright
 
-Thanks!
+Reviewed-by: roberth <roberth@users.noreply.github.com>
