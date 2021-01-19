@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Tue, 19 Jan 2021 12:43:56 +0000
-Message-ID: <105153.c762817764@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [REVIEW] codefresh: init at 0.74.8
+Date: Tue, 19 Jan 2021 15:45:53 +0000
+Message-ID: <105183.c762929105@nixpkgs.nixlore.dev>
+In-Reply-To: <105183@nixpkgs.nixlore.dev>
+References: <105183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-762817764
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105183#issuecomment-762929105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~An automatic merge [failed](https://github.com/NixOS/nixpkgs/actions/runs/496002786).~~
-
-Resolved in fc7bd322dfc
+@jshcmpbll we have a merge conflict again. Can you give me a message on IRC when you resolved the merge conflict so that it does not happen again?
