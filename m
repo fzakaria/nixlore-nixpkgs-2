@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crccheck: 0.6 -> 1.0
-Date: Tue, 19 Jan 2021 23:07:49 +0000
-Message-ID: <109961.rc560559926@nixpkgs.nixlore.dev>
-In-Reply-To: <109961.rc560267316@nixpkgs.nixlore.dev>
-References: <109961@nixpkgs.nixlore.dev> <109961.rc560267316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: editorconfig fixes
+Date: Tue, 19 Jan 2021 23:11:04 +0000
+Message-ID: <110028.c763202454@nixpkgs.nixlore.dev>
+In-Reply-To: <110028@nixpkgs.nixlore.dev>
+References: <110028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109961#discussion_r560559926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110028#issuecomment-763202454
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crccheck/default.nix b/pkgs/development/python-modules/crccheck/default.nix
-> @@ -1,18 +1,21 @@
-> [...]
-> +{ lib, stdenv, buildPythonPackage, fetchPypi, isPy3k
->  , nose }:
->  
-> -buildPythonPackage rec {
-> +let
->    pname = "crccheck";
-> -  version = "0.6";
-> +  version = "1.0";
-
-All python packages by the core python maintainer team use rec so I wouldn't mind if you did, too but whatever.
+Before: 877 errors in 253 files
+After: 751 errors in 112 files
