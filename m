@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitrokey-app: 1.3.2 -> 1.4.2
-Date: Tue, 19 Jan 2021 13:27:05 +0000
-Message-ID: <108319.c762838219@nixpkgs.nixlore.dev>
-In-Reply-To: <108319@nixpkgs.nixlore.dev>
-References: <108319@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi Imager
+Date: Tue, 19 Jan 2021 15:44:18 +0000
+Message-ID: <108538.c762928073@nixpkgs.nixlore.dev>
+In-Reply-To: <108538@nixpkgs.nixlore.dev>
+References: <108538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108319#issuecomment-762838219
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108538#issuecomment-762928073
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Package merged now, but marked as broken on darwin for now. I'll get around fixing it soon when I'm able to test it on a MacBook.
