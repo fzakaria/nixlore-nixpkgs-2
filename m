@@ -1,27 +1,15 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] asciidoc: 8.6.9 -> 9.0.4
-Date: Tue, 19 Jan 2021 10:07:39 +0000
-Message-ID: <102398.rc560058721@nixpkgs.nixlore.dev>
-In-Reply-To: <102398.rc521304823@nixpkgs.nixlore.dev>
-References: <102398@nixpkgs.nixlore.dev> <102398.rc521304823@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 10:09:15 +0000
+Message-ID: <102398.c762740758@nixpkgs.nixlore.dev>
+In-Reply-To: <102398@nixpkgs.nixlore.dev>
+References: <102398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102398#discussion_r560058721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102398#issuecomment-762740758
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-> @@ -249,11 +254,13 @@ stdenv.mkDerivation rec {
-> [...]
->          -i a2x.py
-> -  '' + ''
-> -    for n in $(find "$out" . -name \*.py); do
-> -      sed -i -e "s,^#![[:space:]]*.*/bin/env python,#!${python2}/bin/python,g" "$n"
-> -      chmod +x "$n"
-> -    done
-> +  '' else ''
-> +    sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl_ns}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml')|" \
-
-**Probably** the same as my other comment
+I cannot really judge https://github.com/NixOS/nixpkgs/pull/102398#issuecomment-725381663 since I actually don't really know how it all plays together. I chose the `sed` way because this package seems to do that extensively, and I wanted to keep it consistent while not having to refactor the whole package.
