@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alpernebbi" <alpernebbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.0.12 -> 6.0.25
-Date: Tue, 19 Jan 2021 20:24:04 +0000
-Message-ID: <108878.merged.1611087844@nixpkgs.nixlore.dev>
-In-Reply-To: <108878@nixpkgs.nixlore.dev>
-References: <108878@nixpkgs.nixlore.dev>
+Subject: Re: gitAndTools.git-annex-metadata-gui fails to build on latest master
+Date: Tue, 19 Jan 2021 21:00:13 +0000
+Message-ID: <108588.c763137928@nixpkgs.nixlore.dev>
+In-Reply-To: <108588@nixpkgs.nixlore.dev>
+References: <108588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108588#issuecomment-763137928
+X-GitHub-Login: alpernebbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2c6523ef88597016c137f5e7c204135ca4566f5.
+Thanks for mentioning me, I wasn't aware. Looks like the tests broke again because they check git-annex behaviour too strictly, but things actually still work. Should be fixed with https://github.com/alpernebbi/git-annex-adapter/commit/6c210d828e8a57b12c716339ad1bf15c31cd4a55 (pushed to master).
