@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxconverter-common: init at 1.7.0
-Date: Mon, 18 Jan 2021 19:08:30 +0000
-Message-ID: <100093.rc559754738@nixpkgs.nixlore.dev>
-In-Reply-To: <100093.rc502545671@nixpkgs.nixlore.dev>
-References: <100093@nixpkgs.nixlore.dev> <100093.rc502545671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gofer: init at 2.30b
+Date: Tue, 19 Jan 2021 17:19:28 +0000
+Message-ID: <100171.rc560347959@nixpkgs.nixlore.dev>
+In-Reply-To: <100171@nixpkgs.nixlore.dev>
+References: <100171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100093#discussion_r559754738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100171#discussion_r560347959
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/development/compilers/gofer/default.nix b/pkgs/development/compilers/gofer/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  pname = "onnxconverter_common";
-> +  version = "1.7.0";
+> +    substituteInPlace $out/bin/goferc \
+> +      --replace '/home/staff/ian/gofer/lib/' '$out/lib/'
+> +      --replace '/usr/local/lib/Gofer/' $out/bin/
+> +  '';
 > +
-> +  propagatedBuildInputs = [ protobuf numpy requests onnx ];
-> +  format = "wheel";
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    format = "wheel";
+> +  hardeningDisable = [ "format" ];
+> +
+> +  src = fetchurl {
 
-Please fetch from github.
+I think we can use fetchzip here to remove the unpack phase.
