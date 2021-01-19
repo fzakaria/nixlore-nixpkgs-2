@@ -1,28 +1,58 @@
-From: "pmeiyu" <pmeiyu@users.noreply.github.com>
+From: "harbinger0x7c0" <harbinger0x7c0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: don't use iptables-nftables
-Date: Tue, 19 Jan 2021 02:29:32 +0000
-Message-ID: <109722.c762560921@nixpkgs.nixlore.dev>
-In-Reply-To: <109722@nixpkgs.nixlore.dev>
-References: <109722@nixpkgs.nixlore.dev>
+Subject: 'pew' installs but lacks dependencies
+Date: Tue, 19 Jan 2021 02:35:14 +0000
+Message-ID: <109883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109722#issuecomment-762560921
-X-GitHub-Login: pmeiyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109883
+X-GitHub-Login: harbinger0x7c0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pmeiyu Thanks for digging into the problem more. Based on that, I think this pr (reverting back from iptables-nftables to iptables-legacy for now) seems right.
-> If you can pull it in locally and verify it fixes the issue you ran into, that'd be helpful!
-> 
-> You should be able to test it locally on nixos with something like:
-> 
-> ```nix
-> nixpkgs.overlays = [
->   (super: self: { libvirt = (import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/066676b839a217f6b1b5d8ab05842604d33b7258.tar.gz") {}).libvirt; })
-> ];
-> ```
-> 
-> in `configuration.nix`
+**Describe the bug**
+Adding 'pew' to systemPackages or installing it in a user environment succeeds, but 'pew' cannot then find 'virtualenv'.
 
-I have tested this code snippet and can confirm libvirt's firewall is back to normal. Thank you. @euank
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `> $nix-env -iA nixos.pew`
+`installing 'pew-1.2.0' `
+`building '/nix/store/170459d2ii3hxifglq9g02ppd48p8pa2-user-environment.drv'...`
+`created 18 symlinks in user environment`
+
+2. `> $pew new test`
+`/nix/store/v72cj06nk69cynckz2s12rhar25k1h7v-python3-3.8.5/bin/python3.8: No module named virtualenv`
+`Error while trying to remove the /home/vtechev/.local/share/virtualenvs/test env:`
+`No such file or directory`
+
+**Expected behavior**
+New Python virtual environment named 'test' created and activated.
+
+**Additional context**
+I'm in the process of upgrading several systems from 19.03. Encountered this issue both upgrading directly from 19.03 to 20.09, and upgrading incrementally through 19.09 and 20.03, which required me to remove 'pew' for the upgrade to 20.03. I have not tried a fresh install of 20.09.
+
+Note that I have a nixos 19.09 channel available in the metadata below. I was able to install pew 1.1.2 using the expression from nixos 19.09 successfully.
+
+**Notify maintainers**
+@berdario 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.116, NixOS, 20.09.2642.88f00e7e12d (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09.2642.88f00e7e12d, nixos-19-19.09.2522.75f4ba05c63"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+- pew
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109883
