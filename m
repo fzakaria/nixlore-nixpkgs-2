@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] treewide: remove trailing spaces
-Date: Tue, 19 Jan 2021 08:11:21 +0000
-Message-ID: <109911.rc559982356@nixpkgs.nixlore.dev>
-In-Reply-To: <109911.rc559972200@nixpkgs.nixlore.dev>
-References: <109911@nixpkgs.nixlore.dev> <109911.rc559972200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Wesnoth: 1.14.14 -> 1.14.15
+Date: Tue, 19 Jan 2021 08:13:11 +0000
+Message-ID: <109847.c762676218@nixpkgs.nixlore.dev>
+In-Reply-To: <109847@nixpkgs.nixlore.dev>
+References: <109847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109911#discussion_r559982356
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109847#issuecomment-762676218
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dict/dictd-db-collector.nix b/pkgs/servers/dict/dictd-db-collector.nix
-> @@ -1,72 +1,72 @@
-> [...]
-> +  accessSection = "
-> +    access {
-> +      ${allow}
-> +      ${deny}
-> +    }
-> +  ";
-> +  installPhase = ''
-> +    mkdir -p $out/share/dictd
+Result of `nixpkgs-review pr 109847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-it was messed up from before, I just want the CI to pass
+  1 package built:
+
+- wesnoth (wesnoth-dev)
