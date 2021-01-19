@@ -1,60 +1,46 @@
-From: "ashkan-leo" <ashkan-leo@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gperftools: can't be installed in mac OS (blocking mongodb)
-Date: Tue, 19 Jan 2021 06:22:03 +0000
-Message-ID: <109903@nixpkgs.nixlore.dev>
+Subject: Re: steam: 'i686-linux' with features {} is required [...] but I am a 'x86_64-linux'
+Date: Tue, 19 Jan 2021 06:24:43 +0000
+Message-ID: <109661.c762629438@nixpkgs.nixlore.dev>
+In-Reply-To: <109661@nixpkgs.nixlore.dev>
+References: <109661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109903
-X-GitHub-Login: ashkan-leo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109661#issuecomment-762629438
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
-I can't install mongodb in mac OS. I get the following errors when using nix shell
+My bad. It was something on my side.
+
+Just in case someone search on google, it was related to something in:
+
+```nix
+let
+ qemu-aarch64-static = pkgs.stdenv.mkDerivation {
+   name = "qemu-aarch64-static";
+
+   src = builtins.fetchurl {
+     url = "https://github.com/multiarch/qemu-user-static/releases/download/v5.2.0-2/qemu-aarch64-static";
+     sha256 = "0v1c8nchf5s7db11spixp2gsp94018ig7nz2ha1f4bngr0bgbk92";
+   };
+
+   dontUnpack = true;
+   installPhase = "install -D -m 0755 $src $out/bin/qemu-aarch64-static";
+ };
+in
+{
+# [...]
+
+  boot.binfmt.registrations.aarch64 = {
+   interpreter = "${qemu-aarch64-static}/bin/qemu-aarch64-static";
+   magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xb7\x00'';
+   mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\x00\xff\xfe\xff\xff\xff'';
+  };
+  nix.extraOptions = ''
+    extra-platforms = aarch64-linux
+  '';
+  nix.sandboxPaths = [ "/run/binfmt/aarch64=${qemu-aarch64-static}/bin/qemu-aarch64-static" ];
+}
 ```
-checking how clang reports undeclared, standard C functions... configure: error: in `/private/tmp/nix-build-gperftools-2.8.drv-0/gperftools-2.8':
-configure: error: cannot detect from compiler exit status or warnings
-See `config.log' for more details
-builder for '/nix/store/31v0wys0dz9clxyvjx3lc3jrnwnl3iqh-gperftools-2.8.drv' failed with exit code 1
-cannot build derivation '/nix/store/zgxzf15h0dbbp9rr04kklgaflqk6pd20-mongodb-3.4.24.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/z25i9ykzh4s75l6q1dffqyvdl9nnyckk-lorri-keep-env-hack-nix-shell.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/z25i9ykzh4s75l6q1dffqyvdl9nnyckk-lorri-keep-env-hack-nix-shell.drv' failed
-```
-and the following if I do a vanilla install `nix-env -i mongodb`
-```
-checking how clang reports undeclared, standard C functions... configure: error: in `/private/tmp/nix-build-gperftools-2.8.drv-0/gperftools-2.8':
-configure: error: cannot detect from compiler exit status or warnings
-See `config.log' for more details
-builder for '/nix/store/31v0wys0dz9clxyvjx3lc3jrnwnl3iqh-gperftools-2.8.drv' failed with exit code 1
-cannot build derivation '/nix/store/zgxzf15h0dbbp9rr04kklgaflqk6pd20-mongodb-3.4.24.drv': 1 dependencies couldn't be built
-
-```
-**To Reproduce**
-try installing mongodb by `nix-env -i mongodb` and observe the error.
-**Expected behavior**
-Should be able to install mongodb on mac os.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@kevincox @mohe2015 @timokau @dasJ @Mic92
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.2.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixpkgs-20.09pre236005.2b7c0dcdaab"`
- - channels(ashkanaleali): `"darwin, home-manager, nixpkgs-21.03pre264143.7d71001b796, nixpkgs-unstable-21.03pre264143.7d71001b796"`
- - nixpkgs: `/Users/ashkanaleali/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109903
