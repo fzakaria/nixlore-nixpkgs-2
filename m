@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-analyzer: 2021-01-04 -> 2021-01-18
-Date: Tue, 19 Jan 2021 14:40:07 +0000
-Message-ID: <109962.c762883152@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 14:40:16 +0000
+Message-ID: <109962.merged.1611067216@nixpkgs.nixlore.dev>
 In-Reply-To: <109962@nixpkgs.nixlore.dev>
 References: <109962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109962#issuecomment-762883152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109962
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer
+Merged into master as 3867c4dfd831fc0d4d4f8ef4b8992a31bf75d508.
