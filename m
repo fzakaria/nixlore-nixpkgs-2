@@ -1,27 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse-rest-password-provider: init at unstable-2020-08-02, matrix-synapse-ldap3, matrix-synapse-pam: Add metadata
-Date: Tue, 19 Jan 2021 19:54:14 +0000
-Message-ID: <110004.rc560444262@nixpkgs.nixlore.dev>
-In-Reply-To: <110004.rc560438886@nixpkgs.nixlore.dev>
-References: <110004@nixpkgs.nixlore.dev> <110004.rc560438886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki: 2.0.1 -> 2.1.0
+Date: Tue, 19 Jan 2021 19:55:42 +0000
+Message-ID: <109948.r571597327@nixpkgs.nixlore.dev>
+In-Reply-To: <109948@nixpkgs.nixlore.dev>
+References: <109948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110004#discussion_r560444262
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109948#pullrequestreview-571597327
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix b/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix
-> @@ -0,0 +1,13 @@
-> [...]
-> +  version = "unstable-2020-08-02";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ma1uta";
-> +    repo = pname;
-> +    rev = "c782c84aeab1872e73b6c29aadb99d3852e26bbd";
-> +    sha256 = "0v9900d6919yq05s08ihrc8jclpaixfm8mwi60vhxalmddgwlhjy";
-> +  };
+Approved.
 
-no.
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
