@@ -1,31 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpytop: 1.0.50 -> 1.0.59
-Date: Tue, 19 Jan 2021 07:16:20 +0000
-Message-ID: <109888.r570957749@nixpkgs.nixlore.dev>
-In-Reply-To: <109888@nixpkgs.nixlore.dev>
-References: <109888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gandi-cli: 1.5 -> 1.6
+Date: Tue, 19 Jan 2021 07:18:50 +0000
+Message-ID: <109912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109888#pullrequestreview-570957749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109912
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 1.6
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/109888#issuecomment-762649542)
-- [ ] all depending packages build
-- [x] executables tested on x86_64
+Change log: https://github.com/Gandi/gandi.cli/blob/master/CHANGES.rst#16
 
-```bash
-...ew/pr-109888]$ ./results/bpytop/bin/bpytop -v
-bpytop version: 1.0.59
-psutil version: 5.8.0
+###### Things done
 
-[...]
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109912
+base-commit: dd3238c002f51c2ab8fc325bf4fa330a29c64ed6
