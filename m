@@ -1,38 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepalived: 2.1.5 -> 2.2.1
-Date: Tue, 19 Jan 2021 21:11:30 +0000
-Message-ID: <110016.patch.444c2b9f5fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <110016@nixpkgs.nixlore.dev>
-References: <110016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-hound: init at 1.3
+Date: Tue, 19 Jan 2021 21:11:34 +0000
+Message-ID: <110013.c763144043@nixpkgs.nixlore.dev>
+In-Reply-To: <110013@nixpkgs.nixlore.dev>
+References: <110013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110016/commits/444c2b9f5fe091363585b7175dcd2d209957bcb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110013#issuecomment-763144043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/keepalived/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
-index 7ce5e0ccbf0d..a805fe7e9e6c 100644
---- a/pkgs/tools/networking/keepalived/default.nix
-+++ b/pkgs/tools/networking/keepalived/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keepalived";
--  version = "2.1.5";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "acassen";
-     repo = "keepalived";
-     rev = "v${version}";
--    sha256 = "0zdh3g491mlc0x4g8q09vq62a7pb8n13a39jnfdgrm9k29khn0sj";
-+    sha256 = "sha256-Cupi5arScECKmHCBcC0Cmm/64JhidMyNUB75YmGMJag=";
-   };
- 
-   buildInputs = [
+Result of `nixpkgs-review pr 110013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- git-hound
