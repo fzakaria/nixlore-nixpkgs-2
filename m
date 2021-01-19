@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages: init diet, irmin-chunk, mirage-block-combinators, mirage-block-ramdisk, mirage-block-unix, wodan
-Date: Tue, 19 Jan 2021 07:28:10 +0000
-Message-ID: <107667.rc559962102@nixpkgs.nixlore.dev>
-In-Reply-To: <107667.patch.9a0070616f03@nixpkgs.nixlore.dev>
-References: <107667@nixpkgs.nixlore.dev> <107667.patch.9a0070616f03@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 08:29:41 +0000
+Message-ID: <107667.rc559993139@nixpkgs.nixlore.dev>
+In-Reply-To: <107667.rc559962102@nixpkgs.nixlore.dev>
+References: <107667@nixpkgs.nixlore.dev> <107667.rc559962102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107667#discussion_r559962102
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107667#discussion_r559993139
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  propagatedBuildInputs =
 > +    [ cstruct-lwt io-page-unix logs mirage-block rresult uri ];
 
-I don’t understand this change: the `mirage-block-unix` library does not use `io-page-unix` in any way, does it?
+Its listed as a dependency, but somehow not used during the checkPhase: https://opam.ocaml.org/packages/mirage-block-unix/
