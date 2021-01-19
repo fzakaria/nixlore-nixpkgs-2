@@ -1,15 +1,22 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cawbird: 1.2.1 -> 1.3.2
-Date: Tue, 19 Jan 2021 12:37:39 +0000
-Message-ID: <109941.c762814923@nixpkgs.nixlore.dev>
-In-Reply-To: <109941@nixpkgs.nixlore.dev>
-References: <109941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
+Date: Tue, 19 Jan 2021 12:37:56 +0000
+Message-ID: <109761.rc560146823@nixpkgs.nixlore.dev>
+In-Reply-To: <109761.rc559807108@nixpkgs.nixlore.dev>
+References: <109761@nixpkgs.nixlore.dev> <109761.rc559807108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109941#issuecomment-762814923
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r560146823
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build cawbird
+> diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
+> @@ -49,6 +49,18 @@ in
+>          '';
+>        };
+>  
+> +      settingsFiles = mkOption {
+
+Yeah, this could be an option. Is there way to ensure that `configDir` exists without having to put an empty file in it, like the `consul.nix` drv does?
