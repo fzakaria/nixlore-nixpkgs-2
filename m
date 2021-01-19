@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
-Date: Tue, 19 Jan 2021 18:27:21 +0000
-Message-ID: <109996.c763034874@nixpkgs.nixlore.dev>
-In-Reply-To: <109996@nixpkgs.nixlore.dev>
-References: <109996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] python3Packages.virtualenv: 20.2.1 -> 20.3.1
+Date: Tue, 19 Jan 2021 18:28:14 +0000
+Message-ID: <109930.c763035863@nixpkgs.nixlore.dev>
+In-Reply-To: <109930@nixpkgs.nixlore.dev>
+References: <109930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996#issuecomment-763034874
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109930#issuecomment-763035863
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's de-facto revert of https://github.com/NixOS/nixpkgs/pull/36572/commits/6a560f499c5a1038a573ea961ef1d1166e1b3677
+Why was this merged into master?
+`python37Packages.virtualenv` fails to build now.
+We should revert.
