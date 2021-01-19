@@ -1,21 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devolo-home-control-api: init at 0.16.0
-Date: Tue, 19 Jan 2021 17:48:42 +0000
-Message-ID: <109987.c763010421@nixpkgs.nixlore.dev>
-In-Reply-To: <109987@nixpkgs.nixlore.dev>
-References: <109987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vim: fix galaxyline-nvim branch, add telescope-fzf-writer-nvim
+Date: Tue, 19 Jan 2021 17:49:46 +0000
+Message-ID: <109984.r571499578@nixpkgs.nixlore.dev>
+In-Reply-To: <109984@nixpkgs.nixlore.dev>
+References: <109984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109987#issuecomment-763010421
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109984#pullrequestreview-571499578
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109987` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+LGTM
 
-- python37Packages.devolo-home-control-api
-- python38Packages.devolo-home-control-api
-- python39Packages.devolo-home-control-api
+Result of nixpkgs-review pr 109984 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  28 packages built:
+
+- spacevim
+- vimPlugins.Coqtail
+- vimPlugins.nerdcommenter (vimPlugins.The_NERD_Commenter)
+- vimPlugins.nerdtree (vimPlugins.The_NERD_tree)
+- vimPlugins.coc-explorer
+- vimPlugins.coc-nvim
+- vimPlugins.completion-buffers
+- vimPlugins.deol-nvim
+- vimPlugins.galaxyline-nvim
+- vimPlugins.gruvbox-community
+- vimPlugins.haskell-vim
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-tree-lua
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.vim-clap
+- vimPlugins.vim-erlang-compiler
+- vimPlugins.vim-erlang-omnicomplete
+- vimPlugins.vim-erlang-runtime
+- vimPlugins.vim-erlang-tags
+- vimPlugins.vim-go
+- vimPlugins.vim-lsc
+- vimPlugins.vim-lsp
+- vimPlugins.vim-smoothie
+- vimPlugins.vimtex
+- vimPlugins.zig-vim
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
