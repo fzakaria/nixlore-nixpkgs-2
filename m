@@ -1,21 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
-Date: Tue, 19 Jan 2021 20:42:53 +0000
-Message-ID: <109996.rc560482690@nixpkgs.nixlore.dev>
-In-Reply-To: <109996.rc560418978@nixpkgs.nixlore.dev>
-References: <109996@nixpkgs.nixlore.dev> <109996.rc560418978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.19.2 -> 3.19.3
+Date: Tue, 19 Jan 2021 20:43:07 +0000
+Message-ID: <109923.r571642879@nixpkgs.nixlore.dev>
+In-Reply-To: <109923@nixpkgs.nixlore.dev>
+References: <109923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996#discussion_r560482690
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109923#pullrequestreview-571642879
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin
+Approved.
 
-Thanks :-)
+Reviewed-by: bachp <bachp@users.noreply.github.com>
