@@ -1,42 +1,22 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: 0.4.0 -> 0.5.0
-Date: Tue, 19 Jan 2021 10:57:37 +0000
-Message-ID: <109938.patch.986720ed9ab8@nixpkgs.nixlore.dev>
-In-Reply-To: <109938@nixpkgs.nixlore.dev>
-References: <109938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshchecker: init at 1.0
+Date: Tue, 19 Jan 2021 10:58:12 +0000
+Message-ID: <109852.c762767012@nixpkgs.nixlore.dev>
+In-Reply-To: <109852@nixpkgs.nixlore.dev>
+References: <109852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109938/commits/986720ed9ab827e4523844205feed67bd6ba2a0c
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109852#issuecomment-762767012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index ed00fb231a65..28f7b540722e 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -14,16 +14,16 @@ let
- in
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "AkihiroSuda";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0vjcbvd5yrasw97hd5mrn6cdjvfv2r03z7g1wczlszlcs8gr6nxw";
-+    sha256 = "sha256-lSvYiTh67gK9kJls7VsayV8T3H6RzFEEKe49BOWnUBw=";
-   };
- 
--  vendorSha256 = "181lp9l4i0qpiqm8wbxa4ldi1j5bm3ygmanz1xh3mkjanl0pwqjr";
-+  vendorSha256 = "sha256-qywiaNoO3pI7sfyPbwWR8BLd86RvJ2xSWwCJUsm3RkM=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Result of `nixpkgs-review pr 109852` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- sshchecker
