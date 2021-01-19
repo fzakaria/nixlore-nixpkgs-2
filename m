@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gitsigns-nvim: init at 2021-19-01
-Date: Tue, 19 Jan 2021 18:17:25 +0000
-Message-ID: <109991.r571522422@nixpkgs.nixlore.dev>
-In-Reply-To: <109991@nixpkgs.nixlore.dev>
-References: <109991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crccheck: 0.6 -> 1.0
+Date: Tue, 19 Jan 2021 18:17:27 +0000
+Message-ID: <109961.rc560386423@nixpkgs.nixlore.dev>
+In-Reply-To: <109961.rc560267316@nixpkgs.nixlore.dev>
+References: <109961@nixpkgs.nixlore.dev> <109961.rc560267316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109991#pullrequestreview-571522422
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109961#discussion_r560386423
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/crccheck/default.nix b/pkgs/development/python-modules/crccheck/default.nix
+> @@ -1,18 +1,21 @@
+> [...]
+> +{ lib, stdenv, buildPythonPackage, fetchPypi, isPy3k
+>  , nose }:
+>  
+> -buildPythonPackage rec {
+> +let
+>    pname = "crccheck";
+> -  version = "0.6";
+> +  version = "1.0";
 
-LGTM
-
-Result of nixpkgs-review pr 109991 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- spacevim
-- vimPlugins.gitsigns-nvim
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+And I prefer to use let blocks to avoid recursive attribute sets because they increase the scope complexity.
