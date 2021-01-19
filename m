@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zachlatta" <zachlatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svkbd: init at 0.3
-Date: Mon, 18 Jan 2021 19:27:54 +0000
-Message-ID: <104147.r570737950@nixpkgs.nixlore.dev>
-In-Reply-To: <104147@nixpkgs.nixlore.dev>
-References: <104147@nixpkgs.nixlore.dev>
+Subject: Re: kcm-wacomtablet not working
+Date: Tue, 19 Jan 2021 18:56:33 +0000
+Message-ID: <104384.c763052406@nixpkgs.nixlore.dev>
+In-Reply-To: <104384@nixpkgs.nixlore.dev>
+References: <104384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104147#pullrequestreview-570737950
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104384#issuecomment-763052406
+X-GitHub-Login: zachlatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Running into same problem now on 20.09.
