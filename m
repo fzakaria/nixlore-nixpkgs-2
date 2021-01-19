@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jalv: 1.6.4 -> 1.6.6
-Date: Tue, 19 Jan 2021 14:47:59 +0000
-Message-ID: <109969.patch.7c103b6ecd9d@nixpkgs.nixlore.dev>
-In-Reply-To: <109969@nixpkgs.nixlore.dev>
-References: <109969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pymata-express: init at 1.19
+Date: Tue, 19 Jan 2021 14:48:22 +0000
+Message-ID: <109970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109969/commits/7c103b6ecd9d5c48247dc6717dbbb761e1f9e390
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109970
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/jalv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python Asyncio Arduino Firmata Client
 
-diff --git a/pkgs/applications/audio/jalv/default.nix b/pkgs/applications/audio/jalv/default.nix
-index 5d322eeca934..611956089ed3 100644
---- a/pkgs/applications/audio/jalv/default.nix
-+++ b/pkgs/applications/audio/jalv/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation  rec {
-   pname = "jalv";
--  version = "1.6.4";
-+  version = "1.6.6";
- 
-   src = fetchurl {
-     url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
--    sha256 = "1wwfn7yzbs37s2rdlfjgks63svd5g14yyzd2gdl7h0z12qncwsy2";
-+    sha256 = "sha256-ktFBeBtmQ3MgfDQ868XpuM7UYfryb9zLld8AB7BjnhY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wafHook ];
+https://mryslab.github.io/pymata-express/
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109970
+base-commit: 3867c4dfd831fc0d4d4f8ef4b8992a31bf75d508
