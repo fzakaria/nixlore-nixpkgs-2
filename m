@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DarthPJB" <DarthPJB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carps-cups: init at unstable-2018-03-05
-Date: Tue, 19 Jan 2021 18:21:09 +0000
-Message-ID: <107313.merged.1611080469@nixpkgs.nixlore.dev>
-In-Reply-To: <107313@nixpkgs.nixlore.dev>
-References: <107313@nixpkgs.nixlore.dev>
+Subject: Re: Per-user packages fail to install with altered user.name
+Date: Tue, 19 Jan 2021 20:03:27 +0000
+Message-ID: <107353.c763094993@nixpkgs.nixlore.dev>
+In-Reply-To: <107353@nixpkgs.nixlore.dev>
+References: <107353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107313
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107353#issuecomment-763094993
+X-GitHub-Login: DarthPJB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1bfbb992db2ca20e5fc804ecdc174a419baa590.
+> @DarthPJB any progress on this?
+
+I've had to put it on my back-burner with the start of the year.
+I'm open to any suggestions; Though I haven't given up yet!
