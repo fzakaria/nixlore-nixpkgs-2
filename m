@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/test-driver: unrevert logging changes
-Date: Tue, 19 Jan 2021 01:06:07 +0000
-Message-ID: <98562.c762538282@nixpkgs.nixlore.dev>
-In-Reply-To: <98562@nixpkgs.nixlore.dev>
-References: <98562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-provider-libvirt: base volume snapshot or copy
+Date: Tue, 19 Jan 2021 05:45:08 +0000
+Message-ID: <98992.c762615618@nixpkgs.nixlore.dev>
+In-Reply-To: <98992@nixpkgs.nixlore.dev>
+References: <98992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98562#issuecomment-762538282
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98992#issuecomment-762615618
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mic92 Do you think this is still relevant?
+@SuperSandro2000 done
