@@ -1,40 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] belcard: 4.4.13 -> 4.4.24
-Date: Tue, 19 Jan 2021 04:36:56 +0000
-Message-ID: <109891.patch.02f5e051391d@nixpkgs.nixlore.dev>
-In-Reply-To: <109891@nixpkgs.nixlore.dev>
-References: <109891@nixpkgs.nixlore.dev>
+Subject: sysklogd doesn't build against musl-libc
+Date: Tue, 19 Jan 2021 04:43:40 +0000
+Message-ID: <109892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109891/commits/02f5e051391debbb3d06979e9c30c68d0c7204a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109892
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/belcard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+sysklogd fails to build when built against musl-libc
 
-diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
-index 35de9fb93477..df4e5329018d 100644
---- a/pkgs/development/libraries/belcard/default.nix
-+++ b/pkgs/development/libraries/belcard/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "belcard";
--  version = "4.4.13";
-+  version = "4.4.24";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.linphone.org";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "16x2xp8d0a115132zhy1kpxkyj86ia7vrsnpjdg78fnbvmvysc8m";
-+    sha256 = "sha256-FTHtd93LOnRek9fqvI+KBkk/+53Bwy9GKCEo0NDtops=";
-   };
- 
-   buildInputs = [ bctoolbox belr ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build -A pkgsMusl.sysklogd`
+
+**Expected behavior**
+Package should build.
+
+**Notify maintainers**
+no maintainers, because apparently this is ancient.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.54, NixOS, 20.03.2685.977000f149b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+ - channels(root): `"nixos-20.03.2685.977000f149b, nixos-unstable-20.09pre236721.840c782d507, nixpkgs-unstable-20.09pre237004.76f2e271a2e"`
+ - channels(pjjw): `"home-manager, nixos-21.03pre263901.68398d2dd50, nixpkgs-21.03pre264143.7d71001b796, nixpkgs-unstable-21.03pre264143.7d71001b796"`
+ - nixpkgs: `/home/pjjw/.nix-defexpr/channels/nixpkgs`
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: sysklogd
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/109892
