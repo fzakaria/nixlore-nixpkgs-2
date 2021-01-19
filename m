@@ -1,21 +1,18 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsmasq: 2.82 -> 2.83
-Date: Tue, 19 Jan 2021 14:46:23 +0000
-Message-ID: <109968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsmasq: 2.82 -> 2.83, pname + version
+Date: Tue, 19 Jan 2021 14:46:24 +0000
+Message-ID: <109968.patch.cecd2c83626a@nixpkgs.nixlore.dev>
+In-Reply-To: <109968@nixpkgs.nixlore.dev>
+References: <109968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109968/commits/cecd2c83626ad2722df40a18a6dfc19e7a10b22c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.thekelleys.org.uk/dnsmasq/CHANGELOG
-https://www.openwall.com/lists/oss-security/2021/01/19/1
-
-This update fixes several CVEs:
+CVEs:
 CVE-2020-25681
 CVE-2020-25682
 CVE-2020-25683
@@ -23,21 +20,27 @@ CVE-2020-25687
 CVE-2020-25684
 CVE-2020-25685
 CVE-2020-25686
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109968
-base-commit: 5c216f96ccad7c21c70389a990fc14ae14857306
+ pkgs/tools/networking/dnsmasq/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
+index b8b88e193955..d92408b36690 100644
+--- a/pkgs/tools/networking/dnsmasq/default.nix
++++ b/pkgs/tools/networking/dnsmasq/default.nix
+@@ -12,11 +12,12 @@ let
+   ]);
+ in
+ stdenv.mkDerivation rec {
+-  name = "dnsmasq-2.82";
++  pname = "dnsmasq";
++  version = "2.83";
+ 
+   src = fetchurl {
+-    url = "http://www.thekelleys.org.uk/dnsmasq/${name}.tar.xz";
+-    sha256 = "0cn1xd1s6xs78jmrmwjnh9m6w3q38pk6dyqy2phvasqiyd33cll4";
++    url = "http://www.thekelleys.org.uk/dnsmasq/${pname}-${version}.tar.xz";
++    sha256 = "1sjamz1v588qf35m8z6wcqkjk5w12bqhj7d7p48dj8jyn3lgghgz";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
