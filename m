@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins-job-builder: 3.7.0 -> 3.8.0
-Date: Tue, 19 Jan 2021 15:29:12 +0000
-Message-ID: <109975.patch.27786f9b1ced@nixpkgs.nixlore.dev>
-In-Reply-To: <109975@nixpkgs.nixlore.dev>
-References: <109975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioflo: init at 0.4.2
+Date: Tue, 19 Jan 2021 15:30:05 +0000
+Message-ID: <109974.c762918283@nixpkgs.nixlore.dev>
+In-Reply-To: <109974@nixpkgs.nixlore.dev>
+References: <109974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109975/commits/27786f9b1cedeba5dc61b943f9ab79d9df096912
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109974#issuecomment-762918283
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jenkins-job-builder/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/python-modules/jenkins-job-builder/default.nix b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-index 3cc2bb69e0e9..371fd4b88309 100644
---- a/pkgs/development/python-modules/jenkins-job-builder/default.nix
-+++ b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "jenkins-job-builder";
--  version = "3.7.0";
-+  version = "3.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bca1f458206fc8be82d790685b603d4158e2034a651f2e148e31526984b9d551";
-+    sha256 = "sha256-uRyeRP1y3GS7tXb0kHLBi7+trJRme/Ke3xgOY+LqZ6k=";
-   };
- 
-   postPatch = ''
+Result of `nixpkgs-review pr 109974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.aioflo
+- python38Packages.aioflo
+- python39Packages.aioflo
