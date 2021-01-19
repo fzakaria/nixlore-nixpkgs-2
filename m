@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angle-grinder: 0.15.0 -> 0.16
-Date: Tue, 19 Jan 2021 06:36:56 +0000
-Message-ID: <109905.patch.1b0e552fad7d@nixpkgs.nixlore.dev>
-In-Reply-To: <109905@nixpkgs.nixlore.dev>
-References: <109905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-pam: remove broken musl pam_exec patch
+Date: Tue, 19 Jan 2021 06:40:27 +0000
+Message-ID: <109906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109905/commits/1b0e552fad7dff80c323c1d93bd073afdd1bc7e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109906
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/angle-grinder/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+it looks like this build wasn't tested with musl-libc after upgrading to
+1.5.1, and has been broken in this configuration since, as the removed
+patch does not apply cleanly. the good news is it's been fixed upstream,
+rendering it unnecessary.
 
-diff --git a/pkgs/tools/text/angle-grinder/default.nix b/pkgs/tools/text/angle-grinder/default.nix
-index e04530b8110b..82ca3ff0f603 100644
---- a/pkgs/tools/text/angle-grinder/default.nix
-+++ b/pkgs/tools/text/angle-grinder/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "angle-grinder";
--  version = "0.15.0";
-+  version = "0.16";
- 
-   src = fetchFromGitHub {
-     owner = "rcoh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1m5yj9412kjlnqi1nwh44i627ip0kqcbhvwgh87gl5vgd2a0m091";
-+    sha256 = "sha256-cGYhGcNalmc/Gr7mY1Fycs8cZYaIy622DFIL64LT+gE=";
-   };
- 
--  cargoSha256 = "0y4c1gja0i3h2whjpm74yf3z1y85pkwmpmrl2fjsyy0mn493hzv8";
-+  cargoSha256 = "sha256-NkghuZHNT3Rq2wqiyKzjP+u9ZpeHU5H6oBLS0oQ7LcU=";
- 
-   meta = with lib; {
-     description = "Slice and dice logs on the command line";
+###### Motivation for this change
+linux-pam fails to build with musl-libc
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109906
+base-commit: 3ffc05e1dba2874cbb30b1ebc0e3dfe531e06249
