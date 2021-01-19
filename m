@@ -1,85 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.graphviz: 0.14.1 -> 0.16
-Date: Tue, 19 Jan 2021 14:11:06 +0000
-Message-ID: <109507.c762863605@nixpkgs.nixlore.dev>
-In-Reply-To: <109507@nixpkgs.nixlore.dev>
-References: <109507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dune_2: 2.7.1 -> 2.8.1, ocamlPackages.mdx: 1.7.0 -> 1.8.0
+Date: Tue, 19 Jan 2021 14:15:03 +0000
+Message-ID: <109325.merged.1611065703@nixpkgs.nixlore.dev>
+In-Reply-To: <109325@nixpkgs.nixlore.dev>
+References: <109325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109507#issuecomment-762863605
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109325
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-5 packages marked as broken and skipped:
-
-- pepper
-- python37Packages.optuna
-- python38Packages.optuna
-- python39Packages.pyalgotrade
-- python39Packages.pyro-ppl
-
-  4 packages failed to build and are new build failures:
-
-- python37Packages.dask-xgboost: log was empty
-- python37Packages.xgboost: log was empty
-- python38Packages.dask-xgboost: log was empty
-- python38Packages.xgboost: log was empty
-
-49 packages built:
-
-- beets
-- flexget
-- mnemosyne
-- python37Packages.WSME
-- python37Packages.cherrypy
-- python37Packages.graphviz
-- python37Packages.heudiconv
-- python37Packages.ibis-framework
-- python37Packages.mxnet
-- python37Packages.nipype
-- python37Packages.objgraph
-- python37Packages.prov
-- python37Packages.pyalgotrade
-- python37Packages.pyro-ppl
-- python37Packages.pysonos
-- python37Packages.skidl
-- python37Packages.soco
-- python37Packages.streamz
-- python37Packages.ws4py
-- python37Packages.xdot
-- python37Packages.zerobin
-- python38Packages.WSME
-- python38Packages.cherrypy
-- python38Packages.graphviz
-- python38Packages.mxnet
-- python38Packages.nipype
-- python38Packages.objgraph
-- python38Packages.prov
-- python38Packages.pyalgotrade
-- python38Packages.pyro-ppl
-- python38Packages.pysonos
-- python38Packages.skidl
-- python38Packages.soco
-- python38Packages.streamz
-- python38Packages.ws4py
-- xdot (python38Packages.xdot)
-- python38Packages.zerobin
-- python39Packages.cherrypy
-- python39Packages.graphviz
-- python39Packages.mxnet
-- python39Packages.objgraph
-- python39Packages.prov
-- python39Packages.skidl
-- python39Packages.soco
-- python39Packages.ws4py
-- python39Packages.xdot
-- python39Packages.zerobin
-- sabnzbd
-- tribler
+Merged into master as 80bf06e78b1488bccb1c34602e42a6f10131e00c.
