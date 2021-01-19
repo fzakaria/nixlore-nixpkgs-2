@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dstat: 0.7.3 -> 0.7.4
-Date: Tue, 19 Jan 2021 16:57:36 +0000
-Message-ID: <107040.merged.1611075456@nixpkgs.nixlore.dev>
-In-Reply-To: <107040@nixpkgs.nixlore.dev>
-References: <107040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 5.1.0 -> 5.2.0
+Date: Tue, 19 Jan 2021 21:26:32 +0000
+Message-ID: <106988.c763151864@nixpkgs.nixlore.dev>
+In-Reply-To: <106988@nixpkgs.nixlore.dev>
+References: <106988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107040
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106988#issuecomment-763151864
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 829a060202772fd055b1295f6fe7782ce2f35f15.
+@drewrisinger Awesome. I gave this a shot and it builds and works. :) The changes look great as well.
