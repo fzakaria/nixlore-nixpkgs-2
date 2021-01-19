@@ -1,27 +1,34 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vendor-reset: init at unstable-2021-02-16
-Date: Tue, 19 Jan 2021 12:32:44 +0000
-Message-ID: <103816.rc560143898@nixpkgs.nixlore.dev>
-In-Reply-To: <103816.rc559725292@nixpkgs.nixlore.dev>
-References: <103816@nixpkgs.nixlore.dev> <103816.rc559725292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] etebase-server: init at 0.7.0
+Date: Tue, 19 Jan 2021 15:51:28 +0000
+Message-ID: <104003.rc560280871@nixpkgs.nixlore.dev>
+In-Reply-To: <104003.rc559859433@nixpkgs.nixlore.dev>
+References: <104003@nixpkgs.nixlore.dev> <104003.rc559859433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103816#discussion_r560143898
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104003#discussion_r560280871
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/vendor-reset/default.nix b/pkgs/os-specific/linux/vendor-reset/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/drf-nested-routers/default.nix b/pkgs/development/python-modules/drf-nested-routers/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  installPhase = ''
-> +    install -D vendor-reset.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
-> +  '';
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Linux kernel vendor specific hardware reset module";
-> +    homepage = "https://github.com/gnif/vendor-reset";
-> +    license = licenses.gpl2;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0rizimr0sxzspc8gn1fd2z1bp62x0wkkr29vwr4nbcg96dik4slx";
+> +  };
+> +
+> +  propagateBuildInputs = [ setuptools ];
+> +  buildInputs = [ django djangorestframework ];
 
-Ok, I'll change it. Now I see that gpl2 is a deprecated alias for gpl2Only.
+I can move `django` to `propagateBuildInputs`, but if I move `djangorestframework` it'll fail:
+```
+  Executing pipInstallPhase
+  /build/drf-nested-routers-0.92.5/dist /build/drf-nested-routers-0.92.5
+  Processing ./drf_nested_routers-0.92.5-py2.py3-none-any.whl
+  ERROR: Could not find a version that satisfies the requirement Django>=1.11 (from drf-nested-routers)
+  ERROR: No matching distribution found for Django>=1.11
+```
