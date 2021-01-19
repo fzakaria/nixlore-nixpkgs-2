@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
-Date: Tue, 19 Jan 2021 19:10:55 +0000
-Message-ID: <109996.rc560418978@nixpkgs.nixlore.dev>
-In-Reply-To: <109996.patch.fb7a68de6680@nixpkgs.nixlore.dev>
-References: <109996@nixpkgs.nixlore.dev> <109996.patch.fb7a68de6680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] python3Packages.virtualenv: 20.2.1 -> 20.3.1
+Date: Tue, 19 Jan 2021 19:12:12 +0000
+Message-ID: <109930.c763066852@nixpkgs.nixlore.dev>
+In-Reply-To: <109930@nixpkgs.nixlore.dev>
+References: <109930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996#discussion_r560418978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109930#issuecomment-763066852
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin
-
-```suggestion
-  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin
-```
-
-stdenv.lib is deprecated.
+reverted in https://github.com/NixOS/nixpkgs/commit/c98d6ce51f1ec9bcb2ce49d8210f3ce51dd7b29a https://github.com/NixOS/nixpkgs/commit/135a14fa45de3de39dc97336ab7f15fc442451dc
