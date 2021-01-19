@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tecoc: 20150606 -> unstable-2020-11-03
-Date: Tue, 19 Jan 2021 15:38:51 +0000
-Message-ID: <109848.rc560271137@nixpkgs.nixlore.dev>
-In-Reply-To: <109848@nixpkgs.nixlore.dev>
-References: <109848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse-mat: 1.10.0.20200225 -> 1.11.0.20201202
+Date: Tue, 19 Jan 2021 15:40:44 +0000
+Message-ID: <109939.r571373114@nixpkgs.nixlore.dev>
+In-Reply-To: <109939@nixpkgs.nixlore.dev>
+References: <109939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109848#discussion_r560271137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109939#pullrequestreview-571373114
+X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
-> @@ -15,7 +31,14 @@ stdenv.mkDerivation rec {
->      fetchSubmodules = true;
->    };
->  
-> -  buildInputs = [ gdk-pixbuf gjs glib gsettings-desktop-schemas gtk3 webkitgtk ];
+Approved.
 
-I don't think anything got changed here. It would be probably better to revert this.
+App tested in NixOS, took heap dump and analyzed correctly. Report browser working correctly as well.
+
+Reviewed-by: ktor <ktor@users.noreply.github.com>
