@@ -1,31 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vim: fix galaxyline-nvim branch, add telescope-fzf-writer-nvim
-Date: Tue, 19 Jan 2021 17:17:24 +0000
-Message-ID: <109984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.galaxyline-nvim: fix branch
+Date: Tue, 19 Jan 2021 17:17:25 +0000
+Message-ID: <109984.patch.5bb4f7ec81ab@nixpkgs.nixlore.dev>
+In-Reply-To: <109984@nixpkgs.nixlore.dev>
+References: <109984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109984/commits/5bb4f7ec81ab1692cce12e0c92330d5f65b99e40
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109984
-base-commit: 7539f489b4811a7f6bf6d28f8d7044a7204fc1e4
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index d35f647126c8..ba3344f9b6e9 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -132,7 +132,7 @@ gentoo/gentoo-syntax
+ GEverding/vim-hocon
+ gfanto/fzf-lsp.nvim@main
+ gibiansky/vim-textobj-haskell
+-glepnir/galaxyline.nvim
++glepnir/galaxyline.nvim@main
+ glts/vim-textobj-comment
+ godlygeek/csapprox
+ godlygeek/tabular
