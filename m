@@ -1,40 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bctoolbox: 4.4.21 -> 4.4.24
-Date: Tue, 19 Jan 2021 04:45:45 +0000
-Message-ID: <109893.patch.2de88ea582da@nixpkgs.nixlore.dev>
-In-Reply-To: <109893@nixpkgs.nixlore.dev>
-References: <109893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sysklogd: fix building against musl
+Date: Tue, 19 Jan 2021 04:47:09 +0000
+Message-ID: <109894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109893/commits/2de88ea582da90b51198d5f8188ac095d7276f49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109894
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+taking guidance from alpine linux's [patch][1], removed a few ifdefs and
+fixed up some includes.
 
-diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
-index 655d3a5808a9..57a2c10ce967 100644
---- a/pkgs/development/libraries/bctoolbox/default.nix
-+++ b/pkgs/development/libraries/bctoolbox/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bctoolbox";
--  version = "4.4.21";
-+  version = "4.4.24";
- 
-   nativeBuildInputs = [ cmake bcunit ];
-   buildInputs = [ mbedtls ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "0bfswwvvdshaahg4jd2j10f0sci8809s4khajd0m6b059zwc7y25";
-+    sha256 = "sha256-RfjD+E8FLFNBkwpOohNAKDINHAhSNEkeVArqtjfn2i0=";
-   };
- 
-   # Do not build static libraries
+[1]: https://git.alpinelinux.org/aports/tree/main/sysklogd/fix-includes.patch
+
+Fixes #109892.
+
+###### Motivation for this change
+currently, sysklogd won't build with musl-libc, due to some directives narrowly targeting glibc. with this patch, it builds and runs.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109894
+base-commit: 3b2ef0493a234ad880cc8b38483b233c0869d249
