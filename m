@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: use jdk11
-Date: Tue, 19 Jan 2021 11:04:29 +0000
-Message-ID: <109832.merged.1611054269@nixpkgs.nixlore.dev>
-In-Reply-To: <109832@nixpkgs.nixlore.dev>
-References: <109832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkrootkit: 0.53 -> 0.54
+Date: Tue, 19 Jan 2021 11:07:43 +0000
+Message-ID: <109926.c762772059@nixpkgs.nixlore.dev>
+In-Reply-To: <109926@nixpkgs.nixlore.dev>
+References: <109926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109926#issuecomment-762772059
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5a2a025456ca83bc592c27786b8d8d68d83b55e.
+Result of `nixpkgs-review pr 109926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- chkrootkit
