@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sqlx-cli: init at 0.2.0
-Date: Tue, 19 Jan 2021 14:23:09 +0000
-Message-ID: <109917.rc560210973@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 14:23:13 +0000
+Message-ID: <109917.rc560211021@nixpkgs.nixlore.dev>
 In-Reply-To: <109917.patch.f54456ed9662@nixpkgs.nixlore.dev>
 References: <109917@nixpkgs.nixlore.dev> <109917.patch.f54456ed9662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109917#discussion_r560210973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109917#discussion_r560211021
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
 > @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "1cxihnk82anyvryvl0d95323ppjn4v27ykz2c1sflmva7k34prhd";
-> +
-> +  doCheck = false;
-> +  cargoBuildFlags = [ "-p sqlx-cli" ];
-> +
-> +  nativeBuildInputs = [ pkgconfig ];
+> +{ lib, rustPlatform, fetchFromGitHub, pkgconfig, openssl }:
 
 ```suggestion
-  nativeBuildInputs = [ pkg-config ];
+{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl }:
 ```
