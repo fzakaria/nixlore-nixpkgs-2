@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: 2.7.2 -> 2.10.4 (stable) + 2.9.0-4.0.dev -> 2.12.0-223.0.dev (dev)
-Date: Tue, 19 Jan 2021 18:04:08 +0000
-Message-ID: <96174.r571511578@nixpkgs.nixlore.dev>
-In-Reply-To: <96174@nixpkgs.nixlore.dev>
-References: <96174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haste-client: Init at 0.2.3
+Date: Tue, 19 Jan 2021 18:24:58 +0000
+Message-ID: <96536.c763033500@nixpkgs.nixlore.dev>
+In-Reply-To: <96536@nixpkgs.nixlore.dev>
+References: <96536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96174#pullrequestreview-571511578
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96536#issuecomment-763033500
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I believe the issue is the use of the `bundlerEnv` as a propagated build input, which no other package does. I believe it should be replaced with a `bundlerApp` usage, which seems to be what @SCOTT-HAMILTON intended, without silently breaking a piece of infrastructure way higher up.
