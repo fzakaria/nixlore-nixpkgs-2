@@ -1,32 +1,54 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.crccheck: 0.6 -> 1.0
-Date: Tue, 19 Jan 2021 14:01:06 +0000
-Message-ID: <109961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.crccheck: 0.6 -> 1.0
+Date: Tue, 19 Jan 2021 14:01:07 +0000
+Message-ID: <109961.patch.237dcf208abe@nixpkgs.nixlore.dev>
+In-Reply-To: <109961@nixpkgs.nixlore.dev>
+References: <109961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109961/commits/237dcf208abe8e29676d1928ce7b0691f6a55dbf
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Follow up on #99446 with less of the confusion and mess.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109961
-base-commit: 337475b19928203eac8f7a1eded5f3aeef232134
+ .../python-modules/crccheck/default.nix         | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/crccheck/default.nix b/pkgs/development/python-modules/crccheck/default.nix
+index 1ddf2a2ba684..8dc038012852 100644
+--- a/pkgs/development/python-modules/crccheck/default.nix
++++ b/pkgs/development/python-modules/crccheck/default.nix
+@@ -1,21 +1,24 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi
++{ lib, stdenv, buildPythonPackage, fetchPypi, isPy3k
+ , nose }:
+ 
+-buildPythonPackage rec {
++let
+   pname = "crccheck";
+-  version = "0.6";
++  version = "1.0";
++in buildPythonPackage {
++  inherit pname version;
+ 
+-  buildInputs = [ nose ];
++  checkInputs = [ nose ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ckymm6s5kw08i1j35fy2cfha1hyq94pq1kc66brb552qgjs91jn";
+-    extension = "zip";
++    sha256 = "1ay9lgy80j7lklm07iw2wq7giwnv9fbv50mncblqlc39y322vi0p";
+   };
+ 
++  disabled = !isPy3k;
++
+   meta = with lib; {
+     description = "Python library for CRCs and checksums";
+-    homepage = "https://bitbucket.org/martin_scharrer/crccheck";
++    homepage = "https://sourceforge.net/projects/crccheck/";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ etu ];
+     platforms = platforms.linux;
