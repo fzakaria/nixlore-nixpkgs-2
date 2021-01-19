@@ -1,29 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-2fa: 1.1.0 -> 1.2.0
-Date: Tue, 19 Jan 2021 07:24:14 +0000
-Message-ID: <109886.r570961782@nixpkgs.nixlore.dev>
-In-Reply-To: <109886@nixpkgs.nixlore.dev>
-References: <109886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: pkgs.pkgconfig -> pkgs.pkg-config, move pkgconfig to alias.nix
+Date: Tue, 19 Jan 2021 07:24:21 +0000
+Message-ID: <109887.c762654398@nixpkgs.nixlore.dev>
+In-Reply-To: <109887@nixpkgs.nixlore.dev>
+References: <109887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109886#pullrequestreview-570961782
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887#issuecomment-762654398
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+no new failures
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/109886#issuecomment-762653664)
-- [ ] all depending packages build
-- [x] executables tested on x86_64
+```
+https://github.com/NixOS/nixpkgs/pull/109887
 
-```bash
-...ew/pr-109886]$ ./results/go-2fa/bin/2fa -h
-usage:
-	2fa -add [-7] [-8] [-hotp] keyname
-	2fa -list
-[...]
+1 package marked as broken and skipped:
+rapcad
+
+8 packages failed to build:
+batctl houdini influxdb2 libjson-rpc-cpp php73Extensions.imagick php74Extensions.imagick php80Extensions.imagick quartus-prime-lite
+
+61 packages built:
+appimage-run arduino-ci arduino-cli bitscope.chart bitscope.console bitscope.display bitscope.dso bitscope.logic bitscope.meter bitscope.proto bitscope.server blas-reference clonehero cloudcompare conda dropbox dropbox-cli esphome fahclient flutter flutter-beta flutter-dev hover imagemagick7 imagemagick7Big imagemagick7_light ldgallery left4gore-bin libsForQt5.dxflib libsForQt512.dxflib libsForQt514.dxflib libtensorflow-bin lightworks mate.caja-dropbox paperless pkgconfig pkgconfigUpstream platformio plex portmod python37Packages.SQLAlchemy-ImageAttach python37Packages.Wand python37Packages.fenics python37Packages.goocalendar python38Packages.SQLAlchemy-ImageAttach python38Packages.Wand python38Packages.fenics python38Packages.goocalendar python39Packages.SQLAlchemy-ImageAttach python39Packages.Wand python39Packages.fenics python39Packages.goocalendar radare2-cutter saga sidequest tryton vapoursynth vapoursynth-editor vapoursynth-mvtools vmware-horizon-client zulip
 ```
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+EDIT: I lied, the spam from houdini and quartus made it appear that packages were failing for other reasons
