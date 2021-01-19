@@ -1,31 +1,31 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] cinnamon.cinnamon-screensaver: fix libgnomekbd alias
-Date: Tue, 19 Jan 2021 03:17:15 +0000
-Message-ID: <109887.patch.2befb3cb8304@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/manual: pkgconfig -> pkg-config
+Date: Tue, 19 Jan 2021 03:17:16 +0000
+Message-ID: <109887.patch.674a52b95ece@nixpkgs.nixlore.dev>
 In-Reply-To: <109887@nixpkgs.nixlore.dev>
 References: <109887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887/commits/2befb3cb83049a1e0e33e183a8a1469e3306730a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887/commits/674a52b95ece16cbed98d2bfebae70f31f707964
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix | 2 +-
+ nixos/doc/manual/configuration/linux-kernel.xml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-index 8c213a2854c4..80a026e88361 100644
---- a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
-     cairo
-     cinnamon-desktop
-     cinnamon-common
--    gnome3.libgnomekbd
-+    libgnomekbd
-     gnome3.caribou
- 
-     # things
+diff --git a/nixos/doc/manual/configuration/linux-kernel.xml b/nixos/doc/manual/configuration/linux-kernel.xml
+index dbdcc9414954..529ac1b1cd46 100644
+--- a/nixos/doc/manual/configuration/linux-kernel.xml
++++ b/nixos/doc/manual/configuration/linux-kernel.xml
+@@ -87,7 +87,7 @@ nixpkgs.config.packageOverrides = pkgs:
+    You can edit the config with this snippet (by default <command>make
+    menuconfig</command> won't work out of the box on nixos):
+ <screen><![CDATA[
+-      nix-shell -E 'with import <nixpkgs> {}; kernelToOverride.overrideAttrs (o: {nativeBuildInputs=o.nativeBuildInputs ++ [ pkgconfig ncurses ];})'
++      nix-shell -E 'with import <nixpkgs> {}; kernelToOverride.overrideAttrs (o: {nativeBuildInputs=o.nativeBuildInputs ++ [ pkg-config ncurses ];})'
+   ]]></screen>
+    or you can let nixpkgs generate the configuration. Nixpkgs generates it via
+    answering the interactive kernel utility <command>make config</command>. The
