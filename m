@@ -1,58 +1,55 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] aften: use spaces for indentation
-Date: Tue, 19 Jan 2021 23:51:03 +0000
-Message-ID: <110040.patch.4d54e4da6729@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] iceshelf: use spaces for indentation
+Date: Tue, 19 Jan 2021 23:51:04 +0000
+Message-ID: <110040.patch.1e66fefbfc3d@nixpkgs.nixlore.dev>
 In-Reply-To: <110040@nixpkgs.nixlore.dev>
 References: <110040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110040/commits/4d54e4da6729f937cacd15a4a17559ed92bbc1a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110040/commits/1e66fefbfc3dd93482da91a7e691243ff61d0cf8
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aften/default.nix | 28 ++++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ pkgs/tools/backup/iceshelf/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/aften/default.nix b/pkgs/development/libraries/aften/default.nix
-index a1d4c2259091..d50cbe26e560 100644
---- a/pkgs/development/libraries/aften/default.nix
-+++ b/pkgs/development/libraries/aften/default.nix
-@@ -1,21 +1,21 @@
- { stdenv, fetchurl, cmake }:
+diff --git a/pkgs/tools/backup/iceshelf/default.nix b/pkgs/tools/backup/iceshelf/default.nix
+index 546339ca002a..eb5e883bdacf 100644
+--- a/pkgs/tools/backup/iceshelf/default.nix
++++ b/pkgs/tools/backup/iceshelf/default.nix
+@@ -6,11 +6,11 @@ python3.pkgs.buildPythonApplication rec {
  
- stdenv.mkDerivation rec {
--	pname = "aften";
--	version = "0.0.8";
--	src = fetchurl {
--		url = "mirror://sourceforge/aften/${pname}-${version}.tar.bz2";
--		sha256 = "02hc5x9vkgng1v9bzvza9985ifrjd7fjr7nlpvazp4mv6dr89k47";
--	};
-+  pname = "aften";
-+  version = "0.0.8";
-+  src = fetchurl {
-+    url = "mirror://sourceforge/aften/${pname}-${version}.tar.bz2";
-+    sha256 = "02hc5x9vkgng1v9bzvza9985ifrjd7fjr7nlpvazp4mv6dr89k47";
-+  };
+   format = "other";
  
--	nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ];
+-	src = fetchFromGitHub {
+-		owner = "mrworf";
+-		repo = pname;
+-		rev = "26768dde3fc54fa412e523eb8f8552e866b4853b";
+-		sha256 = "08rcbd14vn7312rmk2hyvdzvhibri31c4r5lzdrwb1n1y9q761qm";
++  src = fetchFromGitHub {
++    owner = "mrworf";
++    repo = pname;
++    rev = "26768dde3fc54fa412e523eb8f8552e866b4853b";
++    sha256 = "08rcbd14vn7312rmk2hyvdzvhibri31c4r5lzdrwb1n1y9q761qm";
+   };
  
--	cmakeFlags = [ "-DSHARED=ON" ];
-+  cmakeFlags = [ "-DSHARED=ON" ];
+   propagatedBuildInputs = [
+@@ -19,12 +19,12 @@ python3.pkgs.buildPythonApplication rec {
+     python3.pkgs.python-gnupg
+   ];
  
--	meta = {
--		description = "An audio encoder which generates compressed audio streams based on ATSC A/52 specification";
--		homepage = "http://aften.sourceforge.net/";
--		license = stdenv.lib.licenses.lgpl2;
--		platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
--	};
-+  meta = {
-+    description = "An audio encoder which generates compressed audio streams based on ATSC A/52 specification";
-+    homepage = "http://aften.sourceforge.net/";
-+    license = stdenv.lib.licenses.lgpl2;
-+    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
-+  };
- }
+-	installPhase = ''
+-		mkdir -p $out/bin $out/share/doc/${pname} $out/${python3.sitePackages}
++  installPhase = ''
++    mkdir -p $out/bin $out/share/doc/${pname} $out/${python3.sitePackages}
+     cp -v iceshelf iceshelf-restore $out/bin
+     cp -v iceshelf.sample.conf $out/share/doc/${pname}/
+     cp -rv modules $out/${python3.sitePackages}
+-	'';
++  '';
+ 
+   meta = with lib; {
+     description = "A simple tool to allow storage of signed, encrypted, incremental backups using Amazon's Glacier storage";
