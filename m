@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mindustry fails to start
-Date: Tue, 19 Jan 2021 11:40:20 +0000
-Message-ID: <109798.c762788085@nixpkgs.nixlore.dev>
-In-Reply-To: <109798@nixpkgs.nixlore.dev>
-References: <109798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-2fa: 1.1.0 -> 1.2.0
+Date: Tue, 19 Jan 2021 11:41:23 +0000
+Message-ID: <109886.merged.1611056483@nixpkgs.nixlore.dev>
+In-Reply-To: <109886@nixpkgs.nixlore.dev>
+References: <109886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109798#issuecomment-762788085
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109886
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@12Boti please try this:
-
-```
-rm -rf /tmp/arc ./*.so
-nix-shell --pure -p mindustry --run mindustry -I nixpkgs=https://github.com/petabyteboy/nixpkgs/archive/feature/mindustry-fix.tar.gz
+Merged into master as 93171dde69ef2facd0a293fcc050695bcc4badf2.
