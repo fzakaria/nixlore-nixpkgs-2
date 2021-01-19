@@ -1,15 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kstars: 3.5.0 -> 3.5.1
-Date: Tue, 19 Jan 2021 20:40:42 +0000
-Message-ID: <110002.merged.1611088842@nixpkgs.nixlore.dev>
-In-Reply-To: <110002@nixpkgs.nixlore.dev>
-References: <110002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
+Date: Tue, 19 Jan 2021 20:42:53 +0000
+Message-ID: <109996.rc560482690@nixpkgs.nixlore.dev>
+In-Reply-To: <109996.rc560418978@nixpkgs.nixlore.dev>
+References: <109996@nixpkgs.nixlore.dev> <109996.rc560418978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110002
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996#discussion_r560482690
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29f5fe1faa1c89dd5a1c68cb94bfa0536b6ecf15.
+> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin
+
+Thanks :-)
