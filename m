@@ -1,61 +1,17 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cawbird: 1.2.1 -> 1.3.2
-Date: Tue, 19 Jan 2021 11:19:51 +0000
-Message-ID: <109941.patch.a83e71637668@nixpkgs.nixlore.dev>
-In-Reply-To: <109941@nixpkgs.nixlore.dev>
-References: <109941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx5-mozc: init at 2.26.4220.102
+Date: Tue, 19 Jan 2021 11:20:47 +0000
+Message-ID: <109735.c762778806@nixpkgs.nixlore.dev>
+In-Reply-To: <109735@nixpkgs.nixlore.dev>
+References: <109735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109941/commits/a83e71637668ff80b22e0743911c7a1aa98363dd
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109735#issuecomment-762778806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- minor feature and bugfix release
-- adds dependency on liboauth
-- changelogs:
-    - https://github.com/IBBoard/cawbird/releases/tag/v1.3
-    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.1
-    - https://github.com/IBBoard/cawbird/releases/tag/v1.3.2
----
- pkgs/applications/networking/cawbird/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
-index 445ee89d5cd6..9cf0e715e0e6 100644
---- a/pkgs/applications/networking/cawbird/default.nix
-+++ b/pkgs/applications/networking/cawbird/default.nix
-@@ -5,6 +5,7 @@
- , json-glib
- , sqlite
- , libsoup
-+, liboauth
- , gettext
- , gspell
- , vala
-@@ -21,14 +22,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.1";
-+  version = "1.3.2";
-   pname = "cawbird";
- 
-   src = fetchFromGitHub {
-     owner = "IBBoard";
-     repo = "cawbird";
-     rev = "v${version}";
--    sha256 = "11s8x48syy5wjj23ab4bn5jxhi7l5sx7aw6q2ggk99v042hxh3h2";
-+    sha256 = "1baw3h5wq2ib4bnphazq7n9c9wc94g0n6v4y5kg71n1dir0c3jkh";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
-     json-glib
-     sqlite
-     libsoup
-+    liboauth
-     gettext
-     dconf
-     gspell
+```
+hash mismatch in fixed-output derivation '/nix/store/p3y5023i21c3d3l2f1lq343rs1k8924d-0007-Update-src-base-absl.gyp.patch':                                                                   wanted: sha256:185zifx4swmcnrd07106l95xcwj7p4bmjwg5a031vw5xcq1w3d78                                                                                                                         got:    sha256:1pv6k8d3nh28jkr5928h2h0prlgic2q778bkn4p20aq34x8v892j                                                                                                                       cannot build derivation '/nix/store/cppzvjbzagwy0k21ab0y2a2q8b3pkq02-fcitx5-mozc-2.26.4220.102.drv': 1 dependencies couldn't be built                                                       cannot build derivation '/nix/store/9vl9z0fy4awrpphchrw09fbc0nzms7yf-env.drv': 1 dependencies couldn't be built 
+```
