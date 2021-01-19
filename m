@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gperftools: drop an option that seems no longer supported
-Date: Tue, 19 Jan 2021 20:44:55 +0000
-Message-ID: <109996.merged.1611089095@nixpkgs.nixlore.dev>
-In-Reply-To: <109996@nixpkgs.nixlore.dev>
-References: <109996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse-rest-password-provider: init at unstable-2020-08-02, matrix-synapse-ldap3, matrix-synapse-pam: Add metadata
+Date: Tue, 19 Jan 2021 20:49:18 +0000
+Message-ID: <110004.rc560486330@nixpkgs.nixlore.dev>
+In-Reply-To: <110004.rc560438886@nixpkgs.nixlore.dev>
+References: <110004@nixpkgs.nixlore.dev> <110004.rc560438886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109996
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110004#discussion_r560486330
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86f83d505689784ebb86abc5326ace9e35f21c50.
+> diff --git a/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix b/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix
+> @@ -0,0 +1,13 @@
+> [...]
+> +  version = "unstable-2020-08-02";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ma1uta";
+> +    repo = pname;
+> +    rev = "c782c84aeab1872e73b6c29aadb99d3852e26bbd";
+> +    sha256 = "0v9900d6919yq05s08ihrc8jclpaixfm8mwi60vhxalmddgwlhjy";
+> +  };
+
+@abbradar was there any particular reason we didn't add meta information to the synapse plugins?
