@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydroxide: 0.2.15 -> 0.2.17
-Date: Tue, 19 Jan 2021 15:58:14 +0000
-Message-ID: <109978.patch.a79d18df511c@nixpkgs.nixlore.dev>
-In-Reply-To: <109978@nixpkgs.nixlore.dev>
-References: <109978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakounePlugins.quickscope-kak: Fix stdenv.lib -> lib breakage
+Date: Tue, 19 Jan 2021 16:02:18 +0000
+Message-ID: <109979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109978/commits/a79d18df511c51ea8a88ca3831742688b69fbfea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109979
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/hydroxide/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/hydroxide/default.nix b/pkgs/applications/networking/hydroxide/default.nix
-index a54a47b9c8f2..52d4ae07ce5e 100644
---- a/pkgs/applications/networking/hydroxide/default.nix
-+++ b/pkgs/applications/networking/hydroxide/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hydroxide";
--  version = "0.2.15";
-+  version = "0.2.17";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0r91cq39n89hfy8sbdy5vjzqfrsfd7cdhd41gwszpayq65qhbsyp";
-+    sha256 = "sha256-gNMLVh5ntVCxiIKLshRvYXi5dYLZ8qiZFwZxbNPVFTk=";
-   };
- 
--  vendorSha256 = "1r5qg5cx48yw1l5nil28y4a82fc7g52jmy9pckaxygppmmn539pc";
-+  vendorSha256 = "sha256-f/1Vxuc87eQie/j1b14q/1lAAzRk+ZDkBaTmHtCy7go=";
- 
-   doCheck = false;
- 
+The plugin stopped working at commit badf51221.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @siraben
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109979
+base-commit: 725a4dafa891e8718ae597277d34b301566d9547
