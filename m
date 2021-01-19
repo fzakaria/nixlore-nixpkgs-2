@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dune_2: 2.7.1 -> 2.8.1, ocamlPackages.mdx: 1.7.0 -> 1.8.0
-Date: Tue, 19 Jan 2021 14:15:03 +0000
-Message-ID: <109325.merged.1611065703@nixpkgs.nixlore.dev>
-In-Reply-To: <109325@nixpkgs.nixlore.dev>
-References: <109325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: init at 0.2
+Date: Tue, 19 Jan 2021 15:02:38 +0000
+Message-ID: <109414.rc560242321@nixpkgs.nixlore.dev>
+In-Reply-To: <109414.rc558620139@nixpkgs.nixlore.dev>
+References: <109414@nixpkgs.nixlore.dev> <109414.rc558620139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109325
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r560242321
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80bf06e78b1488bccb1c34602e42a6f10131e00c.
+> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +        message = ''
+> +          Galene needs both certFile and keyFile defined for encryption, or
+> +          the insecure flag.
+> +        '';
+> +      }
+> +    ];
+> +
+> +    systemd.tmpfiles.rules = [ ]
+
+I apologize, not yet. I still have plans to...
