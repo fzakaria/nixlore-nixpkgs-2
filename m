@@ -1,24 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deluge-1_x: add removal warning
-Date: Tue, 19 Jan 2021 17:06:46 +0000
-Message-ID: <107281.rc560338704@nixpkgs.nixlore.dev>
-In-Reply-To: <107281.rc560232403@nixpkgs.nixlore.dev>
-References: <107281@nixpkgs.nixlore.dev> <107281.rc560232403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carps-cups: init at unstable-2018-03-05
+Date: Tue, 19 Jan 2021 17:35:19 +0000
+Message-ID: <107313.c763001998@nixpkgs.nixlore.dev>
+In-Reply-To: <107313@nixpkgs.nixlore.dev>
+References: <107313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107281#discussion_r560338704
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107313#issuecomment-763001998
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -879,4 +879,11 @@ mapAliases ({
->      sddm
->    ;
->  
-> +  /* https://github.com/NixOS/nixpkgs/issues/107280 */
-> +  deluge-1_x = lib.trivial.warn ''
-> +    Deluge 1.x will be removed in NixOS 21.09. Please back up your configuration
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-@Mic92: The next one is 21.05, and the one after that 21.11. See this PR here: https://github.com/NixOS/nixpkgs/pull/108899
+Result of `nixpkgs-review pr 107313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- carps-cups
