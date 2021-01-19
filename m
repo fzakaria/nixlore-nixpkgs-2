@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unciv: init at 3.12.8
-Date: Tue, 19 Jan 2021 11:34:51 +0000
-Message-ID: <91123.rc560112552@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 18:52:56 +0000
+Message-ID: <91123.rc560407838@nixpkgs.nixlore.dev>
 In-Reply-To: <91123.rc559823349@nixpkgs.nixlore.dev>
 References: <91123@nixpkgs.nixlore.dev> <91123.rc559823349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91123#discussion_r560112552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91123#discussion_r560407838
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,26 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  phases = "installPhase";
 
-> Why?
-
-Because certain hooks require certain phases and this is a big anti pattern.
-
-> How to disable unwanted phase? 
+Even with doUnpack = false it complains:
 
 ```
-doUnpack = false;
-doInstall = false;
-doCheck = false;
+building '/nix/store/kzydfc3k8va6swhgr5pbajbggijlyzz8-unciv-3.12.8.drv'...
+unpacking sources
+unpacking source archive /nix/store/xkimqn9978bpfy9bf0cnx0bk7blcygk1-Unciv.jar
+do not know how to unpack source archive /nix/store/xkimqn9978bpfy9bf0cnx0bk7blcygk1-Unciv.jar
 ```
 
-> Do you have link to doc describing this?
-
-I don't actually read the docs but use other packages and other peoples reviews as reference. Can't link you anything.
-
-> I just used what I saw in existing jre packages back then.
-
-Yeah, they are using outdated patterns.
-
-> Is there uptodate coding standard for nix packages?
-
-It is constantly changing. We recently deprecated stdenv.lib and pkgconfig -> pkg-config.
+Check whole nixpkgs, no one single package has doUnpack = false; dunno why...
