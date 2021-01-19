@@ -1,23 +1,22 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dbeaver: 7.3.2 -> 7.3.5, build from source and add darwin build
-Date: Tue, 19 Jan 2021 04:47:37 +0000
-Message-ID: <108417.c762598749@nixpkgs.nixlore.dev>
-In-Reply-To: <108417@nixpkgs.nixlore.dev>
-References: <108417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-binutils: init at 0.3.3
+Date: Tue, 19 Jan 2021 11:24:40 +0000
+Message-ID: <108410.c762780687@nixpkgs.nixlore.dev>
+In-Reply-To: <108410@nixpkgs.nixlore.dev>
+References: <108410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108417#issuecomment-762598749
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108410#issuecomment-762780687
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I did not test *in depth*, but ran it on the machine I used it previously, it picked up the old profile and worked just as expected.
+Result of `nixpkgs-review pr 108410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Good work on figuring out a scheme to make the maven calls reproducible.
+1 package built:
 
-For fun I tried to run it on aarch64-linux, the maven artifacts were verified to fetch reproducibly, but a dependency isn't yet available for aarch64, so that didn't work for the time being. (https://github.com/dbeaver/dbeaver/issues/7606)
-
-I haven't taken the time to look at the changes in depth either, but as far as the end-product working, it seems to work just fine.
+- cargo-binutils
