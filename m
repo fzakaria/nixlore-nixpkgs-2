@@ -1,58 +1,54 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vimPlugins: resolve github repository redirects
-Date: Tue, 19 Jan 2021 17:17:27 +0000
-Message-ID: <109984.patch.0e5d5de6e23b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vimPlugins.telescope-fzf-writer-nvim: init at 2021-01-10
+Date: Tue, 19 Jan 2021 17:17:28 +0000
+Message-ID: <109984.patch.9bc7d1dce82c@nixpkgs.nixlore.dev>
 In-Reply-To: <109984@nixpkgs.nixlore.dev>
 References: <109984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109984/commits/0e5d5de6e23b41bd2a0e18eb155d54c010487a44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109984/commits/9bc7d1dce82cb11685aa65ca90cc425cbce71e0f
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 4 ++--
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 7da60cfcac80..82a794619b53 100644
+index 82a794619b53..a892e00ac428 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1030,12 +1030,12 @@ let
-     pname = "deoplete-lsp";
-     version = "2020-12-26";
-     src = fetchFromGitHub {
--      owner = "Shougo";
-+      owner = "deoplete-plugins";
-       repo = "deoplete-lsp";
-       rev = "760eb2f647a518144ca1dc1091cc449c0dbee71e";
-       sha256 = "0dcq79xqfb5qnjinwni0bi3vn2sfsri8wmc75wgvw2114vyf2k9a";
-     };
--    meta.homepage = "https://github.com/Shougo/deoplete-lsp/";
-+    meta.homepage = "https://github.com/deoplete-plugins/deoplete-lsp/";
+@@ -3876,6 +3876,18 @@ let
+     meta.homepage = "https://github.com/tomtom/tcomment_vim/";
    };
  
-   deoplete-notmuch = buildVimPluginFrom2Nix {
++  telescope-fzf-writer-nvim = buildVimPluginFrom2Nix {
++    pname = "telescope-fzf-writer-nvim";
++    version = "2021-01-10";
++    src = fetchFromGitHub {
++      owner = "nvim-telescope";
++      repo = "telescope-fzf-writer.nvim";
++      rev = "9535863f519be3d5e57fd50916f96594241bfe16";
++      sha256 = "0jmkzjqlcz47hzp44407xwkmirgprzkwrz6x8ax771gpk8cghfrx";
++    };
++    meta.homepage = "https://github.com/nvim-telescope/telescope-fzf-writer.nvim/";
++  };
++
+   telescope-nvim = buildVimPluginFrom2Nix {
+     pname = "telescope-nvim";
+     version = "2021-01-18";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index ba3344f9b6e9..29a33258d2ee 100644
+index 29a33258d2ee..c2de2d19d117 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -79,6 +79,7 @@ deoplete-plugins/deoplete-clang
- deoplete-plugins/deoplete-dictionary
- deoplete-plugins/deoplete-go
- deoplete-plugins/deoplete-jedi
-+deoplete-plugins/deoplete-lsp
- deoplete-plugins/deoplete-zsh
- derekelkins/agda-vim
- derekwyatt/vim-scala
-@@ -494,7 +495,6 @@ Shougo/context_filetype.vim
- Shougo/defx.nvim
- Shougo/denite.nvim
- Shougo/deol.nvim
--Shougo/deoplete-lsp
- Shougo/deoplete.nvim
- Shougo/echodoc.vim
- Shougo/neco-syntax
+@@ -404,6 +404,7 @@ nvim-lua/lsp-status.nvim
+ nvim-lua/lsp_extensions.nvim
+ nvim-lua/plenary.nvim
+ nvim-lua/popup.nvim
++nvim-telescope/telescope-fzf-writer.nvim
+ nvim-telescope/telescope.nvim
+ nvim-treesitter/completion-treesitter
+ nvim-treesitter/nvim-treesitter
