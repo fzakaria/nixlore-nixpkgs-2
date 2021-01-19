@@ -1,30 +1,31 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] quartus-prime-lite: remove hydraPlatforms
-Date: Tue, 19 Jan 2021 03:17:12 +0000
-Message-ID: <109887.patch.07f320c2a1ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] cd-hit: remove non-existent package
+Date: Tue, 19 Jan 2021 03:17:13 +0000
+Message-ID: <109887.patch.8304cfe6e9c6@nixpkgs.nixlore.dev>
 In-Reply-To: <109887@nixpkgs.nixlore.dev>
 References: <109887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887/commits/07f320c2a1ab3c87b02d04e73ac983c8bbc89b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887/commits/8304cfe6e9c6521794451f645f43b2dc171eb213
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/quartus-prime/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/science/biology/cd-hit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-index 7ad2a3247df2..96a543f3cb58 100644
---- a/pkgs/applications/editors/quartus-prime/default.nix
-+++ b/pkgs/applications/editors/quartus-prime/default.nix
-@@ -89,6 +89,7 @@ let
-       description = "FPGA design and simulation software";
-       license = lib.licenses.unfree;
-       platforms = lib.platforms.linux;
-+      hydraPlatforms = [ ]; # requireFile srcs cannot be fetched by hydra, ignore
-       maintainers = with lib.maintainers; [ kwohlfahrt ];
-     };
+diff --git a/pkgs/applications/science/biology/cd-hit/default.nix b/pkgs/applications/science/biology/cd-hit/default.nix
+index 94012b1c2ff4..bed562abe23c 100644
+--- a/pkgs/applications/science/biology/cd-hit/default.nix
++++ b/pkgs/applications/science/biology/cd-hit/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "032nva6iiwmw59gjipm1mv0xlcckhxsf45mc2qbnv19lbis0q22i";
    };
+ 
+-  propagatedBuildInputs = [ perl perlPackages.TextNSP perlPackages.PerlMagick perlPackages.Storable ];
++  propagatedBuildInputs = [ perl perlPackages.TextNSP perlPackages.PerlMagick ];
+ 
+   nativeBuildInputs = [ zlib makeWrapper ];
+ 
