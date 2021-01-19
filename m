@@ -1,71 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kidd" <kidd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-cve-search: init at 0.1.3
-Date: Tue, 19 Jan 2021 11:55:12 +0000
-Message-ID: <109951.patch.796676e6ac4a@nixpkgs.nixlore.dev>
-In-Reply-To: <109951@nixpkgs.nixlore.dev>
-References: <109951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metabase: 0.37.5 -> 0.37.7
+Date: Tue, 19 Jan 2021 11:56:24 +0000
+Message-ID: <109952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109951/commits/796676e6ac4aa1c626e817a0b0224668f3c194fa
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109952
+X-GitHub-Login: kidd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/go-cve-search/default.nix | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/security/go-cve-search/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/go-cve-search/default.nix b/pkgs/tools/security/go-cve-search/default.nix
-new file mode 100644
-index 000000000000..e68970b0b267
---- /dev/null
-+++ b/pkgs/tools/security/go-cve-search/default.nix
-@@ -0,0 +1,32 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "go-cve-search";
-+  version = "0.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "s-index";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0hbv829daviskwsyp9xjcvl52m22986b2cylf2rldnxw5x8zqdvd";
-+  };
-+
-+  vendorSha256 = "0bhxk39ivbkhwjvq6415lax1pzn208b7px1id0d1nry93bk2zynd";
-+
-+  # Tests requires network access
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A lightweight CVE search tool";
-+    longDescription = ''
-+      go-cve-search is a lightweight tool to search CVE (Common Vulnerabilities
-+      and Exposures).
-+    '';
-+    homepage = "https://github.com/s-index/go-cve-search";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bddee226595..66d934d38318 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1130,6 +1130,8 @@ in
- 
-   go-check = callPackage ../development/tools/check { };
- 
-+  go-cve-search = callPackage ../tools/security/go-cve-search { };
-+
-   chkcrontab = callPackage ../tools/admin/chkcrontab { };
- 
-   claws = callPackage ../tools/misc/claws { };
+Version update. Ran successfully after #109832 was merged
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109952
+base-commit: f217c0ea7c148ddc0103347051555c7c252dcafb
