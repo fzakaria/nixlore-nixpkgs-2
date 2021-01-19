@@ -1,18 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cifs-utils: 6.9 -> 6.12
-Date: Tue, 19 Jan 2021 22:09:17 +0000
-Message-ID: <110014.c763173484@nixpkgs.nixlore.dev>
-In-Reply-To: <110014@nixpkgs.nixlore.dev>
-References: <110014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-fonts: 2019-07-14 -> unstable-2021-01-19
+Date: Tue, 19 Jan 2021 22:09:31 +0000
+Message-ID: <110027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110014#issuecomment-763173484
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110027
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, it probably should.
-> Is it OK if I cherry pick this change directly or should I pull only the patch for the security issue to avoid introducing other changes in the stable branch?
+###### Motivation for this change
 
-Is there are no breaking changes I would be fine just creating this as a PR according to the backporting guide.
+Closes #109245
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110027
+base-commit: db942b99ecf1c6a705f86b3f93b71f43d0e7f065
