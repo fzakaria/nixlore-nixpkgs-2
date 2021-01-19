@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] etebase-server: init at 0.7.0
-Date: Tue, 19 Jan 2021 01:24:57 +0000
-Message-ID: <104003.rc559859929@nixpkgs.nixlore.dev>
-In-Reply-To: <104003@nixpkgs.nixlore.dev>
-References: <104003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendor-reset: init at unstable-2021-02-16
+Date: Tue, 19 Jan 2021 04:02:15 +0000
+Message-ID: <103816.rc559900264@nixpkgs.nixlore.dev>
+In-Reply-To: <103816.rc559725292@nixpkgs.nixlore.dev>
+References: <103816@nixpkgs.nixlore.dev> <103816.rc559725292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104003#discussion_r559859929
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103816#discussion_r559900264
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etebase/wrapped.nix b/pkgs/servers/etebase/wrapped.nix
-> @@ -0,0 +1,18 @@
+> diff --git a/pkgs/os-specific/linux/vendor-reset/default.nix b/pkgs/os-specific/linux/vendor-reset/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +} ''
-> +  mkdir -p "$out/bin"
-> +  cd "${etebase-server}/bin"
-> +  for exe in *; do
-> +    makeWrapper "${etebase-server}/bin/$exe" "$out/bin/$exe" \
-> +        --set PYTHONPATH ${makePythonPath ([ etebase-server ])}
-> +  done
-> +''
+> +  installPhase = ''
+> +    install -D vendor-reset.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Linux kernel vendor specific hardware reset module";
+> +    homepage = "https://github.com/gnif/vendor-reset";
+> +    license = licenses.gpl2;
 
-This should be unnecessary when using `buildPythonApplication`
+Plain GPLv2: https://github.com/gnif/vendor-reset/blob/master/LICENSE
