@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] java-service-wrapper: 3.5.43 -> 3.5.45
-Date: Tue, 19 Jan 2021 16:22:27 +0000
-Message-ID: <109982.patch.4c2363851fa5@nixpkgs.nixlore.dev>
-In-Reply-To: <109982@nixpkgs.nixlore.dev>
-References: <109982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
+Date: Tue, 19 Jan 2021 16:22:28 +0000
+Message-ID: <109711.rc560305281@nixpkgs.nixlore.dev>
+In-Reply-To: <109711.patch.951f41fd41bc@nixpkgs.nixlore.dev>
+References: <109711@nixpkgs.nixlore.dev> <109711.patch.951f41fd41bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109982/commits/4c2363851fa5ccd48b5eae83ae08342111653c95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r560305281
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/java-service-wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+> @@ -0,0 +1,320 @@
+> [...]
+> +      '';
+> +      type = types.str;
+> +    };
+> +
+> +    appURL = mkOption {
+> +      description = ''
+> +        The root URL that you want to host BookStack on. All URLs in BookStack will be generated using this value.
+> +        If you change this in the future you may need to run a command to update stored URLs in the database. Command example: php artisan bookstack:update-url https://old.example.com https://new.example.com
 
-diff --git a/pkgs/tools/system/java-service-wrapper/default.nix b/pkgs/tools/system/java-service-wrapper/default.nix
-index 8c87f64d7454..4d1417b4b831 100644
---- a/pkgs/tools/system/java-service-wrapper/default.nix
-+++ b/pkgs/tools/system/java-service-wrapper/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "java-service-wrapper";
--  version = "3.5.43";
-+  version = "3.5.45";
- 
-   src = fetchurl {
-     url = "https://wrapper.tanukisoftware.com/download/${version}/wrapper_${version}_src.tar.gz";
--    sha256 = "19cx3854rk7b2056z8pvxnf4simsg5js7czsy2bys7jl6vh2x02b";
-+    sha256 = "sha256-rnlloa0DicWT1RlP2szDvBINvT5/RZ17GOarUzvX1AI=";
-   };
- 
-   buildInputs = [ jdk ];
+You currently place the `.env` file in the `stateDir` instead of the root of the package, which means that `php artisan` commands won't work - I believe.
