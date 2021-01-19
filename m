@@ -1,38 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.kdiagram: 2.7.0 -> 2.8.0
-Date: Tue, 19 Jan 2021 15:10:06 +0000
-Message-ID: <109972.patch.cedd54614c34@nixpkgs.nixlore.dev>
-In-Reply-To: <109972@nixpkgs.nixlore.dev>
-References: <109972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 0.4.0 -> 0.5.0
+Date: Tue, 19 Jan 2021 15:11:43 +0000
+Message-ID: <109938.c762905048@nixpkgs.nixlore.dev>
+In-Reply-To: <109938@nixpkgs.nixlore.dev>
+References: <109938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109972/commits/cedd54614c3445e80852fe301d874d08a6cece51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109938#issuecomment-762905048
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kdiagram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thanks for packaging this.
 
-diff --git a/pkgs/development/libraries/kdiagram/default.nix b/pkgs/development/libraries/kdiagram/default.nix
-index b9f16d3cfaef..3cebc05f3d8b 100644
---- a/pkgs/development/libraries/kdiagram/default.nix
-+++ b/pkgs/development/libraries/kdiagram/default.nix
-@@ -6,13 +6,13 @@
- 
- mkDerivation rec {
-   pname = "kdiagram";
--  version = "2.7.0";
-+  version = "2.8.0";
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "graphics";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "NSBNHPr8JzBn3y3ivhL0RjiXjDuPwZsTTOeI22pq3vc=";
-+    sha256 = "sha256-Se131GZE12wqdfN/V4id1pphUvteSrmMaKZ0+lqg1z8=";
-   };
-   nativeBuildInputs = [ extra-cmake-modules qttools ];
-   propagatedBuildInputs = [ qtbase qtsvg ];
+No problem, glad to
+
+> The dependency on CNI isolation plugin is optional, not a hard dependency,
+
+Would you need to specify `--network host` or `--network none` every `run` for it to work without the new plugin?
+Id rather just wait for it to be packaged in cni-plugins or package it separately & add it in
