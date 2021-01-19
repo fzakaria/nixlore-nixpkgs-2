@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kea: 1.8.2 -> 1.9.3
-Date: Tue, 19 Jan 2021 21:59:56 +0000
-Message-ID: <110024.patch.85fe4fad1f04@nixpkgs.nixlore.dev>
-In-Reply-To: <110024@nixpkgs.nixlore.dev>
-References: <110024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gperftools: 2.8 -> 2.8.1
+Date: Tue, 19 Jan 2021 22:04:05 +0000
+Message-ID: <110025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110024/commits/85fe4fad1f04056deeb9487d85e30e9b60ff47da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110025
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/kea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
-index d32c2f5cc57b..064aa162fba5 100644
---- a/pkgs/tools/networking/kea/default.nix
-+++ b/pkgs/tools/networking/kea/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kea";
--  version = "1.8.2";
-+  version = "1.9.3";
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/${pname}/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0f8x1blfmbcak0cd21jm1zpz4w8iimldhjilwkwgvmmrxnmsfv28";
-+    sha256 = "sha256-gEuEbqvy/YpXfNkeNcaobI5gH2AvlL6E/lm2HfPATZ8=";
-   };
- 
-   patches = [ ./dont-create-var.patch ];
+- version update
+- replace fetchurl with fetchFromGitHub
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110025
+base-commit: db942b99ecf1c6a705f86b3f93b71f43d0e7f065
