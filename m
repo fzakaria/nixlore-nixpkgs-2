@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fcitx5-mozc: init at 2.26.4220.102
-Date: Tue, 19 Jan 2021 11:19:16 +0000
-Message-ID: <109735.rc560103591@nixpkgs.nixlore.dev>
-In-Reply-To: <109735.rc559505208@nixpkgs.nixlore.dev>
-References: <109735@nixpkgs.nixlore.dev> <109735.rc559505208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix fcitx5
+Date: Tue, 19 Jan 2021 11:19:34 +0000
+Message-ID: <109649.c762778230@nixpkgs.nixlore.dev>
+In-Reply-To: <109649@nixpkgs.nixlore.dev>
+References: <109649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109735#discussion_r560103591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109649#issuecomment-762778230
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  };
-> +  x-ken-all = fetchurl {
-> +    url =
-> +      "https://osdn.net/projects/ponsfoot-aur/storage/mozc/x-ken-all-${zipcode_rel}.zip";
-> +    sha256 = "ExS0Cg3rs0I9IOVbZHLt8UEfk8/LmY9oAHPVVlYuTPw=";
-> +  };
-> +  breakpad = fetchgit {
-> +    url = "https://chromium.googlesource.com/breakpad/breakpad";
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Just follow the instructions on here https://chromium.googlesource.com/breakpad/breakpad.
+Result of `nixpkgs-review pr 109649` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages built:
+
+- fcitx5-chinese-addons
+- fcitx5-configtool
+- fcitx5-with-addons
+- libsForQt5.fcitx5-qt (libsForQt515.fcitx5-qt)
+- libsForQt512.fcitx5-qt
+- libsForQt514.fcitx5-qt
