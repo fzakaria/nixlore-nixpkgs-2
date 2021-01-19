@@ -1,17 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update 21.03 to 21.05
-Date: Tue, 19 Jan 2021 21:57:30 +0000
-Message-ID: <108899.c763167689@nixpkgs.nixlore.dev>
-In-Reply-To: <108899@nixpkgs.nixlore.dev>
-References: <108899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] picom: 8 -> 8.2, backport fixes
+Date: Tue, 19 Jan 2021 22:10:23 +0000
+Message-ID: <108744.c763173979@nixpkgs.nixlore.dev>
+In-Reply-To: <108744@nixpkgs.nixlore.dev>
+References: <108744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108899#issuecomment-763167689
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108744#issuecomment-763173979
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to add 21.05 there _additionally_, considering 21.03 as a past release, but I don't much about stateVersion though.
+**Reminder: Please review!**
 
-Agreed
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
