@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: pkgs.pkgconfig -> pkgs.pkg-config, move pkgconfig to alias.nix
-Date: Tue, 19 Jan 2021 07:21:11 +0000
-Message-ID: <109887.c762652929@nixpkgs.nixlore.dev>
-In-Reply-To: <109887@nixpkgs.nixlore.dev>
-References: <109887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-2fa: 1.1.0 -> 1.2.0
+Date: Tue, 19 Jan 2021 07:22:47 +0000
+Message-ID: <109886.c762653664@nixpkgs.nixlore.dev>
+In-Reply-To: <109886@nixpkgs.nixlore.dev>
+References: <109886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887#issuecomment-762652929
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109886#issuecomment-762653664
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-trying to get to 0 new failures
+Result of `nixpkgs-review pr 109886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- go-2fa
