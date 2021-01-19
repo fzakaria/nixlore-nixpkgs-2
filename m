@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: pkgs.pkgconfig -> pkgs.pkg-config, move pkgconfig to alias.nix
-Date: Tue, 19 Jan 2021 09:16:20 +0000
-Message-ID: <109887.c762709630@nixpkgs.nixlore.dev>
-In-Reply-To: <109887@nixpkgs.nixlore.dev>
-References: <109887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 10.1.2 -> 10.2.0
+Date: Tue, 19 Jan 2021 09:23:12 +0000
+Message-ID: <109907.merged.1611048192@nixpkgs.nixlore.dev>
+In-Reply-To: <109907@nixpkgs.nixlore.dev>
+References: <109907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887#issuecomment-762709630
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109907
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alright, I think this is in good enough shape. Merging as I want to go to bed, and need to wake up in ~5 hours
+Merged into master as 412733af90c35c9f25c22afef5427770c13bcd40.
