@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nilp0inter" <nilp0inter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clips: 6.30 -> 6.31
-Date: Tue, 19 Jan 2021 14:22:13 +0000
-Message-ID: <109914.r571289204@nixpkgs.nixlore.dev>
-In-Reply-To: <109914@nixpkgs.nixlore.dev>
-References: <109914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapowbang: 0.5.4 -> 0.6.0
+Date: Tue, 19 Jan 2021 14:22:32 +0000
+Message-ID: <109881.c762870878@nixpkgs.nixlore.dev>
+In-Reply-To: <109881@nixpkgs.nixlore.dev>
+References: <109881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109914#pullrequestreview-571289204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109881#issuecomment-762870878
+X-GitHub-Login: nilp0inter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+LGTM
