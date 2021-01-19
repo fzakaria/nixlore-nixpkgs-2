@@ -1,18 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add `pkgconfig` aliasing to release notes
-Date: Tue, 19 Jan 2021 18:22:51 +0000
-Message-ID: <109995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.url-normalize: init at 1.4.3
+Date: Tue, 19 Jan 2021 18:22:53 +0000
+Message-ID: <109994.c763032265@nixpkgs.nixlore.dev>
+In-Reply-To: <109994@nixpkgs.nixlore.dev>
+References: <109994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109995
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109994#issuecomment-763032265
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up item to #109887
+Result of `nixpkgs-review pr 109994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Add in the release notes that it's been properly included into `aliases.nix` and will not be available if `config.allowAliases` is set to `false`.
+  1 package failed to build:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/109995
+- python37Packages.url-normalize
+
+  1 package built:
+
+- python38Packages.url-normalize
