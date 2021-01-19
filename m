@@ -1,33 +1,39 @@
-From: "robintown" <robintown@users.noreply.github.com>
+From: "Robin Townsend" <robintown@tcakoi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aerc: substitute @SHAREDIR@ in stylesets-dirs config
-Date: Tue, 19 Jan 2021 01:35:17 +0000
-Message-ID: <109876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aerc: substitute @SHAREDIR@ in stylesets-dirs config
+Date: Tue, 19 Jan 2021 01:35:18 +0000
+Message-ID: <109876.patch.6a472b821b40@nixpkgs.nixlore.dev>
+In-Reply-To: <109876@nixpkgs.nixlore.dev>
+References: <109876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109876/commits/6a472b821b40c03a296acb3fcbc8e773c184e4f4
 X-GitHub-Login: robintown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #109140.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109876
-base-commit: 66552e6b3c59df2e29fa0ecf383512dbed1bda12
+ .../networking/mailreaders/aerc/runtime-sharedir.patch     | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch b/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch
+index 91978753ae96..55aeae48e18a 100644
+--- a/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch
++++ b/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch
+@@ -29,10 +29,15 @@ diff --git a/config/config.go b/config/config.go
+ index 32d07fc..8ffd3e8 100644
+ --- a/config/config.go
+ +++ b/config/config.go
+-@@ -472,6 +472,11 @@ func LoadConfigFromFile(root *string, sharedir string) (*AercConfig, error) {
++@@ -472,6 +472,16 @@ func LoadConfigFromFile(root *string, sharedir string) (*AercConfig, error) {
+  			return nil, err
+  		}
+  	}
+++	if sec, err := file.GetSection("ui"); err == nil {
+++		if key, err := sec.GetKey("stylesets-dirs"); err == nil {
+++			sec.NewKey("stylesets-dirs", strings.ReplaceAll(key.String(), "@SHAREDIR@", sharedir))
+++		}
+++	}
+ +	if sec, err := file.GetSection("templates"); err == nil {
+ +		if key, err := sec.GetKey("template-dirs"); err == nil {
+ +			sec.NewKey("template-dirs", strings.ReplaceAll(key.String(), "@SHAREDIR@", sharedir))
