@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] python3Packages.virtualenv: 20.2.1 -> 20.3.1
-Date: Tue, 19 Jan 2021 19:13:08 +0000
-Message-ID: <109930.c763067368@nixpkgs.nixlore.dev>
-In-Reply-To: <109930@nixpkgs.nixlore.dev>
-References: <109930@nixpkgs.nixlore.dev>
+Subject: Re: emacs 28: flicker present (extra redraws?) on darwin, not on homebrew
+Date: Tue, 19 Jan 2021 19:16:53 +0000
+Message-ID: <109997.c763069533@nixpkgs.nixlore.dev>
+In-Reply-To: <109997@nixpkgs.nixlore.dev>
+References: <109997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109930#issuecomment-763067368
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109997#issuecomment-763069533
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the python37 fix is easy enough, as that's not built by hydra, just need to pin the version for python<3.8
+I also have this issue. I'm not running nativecomp, just `pkgs.emacs`
