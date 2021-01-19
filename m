@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udig: init at 2.0.0
-Date: Mon, 18 Jan 2021 22:31:42 +0000
-Message-ID: <101520.r570806333@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 10:52:36 +0000
+Message-ID: <101520.c762764070@nixpkgs.nixlore.dev>
 In-Reply-To: <101520@nixpkgs.nixlore.dev>
 References: <101520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101520#pullrequestreview-570806333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101520#issuecomment-762764070
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 101520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- udig
