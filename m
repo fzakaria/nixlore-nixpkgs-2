@@ -1,27 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galene: init at 0.2
-Date: Tue, 19 Jan 2021 15:02:38 +0000
-Message-ID: <109414.rc560242321@nixpkgs.nixlore.dev>
-In-Reply-To: <109414.rc558620139@nixpkgs.nixlore.dev>
-References: <109414@nixpkgs.nixlore.dev> <109414.rc558620139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmeter: 5.1.1 > 5.4
+Date: Tue, 19 Jan 2021 15:41:29 +0000
+Message-ID: <109498.c762926222@nixpkgs.nixlore.dev>
+In-Reply-To: <109498@nixpkgs.nixlore.dev>
+References: <109498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r560242321
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109498#issuecomment-762926222
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +        message = ''
-> +          Galene needs both certFile and keyFile defined for encryption, or
-> +          the insecure flag.
-> +        '';
-> +      }
-> +    ];
-> +
-> +    systemd.tmpfiles.rules = [ ]
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I apologize, not yet. I still have plans to...
+Result of `nixpkgs-review pr 109498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- jmeter
