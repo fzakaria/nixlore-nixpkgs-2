@@ -1,39 +1,39 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] epson_201207w: use spaces for indentation
-Date: Tue, 19 Jan 2021 23:51:05 +0000
-Message-ID: <110040.patch.b23e86ffa61d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] uget-integrator: use spaces for indentation
+Date: Tue, 19 Jan 2021 23:51:06 +0000
+Message-ID: <110040.patch.a0b0b66484a9@nixpkgs.nixlore.dev>
 In-Reply-To: <110040@nixpkgs.nixlore.dev>
 References: <110040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110040/commits/b23e86ffa61d11aea3f9b50332d70aa4e90dba05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110040/commits/a0b0b66484a9d3cf4b30248826f9a4bf482f88b4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/drivers/epson_201207w/default.nix | 10 +++++-----
+ pkgs/tools/networking/uget-integrator/default.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/drivers/epson_201207w/default.nix b/pkgs/misc/drivers/epson_201207w/default.nix
-index 6de25dbe678d..d5c57b35c32e 100644
---- a/pkgs/misc/drivers/epson_201207w/default.nix
-+++ b/pkgs/misc/drivers/epson_201207w/default.nix
-@@ -63,11 +63,11 @@ in
-            Epson L550 Series
-            Epson L555 Series
+diff --git a/pkgs/tools/networking/uget-integrator/default.nix b/pkgs/tools/networking/uget-integrator/default.nix
+index f89b168b84cc..2d069ea07f02 100644
+--- a/pkgs/tools/networking/uget-integrator/default.nix
++++ b/pkgs/tools/networking/uget-integrator/default.nix
+@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
+       substituteInPlace $f --replace "/usr" "$out"
+     done
  
--	To use the driver adjust your configuration.nix file:
--	  services.printing = {
--	    enable = true;
--	    drivers = [ pkgs.epson_201207w ];
--	  };
-+        To use the driver adjust your configuration.nix file:
-+          services.printing = {
-+            enable = true;
-+            drivers = [ pkgs.epson_201207w ];
-+          };
-       '';
-       license = with licenses; [ lgpl21 epson ];
-       maintainers = [ maintainers.romildo ];
+-	  install -D -t $out/bin                                   bin/uget-integrator
+-	  install -D -t $out/etc/opt/chrome/native-messaging-hosts conf/com.ugetdm.chrome.json
+-	  install -D -t $out/etc/chromium/native-messaging-hosts   conf/com.ugetdm.chrome.json
+-	  install -D -t $out/etc/opera/native-messaging-hosts      conf/com.ugetdm.chrome.json
+-	  install -D -t $out/lib/mozilla/native-messaging-hosts    conf/com.ugetdm.firefox.json
++    install -D -t $out/bin                                   bin/uget-integrator
++    install -D -t $out/etc/opt/chrome/native-messaging-hosts conf/com.ugetdm.chrome.json
++    install -D -t $out/etc/chromium/native-messaging-hosts   conf/com.ugetdm.chrome.json
++    install -D -t $out/etc/opera/native-messaging-hosts      conf/com.ugetdm.chrome.json
++    install -D -t $out/lib/mozilla/native-messaging-hosts    conf/com.ugetdm.firefox.json
+ 
+     wrapPythonPrograms
+   '';
