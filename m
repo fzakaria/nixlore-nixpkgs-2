@@ -1,18 +1,25 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "tolbrino" <tolbrino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Evolution ews: wrap evolution and evolution data server, fix nixos module.
-Date: Mon, 18 Jan 2021 20:29:34 +0000
-Message-ID: <103135.c762457517@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 09:12:34 +0000
+Message-ID: <103135.c762707441@nixpkgs.nixlore.dev>
 In-Reply-To: <103135@nixpkgs.nixlore.dev>
 References: <103135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103135#issuecomment-762457517
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103135#issuecomment-762707441
+X-GitHub-Login: tolbrino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien I can not get it to work, I have installed evolutionWithPlugins and did a reboot afterwards. When I open evolution I can add an ews account but it does not show up in the list with accounts.
-gnome-calendar is installed by default as part of gnome...
+I've tested this PR on top of `release-20.09` and it works nicely. Here are the respective configuration options used:
+```
+programs.evolution.enable = true;
+programs.evolution.plugins = [ pkgs.evolution-ews ];
+services.gnome3.evolution-data-server.enable = true;
+services.gnome3.gnome-keyring.enable = true;
+programs.seahorse.enable = true;
+```
+The setup of the O365 account was somewhat complicated due to tenant and application ids etc, but that is part of EWS.
 
-I do not know what else to try...
+Thanks for the effort. Really helpful.
