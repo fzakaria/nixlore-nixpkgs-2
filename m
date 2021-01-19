@@ -1,33 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkgvt" <mkgvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mayavi: 4.7.1 -> 4.7.2; vtk -> vtk_9
-Date: Tue, 19 Jan 2021 11:35:36 +0000
-Message-ID: <97602.c762785796@nixpkgs.nixlore.dev>
-In-Reply-To: <97602@nixpkgs.nixlore.dev>
-References: <97602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytricia: unstable-2019-01-16 -> 1.0.2
+Date: Tue, 19 Jan 2021 15:30:02 +0000
+Message-ID: <97796.c762918260@nixpkgs.nixlore.dev>
+In-Reply-To: <97796@nixpkgs.nixlore.dev>
+References: <97796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97602#issuecomment-762785796
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97796#issuecomment-762918260
+X-GitHub-Login: mkgvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 97602` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build and are new build failures:
-
-- python37Packages.mayavi: log was empty
-- python38Packages.mayavi: log was empty
-
-3 packages built:
-
-- python37Packages.vtk
-- python38Packages.vtk
-- python39Packages.vtk
-```
-error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nixbuilder for '/nix/store/4wkaww74i5d5czvk8dcqqd5d0ir32ryy-python3.7-envisage-4.9.2.drv' failed with exit code 1; last 10 log lines:                                                            Ran 229 tests in 1.446s                                                                                                                                                                                                                                                                                                                                                                 FAILED (failures=19, errors=1, skipped=6)                                                                                                                                                   Error in atexit._run_exitfuncs:                                                                                                                                                             Traceback (most recent call last):                                                                                                                                                            File "/private/tmp/nix-build-python3.7-envisage-4.9.2.drv-0/envisage-4.9.2/envisage/plugins/ipython_kernel/kernelapp.py", line 198, in close                                                  self.close_shell()                                                                                                                                                                        File "/private/tmp/nix-build-python3.7-envisage-4.9.2.drv-0/envisage-4.9.2/envisage/plugins/ipython_kernel/kernelapp.py", line 215, in close_shell                                            shell = self.kernel.shell                                                                                                                                                               AttributeError: 'NoneType' object has no attribute 'shell'                                                                                                                                error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix1 dependencies of derivation '/nix/store/8k591n422x7f9h5jvddywsrgak6sd1g3-python3.7-mayavi-4.7.2.drv' failed to build                                                                       error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nixbuilder for '/nix/store/6sx91w7mhxfxph4mp5ygbmq8w3n7qzvd-python3.8-envisage-4.9.2.drv' failed with exit code 1; last 10 log lines:                                                            Ran 229 tests in 1.434s                                                                                                                                                                                                                                                                                                                                                                 FAILED (failures=19, errors=1, skipped=6)                                                                                                                                                   Error in atexit._run_exitfuncs:                                                                                                                                                             Traceback (most recent call last):                                                                                                                                                            File "/private/tmp/nix-build-python3.8-envisage-4.9.2.drv-0/envisage-4.9.2/envisage/plugins/ipython_kernel/kernelapp.py", line 198, in close                                                  self.close_shell()                                                                                                                                                                        File "/private/tmp/nix-build-python3.8-envisage-4.9.2.drv-0/envisage-4.9.2/envisage/plugins/ipython_kernel/kernelapp.py", line 215, in close_shell                                            shell = self.kernel.shell                                                                                                                                                               AttributeError: 'NoneType' object has no attribute 'shell'                                                                                                                                error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix1 dependencies of derivation '/nix/store/zbxsz8garalqjhhm355nwdx6pnfbrsjl-python3.8-mayavi-4.7.2.drv' failed to build                                                                       error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix2 dependencies of derivation '/nix/store/xqmlhm3h4wq1d57bb6w9q7br097y2fad-env.drv' failed to build
-
-```
+Closing PR. I no longer use this package. Further, it has been over 5 months since I submitted the PR for a package I no longer use. I'm not interested in wasting time with it.
