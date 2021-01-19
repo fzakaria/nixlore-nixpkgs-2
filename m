@@ -1,43 +1,65 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] treewide: pkgs.pkgconfig -> pkgs.pkg-config, move pkgconfig to alias.nix
-Date: Tue, 19 Jan 2021 03:17:09 +0000
-Message-ID: <109887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] docs: pkgconfig -> pkg-config
+Date: Tue, 19 Jan 2021 03:17:10 +0000
+Message-ID: <109887.patch.e45a63fbf44e@nixpkgs.nixlore.dev>
+In-Reply-To: <109887@nixpkgs.nixlore.dev>
+References: <109887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109887/commits/e45a63fbf44e6862b3cdf89dda911eeed6f38332
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-continuation of #109595
-
-`pkgconfig` was aliased in 2018, however, it remained in
-all-packages.nix due to its wide usage. This cleans
-up the remaining references to pkgs.pkgsconfig and
-moves the entry to aliases.nix.
-
-python3Packages.pkgconfig remained unchanged because
-it's the canonical name of the upstream package
-on pypi.
-
-cc @siraben  @SuperSandro2000
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/109887
-base-commit: 3ffc05e1dba2874cbb30b1ebc0e3dfe531e06249
+ doc/languages-frameworks/emscripten.section.md | 6 +++---
+ doc/languages-frameworks/rust.section.md       | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
+index a5c15b43ac89..d391e038070d 100644
+--- a/doc/languages-frameworks/emscripten.section.md
++++ b/doc/languages-frameworks/emscripten.section.md
+@@ -60,7 +60,7 @@ See the `zlib` example:
+       stdenv = pkgs.emscriptenStdenv;
+     }).overrideDerivation
+     (old: rec {
+-      buildInputs = old.buildInputs ++ [ pkgconfig ];
++      buildInputs = old.buildInputs ++ [ pkg-config ];
+       # we need to reset this setting!
+       NIX_CFLAGS_COMPILE="";
+       configurePhase = ''
+@@ -117,8 +117,8 @@ This `xmlmirror` example features a emscriptenPackage which is defined completel
+     xmlmirror = pkgs.buildEmscriptenPackage rec {
+       name = "xmlmirror";
+ 
+-      buildInputs = [ pkgconfig autoconf automake libtool gnumake libxml2 nodejs openjdk json_c ];
+-      nativeBuildInputs = [ pkgconfig zlib ];
++      buildInputs = [ pkg-config autoconf automake libtool gnumake libxml2 nodejs openjdk json_c ];
++      nativeBuildInputs = [ pkg-config zlib ];
+ 
+       src = pkgs.fetchgit {
+         url = "https://gitlab.com/odfplugfest/xmlmirror.git";
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index dda8d485365e..550f2b576bd9 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -480,7 +480,7 @@ stdenv.mkDerivation {
+     rustc cargo
+ 
+     # Example Build-time Additional Dependencies
+-    pkgconfig
++    pkg-config
+   ];
+   buildInputs = [
+     # Example Run-time Additional Dependencies
+@@ -522,7 +522,7 @@ stdenv.mkDerivation {
+     latest.rustChannels.nightly.rust
+ 
+     # Add some extra dependencies from `pkgs`
+-    pkgconfig openssl
++    pkg-config openssl
+   ];
+ 
+   # Set Environment Variables
