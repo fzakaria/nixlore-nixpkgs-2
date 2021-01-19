@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffstat: 1.63 -> 1.64
-Date: Tue, 19 Jan 2021 11:26:17 +0000
-Message-ID: <109943.patch.a196b0c291ce@nixpkgs.nixlore.dev>
-In-Reply-To: <109943@nixpkgs.nixlore.dev>
-References: <109943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioh2: mark as broken
+Date: Tue, 19 Jan 2021 11:26:32 +0000
+Message-ID: <109944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109943/commits/a196b0c291cea70f96d38a130167533a3be4c684
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109944
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/diffstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+It is unmaintained and requires an old version of h2.
 
-diff --git a/pkgs/tools/text/diffstat/default.nix b/pkgs/tools/text/diffstat/default.nix
-index b558386536e4..c8ff1e973a50 100644
---- a/pkgs/tools/text/diffstat/default.nix
-+++ b/pkgs/tools/text/diffstat/default.nix
-@@ -1,14 +1,14 @@
- { fetchurl, lib, stdenv }:
- 
- stdenv.mkDerivation rec {
--  name = "diffstat-1.63";
-+  name = "diffstat-1.64";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/diffstat/${name}.tgz"
-       "https://invisible-mirror.net/archives/diffstat/${name}.tgz"
-     ];
--    sha256 = "0vyw200s5dv1257pmrh6c6fdkmw3slyz5szpqfx916xr04sdbpby";
-+    sha256 = "sha256-uK7jjZ0uHQWSbmtVgQqdLC3UB/JNaiZzh1Y6RDbj9/w=";
-   };
- 
-   meta = with lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@alyssais This means doh-proxy is broken too, but they seem to have dropped the dependency on aioh2 in master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/109944
+base-commit: 2c6a64dda564016f8e5ab475a8d16d2103aac66f
