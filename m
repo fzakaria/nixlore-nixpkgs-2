@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkscape: 1.0.1 -> 1.0.2
-Date: Tue, 19 Jan 2021 15:54:38 +0000
-Message-ID: <109977.patch.3862a275fdce@nixpkgs.nixlore.dev>
-In-Reply-To: <109977@nixpkgs.nixlore.dev>
-References: <109977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graph-cli: init at 0.1.7
+Date: Tue, 19 Jan 2021 15:54:46 +0000
+Message-ID: <109562.c762935582@nixpkgs.nixlore.dev>
+In-Reply-To: <109562@nixpkgs.nixlore.dev>
+References: <109562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109977/commits/3862a275fdce6f47fa7225d6681e929018f4c97e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109562#issuecomment-762935582
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/inkscape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index d70e3c5f0d59..ba6af5d781f2 100644
---- a/pkgs/applications/graphics/inkscape/default.nix
-+++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -50,11 +50,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "inkscape";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchurl {
-     url = "https://media.inkscape.org/dl/resources/file/${pname}-${version}.tar.xz";
--    sha256 = "1hjp5nnyx2m3miji6q4lcb6zgbi498v641dc7apkqqvayknrb4ng";
-+    sha256 = "sha256-2j4jBRGgjL8h6GcQ0WFFhZT+qHhn6RV7Z+0BoE6ieYo=";
-   };
- 
-   # Inkscape hits the ARGMAX when linking on macOS. It appears to be
+Result of nixpkgs-review pr 109562 run on x86_64-linux 1[1]
+
+1 package built:
+
+- graph-cli
+
+[1]: https://github.com/Mic92/nixpkgs-review
