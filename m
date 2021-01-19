@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build relibc from source, enable linux builds
-Date: Mon, 18 Jan 2021 23:33:20 +0000
-Message-ID: <93661.c762513574@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 01:03:51 +0000
+Message-ID: <93661.c762537741@nixpkgs.nixlore.dev>
 In-Reply-To: <93661@nixpkgs.nixlore.dev>
 References: <93661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93661#issuecomment-762513574
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93661#issuecomment-762537741
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Definitely still something we care about :)
