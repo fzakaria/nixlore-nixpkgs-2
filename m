@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueberry: 1.4.0 -> 1.4.2
-Date: Tue, 19 Jan 2021 13:13:12 +0000
-Message-ID: <109900.merged.1611061992@nixpkgs.nixlore.dev>
-In-Reply-To: <109900@nixpkgs.nixlore.dev>
-References: <109900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
+Date: Tue, 19 Jan 2021 13:14:43 +0000
+Message-ID: <109711.rc560166803@nixpkgs.nixlore.dev>
+In-Reply-To: <109711.rc559904302@nixpkgs.nixlore.dev>
+References: <109711@nixpkgs.nixlore.dev> <109711.rc559904302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109900
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r560166803
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bc77f6fd471604c1dafda8e358637e8f99a78a7.
+> diff --git a/pkgs/servers/web-apps/bookstack/default.nix b/pkgs/servers/web-apps/bookstack/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +let
+> +  package = (import ./composition.nix {
+> +    inherit pkgs system;
+> +    noDev = true; # Disable development dependencies
+> +  }).overrideAttrs (attrs : {
+> +    installPhase = attrs.installPhase + ''
+> +      rm -R $out/storage $out/public/uploads
+
+[This issue on laravel/framework](https://github.com/laravel/framework/issues/12526) and [this one at invoiceninja](https://github.com/invoiceninja/invoiceninja/issues/1830) are about laravel having issues with symlinks...
