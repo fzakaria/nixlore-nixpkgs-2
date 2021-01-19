@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.url-normalize: init at 1.4.3
-Date: Tue, 19 Jan 2021 19:10:03 +0000
-Message-ID: <109994.rc560418425@nixpkgs.nixlore.dev>
-In-Reply-To: <109994.rc560387255@nixpkgs.nixlore.dev>
-References: <109994@nixpkgs.nixlore.dev> <109994.rc560387255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-synapse-rest-password-provider: init at unstable-2020-08-02, matrix-synapse-ldap3, matrix-synapse-pam: Add metadata
+Date: Tue, 19 Jan 2021 19:10:19 +0000
+Message-ID: <110004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109994#discussion_r560418425
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110004
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/url-normalize/default.nix b/pkgs/development/python-modules/url-normalize/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "url-normalize";
-> +  version = "1.4.3";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
+###### Motivation for this change
+Useful coupled with matrix-corporal
 
-Not a lot of packages have that and I wouldn't nit people about it. So it is nice to have but not hard required.
+Also adds metadata to the other synapse plugins
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110004
+base-commit: 7c0db0775275db23ab5472b641e1057a8ca7eba8
