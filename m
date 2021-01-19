@@ -1,42 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release-combined.tested: Temporarily remove the Chromium test
-Date: Tue, 19 Jan 2021 19:58:02 +0000
-Message-ID: <110010.patch.2dbd08dcbd5f@nixpkgs.nixlore.dev>
-In-Reply-To: <110010@nixpkgs.nixlore.dev>
-References: <110010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse-rest-password-provider: init at unstable-2020-08-02, matrix-synapse-ldap3, matrix-synapse-pam: Add metadata
+Date: Tue, 19 Jan 2021 20:00:37 +0000
+Message-ID: <110004.rc560449005@nixpkgs.nixlore.dev>
+In-Reply-To: <110004.rc560438886@nixpkgs.nixlore.dev>
+References: <110004@nixpkgs.nixlore.dev> <110004.rc560438886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110010/commits/2dbd08dcbd5fa78d6716aa1fbdfb04be175e4162
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110004#discussion_r560449005
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium seems to run fine but the VM test fails and prints errors like:
-machine # There are no windows in the stack
-machine # Invalid window '%1'
-machine # Usage: windowfocus [window=%1]
-machine # --sync    - only exit once the window has focus
+> diff --git a/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix b/pkgs/servers/matrix-synapse/plugins/rest-password-provider.nix
+> @@ -0,0 +1,13 @@
+> [...]
+> +  version = "unstable-2020-08-02";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ma1uta";
+> +    repo = pname;
+> +    rev = "c782c84aeab1872e73b6c29aadb99d3852e26bbd";
+> +    sha256 = "0v9900d6919yq05s08ihrc8jclpaixfm8mwi60vhxalmddgwlhjy";
+> +  };
 
-This could be due to changes in Chromium's X11 code (or maybe some
-changes for Ozone/X11). I'll investigate this but let's temporarily
-remove the Chromium test from the tested jobset until I find a proper
-solution/fix.
----
- nixos/release-combined.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index ea82adf09ad1..5c436592f647 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -60,7 +60,8 @@ in rec {
-         (onFullSupported "nixos.tests.boot-stage1")
-         (onSystems ["x86_64-linux"] "nixos.tests.boot.uefiCdrom")
-         (onSystems ["x86_64-linux"] "nixos.tests.boot.uefiUsb")
--        (onSystems ["x86_64-linux"] "nixos.tests.chromium")
-+        # TODO (@primeos): Fix the test failure since https://github.com/NixOS/nixpkgs/pull/110010:
-+        #(onSystems ["x86_64-linux"] "nixos.tests.chromium")
-         (onFullSupported "nixos.tests.containers-imperative")
-         (onFullSupported "nixos.tests.containers-ip")
-         (onSystems ["x86_64-linux"] "nixos.tests.docker")
+sorry. Maybe? The other plugins don't have meta information either. So I assumed it's not supposed to be there
