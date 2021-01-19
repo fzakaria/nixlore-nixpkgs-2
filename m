@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-jdtls: init at 2021-01-19
-Date: Tue, 19 Jan 2021 18:17:33 +0000
-Message-ID: <109992.r571522546@nixpkgs.nixlore.dev>
-In-Reply-To: <109992@nixpkgs.nixlore.dev>
-References: <109992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.url-normalize: init at 1.4.3
+Date: Tue, 19 Jan 2021 18:18:40 +0000
+Message-ID: <109994.rc560387255@nixpkgs.nixlore.dev>
+In-Reply-To: <109994.patch.2837ce664fd0@nixpkgs.nixlore.dev>
+References: <109994@nixpkgs.nixlore.dev> <109994.patch.2837ce664fd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109992#pullrequestreview-571522546
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109994#discussion_r560387255
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/url-normalize/default.nix b/pkgs/development/python-modules/url-normalize/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "url-normalize";
+> +  version = "1.4.3";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
 
-LGTM
-
-Result of nixpkgs-review pr 109992 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- spacevim
-- vimPlugins.nvim-jdtls
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Why not `fetchPypi`? In case that applies, you should add a comment that tests are missing.
