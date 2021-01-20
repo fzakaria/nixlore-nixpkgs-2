@@ -1,19 +1,23 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi Imager
-Date: Wed, 20 Jan 2021 11:24:04 +0000
-Message-ID: <108538.c763537267@nixpkgs.nixlore.dev>
-In-Reply-To: <108538@nixpkgs.nixlore.dev>
-References: <108538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catboost: init at 0.24.4
+Date: Wed, 20 Jan 2021 12:05:40 +0000
+Message-ID: <108186.c763559500@nixpkgs.nixlore.dev>
+In-Reply-To: <108186@nixpkgs.nixlore.dev>
+References: <108186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108538#issuecomment-763537267
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108186#issuecomment-763559500
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just so you know, it might take some time for changes to appear in the channels, see this quote from the [NixOS Wiki](https://nixos.wiki/wiki/Nixpkgs/Update_a_package#Waiting_for_your_changes_to_appear_on_the_nix_channel)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-> If your pull request is accepted, your changes will be part of NixOS/nixpkgs.
-Once the changes enter the official repository they are more likely to be seen and probably used by other users.
-In addition to that, if they enter the master branch, Hydra will eventually build the improved versions or new packages, and then the resulting binaries will be available on the NixOS channel.
+Result of `nixpkgs-review pr 108186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python37Packages.catboost
+- python38Packages.catboost
