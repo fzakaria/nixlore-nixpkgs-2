@@ -1,17 +1,17 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove kampka as maintainer
-Date: Wed, 20 Jan 2021 05:09:33 +0000
-Message-ID: <109813.c763336274@nixpkgs.nixlore.dev>
-In-Reply-To: <109813@nixpkgs.nixlore.dev>
-References: <109813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: 6.7.1p1 -> 6.8.0p2
+Date: Wed, 20 Jan 2021 05:34:16 +0000
+Message-ID: <109628.c763345931@nixpkgs.nixlore.dev>
+In-Reply-To: <109628@nixpkgs.nixlore.dev>
+References: <109628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109813#issuecomment-763336274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109628#issuecomment-763345931
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, one of the main ideas of marvin is, that not only committers can do reviews, but really anyone who gets registered for it. Meaning that there could be review exchanges between non-committers, and then committers just have to do a quick sanity-check before landing already-reviewed PRs, which would naturally increase the number of people who do reviews, and hopefully reduce the average time to land :)
+The CVEs look to me like, while they may be problematic in certain limited scenarios, are not worth the backwards-compatibility breakage of backporting the update to stable wholesale (OpenSMTPD regularly changes behavior in point-releases, though in this specific case I can't say for sure that it did).
 
-(Also, marvin also has the advantage of allowing one to easily know whether a PR is waiting for changes from the author or not — I know I personally literally never go to see old PRs, because there is a way too high rate of “PR that was already reviewed and is pending changes from the author who never answered again” — there is value in keeping those for a while, if only so that other people could pick them up, but it also means that unfortunately actually-reviewable PRs sometimes get lost there :/)
+So overall I'd say if someone can make the effort of figuring out which patches to use to fix just the CVEs it'd definitely be worth a merge, but backporting the whole update sounds like a negative to me, though a tiny one as they are still CVEs. (My opinion being based on the fact that they appear to “only” be DoS vulns that trigger only on some specific non-default configurations)
