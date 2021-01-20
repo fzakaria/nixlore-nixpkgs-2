@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libndctl: 70.1 -> 71.1
-Date: Wed, 20 Jan 2021 11:40:28 +0000
-Message-ID: <110145.patch.a3c42cc4035c@nixpkgs.nixlore.dev>
-In-Reply-To: <110145@nixpkgs.nixlore.dev>
-References: <110145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emplace: 0.4.1 -> 0.4.2
+Date: Wed, 20 Jan 2021 11:49:46 +0000
+Message-ID: <110146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110145/commits/a3c42cc4035c8fd2cf10dbf18eb229b573f389ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110146
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libndctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/tversteeg/emplace/releases/tag/v0.4.2
 
-diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
-index aac9f8e8acfd..df3a290f3ae8 100644
---- a/pkgs/development/libraries/libndctl/default.nix
-+++ b/pkgs/development/libraries/libndctl/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libndctl";
--  version = "70.1";
-+  version = "71.1";
- 
-   src = fetchFromGitHub {
-     owner  = "pmem";
-     repo   = "ndctl";
-     rev    = "v${version}";
--    sha256 = "09ymdibcr18vpmyf2n0xrnzgccfvr7iy3p2l5lbh7cgz7djyl5wq";
-+    sha256 = "sha256-osux3DiKRh8ftHwyfFI+WSFx20+yJsg1nVx5nuoKJu4=";
-   };
- 
-   outputs = [ "out" "lib" "man" "dev" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @tversteeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110146
+base-commit: 92c884dfd7140a6c3e6c717cf8990f7a78524331
