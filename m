@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_8.0_=E2=86=92_8.2?=
-Date: Wed, 20 Jan 2021 10:50:41 +0000
-Message-ID: <110117.merged.1611139841@nixpkgs.nixlore.dev>
-In-Reply-To: <110117@nixpkgs.nixlore.dev>
-References: <110117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openapi-generator-cli: 4.3.1 -> 5.0.0, openapi-generator-cli-unstable: 5.0.0-2020-02-04 -> 6.0.0-2021-01-18
+Date: Wed, 20 Jan 2021 10:51:05 +0000
+Message-ID: <110125.rc560866488@nixpkgs.nixlore.dev>
+In-Reply-To: <110125.patch.f6818d97d793@nixpkgs.nixlore.dev>
+References: <110125@nixpkgs.nixlore.dev> <110125.patch.f6818d97d793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110117
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110125#discussion_r560866488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92c884dfd7140a6c3e6c717cf8990f7a78524331.
+> diff --git a/pkgs/tools/networking/openapi-generator-cli/unstable.nix b/pkgs/tools/networking/openapi-generator-cli/unstable.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv, fetchurl, jre, makeWrapper }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "5.0.0-2020-02-04";
+> +  version = "6.0.0-2021-01-18";
+
+Can you add a comment that the fetchurl needs manual update?
