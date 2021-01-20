@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/portal: fix loading portals from systemd service
-Date: Wed, 20 Jan 2021 08:29:31 +0000
-Message-ID: <109060.c763428836@nixpkgs.nixlore.dev>
-In-Reply-To: <109060@nixpkgs.nixlore.dev>
-References: <109060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: k3sVersion 1.19.4-k3s1 -> 1.20.0+k3s2
+Date: Wed, 20 Jan 2021 09:28:34 +0000
+Message-ID: <109253.merged.1611134914@nixpkgs.nixlore.dev>
+In-Reply-To: <109253@nixpkgs.nixlore.dev>
+References: <109253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109060#issuecomment-763428836
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109253
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be awesome if you could open a PR to 20.09 as well @MetaDark.
+Merged into master as 11736bd9cad4cd4538f9aa4684c771b9ddfbe884.
