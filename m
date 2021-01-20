@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: location.provider = "geoclue2" / services.geoclue2 is hitting daily limit exceeted
-Date: Wed, 20 Jan 2021 08:57:30 +0000
-Message-ID: <110031.c763447149@nixpkgs.nixlore.dev>
-In-Reply-To: <110031@nixpkgs.nixlore.dev>
-References: <110031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: 2.8 -> 2.8.1
+Date: Wed, 20 Jan 2021 08:59:22 +0000
+Message-ID: <110025.merged.1611133162@nixpkgs.nixlore.dev>
+In-Reply-To: <110025@nixpkgs.nixlore.dev>
+References: <110025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110031#issuecomment-763447149
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110025
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just completed it @turboMaCk. Their insistence on "being detailed" in the that form is probably going to fall away given that every distro is probably going to want one, and there's a lot of them...
+Merged into master as cfdd677f5a3b15867988e7ccdb61aa42bdc60457.
