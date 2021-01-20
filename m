@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] 0ad: fix build by using gcc9Stdenv
-Date: Wed, 20 Jan 2021 19:12:17 +0000
-Message-ID: <108761.c763870203@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 19:14:02 +0000
+Message-ID: <108761.merged.1611170042@nixpkgs.nixlore.dev>
 In-Reply-To: <108761@nixpkgs.nixlore.dev>
 References: <108761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108761#issuecomment-763870203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108761
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 108761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- zeroad
+Merged into master as 8008ebae20ee4a8eeb0267a7d9ff8ab11e72e6a6.
