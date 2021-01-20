@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdu: 3.0.0 -> 4.2.0
-Date: Wed, 20 Jan 2021 22:01:34 +0000
-Message-ID: <110227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdu: 3.0.0 -> 4.2.0
+Date: Wed, 20 Jan 2021 22:01:35 +0000
+Message-ID: <110227.patch.620868fbdb26@nixpkgs.nixlore.dev>
+In-Reply-To: <110227@nixpkgs.nixlore.dev>
+References: <110227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110227/commits/620868fbdb267c8331b284dd856060c79648bcf8
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,45 @@ Content-Transfer-Encoding: 8bit
 https://github.com/dundee/gdu/releases/tag/v4.0.0
 https://github.com/dundee/gdu/releases/tag/v4.1.0
 https://github.com/dundee/gdu/releases/tag/v4.2.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110227
-base-commit: f1d3b04c0422a4317150ba98ba1931bf94ae0c82
+ pkgs/tools/system/gdu/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
+index 72ee7d5ebc62..53e69cd8cd6a 100644
+--- a/pkgs/tools/system/gdu/default.nix
++++ b/pkgs/tools/system/gdu/default.nix
+@@ -2,23 +2,30 @@
+ , stdenv
+ , buildGoModule
+ , fetchFromGitHub
++, installShellFiles
+ }:
+ 
+ buildGoModule rec {
+   pname = "gdu";
+-  version = "3.0.0";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dundee";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0sfb8bxvdd8r05d0bgfcaw6dpbky7f4fgf0dbly7k7sgl29hkafy";
++    sha256 = "0ppsz7ys08lmg5s7lszqc2zcp2vjm54aai3yr3sb4jf3knbmyg5g";
+   };
+ 
+-  vendorSha256 = "0w3k23kly8g9mf8a300xz6bv7g1m2nlp5f112k4viyi9zy6vqbv0";
++  vendorSha256 = "058h71gmgi3n4b697myi5890arzw8fkzmxlm1aiwzyfh3k9iv0wh";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X github.com/dundee/gdu/build.Version=${version}" ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installManPage gdu.1
++  '';
++
+   # tests fail if the version is set
+   doCheck = false;
+ 
