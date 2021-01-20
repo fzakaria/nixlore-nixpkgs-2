@@ -1,33 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Extensions.rdkafka: 4.1.1 -> 5.0.0
-Date: Wed, 20 Jan 2021 22:26:47 +0000
-Message-ID: <110230.patch.16a6638bdea4@nixpkgs.nixlore.dev>
-In-Reply-To: <110230@nixpkgs.nixlore.dev>
-References: <110230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libexosip: 4.1.0 -> 5.2.0
+Date: Wed, 20 Jan 2021 22:27:48 +0000
+Message-ID: <110231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110230/commits/16a6638bdea42f65a25437faa6720d533036099a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110231
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/rdkafka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/php-packages/rdkafka/default.nix b/pkgs/development/php-packages/rdkafka/default.nix
-index 64a2b8028c0d..e5bdc2a22984 100644
---- a/pkgs/development/php-packages/rdkafka/default.nix
-+++ b/pkgs/development/php-packages/rdkafka/default.nix
-@@ -3,8 +3,8 @@
- buildPecl {
-   pname = "rdkafka";
- 
--  version = "4.1.1";
--  sha256 = "0s6cqd71z5jpqb98myk4askmbqphzzslf0d4vqlg2rig9q6fyv7x";
-+  version = "5.0.0";
-+  sha256 = "sha256-Qy+6rkPczhdxFbDhcuzmUTLMPUXYZ0HaheDBhkh4FXs=";
- 
-   buildInputs = [ pkgs.rdkafka pcre' ];
- 
+Fix CVE-2014-10375.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110231
+base-commit: 588643a13d1ce79c0f87ec791ee6b5f0f240f717
