@@ -1,32 +1,31 @@
-From: "Jacek Generowicz" <jacg@my-post-office.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Don't skip checkPhase
-Date: Wed, 20 Jan 2021 11:12:49 +0000
-Message-ID: <110141.patch.843b30d38ac7@nixpkgs.nixlore.dev>
-In-Reply-To: <110141@nixpkgs.nixlore.dev>
-References: <110141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pytest-instafail: init at 0.4.2
+Date: Wed, 20 Jan 2021 11:16:23 +0000
+Message-ID: <110138.rc560881725@nixpkgs.nixlore.dev>
+In-Reply-To: <110138.patch.2e36c01b2813@nixpkgs.nixlore.dev>
+References: <110138@nixpkgs.nixlore.dev> <110138.patch.2e36c01b2813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110141/commits/843b30d38ac70f847505a0d3194869540bc249e6
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110138#discussion_r560881725
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Schütz <rschuetz17@gmail.com>
----
- pkgs/development/python-modules/pytest-order/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytest-instafail/default.nix b/pkgs/development/python-modules/pytest-instafail/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +  meta = {
+> +    description = "pytest plugin that shows failures and errors instantly instead of waiting until the end of test session";
+> +    homepage = "https://github.com/pytest-dev/pytest-instafail";
+> +    license = lib.licenses.free;
 
-diff --git a/pkgs/development/python-modules/pytest-order/default.nix b/pkgs/development/python-modules/pytest-order/default.nix
-index e85c91bc0e00..b07be1178c63 100644
---- a/pkgs/development/python-modules/pytest-order/default.nix
-+++ b/pkgs/development/python-modules/pytest-order/default.nix
-@@ -17,8 +17,6 @@ buildPythonPackage rec {
-     sha256 = "0b7i8z6rywnkb3skyg8bnfqgkjrwvkn64b4q07wfl1q7x65ksd26";
-   };
- 
--  checkPhase = false;
--
-   propagatedBuildInputs = [ pytest ];
- 
-   checkInputs = [
+According to the upstream [license](https://github.com/pytest-dev/pytest-instafail/blob/master/LICENSE) file, the license is BSD Cause 3.
+
+```suggestion
+    license = lib.licenses.bsd3;
+```
