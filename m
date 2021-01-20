@@ -1,31 +1,22 @@
-From: "Steven Pease" <peasteven@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] halide: Enable on platforms.all
-Date: Wed, 20 Jan 2021 08:36:45 +0000
-Message-ID: <110106.patch.989bb19234f2@nixpkgs.nixlore.dev>
-In-Reply-To: <110106@nixpkgs.nixlore.dev>
-References: <110106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.25 -> 6.0.26
+Date: Wed, 20 Jan 2021 08:37:43 +0000
+Message-ID: <110099.c763433133@nixpkgs.nixlore.dev>
+In-Reply-To: <110099@nixpkgs.nixlore.dev>
+References: <110099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110106/commits/989bb19234f24c3ca6744c06613eeb43255bdc11
-X-GitHub-Login: spease
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110099#issuecomment-763433133
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/halide/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index d42bd70833bb..69b7cd4d8682 100644
---- a/pkgs/development/compilers/halide/default.nix
-+++ b/pkgs/development/compilers/halide/default.nix
-@@ -49,7 +49,7 @@ llvmPackages.stdenv.mkDerivation rec {
-     description = "C++ based language for image processing and computational photography";
-     homepage = "https://halide-lang.org";
-     license = licenses.mit;
--    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
-+    platforms = platforms.all;
-     maintainers = [ maintainers.ck3d ];
-   };
- }
+Result of `nixpkgs-review pr 110099` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- metasploit
