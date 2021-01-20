@@ -1,33 +1,63 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "Jacek Generowicz" <jacg@my-post-office.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.pytest-order: init at 0.9.4
-Date: Wed, 20 Jan 2021 11:12:44 +0000
-Message-ID: <110141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.pytest-order: init at 0.9.3
+Date: Wed, 20 Jan 2021 11:12:45 +0000
+Message-ID: <110141.patch.bede01a18284@nixpkgs.nixlore.dev>
+In-Reply-To: <110141@nixpkgs.nixlore.dev>
+References: <110141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110141/commits/bede01a18284c721da59523cf23327f48d001ff4
 X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package not yet available in nixpkgs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110141
-base-commit: 8d0f701bf8bad624d5ffab9b634007546e946c03
+ .../python-modules/pytest-order/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-order/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-order/default.nix b/pkgs/development/python-modules/pytest-order/default.nix
+new file mode 100644
+index 000000000000..a72afb13eec6
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-order/default.nix
+@@ -0,0 +1,24 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-order";
++  version = "0.9.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1qd9zfpcbzm43knkg3ap22wssqabc2wn5ynlgg661xg6r6g6iy4k";
++  };
++
++  propagatedBuildInputs = [ pytest ];
++
++  meta = {
++    description = "Pytest plugin that allows you to customize the order in which your tests are run";
++    homepage = "https://github.com/mrbean-bremen/pytest-order";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jacg ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5de1f1958dcf..ba425a2d16cd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6050,6 +6050,8 @@ in {
+ 
+   pytest-openfiles = callPackage ../development/python-modules/pytest-openfiles { };
+ 
++  pytest-order = callPackage ../development/python-modules/pytest-order { };
++
+   pytest-ordering = callPackage ../development/python-modules/pytest-ordering { };
+ 
+   pytest-pep257 = callPackage ../development/python-modules/pytest-pep257 { };
