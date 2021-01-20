@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libewf: 20201129 -> 20201210
-Date: Wed, 20 Jan 2021 01:44:19 +0000
-Message-ID: <110052.patch.f36a31da672c@nixpkgs.nixlore.dev>
-In-Reply-To: <110052@nixpkgs.nixlore.dev>
-References: <110052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nnn: add withIcon/withNerdIcon options
+Date: Wed, 20 Jan 2021 01:44:40 +0000
+Message-ID: <110053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110052/commits/f36a31da672c51ad0bf027c7a6898478cc5a3efc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110053
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libewf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libewf/default.nix b/pkgs/development/libraries/libewf/default.nix
-index 759c0e40adca..c0071020e2c0 100644
---- a/pkgs/development/libraries/libewf/default.nix
-+++ b/pkgs/development/libraries/libewf/default.nix
-@@ -1,12 +1,12 @@
- { fetchurl, stdenv, zlib, openssl, libuuid, pkg-config }:
- 
- stdenv.mkDerivation rec {
--  version = "20201129";
-+  version = "20201210";
-   pname = "libewf";
- 
-   src = fetchurl {
-     url = "https://github.com/libyal/libewf/releases/download/${version}/libewf-experimental-${version}.tar.gz";
--    sha256 = "168k1az9hm0lajh57zlbknsq5m8civ1rzp81zz4sd7v64xilzxdk";
-+    sha256 = "sha256-dI1We2bsBRDcyqd6HLC7eBE99dpzSkhHtNgt0ZE4aDc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+This allows `nnn` to be build with either Terminal icons (either icons-on-terminal, that does not seem to be package in Nixpkgs yet, or by installing all fonts separately) or Nerd Fonts icons support.
+
+Partially fixes #99822.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110053
+base-commit: 82e84b97206edbb1b9afaa06e061a9d6cc556aac
