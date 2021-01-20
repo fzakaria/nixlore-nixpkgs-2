@@ -1,31 +1,36 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signumone-ks: 3.1.2 -> 3.1.3
-Date: Wed, 20 Jan 2021 01:56:08 +0000
-Message-ID: <110057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signumone-ks: 3.1.2 -> 3.1.3
+Date: Wed, 20 Jan 2021 01:56:09 +0000
+Message-ID: <110057.patch.9a0885a1669d@nixpkgs.nixlore.dev>
+In-Reply-To: <110057@nixpkgs.nixlore.dev>
+References: <110057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110057/commits/9a0885a1669da456597a7a64c154c46e80401f9a
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110057
-base-commit: 35b89f31e380d428dcb83563812d69cdcf11178c
+ pkgs/applications/misc/signumone-ks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/signumone-ks/default.nix b/pkgs/applications/misc/signumone-ks/default.nix
+index 144f725e2ef0..aeea3ff5daa3 100644
+--- a/pkgs/applications/misc/signumone-ks/default.nix
++++ b/pkgs/applications/misc/signumone-ks/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "signumone-ks";
+-  version = "3.1.2";
++  version = "3.1.3";
+ 
+   src = fetchurl {
+     url = "https://cdn-dist.signum.one/${version}/${pname}-${version}.deb";
+-    sha256 = "4efd80e61619ccf26df1292194fcec68eb14d77dfcf0a1a673da4cf5bf41f4b7";
++    sha256 = "00wlya3kb6qac2crflm86km9r48r29bvngjq1wgzj9w2xv0q32b9";
+   };
+ 
+   # Necessary to avoid using multiple ffmpeg and gtk libs
