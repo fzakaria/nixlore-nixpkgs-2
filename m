@@ -1,31 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pytest-instafail: init at 0.4.2
-Date: Wed, 20 Jan 2021 11:16:23 +0000
-Message-ID: <110138.rc560881725@nixpkgs.nixlore.dev>
-In-Reply-To: <110138.patch.2e36c01b2813@nixpkgs.nixlore.dev>
-References: <110138@nixpkgs.nixlore.dev> <110138.patch.2e36c01b2813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openapi-generator-cli: 4.3.1 -> 5.0.0, openapi-generator-cli-unstable: 5.0.0-2020-02-04 -> 6.0.0-2021-01-18
+Date: Wed, 20 Jan 2021 11:18:18 +0000
+Message-ID: <110125.rc560882889@nixpkgs.nixlore.dev>
+In-Reply-To: <110125.rc560866488@nixpkgs.nixlore.dev>
+References: <110125@nixpkgs.nixlore.dev> <110125.rc560866488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110138#discussion_r560881725
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110125#discussion_r560882889
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-instafail/default.nix b/pkgs/development/python-modules/pytest-instafail/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  checkInputs = [ pytestCheckHook ];
-> +
-> +  meta = {
-> +    description = "pytest plugin that shows failures and errors instantly instead of waiting until the end of test session";
-> +    homepage = "https://github.com/pytest-dev/pytest-instafail";
-> +    license = lib.licenses.free;
+> diff --git a/pkgs/tools/networking/openapi-generator-cli/unstable.nix b/pkgs/tools/networking/openapi-generator-cli/unstable.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv, fetchurl, jre, makeWrapper }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "5.0.0-2020-02-04";
+> +  version = "6.0.0-2021-01-18";
 
-According to the upstream [license](https://github.com/pytest-dev/pytest-instafail/blob/master/LICENSE) file, the license is BSD Cause 3.
-
-```suggestion
-    license = lib.licenses.bsd3;
-```
+Added https://github.com/NixOS/nixpkgs/pull/110125/files#diff-99346c12886a0efd540b1fdb788464e1dd6f4719631be19f8e28b71203b3d94bR4
