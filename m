@@ -1,32 +1,26 @@
-From: =?utf-8?q?Rasmus_Pr=C3=A9centh?= <rasmus@precenth.eu>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.glicko: unbreak
-Date: Wed, 20 Jan 2021 13:25:01 +0000
-Message-ID: <110161.patch.ce994c12ce4a@nixpkgs.nixlore.dev>
-In-Reply-To: <110161@nixpkgs.nixlore.dev>
-References: <110161@nixpkgs.nixlore.dev>
+Subject: Re: mednaffe unable to find mednafen
+Date: Wed, 20 Jan 2021 13:25:37 +0000
+Message-ID: <110072.c763604082@nixpkgs.nixlore.dev>
+In-Reply-To: <110072@nixpkgs.nixlore.dev>
+References: <110072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110161/commits/ce994c12ce4a53c6ec7efd68d92efc70c0ade177
-X-GitHub-Login: Prillan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110072#issuecomment-763604082
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm the author of the package and fixed the dependencies upstream,
-now builds correctly and can be unmarked as broken.
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+I have tried here with nix-build, and indeed it finds a strange mednafen path. It doesn't make a search on the PATH variable, it just hardcodes a wrong path.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 8212ad4e568e..1587e1dba618 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5617,7 +5617,6 @@ broken-packages:
-   - GLFW-OGL
-   - GLFW-task
-   - gli
--  - glicko
-   - glider-nlp
-   - GLMatrix
-   - glob-posix
+The strace says
+
+`access("/nix/store/i0zi69fif77nb8lxzvbvxz25cvwbywfg-mednafen-1.22.2/bin/mednafen", X_OK) = -1 ENOENT (No such file or directory)
+`
+
+But the wrapper puts it on
+
+`export PATH='/nix/store/lcvfi9a0pbnfh5cbr9mgjcz2qcm4lmg3-mednafen-1.26.1/bin'${PATH:+':'}$PATH`
+
+This is just ... insane!
