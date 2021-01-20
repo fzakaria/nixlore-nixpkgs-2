@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cifs-utils: missing python3 dependency for smbinfo
-Date: Wed, 20 Jan 2021 19:12:38 +0000
-Message-ID: <110107.merged.1611169958@nixpkgs.nixlore.dev>
-In-Reply-To: <110107@nixpkgs.nixlore.dev>
-References: <110107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: replace an extra use of SHAREDIR
+Date: Wed, 20 Jan 2021 19:13:06 +0000
+Message-ID: <110181.c763870611@nixpkgs.nixlore.dev>
+In-Reply-To: <110181@nixpkgs.nixlore.dev>
+References: <110181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110181#issuecomment-763870611
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec84cbf95fefdca62db9b277f5591c13e2723c96.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- aerc
