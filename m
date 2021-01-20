@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: readd rootless runc test
-Date: Wed, 20 Jan 2021 20:57:52 +0000
-Message-ID: <109855.merged.1611176272@nixpkgs.nixlore.dev>
-In-Reply-To: <109855@nixpkgs.nixlore.dev>
-References: <109855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 0.4.0 -> 0.5.0
+Date: Wed, 20 Jan 2021 20:58:39 +0000
+Message-ID: <109938.merged.1611176319@nixpkgs.nixlore.dev>
+In-Reply-To: <109938@nixpkgs.nixlore.dev>
+References: <109938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109938
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b46b3d928d781a394d0069b8443ca42c9b75e06a.
+Merged into master as 083d8f8bd68dc1bb253c743300d3c3546f5ce942.
