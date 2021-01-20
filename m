@@ -1,41 +1,63 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] deno: 1.8.0 -> 1.8.1
-Date: Wed, 20 Jan 2021 12:56:25 +0000
-Message-ID: <110156.patch.d45cf406a4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] deno: fix build on darwin
+Date: Wed, 20 Jan 2021 12:56:26 +0000
+Message-ID: <110156.patch.58bcc97dc243@nixpkgs.nixlore.dev>
 In-Reply-To: <110156@nixpkgs.nixlore.dev>
 References: <110156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110156/commits/d45cf406a4dde9041f55768d5c8fa80c885bac63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110156/commits/58bcc97dc24340041d0144ecd0457e9f80c05869
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/web/deno/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix       | 3 ++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 9951ead02b3a..a77a4e385d4e 100644
+index a77a4e385d4e..17a3ae58f2a7 100644
 --- a/pkgs/development/web/deno/default.nix
 +++ b/pkgs/development/web/deno/default.nix
-@@ -13,15 +13,15 @@
+@@ -1,13 +1,15 @@
+ { stdenv
+ , lib
+ , callPackage
+-, fetchurl
+ , fetchFromGitHub
+ , rust
+ , rustPlatform
+ , installShellFiles
++, libobjc
+ , Security
+ , CoreServices
++, Metal
++, Foundation
+ , librusty_v8 ? callPackage ./librusty_v8.nix { }
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-26VTwc99XunkTqsdP4b7axjflLL93PGkgjGtMmI4/4A=";
-+    sha256 = "sha256-tyqZ/vjQ9gjLoK+Juj30It3H6+2sT9Fj/s0kEv0HRwI=";
-   };
--  cargoSha256 = "sha256-T/xu/uokDvf9nBXNL31oXl+L5KifSs+bF4J7Tfw37zs=";
-+  cargoSha256 = "sha256-LpBQztMqw7IbgTJkfiD+6Fcy5XXmN58HO/zhVen3oCI=";
- 
+@@ -26,7 +28,7 @@ rustPlatform.buildRustPackage rec {
    # Install completions post-install
    nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ Security CoreServices ];
++  buildInputs = lib.optionals stdenv.isDarwin [ libobjc Security CoreServices Metal Foundation ];
+ 
+   # The rusty_v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+   # To avoid this we pre-download the file and place it in the locations it will require it in advance
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a6d2052d347..4726ccba81ac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3607,7 +3607,8 @@ in
+   };
+ 
+   deno = callPackage ../development/web/deno {
+-    inherit (darwin.apple_sdk.frameworks) Security CoreServices;
++    inherit (darwin) libobjc;
++    inherit (darwin.apple_sdk.frameworks) Security CoreServices Metal Foundation;
+   };
+ 
+   detox = callPackage ../tools/misc/detox { };
