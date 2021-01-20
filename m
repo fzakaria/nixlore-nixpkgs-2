@@ -1,32 +1,50 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "Meghea Iulian" <iulian.meghea@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avocode: 4.10.4 -> 4.11.0
-Date: Wed, 20 Jan 2021 15:14:26 +0000
-Message-ID: <110180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avocode: 4.10.4 -> 4.11.0
+Date: Wed, 20 Jan 2021 15:14:27 +0000
+Message-ID: <110180.patch.634d51c14a64@nixpkgs.nixlore.dev>
+In-Reply-To: <110180@nixpkgs.nixlore.dev>
+References: <110180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110180/commits/634d51c14a64c8cdb802d27fd5a46126bd336beb
 X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade avocode
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110180
-base-commit: d55068d9e713a9f5d72eca334f9505fad4b13c87
+ pkgs/applications/graphics/avocode/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/avocode/default.nix b/pkgs/applications/graphics/avocode/default.nix
+index 7627d79554a5..d185c30ff435 100644
+--- a/pkgs/applications/graphics/avocode/default.nix
++++ b/pkgs/applications/graphics/avocode/default.nix
+@@ -1,15 +1,15 @@
+ { lib, stdenv, makeDesktopItem, fetchurl, unzip
+ , gdk-pixbuf, glib, gtk3, atk, at-spi2-atk, pango, cairo, freetype, fontconfig, dbus, nss, nspr, alsaLib, cups, expat, udev, gnome3
+-, xorg, mozjpeg, makeWrapper, wrapGAppsHook, libuuid, at-spi2-core
++, xorg, mozjpeg, makeWrapper, wrapGAppsHook, libuuid, at-spi2-core, libdrm, mesa
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "avocode";
+-  version = "4.10.4";
++  version = "4.11.0";
+ 
+   src = fetchurl {
+     url = "https://media.avocode.com/download/avocode-app/${version}/avocode-${version}-linux.zip";
+-    sha256 = "06xf5y2mljk3pd74ap9n90bhhidbzpg5c6wws361ygd4f3x86c46";
++    sha256 = "sha256-50aGechzlVVRQz6WOASHRjT46BKbwyhbt7/0oq2PsOg=";
+   };
+ 
+   libPath = lib.makeLibraryPath (with xorg; [
+@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
+     libXtst
+     libXScrnSaver
+     libuuid
++    libdrm
++    mesa
+   ]);
+ 
+   desktopItem = makeDesktopItem {
