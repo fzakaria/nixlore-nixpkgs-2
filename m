@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nheko: build qml
-Date: Wed, 20 Jan 2021 21:12:54 +0000
-Message-ID: <110221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nheko: build qml
+Date: Wed, 20 Jan 2021 21:12:55 +0000
+Message-ID: <110221.patch.a26cb6b37d87@nixpkgs.nixlore.dev>
+In-Reply-To: <110221@nixpkgs.nixlore.dev>
+References: <110221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110221/commits/a26cb6b37d87c6eecff0db66040c84309d9a0c9f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 fixes cache issues on update:
 https://github.com/Nheko-Reborn/nheko/issues/389
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110221
-base-commit: 083d8f8bd68dc1bb253c743300d3c3546f5ce942
+ .../networking/instant-messengers/nheko/default.nix           | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index a26d3c41b221..9ed8319b761a 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -57,6 +57,10 @@ mkDerivation rec {
+     qtgraphicaleffects
+   ] ++ lib.optional stdenv.isDarwin qtmacextras;
+ 
++  cmakeFlags = [
++    "-DCOMPILE_QML=ON" # see https://github.com/Nheko-Reborn/nheko/issues/389
++  ];
++
+   meta = with lib; {
+     description = "Desktop client for the Matrix protocol";
+     homepage = "https://github.com/Nheko-Reborn/nheko";
