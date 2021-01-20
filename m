@@ -1,31 +1,38 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shattered-pixel-dungeon: 0.9.0b -> 0.9.1d
-Date: Wed, 20 Jan 2021 17:35:42 +0000
-Message-ID: <110191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shattered-pixel-dungeon: 0.9.0b -> 0.9.1d
+Date: Wed, 20 Jan 2021 17:35:43 +0000
+Message-ID: <110191.patch.9e0bb258f5f7@nixpkgs.nixlore.dev>
+In-Reply-To: <110191@nixpkgs.nixlore.dev>
+References: <110191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110191/commits/9e0bb258f5f71132bfcd3af2f5b7e1fd8bd7db00
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110191
-base-commit: 6a1bee335e99de581f79fbc0c1ecd3ca306c9fba
+ pkgs/games/shattered-pixel-dungeon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/shattered-pixel-dungeon/default.nix b/pkgs/games/shattered-pixel-dungeon/default.nix
+index 4435a77ae522..e9186fbf5b78 100644
+--- a/pkgs/games/shattered-pixel-dungeon/default.nix
++++ b/pkgs/games/shattered-pixel-dungeon/default.nix
+@@ -10,13 +10,13 @@
+ 
+ let
+   pname = "shattered-pixel-dungeon";
+-  version = "0.9.0b";
++  version = "0.9.1d";
+ 
+   src = fetchFromGitHub {
+     owner = "00-Evan";
+     repo = "shattered-pixel-dungeon";
+     rev = "v${version}";
+-    sha256 = "1cjrs1k2wkhaby8qprx2m9nhlcmnbrjlalsaj9vwgq1s7szzl2w4";
++    sha256 = "0f9vi1iffh477zi03hi07rmfbkb8i4chwvv43vs70mgjh4qx7247";
+   };
+ 
+   postPatch = ''
