@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pytest-instafail: init at 0.4.2
-Date: Wed, 20 Jan 2021 12:34:11 +0000
-Message-ID: <110138.c763576718@nixpkgs.nixlore.dev>
-In-Reply-To: <110138@nixpkgs.nixlore.dev>
-References: <110138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openapi-generator-cli: 4.3.1 -> 5.0.0, openapi-generator-cli-unstable: 5.0.0-2020-02-04 -> 6.0.0-2021-01-18
+Date: Wed, 20 Jan 2021 12:34:57 +0000
+Message-ID: <110125.merged.1611146097@nixpkgs.nixlore.dev>
+In-Reply-To: <110125@nixpkgs.nixlore.dev>
+References: <110125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110138#issuecomment-763576718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110125
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 110138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.pytest-instafail
-- python38Packages.pytest-instafail
-- python39Packages.pytest-instafail
+Merged into master as 82e84b97206edbb1b9afaa06e061a9d6cc556aac.
