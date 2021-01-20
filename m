@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-launchers: 0.4.2 -> 0.4.3
-Date: Wed, 20 Jan 2021 11:11:23 +0000
-Message-ID: <110139.patch.1c89c00ffcfc@nixpkgs.nixlore.dev>
-In-Reply-To: <110139@nixpkgs.nixlore.dev>
-References: <110139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.apple-sdk: drop appleSdkVersion
+Date: Wed, 20 Jan 2021 11:12:35 +0000
+Message-ID: <110140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110139/commits/1c89c00ffcfc2724d76cbb09ad8868a4645818a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110140
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-launchers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/nwg-launchers/default.nix b/pkgs/applications/misc/nwg-launchers/default.nix
-index 99033f14a6de..c4c54ba7c53b 100644
---- a/pkgs/applications/misc/nwg-launchers/default.nix
-+++ b/pkgs/applications/misc/nwg-launchers/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nwg-launchers";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0flp7mwj1pgcwx3k9pzc8pmqlkhbddj0maimdnvlazk87kzxpfd0";
-+    sha256 = "sha256-vuvYL9N9xdg27uhiTe2OqxZ3/n/9EjlqPxtNMXpqpE8=";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+In fact no one is using appleSdkVersion, and stdenv should be decoupled with sdk.
+
+This PR is picked alone because I'm decoupling apple_sdk and this one will cause mass rebuild, while the later ones won't.
+
+cc @veprbl @SuperSandro2000
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110140
+base-commit: b16c1df5c9639a96fbec8cd94246c0557cf97696
