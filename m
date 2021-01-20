@@ -1,17 +1,23 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Impure nixos on other Linux distro
-Date: Wed, 20 Jan 2021 16:36:04 +0000
-Message-ID: <110105.c763769425@nixpkgs.nixlore.dev>
-In-Reply-To: <110105@nixpkgs.nixlore.dev>
-References: <110105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] twemoji-color-font: use prebuilt ttf, 12.0.1 -> 13.0.1
+Date: Wed, 20 Jan 2021 16:37:15 +0000
+Message-ID: <110186.c763770421@nixpkgs.nixlore.dev>
+In-Reply-To: <110186@nixpkgs.nixlore.dev>
+References: <110186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110105#issuecomment-763769425
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110186#issuecomment-763770421
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you aware of https://github.com/nix-community/home-manager ?
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Sadly home-manager is to control __user specific (non global) packages__, while here we still want nixos to control global packages, but just skip those fundamental skeleton to `/etc`.
+Result of `nixpkgs-review pr 110186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- ripcord
+- twemoji-color-font
