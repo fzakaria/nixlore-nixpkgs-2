@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add function argument order convention
-Date: Wed, 20 Jan 2021 11:05:32 +0000
-Message-ID: <110060.rc560875337@nixpkgs.nixlore.dev>
-In-Reply-To: <110060.patch.1b9e3312b8aa@nixpkgs.nixlore.dev>
-References: <110060@nixpkgs.nixlore.dev> <110060.patch.1b9e3312b8aa@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 11:06:59 +0000
+Message-ID: <110060.rc560876171@nixpkgs.nixlore.dev>
+In-Reply-To: <110060.rc560875337@nixpkgs.nixlore.dev>
+References: <110060@nixpkgs.nixlore.dev> <110060.rc560875337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060#discussion_r560875337
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060#discussion_r560876171
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    <para>
 > +     Arguments should be listed in the order they are used, with the
 
-Maybe this should say “Formal arguments” or something?
+Perhaps even "Formal parameters".
