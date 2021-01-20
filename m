@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pappl: 1.0.0 -> 1.0.1
-Date: Wed, 20 Jan 2021 21:29:54 +0000
-Message-ID: <110174.r572665923@nixpkgs.nixlore.dev>
-In-Reply-To: <110174@nixpkgs.nixlore.dev>
-References: <110174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] opensmtpd: patches for CVE-2020-35679 and CVE-2020-35680
+Date: Wed, 20 Jan 2021 21:31:42 +0000
+Message-ID: <110219.c763961890@nixpkgs.nixlore.dev>
+In-Reply-To: <110219@nixpkgs.nixlore.dev>
+References: <110219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110174#pullrequestreview-572665923
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110219#issuecomment-763961890
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 110174 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- pappl
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@ofborg build opensmtpd nixosTests.opensmtpd
