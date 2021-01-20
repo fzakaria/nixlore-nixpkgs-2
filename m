@@ -1,17 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] convos: 5.00 -> 5.11
-Date: Wed, 20 Jan 2021 09:04:40 +0000
-Message-ID: <110054.c763451636@nixpkgs.nixlore.dev>
-In-Reply-To: <110054@nixpkgs.nixlore.dev>
-References: <110054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwdsafety: init at 0.1.4
+Date: Wed, 20 Jan 2021 09:36:41 +0000
+Message-ID: <110019.c763471610@nixpkgs.nixlore.dev>
+In-Reply-To: <110019@nixpkgs.nixlore.dev>
+References: <110019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110054#issuecomment-763451636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110019#issuecomment-763471610
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm able to reproduce this problem on my darwin x64 running macOS 10.15.7 under `nixpkgs-review`, however `nix-build -A convos` and `nix-build -A perlPackages.Mojolicious` works fine. Some sandboxing on darwin seems to cause problems binding to localhost I think.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I think this, too.
+Result of `nixpkgs-review pr 110019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- pwdsafety
