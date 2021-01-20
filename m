@@ -1,157 +1,214 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] deno: 1.6.3 -> 1.8.0 -> 1.8.1
-Date: Wed, 20 Jan 2021 12:56:21 +0000
-Message-ID: <110156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] deno: 1.6.3 -> 1.8.0
+Date: Wed, 20 Jan 2021 12:56:22 +0000
+Message-ID: <110156.patch.dd50d1df59a0@nixpkgs.nixlore.dev>
+In-Reply-To: <110156@nixpkgs.nixlore.dev>
+References: <110156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110156/commits/dd50d1df59a01ae201bd1536635471a5348ee68a
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Added aarch64-darwin as it's been manually complied and added to
+releases since 0.14.0
 
-Bump deno to ~`1.7.0`~ ~`1.8.0`~ `1.8.1`
+Removed fetchSubmodules as it couldn't fetch wpt at detached commit
+a51d36327febebc8634d7b523a7e620f4ebdbf26. Doesn't seem required for much
+other than testing.
 
-Note, if you like the cat compile test from previous PRs you now need to compile with `--allow-read`
+Added installCheckPhase
 
-`./result/bin/deno compile --allow-read --unstable https://deno.land/std@0.84.0/examples/cat.ts`
+Moved the librusty_v8 stuff within the preBuild phase and changed the
+names
 
-* **New:** Make it easier to override `librusty_v8` so that people can revert or update easier with overrides
-* ~Dropped aarch64-linux as it's not released in rusty_v8 0.16.0~ aarch64-linux is back in 0.20.0
-  * The arch build of rusty_v8 is failing to build aarch64-linux
-    * PR tracking adding aarch64-linux back into CI: https://github.com/denoland/rusty_v8/pull/589
-* Added `aarch64-darwin` as it's been manually complied and added to releases since `0.14.0`
-* Removed `fetchSubmodules` as it couldn't fetch wpt at detached commit `a51d36327febebc8634d7b523a7e620f4ebdbf26`. Doesn't seem required for much
-other than testing which we're not running right now.
-* Added
-
+Skipped 1.7.X releases as there wasn't an aarch64-linux release of
+librusty_v8.a available
 ---
+ pkgs/development/web/deno/default.nix      | 64 +++++++++++++---------
+ pkgs/development/web/deno/deps.nix         | 11 ++--
+ pkgs/development/web/deno/update/deps.ts   |  6 +-
+ pkgs/development/web/deno/update/update.ts |  1 +
+ 4 files changed, 47 insertions(+), 35 deletions(-)
 
-Things still to resolve:
-
-~`aarch64-linux` missing: I'm not sure what the process is here when dropping an architecture, especially when it should be added back in the next couple of versions. I'm happy to leave this PR in draft until it's fixed.~ Resolved
-
-Would be nice if someone with an `aarch64-darwin` machine could give this a go although I'd imagine they're fairly rare among nix users currently and that becomes rarer when you talk about `aarch64-darwin` + nix + deno users.
-
-New binary `denort` is used for the new `--slim` compile option but it can't really use a local `denort` binary.
-```
-result
-├── bin
-│   ├── deno
-│   └── denort
-└── share
-    ├── bash-completion
-    │   └── completions
-    │       └── deno.bash
-    ├── fish
-    │   └── vendor_completions.d
-    │       └── deno.fish
-    └── zsh
-        └── site-functions
-            └── _deno
-```
-It'll look for a zip matching the target env within the cache (e.g. `~/.cache/deno/dl/release/v1.7.0/denort-x86_64-unknown-linux-gnu.zip`) and if it doesn't exist it'll download from https://dl.deno.land
-
-Faffing around trying to make a custom zip so it uses a nix compatible `denort` will either be impossible or a nightmare. I might look at adding a flag to deno so you can force a specific pre-existing `denort` binary.
-Until then I will probably delete it from the result.
-
-The `--slim` feature does work though and the result can be ran in a normal distro
-```
-λ ./result/bin/deno compile --allow-read --lite --unstable https://deno.land/std@0.79.0/examples/cat.ts
-Check https://deno.land/std@0.79.0/examples/cat.ts
-Bundle https://deno.land/std@0.79.0/examples/cat.ts
-Compile https://deno.land/std@0.79.0/examples/cat.ts
-Checking https://dl.deno.land/release/v1.7.0/denort-x86_64-unknown-linux-gnu.zip
-Download has been found
-Archive:  /tmp/.tmpinJrgq/denort..zip
-  inflating: denort
-Emit cat
-λ mv cat cat-slim
-λ ./result/bin/deno compile --allow-read --unstable https://deno.land/std@0.79.0/examples/cat.ts
-Check https://deno.land/std@0.79.0/examples/cat.ts
-Bundle https://deno.land/std@0.79.0/examples/cat.ts
-Compile https://deno.land/std@0.79.0/examples/cat.ts
-Emit cat
-λ ls -al cat*
-.rwxrwxrwx jk users 44 MB Wed Jan 20 11:48:26 2021  cat
-.rwxrwxrwx jk users 33 MB Wed Jan 20 11:47:46 2021  cat-slim
-λ ls /tmp/.tmpinJrgq/denort..zip
- /tmp/.tmpinJrgq/denort..zip
-λ ls /tmp/.tmpinJrgq
- denort   denort..zip
-λ ./cat-slim README.md
-zsh: no such file or directory: ./cat-slim
-λ docker run -v $PWD:/dir -it debian:buster-slim
-$ cd dir
-$ ./cat-slim README.md
-<p align="center">
-# ...
-```
-I haven't bothered with the new --target option as I've seen some compilation issues in the deno GH issues & when working it'll have a pretty similar result to `--lite`
-
-New note:
-
-this is the ldd of the `--slim` build:
-```
-./result/bin/deno compile --allow-read --lite --unstable https://deno.land/std@0.79.0/examples/cat.ts
-Check https://deno.land/std@0.79.0/examples/cat.ts
-Bundle https://deno.land/std@0.79.0/examples/cat.ts
-Compile https://deno.land/std@0.79.0/examples/cat.ts
-Archive:  /tmp/.tmpFvreLw/denort..zip
-  inflating: denort
-Emit cat
-λ ldd cat
-	linux-vdso.so.1 (0x00007ffc27bf6000)
-	libdl.so.2 => /nix/store/hp8wcylqr14hrrpqap4wdrwzq092wfln-glibc-2.32-37/lib/libdl.so.2 (0x00007f0c3bf44000)
-	libstdc++.so.6 => not found
-	libgcc_s.so.1 => /nix/store/hp8wcylqr14hrrpqap4wdrwzq092wfln-glibc-2.32-37/lib/libgcc_s.so.1 (0x00007f0c3bf2a000)
-	librt.so.1 => /nix/store/hp8wcylqr14hrrpqap4wdrwzq092wfln-glibc-2.32-37/lib/librt.so.1 (0x00007f0c3bf1f000)
-	libpthread.so.0 => /nix/store/hp8wcylqr14hrrpqap4wdrwzq092wfln-glibc-2.32-37/lib/libpthread.so.0 (0x00007f0c3befe000)
-	libm.so.6 => /nix/store/hp8wcylqr14hrrpqap4wdrwzq092wfln-glibc-2.32-37/lib/libm.so.6 (0x00007f0c3bdbb000)
-	libc.so.6 => /nix/store/hp8wcylqr14hrrpqap4wdrwzq092wfln-glibc-2.32-37/lib/libc.so.6 (0x00007f0c3bbf8000)
-	/lib64/ld-linux-x86-64.so.2 => /nix/store/hp8wcylqr14hrrpqap4wdrwzq092wfln-glibc-2.32-37/lib64/ld-linux-x86-64.so.2 (0x00007f0c3e693000)
-```
-so there might be a way to make it work :shrug:
-
----
-
-~new webGPU API is having some issues~ seems to be working more consistently now
-
-`./result/bin/deno run --unstable --allow-write=output.png https://raw.githubusercontent.com/crowlKats/webgpu-examples/f3b979f57fd471b11a28c5b0c91d0447221ba77b/hello-triangle/mod.ts`
-```
-error: TS2304 [ERROR]: Cannot find name 'GPUTexture'.
-  texture: GPUTexture;
-...
-```
-But using the prebuilt 1.8.0 release on my arch linux machine I'm getting `no suitable adapter found`
-
-Update - using `1.8.1`:
-
-seems to behave like other machines
-```bash
-$ ./result/bin/deno run --unstable --allow-write=output.png https://raw.githubusercontent.com/crowlKats/webgpu-examples/main/hello-triangle/mod.ts
-Download https://raw.githubusercontent.com/crowlKats/webgpu-examples/main/hello-triangle/mod.ts
-Download https://raw.githubusercontent.com/crowlKats/webgpu-examples/main/utils.ts
-Download https://raw.githubusercontent.com/crowlKats/webgpu-examples/main/deps.ts
-Check https://raw.githubusercontent.com/crowlKats/webgpu-examples/main/hello-triangle/mod.ts
-no suitable adapter found
-```
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/110156
-base-commit: 9fe8be66858a7d62a866b246f89c372bd4227e2f
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index 013b365bce8d..18fd53bd94b7 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchurl
+ , fetchFromGitHub
+ , rust
+@@ -7,27 +8,18 @@
+ , Security
+ , CoreServices
+ }:
+-let
+-  deps = import ./deps.nix { };
+-  arch = rust.toRustTarget stdenv.hostPlatform;
+-  rustyV8Lib = with deps.rustyV8Lib; fetchurl {
+-    url = "https://github.com/denoland/rusty_v8/releases/download/v${version}/librusty_v8_release_${arch}.a";
+-    sha256 = sha256s."${stdenv.hostPlatform.system}";
+-    meta = { inherit version; };
+-  };
+-in
++
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.6.3";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1wmkx458fpsfw57ysawxc0ghxag8v051hiyswm7nnb7gckrm6j8z";
+-    fetchSubmodules = true;
++    sha256 = "sha256-26VTwc99XunkTqsdP4b7axjflLL93PGkgjGtMmI4/4A=";
+   };
+-  cargoSha256 = "08vzsp53019gmxkn8lpa6l84w3fvbrnr11lzrfgf99nmii6l2hq5";
++  cargoSha256 = "sha256-T/xu/uokDvf9nBXNL31oXl+L5KifSs+bF4J7Tfw37zs=";
+ 
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
+@@ -36,17 +28,27 @@ rustPlatform.buildRustPackage rec {
+ 
+   # The rusty_v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+   # To avoid this we pre-download the file and place it in the locations it will require it in advance
+-  preBuild = ''
+-    _rusty_v8_setup() {
+-      for v in "$@"; do
+-        dir="target/$v/gn_out/obj"
+-        mkdir -p "$dir" && cp "${rustyV8Lib}" "$dir/librusty_v8.a"
+-      done
+-    }
++  preBuild =
++    let
++      inherit (import ./deps.nix { }) librusty_v8;
++      arch = rust.toRustTarget stdenv.hostPlatform;
++      librusty_v8_release = fetchurl {
++        url = "https://github.com/denoland/rusty_v8/releases/download/v${librusty_v8.version}/librusty_v8_release_${arch}.a";
++        sha256 = librusty_v8.sha256s.${stdenv.hostPlatform.system};
++        meta = { inherit (librusty_v8) version; };
++      };
++    in
++    ''
++      _rusty_v8_setup() {
++        for v in "$@"; do
++          dir="target/$v/gn_out/obj"
++          mkdir -p "$dir" && cp "${librusty_v8_release}" "$dir/librusty_v8.a"
++        done
++      }
+ 
+-    # Copy over the `librusty_v8.a` file inside target/XYZ/gn_out/obj, symlink not allowed
+-    _rusty_v8_setup "debug" "release" "${arch}/release"
+-  '';
++      # Copy over the `librusty_v8.a` file inside target/XYZ/gn_out/obj, symlink not allowed
++      _rusty_v8_setup "debug" "release" "${arch}/release"
++    '';
+ 
+   # Tests have some inconsistencies between runs with output integration tests
+   # Skipping until resolved
+@@ -54,7 +56,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     # remove test plugin and test server
+-    rm -rf $out/lib $out/bin/test_server
++    rm -r $out/lib $out/bin/test_server $out/bin/denort
+ 
+     installShellCompletion --cmd deno \
+       --bash <($out/bin/deno completions bash) \
+@@ -62,11 +64,19 @@ rustPlatform.buildRustPackage rec {
+       --zsh <($out/bin/deno completions zsh)
+   '';
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/deno --help
++    $out/bin/deno --version | grep "deno ${version}"
++    runHook postInstallCheck
++  '';
++
+   passthru.updateScript = ./update/update.ts;
+ 
+   meta = with lib; {
+     homepage = "https://deno.land/";
+-    changelog = "${src.meta.homepage}/releases/tag/v${version}";
++    changelog = "https://github.com/denoland/deno/releases/tag/v${version}";
+     description = "A secure runtime for JavaScript and TypeScript";
+     longDescription = ''
+       Deno aims to be a productive and secure scripting environment for the modern programmer.
+@@ -79,6 +89,6 @@ rustPlatform.buildRustPackage rec {
+     '';
+     license = licenses.mit;
+     maintainers = with maintainers; [ jk ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+   };
+ }
+diff --git a/pkgs/development/web/deno/deps.nix b/pkgs/development/web/deno/deps.nix
+index 4426c600df75..3f5846f2a96b 100644
+--- a/pkgs/development/web/deno/deps.nix
++++ b/pkgs/development/web/deno/deps.nix
+@@ -1,12 +1,13 @@
+ # auto-generated file -- DO NOT EDIT!
+ {}:
+ rec {
+-  rustyV8Lib = {
+-    version = "0.15.0";
++  librusty_v8 = {
++    version = "0.20.0";
+     sha256s = {
+-      x86_64-linux = "1j789pvqh44vsffzl5wg3pp3awrlixjrhbnjx2klsml7jv0lp0mq";
+-      aarch64-linux = "13srja4vc275ygm806hcsr8mxjnd9qkzaqs58lxnp0702qs5xls6";
+-      x86_64-darwin = "0aij9yb5i1r3pz0pyl51qdbgfspfdngwbk1qgkp4gxzl3cbnysx1";
++      x86_64-linux = "1y0av2hghdvk2qv8kgw29x833wy31i89z7z6hw4jd1y21ihqsdd5";
++      aarch64-linux = "0726ay48w74y79j892is8qxx0kg3m35lmbniwcgy37idxm06vx28";
++      x86_64-darwin = "0gmfdmd5dvxh5xyxsq3nk8fpvdmpczq7nmj1b2zsakl8v3j14jck";
++      aarch64-darwin = "1zw3pxp13s38wspv5lwcns02wzrqagay9zjxj2wiygfzzr5b2c88";
+     };
+   };
+ }
+diff --git a/pkgs/development/web/deno/update/deps.ts b/pkgs/development/web/deno/update/deps.ts
+index beedeade3a86..f4266e1c90fc 100644
+--- a/pkgs/development/web/deno/update/deps.ts
++++ b/pkgs/development/web/deno/update/deps.ts
+@@ -45,7 +45,7 @@ const templateDeps = (version: string, deps: PrefetchResult[]) =>
+   `# auto-generated file -- DO NOT EDIT!
+ {}:
+ rec {
+-  rustyV8Lib = {
++  librusty_v8 = {
+     version = "${version}";
+     sha256s = {
+ ${deps.map((d) => `      ${d.arch.nix} = "${d.sha256}";`).join("\n")}
+@@ -65,9 +65,9 @@ export async function updateDeps(
+   // 0.0.0
+   const version = await getRustyV8Version(owner, repo, denoVersion);
+   if (typeof version !== "string") {
+-    throw "no rusty_v8 version";
++    throw "no librusty_v8 version";
+   }
+-  log("rusty_v8 version:", version);
++  log("librusty_v8 version:", version);
+   const existingVersion = await getExistingVersion(filePath);
+   if (version === existingVersion) {
+     log("Version already matches latest, skipping...");
+diff --git a/pkgs/development/web/deno/update/update.ts b/pkgs/development/web/deno/update/update.ts
+index 18d451480137..232c2482b1c1 100755
+--- a/pkgs/development/web/deno/update/update.ts
++++ b/pkgs/development/web/deno/update/update.ts
+@@ -24,6 +24,7 @@ const architectures: Architecture[] = [
+   { nix: "x86_64-linux", rust: "x86_64-unknown-linux-gnu" },
+   { nix: "aarch64-linux", rust: "aarch64-unknown-linux-gnu" },
+   { nix: "x86_64-darwin", rust: "x86_64-apple-darwin" },
++  { nix: "aarch64-darwin", rust: "aarch64-apple-darwin" },
+ ];
+ 
+ log("Updating deno");
