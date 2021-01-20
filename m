@@ -1,26 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mednaffe unable to find mednafen
-Date: Wed, 20 Jan 2021 13:25:37 +0000
-Message-ID: <110072.c763604082@nixpkgs.nixlore.dev>
-In-Reply-To: <110072@nixpkgs.nixlore.dev>
-References: <110072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ldaptor: run tests
+Date: Wed, 20 Jan 2021 13:25:57 +0000
+Message-ID: <110151.c763604251@nixpkgs.nixlore.dev>
+In-Reply-To: <110151@nixpkgs.nixlore.dev>
+References: <110151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110072#issuecomment-763604082
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110151#issuecomment-763604251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried here with nix-build, and indeed it finds a strange mednafen path. It doesn't make a search on the PATH variable, it just hardcodes a wrong path.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-The strace says
+Result of `nixpkgs-review pr 110151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`access("/nix/store/i0zi69fif77nb8lxzvbvxz25cvwbywfg-mednafen-1.22.2/bin/mednafen", X_OK) = -1 ENOENT (No such file or directory)
-`
+2 packages built:
 
-But the wrapper puts it on
-
-`export PATH='/nix/store/lcvfi9a0pbnfh5cbr9mgjcz2qcm4lmg3-mednafen-1.26.1/bin'${PATH:+':'}$PATH`
-
-This is just ... insane!
+- python37Packages.ldaptor
+- python38Packages.ldaptor
