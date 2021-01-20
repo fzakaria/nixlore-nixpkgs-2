@@ -1,87 +1,61 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] ocamlPackages.git-unix: move into git directory
-Date: Wed, 20 Jan 2021 16:22:19 +0000
-Message-ID: <110184.patch.a89a2a8d971c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] ocamlPackages.irmin-mem: remove at 2.2.0
+Date: Wed, 20 Jan 2021 16:22:20 +0000
+Message-ID: <110184.patch.7cb638d87786@nixpkgs.nixlore.dev>
 In-Reply-To: <110184@nixpkgs.nixlore.dev>
 References: <110184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184/commits/a89a2a8d971caa8e7f9cbcaba616787d4a60c099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184/commits/7cb638d8778686f03416131ee2e921c2f8ea6f1c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Replaced by irmin.mem contained in ocamlPackages.irmin >= 2.4.0
 ---
- .../ocaml-modules/git-unix/default.nix        | 20 -------------------
- pkgs/development/ocaml-modules/git/unix.nix   | 20 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +-
- 3 files changed, 21 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/git-unix/default.nix
- create mode 100644 pkgs/development/ocaml-modules/git/unix.nix
+ pkgs/development/ocaml-modules/irmin/mem.nix | 21 --------------------
+ pkgs/top-level/ocaml-packages.nix            |  2 --
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/irmin/mem.nix
 
-diff --git a/pkgs/development/ocaml-modules/git-unix/default.nix b/pkgs/development/ocaml-modules/git-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mem.nix b/pkgs/development/ocaml-modules/irmin/mem.nix
 deleted file mode 100644
-index 6ee6ef21c15e..000000000000
---- a/pkgs/development/ocaml-modules/git-unix/default.nix
+index 1b8947849a92..000000000000
+--- a/pkgs/development/ocaml-modules/irmin/mem.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--{ stdenv, buildDunePackage, git-http, cohttp, cohttp-lwt-unix
--, mmap, cmdliner, mtime, alcotest, mirage-crypto-rng, tls
--, io-page, git-binary
--}:
+@@ -1,21 +0,0 @@
+-{ lib, buildDunePackage, irmin, irmin-test }:
 -
--buildDunePackage {
--  pname = "git-unix";
--  inherit (git-http) version src minimumOCamlVersion;
+-buildDunePackage rec {
+-
+-  pname = "irmin-mem";
+-
+-  inherit (irmin) version src;
 -
 -  useDune2 = true;
 -
--  propagatedBuildInputs = [ mmap cmdliner git-http cohttp cohttp-lwt-unix mtime ];
--  checkInputs = [ alcotest mirage-crypto-rng tls io-page git-binary ];
--  doCheck = !stdenv.isAarch64;
+-  propagatedBuildInputs = [ irmin ];
 -
--  meta = {
--    description = "Unix backend for the Git protocol(s)";
--    inherit (git-http.meta) homepage license maintainers;
+-  checkInputs = lib.optional doCheck irmin-test;
+-
+-  doCheck = true;
+-
+-  meta = irmin.meta // {
+-    description = "Generic in-memory Irmin stores";
 -  };
+-
 -}
-diff --git a/pkgs/development/ocaml-modules/git/unix.nix b/pkgs/development/ocaml-modules/git/unix.nix
-new file mode 100644
-index 000000000000..6ee6ef21c15e
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/git/unix.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildDunePackage, git-http, cohttp, cohttp-lwt-unix
-+, mmap, cmdliner, mtime, alcotest, mirage-crypto-rng, tls
-+, io-page, git-binary
-+}:
-+
-+buildDunePackage {
-+  pname = "git-unix";
-+  inherit (git-http) version src minimumOCamlVersion;
-+
-+  useDune2 = true;
-+
-+  propagatedBuildInputs = [ mmap cmdliner git-http cohttp cohttp-lwt-unix mtime ];
-+  checkInputs = [ alcotest mirage-crypto-rng tls io-page git-binary ];
-+  doCheck = !stdenv.isAarch64;
-+
-+  meta = {
-+    description = "Unix backend for the Git protocol(s)";
-+    inherit (git-http.meta) homepage license maintainers;
-+  };
-+}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 1f78603f4a02..34a33e069000 100644
+index 34a33e069000..64dc0ffb17c5 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -431,7 +431,7 @@ let
-       git-binary = pkgs.git;
-     };
+@@ -476,8 +476,6 @@ let
  
--    git-unix = callPackage ../development/ocaml-modules/git-unix {
-+    git-unix = callPackage ../development/ocaml-modules/git/unix.nix {
-       git-binary = pkgs.git;
-     };
+     irmin-http = callPackage ../development/ocaml-modules/irmin/http.nix { };
  
+-    irmin-mem = callPackage ../development/ocaml-modules/irmin/mem.nix { };
+-
+     irmin-pack = callPackage ../development/ocaml-modules/irmin/pack.nix { };
+ 
+     irmin-test = callPackage ../development/ocaml-modules/irmin/test.nix { };
