@@ -1,44 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.wasmer: 1.0.0-beta1 -> 1.0.0
-Date: Wed, 20 Jan 2021 06:45:01 +0000
-Message-ID: <110095.patch.c81a5d9abbe2@nixpkgs.nixlore.dev>
-In-Reply-To: <110095@nixpkgs.nixlore.dev>
-References: <110095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vscode: fix update script
+Date: Wed, 20 Jan 2021 06:51:32 +0000
+Message-ID: <110096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110095/commits/c81a5d9abbe2b1ba3c5c192b8727763dafed454d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110096
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wasmer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Microsoft changed its website format, and the latest version info is no longer displayed. I updated the script to pull the latest VSCode version from their GitHub releases instead. This is a lot more straightforward and should be more robust going forward.
 
-diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
-index 0bb60d6b9e30..62c8a2a06b71 100644
---- a/pkgs/development/python-modules/wasmer/default.nix
-+++ b/pkgs/development/python-modules/wasmer/default.nix
-@@ -8,7 +8,7 @@
- }:
- let
-   pname = "wasmer";
--  version = "1.0.0-beta1";
-+  version = "1.0.0";
- 
-   wheel = rustPlatform.buildRustPackage rec {
-     inherit pname version;
-@@ -17,10 +17,10 @@ let
-       owner = "wasmerio";
-       repo = "wasmer-python";
-       rev = version;
--      sha256 = "0302lcfjlw7nz18nf86z6swhhpp1qnpwcsm2fj4avl22rsv0h78j";
-+      hash = "sha256-I1GfjLaPYMIHKh2m/5IQepUsJNiVUEJg49wyuuzUYtY=";
-     };
- 
--    cargoHash = "sha256-Rq5m9Lu6kePvohfhODLMOpGPFtCh0woTsQY2TufoiNQ=";
-+    cargoHash = "sha256-txOOia1C4W+nsXuXp4EytEn82CFfSmiOYwRLC4WPImc=";
- 
-     nativeBuildInputs = [ maturin python ];
- 
+I've tested both:
+* no relevant update available, script doesn't change anything
+* there's an update available and the script goes through the update process
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after): no impact
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110096
+base-commit: a884b2182243cb2ec998e638c98ddfac58c2f812
