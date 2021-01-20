@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/os-specific/windows: fix evaluation after stdenv.lib -> lib
-Date: Wed, 20 Jan 2021 07:32:19 +0000
-Message-ID: <110062.r571934042@nixpkgs.nixlore.dev>
-In-Reply-To: <110062@nixpkgs.nixlore.dev>
-References: <110062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: remove autogen from build dependencies
+Date: Wed, 20 Jan 2021 07:33:53 +0000
+Message-ID: <110056.c763400335@nixpkgs.nixlore.dev>
+In-Reply-To: <110056@nixpkgs.nixlore.dev>
+References: <110056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110062#pullrequestreview-571934042
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110056#issuecomment-763400335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+/rebase-staging
