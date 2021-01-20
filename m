@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] link-grammar: 5.8.0 -> 5.8.1
-Date: Wed, 20 Jan 2021 08:28:03 +0000
-Message-ID: <110043.r571969915@nixpkgs.nixlore.dev>
-In-Reply-To: <110043@nixpkgs.nixlore.dev>
-References: <110043@nixpkgs.nixlore.dev>
+Subject: Re: location.provider = "geoclue2" / services.geoclue2 is hitting daily limit exceeted
+Date: Wed, 20 Jan 2021 08:30:25 +0000
+Message-ID: <110031.c763429319@nixpkgs.nixlore.dev>
+In-Reply-To: <110031@nixpkgs.nixlore.dev>
+References: <110031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110043#pullrequestreview-571969915
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110031#issuecomment-763429319
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/opencog/link-grammar/blob/link-grammar-5.8.1/ChangeLog) looks okay, [commits](https://github.com/opencog/link-grammar/compare/link-grammar-5.8.0...link-grammar-5.8.1) too.
+Yeah, so the solution as mentioned is we have to register our own key.
