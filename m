@@ -1,15 +1,16 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "giolekva" <giolekva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/portal: fix loading portals from systemd service
-Date: Wed, 20 Jan 2021 00:31:30 +0000
-Message-ID: <109060.c763240662@nixpkgs.nixlore.dev>
-In-Reply-To: <109060@nixpkgs.nixlore.dev>
-References: <109060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: k3sVersion 1.19.4-k3s1 -> 1.20.0+k3s2
+Date: Wed, 20 Jan 2021 06:30:56 +0000
+Message-ID: <109253.c763371128@nixpkgs.nixlore.dev>
+In-Reply-To: <109253@nixpkgs.nixlore.dev>
+References: <109253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109060#issuecomment-763240662
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109253#issuecomment-763371128
+X-GitHub-Login: giolekva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I verified this fix on sway, and I don't expect that this would break other desktop environments. Do you think it's okay to merge?
+This PR does not change the version of k3d to download and build, hence no hash change required.
+The way k3d works is, it downloads prebuilt k3s on first use and I'm bumping up the k3s version not k3d.
