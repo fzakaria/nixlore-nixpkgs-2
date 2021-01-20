@@ -1,38 +1,33 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] twemoji-color-font: 12.0.1 -> 13.0.1
-Date: Wed, 20 Jan 2021 16:31:12 +0000
-Message-ID: <110186.patch.d8a884a120fc@nixpkgs.nixlore.dev>
-In-Reply-To: <110186@nixpkgs.nixlore.dev>
-References: <110186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.curly: add missing meta set
+Date: Wed, 20 Jan 2021 16:35:36 +0000
+Message-ID: <110187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110186/commits/d8a884a120fcf02296d3055b4158575eae89afb5
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110187
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/twemoji-color-font/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/twemoji-color-font/default.nix b/pkgs/data/fonts/twemoji-color-font/default.nix
-index 7618c653ef44..a2fde6813b78 100644
---- a/pkgs/data/fonts/twemoji-color-font/default.nix
-+++ b/pkgs/data/fonts/twemoji-color-font/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "twemoji-color-font";
--  version = "12.0.1";
-+  version = "13.0.1";
- 
-   # We fetch the prebuilt font because building it takes 1.5 hours on hydra.
-   # Relevant issue: https://github.com/NixOS/nixpkgs/issues/97871
-   src = fetchurl {
-     url = "https://github.com/eosrei/twemoji-color-font/releases/download/v${version}/TwitterColorEmoji-SVGinOT-Linux-${version}.tar.gz";
--    sha256 = "1kdy2k7b1k7sjp2l8g10lp2v000iwk8i3wcwgkhqfbwrrj7dg1kq";
-+    sha256 = "1mn2cb6a3v0q8i81s9a8bk49nbwxq91n6ki7827i7rhjkncb0mbn";
-   };
- 
-   dontBuild = true;
+Add missing meta set for curly.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110187
+base-commit: b16c1df5c9639a96fbec8cd94246c0557cf97696
