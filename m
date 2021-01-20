@@ -1,27 +1,22 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Tue, 19 Jan 2021 20:47:36 +0000
-Message-ID: <95797.rc560485293@nixpkgs.nixlore.dev>
-In-Reply-To: <95797.rc560419556@nixpkgs.nixlore.dev>
-References: <95797@nixpkgs.nixlore.dev> <95797.rc560419556@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 10:01:50 +0000
+Message-ID: <95797.c763487893@nixpkgs.nixlore.dev>
+In-Reply-To: <95797@nixpkgs.nixlore.dev>
+References: <95797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r560485293
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#issuecomment-763487893
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/hivelytracker/default.nix b/pkgs/applications/audio/hivelytracker/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +    "-I${SDL_image}/include/SDL"
-> +    "-I${SDL_ttf}/include/SDL"
-> +    "-I${gtk2.dev}/include/gtk-2.0"
-> +    "-I${glib.dev}/include/glib-2.0"
-> +  ];
-> +
-> +  # Also build the hvl2wav tool
-> +  postBuild = ''
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Nope, make doesn't support multiple `-C` flags like that. Unless we can do multiple make invocations within a single makeFlags
+Result of `nixpkgs-review pr 95797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- hivelytracker
