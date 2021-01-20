@@ -1,17 +1,30 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt default network is broken
-Date: Wed, 20 Jan 2021 11:30:48 +0000
-Message-ID: <110142.c763540786@nixpkgs.nixlore.dev>
-In-Reply-To: <110142@nixpkgs.nixlore.dev>
-References: <110142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.pytest-order: init at 0.9.4
+Date: Wed, 20 Jan 2021 11:31:56 +0000
+Message-ID: <110141.rc560890809@nixpkgs.nixlore.dev>
+In-Reply-To: <110141.patch.843b30d38ac7@nixpkgs.nixlore.dev>
+References: <110141@nixpkgs.nixlore.dev> <110141.patch.843b30d38ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110142#issuecomment-763540786
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110141#discussion_r560890809
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@d4g Likely fixed by https://github.com/NixOS/nixpkgs/pull/109722. If you are fine with rebuilding libvirt your could use this locally. Alternatively if this is your home computer and you are in a safe network you *could* temporarily set `networking.firewall.enable = false;` to **disable your whole system's firewall** but this is **not recommended**.
+> diff --git a/pkgs/development/python-modules/pytest-order/default.nix b/pkgs/development/python-modules/pytest-order/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1qd9zfpcbzm43knkg3ap22wssqabc2wn5ynlgg661xg6r6g6iy4k";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pytest ];
+> +
+> +  meta = {
+> +    description = "pytest plugin that allows you to customize the order in which your tests are run";
 
-Edit: Rebuliding should be really quick (on a decent laptop)
+```suggestion
+    description = "Pytest plugin that allows you to customize the order in which your tests are run";
+```
+https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
