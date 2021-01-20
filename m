@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterircd: 0.20.0 -> 0.22.0
-Date: Wed, 20 Jan 2021 09:26:52 +0000
-Message-ID: <110114.patch.2d8e5149f679@nixpkgs.nixlore.dev>
-In-Reply-To: <110114@nixpkgs.nixlore.dev>
-References: <110114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add function argument order convention
+Date: Wed, 20 Jan 2021 09:31:06 +0000
+Message-ID: <110060.rc560812010@nixpkgs.nixlore.dev>
+In-Reply-To: <110060.rc560733506@nixpkgs.nixlore.dev>
+References: <110060@nixpkgs.nixlore.dev> <110060.rc560733506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110114/commits/2d8e5149f6792c2d21b8d28eaff5d11c5dc59dee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060#discussion_r560812010
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/matterircd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
+> @@ -178,6 +178,12 @@ args.stdenv.mkDerivation (args // {
+>  </programlisting>
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     Arguments should be listed in the order they are used, with the
 
-diff --git a/pkgs/servers/mattermost/matterircd.nix b/pkgs/servers/mattermost/matterircd.nix
-index 36edd851f36f..3b3a86f6db99 100644
---- a/pkgs/servers/mattermost/matterircd.nix
-+++ b/pkgs/servers/mattermost/matterircd.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "matterircd";
--  version = "0.20.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "42wim";
-     repo = "matterircd";
-     rev = "v${version}";
--    sha256 = "0rnkzxf953nd67w33ghmrfjfg099cd21nldm31q8pk7fs1mgjnld";
-+    sha256 = "sha256-0HeqKnFOrXcoXKEkWxNfoRv77As86aLUAgH/+ZUymAs=";
-   };
- 
-   goPackagePath = "github.com/42wim/matterircd";
+Literally nobody would want drv attrs in alphabetical order. There are [efforts](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-ordering.md) to specify something sensible, however.
