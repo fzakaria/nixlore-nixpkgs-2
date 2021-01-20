@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 0.9.0b -> 0.9.1d
-Date: Wed, 20 Jan 2021 18:45:25 +0000
-Message-ID: <110191.merged.1611168325@nixpkgs.nixlore.dev>
-In-Reply-To: <110191@nixpkgs.nixlore.dev>
-References: <110191@nixpkgs.nixlore.dev>
+Subject: Re: nix-build should tell about NIXPKGS_ALLOW_UNFREE when relevant
+Date: Wed, 20 Jan 2021 18:46:38 +0000
+Message-ID: <110070.c763855450@nixpkgs.nixlore.dev>
+In-Reply-To: <110070@nixpkgs.nixlore.dev>
+References: <110070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110191
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110070#issuecomment-763855450
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab9cb937c9ca921ea558f6c892797a5f2231bf09.
+Commit 4a26f177c93099e551ed5cd949a89f631da53a52 added that.
