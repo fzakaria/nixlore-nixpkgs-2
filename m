@@ -1,32 +1,62 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.spyder: Remove old substituteInPlace
-Date: Wed, 20 Jan 2021 20:12:14 +0000
-Message-ID: <110210.patch.69d3c5d89b8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.bellows: Execute tests again
+Date: Wed, 20 Jan 2021 20:12:15 +0000
+Message-ID: <110210.patch.6ed5025067ef@nixpkgs.nixlore.dev>
 In-Reply-To: <110210@nixpkgs.nixlore.dev>
 References: <110210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/69d3c5d89b8e44c7977e3102bf11162b0c0c35b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/6ed5025067ef681d95192aaeffb6cf99ec640e96
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spyder/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../python-modules/bellows/default.nix        | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index de1b8123dd97..26013e71158d 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -44,8 +44,7 @@ buildPythonPackage rec {
-     sed -i /pyqtwebengine/d setup.py
-     substituteInPlace setup.py \
-       --replace "pyqt5<5.13" "pyqt5" \
--      --replace "parso==0.7.0" "parso" \
--      --replace "jedi==0.17.1" "jedi"
-+      --replace "parso==0.7.0" "parso"
-   '';
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 614a1ad98a91..6ee8b6499b58 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -1,26 +1,27 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi
++{ lib, stdenv, buildPythonPackage, fetchFromGitHub
+ , click, click-log, pure-pcapy3
+-, pyserial, pyserial-asyncio, voluptuous, zigpy
+-, asynctest, pytest, pytest-asyncio }:
++, pyserial-asyncio, voluptuous, zigpy
++, asynctest, pytestCheckHook, pytest-asyncio }:
  
-   postInstall = ''
+-let
++buildPythonPackage rec {
+   pname = "bellows";
+   version = "0.21.0";
+ 
+-in buildPythonPackage rec {
+-  inherit pname version;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "fd2ac40c1f3550580dc561ae58d7d15cfa12e6a7cc5d35ee80e7a1cb6a4cda4f";
++  src = fetchFromGitHub {
++    owner = "zigpy";
++    repo = "bellows";
++    rev = version;
++    sha256 = "1gja7cb1cyzbi19k8awa2gyc3bjam0adapalpk5slxny0vxlc73a";
+   };
+ 
+   propagatedBuildInputs = [
+-    click click-log pure-pcapy3 pyserial pyserial-asyncio voluptuous zigpy
++    click click-log pure-pcapy3 pyserial-asyncio voluptuous zigpy
+   ];
+ 
+   checkInputs = [
+-    asynctest pytest pytest-asyncio
++    asynctest
++    pytestCheckHook
++    pytest-asyncio
+   ];
+ 
+   prePatch = ''
