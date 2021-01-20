@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbd: 3.20 -> 3.21
-Date: Wed, 20 Jan 2021 10:32:04 +0000
-Message-ID: <110128.patch.5ec6b94e4cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <110128@nixpkgs.nixlore.dev>
-References: <110128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.git-annex-adapter: fix tests
+Date: Wed, 20 Jan 2021 10:35:45 +0000
+Message-ID: <110129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110128/commits/5ec6b94e4cbf4349a8d5409d2731dde8afbc0f60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110129
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nbd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/108588
 
-diff --git a/pkgs/tools/networking/nbd/default.nix b/pkgs/tools/networking/nbd/default.nix
-index c136328d031a..6478a15aa1a4 100644
---- a/pkgs/tools/networking/nbd/default.nix
-+++ b/pkgs/tools/networking/nbd/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, pkg-config, glib, which }:
- 
- stdenv.mkDerivation rec {
--  name = "nbd-3.20";
-+  name = "nbd-3.21";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/nbd/${name}.tar.xz";
--    sha256 = "1kfnyx52nna2mnw264njk1dl2zc8m78sz031yp65mbmpi99v7qg0";
-+    sha256 = "sha256-52iK852Rczu80tsIBixE/lA9AE5RUodAE5xEr/amvvk=";
-   };
- 
-   buildInputs = [ glib ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @eduardosm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110129
+base-commit: 3b48d6fabb5b6250158757a62c34386cc81fc53b
