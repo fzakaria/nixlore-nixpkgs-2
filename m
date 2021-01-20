@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitAndTools.git-annex-metadata-gui fails to build on latest master
-Date: Wed, 20 Jan 2021 14:11:32 +0000
-Message-ID: <108588.closed.1611151892@nixpkgs.nixlore.dev>
-In-Reply-To: <108588@nixpkgs.nixlore.dev>
-References: <108588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 0ad: fix build by using gcc9Stdenv
+Date: Wed, 20 Jan 2021 14:30:06 +0000
+Message-ID: <108761.c763644390@nixpkgs.nixlore.dev>
+In-Reply-To: <108761@nixpkgs.nixlore.dev>
+References: <108761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108761#issuecomment-763644390
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Note that the package is not actually broken, it just depends on something marked as insecure.
