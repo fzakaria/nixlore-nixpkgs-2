@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.graphviz: 0.14.1 -> 0.16
-Date: Wed, 20 Jan 2021 10:43:48 +0000
-Message-ID: <109507.merged.1611139428@nixpkgs.nixlore.dev>
-In-Reply-To: <109507@nixpkgs.nixlore.dev>
-References: <109507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flent: 1.3.2 -> 2.0.0
+Date: Wed, 20 Jan 2021 11:24:44 +0000
+Message-ID: <109488.c763537640@nixpkgs.nixlore.dev>
+In-Reply-To: <109488@nixpkgs.nixlore.dev>
+References: <109488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109507
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109488#issuecomment-763537640
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a824dc6bdd9a6fa2e6ce40f3e9e5d89f95d4c2c3.
+When trying to run the binary built by nixpkgs-review I get 
+```
+Started Flent 2.0.0 using Python 3.8.7.
+ERROR: Unable to find a usable Qt version
+```
