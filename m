@@ -1,31 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Fix collection 4: substituteInPlace cleanups, pythonPackages.azure-synapse-artifacts: Fix meta
-Date: Wed, 20 Jan 2021 20:12:10 +0000
-Message-ID: <110210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] perlPackages.Safe-Hole: Mark broken on darwin
+Date: Wed, 20 Jan 2021 20:12:11 +0000
+Message-ID: <110210.patch.4c31da767fdf@nixpkgs.nixlore.dev>
+In-Reply-To: <110210@nixpkgs.nixlore.dev>
+References: <110210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/4c31da767fdff1c0ab237f7c8d12ef8edbbef92f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110210
-base-commit: 56bf7a855cacad03ef9654a09af1e528d5d37a12
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index a9c0c79ba8b2..8a5b9bd6ae52 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -19038,6 +19038,7 @@ let
+       description = "lib/Safe/Hole.pm";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+       homepage = "https://github.com/toddr/Safe-Hole";
++      broken = stdenv.isDarwin;
+     };
+   };
+ 
