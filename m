@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilv: 0.24.10 -> 0.24.12
-Date: Wed, 20 Jan 2021 00:11:42 +0000
-Message-ID: <110045.patch.82706eda2458@nixpkgs.nixlore.dev>
-In-Reply-To: <110045@nixpkgs.nixlore.dev>
-References: <110045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libblockdev: 2.24 -> 2.25
+Date: Wed, 20 Jan 2021 00:15:22 +0000
+Message-ID: <109988.c763234176@nixpkgs.nixlore.dev>
+In-Reply-To: <109988@nixpkgs.nixlore.dev>
+References: <109988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110045/commits/82706eda2458c6b6605c68b74b0a8a187c6640e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109988#issuecomment-763234176
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/lilv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
-index 1e126654bbac..b10eb47d02cf 100644
---- a/pkgs/development/libraries/audio/lilv/default.nix
-+++ b/pkgs/development/libraries/audio/lilv/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lilv";
--  version = "0.24.10";
-+  version = "0.24.12";
- 
-   src = fetchurl {
-     url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
--    sha256 = "1565zy0yz46cf2f25pi46msdnzkj6bbhml9gfigdpjnsdlyskfyi";
-+    sha256 = "sha256-JqN3kIkMnB+DggO0f1sjIDNP6SwCpNJuu+Jmnb12kGE=";
-   };
- 
-   patches = [ ./lilv-pkgconfig.patch ];
+@ofborg eval
