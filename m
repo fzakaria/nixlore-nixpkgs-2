@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musescore: 3.5.2 -> 3.6
-Date: Wed, 20 Jan 2021 12:06:30 +0000
-Message-ID: <110148.patch.8db234db14cc@nixpkgs.nixlore.dev>
-In-Reply-To: <110148@nixpkgs.nixlore.dev>
-References: <110148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix tests
+Date: Wed, 20 Jan 2021 12:06:43 +0000
+Message-ID: <110129.rc560910400@nixpkgs.nixlore.dev>
+In-Reply-To: <110129.rc560865675@nixpkgs.nixlore.dev>
+References: <110129@nixpkgs.nixlore.dev> <110129.rc560865675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110148/commits/8db234db14cce318233b3d808672a6254a984031
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110129#discussion_r560910400
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/musescore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
+> @@ -17,6 +17,10 @@ buildPythonPackage rec {
+>    };
+>  
+>    patches = [
+> +    (fetchpatch {
+> +      url = "${meta.homepage}/commit/6c210d828e8a57b12c716339ad1bf15c31cd4a55.patch";
 
-diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-index e150888ac6d7..ff39e62e7290 100644
---- a/pkgs/applications/audio/musescore/default.nix
-+++ b/pkgs/applications/audio/musescore/default.nix
-@@ -7,13 +7,13 @@
- 
- mkDerivation rec {
-   pname = "musescore";
--  version = "3.5.2";
-+  version = "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "musescore";
-     repo = "MuseScore";
-     rev = "v${version}";
--    sha256 = "VA0+npLUUXQJHalD01pmFTTum2Re7FiiyAwU1XvR93s=";
-+    sha256 = "sha256-0M+idYnrgXyH6WLp+2jIYRnFzTB93v+dG1XHmSNyPjE=";
-   };
- 
-   patches = [
+Because I can't click on it and the patch is not depending on the src we fetch which makes this easily bitrot.
