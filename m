@@ -1,35 +1,50 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] cifs-utils: fix for CVE-2020-14342
-Date: Wed, 20 Jan 2021 20:39:33 +0000
-Message-ID: <110215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cifs-utils: fix for CVE-2020-14342
+Date: Wed, 20 Jan 2021 20:39:34 +0000
+Message-ID: <110215.patch.88fd0ec3459d@nixpkgs.nixlore.dev>
+In-Reply-To: <110215@nixpkgs.nixlore.dev>
+References: <110215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110215/commits/88fd0ec3459df2f97eec0e4b0457034b293c6f70
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Did not backport 033208fd46e03178655f3c4a59add1d9dbf57731 because of
+some behavior changes in the CLIs.
 
-Did not backport 033208fd46e03178655f3c4a59add1d9dbf57731 because of some behavior changes in the CLIs.
+The patch comes from the issue in the Samba bugtracker [0].
 
-The patch comes from [the issue in the Samba bugtracker](https://bugzilla.samba.org/show_bug.cgi?id=14442).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[0] https://bugzilla.samba.org/show_bug.cgi?id=14442
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110215
-base-commit: 18a8ea7b4741a06f60c5061c8364c90ec28e89da
+ pkgs/os-specific/linux/cifs-utils/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/cifs-utils/default.nix b/pkgs/os-specific/linux/cifs-utils/default.nix
+index ad136b811df8..d48e541abfe7 100644
+--- a/pkgs/os-specific/linux/cifs-utils/default.nix
++++ b/pkgs/os-specific/linux/cifs-utils/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, autoreconfHook, docutils, pkgconfig
+-, kerberos, keyutils, pam, talloc }:
++, kerberos, keyutils, pam, talloc, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cifs-utils";
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ kerberos keyutils pam talloc ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2020-14342.patch";
++      url = "https://attachments.samba.org/attachment.cgi?id=16148";
++      sha256 = "1xw3d11wb1l8a89jhdp6hhy987nq0gafxfhx5jdhcc5nazahc7s4";
++    })
++  ];
++
+   makeFlags = [ "root_sbindir=$(out)/sbin" ];
+ 
+   meta = with stdenv.lib; {
