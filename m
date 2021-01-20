@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fig2dev: 3.2.7b -> 3.2.8
-Date: Wed, 20 Jan 2021 19:13:07 +0000
-Message-ID: <110022.merged.1611169987@nixpkgs.nixlore.dev>
-In-Reply-To: <110022@nixpkgs.nixlore.dev>
-References: <110022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crispyDoom: 5.9.2 -> 5.10.0
+Date: Wed, 20 Jan 2021 19:15:48 +0000
+Message-ID: <109925.c763872045@nixpkgs.nixlore.dev>
+In-Reply-To: <109925@nixpkgs.nixlore.dev>
+References: <109925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110022
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109925#issuecomment-763872045
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dd173c322d8eab878eabfd9a6b5a984b1bf94b8.
+Tested, working fine. Can merge.
