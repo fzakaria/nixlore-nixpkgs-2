@@ -1,19 +1,43 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.4.0 -> 0.5.0
-Date: Wed, 20 Jan 2021 13:04:57 +0000
-Message-ID: <109938.c763593017@nixpkgs.nixlore.dev>
-In-Reply-To: <109938@nixpkgs.nixlore.dev>
-References: <109938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
+Date: Wed, 20 Jan 2021 13:11:29 +0000
+Message-ID: <109711.rc560948342@nixpkgs.nixlore.dev>
+In-Reply-To: <109711.rc559904302@nixpkgs.nixlore.dev>
+References: <109711@nixpkgs.nixlore.dev> <109711.rc559904302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109938#issuecomment-763593017
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r560948342
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 109938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/web-apps/bookstack/default.nix b/pkgs/servers/web-apps/bookstack/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +let
+> +  package = (import ./composition.nix {
+> +    inherit pkgs system;
+> +    noDev = true; # Disable development dependencies
+> +  }).overrideAttrs (attrs : {
+> +    installPhase = attrs.installPhase + ''
+> +      rm -R $out/storage $out/public/uploads
 
-  1 package built:
+We can take inspiration from prior work in NixOS to solve this problem. If we look through the [nextcloud module](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/nixos/modules/services/web-apps/nextcloud.nix#L32) we can see a great solution that is easy to adapt into *something* like this:
+```
+let
+  artisan = pkgs.writeScriptBin "bookshelf" ''
+    #! ${pkgs.runtimeShell}
+    cd ${cfg.package}
+    sudo=exec
+    if [[ "$USER" != bookshelf ]]; then
+      sudo='exec /run/wrappers/bin/sudo -u bookshelf'
+    fi
+    $sudo ${pkgs.php}/bin/php artisan $*
+  '';
+in
+  environment.systemPackages = [ artisan ];
+```
 
-- nerdctl
+From here it looks like the sysadmin simply runs `bookshelf cache:clear` and good to go :+1: .
