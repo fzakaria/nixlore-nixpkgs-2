@@ -1,24 +1,31 @@
-From: "spease" <spease@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minimalist iOS fixes
-Date: Wed, 20 Jan 2021 18:21:28 +0000
-Message-ID: <110101.rc561178285@nixpkgs.nixlore.dev>
-In-Reply-To: <110101.rc561119742@nixpkgs.nixlore.dev>
-References: <110101@nixpkgs.nixlore.dev> <110101.rc561119742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests/chromium: Add ungoogled-chromium and Google Chrome
+Date: Wed, 20 Jan 2021 18:22:09 +0000
+Message-ID: <110198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110101#discussion_r561178285
-X-GitHub-Login: spease
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110198
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11869,6 +11870,7 @@ in
->      # Can only do this is in the native case, otherwise we might get infinite
->      # recursion if `targetPackages.stdenv.cc.cc` itself uses `gccForLibs`.
->        then targetPackages.stdenv.cc.cc
-> +    else if targetPlatform.isiOS then null
+###### Motivation for this change
 
-Done. If there’s a way to fix gcc compilation instead, that might be preferred - it looks like “real” libs (eg eigen and cxxopts) have some issues being built with the current toolchain (missing header files) after I’ve gotten past these errors. I don’t think a lack of gcc is the issue there, but I don’t 100% understand how building works, so I can’t rule it out.
+###### Things done
 
-To be clear, they initially have the same errors as hello, but whereas these changes seem to be sufficient for building hello, more may be needed for libraries which need to link libmath or include <iostream>.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110198
+base-commit: 458b655a3bfcb08657914fd2a1e1224eba4b39aa
