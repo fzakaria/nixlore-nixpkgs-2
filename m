@@ -1,15 +1,22 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networking, chrony, ntpd, timesyncd: add timeServers option type
-Date: Wed, 20 Jan 2021 18:36:06 +0000
-Message-ID: <110122.merged.1611167766@nixpkgs.nixlore.dev>
-In-Reply-To: <110122@nixpkgs.nixlore.dev>
-References: <110122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauc: init at 1.5
+Date: Wed, 20 Jan 2021 18:36:56 +0000
+Message-ID: <110188.c763849914@nixpkgs.nixlore.dev>
+In-Reply-To: <110188@nixpkgs.nixlore.dev>
+References: <110188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110122
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110188#issuecomment-763849914
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3116cdce215f784607902602cbec471b00171e8.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- rauc
