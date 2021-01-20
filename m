@@ -1,72 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.crccheck: 0.6 -> 1.0
-Date: Wed, 20 Jan 2021 10:05:59 +0000
-Message-ID: <109961.c763490825@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 10:09:42 +0000
+Message-ID: <109961.merged.1611137382@nixpkgs.nixlore.dev>
 In-Reply-To: <109961@nixpkgs.nixlore.dev>
 References: <109961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109961#issuecomment-763490825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109961
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-24 packages built:
-
-- python37Packages.bellows
-- python37Packages.crccheck
-- python37Packages.zha-quirks
-- python37Packages.zigpy
-- python37Packages.zigpy-deconz
-- python37Packages.zigpy-znp
-- python38Packages.bellows
-- python38Packages.crccheck
-- python38Packages.zha-quirks
-- python38Packages.zigpy
-- python38Packages.zigpy-cc
-- python38Packages.zigpy-deconz
-- python38Packages.zigpy-xbee
-- python38Packages.zigpy-zigate
-- python38Packages.zigpy-znp
-- python39Packages.bellows
-- python39Packages.crccheck
-- python39Packages.zha-quirks
-- python39Packages.zigpy
-- python39Packages.zigpy-cc
-- python39Packages.zigpy-deconz
-- python39Packages.zigpy-xbee
-- python39Packages.zigpy-zigate
-- python39Packages.zigpy-znp
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.bellows:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
-
-python38Packages.bellows:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
-
-python39Packages.bellows:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+Merged into master as a121a5c5e4616e0a333968f056c87efa7c9c5ca5.
