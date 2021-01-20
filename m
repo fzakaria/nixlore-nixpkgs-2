@@ -1,36 +1,39 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode: fix update script
-Date: Wed, 20 Jan 2021 06:51:32 +0000
-Message-ID: <110096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode: fix update script
+Date: Wed, 20 Jan 2021 06:51:33 +0000
+Message-ID: <110096.patch.180035d3d1f8@nixpkgs.nixlore.dev>
+In-Reply-To: <110096@nixpkgs.nixlore.dev>
+References: <110096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110096/commits/180035d3d1f8496496805cb49ba385aa01a57e40
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Microsoft changed its website format, and the latest version info is no longer displayed. I updated the script to pull the latest VSCode version from their GitHub releases instead. This is a lot more straightforward and should be more robust going forward.
-
-I've tested both:
-* no relevant update available, script doesn't change anything
-* there's an update available and the script goes through the update process
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after): no impact
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110096
-base-commit: a884b2182243cb2ec998e638c98ddfac58c2f812
+ pkgs/applications/editors/vscode/update-vscode.sh | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/update-vscode.sh b/pkgs/applications/editors/vscode/update-vscode.sh
+index cb1400f048e0..b635bb0de28a 100755
+--- a/pkgs/applications/editors/vscode/update-vscode.sh
++++ b/pkgs/applications/editors/vscode/update-vscode.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnugrep gnused gawk
++#!nix-shell -i bash -p curl jq gnugrep gnused gawk
+ 
+ # Update script for the vscode versions and hashes.
+ # Usually doesn't need to be called by hand,
+@@ -16,8 +16,7 @@ fi
+ 
+ # VSCode
+ 
+-VSCODE_VER=$(curl -s -L "https://code.visualstudio.com/Download" | grep "is now available" | awk -F'</span>' '{print $1}' | awk -F'>' '{print $NF}')
+-VSCODE_VER=$(curl -s -L "https://code.visualstudio.com/updates/v${VSCODE_VER/./_}" | grep "Downloads:" | awk -F'code.visualstudio.com/' '{print $2}' | awk -F'/' '{print $1}')
++VSCODE_VER=$(curl --silent https://api.github.com/repos/Microsoft/vscode/releases/latest | jq --raw-output .tag_name)
+ sed -i "s/version = \".*\"/version = \"${VSCODE_VER}\"/" "$ROOT/vscode.nix"
+ 
+ VSCODE_LINUX_URL="https://vscode-update.azurewebsites.net/${VSCODE_VER}/linux-x64/stable"
