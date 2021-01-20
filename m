@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.utop: 2.6.0 -> 2.7.0
-Date: Wed, 20 Jan 2021 10:44:17 +0000
-Message-ID: <110130.patch.2dee5579a23b@nixpkgs.nixlore.dev>
-In-Reply-To: <110130@nixpkgs.nixlore.dev>
-References: <110130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bind: Add types for options
+Date: Wed, 20 Jan 2021 10:48:48 +0000
+Message-ID: <110131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110130/commits/2dee5579a23b229804520e2e323640fbff725464
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110131
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/utop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixes in the list of #76184
 
-diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
-index 2c4c330b286d..08c027968e92 100644
---- a/pkgs/development/tools/ocaml/utop/default.nix
-+++ b/pkgs/development/tools/ocaml/utop/default.nix
-@@ -8,13 +8,13 @@ else
- 
- buildDunePackage rec {
-   pname = "utop";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   useDune2 = true;
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
--    sha256 = "17n9igl74xcvj0mzdh2ybda29f2m48a5lj4yf8lrdqr7vg0982jd";
-+    sha256 = "sha256-4GisU98mfDzA8vabvCBEBPA2LMTmRyofxUfjJqY8P90=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110131
+base-commit: 82e84b97206edbb1b9afaa06e061a9d6cc556aac
