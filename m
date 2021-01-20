@@ -1,16 +1,15 @@
-From: "afix-space" <afix-space@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add cgit sub-service
-Date: Wed, 20 Jan 2021 10:21:28 +0000
-Message-ID: <109915.c763500534@nixpkgs.nixlore.dev>
-In-Reply-To: <109915@nixpkgs.nixlore.dev>
-References: <109915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjcat: 0.1.4 -> 0.1.5
+Date: Wed, 20 Jan 2021 10:23:23 +0000
+Message-ID: <110055.merged.1611138203@nixpkgs.nixlore.dev>
+In-Reply-To: <110055@nixpkgs.nixlore.dev>
+References: <110055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109915#issuecomment-763500534
-X-GitHub-Login: afix-space
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110055
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems to me that the new cgit.nix is a very good base to add to nixpkgs modules. If test needed (or not) i'll play a bit with it.
-starting by seeing examples in sources.
+Merged into master as 08dff21ec71839177ef16d57f1d32a86a52edb5f.
