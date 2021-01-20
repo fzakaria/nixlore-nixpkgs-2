@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maturin: 0.8.3 -> 0.9.0
-Date: Wed, 20 Jan 2021 06:44:59 +0000
-Message-ID: <110095.patch.02380d7d7c89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.johnnycanencrypt: maturin 0.9.0 compatibility fix
+Date: Wed, 20 Jan 2021 06:45:00 +0000
+Message-ID: <110095.patch.e645c169568b@nixpkgs.nixlore.dev>
 In-Reply-To: <110095@nixpkgs.nixlore.dev>
 References: <110095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110095/commits/02380d7d7c89f3577ebb26b95af8dff0ed93d577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110095/commits/e645c169568b892da6633b6930697492d295e812
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/johnnycanencrypt/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index ff52824ef9a4..d40145f163b2 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -5,16 +5,16 @@ let
-   inherit (darwin.apple_sdk.frameworks) Security;
- in rustPlatform.buildRustPackage rec {
-   name = "maturin-${version}";
--  version = "0.8.3";
-+  version = "0.9.0";
+diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+index f0ee4a6bd99c..77789fa44dbe 100644
+--- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
++++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+@@ -61,6 +61,12 @@ rustPlatform.buildRustPackage rec {
+     numpy
+   ];
  
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    sha256 = "08l5r7d75id6qzf8xhkjv4hkdr64cq4dbcmdjywmvf9szjbnr65z";
-+    sha256 = "sha256-X5/1zEVhhdTuyXcUwC3jVv9Gblmv8LT+ftsVo8BnnZs=";
-   };
- 
--  cargoSha256 = "1n0sxkhcdg2rbzqd7826pa7sxlnn0c2sc8l6lc98xw21vvqisc8n";
-+  cargoSha256 = "sha256-PBmuPIpCwC7fr/MKFaeSd/0avoEATlxoeMHisjouAeI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
++  # Remove with the next release after 0.5.0. This change is required
++  # for compatibility with maturin 0.9.0.
++  postPatch = ''
++    sed '/project-url = /d' -i Cargo.toml
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+     maturin build --release --manylinux off --strip --cargo-extra-args="-j $NIX_BUILD_CORES --frozen"
