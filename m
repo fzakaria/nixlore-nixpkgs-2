@@ -1,53 +1,17 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvirt default network is broken
-Date: Wed, 20 Jan 2021 11:25:00 +0000
-Message-ID: <110142@nixpkgs.nixlore.dev>
+Subject: Re: libvirt default network is broken
+Date: Wed, 20 Jan 2021 11:30:48 +0000
+Message-ID: <110142.c763540786@nixpkgs.nixlore.dev>
+In-Reply-To: <110142@nixpkgs.nixlore.dev>
+References: <110142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110142
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110142#issuecomment-763540786
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Libvirt usually handles virtual network devices, interfaces, bridges and also the DHCP range. This seems to be broken.
+@d4g Likely fixed by https://github.com/NixOS/nixpkgs/pull/109722. If you are fine with rebuilding libvirt your could use this locally. Alternatively if this is your home computer and you are in a safe network you *could* temporarily set `networking.firewall.enable = false;` to **disable your whole system's firewall** but this is **not recommended**.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Start a VM connected to the default network
-2. Don't get an IP
-
-
-**Expected behavior**
-DHCP is working
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Notify maintainers**
-@fpletz 
-@grahamc
-@offlinehacker 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.6-zen1, NixOS, 21.03pre263901.68398d2dd50 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.03pre263901.68398d2dd50"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module:
-  libvirt
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110142
+Edit: Rebuliding should be really quick (on a decent laptop)
