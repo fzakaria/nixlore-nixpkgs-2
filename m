@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
-Date: Wed, 20 Jan 2021 18:34:52 +0000
-Message-ID: <100989.c763848631@nixpkgs.nixlore.dev>
-In-Reply-To: <100989@nixpkgs.nixlore.dev>
-References: <100989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.kubernetes: 11.0.0 -> 12.0.0
+Date: Wed, 20 Jan 2021 22:39:54 +0000
+Message-ID: <100724.c763999712@nixpkgs.nixlore.dev>
+In-Reply-To: <100724@nixpkgs.nixlore.dev>
+References: <100724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#issuecomment-763848631
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100724#issuecomment-763999712
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I just have a few things on my TODO list - currently working on a second attempt of #93083
+newer on master
