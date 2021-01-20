@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wldhx" <wldhx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pbgopy: 0.2.0 -> 0.3.0
-Date: Wed, 20 Jan 2021 17:40:07 +0000
-Message-ID: <110192.patch.92656be0b63d@nixpkgs.nixlore.dev>
-In-Reply-To: <110192@nixpkgs.nixlore.dev>
-References: <110192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pcsc-safenet: init at 10.0.37-0
+Date: Wed, 20 Jan 2021 17:40:10 +0000
+Message-ID: <110193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110192/commits/92656be0b63d01ef4e06f9e7171ea720ee1497ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110193
+X-GitHub-Login: wldhx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/pbgopy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/pbgopy/default.nix b/pkgs/tools/text/pbgopy/default.nix
-index cb8b981b2655..5e1473f8a3c9 100644
---- a/pkgs/tools/text/pbgopy/default.nix
-+++ b/pkgs/tools/text/pbgopy/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pbgopy";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "nakabonne";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0impgx9w9lk93b7p1vhjnbslr04655fn6csx7hj04kffzhyb3p1q";
-+    sha256 = "sha256-P/MFDFMsqSTVErTM9izJJSMIbiOcbQ9Ya10/w6NRcYw=";
-   };
- 
--  vendorSha256 = "09hn92bi2rmixpsgckbi8f70widls40fwqqm7y7rqglyjqi7rdmw";
-+  vendorSha256 = "sha256-S2X74My6wyDZOsEYTDilCFaYgV2vQzU0jOAY9cEkJ6A=";
- 
-   meta = with lib; {
-     description = "Copy and paste between devices";
+A new take on #77786. Pcsc support for Aladdin / e5100 tokens, works for me with 0529:0620.
+
+Closes #77786
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110193
+base-commit: e32327fde72619f1364a3e0423cc8285a83df0d0
