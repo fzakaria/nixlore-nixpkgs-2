@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: R22 -> R23
-Date: Wed, 20 Jan 2021 10:12:25 +0000
-Message-ID: <109080.c763495160@nixpkgs.nixlore.dev>
-In-Reply-To: <109080@nixpkgs.nixlore.dev>
-References: <109080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: fix musl build
+Date: Wed, 20 Jan 2021 19:12:50 +0000
+Message-ID: <109145.c763870496@nixpkgs.nixlore.dev>
+In-Reply-To: <109145@nixpkgs.nixlore.dev>
+References: <109145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109080#issuecomment-763495160
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109145#issuecomment-763870496
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yorickvP thanks for the quick response!
-I separated the format changes in a separate commit.
-The build passes when updating the major erlang version, not sure if there is anything else to do.
+sorry, looks obviated by #109906
