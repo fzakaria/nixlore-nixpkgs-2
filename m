@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] picom: 8 -> 8.2, backport fixes
-Date: Tue, 19 Jan 2021 22:10:23 +0000
-Message-ID: <108744.c763173979@nixpkgs.nixlore.dev>
-In-Reply-To: <108744@nixpkgs.nixlore.dev>
-References: <108744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin: generate apple packages preparing for update macos sdk
+Date: Wed, 20 Jan 2021 01:38:35 +0000
+Message-ID: <108590.rc560615679@nixpkgs.nixlore.dev>
+In-Reply-To: <108590.rc559203682@nixpkgs.nixlore.dev>
+References: <108590@nixpkgs.nixlore.dev> <108590.rc559203682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108744#issuecomment-763173979
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108590#discussion_r560615679
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+> @@ -135,125 +138,135 @@ let
+> [...]
+> +    pname = builtins.head (stdenv.lib.splitString "/" namePath);
+> +    appleDerivation = appleDerivation_ pname version sdkName sha256;
+> +    callPackage = pkgs.newScope (packages // pkgs.darwin // { inherit appleDerivation; });
+> +  in callPackage (./. + "/${namePath}");
+> +
+> +  applePackageOnSDK = namePath: sdkName: sha256: let
+> +    pname = builtins.head (stdenv.lib.splitString "/" namePath);
+> +    version = sdkNames.${sdkName}.${pname} or "";
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Okay, it can be `applePackage "IOKit" "" ...`. Then we can get rid of this custom condition?
