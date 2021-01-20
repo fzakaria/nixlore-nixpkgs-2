@@ -1,22 +1,15 @@
-From: "spease" <spease@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minimalist iOS fixes
-Date: Wed, 20 Jan 2021 18:17:16 +0000
-Message-ID: <110101.rc561175718@nixpkgs.nixlore.dev>
-In-Reply-To: <110101.rc561113194@nixpkgs.nixlore.dev>
-References: <110101@nixpkgs.nixlore.dev> <110101.rc561113194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onefetch: 2.7.3 -> 2.9.1
+Date: Wed, 20 Jan 2021 18:19:05 +0000
+Message-ID: <110173.merged.1611166745@nixpkgs.nixlore.dev>
+In-Reply-To: <110173@nixpkgs.nixlore.dev>
+References: <110173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110101#discussion_r561175718
-X-GitHub-Login: spease
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110173
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11624,6 +11624,7 @@ in
->    bingrep = callPackage ../development/tools/analysis/bingrep { };
->  
->    binutils-unwrapped = callPackage ../development/tools/misc/binutils {
-> +    autoreconfHook = if targetPlatform.isiOS then autoreconfHook269 else autoreconfHook;
-
-It seems to get built as part of the local bootstrapping procedure after you’ve fulfilled the XCode dependency by adding it to the store. If you build the hello app you get the error, it’s pretty reproducible.
+Merged into master as 9a1b21a39f1af85312fd24a041b24bcd262e1432.
