@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chkrootkit: 0.53 -> 0.54
-Date: Wed, 20 Jan 2021 22:37:05 +0000
-Message-ID: <109926.merged.1611182225@nixpkgs.nixlore.dev>
-In-Reply-To: <109926@nixpkgs.nixlore.dev>
-References: <109926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 0.12.1 -> 0.13.2
+Date: Wed, 20 Jan 2021 22:45:34 +0000
+Message-ID: <109836.c764002518@nixpkgs.nixlore.dev>
+In-Reply-To: <109836@nixpkgs.nixlore.dev>
+References: <109836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109836#issuecomment-764002518
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2e5ecabd2eb0ead2557f46fb3c5307bc67e43f2.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109836` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- gleam
