@@ -1,39 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpfi: 1.5.3 -> 1.5.4
-Date: Wed, 20 Jan 2021 08:46:52 +0000
-Message-ID: <110108.patch.bd9f2cc0b5ec@nixpkgs.nixlore.dev>
-In-Reply-To: <110108@nixpkgs.nixlore.dev>
-References: <110108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add function argument order convention
+Date: Wed, 20 Jan 2021 08:49:08 +0000
+Message-ID: <110060.rc560778511@nixpkgs.nixlore.dev>
+In-Reply-To: <110060.rc560733506@nixpkgs.nixlore.dev>
+References: <110060@nixpkgs.nixlore.dev> <110060.rc560733506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110108/commits/bd9f2cc0b5ec9a3f3e24c53c3fd86a07dcc0a18f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060#discussion_r560778511
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mpfi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
+> @@ -178,6 +178,12 @@ args.stdenv.mkDerivation (args // {
+>  </programlisting>
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     Arguments should be listed in the order they are used, with the
 
-diff --git a/pkgs/development/libraries/mpfi/default.nix b/pkgs/development/libraries/mpfi/default.nix
-index 88617e9a7409..f8f8d2391af3 100644
---- a/pkgs/development/libraries/mpfi/default.nix
-+++ b/pkgs/development/libraries/mpfi/default.nix
-@@ -1,14 +1,14 @@
- {stdenv, fetchurl, mpfr}:
- stdenv.mkDerivation rec {
-   pname = "mpfi";
--  version = "1.5.3";
-+  version = "1.5.4";
-   file_nr = "37331";
-   src = fetchurl {
-     # NOTE: the file_nr is whats important here. The actual package name (including the version)
-     # is ignored. To find out the correct file_nr, go to https://gforge.inria.fr/projects/mpfi/
-     # and click on Download in the section "Latest File Releases".
-     url = "https://gforge.inria.fr/frs/download.php/file/${file_nr}/mpfi-${version}.tar.bz2";
--    sha256 = "0bqr8yibl7jbrp0bw7xk1lm7nis7rv26jsz6y8ycvih8n9bx90r3";
-+    sha256 = "sha256-I4PUV7IIxs088uZracTOR0d7Kg2zH77AzUseuqJHGS8=";
-   };
-   buildInputs = [mpfr];
-   meta = {
+Sorting alphabetically is easier to automate and in the end it does not matter which way we do it.
