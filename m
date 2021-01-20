@@ -1,31 +1,92 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/chromium: Add ungoogled-chromium and Google Chrome
-Date: Wed, 20 Jan 2021 18:22:09 +0000
-Message-ID: <110198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/chromium: Add ungoogled-chromium and Google Chrome
+Date: Wed, 20 Jan 2021 18:22:10 +0000
+Message-ID: <110198.patch.ff8866e2435f@nixpkgs.nixlore.dev>
+In-Reply-To: <110198@nixpkgs.nixlore.dev>
+References: <110198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110198/commits/ff8866e2435f34bb1a6589a299a5d7abc24af931
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+By default only `chromium` will be tested but other "channels" can be
+selected using e.g.:
+nix-build nixos/tests/chromium.nix -A ungoogled
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This also adds me as secondary maintainer (I'd like to get notified on
+PRs/issues and can review them).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110198
-base-commit: 458b655a3bfcb08657914fd2a1e1224eba4b39aa
+ nixos/tests/chromium.nix | 36 ++++++++++++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+index d4085bebac0f..4d6b726d9e4c 100644
+--- a/nixos/tests/chromium.nix
++++ b/nixos/tests/chromium.nix
+@@ -1,10 +1,14 @@
+ { system ? builtins.currentSystem
+ , config ? {}
+ , pkgs ? import ../.. { inherit system config; }
+-, channelMap ? {
+-    stable = pkgs.chromium;
+-    beta   = pkgs.chromiumBeta;
+-    dev    = pkgs.chromiumDev;
++, channelMap ? { # Maps "channels" to packages
++    stable        = pkgs.chromium;
++    beta          = pkgs.chromiumBeta;
++    dev           = pkgs.chromiumDev;
++    ungoogled     = pkgs.ungoogled-chromium;
++    chrome-stable = pkgs.google-chrome;
++    chrome-beta   = pkgs.google-chrome-beta;
++    chrome-dev    = pkgs.google-chrome-dev;
+   }
+ }:
+ 
+@@ -14,7 +18,7 @@ with pkgs.lib;
+ mapAttrs (channel: chromiumPkg: makeTest rec {
+   name = "chromium-${channel}";
+   meta = {
+-    maintainers = with maintainers; [ aszlig ];
++    maintainers = with maintainers; [ aszlig primeos ];
+     # https://github.com/NixOS/hydra/issues/591#issuecomment-435125621
+     inherit (chromiumPkg.meta) timeout;
+   };
+@@ -58,6 +62,19 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+         return "su - ${user} -c " + shlex.quote(cmd)
+ 
+ 
++    def get_browser_binary():
++        """Returns the name of the browser binary."""
++        pname = "${getName chromiumPkg.name}"
++        if pname.find("chromium") != -1:
++            return "chromium"  # Same name for all channels and ungoogled-chromium
++        if pname == "google-chrome":
++            return "google-chrome-stable"
++        if pname == "google-chrome-dev":
++            return "google-chrome-unstable"
++        # For google-chrome-beta and as fallback:
++        return pname
++
++
+     def create_new_win():
+         with machine.nested("Creating a new Chromium window"):
+             machine.execute(
+@@ -153,7 +170,14 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+     machine.wait_for_x()
+ 
+     url = "file://${startupHTML}"
+-    machine.succeed(ru(f'ulimit -c unlimited; chromium "{url}" & disown'))
++    machine.succeed(ru(f'ulimit -c unlimited; "{get_browser_binary()}" "{url}" & disown'))
++
++    if get_browser_binary().startswith("google-chrome"):
++        # Need to click away the first window:
++        machine.wait_for_text("Make Google Chrome the default browser")
++        machine.screenshot("google_chrome_default_browser_prompt")
++        machine.send_key("ret")
++
+     machine.wait_for_text("startup done")
+     machine.wait_until_succeeds(
+         ru(
