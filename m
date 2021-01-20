@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove orphaned packages
-Date: Wed, 20 Jan 2021 15:22:19 +0000
-Message-ID: <110179.r572334123@nixpkgs.nixlore.dev>
-In-Reply-To: <110179@nixpkgs.nixlore.dev>
-References: <110179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfabric: 1.11.1 -> 1.11.2
+Date: Wed, 20 Jan 2021 15:27:20 +0000
+Message-ID: <110065.merged.1611156440@nixpkgs.nixlore.dev>
+In-Reply-To: <110065@nixpkgs.nixlore.dev>
+References: <110065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110179#pullrequestreview-572334123
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110065
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-You need to add throw aliases for all of them and remove them from top level to make ofborg happy.
+Merged into staging as 069f9663e6a7b4394557376ad5f84407472574a1.
