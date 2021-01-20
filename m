@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerline-go: 1.18.0 -> 1.20.0
-Date: Wed, 20 Jan 2021 23:50:20 +0000
-Message-ID: <110240.patch.2e258c1358ed@nixpkgs.nixlore.dev>
-In-Reply-To: <110240@nixpkgs.nixlore.dev>
-References: <110240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] sqlite: 3.34.0 -> 3.34.1
+Date: Wed, 20 Jan 2021 23:50:24 +0000
+Message-ID: <110241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110240/commits/2e258c1358edcd8166e10d11d6e92798f625f215
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110241
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/powerline-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://www.sqlite.org/releaselog/3_34_1.html
 
-diff --git a/pkgs/tools/misc/powerline-go/default.nix b/pkgs/tools/misc/powerline-go/default.nix
-index 2b46e25c67e8..eedcf6b80a5e 100644
---- a/pkgs/tools/misc/powerline-go/default.nix
-+++ b/pkgs/tools/misc/powerline-go/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "powerline-go";
--  version = "1.18.0";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "justjanne";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0dni842xzc8r6wbdfax25940jvxp69zk8xklczkjmyxqawvsxnjh";
-+    sha256 = "sha256-Pge57OXNE0MY2rlspVsqxdoe1r/XWjrq/q9ygdns2c8=";
-   };
- 
--  vendorSha256 = "0dkgp9vlb76la0j439w0rb548qg5v8648zryk3rqgfhd4qywlk11";
-+  vendorSha256 = "sha256-HYF6aKz+P241EKmupEoretadlrh9FBRx6nIER66jofg=";
- 
-   doCheck = false;
- 
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110241
+base-commit: 49d7c98041f2298b79b5118d816d7215c6a49524
