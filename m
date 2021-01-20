@@ -1,33 +1,31 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add function argument order convention
-Date: Wed, 20 Jan 2021 10:56:06 +0000
-Message-ID: <110060.rc560869594@nixpkgs.nixlore.dev>
-In-Reply-To: <110060.rc560733506@nixpkgs.nixlore.dev>
-References: <110060@nixpkgs.nixlore.dev> <110060.rc560733506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailspring: 1.7.8 -> 1.8.0
+Date: Wed, 20 Jan 2021 10:56:18 +0000
+Message-ID: <110135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060#discussion_r560869594
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110135
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
-> @@ -178,6 +178,12 @@ args.stdenv.mkDerivation (args // {
->  </programlisting>
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     Arguments should be listed in the order they are used, with the
+###### Motivation for this change
 
-> Whats wrong with alphabetically?
-> Sorting alphabetically is easier to automate and in the end it does not matter which way we do it.
+###### Things done
 
-This elevates "is it easy to describe, measure, and enforce" far over _actual utility_ of a policy. Lexicographical ordering is the absolute lowest common denominator — the sole utility I _can_ see is that it would group parameters with common prefixes together, but that's a convention we can specify explicitly.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Especially for more complex nix files it is way easier for me to just search through something sorted alphabetically instead something which seems to be sorted arbitrarily.
-
-If you're interested in viewing things in alphabetic order, it's an editor command away, just like searching by substring. I'm not particularly interested in destroying a more useful semantic ordering in favour of … people who don't want to learn to hit `/` or `Ctrl-F`, as far as I can tell.
-
-It's _their_ loss too, because we're actively destroying a mechanism for making code more skimmable and easier to grok quickly.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110135
+base-commit: 82e84b97206edbb1b9afaa06e061a9d6cc556aac
