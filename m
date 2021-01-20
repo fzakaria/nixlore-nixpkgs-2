@@ -1,71 +1,53 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/50] open-policy-agent: 0.26.0 -> 0.27.0
-Date: Wed, 20 Jan 2021 17:59:12 +0000
-Message-ID: <110194.patch.cfac8936f092@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/50] terragrunt: 0.28.7 -> 0.28.8
+Date: Wed, 20 Jan 2021 17:59:13 +0000
+Message-ID: <110194.patch.1a0347611f60@nixpkgs.nixlore.dev>
 In-Reply-To: <110194@nixpkgs.nixlore.dev>
 References: <110194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110194/commits/cfac8936f09272ac851c4e4573f88ddce5bfc260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110194/commits/1a0347611f602cb9569c5c16cdafc72d8ae8dac1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set buildFlagsArray using bash
-use -s and -w to minify the result
-Add installCheckPhase
-Add @06kellyjac as a maintainer
 ---
- .../tools/open-policy-agent/default.nix       | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ .../networking/cluster/terragrunt/default.nix       | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-index 96cae21a5b73..8491abac19a1 100644
---- a/pkgs/development/tools/open-policy-agent/default.nix
-+++ b/pkgs/development/tools/open-policy-agent/default.nix
-@@ -2,23 +2,30 @@
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index 6bf2e4761630..d92aefca84f5 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -2,25 +2,22 @@
  
  buildGoModule rec {
-   pname = "open-policy-agent";
--  version = "0.26.0";
-+  version = "0.27.0";
+   pname = "terragrunt";
+-  version = "0.28.7";
++  version = "0.28.8";
  
    src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
+     owner = "gruntwork-io";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-bkWfRmcUPNYeUucrbh9xAqmLg7RxEEQGa2DQdN2S6Po=";
-+    sha256 = "sha256-WMCd7+SUpKagoutBqI98KnoOd/UwJqFrSh0RAJQvuSo=";
+-    sha256 = "sha256-pM3R85gdP2eVoXx//2tKePNAi14eM8Ut+eXR+vB0Ukk=";
++    sha256 = "sha256-A/sSVStXW1b2QOb01f9sink4LMz/52W9voV4VpqQQ4E=";
    };
  
-   vendorSha256 = null;
+   vendorSha256 = "sha256-lRJerUYafpkXAGf8MEM8SeG3aB86mlMo7iLpeHFAnd4=";
  
-   subPackages = [ "." ];
+   doCheck = false;
  
 -  buildFlagsArray = [
 -    "-ldflags="
--    "-X github.com/open-policy-agent/opa/version.Version=${version}"
+-    "-s"
+-    "-w"
+-    "-X main.VERSION=v${version}"
 -  ];
 +  preBuild = ''
-+    buildFlagsArray+=("-ldflags" "-s -w -X github.com/open-policy-agent/opa/version.Version=${version}")
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/opa --help
-+    $out/bin/opa version | grep "Version: ${version}"
-+    runHook postInstallCheck
++    buildFlagsArray+=("-ldflags" "-s -w -X main.VERSION=v${version}")
 +  '';
  
-   meta = with lib; {
-     description = "General-purpose policy engine";
-@@ -30,6 +37,6 @@ buildGoModule rec {
-     '';
-     homepage = "https://www.openpolicyagent.org";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ lewo ];
-+    maintainers = with maintainers; [ lewo jk ];
-   };
- }
+   doInstallCheck = true;
+   installCheckPhase = ''
