@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] asciidoc: 8.6.9 -> 9.0.4
-Date: Tue, 19 Jan 2021 10:09:15 +0000
-Message-ID: <102398.c762740758@nixpkgs.nixlore.dev>
-In-Reply-To: <102398@nixpkgs.nixlore.dev>
-References: <102398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnunet: 0.13.2 -> 0.13.3
+Date: Wed, 20 Jan 2021 21:33:44 +0000
+Message-ID: <102311.c763963027@nixpkgs.nixlore.dev>
+In-Reply-To: <102311@nixpkgs.nixlore.dev>
+References: <102311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102398#issuecomment-762740758
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102311#issuecomment-763963027
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot really judge https://github.com/NixOS/nixpkgs/pull/102398#issuecomment-725381663 since I actually don't really know how it all plays together. I chose the `sed` way because this package seems to do that extensively, and I wanted to keep it consistent while not having to refactor the whole package.
+Closing as IMO there's no point in keeping a non-working r-ryantm PR lying around, it's not like there's been significant work that'd have to be re-done by someone who doesn't know about the PR
