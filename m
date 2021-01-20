@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] new-session-manager: 1.4.0 -> 1.5.0
-Date: Wed, 20 Jan 2021 09:48:59 +0000
-Message-ID: <110120.patch.9f5d0aad8dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <110120@nixpkgs.nixlore.dev>
-References: <110120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xortool: init at 1.0.0
+Date: Wed, 20 Jan 2021 09:49:29 +0000
+Message-ID: <110102.c763480284@nixpkgs.nixlore.dev>
+In-Reply-To: <110102@nixpkgs.nixlore.dev>
+References: <110102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110120/commits/9f5d0aad8dd0cd0a78213b4441a6485fb268a992
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110102#issuecomment-763480284
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/new-session-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 110102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/new-session-manager/default.nix b/pkgs/applications/audio/new-session-manager/default.nix
-index 8d359b29201d..0badb85f02c4 100644
---- a/pkgs/applications/audio/new-session-manager/default.nix
-+++ b/pkgs/applications/audio/new-session-manager/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "new-session-manager";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "linuxaudio";
-     repo = "new-session-manager";
-     rev = "v${version}";
--    sha256 = "PqOv4tx3NLxL2+GWIUVgL72EQYMyDPIMrAkyby3TZ+0=";
-+    sha256 = "sha256-YP5AHoFP8P1o0Y2jAipRcNPxPRuM7COs5tBMm6Eojoc=";
-   };
- 
-   nativeBuildInputs = [ meson pkg-config ninja ];
+  1 package built:
+
+- xortool
+```
+$ results/xortool/bin/xortool --version
+1.0.0
+```
