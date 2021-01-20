@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: fix musl build
-Date: Wed, 20 Jan 2021 19:17:06 +0000
-Message-ID: <109145.closed.1611170226@nixpkgs.nixlore.dev>
-In-Reply-To: <109145@nixpkgs.nixlore.dev>
-References: <109145@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 98: opensmtpd-6.7.1p1: 2 advisories [7.5]
+Date: Wed, 20 Jan 2021 22:00:49 +0000
+Message-ID: <109203.c763977438@nixpkgs.nixlore.dev>
+In-Reply-To: <109203@nixpkgs.nixlore.dev>
+References: <109203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109145
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109203#issuecomment-763977438
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by #109628 and #110219
