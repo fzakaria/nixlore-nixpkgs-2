@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.4.0 -> 0.5.0
-Date: Wed, 20 Jan 2021 20:58:39 +0000
-Message-ID: <109938.merged.1611176319@nixpkgs.nixlore.dev>
-In-Reply-To: <109938@nixpkgs.nixlore.dev>
-References: <109938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentabletdriver: 0.4.2 -> 0.5.0
+Date: Wed, 20 Jan 2021 21:37:11 +0000
+Message-ID: <109966.r572670719@nixpkgs.nixlore.dev>
+In-Reply-To: <109966@nixpkgs.nixlore.dev>
+References: <109966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109938
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109966#pullrequestreview-572670719
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 083d8f8bd68dc1bb253c743300d3c3546f5ce942.
+Approved.
+
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
