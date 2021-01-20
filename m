@@ -1,40 +1,55 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/50] slurm: 20.11.3.1 -> 20.11.4.1
-Date: Wed, 20 Jan 2021 17:59:09 +0000
-Message-ID: <110194.patch.4c8e3d6f20e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/50] nixos/privoxy: document repeated settings
+Date: Wed, 20 Jan 2021 17:59:10 +0000
+Message-ID: <110194.patch.df6d7f314227@nixpkgs.nixlore.dev>
 In-Reply-To: <110194@nixpkgs.nixlore.dev>
 References: <110194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110194/commits/4c8e3d6f20e4e2e4580ba3a69d227058826d5e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110194/commits/df6d7f314227bafec6fce798f4019a48d6634a8e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/privoxy.nix | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index d9b237a60629..c28a6acf2b64 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/nixos/modules/services/networking/privoxy.nix b/nixos/modules/services/networking/privoxy.nix
+index b8d339163425..f1a9c6029cb0 100644
+--- a/nixos/modules/services/networking/privoxy.nix
++++ b/nixos/modules/services/networking/privoxy.nix
+@@ -165,15 +165,29 @@ in
+       };
+       default = {};
+       example = literalExample ''
+-        { listen-address = "[::]:8118";               # listen on IPv6 only
+-          forward-socks5 = ".onion localhost:9050 ."; # forward .onion requests to Tor
++        { # Listen on IPv6 only
++          listen-address = "[::]:8118";
++
++          # Forward .onion requests to Tor
++          forward-socks5 = ".onion localhost:9050 .";
++
++          # Log redirects and filters
++          debug = [ 128 64 ];
++          # This is equivalent to writing these lines
++          # in the Privoxy configuration file:
++          # debug 128
++          # debug 64
+         }
+       '';
+       description = ''
+         This option is mapped to the main Privoxy configuration file.
+         Check out the Privoxy user manual at
+-        <link xlink:href="file://${pkgs.privoxy}/share/doc/privoxy/user-manual/config.html"/>
++        <link xlink:href="https://www.privoxy.org/user-manual/config.html"/>
+         for available settings and documentation.
++
++        <note><para>
++          Repeated settings can be represented by using a list.
++        </para></note>
+       '';
+     };
  
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "20.11.3.1";
-+  version = "20.11.4.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "1601h7gid7fyvgmvrmz0h0xkxd7whp06rmj03822bv1szqr20xyy";
-+    sha256 = "sha256-rJCIV+dQaC6kCenp4fyPUYBztOlleZtNzCaaKkDHafg=";
-   };
- 
-   outputs = [ "out" "dev" ];
