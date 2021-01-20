@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.pytest-order: init at 0.9.4
+Subject: Re: libvirt default network is broken
 Date: Wed, 20 Jan 2021 11:35:10 +0000
-Message-ID: <110141.c763543017@nixpkgs.nixlore.dev>
-In-Reply-To: <110141@nixpkgs.nixlore.dev>
-References: <110141@nixpkgs.nixlore.dev>
+Message-ID: <110142.c763543021@nixpkgs.nixlore.dev>
+In-Reply-To: <110142@nixpkgs.nixlore.dev>
+References: <110142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110141#issuecomment-763543017
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110142#issuecomment-763543021
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this be used in some other package you're about to create a pull request for? Then it would be nicer to do a single pull request for all of them.
+Thanks @mohe2015 - looks right. I will try to use the overlay first.
