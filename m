@@ -1,56 +1,64 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python38Packages.bidict: Remove stale patch, use pytestCheckHook
-Date: Wed, 20 Jan 2021 20:12:17 +0000
-Message-ID: <110210.patch.f1478a78ff3c@nixpkgs.nixlore.dev>
-In-Reply-To: <110210@nixpkgs.nixlore.dev>
-References: <110210@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Wed, 20 Jan 2021 20:19:11 +0000
+Message-ID: <110184.c763907160@nixpkgs.nixlore.dev>
+In-Reply-To: <110184@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/f1478a78ff3c1c2ce6abb6cf603206cb8d4e08c7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#issuecomment-763907160
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bidict/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 110184` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-index 34b9f4cf5ff0..dcb684a55e0d 100644
---- a/pkgs/development/python-modules/bidict/default.nix
-+++ b/pkgs/development/python-modules/bidict/default.nix
-@@ -3,7 +3,7 @@
- , sphinx
- , hypothesis
- , py
--, pytest
-+, pytestCheckHook
- , pytest-benchmark
- , sortedcollections
- , sortedcontainers
-@@ -23,23 +23,14 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ sphinx ];
- 
--  # this can be removed >0.19.0
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "setuptools_scm < 4" "setuptools_scm"
--  '';
--
-   checkInputs = [
-     hypothesis
-     py
--    pytest
-+    pytestCheckHook
-     pytest-benchmark
-     sortedcollections
-     sortedcontainers
-   ];
--  checkPhase = ''
--    pytest tests
--  '';
- 
-   meta = with lib; {
-     homepage = "https://github.com/jab/bidict";
+  46 packages built:
+
+- ocamlPackages.bheap
+- ocamlPackages.carton
+- ocamlPackages.carton-git
+- ocamlPackages.carton-lwt
+- ocamlPackages.cohttp-mirage
+- ocamlPackages.conduit-mirage
+- ocamlPackages.decompress
+- ocamlPackages.duff
+- ocamlPackages.either
+- ocamlPackages.emile
+- ocamlPackages.encore
+- ocamlPackages.git
+- ocamlPackages.git-cohttp
+- ocamlPackages.git-cohttp-mirage
+- ocamlPackages.git-cohttp-unix
+- ocamlPackages.git-unix
+- ocamlPackages.hxd
+- ocamlPackages.imagelib
+- ocamlPackages.index
+- ocamlPackages.irmin
+- ocamlPackages.irmin-chunk
+- ocamlPackages.irmin-containers
+- ocamlPackages.irmin-fs
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-http
+- ocamlPackages.irmin-layers
+- ocamlPackages.irmin-mem
+- ocamlPackages.irmin-mirage
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.irmin-pack
+- ocamlPackages.irmin-test
+- ocamlPackages.irmin-unix
+- ocamlPackages.pecu
+- ocamlPackages.ppx_irmin
+- ocamlPackages.ppx_repr
+- ocamlPackages.progress
+- ocamlPackages.repr
+- ocamlPackages.semaphore-compat
+- ocamlPackages.terminal_size
+- ocamlPackages.tls-mirage
+- ocamlPackages.vchan
+- ocamlPackages.xenstore
+- ocamlPackages.xenstore-tool
+- ocamlPackages.xenstore_transport
