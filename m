@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pytest-instafail: init at 0.4.2
-Date: Wed, 20 Jan 2021 11:21:06 +0000
-Message-ID: <110138.c763535601@nixpkgs.nixlore.dev>
-In-Reply-To: <110138@nixpkgs.nixlore.dev>
-References: <110138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add function argument order convention
+Date: Wed, 20 Jan 2021 11:24:56 +0000
+Message-ID: <110060.c763537755@nixpkgs.nixlore.dev>
+In-Reply-To: <110060@nixpkgs.nixlore.dev>
+References: <110060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110138#issuecomment-763535601
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060#issuecomment-763537755
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.pytest-instafail
-- python38Packages.pytest-instafail
-- python39Packages.pytest-instafail
+This is, at its core, a *two line* change. I've reached my limit with how much bikeshedding I'm willing to deal with at the moment, so I'm leaving it to someone else to carry to the finish line if they want this merged. This kind of feedback is extremely draining to engage with, and seriously demotivates me from contributing.
