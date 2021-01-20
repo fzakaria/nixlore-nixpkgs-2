@@ -1,29 +1,61 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfig: 3.2.7b1 -> 3.2.8
-Date: Wed, 20 Jan 2021 21:33:50 +0000
-Message-ID: <110223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfig: 3.2.7b1 -> 3.2.8
+Date: Wed, 20 Jan 2021 21:33:51 +0000
+Message-ID: <110223.patch.7ab66f91a75d@nixpkgs.nixlore.dev>
+In-Reply-To: <110223@nixpkgs.nixlore.dev>
+References: <110223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110223/commits/7ab66f91a75d8b7508f57c5719c9c6bc772be59c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110223
-base-commit: 245bde3f8d6e6b691a4ada1e5c6ea3a1b2aebaa3
+ pkgs/applications/graphics/xfig/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/graphics/xfig/default.nix b/pkgs/applications/graphics/xfig/default.nix
+index 3f35880b3f22..53a9632e1923 100644
+--- a/pkgs/applications/graphics/xfig/default.nix
++++ b/pkgs/applications/graphics/xfig/default.nix
+@@ -1,17 +1,14 @@
+ { lib, stdenv, fetchurl, xlibsWrapper, makeWrapper, libXpm
+-, libXmu, libXi, libXp, Xaw3d, fig2dev
++, libXmu, libXi, libXp, Xaw3d, libXaw, fig2dev
+ }:
+ 
+-let
+-  version = "3.2.7a";
+-
+-in stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "xfig";
+-  inherit version;
++  version = "3.2.8";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/mcj/xfig-${version}.tar.xz";
+-    sha256 = "096zgp0bqnxhgxbrv2jjylrjz3pr4da0xxznlk2z7ffxr5pri2fa";
++    sha256 = "1czamqp0xn0j6qjnasa3fjnrzi072v6qknylr6jrs4gwsfw4ybyw";
+   };
+ 
+   postPatch = ''
+@@ -30,7 +27,7 @@ in stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  buildInputs = [ xlibsWrapper libXpm libXmu libXi libXp Xaw3d ];
++  buildInputs = [ xlibsWrapper libXpm libXmu libXi libXp Xaw3d libXaw ];
+ 
+   meta = with lib; {
+     description = "An interactive drawing tool for X11";
+@@ -38,6 +35,6 @@ in stdenv.mkDerivation {
+       Note that you need to have the <literal>netpbm</literal> tools
+       in your path to export bitmaps.
+     '';
+-    inherit (fig2dev.meta) license homepage platforms;
++    inherit (fig2dev.meta) license homepage platforms maintainers;
+   };
+ }
