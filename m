@@ -1,62 +1,34 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pythonPackages.bellows: Execute tests again
-Date: Wed, 20 Jan 2021 20:12:15 +0000
-Message-ID: <110210.patch.6ed5025067ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python37Packages.google-music: Remove stale postPatch
+Date: Wed, 20 Jan 2021 20:12:16 +0000
+Message-ID: <110210.patch.9c6ca673a76e@nixpkgs.nixlore.dev>
 In-Reply-To: <110210@nixpkgs.nixlore.dev>
 References: <110210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/6ed5025067ef681d95192aaeffb6cf99ec640e96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/9c6ca673a76e2c97ed7425cd9807c13bd1bc4945
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bellows/default.nix        | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/google-music/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 614a1ad98a91..6ee8b6499b58 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -1,26 +1,27 @@
--{ lib, stdenv, buildPythonPackage, fetchPypi
-+{ lib, stdenv, buildPythonPackage, fetchFromGitHub
- , click, click-log, pure-pcapy3
--, pyserial, pyserial-asyncio, voluptuous, zigpy
--, asynctest, pytest, pytest-asyncio }:
-+, pyserial-asyncio, voluptuous, zigpy
-+, asynctest, pytestCheckHook, pytest-asyncio }:
- 
--let
-+buildPythonPackage rec {
-   pname = "bellows";
-   version = "0.21.0";
- 
--in buildPythonPackage rec {
--  inherit pname version;
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "fd2ac40c1f3550580dc561ae58d7d15cfa12e6a7cc5d35ee80e7a1cb6a4cda4f";
-+  src = fetchFromGitHub {
-+    owner = "zigpy";
-+    repo = "bellows";
-+    rev = version;
-+    sha256 = "1gja7cb1cyzbi19k8awa2gyc3bjam0adapalpk5slxny0vxlc73a";
+diff --git a/pkgs/development/python-modules/google-music/default.nix b/pkgs/development/python-modules/google-music/default.nix
+index e5b42c5310f7..90978ad2cba7 100644
+--- a/pkgs/development/python-modules/google-music/default.nix
++++ b/pkgs/development/python-modules/google-music/default.nix
+@@ -19,11 +19,6 @@ buildPythonPackage rec {
+     sha256 = "0fsp491ifsw0i1r98l8xr41m8d00nw9n5bin8k3laqzq1p65d6dp";
    };
  
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "audio-metadata>=0.8,<0.9" "audio-metadata"
+-  '';
+-
    propagatedBuildInputs = [
--    click click-log pure-pcapy3 pyserial pyserial-asyncio voluptuous zigpy
-+    click click-log pure-pcapy3 pyserial-asyncio voluptuous zigpy
-   ];
- 
-   checkInputs = [
--    asynctest pytest pytest-asyncio
-+    asynctest
-+    pytestCheckHook
-+    pytest-asyncio
-   ];
- 
-   prePatch = ''
+     appdirs
+     audio-metadata
