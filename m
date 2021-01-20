@@ -1,39 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-streaming-server: 0.19.0 -> 0.20.0
-Date: Wed, 20 Jan 2021 11:50:28 +0000
-Message-ID: <110147.patch.a6ecea1dcfff@nixpkgs.nixlore.dev>
-In-Reply-To: <110147@nixpkgs.nixlore.dev>
-References: <110147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monolith: 2.3.1 -> 2.4.0
+Date: Wed, 20 Jan 2021 11:56:32 +0000
+Message-ID: <110084.r572147739@nixpkgs.nixlore.dev>
+In-Reply-To: <110084@nixpkgs.nixlore.dev>
+References: <110084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110147/commits/a6ecea1dcfffc6c36147f1c7531f1b1d18c6a2ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110084#pullrequestreview-572147739
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nats-streaming-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/nats-streaming-server/default.nix b/pkgs/servers/nats-streaming-server/default.nix
-index e6a9f95a1b92..5726786e5b40 100644
---- a/pkgs/servers/nats-streaming-server/default.nix
-+++ b/pkgs/servers/nats-streaming-server/default.nix
-@@ -4,14 +4,14 @@ with lib;
- 
- buildGoPackage rec {
-   pname   = "nats-streaming-server";
--  version = "0.19.0";
-+  version = "0.20.0";
-   goPackagePath = "github.com/nats-io/${pname}";
- 
-   src = fetchFromGitHub {
-     rev    = "v${version}";
-     owner  = "nats-io";
-     repo   = pname;
--    sha256 = "1wa2xby7v45f9idnhbkglknipm24wqx7mxmkyqz3amq17j4xfy7c";
-+    sha256 = "sha256-vhUj3CVBM5jbwEtnzdgQD3eLguiHQguK01O69JZIUUk=";
-   };
- 
-   meta = {
+Diff LGTM, binary tested on NixOS
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
