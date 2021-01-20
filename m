@@ -1,40 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwacom: 1.6 -> 1.7
-Date: Wed, 20 Jan 2021 02:02:55 +0000
-Message-ID: <110059.patch.645f41fb116e@nixpkgs.nixlore.dev>
-In-Reply-To: <110059@nixpkgs.nixlore.dev>
-References: <110059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc: add function argument order convention
+Date: Wed, 20 Jan 2021 02:07:03 +0000
+Message-ID: <110060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110059/commits/645f41fb116ee56215a00a1bba1c3dbe8abc0f7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwacom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ordering by usage is the de facto ordering given to arguments. It's
+logical, and makes finding argument usage easier. Putting lib first is
+common in NixOS modules, so it's reasonable to mirror this in nixpkgs
+proper. Additionally, it's not a package as such, has zero dependencies,
+and can be found used anywhere in a derivation.
 
-diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
-index fe9aaaed1255..ea5c27dd1b84 100644
---- a/pkgs/development/libraries/libwacom/default.nix
-+++ b/pkgs/development/libraries/libwacom/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwacom";
--  version = "1.6";
-+  version = "1.7";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxwacom";
-     repo = "libwacom";
-     rev = "libwacom-${version}";
--    sha256 = "10wphlk5v591mlvcyr6bjqp60zmhbpqg3lmsq9dza738v97ws8ci";
-+    sha256 = "sha256-kF4Q3ACiVlUbEjS2YqwHA42QknKMLqX9US31PmXtS/I=";
-   };
- 
-   nativeBuildInputs = [ pkg-config meson ninja doxygen ];
+###### Motivation for this change
+
+Following up on a conversation with @alyssais on IRC:
+```
+[...]
+<V> stdenv only goes first in a lot of places b/c packages are written as { ... }: stdenv.mkDerivation { ... }, not because stdenv is special
+<qyliss> I can see where you're coming from
+<V> if we make stdenv be the first arg, then we should make buildGoPackage come before lib as well
+<V> (I could go on)
+<qyliss> if we're going to change it, we need to update the examples in the manual
+<qyliss> if somebody puts together a PR for that I think it's fine
+[...]
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Ordering by usage is the de facto ordering given to arguments. It's
+logical, and makes finding argument usage easier. Putting lib first is
+common in NixOS modules, so it's reasonable to mirror this in nixpkgs
+proper. Additionally, it's not a package as such, has zero dependencies,
+and can be found used anywhere in a derivation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110060
+base-commit: 35b89f31e380d428dcb83563812d69cdcf11178c
