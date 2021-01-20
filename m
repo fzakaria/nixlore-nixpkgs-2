@@ -1,33 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.curly: add missing meta set
-Date: Wed, 20 Jan 2021 16:35:36 +0000
-Message-ID: <110187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.curly: add missing meta set
+Date: Wed, 20 Jan 2021 16:35:37 +0000
+Message-ID: <110187.patch.ad4d10d4243a@nixpkgs.nixlore.dev>
+In-Reply-To: <110187@nixpkgs.nixlore.dev>
+References: <110187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110187/commits/ad4d10d4243a92b6d6d14442c24a44c5c1c2e0d0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add missing meta set for curly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110187
-base-commit: b16c1df5c9639a96fbec8cd94246c0557cf97696
+ pkgs/development/ocaml-modules/curly/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
+index 491b2844ef1d..1c48b509c414 100644
+--- a/pkgs/development/ocaml-modules/curly/default.nix
++++ b/pkgs/development/ocaml-modules/curly/default.nix
+@@ -26,5 +26,12 @@ buildDunePackage rec {
+     substituteInPlace src/curly.ml \
+       --replace "exe=\"curl\"" "exe=\"${curl}/bin/curl\""
+     '';
++
++  meta = with lib; {
++    description = "Curly is a brain dead wrapper around the curl command line utility";
++    homepage = "https://github.com/rgrinberg/curly";
++    license = licenses.isc;
++    maintainers = [ maintainers.sternenseemann ];
++  };
+ }
+ 
