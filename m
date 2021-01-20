@@ -1,31 +1,40 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "Arijit Basu" <sayanarijit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openapi-generator-cli: 4.3.1 -> 5.0.0, openapi-generator-cli-unstable: 5.0.0-2020-02-04 -> 6.0.0-2021-01-18
-Date: Wed, 20 Jan 2021 10:11:19 +0000
-Message-ID: <110125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openapi-generator-cli: 4.3.1 -> 5.0.0
+Date: Wed, 20 Jan 2021 10:11:20 +0000
+Message-ID: <110125.patch.7bad7bce6354@nixpkgs.nixlore.dev>
+In-Reply-To: <110125@nixpkgs.nixlore.dev>
+References: <110125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110125/commits/7bad7bce6354af5217784d7043c1abd47180624a
 X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110125
-base-commit: 92c884dfd7140a6c3e6c717cf8990f7a78524331
+ pkgs/tools/networking/openapi-generator-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
+index a5271bf410f1..787067881a2f 100644
+--- a/pkgs/tools/networking/openapi-generator-cli/default.nix
++++ b/pkgs/tools/networking/openapi-generator-cli/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, jre, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.3.1";
++  version = "5.0.0";
+   pname = "openapi-generator-cli";
+ 
+   jarfilename = "${pname}-${version}.jar";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://maven/org/openapitools/${pname}/${version}/${jarfilename}";
+-    sha256 = "1h9infspwbij9ahb376vc4ijakrqb7xww573ccrqvchxphbcsf7l";
++    sha256 = "13kgc84kyrypr0xy4xifrzqcy4qlvcxc7f0jy3n1xkjl3vhav7w3";
+   };
+ 
+   phases = [ "installPhase" ];
