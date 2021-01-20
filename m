@@ -1,17 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_14: 1.14.13 -> 1.14.14, go_1_15: 1.15.6 -> 1.15.7
-Date: Wed, 20 Jan 2021 00:24:46 +0000
-Message-ID: <110044.c763238329@nixpkgs.nixlore.dev>
-In-Reply-To: <110044@nixpkgs.nixlore.dev>
-References: <110044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Netgear: update, add configure flags
+Date: Wed, 20 Jan 2021 00:32:43 +0000
+Message-ID: <110046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110044#issuecomment-763238329
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110046
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you sure you want to target master with this many rebuilds?
+###### Motivation for this change
 
-Yes, we usually send `go` rebuilds to master as they are quick.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110046
+base-commit: 9fca265abda341cb0bf0340c235fb2993727d624
