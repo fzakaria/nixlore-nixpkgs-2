@@ -1,76 +1,29 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] convos: 5.00 -> 5.11
-Date: Wed, 20 Jan 2021 01:47:48 +0000
-Message-ID: <110054.patch.c7c869aaecda@nixpkgs.nixlore.dev>
-In-Reply-To: <110054@nixpkgs.nixlore.dev>
-References: <110054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: add withIcon/withNerdIcon options
+Date: Wed, 20 Jan 2021 01:48:40 +0000
+Message-ID: <110053.rc560619109@nixpkgs.nixlore.dev>
+In-Reply-To: <110053.patch.209d2c531429@nixpkgs.nixlore.dev>
+References: <110053@nixpkgs.nixlore.dev> <110053.patch.209d2c531429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110054/commits/c7c869aaecda6d2ab1c56357035aa2108be8408e
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110053#discussion_r560619109
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/irc/convos/default.nix         | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
+> @@ -19,7 +24,11 @@ stdenv.mkDerivation rec {
+> [...]
+>    buildInputs = [ readline ncurses ];
+>  
+> -  makeFlags = [ "DESTDIR=${placeholder "out"}" "PREFIX=" ];
+> +  makeFlags = [
+> +    "DESTDIR=${placeholder "out"}"
+> +    "PREFIX="
+> +  ] ++ optional withIcons [ "O_ICONS=1" ]
+> +    ++ optional withNerdIcons [ "O_NERD=1" ];
 
-diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
-index 5312bf9c1475..9a42d0aa99b1 100644
---- a/pkgs/applications/networking/irc/convos/default.nix
-+++ b/pkgs/applications/networking/irc/convos/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, perl, perlPackages, makeWrapper, shortenPerlShebang
-+{ lib, stdenv, fetchFromGitHub, perl, perlPackages, makeWrapper, shortenPerlShebang, openssl
- , nixosTests
- }:
- 
-@@ -6,26 +6,28 @@ with lib;
- 
- perlPackages.buildPerlPackage rec {
-   pname = "convos";
--  version = "5.00";
-+  version = "5.11";
- 
-   src = fetchFromGitHub {
-     owner = "Nordaaker";
-     repo = pname;
-     rev = version;
--    sha256 = "0mdbh9q1vclwgnjwvb3z637s7v804h65zxazbhmd7qi3zislnhg1";
-+    sha256 = "08k8dqdgz2b3p8g1zfg9i74r5nm1w0sqdm759d1f3jcyp737r47x";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
-     ++ optional stdenv.isDarwin [ shortenPerlShebang ];
- 
-   buildInputs = with perlPackages; [
--    CryptEksblowfish FileHomeDir FileReadBackwards
-+    CryptEksblowfish FileHomeDir FileReadBackwards HTTPAcceptLanguage
-     IOSocketSSL IRCUtils JSONValidator LinkEmbedder ModuleInstall
-     Mojolicious MojoliciousPluginOpenAPI MojoliciousPluginWebpack
-     ParseIRC TextMarkdown TimePiece UnicodeUTF8
-     CpanelJSONXS EV
-   ];
- 
-+  propagatedBuildInputs = [ openssl ];
-+
-   checkInputs = with perlPackages; [ TestDeep TestMore ];
- 
-   postPatch = ''
-@@ -43,6 +45,15 @@ perlPackages.buildPerlPackage rec {
-     substituteInPlace t/web-register-open-to-public.t \
-       --replace '!127.0.0.1!' '!localhost!'
- 
-+    # A webirc test fails to resolve "localhost" likely due to sandboxing, we
-+    # remove this test.
-+    #
-+    rm t/irc-webirc.t
-+
-+    # A web-user test fails on Darwin, we remove it.
-+    #
-+    rm t/web-user.t
-+
-     # Module::Install is a runtime dependency not covered by the tests, so we add
-     # a test for it.
-     #
+`nnn` seems to have many more compile options: https://github.com/jarun/nnn/blob/master/Makefile#L14-L27. So maybe it would be better to have a `extraMakeFlags` instead.
+
+I still end with this approach since this allowed me to do some assertions (if `O_ICONS` and `O_NERD` is both passed at the same time `O_ICONS` has preference and there is no warning or anything). And I think those two options is the most used by users (for example, in AUR there are three `nnn` packages, one for git, other for icons and other for nerd: https://aur.archlinux.org/packages/?O=0&K=nnn).
