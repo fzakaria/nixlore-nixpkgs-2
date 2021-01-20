@@ -1,22 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nosqli: init at 0.5.2
-Date: Wed, 20 Jan 2021 15:40:42 +0000
-Message-ID: <110176.c763719457@nixpkgs.nixlore.dev>
-In-Reply-To: <110176@nixpkgs.nixlore.dev>
-References: <110176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.pytest-order: init at 0.9.4
+Date: Wed, 20 Jan 2021 15:45:23 +0000
+Message-ID: <110141.rc561067402@nixpkgs.nixlore.dev>
+In-Reply-To: <110141.patch.843b30d38ac7@nixpkgs.nixlore.dev>
+References: <110141@nixpkgs.nixlore.dev> <110141.patch.843b30d38ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110176#issuecomment-763719457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110141#discussion_r561067402
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/pytest-order/default.nix b/pkgs/development/python-modules/pytest-order/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    sha256 = "1mfw2x8r5hn4g5cd6jca92lvqrd9297gsc5bvz18dzjlrm8zlycc";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    pytest
+> +    pytest-xdist
+> +    pytest-dependency
+> +    pytest-mock
 
-Result of `nixpkgs-review pr 110176` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- nosqli: log https://termbin.com/fh01 <https://termbin.com/fh01>
+Only `pytest` should be in `propagatedBuildInputs`: https://github.com/mrbean-bremen/pytest-order/blob/v0.9.3/setup.py#L30
+The rest should be put into `checkInputs`.
