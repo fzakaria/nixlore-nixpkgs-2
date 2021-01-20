@@ -1,29 +1,27 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Wed, 20 Jan 2021 14:34:23 +0000
-Message-ID: <100655.c763647150@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin: update xcode versions
+Date: Wed, 20 Jan 2021 16:40:27 +0000
+Message-ID: <100687.rc561112762@nixpkgs.nixlore.dev>
+In-Reply-To: <100687.patch.a128336cf6d0@nixpkgs.nixlore.dev>
+References: <100687@nixpkgs.nixlore.dev> <100687.patch.a128336cf6d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-763647150
-X-GitHub-Login: LuigiPiucco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100687#discussion_r561112762
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If normal NixOS isn't suitable for running an unmodified proprietary binary
+> diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+> @@ -1,10 +1,10 @@
+> [...]
+> +{ requireFile, targetPlatform, lib }:
+>  
+>  let requireXcode = version: sha256:
+>    let
+>      xip = "Xcode_" + version +  ".xip";
+>      # TODO(alexfmpe): Find out how to validate the .xip signature in Linux
+> -    unxip = if stdenv.isDarwin
+> +    unxip = if targetPlatform.isDarwin
 
-I guess I made a bit of confusion with my comment. Patchelf is just the "cheap" way, that's not what is done with Steam, nor what I'm proposing we do. We are going to run Steam and pressure-vessel as they are distributed officially. Steam was already bwraped, as you suggested, an for pressure-vessel that's unneeded, so long as the changes I mentioned are applied, and we create a sysroot and set the environment in nix.
-
-By the way, my system is almost done rebuilding for the last test, I think today I will be able to submit the patches for review.
-
-> the graphics provider, it should be ignoring the standard environment variables
-
-and
-
-> Maybe we also need a way to populate that environment non-trivially
-
-Maybe hard-code the typical search path in `/usr` when the provider is not `/`? If that's done, then all this would still work, because the part that handles these variables prepends the sysroot to the search path entries, and we can very easily make `(sysroot)/usr/share/vulkan/icd.d` and companions exist.
-
-I can try making it work like this myself, if you wouldn't prefer to do so yourself.
+this should be stdenv or buildPlatform ~ users will use these instructions on the machine their building things, not what they're targeting
