@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-cpp-csv-parser: init at 2021-01-03
-Date: Wed, 20 Jan 2021 15:24:35 +0000
-Message-ID: <109411.merged.1611156275@nixpkgs.nixlore.dev>
-In-Reply-To: <109411@nixpkgs.nixlore.dev>
-References: <109411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiqvia: 0.3.1 -> 0.3.2
+Date: Wed, 20 Jan 2021 22:36:17 +0000
+Message-ID: <109404.c763997888@nixpkgs.nixlore.dev>
+In-Reply-To: <109404@nixpkgs.nixlore.dev>
+References: <109404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109411
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109404#issuecomment-763997888
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f821d9d1b77d1c672307fc3995a348292ea86c0.
+Result of `nixpkgs-review pr 109404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.pyiqvia
+- python38Packages.pyiqvia
+- python39Packages.pyiqvia
