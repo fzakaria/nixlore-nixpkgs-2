@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] glibc: 2.31 -> 2.31-74 (CVE-2019-25013 CVE-2020-29562 CVE-2021-3326)
-Date: Wed, 20 Jan 2021 00:08:53 +0000
-Message-ID: <109123.c763230723@nixpkgs.nixlore.dev>
-In-Reply-To: <109123@nixpkgs.nixlore.dev>
-References: <109123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/portal: fix loading portals from systemd service
+Date: Wed, 20 Jan 2021 00:31:30 +0000
+Message-ID: <109060.c763240662@nixpkgs.nixlore.dev>
+In-Reply-To: <109060@nixpkgs.nixlore.dev>
+References: <109060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109123#issuecomment-763230723
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109060#issuecomment-763240662
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.requests
+@worldofpeace I verified this fix on sway, and I don't expect that this would break other desktop environments. Do you think it's okay to merge?
