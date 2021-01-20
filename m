@@ -1,31 +1,44 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailspring: 1.7.8 -> 1.8.0
-Date: Wed, 20 Jan 2021 10:56:18 +0000
-Message-ID: <110135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailspring: 1.7.8 -> 1.8.0
+Date: Wed, 20 Jan 2021 10:56:19 +0000
+Message-ID: <110135.patch.5d5082a20cc6@nixpkgs.nixlore.dev>
+In-Reply-To: <110135@nixpkgs.nixlore.dev>
+References: <110135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110135/commits/5d5082a20cc6e667a107f5b5e9038cc7bf0f8931
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110135
-base-commit: 82e84b97206edbb1b9afaa06e061a9d6cc556aac
+ .../networking/mailreaders/mailspring/default.nix            | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
+index f0ab5f148f14..f0f3bdb3ff46 100644
+--- a/pkgs/applications/networking/mailreaders/mailspring/default.nix
++++ b/pkgs/applications/networking/mailreaders/mailspring/default.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mailspring";
+-  version = "1.7.8";
++  version = "1.8.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
+-    sha256 = "207fbf813b6da018a5b848e5dc1194b5996daab39adbd873b2cecb0565c105ce";
++    sha256 = "BtzYcHN87qH7s3GiBrsDfmuy9v2xdhCeSShu8+T9T3E=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -60,7 +60,6 @@ stdenv.mkDerivation rec {
+     cp -ar ./usr/share $out
+ 
+     substituteInPlace $out/share/mailspring/resources/app.asar.unpacked/mailsync \
+-      --replace realpath ${coreutils}/bin/realpath \
+       --replace dirname ${coreutils}/bin/dirname
+ 
+     ln -s $out/share/mailspring/mailspring $out/bin/mailspring
