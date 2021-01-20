@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openresolv: 3.11.0 -> 3.12.0
-Date: Wed, 20 Jan 2021 18:04:35 +0000
-Message-ID: <110195.patch.cfbea5bf6589@nixpkgs.nixlore.dev>
-In-Reply-To: <110195@nixpkgs.nixlore.dev>
-References: <110195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kak-prelude: add missing `lib` argument
+Date: Wed, 20 Jan 2021 18:04:41 +0000
+Message-ID: <110196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110195/commits/cfbea5bf65892b4a4939e6a8ffc40a3654de0ccc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110196
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openresolv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/openresolv/default.nix b/pkgs/tools/networking/openresolv/default.nix
-index 068b3e4ae894..bc7db4fc6f36 100644
---- a/pkgs/tools/networking/openresolv/default.nix
-+++ b/pkgs/tools/networking/openresolv/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openresolv";
--  version = "3.11.0";
-+  version = "3.12.0";
- 
-   src = fetchurl {
-     url = "mirror://roy/openresolv/${pname}-${version}.tar.xz";
--    sha256 = "0g7wb2880hbr0x99n73m7fgjm7lcdbpxfy2i620zxcq73qfrvspa";
-+    sha256 = "sha256-QrMFCOhXoihTXGMeqsk2hi2G7KaMFLXAvzh7oXa5G5c=";
-   };
- 
-   buildInputs = [ makeWrapper ];
+Fixes evaluation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110196
+base-commit: 50a5d4c77307e7da226294f924098d98d5c38990
