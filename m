@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/chromium: Add ungoogled-chromium and Google Chrome
-Date: Wed, 20 Jan 2021 19:00:58 +0000
-Message-ID: <110198.merged.1611169258@nixpkgs.nixlore.dev>
-In-Reply-To: <110198@nixpkgs.nixlore.dev>
-References: <110198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodule: 5.0.0 -> 5.0.1
+Date: Wed, 20 Jan 2021 19:02:24 +0000
+Message-ID: <110064.r572537501@nixpkgs.nixlore.dev>
+In-Reply-To: <110064@nixpkgs.nixlore.dev>
+References: <110064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110198
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110064#pullrequestreview-572537501
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88637a1c33a5c901a4f5b63b2f218a5017a952a2.
+Approved.
+
+Builds fine locally.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
