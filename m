@@ -1,17 +1,52 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Align JDK packages
-Date: Tue, 19 Jan 2021 23:53:46 +0000
-Message-ID: <106716.c763219264@nixpkgs.nixlore.dev>
-In-Reply-To: <106716@nixpkgs.nixlore.dev>
-References: <106716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.apache-airflow: 1.10.5 -> 1.10.14
+Date: Wed, 20 Jan 2021 10:51:25 +0000
+Message-ID: <106696.c763518073@nixpkgs.nixlore.dev>
+In-Reply-To: <106696@nixpkgs.nixlore.dev>
+References: <106696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106716#issuecomment-763219264
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106696#issuecomment-763518073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-https://discourse.nixos.org/t/nix-shell-environment-to-debug-a-build-of-an-r-package/11010/3
+Result of `nixpkgs-review pr 106696` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build and are new build failures:
+
+- apache-airflow: log https://termbin.com/v1t4 <https://termbin.com/v1t4>
+- (python37Packages.apache-airflow): log was empty
+- python38Packages.apache-airflow: log was empty
+- python38Packages.cattrs: log https://termbin.com/vsqk <https://termbin.com/vsqk>
+
+11 packages built:
+
+- python37Packages.cattrs
+- python37Packages.hdfs
+- python37Packages.python-nvd3
+- python37Packages.sqlalchemy-jsonfield
+- python38Packages.hdfs
+- python38Packages.python-nvd3
+- python38Packages.sqlalchemy-jsonfield
+- python39Packages.cattrs
+- python39Packages.hdfs
+- python39Packages.python-nvd3
+- python39Packages.sqlalchemy-jsonfield
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+apache-airflow:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unused --replace got detected:
+```
+substituteStream(): WARNING: pattern 'jinja2>=2.10.1, <2.11.0' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
