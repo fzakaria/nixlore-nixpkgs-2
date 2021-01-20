@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gleam: 0.12.1 -> 0.13.2
-Date: Wed, 20 Jan 2021 22:45:34 +0000
-Message-ID: <109836.c764002518@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 22:45:46 +0000
+Message-ID: <109836.merged.1611182746@nixpkgs.nixlore.dev>
 In-Reply-To: <109836@nixpkgs.nixlore.dev>
 References: <109836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109836#issuecomment-764002518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109836
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 109836` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- gleam
+Merged into master as e201b1233d728a7f44754684fb35f3348556dab8.
