@@ -1,53 +1,42 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] ocamlPackages.decompress: 0.9.0 -> 1.2.0
+Subject: [PATCH 1/1] buildpack: 0.15.1 -> 0.16.0
 Date: Wed, 20 Jan 2021 16:22:12 +0000
-Message-ID: <110184.patch.d5cf3dd64a60@nixpkgs.nixlore.dev>
-In-Reply-To: <110184@nixpkgs.nixlore.dev>
-References: <110184@nixpkgs.nixlore.dev>
+Message-ID: <110185.patch.26e315fd42db@nixpkgs.nixlore.dev>
+In-Reply-To: <110185@nixpkgs.nixlore.dev>
+References: <110185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184/commits/d5cf3dd64a60519016d9974bc8a39c49af66c1c7
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110185/commits/26e315fd42db568342c4272bd48afa1fb3dee0c0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/decompress/default.nix          | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/tools/buildpack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
-index 067fac33d455..f53e166c6628 100644
---- a/pkgs/development/ocaml-modules/decompress/default.nix
-+++ b/pkgs/development/ocaml-modules/decompress/default.nix
-@@ -1,22 +1,23 @@
- { lib, fetchurl, buildDunePackage
--, checkseum, cmdliner
--, alcotest, bos, camlzip, mmap, re
-+, checkseum, bigarray-compat, optint
-+, bigstringaf, alcotest, hxd, camlzip, base64
- }:
+diff --git a/pkgs/development/tools/buildpack/default.nix b/pkgs/development/tools/buildpack/default.nix
+index dbb45df40c25..68d0a53387a6 100644
+--- a/pkgs/development/tools/buildpack/default.nix
++++ b/pkgs/development/tools/buildpack/default.nix
+@@ -2,16 +2,16 @@
  
- buildDunePackage rec {
--  version = "0.9.0";
-+  version = "1.2.0";
-   pname = "decompress";
+ buildGoModule rec {
+   pname = "pack";
+-  version = "0.15.1";
++  version = "0.16.0";
  
-+  minimumOCamlVersion = "4.07";
-+
-   useDune2 = true;
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/decompress/releases/download/v${version}/decompress-v${version}.tbz";
--    sha256 = "0fryhcvv96vfca51c7kqdn3n3canqsbbvfbi75ya6lca4lmpipbh";
-+    sha256 = "1c3sq9a6kpzl0pj3gmg7w18ssjjl70yv0r3l7qjprcncjx23v62i";
+   src = fetchFromGitHub {
+     owner = "buildpacks";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "026qy81hfblx98z9hip7gpqcfqgzfhm5bimg6p9gi5fd5wsbfs4c";
++    sha256 = "sha256-fNPgdMwqQq2Gh/rkf6KHEd34rnQqhw7Jf1L34oVorqM=";
    };
  
--  buildInputs = [ cmdliner ];
--  propagatedBuildInputs = [ checkseum ];
--  checkInputs = lib.optionals doCheck [ alcotest bos camlzip mmap re ];
-+  propagatedBuildInputs = [ optint bigarray-compat checkseum ];
-+  checkInputs = [ alcotest bigstringaf hxd camlzip base64 ];
-   doCheck = true;
+-  vendorSha256 = "0i6nplh1papcmdzas9f8pkccsx5csbxxkvy5a6130jjbwdm14jw7";
++  vendorSha256 = "sha256-U38j5fxECKjYr5pqaNk0+Z0opQNqiYV2+6dIEaHUVF8=";
  
-   meta = {
+   nativeBuildInputs = [ installShellFiles ];
+ 
