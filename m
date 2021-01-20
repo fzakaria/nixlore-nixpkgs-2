@@ -1,35 +1,35 @@
-From: "Diego Rodriguez" <diego@noteable.io>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform_0_14: 0.14.4 -> 0.14.5
-Date: Wed, 20 Jan 2021 20:37:29 +0000
-Message-ID: <110214.patch.88fd1ecdc6ea@nixpkgs.nixlore.dev>
-In-Reply-To: <110214@nixpkgs.nixlore.dev>
-References: <110214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] cifs-utils: fix for CVE-2020-14342
+Date: Wed, 20 Jan 2021 20:39:33 +0000
+Message-ID: <110215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110214/commits/88fd1ecdc6eaff947162bd9523a083d96efe7120
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110215
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index a190994e7469..9e01674eab2d 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -157,9 +157,9 @@ in rec {
-   });
- 
-   terraform_0_14 = pluggable (generic {
--    version = "0.14.4";
--    sha256 = "0kjbx1gshp1lvhnjfigfzza0sbl3m6d9qb3in7q5vc6kdkiplb66";
--    vendorSha256 = "10vb6gsw7mha99lvx3lbgd80vf0imcqyc0va0y64f6wzaw557n7v";
-+    version = "0.14.5";
-+    sha256 = "0drf049zghpm3ajrn006w621s7bw5r1s8gl77nd1cj2zcw2nzn1r";
-+    vendorSha256 = "0z9mkilazrkpbccnkws4hcc49djdwzn0cdbgqkm9bnp9fyg3rfvs";
-     patches = [ ./provider-path.patch ];
-     passthru = { inherit plugins; };
-   });
+Did not backport 033208fd46e03178655f3c4a59add1d9dbf57731 because of some behavior changes in the CLIs.
+
+The patch comes from [the issue in the Samba bugtracker](https://bugzilla.samba.org/show_bug.cgi?id=14442).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110215
+base-commit: 18a8ea7b4741a06f60c5061c8364c90ec28e89da
