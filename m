@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcint: 4.0.6 -> 4.0.7
-Date: Wed, 20 Jan 2021 15:23:20 +0000
-Message-ID: <110023.merged.1611156200@nixpkgs.nixlore.dev>
-In-Reply-To: <110023@nixpkgs.nixlore.dev>
-References: <110023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add cgit sub-service
+Date: Wed, 20 Jan 2021 15:23:46 +0000
+Message-ID: <109915.c763706962@nixpkgs.nixlore.dev>
+In-Reply-To: <109915@nixpkgs.nixlore.dev>
+References: <109915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110023
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109915#issuecomment-763706962
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31b130661a790ad9ae50d86f3051f0749eae7475.
+@afix-space I've updated the Gist which should reflect the required changes.  For anything that needs to be ordered you can use the `include` directive to include a `cgitrc` from a file.  It also includes a NixOS test to ensure the functionality.  Let me know what you think.
