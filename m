@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Netgear: update, add configure flags
-Date: Wed, 20 Jan 2021 12:07:14 +0000
-Message-ID: <110046.c763560371@nixpkgs.nixlore.dev>
-In-Reply-To: <110046@nixpkgs.nixlore.dev>
-References: <110046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.*: Preserve versions
+Date: Wed, 20 Jan 2021 12:09:07 +0000
+Message-ID: <109815.c763561477@nixpkgs.nixlore.dev>
+In-Reply-To: <109815@nixpkgs.nixlore.dev>
+References: <109815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110046#issuecomment-763560371
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109815#issuecomment-763561477
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 110046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- ngadmin
+Wow, this change is WAY more complicated than I expected. I thought you would add 3 lines that alias `ghc86x` to `ghc865`, etc. I did not expect that you would rewrite almost the entire file! Is there any reason why you did not choose the simple solution for providing these aliases?
