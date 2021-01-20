@@ -1,23 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halide: Enable on platforms.all
-Date: Wed, 20 Jan 2021 09:07:56 +0000
-Message-ID: <110106.rc560795911@nixpkgs.nixlore.dev>
-In-Reply-To: <110106.patch.989bb19234f2@nixpkgs.nixlore.dev>
-References: <110106@nixpkgs.nixlore.dev> <110106.patch.989bb19234f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add function argument order convention
+Date: Wed, 20 Jan 2021 09:07:58 +0000
+Message-ID: <110060.rc560795949@nixpkgs.nixlore.dev>
+In-Reply-To: <110060.rc560733506@nixpkgs.nixlore.dev>
+References: <110060@nixpkgs.nixlore.dev> <110060.rc560733506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110106#discussion_r560795911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110060#discussion_r560795949
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-> @@ -49,7 +49,7 @@ llvmPackages.stdenv.mkDerivation rec {
->      description = "C++ based language for image processing and computational photography";
->      homepage = "https://halide-lang.org";
->      license = licenses.mit;
-> -    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
-> +    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
+> diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
+> @@ -178,6 +178,12 @@ args.stdenv.mkDerivation (args // {
+>  </programlisting>
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     Arguments should be listed in the order they are used, with the
 
-We could probably just set platforms to all, right?
+Eh, I'm really not in favour of arbitrary decisions like that. It definitely does matter: code is for humans to read, not just a blob of data to be processed by tools. Ultimately, we're building NixOS to make our lives easier: code formatting is just another aspect of this.
+
+I also think you overestimate how difficult it would be to implement: it's a simple matter of looping through the AST, grabbing bindings as they're used, and skipping duplicates. We'll be wanting to scan through the AST regardless, since it would be good to have a lint for unused arguments.
