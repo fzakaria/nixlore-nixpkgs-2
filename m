@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngircd: 26 -> 26.1
-Date: Wed, 20 Jan 2021 11:00:55 +0000
-Message-ID: <110136.patch.53424bdeefa7@nixpkgs.nixlore.dev>
-In-Reply-To: <110136@nixpkgs.nixlore.dev>
-References: <110136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix tests
+Date: Wed, 20 Jan 2021 11:00:59 +0000
+Message-ID: <110129.rc560872726@nixpkgs.nixlore.dev>
+In-Reply-To: <110129.rc560865675@nixpkgs.nixlore.dev>
+References: <110129@nixpkgs.nixlore.dev> <110129.rc560865675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110136/commits/53424bdeefa7e77e042a66eebce986a22e3967a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110129#discussion_r560872726
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/irc/ngircd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
+> @@ -17,6 +17,10 @@ buildPythonPackage rec {
+>    };
+>  
+>    patches = [
+> +    (fetchpatch {
+> +      url = "${meta.homepage}/commit/6c210d828e8a57b12c716339ad1bf15c31cd4a55.patch";
 
-diff --git a/pkgs/servers/irc/ngircd/default.nix b/pkgs/servers/irc/ngircd/default.nix
-index b89837e5942d..870a7836fe4f 100644
---- a/pkgs/servers/irc/ngircd/default.nix
-+++ b/pkgs/servers/irc/ngircd/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ngircd";
--  version = "26";
-+  version = "26.1";
- 
-   src = fetchurl {
-     url = "https://ngircd.barton.de/pub/ngircd/${pname}-${version}.tar.xz";
--    sha256 = "1ijmv18fa648y7apxb9vp4j9iq6fxq850kz5v36rysaq614cdp2n";
-+    sha256 = "sha256-VcFv0mAJ9vxqAH3076yHoC4SL2gGEs2hzibhehjYYlQ=";
-   };
- 
-   configureFlags = [
+Why?
