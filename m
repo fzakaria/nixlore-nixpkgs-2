@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nnn: add withIcon/withNerdIcon options
-Date: Wed, 20 Jan 2021 12:58:42 +0000
-Message-ID: <110053.rc560940245@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 13:00:19 +0000
+Message-ID: <110053.rc560941257@nixpkgs.nixlore.dev>
 In-Reply-To: <110053.rc560732505@nixpkgs.nixlore.dev>
 References: <110053@nixpkgs.nixlore.dev> <110053.rc560732505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110053#discussion_r560940245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110053#discussion_r560941257
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >  with lib;
 
-Ah, makes sense.
-
-I can do it, shouldn't be difficult.
+Done.
