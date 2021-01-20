@@ -1,33 +1,91 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rauc: init at 1.5
-Date: Wed, 20 Jan 2021 16:41:54 +0000
-Message-ID: <110188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rauc: init at 1.5
+Date: Wed, 20 Jan 2021 16:41:55 +0000
+Message-ID: <110188.patch.1d260dad5ad0@nixpkgs.nixlore.dev>
+In-Reply-To: <110188@nixpkgs.nixlore.dev>
+References: <110188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110188/commits/1d260dad5ad0b473115f6b33014222d542e90c58
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The Robust Auto Update Controller is an update program for embedded
 systems. Primarily useful in NixOS for working with bundles.
-
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110188
-base-commit: b16c1df5c9639a96fbec8cd94246c0557cf97696
+ pkgs/tools/misc/rauc/default.nix | 50 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/misc/rauc/default.nix
+
+diff --git a/pkgs/tools/misc/rauc/default.nix b/pkgs/tools/misc/rauc/default.nix
+new file mode 100644
+index 000000000000..c5f84601a6dc
+--- /dev/null
++++ b/pkgs/tools/misc/rauc/default.nix
+@@ -0,0 +1,50 @@
++{ autoreconfHook
++, curl
++, dbus
++, fetchFromGitHub
++, glib
++, json-glib
++, lib
++, nix-update-script
++, openssl
++, pkg-config
++, stdenv
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rauc";
++  version = "1.5";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "10v9nllfw5y53797p00hk6645zkaa6cacsim1rh6y2jngnqfkmw0";
++  };
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ pkg-config autoreconfHook ];
++
++  buildInputs = [ curl dbus glib json-glib openssl ];
++
++  configureFlags = [
++    "--with-dbusinterfacesdir=${placeholder "out"}/share/dbus-1/interfaces"
++    "--with-dbuspolicydir=${placeholder "out"}/share/dbus-1/systemd.d"
++    "--with-dbussystemservicedir=${placeholder "out"}/share/dbus-1/system-services"
++  ];
++
++  meta = with lib; {
++    description = "Safe and secure software updates for embedded Linux";
++    homepage = "https://rauc.io";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ emantor ];
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5f88bdb8e70..e2cd3cde3394 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28888,6 +28888,8 @@ in
+ 
+   rargs = callPackage ../tools/misc/rargs { };
+ 
++  rauc = callPackage ../tools/misc/rauc { };
++
+   redprl = callPackage ../applications/science/logic/redprl { };
+ 
+   renderizer = pkgs.callPackage ../development/tools/renderizer {};
