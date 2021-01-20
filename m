@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emplace: 0.4.1 -> 0.4.2
-Date: Wed, 20 Jan 2021 12:31:57 +0000
-Message-ID: <110146.merged.1611145917@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 12:33:22 +0000
+Message-ID: <110146.c763576229@nixpkgs.nixlore.dev>
 In-Reply-To: <110146@nixpkgs.nixlore.dev>
 References: <110146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110146#issuecomment-763576229
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6206c096e8fed90d6b9f7bb06db251884645800e.
+It would be cool to keep this repo clean if you could use your fork for branch PRs instead of pushing it to this repo. This would also make it harder to accidentally force push the wrong branch.
