@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.1
-Date: Wed, 20 Jan 2021 22:37:32 +0000
-Message-ID: <110208.c763998507@nixpkgs.nixlore.dev>
-In-Reply-To: <110208@nixpkgs.nixlore.dev>
-References: <110208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: editorconfig fixes
+Date: Wed, 20 Jan 2021 22:38:06 +0000
+Message-ID: <110234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110208#issuecomment-763998507
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110234
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Should be zero rebuilds.
 
-Result of `nixpkgs-review pr 110208` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- powershell: log https://termbin.com/1j1f <https://termbin.com/1j1f>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110234
+base-commit: d2e5ecabd2eb0ead2557f46fb3c5307bc67e43f2
