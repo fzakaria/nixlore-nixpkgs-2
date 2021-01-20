@@ -1,30 +1,33 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] perlPackages.Safe-Hole: Mark broken on darwin
-Date: Wed, 20 Jan 2021 20:12:11 +0000
-Message-ID: <110210.patch.4c31da767fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pythonPackages.azure-synapse-artifacts: Fix meta
+Date: Wed, 20 Jan 2021 20:12:12 +0000
+Message-ID: <110210.patch.601917ea95b4@nixpkgs.nixlore.dev>
 In-Reply-To: <110210@nixpkgs.nixlore.dev>
 References: <110210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/4c31da767fdff1c0ab237f7c8d12ef8edbbef92f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110210/commits/601917ea95b4413f7c2e7f9f8f2114850d982de8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/azure-synapse-artifacts/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a9c0c79ba8b2..8a5b9bd6ae52 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -19038,6 +19038,7 @@ let
-       description = "lib/Safe/Hole.pm";
-       license = with lib.licenses; [ artistic1 gpl1Plus ];
-       homepage = "https://github.com/toddr/Safe-Hole";
-+      broken = stdenv.isDarwin;
-     };
-   };
+diff --git a/pkgs/development/python-modules/azure-synapse-artifacts/default.nix b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
+index f33df1fdbe8d..5a414388c4c8 100644
+--- a/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
++++ b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "azure.synapse.artifacts" ];
  
+   meta = with lib; {
+-    description = "CHANGE";
+-    homepage = "https://github.com/CHANGE/azure-synapse-artifacts/";
++    description = "Microsoft Azure Synapse Artifacts Client Library for Python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
+   };
