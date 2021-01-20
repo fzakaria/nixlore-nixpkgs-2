@@ -1,15 +1,32 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: grass: GUI fails to launch with "ERROR: wxGUI requires wxPython. No module named wx"
-Date: Wed, 20 Jan 2021 17:06:15 +0000
-Message-ID: <93664.c763792661@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 17:46:35 +0000
+Message-ID: <93664.c763820099@nixpkgs.nixlore.dev>
 In-Reply-To: <93664@nixpkgs.nixlore.dev>
 References: <93664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93664#issuecomment-763792661
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93664#issuecomment-763820099
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Right now even the build fails:
+```
+
+[davidak@gaming:~]$ nix run -f channel:nixos-unstable grass -c grass76 --gui
+builder for '/nix/store/hm5704d9v2c0mx5nq5ngpixyyzchq0qr-grass.drv' failed with exit code 2; last 10 log lines:
+  Errors in:
+  /build/source/lib/python/ctypes
+  --
+  In case of errors please change into the directory with error and run 'make'.
+  If you get multiple errors, you need to deal with them in the order they
+  appear in the error log. If you get an error building a library, you will
+  also get errors from anything which uses the library.
+  --
+  Finished compilation: Wed Jan 20 17:39:40 UTC 2021
+  make: *** [Makefile:70: default] Error 1
+[0 built (1 failed), 297 copied (1797.4 MiB), 412.4 MiB DL]
+error: build of '/nix/store/hm5704d9v2c0mx5nq5ngpixyyzchq0qr-grass.drv' failed
+```
