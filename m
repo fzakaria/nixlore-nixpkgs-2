@@ -1,63 +1,40 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zen-kernels: 5.10.6 -> 5.10.9
-Date: Wed, 20 Jan 2021 13:32:21 +0000
-Message-ID: <110163.patch.ea051b0417d2@nixpkgs.nixlore.dev>
-In-Reply-To: <110163@nixpkgs.nixlore.dev>
-References: <110163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixos/xdg/portal: fix loading portals from systemd service
+Date: Wed, 20 Jan 2021 13:32:26 +0000
+Message-ID: <110164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110163/commits/ea051b0417d2257c3b67450e8b85f936cfe753b1
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110164
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-lqx.nix | 4 ++--
- pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+(cherry picked from commit a13064ae2733f727e5e0fec70213e4c0b69567d2)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-index 057a957e6209..9666300d142f 100644
---- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
- 
- let
--  version = "5.10.6";
-+  version = "5.10.9";
-   suffix = "lqx1";
- in
- 
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "0vvb00311yhf08ib3yvkjwk2j45f8r268ywg5299yjgbyl6g95kg";
-+    sha256 = "1j0rz4j1br7kzg9zb5l2xz60ccr4iwjndxq3f4gml8s3fb4cpp6f";
-   };
- 
-   extraMeta = {
-diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index 6409e90ea32f..0567a127daee 100644
---- a/pkgs/os-specific/linux/kernel/linux-zen.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, buildLinux, ... } @ args:
- 
- let
--  version = "5.10.6";
-+  version = "5.10.9";
-   suffix = "zen1";
- in
- 
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "0asn4ysnzv845g35ca9sdi89sc7clcc88xmx64pcxmh033civ5fw";
-+    sha256 = "0p7w2ib8aac0cx16fksr8870kmijw86hbzdkjsq1ww07ifnb4qir";
-   };
- 
-   extraMeta = {
+###### Motivation for this change
+Fixes loading portals defined in `xdg.portal.extraPortals` from `xdg-desktop-portal.service`.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  Verified fix on sway with:
+  ```nix
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [ xdg-desktop-portal-wlr ];
+  };
+  ```
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110164
+base-commit: 646f528cce6db1f89f6e635a7589bf1be6169ffb
