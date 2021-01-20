@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblockdev: 2.24 -> 2.25
-Date: Wed, 20 Jan 2021 00:15:22 +0000
-Message-ID: <109988.c763234176@nixpkgs.nixlore.dev>
-In-Reply-To: <109988@nixpkgs.nixlore.dev>
-References: <109988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.5.0 -> 3.5.1
+Date: Wed, 20 Jan 2021 00:15:24 +0000
+Message-ID: <109998.c763234194@nixpkgs.nixlore.dev>
+In-Reply-To: <109998@nixpkgs.nixlore.dev>
+References: <109998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109988#issuecomment-763234176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109998#issuecomment-763234194
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
