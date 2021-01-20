@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python36Packages.scipy: segmentation fault when running tests
-Date: Thu, 07 Jan 2021 18:50:24 +0000
-Message-ID: <92458.c756308950@nixpkgs.nixlore.dev>
-In-Reply-To: <92458@nixpkgs.nixlore.dev>
-References: <92458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.inflection: 0.4.0 -> 0.5.0
+Date: Wed, 20 Jan 2021 22:42:18 +0000
+Message-ID: <92432.c764000963@nixpkgs.nixlore.dev>
+In-Reply-To: <92432@nixpkgs.nixlore.dev>
+References: <92432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92458#issuecomment-756308950
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92432#issuecomment-764000963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull request should target `staging-20.09` not `release-20.09`.
+newer on master
