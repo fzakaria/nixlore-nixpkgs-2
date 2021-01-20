@@ -1,33 +1,59 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] sqlite: 3.34.0 -> 3.34.1
-Date: Wed, 20 Jan 2021 23:50:24 +0000
-Message-ID: <110241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: 3.34.0 -> 3.34.1
+Date: Wed, 20 Jan 2021 23:50:25 +0000
+Message-ID: <110241.patch.2af39a4dd5d6@nixpkgs.nixlore.dev>
+In-Reply-To: <110241@nixpkgs.nixlore.dev>
+References: <110241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110241/commits/2af39a4dd5d69a7aff33bbacc401d04abf4297df
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.sqlite.org/releaselog/3_34_1.html
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110241
-base-commit: 49d7c98041f2298b79b5118d816d7215c6a49524
+ pkgs/development/libraries/sqlite/default.nix | 6 +++---
+ pkgs/development/libraries/sqlite/tools.nix   | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index f0bbc93a6f1d..0b2d8a3ac04a 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -10,12 +10,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite";
+-  version = "3.34.0";
++  version = "3.34.1";
+ 
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+-    url = "https://sqlite.org/2020/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    sha256 = "1vlsvlp5nvhd5pdjpmdczfsv7mml2gsalykl6x3palbxwgxbfvdz";
++    url = "https://sqlite.org/2021/sqlite-autoconf-${archiveVersion version}.tar.gz";
++    sha256 = "129ynp0qbxrfj1ys9hdi0jk8svds0cwfzl31af7bicqp25cclfra";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index 0eb913adb3b9..5e09c124c0cc 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -4,11 +4,11 @@ let
+   archiveVersion = import ./archive-version.nix stdenv.lib;
+   mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
+     inherit pname;
+-    version = "3.34.0";
++    version = "3.34.1";
+ 
+     src = assert version == sqlite.version; fetchurl {
+-      url = "https://sqlite.org/2020/sqlite-src-${archiveVersion version}.zip";
+-      sha256 = "0giklai05shqalj1wwadi9hg5dx6vff8nrblqh9xxljnrq701hm5";
++      url = "https://sqlite.org/2021/sqlite-src-${archiveVersion version}.zip";
++      sha256 = "0giklai05shqalj1wwadi9hg5dx6vff8nrblqh9xxljnrq701h00";
+     };
+ 
+     nativeBuildInputs = [ unzip ];
