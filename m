@@ -1,12 +1,12 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kube3d: 3.4.0 -> 4.0.0
-Date: Wed, 20 Jan 2021 13:14:12 +0000
-Message-ID: <106176.c763598057@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jan 2021 14:44:03 +0000
+Message-ID: <106176.c763653442@nixpkgs.nixlore.dev>
 In-Reply-To: <106176@nixpkgs.nixlore.dev>
 References: <106176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106176#issuecomment-763598057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106176#issuecomment-763653442
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
