@@ -1,23 +1,21 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: init at 4.0.2
-Date: Thu, 21 Jan 2021 20:55:24 +0000
-Message-ID: <107405.c764936165@nixpkgs.nixlore.dev>
-In-Reply-To: <107405@nixpkgs.nixlore.dev>
-References: <107405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
+Date: Thu, 21 Jan 2021 21:17:36 +0000
+Message-ID: <107402.c764947399@nixpkgs.nixlore.dev>
+In-Reply-To: <107402@nixpkgs.nixlore.dev>
+References: <107402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107405#issuecomment-764936165
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107402#issuecomment-764947399
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Not sure if this is an issue with the vulkan package, but `nixpkgs#vulkan-loader.dev` lists a non-existing `includedir` in `vulkan.pc`:
+**Reminder: Please review!**
 
-```
-includedir=/nix/store/42qxa7x1v13c6bmbsl0cs94cicpygqma-vulkan-loader-1.2.162.0-dev/include
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-This is causing lots of directory-not-found warnings when building, but it does build. However, gstreamer applications fail to run because of a missing `playbin` element. 
+---
 
-*edit* PR to fix `vulkan-loader` here: https://github.com/NixOS/nixpkgs/pull/108890
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
