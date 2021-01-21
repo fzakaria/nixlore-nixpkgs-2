@@ -1,27 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: init at 1.43.2
-Date: Thu, 21 Jan 2021 16:38:34 +0000
-Message-ID: <110339.rc562027373@nixpkgs.nixlore.dev>
-In-Reply-To: <110339.rc562022105@nixpkgs.nixlore.dev>
-References: <110339@nixpkgs.nixlore.dev> <110339.rc562022105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-cli: 2.2.4 -> 2.2.6
+Date: Thu, 21 Jan 2021 16:40:15 +0000
+Message-ID: <110340.c764778441@nixpkgs.nixlore.dev>
+In-Reply-To: <110340@nixpkgs.nixlore.dev>
+References: <110340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110339#discussion_r562027373
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110340#issuecomment-764778441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/jfrog-cli/default.nix b/pkgs/development/tools/misc/jfrog-cli/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  CGO_ENABLED = 0;
-> +
-> +  vendorSha256 = "1imlc8vmhph9gy4c9xyr2czfyh42p9crh37h5axc5939lnn4x9z6";
-> +
-> +  # Extracted from build/build.sh.
-> +  buildFlagsArray = [
-> +    "-ldflags=-w -extldflags '-static'"
+Result of `nixpkgs-review pr 110340` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-What is -s for?
+  1 package marked as broken and skipped:
+
+- protonvpn-cli
