@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bettercap: 2.28 -> 2.29
-Date: Thu, 21 Jan 2021 14:40:57 +0000
-Message-ID: <110327.c764689381@nixpkgs.nixlore.dev>
-In-Reply-To: <110327@nixpkgs.nixlore.dev>
-References: <110327@nixpkgs.nixlore.dev>
+Subject: 10081 packages disapeared from packages.json
+Date: Thu, 21 Jan 2021 14:46:01 +0000
+Message-ID: <110348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110327#issuecomment-764689381
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110348
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+![Screenshot from 2021-01-21 15-43-20](https://user-images.githubusercontent.com/91113/105366254-69845380-5bff-11eb-916e-7605ec3f8b33.png)
 
-  1 package built:
+https://repology.org/repository/nix_unstable
 
-- bettercap
+was something changed about the exported package list?
+
+**Expected behavior**
+same number of packages or even more
+
+**Additional context**
+we used to have the most packages, but now AUR is on top again
+
+https://repology.org/repositories/statistics/total
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/110348
