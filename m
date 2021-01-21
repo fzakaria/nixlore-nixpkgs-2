@@ -1,31 +1,39 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compsize: 1.3 -> 1.4
-Date: Thu, 21 Jan 2021 11:12:27 +0000
-Message-ID: <110316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compsize: 1.3 -> 1.4
+Date: Thu, 21 Jan 2021 11:12:28 +0000
+Message-ID: <110316.patch.19dcf599feb3@nixpkgs.nixlore.dev>
+In-Reply-To: <110316@nixpkgs.nixlore.dev>
+References: <110316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110316/commits/19dcf599feb32e6945e9dcef85805dd0f1433ebd
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110316
-base-commit: f5de4608de5f7aaa5eb57ce22fa5383203234632
+ pkgs/os-specific/linux/compsize/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
+index e1979997d11b..b1c6f5a8f956 100644
+--- a/pkgs/os-specific/linux/compsize/default.nix
++++ b/pkgs/os-specific/linux/compsize/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "compsize";
+-  version = "1.3";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "kilobyte";
+-    repo = "compsize";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "1c69whla844nwis30jxbj00zkpiw3ccndhkmzjii8av5358mjn43";
++    sha256 = "0gk2vibfl9fh7biznlbr3dwknrwbm5q5602q95jbjvk185g9z126";
+   };
+ 
+   buildInputs = [ btrfs-progs ];
