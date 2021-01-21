@@ -1,35 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libinput: add missing renamed module
-Date: Thu, 21 Jan 2021 22:55:50 +0000
-Message-ID: <110403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libinput: add missing renamed module
+Date: Thu, 21 Jan 2021 22:55:51 +0000
+Message-ID: <110403.patch.c6cf9bcf0b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <110403@nixpkgs.nixlore.dev>
+References: <110403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110403/commits/c6cf9bcf0b9ab414ea1fef2da407ac322959e49c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Related PR #108909.
-
-This was a mistake of mine, all other renamed modules were already included. This one was the only one missing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110403
-base-commit: 2ab13ca162762e8728c3f9bdac92cd9c933ed41f
+ nixos/modules/services/x11/hardware/libinput.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
+index 631fb8247689..9b0757153cc2 100644
+--- a/nixos/modules/services/x11/hardware/libinput.nix
++++ b/nixos/modules/services/x11/hardware/libinput.nix
+@@ -226,6 +226,7 @@ in {
+       "horizontalScrolling"
+       "sendEventsMode"
+       "tapping"
++      "tappingDragLock"
+       "disableWhileTyping"
+       "additionalOptions"
+     ]);
