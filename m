@@ -1,35 +1,17 @@
-From: "Aurelio Jargas" <verde@aurelio.net>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txt2tags: fix broken download URL
-Date: Thu, 21 Jan 2021 22:05:44 +0000
-Message-ID: <110396.patch.b6cf897d271a@nixpkgs.nixlore.dev>
-In-Reply-To: <110396@nixpkgs.nixlore.dev>
-References: <110396@nixpkgs.nixlore.dev>
+Subject: Re: mednaffe unable to find mednafen
+Date: Thu, 21 Jan 2021 22:07:36 +0000
+Message-ID: <110072.c764972195@nixpkgs.nixlore.dev>
+In-Reply-To: <110072@nixpkgs.nixlore.dev>
+References: <110072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110396/commits/b6cf897d271a73ad3cc7184f4abcbe606ec49e46
-X-GitHub-Login: aureliojargas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110072#issuecomment-764972195
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Google Code is not accessible for some time now.
-The txt2tags project has moved to GitHub.
----
- pkgs/tools/text/txt2tags/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I encountered a similar problem when [packaging sdlpop](#109146). My solution there was to write a short wrapper script which adjusts a certain symlink, ensuring that it always points to the correct store path. This workaround is not really in the spirit of Nix, but I considered this to be the best simple solution.
 
-diff --git a/pkgs/tools/text/txt2tags/default.nix b/pkgs/tools/text/txt2tags/default.nix
-index f70ad1710e29..cd8822c306ab 100644
---- a/pkgs/tools/text/txt2tags/default.nix
-+++ b/pkgs/tools/text/txt2tags/default.nix
-@@ -21,8 +21,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   src = fetchurl {
--    url = "http://txt2tags.googlecode.com/files/${pname}-${version}.tgz";
--    sha256 = "0p5hql559pk8v5dlzgm75yrcxwvz4z30f1q590yzng0ghvbnf530";
-+    url = "https://github.com/txt2tags/old/raw/master/${pname}-${version}.tgz";
-+    sha256 = "601467d7860f3cfb3d48050707c6277ff3ceb22fa7be4f5bd968de540ac5b05c";
-   };
- 
-   meta = {
+With mednaffe, a wrapper could parse .config/mednaffe.conf and at least warn if the path there is out of date, but ideally fail (in case the old binary is still around, we wouldn't want to accidentally use it (for instance if it had known vulnerabilities)).
