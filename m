@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmd: 6.29.0 -> 6.30.0
-Date: Wed, 20 Jan 2021 23:59:48 +0000
-Message-ID: <110243.patch.7fab24075b3f@nixpkgs.nixlore.dev>
-In-Reply-To: <110243@nixpkgs.nixlore.dev>
-References: <110243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libexosip: 4.1.0 -> 5.2.0
+Date: Thu, 21 Jan 2021 00:02:11 +0000
+Message-ID: <110231.rc561404124@nixpkgs.nixlore.dev>
+In-Reply-To: <110231.patch.fdafac8b00c8@nixpkgs.nixlore.dev>
+References: <110231@nixpkgs.nixlore.dev> <110231.patch.fdafac8b00c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110243/commits/7fab24075b3fc0fad5f1092f74abe3badf645c62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110231#discussion_r561404124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/pmd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/exosip/default.nix b/pkgs/development/libraries/exosip/default.nix
+> @@ -2,23 +2,16 @@
+> [...]
+> +    sha256 = "09bj7cm6mk8yr68y5a09a625x10ql6an3zi4pj6y1jbkhpgqibp3";
+>    };
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [ libosip openssl ];
+>  
+> -  patches = [
+> -    (fetchpatch {
 
-diff --git a/pkgs/development/tools/analysis/pmd/default.nix b/pkgs/development/tools/analysis/pmd/default.nix
-index 497a244f68b4..0028c2337250 100644
---- a/pkgs/development/tools/analysis/pmd/default.nix
-+++ b/pkgs/development/tools/analysis/pmd/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pmd";
--  version = "6.29.0";
-+  version = "6.30.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/pmd/pmd-bin-${version}.zip";
--    sha256 = "08iibpf9jhkk7ihsmlm85wpjwy1bvznbvggvqyw6109f9gzlrvvq";
-+    sha256 = "sha256-LgQmoUdsG5sAyHs9YyiaOFonMFaVtHKdp/KvSAWSy8w=";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper ];
+Please remove fetchpatch from inputs.
