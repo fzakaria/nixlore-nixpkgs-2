@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-wink: init at 1.10.5
-Date: Thu, 21 Jan 2021 18:49:35 +0000
-Message-ID: <110368.merged.1611254975@nixpkgs.nixlore.dev>
-In-Reply-To: <110368@nixpkgs.nixlore.dev>
-References: <110368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convco: init at 0.3.2
+Date: Thu, 21 Jan 2021 18:54:58 +0000
+Message-ID: <110375.c764863558@nixpkgs.nixlore.dev>
+In-Reply-To: <110375@nixpkgs.nixlore.dev>
+References: <110375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110368
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110375#issuecomment-764863558
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39b25bbbb58966643c1d2ba1d05e51cba1f58084.
+@SuperSandro2000 Gosh, thanks for the fast review. :) I've resolved those issues and will be mindful of them in the future!
