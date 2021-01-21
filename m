@@ -1,29 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.adafruit-platformdetect: init at 2.27.1
-Date: Thu, 21 Jan 2021 18:48:35 +0000
-Message-ID: <110378.patch.d2f86643e329@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.adafruit-pureio: init at 1.1.8
+Date: Thu, 21 Jan 2021 18:48:36 +0000
+Message-ID: <110378.patch.a2f253dec0b9@nixpkgs.nixlore.dev>
 In-Reply-To: <110378@nixpkgs.nixlore.dev>
 References: <110378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110378/commits/d2f86643e329af58ed03957159dcb35815b74d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110378/commits/a2f253dec0b924d20dfe18c58f9d2b7482e386fc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../adafruit-platformdetect/default.nix       | 28 +++++++++++++++++++
+ .../adafruit-pureio/default.nix               | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/adafruit-platformdetect/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/adafruit-pureio/default.nix
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
+diff --git a/pkgs/development/python-modules/adafruit-pureio/default.nix b/pkgs/development/python-modules/adafruit-pureio/default.nix
 new file mode 100644
-index 000000000000..f03d3fd64e7b
+index 000000000000..36bafb0f7a07
 --- /dev/null
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/adafruit-pureio/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
@@ -31,36 +31,37 @@ index 000000000000..f03d3fd64e7b
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Adafruit-PlatformDetect";
-+  version = "2.27.1";
++  pname = "Adafruit-PureIO";
++  version = "1.1.8";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0rnmy74rjjcyni5sr8h1djffpj7wngn2wqckl5vknp2smaihp34l";
++    pname = "Adafruit_PureIO";
++    inherit version;
++    sha256 = "1mfa6sfz7qwgajz3lqw0s69ivvwbwvblwkjzbrwdrxjbma4jaw66";
 +  };
 +
 +  nativeBuildInputs = [ setuptools-scm ];
 +
-+  # Project has not published tests yet
++  # Physical SMBus is not present
 +  doCheck = false;
-+  pythonImportsCheck = [ "adafruit_platformdetect" ];
++  pythonImportsCheck = [ "Adafruit_PureIO" ];
 +
 +  meta = with lib; {
-+    description = "Platform detection for use by Adafruit libraries";
-+    homepage = "https://github.com/adafruit/Adafruit_Python_PlatformDetect";
++    description = "Python interface to Linux IO including I2C and SPI";
++    homepage = "https://github.com/adafruit/Adafruit_Python_PureIO";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e69d1080ac33..f909ed34b9e1 100644
+index f909ed34b9e1..15f83f3ea05f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -162,6 +162,8 @@ in {
+@@ -164,6 +164,8 @@ in {
  
-   actdiag = callPackage ../development/python-modules/actdiag { };
+   adafruit-platformdetect = callPackage ../development/python-modules/adafruit-platformdetect { };
  
-+  adafruit-platformdetect = callPackage ../development/python-modules/adafruit-platformdetect { };
++  adafruit-pureio = callPackage ../development/python-modules/adafruit-pureio { };
 +
    adal = callPackage ../development/python-modules/adal { };
  
