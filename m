@@ -1,33 +1,43 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh: 1.4.0 -> 1.5.0
-Date: Thu, 21 Jan 2021 19:49:06 +0000
-Message-ID: <110387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh: 1.4.0 -> 1.5.0
+Date: Thu, 21 Jan 2021 19:49:07 +0000
+Message-ID: <110387.patch.942c8ca8d841@nixpkgs.nixlore.dev>
+In-Reply-To: <110387@nixpkgs.nixlore.dev>
+References: <110387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110387/commits/942c8ca8d841e29ba820eaec2703bf72b6eb768a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/cli/cli/releases/tag/v1.5.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110387
-base-commit: 7ed3d2df76cd1f637c6163858ac0e1db9cdf7b00
+ .../version-management/git-and-tools/gh/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 7ba8a652d806..38413f990a01 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "gh";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "08gxx9dwk24r1c5jkc9mqzcicxqmrdw0bi94nr517hk5cqsav2sl";
++    sha256 = "1f23b8bn867b4zihz8m91xmkclcw1jnqkwi06klhm5576akahigq";
+   };
+ 
+-  vendorSha256 = "1ih7z883pffb6hnx51h8823d95b52d6dy1gk6ln7j25fqhcfvsy8";
++  vendorSha256 = "00adc0xjrkjrjh0gxk55vhpgxb5x0j5ialzrdvhlrvhpnb44qrcq";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
