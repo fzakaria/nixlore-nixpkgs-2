@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: use meta.broken instead of throw when incompatible with kernel
-Date: Thu, 21 Jan 2021 18:34:44 +0000
-Message-ID: <109029.rc562108974@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jan 2021 19:42:22 +0000
+Message-ID: <109029.rc562150249@nixpkgs.nixlore.dev>
 In-Reply-To: <109029.rc561966077@nixpkgs.nixlore.dev>
 References: <109029@nixpkgs.nixlore.dev> <109029.rc561966077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109029#discussion_r562108974
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109029#discussion_r562150249
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +        broken = if
 > +          buildKernel && (incompatibleKernelVersion != null) && versionAtLeast kernel.version incompatibleKernelVersion
 
-Although hold on, have we foreward-ported kernelAtLeast yet? You created that in staging IIRC.
+I should be there, I needed it to properly mark failing module builds
