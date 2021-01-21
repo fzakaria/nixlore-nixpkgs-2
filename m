@@ -1,35 +1,35 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl: remove obsolete parallel building patch
-Date: Thu, 21 Jan 2021 09:30:04 +0000
-Message-ID: <110298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl: remove obsolete parallel building patch
+Date: Thu, 21 Jan 2021 09:30:05 +0000
+Message-ID: <110298.patch.f315259280b7@nixpkgs.nixlore.dev>
+In-Reply-To: <110298@nixpkgs.nixlore.dev>
+References: <110298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110298/commits/f315259280b7e6df1a9c601f3158ab782a3bd064
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove: https://rt.perl.org/Public/Ticket/Attachment/1502646/807252/0001-Fix-missing-build-dependency-for-pods.patch
-
-This patch was only applied for perl versions 5.29.6 and below, the minimum version in nixpkgs is currently 5.30.3, so we remove this patch.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110298
-base-commit: f217c0ea7c148ddc0103347051555c7c252dcafb
+ pkgs/development/interpreters/perl/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 6b7d1d4d99cc..c39af361eaf1 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -39,12 +39,6 @@ let
+         (if (versionOlder version "5.31.1") then ./no-sys-dirs-5.29.patch
+          else ./no-sys-dirs-5.31.patch)
+       ]
+-      ++ optional (versionOlder version "5.29.6")
+-        # Fix parallel building: https://rt.perl.org/Public/Bug/Display.html?id=132360
+-        (fetchurl {
+-          url = "https://rt.perl.org/Public/Ticket/Attachment/1502646/807252/0001-Fix-missing-build-dependency-for-pods.patch";
+-          sha256 = "1bb4mldfp8kq1scv480wm64n2jdsqa3ar46cjp1mjpby8h5dr2r0";
+-        })
+       ++ optional stdenv.isSunOS ./ld-shared.patch
+       ++ optionals stdenv.isDarwin [ ./cpp-precomp.patch ./sw_vers.patch ]
+       ++ optional crossCompiling ./MakeMaker-cross.patch;
