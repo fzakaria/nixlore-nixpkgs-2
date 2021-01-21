@@ -1,27 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.avion: init at 0.10
-Date: Thu, 21 Jan 2021 22:32:55 +0000
-Message-ID: <110399.c764984196@nixpkgs.nixlore.dev>
-In-Reply-To: <110399@nixpkgs.nixlore.dev>
-References: <110399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awesomeversion: 20.12.5 -> 21.1.3
+Date: Thu, 21 Jan 2021 22:43:23 +0000
+Message-ID: <110400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110399#issuecomment-764984196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110400
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 21.1.3
 
-  9 packages built:
+Change log: https://github.com/ludeeus/awesomeversion/releases
 
-- python37Packages.avion
-- python37Packages.bluepy-devices
-- python37Packages.csrmesh
-- python38Packages.avion
-- python38Packages.bluepy-devices
-- python38Packages.csrmesh
-- python39Packages.avion
-- python39Packages.bluepy-devices
-- python39Packages.csrmesh
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110400
+base-commit: 2ab13ca162762e8728c3f9bdac92cd9c933ed41f
