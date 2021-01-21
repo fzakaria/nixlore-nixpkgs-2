@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 13.7.0 -> 13.8.0
-Date: Thu, 21 Jan 2021 10:07:03 +0000
-Message-ID: <110280.merged.1611223623@nixpkgs.nixlore.dev>
-In-Reply-To: <110280@nixpkgs.nixlore.dev>
-References: <110280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove orphaned packages
+Date: Thu, 21 Jan 2021 10:09:24 +0000
+Message-ID: <110179.c764526461@nixpkgs.nixlore.dev>
+In-Reply-To: <110179@nixpkgs.nixlore.dev>
+References: <110179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110280
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110179#issuecomment-764526461
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c7ffbccf063b8d872372807bc7e0369f3ece0d3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/new-nixpkgs-maintainer-wanted-for-trilium-server-gandi-cli-matrix-appservice-slack-and-spacegund/11095/1
