@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.vsure: init at 1.6.1
-Date: Thu, 21 Jan 2021 16:43:15 +0000
-Message-ID: <110363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.vsure: init at 1.6.1
+Date: Thu, 21 Jan 2021 16:43:16 +0000
+Message-ID: <110363.patch.5cca230726f7@nixpkgs.nixlore.dev>
+In-Reply-To: <110363@nixpkgs.nixlore.dev>
+References: <110363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110363/commits/5cca230726f7d334aed23252a1f9517e0190a7e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for working with verisure devices
-
-https://github.com/persandstrom/python-verisure
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110363
-base-commit: 8391b54b2f09cc2787d904c7a3d3187baa635f67
+ .../python-modules/vsure/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vsure/default.nix
+
+diff --git a/pkgs/development/python-modules/vsure/default.nix b/pkgs/development/python-modules/vsure/default.nix
+new file mode 100644
+index 000000000000..578578a21b17
+--- /dev/null
++++ b/pkgs/development/python-modules/vsure/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "vsure";
++  version = "1.6.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1lsr0wl1dwbzpn68ww348yk6v42bw89nrghz5gjsimrr428zw6qn";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "verisure" ];
++
++  meta = with lib; {
++    description = "Python library for working with verisure devices";
++    homepage = "https://github.com/persandstrom/python-verisure";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f2d5c92bf24..4ce4668c71d3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8042,6 +8042,8 @@ in {
+ 
+   vsts-cd-manager = callPackage ../development/python-modules/vsts-cd-manager { };
+ 
++  vsure = callPackage ../development/python-modules/vsure { };
++
+   vtk = self.vtk_7;
+   vtk_7 = toPythonModule (pkgs.vtk_7.override {
+     pythonInterpreter = python;
