@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2021.1.4 -> 2021.1.5
-Date: Thu, 21 Jan 2021 13:37:37 +0000
-Message-ID: <110337.patch.ffb65fef9097@nixpkgs.nixlore.dev>
-In-Reply-To: <110337@nixpkgs.nixlore.dev>
-References: <110337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remctl: init at 3.17
+Date: Thu, 21 Jan 2021 13:37:54 +0000
+Message-ID: <110336.rc561885713@nixpkgs.nixlore.dev>
+In-Reply-To: <110336.r573332551@nixpkgs.nixlore.dev>
+References: <110336@nixpkgs.nixlore.dev> <110336.r573332551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110337/commits/ffb65fef909794fb2954327c1474eb87f00a8145
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110336#discussion_r561885713
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cloudflared/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/remctl/default.nix b/pkgs/tools/networking/remctl/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  postPatch = ''
+> +    # Fix references to /usr/bin/perl in tests.
+> +    patchShebangs tests
+> +    # Disable acl/localgroup test that does not work in sandbox.
+> +    sed -i '/server\/acl\/localgroup/d' tests/TESTS
+> +  '';
+> +
+> +  nativeBuildInputs = [ autoreconfHook perl pkgconfig ];
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index 2f0b53f248d6..c82b297f9d69 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2021.1.4";
-+  version = "2021.1.5";
- 
-   src = fetchFromGitHub {
-     owner  = "cloudflare";
-     repo   = "cloudflared";
-     rev    = version;
--    sha256 = "sha256-k10Cex2dEFF2l3qq/pK1UcfMBE4jScLD/oieQ/di0gY=";
-+    sha256 = "sha256-nknRQdlYVfqCi9SMVTak615Yn/9N99+zHITDKL5nZ00=";
-   };
- 
-   vendorSha256 = null;
+```suggestion
+  nativeBuildInputs = [ autoreconfHook perl pkg-config ];
+```
+pkgconfig is deprecated and ofborg should error about this.
