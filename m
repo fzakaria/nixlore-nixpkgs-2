@@ -1,15 +1,22 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: 5.1.2 -> 5.3.2
-Date: Thu, 21 Jan 2021 16:47:39 +0000
-Message-ID: <110347.c764783912@nixpkgs.nixlore.dev>
-In-Reply-To: <110347@nixpkgs.nixlore.dev>
-References: <110347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reaper: 6.19 -> 6.20
+Date: Thu, 21 Jan 2021 16:50:30 +0000
+Message-ID: <110344.c764785876@nixpkgs.nixlore.dev>
+In-Reply-To: <110344@nixpkgs.nixlore.dev>
+References: <110344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110347#issuecomment-764783912
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110344#issuecomment-764785876
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ymatsiuk I just found out that this was packaged through this PR. You're my hero now. I've needed this at work for months but it's so many people that have issues with it that I've just said that it "doesn't work for me". I'll test this on our company "vpn" tomorrow :)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- reaper
