@@ -1,27 +1,22 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Thu, 21 Jan 2021 22:43:01 +0000
-Message-ID: <109561.rc562245742@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.rc562222785@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.rc562222785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsyncd: build on darwin
+Date: Thu, 21 Jan 2021 22:49:20 +0000
+Message-ID: <109981.c764991297@nixpkgs.nixlore.dev>
+In-Reply-To: <109981@nixpkgs.nixlore.dev>
+References: <109981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r562245742
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109981#issuecomment-764991297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,179 @@
-> [...]
-> +        Configuration for dendrite, see:
-> +        <link xlink:href="https://github.com/matrix-org/dendrite"/>
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = lib.mkMerge [
-> +    (lib.mkIf cfg.enable {
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-This is so much cleaner! Thanks :)
+Result of `nixpkgs-review pr 109981` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- lsyncd
