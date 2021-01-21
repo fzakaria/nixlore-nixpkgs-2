@@ -1,27 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
-Date: Wed, 20 Jan 2021 20:59:14 +0000
-Message-ID: <109035.rc561299574@nixpkgs.nixlore.dev>
-In-Reply-To: <109035.rc561253090@nixpkgs.nixlore.dev>
-References: <109035@nixpkgs.nixlore.dev> <109035.rc561253090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: use meta.broken instead of throw when incompatible with kernel
+Date: Thu, 21 Jan 2021 14:00:15 +0000
+Message-ID: <109029.c764661644@nixpkgs.nixlore.dev>
+In-Reply-To: <109029@nixpkgs.nixlore.dev>
+References: <109029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#discussion_r561299574
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109029#issuecomment-764661644
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -6,17 +6,19 @@ let
-> [...]
-> +    extensions = { enabled, all }:
-> +      (with all;
-> +        enabled
-> +        ++ [ imagick ] # Always enabled
-> +        # Optionally enabled depending on caching settings
-> +        ++ optional cfg.caching.apcu apcu
-> +        ++ optional cfg.caching.redis redis
-> +        ++ optional cfg.caching.memached memcached
+Whoops, accidentally tried to merge staging into master; sorry for the ping.
 
-Thanks for catching! Fixed. And this time, I ran the test before pushing.
+Merge conflict fixed.
