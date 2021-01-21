@@ -1,34 +1,36 @@
-From: "Rosuavio" <Rosuavio@users.noreply.github.com>
+From: "Rosario Pulella" <RosarioPulella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brave: 1.18.78 -> 1.19.86
-Date: Thu, 21 Jan 2021 05:47:51 +0000
-Message-ID: <110277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: 1.18.78 -> 1.19.86
+Date: Thu, 21 Jan 2021 05:47:52 +0000
+Message-ID: <110277.patch.dd0e62a99ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <110277@nixpkgs.nixlore.dev>
+References: <110277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110277/commits/dd0e62a99ce2560b012b93a7bc5a3fc2a2d82be1
 X-GitHub-Login: Rosuavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to new version of brave that has some IPFS support
-https://brave.com/ipfs-support/
-
-###### Things done
-Update to new brave version and hash.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110277
-base-commit: b68a3e7906502331df85ff20f49ef072c1a3bc7d
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index a286915e8786..1814420ca5b5 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -88,11 +88,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.18.78";
++  version = "1.19.86";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "3M5W3BWGHtP+kfZZsH1nVzyGAsub4gjXyBwO8kR/Qvs=";
++    sha256 = "1ms75dbq6wdqq8x5wmz7i2rya04n29nr93blmn7k4k4q3dz32yby";
+   };
+ 
+   dontConfigure = true;
