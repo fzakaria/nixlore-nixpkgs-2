@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.25.2 -> 0.26.0
-Date: Thu, 21 Jan 2021 11:58:49 +0000
-Message-ID: <110315.merged.1611230329@nixpkgs.nixlore.dev>
-In-Reply-To: <110315@nixpkgs.nixlore.dev>
-References: <110315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compsize: 1.3 -> 1.4
+Date: Thu, 21 Jan 2021 11:59:22 +0000
+Message-ID: <110316.merged.1611230362@nixpkgs.nixlore.dev>
+In-Reply-To: <110316@nixpkgs.nixlore.dev>
+References: <110316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110316
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f1a1cf2b5431722e2e86b0cb852758f25455f39.
+Merged into master as 9bc6d1f5bf379a49a69e1c07f1063034fb082929.
