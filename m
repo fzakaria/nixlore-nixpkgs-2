@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abseil-cpp: 20200225.2 -> 20200923.3
-Date: Thu, 21 Jan 2021 12:02:03 +0000
-Message-ID: <110323.patch.4043bb963645@nixpkgs.nixlore.dev>
-In-Reply-To: <110323@nixpkgs.nixlore.dev>
-References: <110323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvmaf: 2.1.0 -> 2.1.1
+Date: Thu, 21 Jan 2021 12:03:12 +0000
+Message-ID: <110324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110323/commits/4043bb9636451cb9de386ba816ee85595c287c0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110324
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/abseil-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
-index 45e73410d28e..404fed5cf10f 100644
---- a/pkgs/development/libraries/abseil-cpp/default.nix
-+++ b/pkgs/development/libraries/abseil-cpp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abseil-cpp";
--  version = "20200225.2";
-+  version = "20200923.3";
- 
-   src = fetchFromGitHub {
-     owner = "abseil";
-     repo = "abseil-cpp";
-     rev = version;
--    sha256 = "0dwxg54pv6ihphbia0iw65r64whd7v8nm4wwhcz219642cgpv54y";
-+    sha256 = "sha256-dEJhRtTXcqUufUQCcQMi6CJBkB29S7lYdCEAFyqUjdw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Motivation for this change
+
+https://github.com/Netflix/vmaf/releases/tag/v2.1.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110324
+base-commit: 8c2215be682e734aedb87ba36a6be06c3179b868
