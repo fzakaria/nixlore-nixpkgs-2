@@ -1,49 +1,57 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.9.1 -> 1.9.2
-Date: Thu, 21 Jan 2021 14:03:14 +0000
-Message-ID: <110341.patch.28106f0d5884@nixpkgs.nixlore.dev>
-In-Reply-To: <110341@nixpkgs.nixlore.dev>
-References: <110341@nixpkgs.nixlore.dev>
+Subject: jetbrains IDE plugin codestream does not load properly
+Date: Thu, 21 Jan 2021 14:03:19 +0000
+Message-ID: <110342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110341/commits/28106f0d58845ebaf9fc021169886565b4a1a945
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110342
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/consul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+[codestream plugin](https://plugins.jetbrains.com/plugin/12206-codestream-github-gitlab-bitbucket-prs-and-code-review)  [(repo)](https://github.com/TeamCodeStream/codestream/tree/master/jb) does not load in eg Rider 2020.3
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index f319c5f3db19..4c0ce8d511e8 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.9.1";
-+  version = "1.9.2";
-   rev = "v${version}";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     inherit rev;
--    sha256 = "06nw27crcrmz9p0hdc6g8ycq8p0kpbgf1g3i879f6h4jp4ca6zi3";
-+    sha256 = "sha256-e4pE30MvJ/9wrYA1oolBF+5C1IHTm+4xhDb88Il9E7o=";
-   };
- 
-   passthru.tests.consul = nixosTests.consul;
-@@ -26,7 +26,7 @@ buildGoModule rec {
-   # has a split module structure in one repo
-   subPackages = ["." "connect/certgen"];
- 
--  vendorSha256 = "01fwbgdr4kxq4li83xxadl33ry1lkb3zhmcf2yrimfk042zabpck";
-+  vendorSha256 = "sha256-bTwm6F1Y0LFTfUJ5zIsmGcNztwC2aTJIDd+bDPqnzcA=";
- 
-   doCheck = false;
- 
+Plugins can be installed from disk, so I will look into packaging a fixed version.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install `jetbrains.rider`
+2. Add codestream plugin
+3. restart IDE
+4. Observe crash report in error log (bottom right icon)
+
+**Additional context**
+Core issue looks similar to #66083
+Plugin brings precompiled binaries and fails running them:
+```
+com.teamdev.jxbrowser.internal.ChromiumExtractorException: Failed to extract Chromium binaries into /tmp/JxBrowser/7.7.1
+...
+Caused by: java.io.IOException: Cannot run program "/tmp/JxBrowser/7.7.1/7zr-linux64": error=2, No such file or directory
+...
+```
+**Notify maintainers**
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.16, NixOS, 21.03.20210117.9231920 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - channels(bara): `"nixos-21.03pre263901.68398d2dd50, nixos-19.09-19.09.2522.75f4ba05c63, nixpkgs-21.03pre263901.68398d2dd50"`
+ - channels(root): `"nixos-20.09pre239318.c59ea8b8a0e, nixos-unstable"`
+ - nixpkgs: `/home/bara/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- jetbrains.rider
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/110342
