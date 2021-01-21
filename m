@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klog: init at 1.3.2
-Date: Tue, 19 Jan 2021 23:01:07 +0000
-Message-ID: <102669.c763197854@nixpkgs.nixlore.dev>
-In-Reply-To: <102669@nixpkgs.nixlore.dev>
-References: <102669@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: mediawiki-1.35.0: 1 advisory [4.3]
+Date: Thu, 21 Jan 2021 19:47:16 +0000
+Message-ID: <102805.c764893869@nixpkgs.nixlore.dev>
+In-Reply-To: <102805@nixpkgs.nixlore.dev>
+References: <102805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102669#issuecomment-763197854
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102805#issuecomment-764893869
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+A newer version is present on unstable.
