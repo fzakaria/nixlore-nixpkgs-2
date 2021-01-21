@@ -1,16 +1,24 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calls: 0.1.5 -> 0.2.0 with init of callaudiod and feedbackd
-Date: Thu, 21 Jan 2021 17:56:40 +0000
-Message-ID: <107681.c764829769@nixpkgs.nixlore.dev>
-In-Reply-To: <107681@nixpkgs.nixlore.dev>
-References: <107681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: init diet, irmin-chunk, mirage-block-combinators, mirage-block-ramdisk, mirage-block-unix, wodan
+Date: Thu, 21 Jan 2021 19:55:37 +0000
+Message-ID: <107667.rc562157818@nixpkgs.nixlore.dev>
+In-Reply-To: <107667.rc559962102@nixpkgs.nixlore.dev>
+References: <107667@nixpkgs.nixlore.dev> <107667.rc559962102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107681#issuecomment-764829769
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107667#discussion_r562157818
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated calls to 0.2.0 and fixed name and version for feedbackd to match the naming rules. Callaudiod cannot be updated, because calls depends on 0.0.4 this should change in the next calls version.
-edit: Also fixed the merge conflict and removed the label
+> diff --git a/pkgs/development/ocaml-modules/mirage-block-unix/default.nix b/pkgs/development/ocaml-modules/mirage-block-unix/default.nix
+> @@ -15,7 +15,8 @@ buildDunePackage rec {
+>  
+>    minimumOCamlVersion = "4.06";
+>  
+> -  propagatedBuildInputs = [ cstruct-lwt logs mirage-block rresult uri ];
+> +  propagatedBuildInputs =
+> +    [ cstruct-lwt io-page-unix logs mirage-block rresult uri ];
+
+Does this mean that there is a mistake in the page you’ve linked?
