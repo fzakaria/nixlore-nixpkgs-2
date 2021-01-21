@@ -1,15 +1,16 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] aws-sdk-cpp: 1.7.90 -> 1.8.113
-Date: Thu, 21 Jan 2021 10:49:08 +0000
-Message-ID: <107623.c764549111@nixpkgs.nixlore.dev>
-In-Reply-To: <107623@nixpkgs.nixlore.dev>
-References: <107623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calls: 0.1.5 -> 0.2.0 with init of callaudiod and feedbackd
+Date: Thu, 21 Jan 2021 17:56:40 +0000
+Message-ID: <107681.c764829769@nixpkgs.nixlore.dev>
+In-Reply-To: <107681@nixpkgs.nixlore.dev>
+References: <107681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107623#issuecomment-764549111
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107681#issuecomment-764829769
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#110307 should fix it.
+Updated calls to 0.2.0 and fixed name and version for feedbackd to match the naming rules. Callaudiod cannot be updated, because calls depends on 0.0.4 this should change in the next calls version.
+edit: Also fixed the merge conflict and removed the label
