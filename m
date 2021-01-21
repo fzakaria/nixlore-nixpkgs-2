@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "HectorAE" <HectorAE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.google-cloud-secret-manager: 2.1.0 -> 2.2.0
-Date: Thu, 21 Jan 2021 11:00:31 +0000
-Message-ID: <110311.patch.fd90281d5f00@nixpkgs.nixlore.dev>
-In-Reply-To: <110311@nixpkgs.nixlore.dev>
-References: <110311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-cpp: add pkgconfig data
+Date: Thu, 21 Jan 2021 11:02:21 +0000
+Message-ID: <110312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110311/commits/fd90281d5f00b0638b41dc3023781df25fb46d56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110312
+X-GitHub-Login: HectorAE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-secret-manager/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This may help developers easily integrate prometheus-cpp into their applications.
 
-diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-index bb18b72caad6..a143a418c222 100644
---- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-secret-manager";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0c2w8ny3n84faq1mq86f16lzqgqbk1977q2f5qxn5a5ccj8v821g";
-+    sha256 = "97a46d2318f00c1c6ae1a4ab587e338677c5cc1651d7c6304982d74fa364dd9d";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110312
+base-commit: f5de4608de5f7aaa5eb57ce22fa5383203234632
