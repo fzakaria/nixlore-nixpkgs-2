@@ -1,66 +1,24 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.16.10 -> 9.16.11
-Date: Thu, 21 Jan 2021 18:46:14 +0000
-Message-ID: <110369.c764858607@nixpkgs.nixlore.dev>
-In-Reply-To: <110369@nixpkgs.nixlore.dev>
-References: <110369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plugwise: init at 0.8.5
+Date: Thu, 21 Jan 2021 18:47:32 +0000
+Message-ID: <110370.c764859328@nixpkgs.nixlore.dev>
+In-Reply-To: <110370@nixpkgs.nixlore.dev>
+References: <110370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110369#issuecomment-764858607
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110370#issuecomment-764859328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  2 packages blacklisted:
+Result of `nixpkgs-review pr 110370` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
+  3 packages failed to build and are new build failures:
 
-  1 package failed to build:
-
-- dwm-status
-
-  25 packages built:
-
-- acme-sh
-- autofs5
-- bashSnippets
-- bind
-- blueberry
-- check-wmiplus
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cjs
-- cinnamon.nemo
-- cinnamon.warpinator
-- cinnamon.xapps
-- dnsutils
-- host
-- inxi
-- monitoring-plugins
-- nmapsi4
-- python37Packages.xapp
-- python38Packages.xapp
-- python39Packages.xapp
-- sssd
-- testssl
-- twa
-```
-builder for '/nix/store/zc0rynajvqkqpnyrkg3pnzy2987m7m7n-dwm-status-1.7.1.drv' failed with exit code 101; last 10 log lines:
-      |                                                       ^^^^^^^^^^^^
-  
-  error: aborting due to 147 previous errors
-  
-  For more information about this error, try `rustc --explain E0277`.
-  error: could not compile `uom`
-  
-  To learn more, run the command again with --verbose.
-  warning: build failed, waiting for other jobs to finish...
-  error: build failed
-```
-dwm-status was already broken on master, so this update doesn't change anything
+- python37Packages.plugwise: log https://termbin.com/k9u3 <https://termbin.com/k9u3>
+- python38Packages.plugwise: log https://termbin.com/pb8k <https://termbin.com/pb8k>
+- python39Packages.plugwise: log https://termbin.com/87hf <https://termbin.com/87hf>
