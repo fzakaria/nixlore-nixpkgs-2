@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 5.10.4 -> 5.10.9
-Date: Thu, 21 Jan 2021 17:44:49 +0000
-Message-ID: <109261.merged.1611251089@nixpkgs.nixlore.dev>
-In-Reply-To: <109261@nixpkgs.nixlore.dev>
-References: <109261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2020-11-30 -> nightly-2021-01-12
+Date: Thu, 21 Jan 2021 18:37:27 +0000
+Message-ID: <109271.c764853635@nixpkgs.nixlore.dev>
+In-Reply-To: <109271@nixpkgs.nixlore.dev>
+References: <109271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109261
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109271#issuecomment-764853635
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 53029f20705a598cd3426b2b11ac50ffed37e075.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/446
