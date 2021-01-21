@@ -1,40 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Extensions.maxminddb: 1.8.0 -> 1.9.0
-Date: Thu, 21 Jan 2021 00:47:39 +0000
-Message-ID: <110250.patch.f8c86948bede@nixpkgs.nixlore.dev>
-In-Reply-To: <110250@nixpkgs.nixlore.dev>
-References: <110250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clang, cc-wrapper: Move `--gcc-toolchain` logic into CC wrapper
+Date: Thu, 21 Jan 2021 00:48:03 +0000
+Message-ID: <110251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110250/commits/f8c86948bede080c20326b4f7574318744256ca9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110251
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/maxminddb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/php-packages/maxminddb/default.nix b/pkgs/development/php-packages/maxminddb/default.nix
-index 9244bcbc1096..2533a6ef06db 100644
---- a/pkgs/development/php-packages/maxminddb/default.nix
-+++ b/pkgs/development/php-packages/maxminddb/default.nix
-@@ -1,7 +1,7 @@
- { buildPecl, lib, pkgs }:
- let
-   pname = "maxminddb";
--  version = "1.8.0";
-+  version = "1.9.0";
- in
- buildPecl {
-   inherit pname version;
-@@ -10,7 +10,7 @@ buildPecl {
-     owner = "maxmind";
-     repo = "MaxMind-DB-Reader-php";
-     rev = "v${version}";
--    sha256 = "0cpd8d1xnkxsrf28z25xzgkkf3wc13ia99v8f7hbl7csvnggs7nn";
-+    sha256 = "sha256-sNG2FhnxzbHA4Lmzj97al1WFwSU70Mr1R2i5ygF1L6Y=";
-   };
- 
-   buildInputs = [ pkgs.libmaxminddb ];
+Take 2, after #94582 had to be reverted.
+
+This reverts commit ac03cfa3c57027e82073ea7db71248d4ab78af66.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110251
+base-commit: a7a61998e9a5da33c7540486cc0616271f5e5f73
