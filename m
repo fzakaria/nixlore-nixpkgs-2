@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 3.0.0 -> 4.2.0
-Date: Thu, 21 Jan 2021 07:18:42 +0000
-Message-ID: <110227.c764436982@nixpkgs.nixlore.dev>
-In-Reply-To: <110227@nixpkgs.nixlore.dev>
-References: <110227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 20.20.0 -> 20.21.0
+Date: Thu, 21 Jan 2021 07:19:55 +0000
+Message-ID: <110086.r573039700@nixpkgs.nixlore.dev>
+In-Reply-To: <110086@nixpkgs.nixlore.dev>
+References: <110086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110227#issuecomment-764436982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110086#pullrequestreview-573039700
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Looks good.
 
-- gdu
+Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
