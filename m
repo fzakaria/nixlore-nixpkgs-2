@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-wink: init at 1.10.5
-Date: Thu, 21 Jan 2021 17:17:45 +0000
-Message-ID: <110368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-wink: init at 1.10.5
+Date: Thu, 21 Jan 2021 17:17:46 +0000
+Message-ID: <110368.patch.4afb4968cd3c@nixpkgs.nixlore.dev>
+In-Reply-To: <110368@nixpkgs.nixlore.dev>
+References: <110368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110368/commits/4afb4968cd3c5ebf46eb776e55781128936f0adb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python implementation of the Wink API.
-
-https://github.com/python-wink/python-wink
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110368
-base-commit: d5d2206b956462102b4f64a0a979bc7717042eac
+ .../python-modules/python-wink/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-wink/default.nix
+
+diff --git a/pkgs/development/python-modules/python-wink/default.nix b/pkgs/development/python-modules/python-wink/default.nix
+new file mode 100644
+index 000000000000..fa0dc670133e
+--- /dev/null
++++ b/pkgs/development/python-modules/python-wink/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "python-wink";
++  version = "1.10.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1r6qabnqxyy3llnj10z60d4w9pg2zabysl3l7znpy1adss4ywxl0";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pywink" ];
++
++  meta = with lib; {
++    description = "Python implementation of the Wink API";
++    homepage = "https://github.com/python-wink/python-wink";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f2d5c92bf24..4fe612000f74 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6349,6 +6349,8 @@ in {
+ 
+   python-wifi = callPackage ../development/python-modules/python-wifi { };
+ 
++  python-wink = callPackage ../development/python-modules/python-wink { };
++
+   python-xmp-toolkit = callPackage ../development/python-modules/python-xmp-toolkit { };
+ 
+   pyeverlights = callPackage ../development/python-modules/pyeverlights { };
