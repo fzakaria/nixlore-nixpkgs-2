@@ -1,33 +1,40 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: =?utf-8?q?Albin_Otterh=C3=A4ll?= <dev@a12l.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pijul: 1.0.0-alpha.35 -> 1.0.0-alpha.37
-Date: Thu, 21 Jan 2021 23:31:22 +0000
-Message-ID: <110411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pijul: 1.0.0-alpha.35 -> 1.0.0-alpha.37
+Date: Thu, 21 Jan 2021 23:31:23 +0000
+Message-ID: <110411.patch.62015c03b629@nixpkgs.nixlore.dev>
+In-Reply-To: <110411@nixpkgs.nixlore.dev>
+References: <110411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110411/commits/62015c03b629fc8d20806267eb048665a8e4fe25
 X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Clean up and bugfixes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110411
-base-commit: 2ab13ca162762e8728c3f9bdac92cd9c933ed41f
+ pkgs/applications/version-management/pijul/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index 2e33e4986d63..993db7c2ebdb 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -13,14 +13,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pijul";
+-  version = "1.0.0-alpha.35";
++  version = "1.0.0-alpha.37";
+ 
+   src = fetchCrate {
+     inherit version pname;
+-    sha256 = "02x4v63shlbnyppwm10qv8smbfz6a8kpwr3rcvzwpa0blqx2sq4n";
++    sha256 = "02hdnfpy0hlgwhahrd5ddjmq8r05pyny0r91q3avirli1i7rkvs6";
+   };
+ 
+-  cargoSha256 = "1hmj9470x1ynj5phxsyi0gakzmxbmgb5y51xarrks34f9z7a655v";
++  cargoSha256 = "16v9nqrfdmrmll72yj6a6wl4rv28n838myjyw2n68kjmijakvnk4";
+ 
+   cargoBuildFlags = lib.optional gitImportSupport "--features=git";
+ 
