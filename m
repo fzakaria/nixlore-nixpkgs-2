@@ -1,32 +1,39 @@
-From: "pjjw" <pjjw@users.noreply.github.com>
+From: "Peter Woodman" <peter@shortbus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpython: fix extensions when using a musl toolchain
-Date: Thu, 21 Jan 2021 09:07:55 +0000
-Message-ID: <110293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpython: fix extensions when using a musl toolchain
+Date: Thu, 21 Jan 2021 09:07:56 +0000
+Message-ID: <110293.patch.858eebe1f9bd@nixpkgs.nixlore.dev>
+In-Reply-To: <110293@nixpkgs.nixlore.dev>
+References: <110293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110293/commits/858eebe1f9bdb6c58bbd1b95055d03e97355d49c
 X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-it looks like while attempting to fix cross-compilation in #98915, python extensions under musl-libc were entirely broken due to python's build process not differentiating between musl and gnu abi. this fixes this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110293
-base-commit: 994e221f166885b099ebb84df73f317d25485b96
+ pkgs/development/interpreters/python/cpython/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 2e4e2f1f6db5..347245f8a01b 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -125,9 +125,15 @@ let
+         if parsed.cpu.significantByte.name == "littleEndian" then "arm" else "armeb"
+       else if isx86_32 then "i386"
+       else parsed.cpu.name;
++    pythonAbiName =
++      # python's build doesn't differentiate between musl and glibc in its
++      # abi detection, our wrapper should match.
++      if stdenv.hostPlatform.isMusl then
++        replaceStrings [ "musl" ] [ "gnu" ] parsed.abi.name
++        else parsed.abi.name;
+     multiarch =
+       if isDarwin then "darwin"
+-      else "${multiarchCpu}-${parsed.kernel.name}-${parsed.abi.name}";
++      else "${multiarchCpu}-${parsed.kernel.name}-${pythonAbiName}";
+ 
+     abiFlags = optionalString (isPy36 || isPy37) "m";
+ 
