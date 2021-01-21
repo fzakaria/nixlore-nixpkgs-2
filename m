@@ -1,33 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocoap: init at 0.4b3
-Date: Thu, 21 Jan 2021 22:49:44 +0000
-Message-ID: <109482.c764991518@nixpkgs.nixlore.dev>
-In-Reply-To: <109482@nixpkgs.nixlore.dev>
-References: <109482@nixpkgs.nixlore.dev>
+Subject: Re: TigerVNC: .vncserver-wrapped: couldn't find "xinit" on your PATH.
+Date: Thu, 21 Jan 2021 22:55:40 +0000
+Message-ID: <109500.c764993943@nixpkgs.nixlore.dev>
+In-Reply-To: <109500@nixpkgs.nixlore.dev>
+References: <109500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109482#issuecomment-764991518
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109500#issuecomment-764993943
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+In pkgs/tools/admin/tigervnc/default.nix, we list a couple of required packages in the PATH. At the time of writing, these are `xterm twm xsetroot xauth`. The error you pointed out is quickly fixed by adding `xinit` to this list.
 
-Result of `nixpkgs-review pr 109482` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+However. It appears that the current version of tigervnc expects an `Xsession` file in `/etc/X11`. Hence tigervnc won't work even with this fix. Our tests would have caught this problem -- but unfortunately, I never got around to work on them again, the tests only exist as a pull request (#85214).
 
-1 package marked as broken and skipped:
-
-- python39Packages.aiocoap
-
-  2 packages failed to build and are new build failures:
-
-- python37Packages.aiocoap: log https://termbin.com/ryif <https://termbin.com/ryif>
-- python38Packages.aiocoap: log https://termbin.com/oxtv <https://termbin.com/oxtv>
-
-3 packages built:
-
-- python37Packages.linkheader
-- python38Packages.linkheader
-- python39Packages.linkheader
+I might look into this later, but won't promise anything.
