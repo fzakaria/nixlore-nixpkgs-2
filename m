@@ -1,31 +1,31 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
-Date: Thu, 21 Jan 2021 09:28:44 +0000
-Message-ID: <110270.rc561722842@nixpkgs.nixlore.dev>
-In-Reply-To: <110270.patch.345145db4121@nixpkgs.nixlore.dev>
-References: <110270@nixpkgs.nixlore.dev> <110270.patch.345145db4121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feh: 3.6.1 -> 3.6.2
+Date: Thu, 21 Jan 2021 09:29:35 +0000
+Message-ID: <110297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#discussion_r561722842
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110297
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/cgit.nix b/nixos/modules/services/web-servers/nginx/cgit.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +
-> +        config = mkIf cfg.enable {
-> +
-> +          locations."${cfg.location}" = {
-> +            root = "${pkgs.cgit}/cgit/";
-> +            tryFiles = "$uri @cgit";
-> +          };
-> +          locations."~* ^/(cgit.(css|png)|favicon.ico|robots.txt)" = {
+###### Motivation for this change
 
-I think this actually should be
-```suggestion
-          locations."~ ^${cfg.location}/(cgit.(css|png)|favicon.ico|robots.txt)" = {
-```
-but I'm not 100% sure since I'm not too familiar with nginx's location matching.  From what I know `~*` would be a case-insensitive regex match, which seems wrong and `^/(...)` would only match correctly if `location = "/"`.  But again, I could be wrong.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110297
+base-commit: f217c0ea7c148ddc0103347051555c7c252dcafb
