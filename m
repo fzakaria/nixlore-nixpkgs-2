@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove orphaned packages
-Date: Thu, 21 Jan 2021 10:11:50 +0000
-Message-ID: <110179.c764527801@nixpkgs.nixlore.dev>
-In-Reply-To: <110179@nixpkgs.nixlore.dev>
-References: <110179@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_makeself_failing_to_build_on_Hydra:_=E2=80=9CNot_enough_spa?= =?utf-8?q?ce_left_in_/build_(2546273408_KB)_to_decompress_./makeself-test?= =?utf-8?q?.run_(1_KB)=E2=80=9D?=
+Date: Thu, 21 Jan 2021 10:18:21 +0000
+Message-ID: <110149.c764531540@nixpkgs.nixlore.dev>
+In-Reply-To: <110149@nixpkgs.nixlore.dev>
+References: <110149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110179#issuecomment-764527801
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110149#issuecomment-764531540
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Mic92 I know you asked Kampka to do this, but IMO this is a bad idea as long as we don't have popcon-like information about which packages are used. For instance, I know that `mdadm` was maintainer-less when I noticed it had last been updated since a quite long time ago when looking into a bug, and at that time I “took over” maintainership (though in practice it's not like mdadm is very active a project anyway so I haven't been doing that much).
-> 
-> All that to say, IMO even orphaned packages have some potentially significant value, at least so long as there are no known security vulnerabilities in them — removing them when there's no longer any maintainer listed basically means that we decide that nixpkgs is only a distribution for people who do maintain packages.
-
-They also create work if we do treewide refactoring i.e. updating a central library that might break some other packages i.e. https://github.com/NixOS/nixpkgs/pull/109113 I asked on discourse if anyone wants to keep any of these packages. Also they make nixpkgs-review slower.
+This problem has been appearing randomly for months at least.  I had looked into it a bit, but I had no idea what's wrong.  A few retries usually work around it.
