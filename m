@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perldevel: 5.33.5 -> 5.33.6, perl-cross: b444794 -> 4c55233
-Date: Thu, 21 Jan 2021 19:10:34 +0000
-Message-ID: <110321.c764872293@nixpkgs.nixlore.dev>
-In-Reply-To: <110321@nixpkgs.nixlore.dev>
-References: <110321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.7 -> 1.7.8
+Date: Thu, 21 Jan 2021 19:11:52 +0000
+Message-ID: <110374.c764873043@nixpkgs.nixlore.dev>
+In-Reply-To: <110374@nixpkgs.nixlore.dev>
+References: <110374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110321#issuecomment-764872293
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110374#issuecomment-764873043
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-[..]
-> Please check the offending substituteInPlace for typos or changes in source.
-
-Hi, I don't think this is a good idea: Changing the `substituteInPlace` in the `postInstall` will trigger a mass rebuild as it would affect `perl532`, and `perl530`, not only `perldevel`. Also, this is out of scope for this PR.
+@anmonteiro Seems like this beak google-drive-ocamlfuse as [mentioned in the linked thread](https://github.com/ocaml/opam-repository/pull/17998#issuecomment-763295374). This probably could be fixed by packaging [extlib-compat](https://github.com/ocaml/opam-repository/pull/17999) and using it for google-drive-ocamlfuse.
