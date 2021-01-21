@@ -1,27 +1,26 @@
-From: "afix-space" <afix-space@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
-Date: Thu, 21 Jan 2021 21:38:13 +0000
-Message-ID: <110270.rc562213765@nixpkgs.nixlore.dev>
-In-Reply-To: <110270.rc562187573@nixpkgs.nixlore.dev>
-References: <110270@nixpkgs.nixlore.dev> <110270.rc562187573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.6.1 -> 3.6.2
+Date: Thu, 21 Jan 2021 21:40:27 +0000
+Message-ID: <110297.c764958497@nixpkgs.nixlore.dev>
+In-Reply-To: <110297@nixpkgs.nixlore.dev>
+References: <110297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#discussion_r562213765
-X-GitHub-Login: afix-space
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110297#issuecomment-764958497
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/cgit.nix b/nixos/modules/services/web-servers/nginx/cgit.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +  };
-> +in
-> +{
-> +  options.services.nginx.virtualHosts = mkOption {
-> +    type = types.attrsOf (types.submodule ({ config, ... }:
-> +      let
-> +        cfg = config.cgit;
-> +        pathLocationFix = if (cfg.location == "/") then  "" else cfg.location;
+Result of `nixpkgs-review pr 110297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I will see for the test afterwards, on the other hand now that the pull request has been updated. how should I do? I keep pushing on my branch? thanks.
+  8 packages built:
+
+- betterlockscreen
+- deco
+- feh
+- multilockscreen
+- python37Packages.pywal
+- pywal (python38Packages.pywal)
+- python39Packages.pywal
+- wpgtk
