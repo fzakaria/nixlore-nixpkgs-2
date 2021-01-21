@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opendkim: 2.10.3 -> 2.11.0-Beta2
-Date: Thu, 21 Jan 2021 11:28:12 +0000
-Message-ID: <110317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opendkim: 2.10.3 -> 2.11.0-Beta2
+Date: Thu, 21 Jan 2021 11:28:13 +0000
+Message-ID: <110317.patch.0ba1051ecb34@nixpkgs.nixlore.dev>
+In-Reply-To: <110317@nixpkgs.nixlore.dev>
+References: <110317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110317/commits/0ba1051ecb34adfea2a055d3d03319931eaae3c5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,40 +17,130 @@ signatures such as ed25519 which was standardized for DKIM in 2018.
 Both Fedora and Debian ship with 2.11.0 alphas/betas in their stable
 releases. Since the development branch has not seen any new commits
 since 2018, I doubt there will be a new stable release any time soon.
-
-###### Motivation for this change
-
-I noticed that the DKIM signatures of some incoming mails were not parsed correctly. For example this valid DKIM ed25519-sha256 signature resulted in an error:
-```
-DKIM-Signature: a=ed25519-sha256; bh=qNcvQm/9txhkK90cpARQSVovodq1gvD8UviIMqIHfrs=;
- c=relaxed/relaxed; d=ctu.cx;
- h=Subject:Subject:Sender:To:To:Cc:From:From:Date:Date:MIME-Version:MIME-Version:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Reply-To:In-Reply-To:Message-Id:Message-Id:References:Autocrypt:Openpgp;
- i=@ctu.cx; s=default; t=1611224151; v=1; x=1611656151;
- b=KKlLTXsa+JoY7FaUbrYan02pc9bnpgOfOclKriBgg1iQpKcyxGWboVdFVsX+kw0EE2KMvLq+
- L5ct0hUn4CMIDg==
-```
-```
-	dkim=permerror (0-bit key) header.d=ctu.cx header.i=@ctu.cx header.b=KKlLTXsa
-```
-So I read a bit on the mailing list and found a hint that the latest development releases support this. I was aware that another mail server running with opendkim on Debian was able to parse the DKIM signature correctly, so I looked at their packaging.
-With the latest beta release (from 2018) it parses the header correctly:
-```
-dkim=pass header.d=ctu.cx header.i=@ctu.cx header.a=ed25519-sha256 header.s=default header.b=P6dpwuS9
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110317
-base-commit: f2c88014c8cc7b93be871248747e17528da2b3bf
+ .../libraries/opendkim/default.nix            | 14 ++--
+ .../libraries/opendkim/openssl-1.1.patch      | 81 -------------------
+ 2 files changed, 7 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/development/libraries/opendkim/openssl-1.1.patch
+
+diff --git a/pkgs/development/libraries/opendkim/default.nix b/pkgs/development/libraries/opendkim/default.nix
+index 90c7fb85d426..b3d18748f74b 100644
+--- a/pkgs/development/libraries/opendkim/default.nix
++++ b/pkgs/development/libraries/opendkim/default.nix
+@@ -1,13 +1,15 @@
+-{ lib, stdenv, fetchurl, pkg-config, libbsd, openssl, libmilter
++{ lib, stdenv, fetchFromGitHub, pkg-config, libbsd, openssl, libmilter
+ , autoreconfHook, perl, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "opendkim";
+-  version = "2.10.3";
++  version = "2.11.0-Beta2";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/opendkim/files/${pname}-${version}.tar.gz";
+-    sha256 = "06v8bqhh604sz9rh5bvw278issrwjgc4h1wx2pz9a84lpxbvm823";
++  src = fetchFromGitHub {
++    owner = "trusteddomainproject";
++    repo = "OpenDKIM";
++    rev = "rel-opendkim-${lib.replaceChars ["."] ["-"] version}";
++    sha256 = "0nx3in8sa6xna4vfacj8g60hfzk61jpj2ldag80xzxip9c3rd2pw";
+   };
+ 
+   configureFlags= [
+@@ -20,8 +22,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libbsd openssl libmilter perl ];
+ 
+-  patches = [ ./openssl-1.1.patch ];
+-
+   postInstall = ''
+     wrapProgram $out/sbin/opendkim-genkey \
+       --prefix PATH : ${openssl.bin}/bin
+diff --git a/pkgs/development/libraries/opendkim/openssl-1.1.patch b/pkgs/development/libraries/opendkim/openssl-1.1.patch
+deleted file mode 100644
+index c36559cf16cd..000000000000
+--- a/pkgs/development/libraries/opendkim/openssl-1.1.patch
++++ /dev/null
+@@ -1,81 +0,0 @@
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -864,26 +864,28 @@
+- 	AC_SEARCH_LIBS([ERR_peek_error], [crypto], ,
+- 	               AC_MSG_ERROR([libcrypto not found]))
+- 
+--	AC_SEARCH_LIBS([SSL_library_init], [ssl], ,
+--		[
+--			if test x"$enable_shared" = x"yes"
+--			then
+--				AC_MSG_ERROR([Cannot build shared opendkim
+--				              against static openssl libraries.
+--				              Configure with --disable-shared
+--				              to get this working or obtain a
+--				              shared libssl library for
+--				              opendkim to use.])
+--			fi
+--
+--			# avoid caching issue - last result of SSL_library_init
+--			# shouldn't be cached for this next check
+--			unset ac_cv_search_SSL_library_init
+--			LIBCRYPTO_LIBS="$LIBCRYPTO_LIBS -ldl"
+--			AC_SEARCH_LIBS([SSL_library_init], [ssl], ,
+--			               AC_MSG_ERROR([libssl not found]), [-ldl])
+--		]
+--	)
+-+
+-+	AC_LINK_IFELSE(
+-+		       [AC_LANG_PROGRAM([[#include <openssl/ssl.h>]],
+-+					[[SSL_library_init();]])],
+-+					[od_have_ossl="yes";],
+-+					[od_have_ossl="no";])
+-+	if test x"$od_have_ossl" = x"no"
+-+	then
+-+		if test x"$enable_shared" = x"yes"
+-+		then
+-+			AC_MSG_ERROR([Cannot build shared opendkim
+-+			              against static openssl libraries.
+-+			              Configure with --disable-shared
+-+			              to get this working or obtain a
+-+			              shared libssl library for
+-+			              opendkim to use.])
+-+		fi
+-+
+-+		LIBCRYPTO_LIBS="$LIBCRYPTO_LIBS -ldl"
+-+		AC_SEARCH_LIBS([SSL_library_init], [ssl], ,
+-+		               AC_MSG_ERROR([libssl not found]), [-ldl])
+-+	fi
+- 
+- 	AC_CHECK_DECL([SHA256_DIGEST_LENGTH],
+-                       AC_DEFINE([HAVE_SHA256], 1,
+---- a/opendkim/opendkim-crypto.c
+-+++ b/opendkim/opendkim-crypto.c
+-@@ -222,7 +222,11 @@
+- 	{
+- 		assert(pthread_setspecific(id_key, ptr) == 0);
+- 
+-+#if OPENSSL_VERSION_NUMBER >= 0x10100000
+-+		OPENSSL_thread_stop();
+-+#else
+- 		ERR_remove_state(0);
+-+#endif
+- 
+- 		free(ptr);
+- 
+-@@ -392,11 +396,15 @@
+- {
+- 	if (crypto_init_done)
+- 	{
+-+#if OPENSSL_VERSION_NUMBER >= 0x10100000
+-+		OPENSSL_thread_stop();
+-+#else
+- 		CRYPTO_cleanup_all_ex_data();
+- 		CONF_modules_free();
+- 		EVP_cleanup();
+- 		ERR_free_strings();
+- 		ERR_remove_state(0);
+-+#endif
+- 
+- 		if (nmutexes > 0)
+- 		{
