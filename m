@@ -1,15 +1,27 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.7 -> 1.7.8
-Date: Thu, 21 Jan 2021 19:14:05 +0000
-Message-ID: <110374.c764874228@nixpkgs.nixlore.dev>
-In-Reply-To: <110374@nixpkgs.nixlore.dev>
-References: <110374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: init at 1.43.2
+Date: Thu, 21 Jan 2021 19:19:15 +0000
+Message-ID: <110339.rc562136197@nixpkgs.nixlore.dev>
+In-Reply-To: <110339.rc562022105@nixpkgs.nixlore.dev>
+References: <110339@nixpkgs.nixlore.dev> <110339.rc562022105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110374#issuecomment-764874228
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110339#discussion_r562136197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @sternenseemann. I'm OK waiting for the final deliberation in https://github.com/ocaml/opam-repository/pull/17999#issuecomment-763583394 before this gets merged.
+> diff --git a/pkgs/development/tools/misc/jfrog-cli/default.nix b/pkgs/development/tools/misc/jfrog-cli/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  CGO_ENABLED = 0;
+> +
+> +  vendorSha256 = "1imlc8vmhph9gy4c9xyr2czfyh42p9crh37h5axc5939lnn4x9z6";
+> +
+> +  # Extracted from build/build.sh.
+> +  buildFlagsArray = [
+> +    "-ldflags=-w -extldflags '-static'"
+
+It tells go to strip things right away. -w removes dwarf.
