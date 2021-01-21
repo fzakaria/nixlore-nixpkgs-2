@@ -1,17 +1,15 @@
-From: "jtcoolen" <jtcoolen@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-cli: 2.2.4 -> 2.2.6
-Date: Thu, 21 Jan 2021 17:42:30 +0000
-Message-ID: <110340.r573580296@nixpkgs.nixlore.dev>
-In-Reply-To: <110340@nixpkgs.nixlore.dev>
-References: <110340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php73Extensions.maxminddb: 1.8.0 -> 1.9.0
+Date: Thu, 21 Jan 2021 17:46:43 +0000
+Message-ID: <110250.c764823680@nixpkgs.nixlore.dev>
+In-Reply-To: <110250@nixpkgs.nixlore.dev>
+References: <110250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110340#pullrequestreview-573580296
-X-GitHub-Login: jtcoolen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110250#issuecomment-764823680
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtcoolen <jtcoolen@users.noreply.github.com>
+Why was this labeled `php73Extensions`, btw? Doesn't this bump the extension for all php versions?
