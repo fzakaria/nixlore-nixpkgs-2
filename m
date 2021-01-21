@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jamomacore: remove as unmaintained
-Date: Wed, 20 Jan 2021 13:44:21 +0000
-Message-ID: <104446.merged.1611150261@nixpkgs.nixlore.dev>
-In-Reply-To: <104446@nixpkgs.nixlore.dev>
-References: <104446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] mariadb: 10.4.15 -> 10.4.17
+Date: Thu, 21 Jan 2021 21:10:46 +0000
+Message-ID: <104284.c764943942@nixpkgs.nixlore.dev>
+In-Reply-To: <104284@nixpkgs.nixlore.dev>
+References: <104284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104446
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104284#issuecomment-764943942
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fbb29e6777e4914852d70e145118d72ac21f38c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/pr-merging-without-hydra/11103/1
