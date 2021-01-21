@@ -1,33 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crun: 0.16 -> 0.17
-Date: Thu, 21 Jan 2021 22:13:46 +0000
-Message-ID: <110397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crun: 0.16 -> 0.17
+Date: Thu, 21 Jan 2021 22:13:47 +0000
+Message-ID: <110397.patch.722c5a831603@nixpkgs.nixlore.dev>
+In-Reply-To: <110397@nixpkgs.nixlore.dev>
+References: <110397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110397/commits/722c5a831603b8a8741f57688c1217c5c8fea127
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/crun/releases/tag/0.17
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110397
-base-commit: 2ab13ca162762e8728c3f9bdac92cd9c933ed41f
+ pkgs/applications/virtualization/crun/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index 3f4bbedbc1b5..143d2fdcea3e 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -35,13 +35,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "crun";
+-  version = "0.16";
++  version = "0.17";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = version;
+-    sha256 = "03547axiwv161sbymh2vxqx591xr4nq6b9y8y45m15xvfv0f7vl8";
++    sha256 = "sha256-OdB7UXLG99ErbfSCvq87LxBy5EYkUvTfyQNG70RFbl4=";
+     fetchSubmodules = true;
+   };
+ 
