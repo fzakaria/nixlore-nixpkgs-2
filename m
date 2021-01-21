@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotwell: 0.31.2 -> 0.31.3
-Date: Thu, 21 Jan 2021 17:56:57 +0000
-Message-ID: <110289.c764829938@nixpkgs.nixlore.dev>
-In-Reply-To: <110289@nixpkgs.nixlore.dev>
-References: <110289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.18 -> 0.3.19
+Date: Thu, 21 Jan 2021 17:57:08 +0000
+Message-ID: <110255.closed.1611251828@nixpkgs.nixlore.dev>
+In-Reply-To: <110255@nixpkgs.nixlore.dev>
+References: <110255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110289#issuecomment-764829938
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110255
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed without merging.
