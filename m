@@ -1,42 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-cache: 0.5.1 -> 0.6.0
-Date: Thu, 21 Jan 2021 18:35:40 +0000
-Message-ID: <110377.patch.4f3e9c9ca852@nixpkgs.nixlore.dev>
-In-Reply-To: <110377@nixpkgs.nixlore.dev>
-References: <110377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/libinput: change mouse device defaults
+Date: Thu, 21 Jan 2021 18:40:29 +0000
+Message-ID: <110350.rc562112502@nixpkgs.nixlore.dev>
+In-Reply-To: <110350.patch.bf52524cad44@nixpkgs.nixlore.dev>
+References: <110350@nixpkgs.nixlore.dev> <110350.patch.bf52524cad44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110377/commits/4f3e9c9ca852cc84946ad19a810511523c4cb916
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350#discussion_r562112502
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-cache/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
+> @@ -85,7 +91,7 @@ let cfg = config.services.xserver.libinput;
+>  
+>        middleEmulation = mkOption {
+>          type = types.bool;
+> -        default = true;
+> +        default = mkDefaultForDevice deviceType { };
 
-diff --git a/pkgs/development/tools/rust/cargo-cache/default.nix b/pkgs/development/tools/rust/cargo-cache/default.nix
-index ade568df6741..882f0408cec1 100644
---- a/pkgs/development/tools/rust/cargo-cache/default.nix
-+++ b/pkgs/development/tools/rust/cargo-cache/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-cache";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "matthiaskrgr";
-     repo = pname;
-     rev = version;
--    sha256 = "02d593w1x8160p4m3jwm1dyvv383cy7njijlcaw49jczxv5isqbi";
-+    sha256 = "sha256-SqhGwm2VZW6ZUYyxN940fi/YLJGAZikjJCIq0GbljtY=";
-   };
- 
--  cargoSha256 = "150ifd7gq6csrasqw91z4nsaj6w7kf69j0w6wydr3z7bdahmlgqw";
-+  cargoSha256 = "sha256-sZxkEQBZ2PJXSvwcA+IL7uW/gcnzuzRcDklNW5vpzWg=";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
+This option makes sense if your mouse have only two buttons (I think this is the case even for some recent mouses, like Logitech MX Master series, where the scroll doesn't click). But setting the default to false since most mouses have three buttons (generally the scroll is the middle button).
