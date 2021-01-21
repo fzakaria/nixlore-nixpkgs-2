@@ -1,24 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bash_kernel: 0.7.1 -> 0.7.2
-Date: Thu, 21 Jan 2021 15:37:04 +0000
-Message-ID: <110309.c764728291@nixpkgs.nixlore.dev>
-In-Reply-To: <110309@nixpkgs.nixlore.dev>
-References: <110309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concurrentqueue: init at 1.0.2.
+Date: Thu, 21 Jan 2021 15:39:45 +0000
+Message-ID: <110319.rc561980573@nixpkgs.nixlore.dev>
+In-Reply-To: <110319.patch.84fda41a04ff@nixpkgs.nixlore.dev>
+References: <110319@nixpkgs.nixlore.dev> <110319.patch.84fda41a04ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110309#issuecomment-764728291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110319#discussion_r561980573
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/libraries/concurrentqueue/default.nix b/pkgs/development/libraries/concurrentqueue/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    owner = "cameron314";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1wj5i2yvdapbmpjmn0pyk2c9v03194zckxa6n5g9havqlsby78gs";
+> +  };
+> +
+> +  # The makefile uses relative paths so setting makefile or makeFlags doesn't work.
+> +  preBuild = "cd build";
 
-Result of `nixpkgs-review pr 110309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.bash_kernel
-- python38Packages.bash_kernel
-- python39Packages.bash_kernel
+```suggestion
+  preBuild = ''
+    cd build
+  '';
+```
