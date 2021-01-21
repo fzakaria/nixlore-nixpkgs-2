@@ -1,31 +1,15 @@
-From: "Florian Beeres" <yuuki@protonmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins: change branch for gitsigns.nvim
-Date: Thu, 21 Jan 2021 16:45:26 +0000
-Message-ID: <110364.patch.73f0e809a1b5@nixpkgs.nixlore.dev>
-In-Reply-To: <110364@nixpkgs.nixlore.dev>
-References: <110364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appgate-sdp: 5.1.2 -> 5.3.2
+Date: Thu, 21 Jan 2021 16:47:39 +0000
+Message-ID: <110347.c764783912@nixpkgs.nixlore.dev>
+In-Reply-To: <110347@nixpkgs.nixlore.dev>
+References: <110347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110364/commits/73f0e809a1b509caf9e4efd9754c248741b8afb1
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110347#issuecomment-764783912
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c8a7514444e5..f26db1ce4103 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -275,7 +275,7 @@ leanprover/lean.vim
- ledger/vim-ledger
- lepture/vim-jinja
- lervag/vimtex
--lewis6991/gitsigns.nvim
-+lewis6991/gitsigns.nvim@main
- lfilho/cosco.vim
- lifepillar/vim-mucomplete
- lighttiger2505/deoplete-vim-lsp
+@ymatsiuk I just found out that this was packaged through this PR. You're my hero now. I've needed this at work for months but it's so many people that have issues with it that I've just said that it "doesn't work for me". I'll test this on our company "vpn" tomorrow :)
