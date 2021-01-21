@@ -1,19 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Rosuavio" <Rosuavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lynis: 3.0.1 -> 3.0.3
-Date: Thu, 21 Jan 2021 05:32:44 +0000
-Message-ID: <110088.c764386852@nixpkgs.nixlore.dev>
-In-Reply-To: <110088@nixpkgs.nixlore.dev>
-References: <110088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.18.78 -> 1.19.86
+Date: Thu, 21 Jan 2021 05:47:51 +0000
+Message-ID: <110277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110088#issuecomment-764386852
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110277
+X-GitHub-Login: Rosuavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Built and ran an audit.
-> 
-> I noticed that all of r-ryantm's bumps for a few hours yesterday added the "sha256-" prefix to the hash. I'm assuming that's ok.
+###### Motivation for this change
+Update to new version of brave that has some IPFS support
+https://brave.com/ipfs-support/
 
-Yes, that's okay since the min version of nix in nixpkgs supports that format.
+###### Things done
+Update to new brave version and hash.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110277
+base-commit: b68a3e7906502331df85ff20f49ef072c1a3bc7d
