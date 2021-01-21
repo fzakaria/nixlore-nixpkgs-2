@@ -1,32 +1,49 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonvpn-cli: 2.2.4 -> 2.2.6
-Date: Thu, 21 Jan 2021 14:02:01 +0000
-Message-ID: <110340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonvpn-cli: 2.2.4 -> 2.2.6
+Date: Thu, 21 Jan 2021 14:02:02 +0000
+Message-ID: <110340.patch.9523579672c9@nixpkgs.nixlore.dev>
+In-Reply-To: <110340@nixpkgs.nixlore.dev>
+References: <110340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110340/commits/9523579672c9604645efd1999447b231583ef28f
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110340
-base-commit: c60bb493e67e2be7e2ee735207ecaf8f5bb37510
+ pkgs/applications/networking/protonvpn-cli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/protonvpn-cli/default.nix b/pkgs/applications/networking/protonvpn-cli/default.nix
+index 1c72d4ef88c0..a13f84096863 100644
+--- a/pkgs/applications/networking/protonvpn-cli/default.nix
++++ b/pkgs/applications/networking/protonvpn-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "protonvpn-linux-cli";
+-  version = "2.2.4";
++  version = "2.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "protonvpn";
+     repo = "linux-cli";
+     rev = "v${version}";
+-    sha256 = "08yca0a0prrnrc7ir7ajd56yxvxpcs4m1k8f5kf273f5whgr7wzw";
++    sha256 = "0y7v9ikrmy5dbjlpbpacp08gy838i8z54m8m4ps7ldk1j6kyia3n";
+   };
+ 
+   propagatedBuildInputs = (with python3Packages; [
+@@ -29,8 +29,8 @@ python3Packages.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Linux command-line client for ProtonVPN";
+     homepage = "https://github.com/protonvpn/linux-cli";
+-    maintainers = with maintainers; [ jtcoolen jefflabonte ];
++    maintainers = with maintainers; [ jtcoolen jefflabonte shamilton ];
+     license = licenses.gpl3;
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+   };
+ }
