@@ -1,18 +1,35 @@
-From: "jtcoolen" <jtcoolen@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-cli: 2.2.4 -> 2.2.6
-Date: Thu, 21 Jan 2021 17:00:45 +0000
-Message-ID: <110340.c764793717@nixpkgs.nixlore.dev>
-In-Reply-To: <110340@nixpkgs.nixlore.dev>
-References: <110340@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.corn:_8.8.1_=E2=86=92_8.12.0?=
+Date: Thu, 21 Jan 2021 17:02:21 +0000
+Message-ID: <110366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110340#issuecomment-764793717
-X-GitHub-Login: jtcoolen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110366
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 110340` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package marked as broken and skipped:
+###### Motivation for this change
 
-Indeed, protonvpn-cli targets linux; `platforms.linux` should be set rather than `unix`. Can you make this change @SCOTT-HAMILTON, please? Do not hesitate to add yourself to the maintainers' list.
+Support for Coq 8.10–8.12.
+
+Ping @Zimmi48 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110366
+base-commit: c60bb493e67e2be7e2ee735207ecaf8f5bb37510
