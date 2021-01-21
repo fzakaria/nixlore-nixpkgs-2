@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-rime: 5.0.2 -> 5.0.3
-Date: Thu, 21 Jan 2021 23:25:44 +0000
-Message-ID: <110410.patch.b5f48f2ac62b@nixpkgs.nixlore.dev>
-In-Reply-To: <110410@nixpkgs.nixlore.dev>
-References: <110410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update all skaware packages (s6, s6-rc, execline etc)
+Date: Thu, 21 Jan 2021 23:29:07 +0000
+Message-ID: <110381.c765007137@nixpkgs.nixlore.dev>
+In-Reply-To: <110381@nixpkgs.nixlore.dev>
+References: <110381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110410/commits/b5f48f2ac62be061e7702b9521b9bde8bfbfc015
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110381#issuecomment-765007137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-index 78f4d87ba766..8e5254b75c43 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-rime";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-rime";
-     rev = version;
--    sha256 = "cVCTsD1Iw6OtyYFpxff3ix2CubRTnDaBevAYA4I9Ai8=";
-+    sha256 = "sha256-mPNZ/B5bpxua+E1T+oz9v2QKAzGraA2cfT8oJacC35U=";
-   };
- 
-   cmakeFlags = [
+Result of `nixpkgs-review pr 110381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- fdtools: log https://termbin.com/6bxy <https://termbin.com/6bxy>
+
+12 packages built:
+
+- execline (skawarePackages.execline)
+- nsss (skawarePackages.nsss)
+- s6 (skawarePackages.s6)
+- s6-dns (skawarePackages.s6-dns)
+- s6-linux-init (skawarePackages.s6-linux-init)
+- s6-linux-utils (skawarePackages.s6-linux-utils)
+- s6-networking (skawarePackages.s6-networking)
+- s6-portable-utils (skawarePackages.s6-portable-utils)
+- s6-rc (skawarePackages.s6-rc)
+- sdnotify-wrapper (skawarePackages.sdnotify-wrapper)
+- skalibs (skawarePackages.skalibs)
+- utmps (skawarePackages.utmps)
