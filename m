@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: 0.1.11756 -> 0.1.11924
-Date: Thu, 21 Jan 2021 13:20:18 +0000
-Message-ID: <110333.patch.22e2c66b6b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <110333@nixpkgs.nixlore.dev>
-References: <110333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] babelfish: 1.0.0 -> 1.0.1
+Date: Thu, 21 Jan 2021 13:23:25 +0000
+Message-ID: <110334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110333/commits/22e2c66b6b5b2ab8fca581caad5e7edb2ed25107
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110334
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/circleci-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index 726b3ddfcf7c..441aae582697 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "circleci-cli";
--  version = "0.1.11756";
-+  version = "0.1.11924";
- 
-   src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-qFlT40jIfJ/J80LTa+OsSkWCSguqDAS1cXjuYUT0AbU=";
-+    sha256 = "sha256-KY1kqqRRpwNt0ovllfFcWSsJAH2J1NrlQAueqQrw354=";
-   };
- 
-   vendorSha256 = "sha256-6FBMLwoLM2BtnMHQfpY7f7NiQt5evsL4CfYTZvr3gAs=";
+Packaging a new version that fixes a bug critical to https://github.com/NixOS/nixpkgs/pull/108947
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110334
+base-commit: cd9c691abe6a856f187b05c1019de94a74a31bb5
