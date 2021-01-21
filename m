@@ -1,37 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sdk-cpp: fix cross compilation, configure for curl with http2
-Date: Thu, 21 Jan 2021 10:48:00 +0000
-Message-ID: <110307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sdk-cpp: fix cross compilation, configure for curl with http2
+Date: Thu, 21 Jan 2021 10:48:01 +0000
+Message-ID: <110307.patch.92eb18f45d97@nixpkgs.nixlore.dev>
+In-Reply-To: <110307@nixpkgs.nixlore.dev>
+References: <110307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110307/commits/92eb18f45d97f4d02a4dd399759635c11603ee43
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This should fix cross compiling aws-sdk-cpp, in particular `pkgsCross.armv7l-hf-multiplatform.aws-sdk-cpp`.
-
-Issue reported in https://github.com/NixOS/nixpkgs/pull/107623#issuecomment-764520198
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110307
-base-commit: 095ef20a24f49a3198fb4d54debff3f389e4b1be
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index ffe15652a3d9..215fbeb7071f 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -38,7 +38,8 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optional (!customMemoryManagement) "-DCUSTOM_MEMORY_MANAGEMENT=0"
+   ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "-DENABLE_TESTING=OFF"
+-    "-DCURL_HAS_H2=0"
++    "-DCURL_HAS_H2=1"
++    "-DCURL_HAS_TLS_PROXY=1"
+   ] ++ lib.optional (apis != ["*"])
+     "-DBUILD_ONLY=${lib.concatStringsSep ";" apis}";
+ 
