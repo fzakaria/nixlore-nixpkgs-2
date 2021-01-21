@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2020-11-30 -> nightly-2021-01-12
-Date: Thu, 21 Jan 2021 18:37:27 +0000
-Message-ID: <109271.c764853635@nixpkgs.nixlore.dev>
-In-Reply-To: <109271@nixpkgs.nixlore.dev>
-References: <109271@nixpkgs.nixlore.dev>
+Subject: Re: GCC Cross Compiler Strip
+Date: Thu, 21 Jan 2021 22:06:47 +0000
+Message-ID: <109295.c764971847@nixpkgs.nixlore.dev>
+In-Reply-To: <109295@nixpkgs.nixlore.dev>
+References: <109295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109271#issuecomment-764853635
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109295#issuecomment-764971847
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/446
+@matthewbauer thought you might be interested in this one
