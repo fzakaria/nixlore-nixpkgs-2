@@ -1,58 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.eth-utils: 1.8.4 -> 1.9.5
-Date: Thu, 21 Jan 2021 11:28:25 +0000
-Message-ID: <110318.patch.a94ab4f15c95@nixpkgs.nixlore.dev>
-In-Reply-To: <110318@nixpkgs.nixlore.dev>
-References: <110318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] concurrentqueue: init at 1.0.2.
+Date: Thu, 21 Jan 2021 11:33:13 +0000
+Message-ID: <110319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110318/commits/a94ab4f15c95d4c4d031a03c54dda2fb941f7453
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110319
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/eth-utils/default.nix        | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
-index 25f2ebd55412..9c67f0816e37 100644
---- a/pkgs/development/python-modules/eth-utils/default.nix
-+++ b/pkgs/development/python-modules/eth-utils/default.nix
-@@ -1,9 +1,9 @@
--{ lib, fetchFromGitHub, buildPythonPackage, pytest, eth-hash, eth-typing,
-+{ lib, fetchFromGitHub, buildPythonPackage, pytestCheckHook, eth-hash, eth-typing,
-   cytoolz, hypothesis }:
- 
- buildPythonPackage rec {
-   pname = "eth-utils";
--  version = "1.8.4";
-+  version = "1.9.5";
- 
-   # Tests are missing from the PyPI source tarball so let's use GitHub
-   # https://github.com/ethereum/eth-utils/issues/130
-@@ -11,20 +11,13 @@ buildPythonPackage rec {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1hfzb3xz3j50dgp51nx2jssh9j07np24fqmpnyr2ycsll90g1j6q";
-+    sha256 = "1h3xlw74zdf6cfvqf9193lx05bpdm05pmy9ap1g7q2kx0j2b6352";
-   };
- 
--  checkInputs = [ pytest hypothesis ];
-+  checkInputs = [ pytestCheckHook hypothesis ];
-   propagatedBuildInputs = [ eth-hash eth-typing cytoolz ];
- 
--  # setuptools-markdown uses pypandoc which is broken at the moment
--  preConfigure = ''
--    substituteInPlace setup.py --replace \'setuptools-markdown\' ""
--  '';
--
--  checkPhase = ''
--    pytest .
--  '';
-+  pythonImportsCheck = [ "eth_utils" ];
- 
-   meta = {
-     description = "Common utility functions for codebases which interact with ethereum";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110319
+base-commit: 508aacd58928ce49c9670813136fab5d6b6c0749
