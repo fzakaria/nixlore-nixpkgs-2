@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.18 -> 0.3.19
-Date: Thu, 21 Jan 2021 17:57:08 +0000
-Message-ID: <110255.closed.1611251828@nixpkgs.nixlore.dev>
-In-Reply-To: <110255@nixpkgs.nixlore.dev>
-References: <110255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mage: 1.10.0 -> 1.11.0
+Date: Thu, 21 Jan 2021 17:57:33 +0000
+Message-ID: <110090.r573593103@nixpkgs.nixlore.dev>
+In-Reply-To: <110090@nixpkgs.nixlore.dev>
+References: <110090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110255
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110090#pullrequestreview-573593103
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
