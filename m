@@ -1,17 +1,33 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httplz: dropping maintainership
-Date: Thu, 21 Jan 2021 18:58:31 +0000
-Message-ID: <110372.c764865657@nixpkgs.nixlore.dev>
-In-Reply-To: <110372@nixpkgs.nixlore.dev>
-References: <110372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: 3.0.11.1 -> 3.0.12
+Date: Thu, 21 Jan 2021 19:07:11 +0000
+Message-ID: <110379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110372#issuecomment-764865657
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110379
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe want to remove the package completely?
+###### Motivation for this change
 
-Yeah, that's what I wanted but after reading #110179 I'm not sure anymore.
+Security issue https://www.videolan.org/security/sb-vlc3012.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110379
+base-commit: f2c88014c8cc7b93be871248747e17528da2b3bf
