@@ -1,47 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mingmingrr" <mingmingrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 3.0.0 -> 4.2.0
-Date: Thu, 21 Jan 2021 07:22:23 +0000
-Message-ID: <110227.r573040924@nixpkgs.nixlore.dev>
-In-Reply-To: <110227@nixpkgs.nixlore.dev>
-References: <110227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hydrus: 420 -> 426
+Date: Thu, 21 Jan 2021 07:23:46 +0000
+Message-ID: <110282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110227#pullrequestreview-573040924
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110282
+X-GitHub-Login: mingmingrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/110227#issuecomment-764436982)
-- [ ] all depending packages build
-- [x] executables tested on x86_64
+Version bump
 
-```bash
-...ew/pr-110227-1]$ ./results/gdu/bin/gdu -h
-Pretty fast disk usage analyzer written in Go.
+###### Things done
 
-Gdu is intended primarily for SSD disks where it can fully utilize parallel processing.
-However HDDs work as well, but the performance gain is not so huge.
-[...]
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-...ew/pr-110227-1]$ ./results/gdu/bin/gdu -v
-Version:	 4.2.0
-Built time:	 
-Built user:	 
-
-..ew/pr-110227-1]$ man results/gdu/share/man/man1/gdu.1.gz 
-gdu(1)                                                                                                                                                                                                                                                          gdu(1)
-
-NAME
-       gdu - Pretty fast disk usage analyzer written in Go
-
-SYNOPSIS
-       gdu [directory_to_scan] [flags]
-[...]
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110282
+base-commit: 6317796bec84655264f89e3e33d45fdc0292cac9
