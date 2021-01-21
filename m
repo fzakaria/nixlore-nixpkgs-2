@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.6.1 -> 0.6.3
-Date: Thu, 21 Jan 2021 16:53:03 +0000
-Message-ID: <110355.merged.1611247983@nixpkgs.nixlore.dev>
-In-Reply-To: <110355@nixpkgs.nixlore.dev>
-References: <110355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.0.0-rc41 -> 3.0.0-rc43
+Date: Thu, 21 Jan 2021 16:55:52 +0000
+Message-ID: <110352.c764790174@nixpkgs.nixlore.dev>
+In-Reply-To: <110352@nixpkgs.nixlore.dev>
+References: <110352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110355
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110352#issuecomment-764790174
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c60bb493e67e2be7e2ee735207ecaf8f5bb37510.
+Thanks!
