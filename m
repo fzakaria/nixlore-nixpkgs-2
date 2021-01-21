@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Includes the necessary patches for the build in the 5.10 kernel
-Date: Thu, 21 Jan 2021 12:05:03 +0000
-Message-ID: <108285.c764598084@nixpkgs.nixlore.dev>
-In-Reply-To: <108285@nixpkgs.nixlore.dev>
-References: <108285@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.bash_kernel doesn't build
+Date: Thu, 21 Jan 2021 17:05:46 +0000
+Message-ID: <108503.closed.1611248746@nixpkgs.nixlore.dev>
+In-Reply-To: <108503@nixpkgs.nixlore.dev>
+References: <108503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108285#issuecomment-764598084
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108503
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> New version 6.18 is released. I think we can move on to that now.
-
-One word to that, LOL.
-
-@Magicloud you will a open a PR?
+Closed.
