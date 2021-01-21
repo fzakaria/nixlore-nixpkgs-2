@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsyncd: build on darwin
-Date: Thu, 21 Jan 2021 19:24:48 +0000
-Message-ID: <109981.rc562140316@nixpkgs.nixlore.dev>
-In-Reply-To: <109981.patch.3c39e606efa6@nixpkgs.nixlore.dev>
-References: <109981@nixpkgs.nixlore.dev> <109981.patch.3c39e606efa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.hxd: init at 0.2.0
+Date: Thu, 21 Jan 2021 21:06:07 +0000
+Message-ID: <109758.rc562196756@nixpkgs.nixlore.dev>
+In-Reply-To: <109758.patch.d6d08776965f@nixpkgs.nixlore.dev>
+References: <109758@nixpkgs.nixlore.dev> <109758.patch.d6d08776965f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109981#discussion_r562140316
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109758#discussion_r562196756
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/lsyncd/default.nix b/pkgs/applications/networking/sync/lsyncd/default.nix
-> @@ -37,7 +41,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/axkibe/lsyncd";
->      description = "A utility that synchronizes local directories with remote targets";
->      license = licenses.gpl2;
+> diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    angstrom
+> +    stdlib-shims
+> +    rresult
+> +    fmt
+> +    fpath
+> +  ];
 
-gpl2Only or gpl2Plus?
+Many of these libraries need not be propagated. `stdlib-shims` only seems enough.
