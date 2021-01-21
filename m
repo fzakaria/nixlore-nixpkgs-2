@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
-Date: Thu, 21 Jan 2021 12:13:56 +0000
-Message-ID: <109711.rc561833085@nixpkgs.nixlore.dev>
-In-Reply-To: <109711.rc561594109@nixpkgs.nixlore.dev>
-References: <109711@nixpkgs.nixlore.dev> <109711.rc561594109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ior: 3.2.1 -> 3.3.0
+Date: Thu, 21 Jan 2021 13:26:31 +0000
+Message-ID: <109867.r573324571@nixpkgs.nixlore.dev>
+In-Reply-To: <109867@nixpkgs.nixlore.dev>
+References: <109867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r561833085
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109867#pullrequestreview-573324571
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-> @@ -0,0 +1,352 @@
-> [...]
-> +    enable = mkEnableOption ''
-> +      Enable BookStack.
-> +      The default admin details are "admin@admin.com" with a password of "password". You should change these details immediately after logging in for the first time.
-> +      This will also enable <option>services.phpfpm</option> and <option>services.nginx</option>.
-> +      Local artisan commands are run by using the command <literal>bookstack</literal>, e.g. `bookstack cache:clear`.
-> +    '';
-> +
-> +    package = mkOption {
+Approved.
 
-This is what overlays are used for. Either solution works. Whatever you think is more understandable to the user 👍
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
