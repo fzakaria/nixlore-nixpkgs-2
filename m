@@ -1,17 +1,15 @@
-From: "andyrichardson" <andyrichardson@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.graphql.vscode-graphql: Init at 0.3.13
-Date: Thu, 21 Jan 2021 11:04:19 +0000
-Message-ID: <109949.c764557575@nixpkgs.nixlore.dev>
-In-Reply-To: <109949@nixpkgs.nixlore.dev>
-References: <109949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsyncd: build on darwin
+Date: Thu, 21 Jan 2021 12:01:37 +0000
+Message-ID: <109981.c764596419@nixpkgs.nixlore.dev>
+In-Reply-To: <109981@nixpkgs.nixlore.dev>
+References: <109981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109949#issuecomment-764557575
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109981#issuecomment-764596419
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer @SuperSandro2000 any idea why this CI run might be failing?
-
-I think its a false flag
+@GrahamcOfBorg build lsyncd
