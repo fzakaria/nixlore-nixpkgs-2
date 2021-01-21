@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Thu, 21 Jan 2021 21:41:43 +0000
-Message-ID: <109561.rc562215602@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.patch.ff43bbe53e37@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.patch.ff43bbe53e37@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jan 2021 21:45:12 +0000
+Message-ID: <109561.rc562217422@nixpkgs.nixlore.dev>
+In-Reply-To: <109561.rc559269148@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev> <109561.rc559269148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r562215602
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r562217422
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,179 @@
+> @@ -0,0 +1,342 @@
 > [...]
-> +  options.services.matrix-dendrite = {
-> +    enable = lib.mkEnableOption "matrix.org dendrite";
-> +    stateDir = lib.mkOption {
-> +      type = lib.types.str;
-> +      default = "matrix-dendrite";
-> +      description = ''
-> +        The directory where matrix-dendrite stores its stateful data such as
-> +        certificates, media and uploads.
+> +        description = ''
+> +          The directory where matrix-dendrite stores its stateful data such as
+> +          certificates, media and uploads.
+> +        '';
+> +      };
+> +      settings = lib.mkOption {
+> +        type = lib.types.submodule {
+> +          freeformType = settingsFormat.type;
 
-This is a bit misleading, as it's not the directory path directly, but just the directory name under `/var/lib`. I suggest either making this non-configurable (since anything outside of `/var/lib` is not supported by systemd's `StateDirectory`, and there's little reason for anybody to choose anything other than `matrix-dendrite`), or to make it fully configurable by not relying on systemd's `StateDirectory`.
+Thank you! That makes sense. One other question: Settings itself is ultimately written (in it's entirety) as the configuration yaml (dendrite.yaml). There are probably other settings that I would want to declare without associated options which would be used to populate the command line flags to the daemon, which I'm currently doing with options (since if I put these under settings, they will be incorrectly written to the yaml). Is there a convention for multiple submodules that you had in mind, when you have multiple different configuration files for example?
