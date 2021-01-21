@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages: update
-Date: Wed, 09 Dec 2020 22:57:50 +0000
-Message-ID: <105534.merged.1607554670@nixpkgs.nixlore.dev>
-In-Reply-To: <105534@nixpkgs.nixlore.dev>
-References: <105534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2020-10-18T21-54-12Z -> 2020-11-25T22-36-25Z
+Date: Thu, 21 Jan 2021 18:12:36 +0000
+Message-ID: <105529.c764839702@nixpkgs.nixlore.dev>
+In-Reply-To: <105529@nixpkgs.nixlore.dev>
+References: <105529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105534
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105529#issuecomment-764839702
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f493e6264372fd420a9d72d75136a4564e9aca48.
+@SuperSandro2000 They have release many versions since the broken one. Can you update to the latest and try it on Mac?
