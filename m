@@ -1,31 +1,74 @@
-From: "invokesus" <invokesus@users.noreply.github.com>
+From: "Souvik Sen" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzstream: init at 1.5
-Date: Thu, 21 Jan 2021 12:56:59 +0000
-Message-ID: <110330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzstream: init at 1.5
+Date: Thu, 21 Jan 2021 12:57:00 +0000
+Message-ID: <110330.patch.8d6960141862@nixpkgs.nixlore.dev>
+In-Reply-To: <110330@nixpkgs.nixlore.dev>
+References: <110330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110330/commits/8d69601418620eaa445653eddc4326d184dd3bdd
 X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110330
-base-commit: 508aacd58928ce49c9670813136fab5d6b6c0749
+ .../libraries/gzstream/default.nix            | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/gzstream/default.nix
+
+diff --git a/pkgs/development/libraries/gzstream/default.nix b/pkgs/development/libraries/gzstream/default.nix
+new file mode 100644
+index 000000000000..74ff1124436d
+--- /dev/null
++++ b/pkgs/development/libraries/gzstream/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, lib, fetchurl, zlib }:
++
++stdenv.mkDerivation rec {
++  pname = "gzstream";
++  version = "1.5";
++
++  src = fetchurl {
++    url = "https://archive.org/download/httpswww.cs.unc.eduresearchcompgeomgzstreamgzstream.tgz/gzstream.tgz";
++    sha256 = "00y19pqjsdj5zcrx4p9j56pl73vayfwnb7y2hvp423nx0cwv5b4r";
++  };
++
++  buildInputs = [ zlib ];
++
++  # Remove precompiled object file.
++  preBuild = ''
++    rm gzstream.o
++  '';
++
++  doCheck = true;
++  checkTarget = "test";
++
++  # The makefile supplied doesn't provide an install target.
++  installPhase = ''
++    mkdir -p $out/{include,lib}
++    cp gzstream.h $out/include
++    cp libgzstream.a $out/lib
++  '';
++
++  meta = with lib; {
++    description = "A small library for providing zlib functionality in a C++ iostream";
++    homepage = "https://www.cs.unc.edu/Research/compgeom/gzstream";
++    license = licenses.lgpl21Plus;
++    maintainers = [ teams.deshaw.members ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ecb5d9dd090..c93d8d4b0502 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13992,6 +13992,8 @@ in
+ 
+   gwenhywfar = callPackage ../development/libraries/aqbanking/gwenhywfar.nix { };
+ 
++  gzstream = callPackage ../development/libraries/gzstream { };
++
+   hamlib = callPackage ../development/libraries/hamlib { };
+ 
+   heimdal = callPackage ../development/libraries/kerberos/heimdal.nix {
