@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cjson: init at 1.7.14
-Date: Thu, 21 Jan 2021 21:20:16 +0000
-Message-ID: <107169.rc562204270@nixpkgs.nixlore.dev>
-In-Reply-To: <107169.patch.5c3307466072@nixpkgs.nixlore.dev>
-References: <107169@nixpkgs.nixlore.dev> <107169.patch.5c3307466072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: init at 4.0.2
+Date: Thu, 21 Jan 2021 23:23:58 +0000
+Message-ID: <107405.c765005237@nixpkgs.nixlore.dev>
+In-Reply-To: <107405@nixpkgs.nixlore.dev>
+References: <107405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107169#discussion_r562204270
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107405#issuecomment-765005237
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cjson/default.nix b/pkgs/development/libraries/cjson/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, fetchFromGitHub, cmake }:
-
-```suggestion
-{ stdenv, lib, fetchFromGitHub, cmake }:
-```
+Need to add `graphene` to `propagatedBuildInputs` as well; at least gtk4-rs won't build without it.
