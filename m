@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.databricks-connect: 7.3.6 -> 7.3.7
-Date: Thu, 21 Jan 2021 16:18:26 +0000
-Message-ID: <110305.r573499332@nixpkgs.nixlore.dev>
-In-Reply-To: <110305@nixpkgs.nixlore.dev>
-References: <110305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.18.78 -> 1.19.86
+Date: Thu, 21 Jan 2021 16:18:51 +0000
+Message-ID: <110329.merged.1611245931@nixpkgs.nixlore.dev>
+In-Reply-To: <110329@nixpkgs.nixlore.dev>
+References: <110329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110305#pullrequestreview-573499332
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110329
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 110305 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python37Packages.databricks-connect
-- python38Packages.databricks-connect
-- python39Packages.databricks-connect
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 9934ef3da9d4c828950ae74a19c261c64b3dda31.
