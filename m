@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
-Date: Thu, 21 Jan 2021 17:52:46 +0000
-Message-ID: <110365.c764827353@nixpkgs.nixlore.dev>
-In-Reply-To: <110365@nixpkgs.nixlore.dev>
-References: <110365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frp: 0.34.3 -> 0.35.0
+Date: Thu, 21 Jan 2021 17:52:53 +0000
+Message-ID: <110358.r573589091@nixpkgs.nixlore.dev>
+In-Reply-To: <110358@nixpkgs.nixlore.dev>
+References: <110358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#issuecomment-764827353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110358#pullrequestreview-573589091
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 110365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- vapoursynth
-- vapoursynth-editor
-- vapoursynth-mvtools
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
