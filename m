@@ -1,34 +1,52 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shotwell: 0.31.2 -> 0.31.3
-Date: Thu, 21 Jan 2021 08:57:20 +0000
-Message-ID: <110289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotwell: 0.31.2 -> 0.31.3
+Date: Thu, 21 Jan 2021 08:57:21 +0000
+Message-ID: <110289.patch.cd424d345363@nixpkgs.nixlore.dev>
+In-Reply-To: <110289@nixpkgs.nixlore.dev>
+References: <110289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110289/commits/cd424d34536376fd1cf39a5d7424ce362b34f7e7
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/j7wcr4nkgji5rz4480fm3ng2nqglza20-shotwell-0.31.2	   1.2G
-/nix/store/m8i084pqrl85lr15v5yvkqklxmkfkx47-shotwell-0.31.3	   1.2G
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110289
-base-commit: f217c0ea7c148ddc0103347051555c7c252dcafb
+ pkgs/applications/graphics/shotwell/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index 103a6ec3b6bc..bd9ad301d349 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -32,6 +32,7 @@
+ , itstool
+ , libgdata
+ , libchamplain
++, libsecret
+ , gsettings-desktop-schemas
+ , python3
+ }:
+@@ -40,11 +41,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shotwell";
+-  version = "0.31.2";
++  version = "0.31.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0ywzr6vgcz8yy60v0jp55na9lgqi4dbh2vakfphkcml1gpah0r2l";
++    sha256 = "1wkahbnnfxmi1jc5zmm3h761nrnkdks8lk0rj38bfkwg90h6zqwd";
+   };
+ 
+   nativeBuildInputs = [
+@@ -86,6 +87,7 @@ stdenv.mkDerivation rec {
+     gnome3.adwaita-icon-theme
+     libgdata
+     libchamplain
++    libsecret
+   ];
+ 
+   postPatch = ''
