@@ -1,38 +1,20 @@
-From: "Roxie Gibson" <me@roxxers.xyz>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomb: 2.8.1 -> 2.9
-Date: Thu, 21 Jan 2021 12:59:20 +0000
-Message-ID: <110331.patch.7a737bfd298c@nixpkgs.nixlore.dev>
-In-Reply-To: <110331@nixpkgs.nixlore.dev>
-References: <110331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libexosip: 4.1.0 -> 5.2.0
+Date: Thu, 21 Jan 2021 13:05:37 +0000
+Message-ID: <110231.c764629700@nixpkgs.nixlore.dev>
+In-Reply-To: <110231@nixpkgs.nixlore.dev>
+References: <110231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110331/commits/7a737bfd298c85d2ae88ed43283d68045debb32f
-X-GitHub-Login: Roxxers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110231#issuecomment-764629700
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tomb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Either update sipwitch, too or try to find a patch.
 
-diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-index 438934f07d5b..af04476aa1d0 100644
---- a/pkgs/os-specific/linux/tomb/default.nix
-+++ b/pkgs/os-specific/linux/tomb/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tomb";
--  version = "2.8.1";
-+  version = "2.9";
- 
-   src = fetchFromGitHub {
-     owner  = "dyne";
-     repo   = "Tomb";
-     rev    = "v${version}";
--    sha256 = "03zj9az5626kjg96rkqr5sjydqwlrzhz0gq35r62sajv6mn2qm6s";
-+    sha256 = "0d6vmfcf4kd0p2bcljmdnyc2fmbwvar81cc472zx86r7yc3ih102";
-   };
- 
-   buildInputs = [ sudo zsh pinentry ];
+Sorry I missed that, I do not have `NIXPKGS_ALLOW_INSECURE=1` set so it seems that my local run of nixpkgs-review did not show me the issue.
+
+I'm not sure what to do here. The breaking change in the API of libexosip (`eXosip_call_build_prack`) does not seem trivial to fix, the upstream project seems dead (no commits since 2015 and barely any activity on the mailing list since 2016) and the maintainer of the package has step out in 2018 (66d7126255b96a3d9c1cc0cdd7c2cd79d1789758). Since liblinphone/linphone  which are depending upon libexosip are still well alive maybe it is worth to drop the sipswitch package so we can move forward.
+What do you think?
