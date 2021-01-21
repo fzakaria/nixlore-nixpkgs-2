@@ -1,34 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-cli: 2.2.4 -> 2.2.6
-Date: Thu, 21 Jan 2021 16:40:17 +0000
-Message-ID: <110340.c764778471@nixpkgs.nixlore.dev>
-In-Reply-To: <110340@nixpkgs.nixlore.dev>
-References: <110340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appgate-sdp: 5.1.2 -> 5.3.2
+Date: Thu, 21 Jan 2021 16:41:04 +0000
+Message-ID: <110347.rc562029269@nixpkgs.nixlore.dev>
+In-Reply-To: <110347.patch.ee73665fa096@nixpkgs.nixlore.dev>
+References: <110347@nixpkgs.nixlore.dev> <110347.patch.ee73665fa096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110340#issuecomment-764778471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110347#discussion_r562029269
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
+> @@ -92,11 +96,11 @@ let
+> [...]
+>    pname = "appgate-sdp";
+> -  version = "5.1.2";
+> +  version = "5.3.2";
+>  
+>    src = fetchurl {
+> -    url = "https://bin.appgate-sdp.com/5.1/client/appgate-sdp_${version}_amd64.deb";
+> -    sha256 = "0v4vfibg1giml3vfz2w7qypqzymvfchi5qm6vfagah2vfbkw7xc2";
+> +    url = "https://bin.appgate-sdp.com/5.3/client/appgate-sdp_${version}_amd64.deb";
 
-Result of `nixpkgs-review pr 110340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- protonvpn-cli
-- protonvpn-gui
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-protonvpn-gui:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+Could we calculate this number?
