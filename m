@@ -1,27 +1,17 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "afix-space" <afix-space@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Thu, 21 Jan 2021 02:37:43 +0000
-Message-ID: <109561.rc561504571@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.rc559554228@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.rc559554228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add cgit sub-service
+Date: Thu, 21 Jan 2021 03:03:21 +0000
+Message-ID: <109915.c764201238@nixpkgs.nixlore.dev>
+In-Reply-To: <109915@nixpkgs.nixlore.dev>
+References: <109915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r561504571
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109915#issuecomment-764201238
+X-GitHub-Login: afix-space
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +        Type = "oneshot";
-> +        DynamicUser = true;
-> +        StateDirectory = cfg.stateDir;
-> +        WorkingDirectory = workingDir;
-> +        RemainAfterExit = true;
-> +      };
-> +      script = lib.strings.concatStringsSep " " [
-> +        "generate-keys"
-
-Nvm fixed
+I had to make a new pull request. (I broke my branche, it's messy to repair)
+https://github.com/NixOS/nixpkgs/pull/110270
+I just corrected a few small oversights.
