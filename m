@@ -1,12 +1,12 @@
 From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signify: 25 -> 30
-Date: Thu, 21 Jan 2021 14:57:42 +0000
-Message-ID: <110308.c764700982@nixpkgs.nixlore.dev>
-In-Reply-To: <110308@nixpkgs.nixlore.dev>
-References: <110308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.1.10 -> 1.2.0
+Date: Thu, 21 Jan 2021 14:58:09 +0000
+Message-ID: <110301.c764701310@nixpkgs.nixlore.dev>
+In-Reply-To: <110301@nixpkgs.nixlore.dev>
+References: <110301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110308#issuecomment-764700982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110301#issuecomment-764701310
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
