@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compsize: 1.3 -> 1.4
-Date: Thu, 21 Jan 2021 13:43:22 +0000
-Message-ID: <110316.rc561889287@nixpkgs.nixlore.dev>
-In-Reply-To: <110316.patch.19dcf599feb3@nixpkgs.nixlore.dev>
-References: <110316@nixpkgs.nixlore.dev> <110316.patch.19dcf599feb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jfrog-cli: init at 1.43.2
+Date: Thu, 21 Jan 2021 13:44:24 +0000
+Message-ID: <110339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110316#discussion_r561889287
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110339
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/compsize/default.nix b/pkgs/os-specific/linux/compsize/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> -    repo = "compsize";
-> +    repo = pname;
->      rev = "v${version}";
-> -    sha256 = "1c69whla844nwis30jxbj00zkpiw3ccndhkmzjii8av5358mjn43";
-> +    sha256 = "0gk2vibfl9fh7biznlbr3dwknrwbm5q5602q95jbjvk185g9z126";
->    };
->  
->    buildInputs = [ btrfs-progs ];
+###### Motivation for this change
 
-It would be cool if you could update the license to gpl2Only or gpl2Plus.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110339
+base-commit: db4cede4160f25143fd882ba92e3cc2cd5f93ae0
