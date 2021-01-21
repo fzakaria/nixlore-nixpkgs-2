@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] asciidoc: 8.6.9 -> 9.0.4
-Date: Thu, 21 Jan 2021 10:37:09 +0000
-Message-ID: <102398.c764542714@nixpkgs.nixlore.dev>
-In-Reply-To: <102398@nixpkgs.nixlore.dev>
-References: <102398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
+Date: Thu, 21 Jan 2021 11:40:42 +0000
+Message-ID: <102341.c764585682@nixpkgs.nixlore.dev>
+In-Reply-To: <102341@nixpkgs.nixlore.dev>
+References: <102341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102398#issuecomment-764542714
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-764585682
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ please keep an eye on the staging channel on hydra :)
+Could we merge this so anbox is functional, while waiting for a PR that uses module patches?
