@@ -1,123 +1,103 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/libinput: change mouse device defaults
-Date: Thu, 21 Jan 2021 15:00:40 +0000
-Message-ID: <110350.patch.650653a146da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/libinput: add module tests
+Date: Thu, 21 Jan 2021 15:00:41 +0000
+Message-ID: <110350.patch.827612fef7ae@nixpkgs.nixlore.dev>
 In-Reply-To: <110350@nixpkgs.nixlore.dev>
 References: <110350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350/commits/650653a146dad1d33cbd2fb53acf6c0f55387de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350/commits/827612fef7ae8ae2892ccd5deb97e59f2c162bbc
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit changes some mouse device defaults that doesn't make sense
-(generally) for a mouse, like tapping/tappingDragLock or
-middleEmulation (it works in mouses, but unless you have a mouse with
-only 3 buttons it doesn't make much sense to have it enabled). They're
-now set to false or null depending of the case.
-
-Since those options can still be useful in some exotic cases, instead of
-disabling those options in mouse, I set them with `visible = false;`.
-This way, they don't show in manual, but in the case the user needs it
-can still be set.
 ---
- .../services/x11/hardware/libinput.nix        | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/libinput.nix                      | 41 +++++++++++++++++++
+ .../libraries/libinput/default.nix            |  5 +++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 nixos/tests/libinput.nix
 
-diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-index 9b0757153cc2..392284e6f3fc 100644
---- a/nixos/modules/services/x11/hardware/libinput.nix
-+++ b/nixos/modules/services/x11/hardware/libinput.nix
-@@ -1,5 +1,6 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c31a20e54088..db96766a0edf 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -202,6 +202,7 @@ in
+   latestKernel.hardened = handleTest ./hardened.nix { latestKernel = true; };
+   latestKernel.login = handleTest ./login.nix { latestKernel = true; };
+   leaps = handleTest ./leaps.nix {};
++  libinput = handleTest ./libinput.nix {};
+   lidarr = handleTest ./lidarr.nix {};
+   lightdm = handleTest ./lightdm.nix {};
+   limesurvey = handleTest ./limesurvey.nix {};
+diff --git a/nixos/tests/libinput.nix b/nixos/tests/libinput.nix
+new file mode 100644
+index 000000000000..7c81e533d61c
+--- /dev/null
++++ b/nixos/tests/libinput.nix
+@@ -0,0 +1,41 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }:
++
++with lib;
++
++{
++  name = "libinput";
++  meta.maintainers = with pkgs.lib.maintainers; [ thiagokokada ];
++
++  machine = { ... }:
++    {
++      imports = [
++        ./common/x11.nix
++        ./common/user-account.nix
++      ];
++
++      test-support.displayManager.auto.user = "alice";
++
++      services.xserver.libinput = {
++        enable = true;
++        mouse = {
++          accelProfile = "flat";
++          accelSpeed = "-0.5";
++        };
++      };
++    };
++
++  testScript = ''
++    def expect_xserver_option(option, value):
++        machine.succeed(f"""cat /var/log/X.0.log | grep 'Option "{option}" "{value}"'""")
++
++
++    machine.start()
++    machine.wait_for_x()
++    machine.succeed("cat /var/log/X.0.log | grep libinput")
++
++    expect_xserver_option("AccelProfile", "flat")
++    expect_xserver_option("AccelSpeed", "-0.5")
++    expect_xserver_option("NaturalScrolling", "off")
++    expect_xserver_option("HorizontalScrolling", "on")
++  '';
++})
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 8f1511de3304..bb6b4ac1f47a 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -3,6 +3,7 @@
+ , documentationSupport ? false, doxygen ? null, graphviz ? null # Documentation
+ , eventGUISupport ? false, cairo ? null, glib ? null, gtk3 ? null # GUI event viewer support
+ , testsSupport ? false, check ? null, valgrind ? null, python3 ? null
++, nixosTests
+ }:
  
-+with builtins;
- with lib;
+ assert documentationSupport -> doxygen != null && graphviz != null && python3 != null;
+@@ -81,6 +82,10 @@ stdenv.mkDerivation rec {
  
- let cfg = config.services.xserver.libinput;
-@@ -37,6 +38,7 @@ let cfg = config.services.xserver.libinput;
+   doCheck = testsSupport && stdenv.hostPlatform == stdenv.buildPlatform;
  
-       accelSpeed = mkOption {
-         type = types.nullOr types.str;
-+        example = "-0.5";
-         default = null;
-         description = "Cursor acceleration (how fast speed increases from minSpeed to maxSpeed).";
-       };
-@@ -44,6 +46,7 @@ let cfg = config.services.xserver.libinput;
-       buttonMapping = mkOption {
-         type = types.nullOr types.str;
-         default = null;
-+        example = "1 6 3 4 5 0 7";
-         description =
-           ''
-             Sets the logical button mapping for this device, see XSetPointerMapping(3). The string  must
-@@ -68,6 +71,7 @@ let cfg = config.services.xserver.libinput;
-       clickMethod = mkOption {
-         type = types.nullOr (types.enum [ "none" "buttonareas" "clickfinger" ]);
-         default = null;
-+        example = "buttonareas";
-         description =
-           ''
-             Enables a click method. Permitted values are <literal>none</literal>,
-@@ -85,7 +89,7 @@ let cfg = config.services.xserver.libinput;
- 
-       middleEmulation = mkOption {
-         type = types.bool;
--        default = true;
-+        default = getAttr deviceType { mouse = false; touchpad = true; };
-         description =
-           ''
-             Enables middle button emulation. When enabled, pressing the left and right buttons
-@@ -111,8 +115,9 @@ let cfg = config.services.xserver.libinput;
-       };
- 
-       scrollMethod = mkOption {
--        type = types.enum [ "twofinger" "edge" "button" "none" ];
--        default = "twofinger";
-+        type = types.nullOr (types.enum [ "twofinger" "edge" "button" "none" ]);
-+        default = getAttr deviceType { mouse = null; touchpad = "twofinger"; };
-+        visible = getAttr deviceType { mouse = false; touchpad = true; };
-         example = "edge";
-         description =
-           ''
-@@ -144,8 +149,9 @@ let cfg = config.services.xserver.libinput;
-       };
- 
-       tapping = mkOption {
--        type = types.bool;
--        default = true;
-+        type = types.nullOr types.bool;
-+        default = getAttr deviceType { mouse = null; touchpad = true; };
-+        visible = getAttr deviceType { mouse = false; touchpad = true; };
-         description =
-           ''
-             Enables or disables tap-to-click behavior.
-@@ -153,8 +159,9 @@ let cfg = config.services.xserver.libinput;
-       };
- 
-       tappingDragLock = mkOption {
--        type = types.bool;
--        default = true;
-+        type = types.nullOr types.bool;
-+        default = getAttr deviceType { mouse = null; touchpad = true; };
-+        visible = getAttr deviceType { mouse = false; touchpad = true; };
-         description =
-           ''
-             Enables or disables drag lock during tapping behavior. When enabled, a finger up during tap-
-@@ -201,11 +208,11 @@ let cfg = config.services.xserver.libinput;
-         Option "MiddleEmulation" "${xorgBool cfg.${deviceType}.middleEmulation}"
-         Option "NaturalScrolling" "${xorgBool cfg.${deviceType}.naturalScrolling}"
-         ${optionalString (cfg.${deviceType}.scrollButton != null) ''Option "ScrollButton" "${toString cfg.${deviceType}.scrollButton}"''}
--        Option "ScrollMethod" "${cfg.${deviceType}.scrollMethod}"
-+        ${optionalString (cfg.${deviceType}.scrollMethod != null) ''Option "ScrollMethod" "${cfg.${deviceType}.scrollMethod}"''}
-         Option "HorizontalScrolling" "${xorgBool cfg.${deviceType}.horizontalScrolling}"
-         Option "SendEventsMode" "${cfg.${deviceType}.sendEventsMode}"
--        Option "Tapping" "${xorgBool cfg.${deviceType}.tapping}"
--        Option "TappingDragLock" "${xorgBool cfg.${deviceType}.tappingDragLock}"
-+        ${optionalString (cfg.${deviceType}.tapping != null) ''Option "Tapping" "${xorgBool cfg.${deviceType}.tapping}"''}
-+        ${optionalString (cfg.${deviceType}.tappingDragLock != null) ''Option "TappingDragLock" "${xorgBool cfg.${deviceType}.tappingDragLock}"''}
-         Option "DisableWhileTyping" "${xorgBool cfg.${deviceType}.disableWhileTyping}"
-         ${cfg.${deviceType}.additionalOptions}
-   '';
++  passthru.tests = {
++    libinput-module = nixosTests.libinput;
++  };
++
+   meta = {
+     description = "Handles input devices in Wayland compositors and provides a generic X.Org input driver";
+     homepage    = "https://www.freedesktop.org/wiki/Software/libinput/";
