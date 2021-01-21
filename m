@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-pushgateway: 1.3.0 -> 1.3.1
-Date: Thu, 21 Jan 2021 00:27:54 +0000
-Message-ID: <110247.patch.799804ca6242@nixpkgs.nixlore.dev>
-In-Reply-To: <110247@nixpkgs.nixlore.dev>
-References: <110247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.*: use spaces for indentation
+Date: Thu, 21 Jan 2021 00:30:47 +0000
+Message-ID: <110248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110247/commits/799804ca6242887f952db3159435037e9e6c83ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110248
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/pushgateway.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-index 0d47211005f2..db9e0f0658fe 100644
---- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
-+++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "pushgateway";
--  version = "1.3.0";
-+  version = "1.3.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/prometheus/pushgateway";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "prometheus";
-     repo = "pushgateway";
--    sha256 = "0ll6s8yqcx3fgn6gzmfb1bsfykl0ra6383nyw1kjbj260w200gls";
-+    sha256 = "sha256-z8xM9rq7wKH7bwzjSmGh+2pO5Y10szmIH82ztRrOCNs=";
-   };
- 
-   buildUser = "nix@nixpkgs";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110248
+base-commit: 569987c1be8d42302a4238b3dc39d16ac70bdfb6
