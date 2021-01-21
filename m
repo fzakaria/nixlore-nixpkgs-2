@@ -1,31 +1,86 @@
-From: "invokesus" <invokesus@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] remctl: init at 3.17
-Date: Thu, 21 Jan 2021 13:35:39 +0000
-Message-ID: <110336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] remctl: init at 3.18
+Date: Thu, 21 Jan 2021 13:35:40 +0000
+Message-ID: <110336.patch.74c64b7e1cff@nixpkgs.nixlore.dev>
+In-Reply-To: <110336@nixpkgs.nixlore.dev>
+References: <110336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110336/commits/74c64b7e1cffe007fbc0859fcb695af8d0cccece
 X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110336
-base-commit: e43444eb88d79d45748d9889c2f23f8afa1333ac
+ pkgs/by-name/re/remctl/package.nix | 61 ++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/re/remctl/package.nix
+
+diff --git a/pkgs/by-name/re/remctl/package.nix b/pkgs/by-name/re/remctl/package.nix
+new file mode 100644
+index 000000000000..4f92d04faf56
+--- /dev/null
++++ b/pkgs/by-name/re/remctl/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchgit,
++  autoreconfHook,
++  libevent,
++  krb5,
++  openssl,
++  perl,
++  pkg-config,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "remctl";
++  version = "3.18";
++
++  src = fetchgit {
++    url = "git://git.eyrie.org/kerberos/remctl.git";
++    rev = "release/${finalAttrs.version}";
++    sha256 = "sha256-4KzNhFswNTwcXrDBAfRyr502zwRQ3FACV8gDfBm7M0A";
++  };
++
++  # Fix references to /usr/bin/perl in tests and
++  # disable acl/localgroup test that does not work in sandbox.
++  postPatch = ''
++    patchShebangs tests
++    sed -i '\,server/acl/localgroup,d' tests/TESTS
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++    perl
++    pkg-config
++  ];
++
++  buildInputs = [
++    krb5
++    libevent
++    openssl
++  ];
++
++  # Invokes pod2man to create man pages required by Makefile.
++  preConfigure = ''
++    ./bootstrap
++  '';
++
++  makeFlags = [
++    "LD=$(CC)"
++    "REMCTL_PERL_FLAGS='--prefix=$(out)'"
++    "REMCTL_PYTHON_INSTALL='--prefix=$(out)'"
++  ];
++
++  checkTarget = "check-local";
++
++  meta = with lib; {
++    description = "Remote execution tool";
++    homepage = "https://www.eyrie.org/~eagle/software/remctl";
++    mainProgram = "remctl";
++    license = licenses.mit;
++    maintainers = teams.deshaw.members;
++  };
++})
