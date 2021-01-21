@@ -1,15 +1,36 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: 5.1.2 -> 5.3.2
-Date: Thu, 21 Jan 2021 19:35:50 +0000
-Message-ID: <110347.c764887403@nixpkgs.nixlore.dev>
-In-Reply-To: <110347@nixpkgs.nixlore.dev>
-References: <110347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin: drop packages maloader and opencflite
+Date: Thu, 21 Jan 2021 19:35:55 +0000
+Message-ID: <110385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110347#issuecomment-764887403
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110385
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed warnings and added shell substring magic for version calculation @SuperSandro2000 😃
+
+###### Motivation for this change
+Step-1 to clean up darwinp-ackages.nix
+
+maloader: broken for 3.5 yrs, inactive for 2 yrs
+opencflite: only used by maloader, inactive for 5.5 yrs
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110385
+base-commit: afa23b8a4be2e536cb6f905833a76f1434dffc65
