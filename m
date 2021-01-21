@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Evolution ews: wrap evolution and evolution data server, fix nixos module.
-Date: Thu, 21 Jan 2021 19:42:45 +0000
-Message-ID: <103135.merged.1611258165@nixpkgs.nixlore.dev>
-In-Reply-To: <103135@nixpkgs.nixlore.dev>
-References: <103135@nixpkgs.nixlore.dev>
+Subject: Re: Maintainer team wanted for looking after pkgsStatic
+Date: Thu, 21 Jan 2021 21:18:18 +0000
+Message-ID: <103290.c764947790@nixpkgs.nixlore.dev>
+In-Reply-To: <103290@nixpkgs.nixlore.dev>
+References: <103290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103135
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103290#issuecomment-764947790
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ed3d2df76cd1f637c6163858ac0e1db9cdf7b00.
+hi, yeah, just found this issue but have been going through a number of things trying to get pkgsMusl working again for essentially the same set of packages in release-small. so i'm interested in this and working on it, i guess.
