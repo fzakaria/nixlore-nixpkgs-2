@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mackerel-agent: 0.70.3 -> 0.71.0
-Date: Thu, 21 Jan 2021 17:56:47 +0000
-Message-ID: <110092.merged.1611251807@nixpkgs.nixlore.dev>
-In-Reply-To: <110092@nixpkgs.nixlore.dev>
-References: <110092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: 0.31.2 -> 0.31.3
+Date: Thu, 21 Jan 2021 17:56:57 +0000
+Message-ID: <110289.c764829938@nixpkgs.nixlore.dev>
+In-Reply-To: <110289@nixpkgs.nixlore.dev>
+References: <110289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110092
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110289#issuecomment-764829938
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 998aa2ab869de4d7828c700df203ac26b8f513e9.
+Thanks!
