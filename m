@@ -1,32 +1,68 @@
-From: "pjjw" <pjjw@users.noreply.github.com>
+From: "Peter Woodman" <peter@shortbus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
-Date: Thu, 21 Jan 2021 22:57:31 +0000
-Message-ID: <110405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] musl-fts: init at 1.2.7
+Date: Thu, 21 Jan 2021 22:57:32 +0000
+Message-ID: <110405.patch.bcff2ac7eb8c@nixpkgs.nixlore.dev>
+In-Reply-To: <110405@nixpkgs.nixlore.dev>
+References: <110405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405/commits/bcff2ac7eb8c5b198f9e4bf1827dad6f44a0a2b9
 X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Trying to restore runctionality to a good amount of pkgsMusl- have copied the approach Alpine uses to get elfutils working in nixpkgs. Had to add two additional packages that are there essentially just for musl packages.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this is in service of getting elfutils building against musl-libc again.
+the currently-included netbsd.fts package has a bunch of #define
+collisions with current elfutils, so pulling this library in, which is
+what both void and alpine linux do.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110405
-base-commit: 98cc48e3f71ee952eeb1d811a154e086460254fa
+ pkgs/os-specific/linux/musl-fts/default.nix | 25 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/musl-fts/default.nix
+
+diff --git a/pkgs/os-specific/linux/musl-fts/default.nix b/pkgs/os-specific/linux/musl-fts/default.nix
+new file mode 100644
+index 000000000000..cdb1cca47c6a
+--- /dev/null
++++ b/pkgs/os-specific/linux/musl-fts/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config }:
++
++stdenv.mkDerivation rec {
++  pname = "musl-fts";
++  version = "1.2.7";
++
++  src = fetchFromGitHub {
++    owner = "void-linux";
++    repo = "musl-fts";
++    rev = "v${version}";
++    sha256 = "Azw5qrz6OKDcpYydE6jXzVxSM5A8oYWAztrHr+O/DOE=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/void-linux/musl-fts";
++    description = "An implementation of fts(3) for musl-libc";
++    platforms = platforms.linux;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.pjjw ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e096bc1e36a7..033d73f048c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19489,6 +19489,8 @@ in
+ 
+   musl = callPackage ../os-specific/linux/musl { };
+ 
++  musl-fts = callPackage ../os-specific/linux/musl-fts { };
++
+   nushell = callPackage ../shells/nushell {
+     inherit (darwin.apple_sdk.frameworks) AppKit Security;
+   };
