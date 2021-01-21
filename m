@@ -1,15 +1,15 @@
-From: "krzkrzkrz" <krzkrzkrz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: weechat multiline.pl broken due to legacy Pod::Select being remove from perl
-Date: Thu, 21 Jan 2021 08:14:17 +0000
-Message-ID: <106506.c764461870@nixpkgs.nixlore.dev>
-In-Reply-To: <106506@nixpkgs.nixlore.dev>
-References: <106506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.opam-file-format: 2.0.0 -> 2.1.2
+Date: Thu, 21 Jan 2021 14:06:58 +0000
+Message-ID: <106107.merged.1611238018@nixpkgs.nixlore.dev>
+In-Reply-To: <106107@nixpkgs.nixlore.dev>
+References: <106107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106506#issuecomment-764461870
-X-GitHub-Login: krzkrzkrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106107
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those wondering, on Arch, one should install `perl-pod-parser`. Also highlighted https://wiki.archlinux.org/index.php/WeeChat#Problem_loading_multiline.pl
+Merged into master as 6410340ea92be069fd1ae65b1e79494416946dd8.
