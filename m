@@ -1,42 +1,42 @@
 From: "Alexander Krimm" <alex@wirew0rm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] scenebuilder: init at 15.0.0
-Date: Thu, 21 Jan 2021 22:16:41 +0000
-Message-ID: <110398.patch.91e408f47f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] scenic-view: init at 11.0.2
+Date: Thu, 21 Jan 2021 22:16:42 +0000
+Message-ID: <110398.patch.ddfc9e0dc3dd@nixpkgs.nixlore.dev>
 In-Reply-To: <110398@nixpkgs.nixlore.dev>
 References: <110398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398/commits/91e408f47f0fc1887becf52f7472e6b5f9f646c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398/commits/ddfc9e0dc3dd614c9af0fe1fdab4684b50a28979
 X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/scenebuilder/default.nix            | 116 ++++++++++++++++++
+ .../development/tools/scenic-view/default.nix | 113 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 118 insertions(+)
- create mode 100644 pkgs/development/tools/scenebuilder/default.nix
+ 2 files changed, 115 insertions(+)
+ create mode 100644 pkgs/development/tools/scenic-view/default.nix
 
-diff --git a/pkgs/development/tools/scenebuilder/default.nix b/pkgs/development/tools/scenebuilder/default.nix
+diff --git a/pkgs/development/tools/scenic-view/default.nix b/pkgs/development/tools/scenic-view/default.nix
 new file mode 100644
-index 000000000000..3d3b6bbe9d7a
+index 000000000000..6575f490a22c
 --- /dev/null
-+++ b/pkgs/development/tools/scenebuilder/default.nix
-@@ -0,0 +1,116 @@
-+{ lib, stdenv, fetchFromGitHub, jdk, gradleGen, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper, glib, wrapGAppsHook }:
++++ b/pkgs/development/tools/scenic-view/default.nix
+@@ -0,0 +1,113 @@
++{ lib, stdenv, fetchFromGitHub, jdk, gradleGen, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper }:
 +let
 +  # The default one still uses jdk8 (#89731)
 +  gradle = (gradleGen.override (old: { java = jdk; })).gradle_latest;
 +
-+  pname = "scenebuilder";
-+  version = "15.0.1";
++  pname = "scenic-view";
++  version = "11.0.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "gluonhq";
++    owner = "JonathanGiles";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "0dqlpfgr9qpmk62zsnhzw4q6n0swjqy00294q0kb4djp3jn47iz4";
++    sha256 = "1idfh9hxqs4fchr6gvhblhvjqk4mpl4rnpi84vn1l3yb700z7dwy";
 +  };
 +
 +  deps = stdenv.mkDerivation {
@@ -47,7 +47,7 @@ index 000000000000..3d3b6bbe9d7a
 +
 +    buildPhase = ''
 +      export GRADLE_USER_HOME=$(mktemp -d);
-+      gradle --no-daemon build -x test
++      gradle --no-daemon build
 +    '';
 +
 +    # Mavenize dependency paths
@@ -58,9 +58,9 @@ index 000000000000..3d3b6bbe9d7a
 +        | sh
 +    '';
 +
-+    outputHashAlgo = "sha256";
++    outputHashAlgo =  "sha256";
 +    outputHashMode = "recursive";
-+    outputHash = "0n93kb8pajlbidvdrsf3hwcwqzvgdm6dnly7wvk3vpargx6k7y1r";
++    outputHash = "0d6qs0wg2nfxyq85q46a8dcdqknz9pypb2qmvc8k2w8vcdac1y7n";
 +  };
 +
 +  # Point to our local deps repo
@@ -91,27 +91,23 @@ index 000000000000..3d3b6bbe9d7a
 +  '';
 +
 +  desktopItem = makeDesktopItem {
-+    name = "Scene Builder";
-+    exec = "scenebuilder";
-+    icon = "scenebuilder";
-+    comment = "A visual, drag'n'drop, layout tool for designing JavaFX application user interfaces.";
++    name = pname;
 +    desktopName = pname;
++    exec = pname;
++    comment = "JavaFx application to visualize and modify the scenegraph of running JavaFx applications.";
 +    mimeType = "application/java;application/java-vm;application/java-archive";
 +    categories = "Development";
 +  };
 +
 +in stdenv.mkDerivation rec {
-+  inherit pname src version;
-+
-+  nativeBuildInputs = [ jdk gradle makeWrapper glib wrapGAppsHook ];
-+
-+  dontWrapGApps = true; # prevent double wrapping
++  inherit pname version src;
++  nativeBuildInputs = [ jdk gradle makeWrapper ];
 +
 +  buildPhase = ''
 +    runHook preBuild
 +
 +    export GRADLE_USER_HOME=$(mktemp -d)
-+    gradle -PVERSION=${version} --offline --no-daemon --info --init-script ${gradleInit} build -x test
++    gradle --offline --no-daemon --info --init-script ${gradleInit} build
 +
 +    runHook postBuild
 +    '';
@@ -119,36 +115,37 @@ index 000000000000..3d3b6bbe9d7a
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/bin $out/share/{${pname},icons/hicolor/128x128/apps}
-+    cp app/build/libs/SceneBuilder-${version}-all.jar $out/share/${pname}/${pname}.jar
-+    cp app/build/resources/main/com/oracle/javafx/scenebuilder/app/SB_Logo.png $out/share/icons/hicolor/128x128/apps/scenebuilder.png
++    mkdir -p $out/bin $out/share/${pname}
++    cp build/libs/scenicview.jar $out/share/${pname}/${pname}.jar
++    makeWrapper ${jdk}/bin/java $out/bin/${pname} --add-flags "-jar $out/share/${pname}/${pname}.jar"
 +
 +    runHook postInstall
 +  '';
 +
-+  postFixup = ''
-+    makeWrapper ${jdk}/bin/java $out/bin/${pname} --add-flags "-jar $out/share/${pname}/${pname}.jar" "''${gappsWrapperArgs[@]}"
-+    '';
-+
 +  desktopItems = [ desktopItem ];
 +
 +  meta = with lib; {
-+    description = "A visual, drag'n'drop, layout tool for designing JavaFX application user interfaces.";
-+    homepage = "https://gluonhq.com/products/scene-builder/";
-+    license = licenses.bsd3;
++    description = "JavaFx application to visualize and modify the scenegraph of running JavaFx applications.";
++    longDescription = ''
++      A JavaFX application designed to make it simple to understand the current state of your application scenegraph
++      and to also easily manipulate properties of the scenegraph without having to keep editing your code.
++      This lets you find bugs and get things pixel perfect without having to do the compile-check-compile dance.
++    '';
++    homepage = "https://github.com/JonathanGiles/scenic-view/";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ wirew0rm ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc5c9fff4816..a28023aee1fe 100644
+index a28023aee1fe..a047682bb281 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12737,6 +12737,8 @@ in
+@@ -12739,6 +12739,8 @@ in
  
-   schemaspy = callPackage ../development/tools/database/schemaspy { };
+   scenebuilder = callPackage ../development/tools/scenebuilder { };
  
-+  scenebuilder = callPackage ../development/tools/scenebuilder { };
++  scenic-view = callPackage ../development/tools/scenic-view { };
 +
    shncpd = callPackage ../tools/networking/shncpd { };
  
