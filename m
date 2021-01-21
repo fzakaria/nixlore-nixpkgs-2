@@ -1,36 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exodus: 21.1.7 -> 21.1.18
-Date: Thu, 21 Jan 2021 23:40:04 +0000
-Message-ID: <110415.patch.2c3a8d9ec568@nixpkgs.nixlore.dev>
-In-Reply-To: <110415@nixpkgs.nixlore.dev>
-References: <110415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-hcl: init at 2020-09-07
+Date: Thu, 21 Jan 2021 23:44:43 +0000
+Message-ID: <110390.c765012736@nixpkgs.nixlore.dev>
+In-Reply-To: <110390@nixpkgs.nixlore.dev>
+References: <110390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110415/commits/2c3a8d9ec568806aaf3c72a28abef2735d3d1e98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110390#issuecomment-765012736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/exodus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It's a little bit unfortunate that the upstream repos don't work with tags for the releases.
 
-diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-index 37ad808de8a6..72af1af9536d 100644
---- a/pkgs/applications/blockchains/exodus/default.nix
-+++ b/pkgs/applications/blockchains/exodus/default.nix
-@@ -4,11 +4,11 @@ cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa }:
- 
- stdenv.mkDerivation rec {
-   pname = "exodus";
--  version = "21.1.7";
-+  version = "21.1.18";
- 
-   src = fetchurl {
-     url = "https://downloads.exodus.io/releases/${pname}-linux-x64-${version}.zip";
--    sha256 = "sha256-im0z3g225EhboJFoHBweHefn2QAKvYGSAP7e4Mz6Jm8=";
-+    sha256 = "sha256-cc0m1gOwIY4M0ljSSdj8WaQfU/ikGI1Zlf8gGDdht4Q=";
-   };
- 
-   sourceRoot = ".";
+That is a generally problem in the vim ecosystem and nothing nixpkgs can solve alone.
+
+> If you have the resources, filing upstream issues for this lack of tags might be worthwhile.
+
+That would be about 687 vim plugins to create for. Plug does not even have support for git tags.
+
+> That way it's not only slightly more effort for us to keep nixpkgs up to date, but also from a security perspective it's less clear that these are the actual blessed releases
+
+That is a general problem with GitHub. It might be worth it to look into ways to prevent those fetches completely in nixpkgs.
