@@ -1,25 +1,23 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Google set to limit Chromium usage of Google APIs
-Date: Thu, 21 Jan 2021 00:11:47 +0000
-Message-ID: <110245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.glicko: unbreak
+Date: Thu, 21 Jan 2021 00:13:55 +0000
+Message-ID: <110161.r572800325@nixpkgs.nixlore.dev>
+In-Reply-To: <110161@nixpkgs.nixlore.dev>
+References: <110161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110245
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110161#pullrequestreview-572800325
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this blog post [1], Google states that after March 15, 2021, they will be limiting access to various Google APIs that they are now describing as "private" and "only intended for Google's use".  The most notable of this apparently includes "Chrome sync" which allows syncing bookmarks / browser history / etc. across multiple browsers logged-in to a given Google account.
+Changes requested.
 
-Additionally, emails [2] have been sent out to chromium maintainers from other Linux distros stating that users of their chromium-based browser will no longer be able to sign in to their Google accounts.  They recommend these chromium-based browsers remove `google_default_client_id` and `google_default_client_secret` from the build configuration, or alternatively, set `--allow-browser-signin=false` at startup.
+@Prillan Can you rebase this on the `haskell-updates` branch (and make sure to change the base branch here on GitHub as well)?
 
-@edolstra  Did we get a similar email as the one shown in [2]?
+After you make this change, I'll merge in this PR.
 
-[1] https://blog.chromium.org/2021/01/limiting-private-api-availability-in.html
-[2] https://groups.google.com/a/chromium.org/g/chromium-packagers/c/SG6jnsP4pWM/m/HdoGEO0qCwAJ
+-------------------------------
 
-CC @primeos @thefloweringash @bendlas
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110245
+We generally try to make most Haskell-related changes to the `haskell-updates` branch.  That branch gets merged into `master` about once a week.  Here's the next PR that will get merged into master, in case you want to follow progress: https://github.com/NixOS/nixpkgs/pull/109474
