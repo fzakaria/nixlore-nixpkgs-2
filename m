@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.18.78 -> 1.19.86
-Date: Thu, 21 Jan 2021 16:19:37 +0000
-Message-ID: <110277.closed.1611245977@nixpkgs.nixlore.dev>
-In-Reply-To: <110277@nixpkgs.nixlore.dev>
-References: <110277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 2.6.8 -> 2.8.1
+Date: Thu, 21 Jan 2021 16:21:31 +0000
+Message-ID: <110268.merged.1611246091@nixpkgs.nixlore.dev>
+In-Reply-To: <110268@nixpkgs.nixlore.dev>
+References: <110268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110277
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 84229678d28bfae62c336f57b18382f9e43cae2c.
