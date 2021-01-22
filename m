@@ -1,16 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.8.26-1 -> 0.8.27
-Date: Fri, 22 Jan 2021 17:18:39 +0000
-Message-ID: <110515.c765564763@nixpkgs.nixlore.dev>
-In-Reply-To: <110515@nixpkgs.nixlore.dev>
-References: <110515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.19.0 -> 2.20.0
+Date: Fri, 22 Jan 2021 17:23:39 +0000
+Message-ID: <110513.c765567596@nixpkgs.nixlore.dev>
+In-Reply-To: <110513@nixpkgs.nixlore.dev>
+References: <110513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110515#issuecomment-765564763
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110513#issuecomment-765567596
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 110513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+  1 package built:
+
+- ledger-live-desktop
