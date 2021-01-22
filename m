@@ -1,23 +1,24 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
-Date: Fri, 22 Jan 2021 17:59:59 +0000
-Message-ID: <110473.c765587660@nixpkgs.nixlore.dev>
-In-Reply-To: <110473@nixpkgs.nixlore.dev>
-References: <110473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Fri, 22 Jan 2021 18:00:38 +0000
+Message-ID: <110512.rc562807904@nixpkgs.nixlore.dev>
+In-Reply-To: <110512.patch.226299e1a2e8@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev> <110512.patch.226299e1a2e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-765587660
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r562807904
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's because `/etc/resolv.conf` in my toolbox container is a link to a file that not exists inside the container.
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -70,8 +72,8 @@ let
+>          installPhase = if installPhase != null then installPhase else ''
+>            runHook preInstall
+>            mkdir -p $out
+> -          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+> -          runHook postInstall
+> +          find -not \( -path ${everythingFile} -or -path ${interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
 
-```bash
-$ ls -l /etc/resolv.conf 
-lrwxrwxrwx 1 root root 32 Jan 22 17:39 /etc/resolv.conf -> /run/host/etc/static/resolv.conf
-
-$ ls -l /run/host/etc/static/resolv.conf
-ls: cannot access '/run/host/etc/static/resolv.conf': No such file or directory
-```
+Is this necessary? If the `Everything.agda` file is actually called `Everything.agda.tex` then the `everythingFile` variable should be `Everything.agda.tex` right?
