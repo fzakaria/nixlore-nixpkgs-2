@@ -1,18 +1,19 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodePackages: regenerate with node2nix 1.9.0
-Date: Fri, 22 Jan 2021 21:52:11 +0000
-Message-ID: <110545.c765705319@nixpkgs.nixlore.dev>
-In-Reply-To: <110545@nixpkgs.nixlore.dev>
-References: <110545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
+Date: Fri, 22 Jan 2021 21:52:24 +0000
+Message-ID: <110270.c765705387@nixpkgs.nixlore.dev>
+In-Reply-To: <110270@nixpkgs.nixlore.dev>
+References: <110270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110545#issuecomment-765705319
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#issuecomment-765705387
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of it is done. There are still a bunch of packages I could get some help with:
+> Because nginx is the most popular webserver.
 
-* I did not understand how to regenerate: `./pkgs/tools/graphics/ldgallery/viewer`
-* `spacegun` does not build. I suspect it was already broken (because of a missing supplemental dependency: `node-pre-gyp`. I can fix this package, albeit with a work around. This package can more conveniently generated when this issue is implemented in a future node2nix release allowing you to easily deploy remote development projects: https://github.com/svanderburg/node2nix/issues/207
+Well I like nginx as well :) And I understand that we may want to have a module with an nginx config for cgit. But what's wrong with adding its own module in its own namespace (the same is done for e.g. `services.nextcloud` and a few other things that mostly need nginx and some kind of backend behind that).
+
+That said I've just seen that there seems to be a module in the httpd "namespace" already, so I'm actually wondering why this was added in the first place :smile:
