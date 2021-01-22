@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "afix-space" <afix-space@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 1.27.4 -> 1.28.0
-Date: Fri, 22 Jan 2021 22:25:29 +0000
-Message-ID: <110283.merged.1611354329@nixpkgs.nixlore.dev>
-In-Reply-To: <110283@nixpkgs.nixlore.dev>
-References: <110283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
+Date: Fri, 22 Jan 2021 22:28:52 +0000
+Message-ID: <110270.c765719608@nixpkgs.nixlore.dev>
+In-Reply-To: <110270@nixpkgs.nixlore.dev>
+References: <110270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110283
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#issuecomment-765719608
+X-GitHub-Login: afix-space
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6d4197e4f27877aae93dc92c68c75365aa17160.
+@Ma27  In my newbie opinion the location is consistent with the current structure of nixpkgs. but the question is relevant ...
