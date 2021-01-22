@@ -1,15 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.0.4 -> 2.0.5
-Date: Fri, 22 Jan 2021 11:52:19 +0000
-Message-ID: <110449.c765347530@nixpkgs.nixlore.dev>
-In-Reply-To: <110449@nixpkgs.nixlore.dev>
-References: <110449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tmb: 0.1.0 -> 0.1.1
+Date: Fri, 22 Jan 2021 11:54:00 +0000
+Message-ID: <110469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110449#issuecomment-765347530
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It contains a security fix for [CVE-2021-3181](https://nvd.nist.gov/vuln/detail/CVE-2021-3181). We should probably backport this commit: https://gitlab.com/muttmua/mutt/-/commit/4a2becbdb4422aaffe3ce314991b9d670b7adf17i, but I would wait for the more information.
+###### Motivation for this change
+Update to latest upstream release 0.1.1
+
+Change log: Add timeout to request (https://github.com/alemuro/tmb/pull/17)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110469
+base-commit: 0f11e27d6c1c4d6e8d55092d2af92dfa9d37d2cd
