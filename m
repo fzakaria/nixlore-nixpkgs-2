@@ -1,27 +1,27 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parachute: init at 0.9.1
-Date: Fri, 22 Jan 2021 03:23:10 +0000
-Message-ID: <110430.rc562363840@nixpkgs.nixlore.dev>
-In-Reply-To: <110430.rc562363014@nixpkgs.nixlore.dev>
-References: <110430@nixpkgs.nixlore.dev> <110430.rc562363014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzstream: init at 1.5
+Date: Fri, 22 Jan 2021 03:24:34 +0000
+Message-ID: <110330.rc562364212@nixpkgs.nixlore.dev>
+In-Reply-To: <110330.patch.8d6960141862@nixpkgs.nixlore.dev>
+References: <110330@nixpkgs.nixlore.dev> <110330.patch.8d6960141862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110430#discussion_r562363840
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110330#discussion_r562364212
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/libraries/gzstream/default.nix b/pkgs/development/libraries/gzstream/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
+> +    mkdir -p $out/{include,lib}
+> +    cp gzstream.h $out/include
+> +    cp libgzstream.a $out/lib
+> +  '';
 > +
-> +mkDerivation rec {
-> +  pname = "parachute";
-> +  version = "0.9.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tcorreabr";
-> +    repo = "parachute";
+> +  meta = with lib; {
+> +    description =
+> +      "gztream is a small library for providing zlib functionality in a C++ iostream.";
 
-Hmm, I matched the style of all of the other plugins in the directory. I can change it if necessary
+`gzstream`, not `gztream` :-)
