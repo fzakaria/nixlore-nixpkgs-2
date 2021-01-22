@@ -1,15 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bazel_4: init at 4.0.0
-Date: Thu, 21 Jan 2021 22:35:07 +0000
-Message-ID: <106984.c764985132@nixpkgs.nixlore.dev>
-In-Reply-To: <106984@nixpkgs.nixlore.dev>
-References: <106984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 5.1.0 -> 5.2.0
+Date: Fri, 22 Jan 2021 23:20:07 +0000
+Message-ID: <106988.merged.1611357607@nixpkgs.nixlore.dev>
+In-Reply-To: <106988@nixpkgs.nixlore.dev>
+References: <106988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106984#issuecomment-764985132
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106988
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added `--verbose_failures` to build options, maybe it'll help investigate macos failure more
+Merged into master as 994e221f166885b099ebb84df73f317d25485b96.
