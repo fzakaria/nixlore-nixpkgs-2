@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/activemq: add type to configurationDir
-Date: Fri, 22 Jan 2021 08:35:41 +0000
-Message-ID: <110450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] activemq: add type to configurationDir
+Date: Fri, 22 Jan 2021 08:35:42 +0000
+Message-ID: <110450.patch.1e26d3b9e299@nixpkgs.nixlore.dev>
+In-Reply-To: <110450@nixpkgs.nixlore.dev>
+References: <110450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110450/commits/1e26d3b9e2994f4c95e4a794f6b6e6ca0867625b
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes in the list of #76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110450
-base-commit: 2d00719e46776f35701825ec1e1d30d5959beff7
+ nixos/modules/services/amqp/activemq/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/amqp/activemq/default.nix b/nixos/modules/services/amqp/activemq/default.nix
+index 160dbddcd487..178b2f6e144b 100644
+--- a/nixos/modules/services/amqp/activemq/default.nix
++++ b/nixos/modules/services/amqp/activemq/default.nix
+@@ -33,6 +33,7 @@ in {
+       };
+       configurationDir = mkOption {
+         default = "${activemq}/conf";
++        type = types.str;
+         description = ''
+           The base directory for ActiveMQ's configuration.
+           By default, this directory is searched for a file named activemq.xml,
