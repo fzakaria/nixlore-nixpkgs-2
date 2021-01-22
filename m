@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evolution, epiphany: Webkitgtk bubblewrapper crashes when LD_LIBRARY path points into /run/current-system/** (the case on a pipewire system with jack emulation)
-Date: Fri, 22 Jan 2021 12:59:58 +0000
-Message-ID: <110468.c765381266@nixpkgs.nixlore.dev>
-In-Reply-To: <110468@nixpkgs.nixlore.dev>
-References: <110468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googler: 4.3.1 -> 4.3.2
+Date: Fri, 22 Jan 2021 13:01:13 +0000
+Message-ID: <110475.c765381815@nixpkgs.nixlore.dev>
+In-Reply-To: <110475@nixpkgs.nixlore.dev>
+References: <110475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110468#issuecomment-765381266
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110475#issuecomment-765381815
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @matthewbauer
+Result of `nixpkgs-review pr 110475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- googler
