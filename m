@@ -1,25 +1,32 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
-Date: Fri, 22 Jan 2021 17:35:15 +0000
-Message-ID: <110491.rc562792476@nixpkgs.nixlore.dev>
-In-Reply-To: <110491.rc562714283@nixpkgs.nixlore.dev>
-References: <110491@nixpkgs.nixlore.dev> <110491.rc562714283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ammonite: Add installCheckPhase
+Date: Fri, 22 Jan 2021 17:38:43 +0000
+Message-ID: <110517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r562792476
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110517
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -4,7 +4,7 @@
-> 
->  Agda can be installed from `agda`:
->  ```
-> -$ nix-env -iA agda
-> +$ nix-env -f '<nixpkgs>' -iA agda
+###### Motivation for this change
+Add testing
 
-> This depends on how one has set up their nixpkgs channels (if at all). So maybe add a sentence "..., assuming you have a `nixpkgs-channel` called `nixpkgs`.
+###### Things done
 
-IMO one can assume they know, if they changed the default channel.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110517
+base-commit: 5bc0a68375f8cc7e402eb2ae8b2ac30cd9ff4d0f
