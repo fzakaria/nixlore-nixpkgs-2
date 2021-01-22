@@ -1,15 +1,22 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Impure nixos on other Linux distro
-Date: Fri, 22 Jan 2021 10:03:01 +0000
-Message-ID: <110105.c765291376@nixpkgs.nixlore.dev>
-In-Reply-To: <110105@nixpkgs.nixlore.dev>
-References: <110105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cxxopts: init at 2.2.1
+Date: Fri, 22 Jan 2021 10:04:02 +0000
+Message-ID: <110441.rc562521389@nixpkgs.nixlore.dev>
+In-Reply-To: <110441.patch.517967d88684@nixpkgs.nixlore.dev>
+References: <110441@nixpkgs.nixlore.dev> <110441.patch.517967d88684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110105#issuecomment-765291376
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110441#discussion_r562521389
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gentle ping @vcunat @danbst @adisbladis @zowoq @Infinisil , since this may be sort of container-related.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8567,6 +8567,12 @@
+>      githubId = 7669898;
+>      name = "Katharina Fey";
+>    };
+> +  spease = {
+
+Please put this into a separate commit with the message ``maintainers: add spease``.
