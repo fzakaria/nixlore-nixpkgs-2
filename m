@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: pecu: init at 0.5; emile: init at 1.1
-Date: Fri, 22 Jan 2021 08:26:18 +0000
-Message-ID: <109439.merged.1611303978@nixpkgs.nixlore.dev>
-In-Reply-To: <109439@nixpkgs.nixlore.dev>
-References: <109439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: init at 0.2
+Date: Fri, 22 Jan 2021 09:05:05 +0000
+Message-ID: <109414.rc562484712@nixpkgs.nixlore.dev>
+In-Reply-To: <109414.rc562337722@nixpkgs.nixlore.dev>
+References: <109414@nixpkgs.nixlore.dev> <109414.rc562337722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109439
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r562484712
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b424ecd84eaf1c68a2a3b78b27bd387a4b85578a.
+> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +
+> +      httpPort = mkOption {
+> +        type = types.int;
+> +        default = 8443;
+> +        description = "HTTP listen port.";
+> +      };
+> +
+> +      staticRootPath = mkOption {
+
+For example for theming purposes, using your own theme with custom CSS and such.
