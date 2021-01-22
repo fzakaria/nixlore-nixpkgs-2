@@ -1,31 +1,43 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Fri, 22 Jan 2021 17:49:48 +0000
-Message-ID: <100655.c765581863@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 18:36:18 +0000
+Message-ID: <100655.c765608537@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-765581863
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-765608537
+X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add $ORIGIN to the RUNPATH of the libraries bundled with pressure-vessel. @smcv, would there be a problem with that?
+## What I was going to write (now obsolete)
 
-No, we can't really add RUNPATHs to those bundled libraries. They're taken from Steam Runtime 1 'scout', without modification, and need to be suitable for use as part of the normal scout runtime, and also suitable for use in pressure-vessel. We don't want to rebuild every library every time, because doing a Steam Runtime release is quite slow enough already, *without* doing that! We only want to recompile big libraries like GLib when we have actually changed them. Editing precompiled libraries in-place is not something we want to be getting into either, because we want the build process to be as boring and predictable as possible.
+I've just done the replacing of bundled libraries I mentioned, and it worked. This is not a full solution nor proof that there aren't any more problems, but should allow further testing. To test it, run
 
-However, it shouldn't be necessary to add RPATHs or RUNPATHs to them, because the RPATH in the binaries is enough to get our bundled libraries used if there's no other copy available, and they're so ancient that if a system copy does get into the search path, it ought to be an equally acceptable substitute.
+```sh
+find ~/.steam/root/steamapps/common/SteamLinuxRuntime_soldier/pressure-vessel/lib/x86_64-linux-gnu -type f -exec patchelf --set-rpath '$ORIGIN' {} \;
+```
 
-That reasoning doesn't really apply if you build your own binary copy of all of pressure-vessel against a newer version of GLib, but that's not really something we are ever going to be able to support. Official builds of pressure-vessel are done in a Steam Runtime 1 'scout' container (actually a chroot, on an Open Build Service instance) so that they will only require these relatively ancient libraries. The [official Docker container](https://gitlab.steamos.cloud/steamrt/scout/sdk) should be suitable too: that's what the CI uses. What I actually use at the moment for my own development/testing cycle is an ad-hoc build environment using `bwrap` and an unpacked SDK tarball, but I should probably switch to Podman or something.
+in a shell with patchelf available. Then, build the new version of `nixos-buildable`, perform the copy from the result folder again, and it _should_ now run. If Steam reports the game is running, but it isn't, go to `~/.steam/root/steamapps/compatdata/(appid)`, back it up (there should be anything important in there, but but even so) and delete it. Then relaunch the game. It will probably perform "first time setup", and run properly then.
 
-Sorry, we don't currently have a user-friendly guide to building your own patched pressure-vessel: there aren't really enough of us working on it to have the resources for nice-to-haves like that.
+Again, this is entirely temporary.
 
-> I tried getting the old glib pressure-vessel links against, but for some reason it doesn't build
+## New thoughts after @smcv's comment
 
-We're using [a distro-patched version of GLib](https://repo.steampowered.com/steamrt/pool/main/g/glib2.0/), originally from Ubuntu 12.04, with further changes (including some backported fixes), and we're building it in the Steam Runtime 1 'scout' environment, so the compiler/dependencies/etc. are all similarly old. I wouldn't be surprised if it fails to build with a more modern toolchain or more modern dependencies.
+> No, we can't really add RUNPATHs to those bundled libraries
 
-> This issue should not be present if pressure-vessel is built in the depot, but I'd like more people to test it before we get to that
+This won't be necessary, I just found where I got things wrong.
 
-After I've done some preliminary review to check that your branch looks reasonable, I can get the steamos.cloud build system to prepare a more portable build for you, but that'll have to wait until I have enough time available.
+> However, it shouldn't be necessary to add RPATHs or RUNPATHs to them, because the RPATH in the binaries is enough to get our bundled libraries used
+
+The problem with my build is that, despite having copied the binaries `RPATH` as it should be, I accidentally added the value to _`RUNPATH`_ instead, which doesn't affect subsearches. My bad. I will replace with proper `RPATH` shortly.
+
+> That reasoning doesn't really apply if you build your own binary copy of all of pressure-vessel against a newer version of GLib, but that's not really something we are ever going to be able to support.
+
+Yes, and there isn't a need for you to support it either. This is just for testing. No version of nixpkgs I could find uses 2.32.3 glib, I tried to build it myself, and was met with many errors. However, after changing to `RPATH`, everything seems to work, even the versioning issue is missing.
+
+> After I've done some preliminary review to check that your branch looks reasonable, I can get the steamos.cloud build system to prepare a more portable build for you, but that'll have to wait until I have enough time available.
+
+Yes, that would be the best test. And no need for too much haste, I personally can work on this like so just because I'm on vacation. If I weren't, I would undoubtedly not be in the stage of proposing anything yet.
