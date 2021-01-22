@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
-Date: Fri, 22 Jan 2021 02:57:48 +0000
-Message-ID: <109711.rc562356800@nixpkgs.nixlore.dev>
-In-Reply-To: <109711.patch.951f41fd41bc@nixpkgs.nixlore.dev>
-References: <109711@nixpkgs.nixlore.dev> <109711.patch.951f41fd41bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development/libraries: stdenv.lib -> lib
+Date: Fri, 22 Jan 2021 03:10:38 +0000
+Message-ID: <109638.r573920786@nixpkgs.nixlore.dev>
+In-Reply-To: <109638@nixpkgs.nixlore.dev>
+References: <109638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r562356800
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109638#pullrequestreview-573920786
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-> @@ -0,0 +1,378 @@
-> [...]
-> +  '';
-> +
-> +
-> +in {
-> +  options.services.bookstack = {
-> +
-> +    enable = mkEnableOption ''
-> +      Enable BookStack.
+Approved.
 
-The text her becomes redundant. Please see https://github.com/NixOS/nixpkgs/blob/046d24424ef32cca1227519f93f41b5ec8133f31/lib/options.nix#L97.
+skimmed through the first few hundred, all look like solid improvements :)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
