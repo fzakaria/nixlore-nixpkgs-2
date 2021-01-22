@@ -1,27 +1,29 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Fri, 22 Jan 2021 14:39:53 +0000
-Message-ID: <109393.rc562675513@nixpkgs.nixlore.dev>
-In-Reply-To: <109393.rc562534222@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev> <109393.rc562534222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: init at 0.2
+Date: Fri, 22 Jan 2021 14:41:56 +0000
+Message-ID: <109414.rc562676971@nixpkgs.nixlore.dev>
+In-Reply-To: <109414.rc562339062@nixpkgs.nixlore.dev>
+References: <109414@nixpkgs.nixlore.dev> <109414.rc562339062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r562675513
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109414#discussion_r562676971
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/bee/bee-clef.nix b/pkgs/applications/networking/bee/bee-clef.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+> @@ -0,0 +1,187 @@
 > [...]
+> +      ++ optional (cfg.groupsRootPath == defaultGroupsRootPath)
+> +      "d '${cfg.groupsRootPath}' 0770 ${cfg.user} ${cfg.group}";
 > +
-> +  # this intentionally reproduces the same directory structure as it
-> +  # is in the upstream repo, but only copies the files that are
-> +  # needed.
-> +  buildCommand = ''
-> +    mkdir -p $out/lib/systemd/system
-> +    mkdir -p $out/packaging/nix
-> +    sed -e 's|ExecStart=.*||' \
+> +    systemd.services.galene = {
+> +      description = "galene";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      path = [ pkgs.galene ];
 
-@attila-lendvai https://github.com/NixOS/nixpkgs/pull/109647/files is a recent, simple PR that uses dynamic patching. It should provide a decent starting point.
+I don't think I suggested this @rgrunbla :p
+I suggested to change `pkgs.galene` occurrences by `cfg.package` and adding it a module entry so that everyone can change the package actually used, which is very useful when you want to pass a private package or overriden one without using overlays, etc. And afaik, it's quite classic in NixOS modules.
+As for the `path` pattern, I have no strong feeling on this, I do not think it is necessary, we just need to do `${cfg.package}/bin/galene` in the `ExecStart` or something akin to this.
