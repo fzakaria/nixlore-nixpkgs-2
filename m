@@ -1,32 +1,31 @@
-From: "Alexander Ben Nasrallah" <me@abn.sh>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agdaPackages.standard-library: don't install Everything files
-Date: Fri, 22 Jan 2021 17:07:48 +0000
-Message-ID: <110512.patch.688ebdc77dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <110512@nixpkgs.nixlore.dev>
-References: <110512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 2.19.0 -> 2.20.0
+Date: Fri, 22 Jan 2021 17:08:10 +0000
+Message-ID: <110513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512/commits/688ebdc77dcc73163da651ad1bfc7509266df67e
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110513
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/agda/standard-library/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-index 1d8dc03bbde9..39e30b3c3711 100644
---- a/pkgs/development/libraries/agda/standard-library/default.nix
-+++ b/pkgs/development/libraries/agda/standard-library/default.nix
-@@ -14,6 +14,9 @@ mkDerivation rec {
-   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
-   preConfigure = ''
-     runhaskell GenerateEverything.hs
-+    # We will only build/consider Everything.agda, in particular we don't want Everything*.agda
-+    # do be copied to the store.
-+    rm EverythingSafe.agda EverythingSafeGuardedness.agda EverythingSafeSizedTypes.agda
-   '';
- 
-   meta = with lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110513
+base-commit: f2c88014c8cc7b93be871248747e17528da2b3bf
