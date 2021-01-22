@@ -1,27 +1,33 @@
-From: "tmountain" <tmountain@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootNanoPCT4: Init at 2021.01
-Date: Fri, 22 Jan 2021 15:46:52 +0000
-Message-ID: <109423.c765497846@nixpkgs.nixlore.dev>
-In-Reply-To: <109423@nixpkgs.nixlore.dev>
-References: <109423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bee: init at 0.4.2
+Date: Fri, 22 Jan 2021 16:16:10 +0000
+Message-ID: <109393.rc562742294@nixpkgs.nixlore.dev>
+In-Reply-To: <109393.rc562534222@nixpkgs.nixlore.dev>
+References: <109393@nixpkgs.nixlore.dev> <109393.rc562534222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109423#issuecomment-765497846
-X-GitHub-Login: tmountain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r562742294
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr
+> diff --git a/pkgs/applications/networking/bee/bee-clef.nix b/pkgs/applications/networking/bee/bee-clef.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  # this intentionally reproduces the same directory structure as it
+> +  # is in the upstream repo, but only copies the files that are
+> +  # needed.
+> +  buildCommand = ''
+> +    mkdir -p $out/lib/systemd/system
+> +    mkdir -p $out/packaging/nix
+> +    sed -e 's|ExecStart=.*||' \
 
-After spending a ton of time on this, I can confidently say that the NanoPC-T4 does not work with the upstream u-boot. The only u-boot that I have been able to get to work reliably is the u-boot provided with Armbian (heavily patched), and after a lot of digging, I have extrapolated the appropriate patches and set up my own custom u-boot repo, which consists of the u-boot v2020.10 release with the appropriate Armbian patches applied.
+@deviant thanks, i tried this, but i make very slow progress, and in an unknown direction to be honest... i assume you suggest this because it's better in some way that i don't see.
 
-My repo and relevant build instructions are available here:
+is `patches` and `substituteAll` run prior to `buildCommand`?
 
-https://github.com/tmountain/u-boot-nanopct4
+or does defining a `buildCommand` completely override the application of patches?
 
-I believe this repo provides a solid basis for a Nix derivation as it applies to u-boot and the NanoPC-T4; however, I'm uncertain what the Nix policy is regarding unofficial repos, etc. That said, you can view the patch itself [here](https://github.com/tmountain/u-boot-nanopct4/blob/main/vendor/patches/v2020.10.patch).
-
-I'd be happy to take a stab at creating a new PR built around this work if it makes sense. If not, well... I'll keep the repo around for folks that want to build their own u-boot images for the nano.
-
-Lastly, I tried [reporting](https://lists.denx.de/pipermail/u-boot/2021-January/437950.html) the NanoPC-T4 issues to the u-boot mailing list, but I did not receive a response.
+i want to only package a few files from $src, hence my `buildCommand`, to only `cp` a few files.
