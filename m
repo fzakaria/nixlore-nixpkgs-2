@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] itch: init at version v1.24.0
-Date: Fri, 22 Jan 2021 08:42:28 +0000
-Message-ID: <110012.rc562471561@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 08:42:32 +0000
+Message-ID: <110012.rc562471609@nixpkgs.nixlore.dev>
 In-Reply-To: <110012.patch.49b4917e6b28@nixpkgs.nixlore.dev>
 References: <110012@nixpkgs.nixlore.dev> <110012.patch.49b4917e6b28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110012#discussion_r562471561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110012#discussion_r562471609
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
 > @@ -0,0 +1,60 @@
-> [...]
-> +, makeWrapper
-> +, makeDesktopItem
-> +, glib
-> +}:
-> +let
-> +  lib = stdenv.lib;
-> +in
-> +stdenv.mkDerivation rec {
+> +{ stdenv
 
 ```suggestion
-
-stdenv.mkDerivation rec {
+{ stdenv
+, lib
 ```
