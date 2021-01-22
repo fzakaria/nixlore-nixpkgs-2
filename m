@@ -1,40 +1,48 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.setuptools: 50.3.1 -> 51.3.3
-Date: Fri, 22 Jan 2021 16:09:00 +0000
-Message-ID: <110507.patch.ac55f90442c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.hypothesis: 5.30.0 -> 6.0.2
+Date: Fri, 22 Jan 2021 16:09:01 +0000
+Message-ID: <110507.patch.35a0af3d3933@nixpkgs.nixlore.dev>
 In-Reply-To: <110507@nixpkgs.nixlore.dev>
 References: <110507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110507/commits/ac55f90442c8c1ba7092a5b7efe360e1fc0c14e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110507/commits/35a0af3d3933cba0caa888d890f31c368e6b7902
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hypothesis/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 12bbbb7d0e5b..d87170e62c40 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index dac4ca43fc91..98f539f0bc04 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+   # pytz fake_factory django numpy pytest
+   # If you need these, you can just add them to your environment.
  
- let
-   pname = "setuptools";
--  version = "50.3.1";
-+  version = "51.3.3";
+-  version = "5.30.0";
++  version = "6.0.2";
+   pname = "hypothesis";
  
-   # Create an sdist of setuptools
-   sdist = stdenv.mkDerivation rec {
-@@ -23,7 +23,7 @@ let
-       owner = "pypa";
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "Z4KHB3Pv4wZPou/Vbp1DFDgDp47OTDfVChGP55GtIJE=";
-+      sha256 = "012hcxhs7cb1z6nf0rh3mv03ablrha1l3w8l7kklz1hipqlw7sbs";
-       name = "${pname}-${version}-source";
-     };
+   # Use github tarballs that includes tests
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "HypothesisWorks";
+     repo = "hypothesis-python";
+     rev = "hypothesis-python-${version}";
+-    sha256 = "0fmc4jfaksr285fjhp18ibj2rr8cxmbd0pwx370r5wf8jnhm6jb3";
++    sha256 = "1iy3v03jfafm7w5r6hp6izzg7lw3i144nvvq113ais52rm6xhn96";
+   };
  
+   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
+@@ -33,6 +33,7 @@ buildPythonPackage rec {
+   inherit doCheck;
+ 
+   checkPhase = ''
++    HOME=$TMPDIR
+     rm tox.ini # This file changes how py.test runs and breaks it
+     py.test tests/cover
+   '';
