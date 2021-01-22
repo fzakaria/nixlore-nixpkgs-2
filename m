@@ -1,39 +1,67 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namecoin: nc0.20.1 -> nc0.21.0
-Date: Fri, 22 Jan 2021 16:29:19 +0000
-Message-ID: <110508.patch.7fbecfd2d2fe@nixpkgs.nixlore.dev>
-In-Reply-To: <110508@nixpkgs.nixlore.dev>
-References: <110508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_2: 2.8.0 -> 2.8.2
+Date: Fri, 22 Jan 2021 16:31:30 +0000
+Message-ID: <110432.c765532323@nixpkgs.nixlore.dev>
+In-Reply-To: <110432@nixpkgs.nixlore.dev>
+References: <110432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110508/commits/7fbecfd2d2fedbbb0c41750a48f196888b30c984
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110432#issuecomment-765532323
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/namecoin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/blockchains/namecoin.nix b/pkgs/applications/blockchains/namecoin.nix
-index dccee1dc0561..d18851af5e1a 100644
---- a/pkgs/applications/blockchains/namecoin.nix
-+++ b/pkgs/applications/blockchains/namecoin.nix
-@@ -3,14 +3,14 @@
- 
- with lib;
- stdenv.mkDerivation rec {
--  version = "nc0.20.1";
-+  version = "nc0.21.0";
-   name = "namecoin" + toString (optional (!withGui) "d") + "-" + version;
- 
-   src = fetchFromGitHub {
-     owner = "namecoin";
-     repo = "namecoin-core";
-     rev = version;
--    sha256 = "1wpfp9y95lmfg2nk1xqzchwck1wk6gwkya1rj07mf5in9jngxk9z";
-+    sha256 = "sha256-j4AlkyGGi6I2UBKop4wyVFvIhj25Wp4+JIyIM3ENDkk=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 110432` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages marked as broken and skipped:
+
+- liquidsoap
+- python37Packages.guestfs
+- python38Packages.guestfs
+- python39Packages.guestfs
+
+  6 packages failed to build and already failed to build on hydra master:
+
+- framac: log was empty
+- libbap: log was empty
+- opa: log was empty
+- orpie: log https://termbin.com/d3l4 <https://termbin.com/d3l4>
+- satysfi: log was empty
+- why3: log was empty
+
+  4 packages failed to build and are new build failures:
+
+- dune-release: log was empty
+- python37Packages.bap: log was empty
+- python38Packages.bap: log was empty
+- python39Packages.bap: log was empty
+
+23 packages built:
+
+- acgtk
+- beluga
+- dot-merlin-reader
+- dune_2
+- eff
+- flow
+- fstar
+- jackline
+- obelisk
+- ocaml-crunch
+- ocaml-top
+- ocamlformat
+- ocamlformat_0_11_0
+- ocamlformat_0_12
+- ocamlformat_0_13_0
+- ocamlformat_0_14_0
+- ocamlformat_0_14_1
+- ocamlformat_0_14_2
+- ocamlformat_0_14_3
+- ocamlformat_0_15_0
+- patdiff
+- reason
+- stog
