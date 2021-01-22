@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: native environment
-Date: Fri, 22 Jan 2021 17:25:15 +0000
-Message-ID: <108947.c765568494@nixpkgs.nixlore.dev>
-In-Reply-To: <108947@nixpkgs.nixlore.dev>
-References: <108947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin: generate apple packages preparing for update macos sdk
+Date: Fri, 22 Jan 2021 22:42:36 +0000
+Message-ID: <108590.r574675768@nixpkgs.nixlore.dev>
+In-Reply-To: <108590@nixpkgs.nixlore.dev>
+References: <108590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#issuecomment-765568494
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108590#pullrequestreview-574675768
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About half an hour early, but :rocket:
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
