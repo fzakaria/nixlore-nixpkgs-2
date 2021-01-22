@@ -1,24 +1,27 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Agda don't install Everything module
-Date: Fri, 22 Jan 2021 18:46:29 +0000
-Message-ID: <110512.rc562836461@nixpkgs.nixlore.dev>
-In-Reply-To: <110512.rc562807904@nixpkgs.nixlore.dev>
-References: <110512@nixpkgs.nixlore.dev> <110512.rc562807904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hastygram: new python3 package and NixOS module
+Date: Fri, 22 Jan 2021 18:53:41 +0000
+Message-ID: <110523.rc562840470@nixpkgs.nixlore.dev>
+In-Reply-To: <110523.rc562835416@nixpkgs.nixlore.dev>
+References: <110523@nixpkgs.nixlore.dev> <110523.rc562835416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r562836461
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110523#discussion_r562840470
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-> @@ -70,8 +72,8 @@ let
->          installPhase = if installPhase != null then installPhase else ''
->            runHook preInstall
->            mkdir -p $out
-> -          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
-> -          runHook postInstall
-> +          find -not \( -path ${everythingFile} -or -path ${interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+> diff --git a/pkgs/development/python-modules/hastygram/default.nix b/pkgs/development/python-modules/hastygram/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +        '';
+> +      };
+> +    };
+> +
+> +    buildPhase = ''
+> +      runHook preBuild
+> +      cd deps/hastygram
+> +      make
 
-Maybe I should comment `interfaceFile` to clarify the intention.
+Nice tip, thanks.
