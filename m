@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-big-picture: 1.0.0 -> 1.1.1
-Date: Fri, 22 Jan 2021 08:52:44 +0000
-Message-ID: <110201.r574058466@nixpkgs.nixlore.dev>
-In-Reply-To: <110201@nixpkgs.nixlore.dev>
-References: <110201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] txt2tags: fix broken download URL
+Date: Fri, 22 Jan 2021 08:56:25 +0000
+Message-ID: <110396.c765247077@nixpkgs.nixlore.dev>
+In-Reply-To: <110396@nixpkgs.nixlore.dev>
+References: <110396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110201#pullrequestreview-574058466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110396#issuecomment-765247077
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> How would you improve it?
+
+Shorten it so that you can read it without hovering.
