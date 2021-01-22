@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sfeed: init at 0.9.20
-Date: Fri, 22 Jan 2021 08:33:44 +0000
-Message-ID: <107173.merged.1611304424@nixpkgs.nixlore.dev>
-In-Reply-To: <107173@nixpkgs.nixlore.dev>
-References: <107173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjson: init at 1.7.14
+Date: Fri, 22 Jan 2021 09:15:32 +0000
+Message-ID: <107169.c765258646@nixpkgs.nixlore.dev>
+In-Reply-To: <107169@nixpkgs.nixlore.dev>
+References: <107169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107169#issuecomment-765258646
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3b4a6c2d8291c37476be4c0f769096ad7fec610.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 107169` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- cjson: log https://termbin.com/y2ty <https://termbin.com/y2ty>
