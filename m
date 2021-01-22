@@ -1,37 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.packaging: 20.7 -> 20.8
-Date: Fri, 22 Jan 2021 16:08:57 +0000
-Message-ID: <110507.patch.23669af4f07c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.wheel: 0.35.1 -> 0.36.2
+Date: Fri, 22 Jan 2021 16:08:58 +0000
+Message-ID: <110507.patch.c139db3a6b13@nixpkgs.nixlore.dev>
 In-Reply-To: <110507@nixpkgs.nixlore.dev>
 References: <110507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110507/commits/23669af4f07ce9f98562f1428d17016f4e83a83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110507/commits/c139db3a6b13722c30fc28b92fc21132c4b250ce
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/packaging/default.nix | 4 ++--
+ pkgs/development/python-modules/wheel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
-index 973e516f5a90..cef2805e07b8 100644
---- a/pkgs/development/python-modules/packaging/default.nix
-+++ b/pkgs/development/python-modules/packaging/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 4f51fb486ebc..60398998380a 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "packaging";
--  version = "20.7";
-+  version = "20.8";
-   format = "pyproject";
+   pname = "wheel";
+-  version = "0.35.1";
++  version = "0.36.2";
+   format = "other";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "Ba87uF0yA3fbKBzyVKsFDhp+vL9UEGhamkB+GKH4EjY=";
-+    sha256 = "sha256-eFmBhacAikcNZFJqgFnemqpEkjjygPyetrE7psQQkJM=";
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    sha256 = "uS+9a47ZopI0yGlEnJi421WyzS//8BxUvH25hX4BBL8=";
++    sha256 = "sha256-8lK2UvqBIxUYm6IOuT+Jk71wYbEEjvI7typS3749N9g=";
+     name = "${pname}-${version}-source";
    };
  
-   nativeBuildInputs = [
