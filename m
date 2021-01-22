@@ -1,32 +1,35 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-agent: fix rpath
-Date: Fri, 22 Jan 2021 12:21:50 +0000
-Message-ID: <110472.patch.28f04afdcca7@nixpkgs.nixlore.dev>
-In-Reply-To: <110472@nixpkgs.nixlore.dev>
-References: <110472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] toolbox: init at 0.0.99
+Date: Fri, 22 Jan 2021 12:24:07 +0000
+Message-ID: <110473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110472/commits/28f04afdcca7f2e23dbdb6a8471c268b4f0bb132
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The library is in the `lib` output, not `dev` output.
----
- pkgs/servers/monitoring/grafana-agent/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Closes #96115: Toolbox is a container tool, that gives an "escape" hatch for immutable systems like nix (and Silverblue).
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 719733330639..e83532bb6f1d 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -27,7 +27,7 @@ buildGoModule rec {
-   # Add to RUNPATH so it can be found.
-   postFixup = ''
-     patchelf \
--      --set-rpath "${lib.makeLibraryPath [ (lib.getDev systemd) ]}:$(patchelf --print-rpath $out/bin/agent)" \
-+      --set-rpath "${lib.makeLibraryPath [ (lib.getLib systemd) ]}:$(patchelf --print-rpath $out/bin/agent)" \
-       $out/bin/agent
-   '';
- 
+~Pending upstream patches: https://github.com/containers/toolbox/pull/675 https://github.com/containers/toolbox/pull/676~ Edit: have been merged!
+
+I also need to not hardcode the glibc nix store path.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110473
+base-commit: c6d4197e4f27877aae93dc92c68c75365aa17160
