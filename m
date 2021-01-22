@@ -1,40 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexibee: 2020.2.6 -> 2020.3.0.11
-Date: Fri, 22 Jan 2021 00:38:44 +0000
-Message-ID: <110422.patch.1a98f24d9a12@nixpkgs.nixlore.dev>
-In-Reply-To: <110422@nixpkgs.nixlore.dev>
-References: <110422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convco: init at 0.3.2
+Date: Fri, 22 Jan 2021 00:39:10 +0000
+Message-ID: <110375.rc562293128@nixpkgs.nixlore.dev>
+In-Reply-To: <110375.rc562262155@nixpkgs.nixlore.dev>
+References: <110375@nixpkgs.nixlore.dev> <110375.rc562262155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110422/commits/1a98f24d9a1264d2ea0e00a1b1c30280faa92263
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110375#discussion_r562293128
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/flexibee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/convco/default.nix b/pkgs/development/tools/convco/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, lib, fetchFromGitHub, openssl, perl, pkg-config, rustPlatform
 
-diff --git a/pkgs/applications/office/flexibee/default.nix b/pkgs/applications/office/flexibee/default.nix
-index 9dbdae3f0206..fc7e53ce8f0a 100644
---- a/pkgs/applications/office/flexibee/default.nix
-+++ b/pkgs/applications/office/flexibee/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, makeWrapper, jre }:
- 
- let
--  version = "2020.2.6";
-+  version = "2020.3.0.11";
-   majorVersion = builtins.substring 0 6 version;
- in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://download.flexibee.eu/download/${majorVersion}/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0vscz24sabk9xafywnx41rqhq6300ddsw1x95ibc7ghsgbkq80ja";
-+    sha256 = "sha256-KiEUOa4XICS8Rl+x4hGTAd0vXfIVMKax9I8hBn4gw54=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Maybe it's just me, but I don't see any `isDarwin` usage ;)
