@@ -1,35 +1,39 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linkchecker: unstable-2020-08-15 -> 10.0.0
-Date: Fri, 22 Jan 2021 08:23:11 +0000
-Message-ID: <110447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linkchecker: unstable-2020-08-15 -> 10.0.0
+Date: Fri, 22 Jan 2021 08:23:12 +0000
+Message-ID: <110447.patch.c03bee55ee18@nixpkgs.nixlore.dev>
+In-Reply-To: <110447@nixpkgs.nixlore.dev>
+References: <110447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110447/commits/c03bee55ee182a0b09dd0a429764e5996403118f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Proper release with py3 support.
-
-Cc @steshaw
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110447
-base-commit: bf010dac668c26989a6ffef967730076eb46ed12
+ pkgs/tools/networking/linkchecker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
+index 746a99ede59f..ea96ab94037b 100644
+--- a/pkgs/tools/networking/linkchecker/default.nix
++++ b/pkgs/tools/networking/linkchecker/default.nix
+@@ -4,13 +4,13 @@ with python3Packages;
+ 
+ buildPythonApplication rec {
+   pname = "linkchecker";
+-  version = "unstable-2020-08-15";
++  version = "10.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "0086c28b3a419faa60562f2713346996062c03c2";
+-    sha256 = "0am5id8vqlqn1gb9jri0vjgiq5ffgrjq8yzdk1zc98gn2n0397wl";
++    rev = "v" + version;
++    sha256 = "sha256-gcaamRxGn124LZ8rU+WzjRookU3akDO0ZyzI7/S6kFA=";
+   };
+ 
+   nativeBuildInputs = [ gettext ];
