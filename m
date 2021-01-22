@@ -1,30 +1,23 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/standardnotes/default.nix
-Date: Fri, 22 Jan 2021 19:22:48 +0000
-Message-ID: <110531.patch.2d5a07ce4652@nixpkgs.nixlore.dev>
-In-Reply-To: <110531@nixpkgs.nixlore.dev>
-References: <110531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngircd: 26 -> 26.1
+Date: Fri, 22 Jan 2021 19:23:11 +0000
+Message-ID: <110136.c765633068@nixpkgs.nixlore.dev>
+In-Reply-To: <110136@nixpkgs.nixlore.dev>
+References: <110136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110531/commits/2d5a07ce4652280ba1b768ce7f6cb2fa462bcfe2
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110136#issuecomment-765633068
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/editors/standardnotes/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+LGTM :+1:
 
-diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
-index d06a161b7f2e..f88d4489504b 100644
---- a/pkgs/applications/editors/standardnotes/default.nix
-+++ b/pkgs/applications/editors/standardnotes/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, appimageTools, autoPatchelfHook, desktop-file-utils
--  , fetchurl, runtimeShell, libsecret, gtk3, gsettings-desktop-schemas }:
-+, fetchurl, runtimeShell, libsecret, gtk3, gsettings-desktop-schemas }:
- 
- let
-   version = "3.5.11";
+I tested the execution of the binary, it looks fine. The IRC server starts and works as expected.
+
+Result of `nixpkgs-review pr 110136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ngircd
