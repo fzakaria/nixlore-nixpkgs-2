@@ -1,30 +1,30 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crashdump: Adding type
-Date: Fri, 22 Jan 2021 08:29:00 +0000
-Message-ID: <110448.patch.02dc77ab7bee@nixpkgs.nixlore.dev>
-In-Reply-To: <110448@nixpkgs.nixlore.dev>
-References: <110448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.avion: init at 0.10
+Date: Fri, 22 Jan 2021 08:29:02 +0000
+Message-ID: <110399.c765231518@nixpkgs.nixlore.dev>
+In-Reply-To: <110399@nixpkgs.nixlore.dev>
+References: <110399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110448/commits/02dc77ab7beeaaf1320ab4696c4b0802804b8f81
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110399#issuecomment-765231518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/crashdump.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/nixos/modules/misc/crashdump.nix b/nixos/modules/misc/crashdump.nix
-index 3c47e79d0512..11dec37b3fae 100644
---- a/nixos/modules/misc/crashdump.nix
-+++ b/nixos/modules/misc/crashdump.nix
-@@ -26,6 +26,7 @@ in
-         };
-         reservedMemory = mkOption {
-           default = "128M";
-+          type = types.str;
-           description = ''
-             The amount of memory reserved for the crashdump kernel.
-             If you choose a too high value, dmesg will mention
+Result of `nixpkgs-review pr 110399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+9 packages built:
+
+- python37Packages.avion
+- python37Packages.bluepy-devices
+- python37Packages.csrmesh
+- python38Packages.avion
+- python38Packages.bluepy-devices
+- python38Packages.csrmesh
+- python39Packages.avion
+- python39Packages.bluepy-devices
+- python39Packages.csrmesh
