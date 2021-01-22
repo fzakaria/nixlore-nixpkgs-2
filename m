@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Agda don't install Everything module
-Date: Fri, 22 Jan 2021 18:35:15 +0000
-Message-ID: <110512.rc562830321@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 18:39:20 +0000
+Message-ID: <110512.rc562832597@nixpkgs.nixlore.dev>
 In-Reply-To: <110512.rc562807904@nixpkgs.nixlore.dev>
 References: <110512@nixpkgs.nixlore.dev> <110512.rc562807904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r562830321
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r562832597
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -          runHook postInstall
 > +          find -not \( -path ${everythingFile} -or -path ${interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
 
-ah right that makes sense
+Is there a way to write some sort of unit tests in nixpkgs?
