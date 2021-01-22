@@ -1,21 +1,31 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "superloach" <superloach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google set to limit Chromium usage of Google APIs
-Date: Fri, 22 Jan 2021 04:01:14 +0000
-Message-ID: <110245.c765105408@nixpkgs.nixlore.dev>
-In-Reply-To: <110245@nixpkgs.nixlore.dev>
-References: <110245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules: add "sdhci_pci" to availableKernelModules
+Date: Fri, 22 Jan 2021 04:10:58 +0000
+Message-ID: <110435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110245#issuecomment-765105408
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110435
+X-GitHub-Login: superloach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we should be able to pass these API keys from the environment instead of baking them in. From https://www.chromium.org/developers/how-tos/api-keys
+###### Motivation for this change
+Encountered issues booting the live image on an Acer R11 Chromebook (CYAN). Got help from @samueldr on Freenode, and adding this module fixed it. Likely useful for other platforms/situations where booting from SD is necessary.
 
-> Providing Keys at Runtime
-> 
-> If you prefer, you can build a Chromium binary (or use a pre-built Chromium binary) without API keys baked in, and instead  provide them at runtime. To do so, set the environment variables GOOGLE_API_KEY, GOOGLE_DEFAULT_CLIENT_ID and GOOGLE_DEFAULT_CLIENT_SECRET to your "API key", "Client ID" and "Client secret" values respectively.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(This of course doesn't change anything about our API keys becoming unusable after March 15, 2021)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110435
+base-commit: 66e44425c6dfecbea68a5d6dc221ccd56561d4f1
