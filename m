@@ -1,15 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "arjunv27" <arjunv27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reaper: 6.19 -> 6.20
-Date: Fri, 22 Jan 2021 22:23:50 +0000
-Message-ID: <110344.merged.1611354230@nixpkgs.nixlore.dev>
-In-Reply-To: <110344@nixpkgs.nixlore.dev>
-References: <110344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ganache-cli: init at v6.12.2
+Date: Fri, 22 Jan 2021 22:24:17 +0000
+Message-ID: <110549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110344
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110549
+X-GitHub-Login: arjunv27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d4ee7c660444fb6262786e85a2dbb58d9767cc2.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110549
+base-commit: 3d4ee7c660444fb6262786e85a2dbb58d9767cc2
