@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
-Date: Fri, 22 Jan 2021 15:35:04 +0000
-Message-ID: <110491.rc562714283@nixpkgs.nixlore.dev>
-In-Reply-To: <110491.patch.4e8641a41505@nixpkgs.nixlore.dev>
-References: <110491@nixpkgs.nixlore.dev> <110491.patch.4e8641a41505@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 15:36:11 +0000
+Message-ID: <110491.rc562715114@nixpkgs.nixlore.dev>
+In-Reply-To: <110491.rc562714283@nixpkgs.nixlore.dev>
+References: <110491@nixpkgs.nixlore.dev> <110491.rc562714283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r562714283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r562715114
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,12 @@ Content-Transfer-Encoding: 8bit
 > -$ nix-env -iA agda
 > +$ nix-env -f '<nixpkgs>' -iA agda
 
-This depends on how one has set up their nixpkgs channels (if at all). So maybe add a sentence "..., assuming you have a `nixpkgs-channel` called `nixpkgs`.
+Yet another possibility would be `nix-env -iA nixos.agda`.
+
+This is the command suggested by https://search.nixos.org/packages?channel=unstable&show=agda&from=0&size=30&sort=relevance&query=agda, and also by the shell:
+
+```
+$ agda
+The program ‘agda’ is currently not installed. You can install it by typing:
+  nix-env -iA nixos.agda
+```
