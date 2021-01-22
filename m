@@ -1,15 +1,15 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ruby_3_0: init 3.0.0
-Date: Fri, 22 Jan 2021 06:21:32 +0000
-Message-ID: <107933.c765163545@nixpkgs.nixlore.dev>
-In-Reply-To: <107933@nixpkgs.nixlore.dev>
-References: <107933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: init diet, irmin-chunk, mirage-block-combinators, mirage-block-ramdisk, mirage-block-unix, wodan
+Date: Fri, 22 Jan 2021 07:37:15 +0000
+Message-ID: <107667.c765201721@nixpkgs.nixlore.dev>
+In-Reply-To: <107667@nixpkgs.nixlore.dev>
+References: <107667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107933#issuecomment-765163545
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107667#issuecomment-765201721
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anything I can do to help bring this about?
+Merged into master as 93e31f2a78db66ecf3aa497c7fbed758655eea2e
