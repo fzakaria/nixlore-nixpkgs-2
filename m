@@ -1,21 +1,31 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: remove autogen from build dependencies
-Date: Fri, 22 Jan 2021 18:46:01 +0000
-Message-ID: <110056.c765613783@nixpkgs.nixlore.dev>
-In-Reply-To: <110056@nixpkgs.nixlore.dev>
-References: <110056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [staging] pythonPackages.pyyaml: 5.3.1 -> 5.4.1
+Date: Fri, 22 Jan 2021 18:46:03 +0000
+Message-ID: <110525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110056#issuecomment-765613783
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, which -darwin have you tested? Both?
+###### Motivation for this change
 
-I tested on aarch64-darwin (#105026), the only thing I have. 
+###### Things done
 
-> and I assume you kept default withSecurity = false
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I haven't changed any defaults other than adding `aarch64-darwin` to `extra-platforms`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110525
+base-commit: b2e84fa59c1680185d0eeb79609e92b2f37aff1b
