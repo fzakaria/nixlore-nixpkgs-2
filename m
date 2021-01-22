@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tomcat: add extraGroups type
-Date: Fri, 22 Jan 2021 15:22:07 +0000
-Message-ID: <110486.merged.1611328927@nixpkgs.nixlore.dev>
-In-Reply-To: <110486@nixpkgs.nixlore.dev>
-References: <110486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
+Date: Fri, 22 Jan 2021 15:22:13 +0000
+Message-ID: <110270.rc562705247@nixpkgs.nixlore.dev>
+In-Reply-To: <110270.patch.345145db4121@nixpkgs.nixlore.dev>
+References: <110270@nixpkgs.nixlore.dev> <110270.patch.345145db4121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#discussion_r562705247
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a38f6da4fbf85cb12ecdaad31fe3297887e1de2.
+> diff --git a/nixos/tests/nginx-cgit.nix b/nixos/tests/nginx-cgit.nix
+> @@ -0,0 +1,94 @@
+> +# nix-build test.nix -A driver
+> +# ./result/bin/nixos-test-driver
+> +# >>> test_script()
+
+Remove unnecessary comments.
