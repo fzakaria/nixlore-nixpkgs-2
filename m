@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.11.1 -> 4.12.2
-Date: Fri, 22 Jan 2021 17:14:26 +0000
-Message-ID: <110514.c765562414@nixpkgs.nixlore.dev>
-In-Reply-To: <110514@nixpkgs.nixlore.dev>
-References: <110514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Fri, 22 Jan 2021 17:18:26 +0000
+Message-ID: <110512.c765564605@nixpkgs.nixlore.dev>
+In-Reply-To: <110512@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110514#issuecomment-765562414
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#issuecomment-765564605
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/package-availability-status/11123/6
+@turion told me to mention you here, @alexarice.
