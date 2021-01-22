@@ -1,38 +1,63 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mandelbulber: 2.23 -> 2.24
-Date: Fri, 22 Jan 2021 15:10:01 +0000
-Message-ID: <110497.patch.c3eeb88e5352@nixpkgs.nixlore.dev>
-In-Reply-To: <110497@nixpkgs.nixlore.dev>
-References: <110497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_2: 2.8.0 -> 2.8.2
+Date: Fri, 22 Jan 2021 15:15:19 +0000
+Message-ID: <110432.c765474864@nixpkgs.nixlore.dev>
+In-Reply-To: <110432@nixpkgs.nixlore.dev>
+References: <110432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110497/commits/c3eeb88e535263914a41473e9edc12f691a848ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110432#issuecomment-765474864
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/mandelbulber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/graphics/mandelbulber/default.nix b/pkgs/applications/graphics/mandelbulber/default.nix
-index 384ddac5b4c5..a7a409661341 100644
---- a/pkgs/applications/graphics/mandelbulber/default.nix
-+++ b/pkgs/applications/graphics/mandelbulber/default.nix
-@@ -19,13 +19,13 @@ assert withOpenCL -> ocl-icd != null;
- 
- mkDerivation rec {
-   pname = "mandelbulber";
--  version = "2.23";
-+  version = "2.24";
- 
-   src = fetchFromGitHub {
-     owner = "buddhi1980";
-     repo = "mandelbulber2";
-     rev = version;
--    sha256 = "08izphj7jyk3wsq3qbzaf2fplys80vr39wliqc1i4c5cr90nrq1l";
-+    sha256 = "sha256-JgpYGzD2FsqcCWnOKBiVCxUKqLfT4S++uUBZekhGWmA=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 110432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+42 packages built:
+
+- acgtk
+- beluga
+- dot-merlin-reader
+- dune-release
+- dune_2
+- eff
+- flow
+- framac
+- fstar
+- google-drive-ocamlfuse
+- jackline
+- libbap
+- libguestfs
+- liquidsoap
+- obelisk
+- ocaml-crunch
+- ocaml-top
+- ocamlformat
+- ocamlformat_0_11_0
+- ocamlformat_0_12
+- ocamlformat_0_13_0
+- ocamlformat_0_14_0
+- ocamlformat_0_14_1
+- ocamlformat_0_14_2
+- ocamlformat_0_14_3
+- ocamlformat_0_15_0
+- ocsigen-i18n
+- opa
+- orpie
+- patdiff
+- python37Packages.bap
+- python37Packages.guestfs
+- python38Packages.bap
+- python38Packages.guestfs
+- python39Packages.bap
+- python39Packages.guestfs
+- reason
+- satysfi
+- stog
+- vagrant
+- virt-top
+- why3
