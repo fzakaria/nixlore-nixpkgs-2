@@ -1,34 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mpd2: 3.0.2 -> 3.0.3
-Date: Fri, 22 Jan 2021 19:19:11 +0000
-Message-ID: <110530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mpd2: 3.0.2 -> 3.0.3
+Date: Fri, 22 Jan 2021 19:19:12 +0000
+Message-ID: <110530.patch.dc62266a1c22@nixpkgs.nixlore.dev>
+In-Reply-To: <110530@nixpkgs.nixlore.dev>
+References: <110530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110530/commits/dc62266a1c222bdc65270613430c62817d4af453
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Fixes early disconnects when using the async MPDClient.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110530
-base-commit: 986cf21c45b798c97f2424e17b819af3ecf8083e
+ pkgs/development/python-modules/mpd2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mpd2/default.nix b/pkgs/development/python-modules/mpd2/default.nix
+index 046a338a9931..df7db2e7dd80 100644
+--- a/pkgs/development/python-modules/mpd2/default.nix
++++ b/pkgs/development/python-modules/mpd2/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-mpd2";
+-  version = "3.0.2";
++  version = "3.0.3";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ibl2xyj4380ai60i2bfhm8qn1sjyjbwwjmgzfcqa12wlnhck7ki";
++    sha256 = "1ikvn2qv6cnbjscpbk6hhsqg34h832mxgg6hp1mf4d8d6nwdx4sn";
+   };
+ 
+   buildInputs = [ mock ];
