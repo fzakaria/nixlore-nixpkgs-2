@@ -1,31 +1,22 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.trio: fix tests
-Date: Fri, 22 Jan 2021 16:09:03 +0000
-Message-ID: <110507.patch.9307b44e49f9@nixpkgs.nixlore.dev>
-In-Reply-To: <110507@nixpkgs.nixlore.dev>
-References: <110507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
+Date: Fri, 22 Jan 2021 16:15:18 +0000
+Message-ID: <110270.rc562741675@nixpkgs.nixlore.dev>
+In-Reply-To: <110270.patch.345145db4121@nixpkgs.nixlore.dev>
+References: <110270@nixpkgs.nixlore.dev> <110270.patch.345145db4121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110507/commits/9307b44e49f992cd8bbb6f83bdbc95dea1fcc8c1
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#discussion_r562741675
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trio/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/tests/nginx-cgit.nix b/nixos/tests/nginx-cgit.nix
+> @@ -0,0 +1,91 @@
+> +{
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index 5518308049f7..308d193fb87e 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -34,6 +34,8 @@ buildPythonPackage rec {
-     "getprotobyname"
-     "waitpid"
-     "static_tool_sees_all_symbols"
-+    # stderr is being captured
-+    "test_fallback_when_no_hook_claims_it"
-   ];
- 
-   propagatedBuildInputs = [
+That has to be a function. Sorry, that was an oversight on my part.
+```suggestion
+{ ... }: {
+```
