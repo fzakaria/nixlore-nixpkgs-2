@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libewf: 20201129 -> 20201210
-Date: Fri, 22 Jan 2021 08:00:52 +0000
-Message-ID: <110052.merged.1611302452@nixpkgs.nixlore.dev>
-In-Reply-To: <110052@nixpkgs.nixlore.dev>
-References: <110052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
+Date: Fri, 22 Jan 2021 08:26:02 +0000
+Message-ID: <109711.rc562462557@nixpkgs.nixlore.dev>
+In-Reply-To: <109711.rc561594109@nixpkgs.nixlore.dev>
+References: <109711@nixpkgs.nixlore.dev> <109711.rc561594109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110052
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r562462557
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f89e4d7d8cde3104c0a2da79f3e1a31328a50130.
+> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+> @@ -0,0 +1,352 @@
+> [...]
+> +    enable = mkEnableOption ''
+> +      Enable BookStack.
+> +      The default admin details are "admin@admin.com" with a password of "password". You should change these details immediately after logging in for the first time.
+> +      This will also enable <option>services.phpfpm</option> and <option>services.nginx</option>.
+> +      Local artisan commands are run by using the command <literal>bookstack</literal>, e.g. `bookstack cache:clear`.
+> +    '';
+> +
+> +    package = mkOption {
+
+I've thought about it and you're right, without the package option is a bit more simple. I've removed it.
