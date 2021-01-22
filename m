@@ -1,31 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mpd2: add hexa to maintainers
-Date: Fri, 22 Jan 2021 19:19:13 +0000
-Message-ID: <110530.patch.b4f60bfcacde@nixpkgs.nixlore.dev>
-In-Reply-To: <110530@nixpkgs.nixlore.dev>
-References: <110530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] standardnotes: fix for 3.5.11
+Date: Fri, 22 Jan 2021 19:22:46 +0000
+Message-ID: <110531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110530/commits/b4f60bfcacdef81570eb25abde911270e21119d8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110531
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mpd2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is @tasmos rebased commit in #106521
 
-diff --git a/pkgs/development/python-modules/mpd2/default.nix b/pkgs/development/python-modules/mpd2/default.nix
-index df7db2e7dd80..7fdf64c0e4b7 100644
---- a/pkgs/development/python-modules/mpd2/default.nix
-+++ b/pkgs/development/python-modules/mpd2/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     description = "A Python client module for the Music Player Daemon";
-     homepage = "https://github.com/Mic92/python-mpd2";
-     license = licenses.lgpl3Plus;
--    maintainers = with maintainers; [ rvl mic92 ];
-+    maintainers = with maintainers; [ rvl mic92 hexa ];
-   };
- 
- }
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110531
+base-commit: 986cf21c45b798c97f2424e17b819af3ecf8083e
