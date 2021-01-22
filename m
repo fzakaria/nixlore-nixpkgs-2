@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tomcat: add extraGroups type
-Date: Fri, 22 Jan 2021 14:12:57 +0000
-Message-ID: <110486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomcat: add extraGroups type
+Date: Fri, 22 Jan 2021 14:12:58 +0000
+Message-ID: <110486.patch.e1933860d5a8@nixpkgs.nixlore.dev>
+In-Reply-To: <110486@nixpkgs.nixlore.dev>
+References: <110486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110486/commits/e1933860d5a8160cab1fd0833123f058f7457641
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes in the list of #76184
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110486
-base-commit: 45b32bff65cec41b715f7a11e14b5a87e12684c7
+ nixos/modules/services/web-servers/tomcat.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+index 6d12925829f7..13fe98402c60 100644
+--- a/nixos/modules/services/web-servers/tomcat.nix
++++ b/nixos/modules/services/web-servers/tomcat.nix
+@@ -74,6 +74,7 @@ in
+ 
+       extraGroups = mkOption {
+         default = [];
++        type = types.listOf types.str;
+         example = [ "users" ];
+         description = "Defines extra groups to which the tomcat user belongs.";
+       };
