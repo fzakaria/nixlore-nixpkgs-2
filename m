@@ -1,23 +1,31 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedroid: init at 1.2.1
-Date: Fri, 22 Jan 2021 15:17:37 +0000
-Message-ID: <110433.rc562701954@nixpkgs.nixlore.dev>
-In-Reply-To: <110433.rc562509643@nixpkgs.nixlore.dev>
-References: <110433@nixpkgs.nixlore.dev> <110433.rc562509643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.IOAsync: 0.77 -> 0.78
+Date: Fri, 22 Jan 2021 15:17:53 +0000
+Message-ID: <110440.c765476877@nixpkgs.nixlore.dev>
+In-Reply-To: <110440@nixpkgs.nixlore.dev>
+References: <110440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110433#discussion_r562701954
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110440#issuecomment-765476877
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/SDL_mixer/default.nix b/pkgs/development/libraries/SDL_mixer/default.nix
-> @@ -1,4 +1,9 @@
-> -{ stdenv, lib, fetchurl, SDL, libogg, libvorbis, smpeg, enableNativeMidi ? false, fluidsynth ? null }:
-> +{ stdenv, lib, fetchurl
-> +, SDL, libogg, libvorbis, smpeg, libmikmod
-> +, enableNativeMidi ? false
-> +, fluidsynth ? null
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Can you explain? Wouldn't this add fluidsynth as an unconditional dependency?
+Result of `nixpkgs-review pr 110440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+10 packages built:
+
+- perl530Packages.IOAsync
+- perl530Packages.IOAsyncSSL
+- perl530Packages.NetAsyncHTTP
+- perl530Packages.NetAsyncPing
+- perl530Packages.NetAsyncWebSocket
+- perl532Packages.IOAsync
+- perl532Packages.IOAsyncSSL
+- perl532Packages.NetAsyncHTTP
+- perl532Packages.NetAsyncPing
+- perl532Packages.NetAsyncWebSocket
