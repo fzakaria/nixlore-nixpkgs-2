@@ -1,31 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [staging] pythonPackages.pyyaml: 5.3.1 -> 5.4.1
-Date: Fri, 22 Jan 2021 18:46:03 +0000
-Message-ID: <110525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pyyaml: 5.3.1 -> 5.4.1
+Date: Fri, 22 Jan 2021 18:46:04 +0000
+Message-ID: <110525.patch.fef69cb5b8de@nixpkgs.nixlore.dev>
+In-Reply-To: <110525@nixpkgs.nixlore.dev>
+References: <110525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525/commits/fef69cb5b8de60d520a2a406d20a55a57afe2825
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110525
-base-commit: b2e84fa59c1680185d0eeb79609e92b2f37aff1b
+ pkgs/development/python-modules/pyyaml/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index 95ceeab3a04b..93cfad78d50e 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -2,18 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "PyYAML";
+-  version = "5.3.1";
++  version = "5.4.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0pb4zvkfxfijkpgd1b86xjsqql97ssf1knbd1v53wkg1qm9cgsmq";
++    sha256 = "607774cbba28732bfa802b54baa7484215f530991055bb562efbed5b2f20a45e";
+   };
+ 
+-  # force regeneration using Cython
+-  postPatch = ''
+-    rm ext/_yaml.c
+-  '';
+-
+   nativeBuildInputs = [ cython buildPackages.stdenv.cc ];
+ 
+   buildInputs = [ libyaml ];
