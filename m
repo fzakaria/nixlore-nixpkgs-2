@@ -1,25 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
-Date: Fri, 22 Jan 2021 12:42:54 +0000
-Message-ID: <110473.rc562605563@nixpkgs.nixlore.dev>
-In-Reply-To: <110473.patch.abc9d1a554cf@nixpkgs.nixlore.dev>
-References: <110473@nixpkgs.nixlore.dev> <110473.patch.abc9d1a554cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.hass-nabucasa: 0.39.0 -> 0.41.0
+Date: Fri, 22 Jan 2021 12:42:56 +0000
+Message-ID: <110476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#discussion_r562605563
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110476
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/toolbox/default.nix b/pkgs/applications/virtualization/toolbox/default.nix
-> @@ -0,0 +1,62 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildGoModule
-> +, go-md2man
-> +, podman
+###### Motivation for this change
+Update to latest upstream release 0.41.0
 
-```suggestion
-```
-And remove podman from `buildInputs`. Context: 0c70afa6d1626c9a958cf09a9d27ee39217bc51c
+Requires also an update of `pycognito`. Use for both modules now `pytestCheckHook`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110476
+base-commit: 0f31f03f2246a426b64f56aaf9c3f41fefd617ae
