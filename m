@@ -1,31 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tab-rs: 0.5.5 -> 0.5.6
-Date: Fri, 22 Jan 2021 02:19:29 +0000
-Message-ID: <110431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tab-rs: 0.5.5 -> 0.5.6
+Date: Fri, 22 Jan 2021 02:19:30 +0000
+Message-ID: <110431.patch.754d6347b623@nixpkgs.nixlore.dev>
+In-Reply-To: <110431@nixpkgs.nixlore.dev>
+References: <110431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110431/commits/754d6347b62368e3ed28a814a57d0d4845cb3cbd
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110431
-base-commit: fd0daed2e8d590418fc565de70ea6ca47a6d2dcb
+ pkgs/tools/misc/tab-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/tab-rs/default.nix b/pkgs/tools/misc/tab-rs/default.nix
+index 24447dc74c32..b6c9b35ac870 100644
+--- a/pkgs/tools/misc/tab-rs/default.nix
++++ b/pkgs/tools/misc/tab-rs/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tab-rs";
+-  version = "0.5.5";
++  version = "0.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "austinjones";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "06nip7g5y7jslqj8anvn2z7w1c8yr0gl32bpnzv26xschan4gc2h";
++    sha256 = "1gyl2dxyhh4d2lpxg9s5cx734sfs1kys5z5hjqfgbiny28hp9sw6";
+   };
+ 
+-  cargoSha256 = "1clpl9fi07lms0din8f9m4y6br5jg8k5xsklsqmvgdwf83wyn321";
++  cargoSha256 = "1apjzn164kakb2snrq1wfl7grm72hkddi3am6d01h5kkngkp68qm";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
+ 
