@@ -1,33 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-agent: fix rpath
-Date: Fri, 22 Jan 2021 12:21:49 +0000
-Message-ID: <110472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-agent: fix rpath
+Date: Fri, 22 Jan 2021 12:21:50 +0000
+Message-ID: <110472.patch.28f04afdcca7@nixpkgs.nixlore.dev>
+In-Reply-To: <110472@nixpkgs.nixlore.dev>
+References: <110472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110472/commits/28f04afdcca7f2e23dbdb6a8471c268b4f0bb132
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The library is in the `lib` output, not `dev` output.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110472
-base-commit: 534e9cc6ca9323fb4897ba0bdaf8253a84a38611
+ pkgs/servers/monitoring/grafana-agent/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+index 719733330639..e83532bb6f1d 100644
+--- a/pkgs/servers/monitoring/grafana-agent/default.nix
++++ b/pkgs/servers/monitoring/grafana-agent/default.nix
+@@ -27,7 +27,7 @@ buildGoModule rec {
+   # Add to RUNPATH so it can be found.
+   postFixup = ''
+     patchelf \
+-      --set-rpath "${lib.makeLibraryPath [ (lib.getDev systemd) ]}:$(patchelf --print-rpath $out/bin/agent)" \
++      --set-rpath "${lib.makeLibraryPath [ (lib.getLib systemd) ]}:$(patchelf --print-rpath $out/bin/agent)" \
+       $out/bin/agent
+   '';
+ 
