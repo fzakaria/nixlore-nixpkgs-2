@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] googler: 4.3.1 -> 4.3.2
-Date: Fri, 22 Jan 2021 12:39:58 +0000
-Message-ID: <110475.patch.d4a7f3ba5024@nixpkgs.nixlore.dev>
-In-Reply-To: <110475@nixpkgs.nixlore.dev>
-References: <110475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1: use newScope to create package set
+Date: Fri, 22 Jan 2021 12:42:45 +0000
+Message-ID: <110459.rc562605501@nixpkgs.nixlore.dev>
+In-Reply-To: <110459.patch.475cd0381a45@nixpkgs.nixlore.dev>
+References: <110459@nixpkgs.nixlore.dev> <110459.patch.475cd0381a45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110475/commits/d4a7f3ba502440e55b03f0ded1d664273af2acc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110459#discussion_r562605501
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/googler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2534,9 +2534,7 @@ in
+>  
+>    monetdb = callPackage ../servers/sql/monetdb { };
+>  
+> -  monado = callPackage ../applications/graphics/monado {
+> -    inherit (gst_all_1) gstreamer gst-plugins-base;
+> -  };
+> +  monado = gst_all_1.callPackage ../applications/graphics/monado {  };
 
-diff --git a/pkgs/applications/misc/googler/default.nix b/pkgs/applications/misc/googler/default.nix
-index f7a29c257f42..a7cd5ec64abd 100644
---- a/pkgs/applications/misc/googler/default.nix
-+++ b/pkgs/applications/misc/googler/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "googler";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04wa0mlbfjnzwham2dpd9lch7800js4vp3ikgjl4qnwilvr1lw74";
-+    sha256 = "sha256-PgWg396AQ15CAnfTXGDpSg1UXx7mNCtknEjJd/KV4MU=";
-   };
- 
-   buildInputs = [ python ];
+I think we should avoid this pattern in package sets: using the `callPackage` from a different scope breaks composition. In these cases it is in my opinion much better to pass in the subpackage set.
