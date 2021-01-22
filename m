@@ -1,36 +1,32 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.IOAsync: 0.77 -> 0.78
-Date: Fri, 22 Jan 2021 06:15:31 +0000
-Message-ID: <110440.patch.79ff3de8a542@nixpkgs.nixlore.dev>
-In-Reply-To: <110440@nixpkgs.nixlore.dev>
-References: <110440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appgate-sdp: 5.1.2 -> 5.3.2
+Date: Fri, 22 Jan 2021 06:26:16 +0000
+Message-ID: <110347.rc562413407@nixpkgs.nixlore.dev>
+In-Reply-To: <110347.patch.ee73665fa096@nixpkgs.nixlore.dev>
+References: <110347@nixpkgs.nixlore.dev> <110347.patch.ee73665fa096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110440/commits/79ff3de8a54213b61f42507dbf736b90f309d324
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110347#discussion_r562413407
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
+> @@ -92,11 +96,11 @@ let
+> [...]
+>    pname = "appgate-sdp";
+> -  version = "5.1.2";
+> +  version = "5.3.2";
+>  
+>    src = fetchurl {
+> -    url = "https://bin.appgate-sdp.com/5.1/client/appgate-sdp_${version}_amd64.deb";
+> -    sha256 = "0v4vfibg1giml3vfz2w7qypqzymvfchi5qm6vfagah2vfbkw7xc2";
+> +    url = "https://bin.appgate-sdp.com/${version:0:3}/client/appgate-sdp_${version}_amd64.deb";
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8a5b9bd6ae52..aded5f1c95e2 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10149,10 +10149,10 @@ let
- 
-   IOAsync = buildPerlModule {
-     pname = "IO-Async";
--    version = "0.77";
-+    version = "0.78";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-0.77.tar.gz";
--      sha256 = "153rfnbs2xwvx559h0ilfr0g9pg30avjad3cad659is9bdmfipri";
-+      url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-0.78.tar.gz";
-+      sha256 = "sha256-P7UYhZd7hiGKiepC84yvvOWCO/SPqqLRhaGGwqNYNmw=";
-     };
-     preCheck = "rm t/50resolver.t"; # this test fails with "Temporary failure in name resolution" in sandbox
-     propagatedBuildInputs = [ Future StructDumb ];
+This won't work, nix doesn't support substrings like that.
+
+You probably want the following:
+```suggestion
+    url = "https://bin.appgate-sdp.com/${lib.versions.majorMinor version}/client/appgate-sdp_${version}_amd64.deb";
+```
