@@ -1,36 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: unpin PyYAML
-Date: Fri, 22 Jan 2021 18:46:06 +0000
-Message-ID: <110525.patch.c65a1caf2f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <110525@nixpkgs.nixlore.dev>
-References: <110525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Fri, 22 Jan 2021 18:46:29 +0000
+Message-ID: <110512.rc562836461@nixpkgs.nixlore.dev>
+In-Reply-To: <110512.rc562807904@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev> <110512.rc562807904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525/commits/c65a1caf2f2c3d7335e3c50094d7719d93082f0b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r562836461
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove a substitution that no longer applies.
----
- pkgs/servers/home-assistant/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -70,8 +72,8 @@ let
+>          installPhase = if installPhase != null then installPhase else ''
+>            runHook preInstall
+>            mkdir -p $out
+> -          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+> -          runHook postInstall
+> +          find -not \( -path ${everythingFile} -or -path ${interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 3a6b5d353209..84c5038b041b 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -84,11 +84,11 @@ in with py.pkgs; buildPythonApplication rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "aiohttp==3.7.1" "aiohttp>=3.6.3" \
-       --replace "attrs==19.3.0" "attrs>=19.3.0" \
-       --replace "bcrypt==3.1.7" "bcrypt>=3.1.7" \
-       --replace "cryptography==3.2" "cryptography" \
-       --replace "pip>=8.0.3,<20.3" "pip" \
-+      --replace "pyyaml==5.3.1" "pyyaml>=5.3.1" \
-       --replace "requests==2.25.0" "requests>=2.24.0" \
-       --replace "ruamel.yaml==0.15.100" "ruamel.yaml>=0.15.100"
-     substituteInPlace tests/test_config.py --replace '"/usr"' '"/build/media"'
+Maybe I should comment `interfaceFile` to clarify the intention.
