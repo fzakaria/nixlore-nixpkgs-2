@@ -1,27 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
-Date: Fri, 22 Jan 2021 13:12:26 +0000
-Message-ID: <110473.rc562621005@nixpkgs.nixlore.dev>
-In-Reply-To: <110473.rc562605940@nixpkgs.nixlore.dev>
-References: <110473@nixpkgs.nixlore.dev> <110473.rc562605940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] node-packages: updates, including node2nix 1.9.0
+Date: Fri, 22 Jan 2021 13:14:12 +0000
+Message-ID: <110394.c765387956@nixpkgs.nixlore.dev>
+In-Reply-To: <110394@nixpkgs.nixlore.dev>
+References: <110394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#discussion_r562621005
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110394#issuecomment-765387956
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/toolbox/default.nix b/pkgs/applications/virtualization/toolbox/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    cd ../
-> +    mkdir -p $out/man/man1
-> +    find ./doc -name '*.md' | while read markdown_path; do
-> +      go-md2man \
-> +        -in $markdown_path \
-> +        -out $out/man/man1/$(basename -s .md $markdown_path)
-> +    done
-> +  '';
-
-Since I got rid of source root, is `cd ..` ok?
+nixpkgs-review does not seem to work on this PR, but unclear if that's a problem with nixpkgs-review or with the PR... @ryantm can you see what's wrong?
