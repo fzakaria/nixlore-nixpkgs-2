@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare-pack: Init at 0.4.0
-Date: Fri, 22 Jan 2021 11:29:40 +0000
-Message-ID: <110461.rc562569857@nixpkgs.nixlore.dev>
-In-Reply-To: <110461.rc562551038@nixpkgs.nixlore.dev>
-References: <110461@nixpkgs.nixlore.dev> <110461.rc562551038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bucklespring: init at 2021-01-21
+Date: Fri, 22 Jan 2021 11:30:56 +0000
+Message-ID: <110454.rc562570498@nixpkgs.nixlore.dev>
+In-Reply-To: <110454.rc562529941@nixpkgs.nixlore.dev>
+References: <110454@nixpkgs.nixlore.dev> <110454.rc562529941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110461#discussion_r562569857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r562570498
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -570,6 +570,15 @@ let
+> diff --git a/pkgs/applications/audio/bucklespring/default.nix b/pkgs/applications/audio/bucklespring/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
->  
-> +      ms-vsliveshare.vsliveshare-pack = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "vsliveshare-pack";
-> +          publisher = "ms-vsliveshare";
-> +          version = "0.4.0";
-> +          sha256 = "sha256-xTdfOqdypAaWpmtYIM0H7gwCy1jXNl5+HarvVW/3AiY=";
-> +        };
+> +
+> +, openal
+> +, alure
+> +, libXtst
+> +, libX11
+> +}:
+> +
+> +with lib;
 
-You can also add a license object here. Trex coping the definition from the licenses file, change the name and mark it unfree.
+That's how we usually do it in nixpkgs and using with lib over the entire file is way uglier than repeating lib a few times.
