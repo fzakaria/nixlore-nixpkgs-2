@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Fri, 22 Jan 2021 10:25:59 +0000
-Message-ID: <109393.rc562534791@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 10:26:25 +0000
+Message-ID: <109393.rc562535034@nixpkgs.nixlore.dev>
 In-Reply-To: <109393.patch.0dc5f1f6d66c@nixpkgs.nixlore.dev>
 References: <109393@nixpkgs.nixlore.dev> <109393.patch.0dc5f1f6d66c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r562534791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r562535034
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/bee/bee.nix b/pkgs/applications/networking/bee/bee.nix
 > @@ -0,0 +1,83 @@
 > [...]
-> +  # TODO is this needed? for what?
-> +  # goPackagePath = "github.com/ethersphere/bee";
+> +''A decentralised storage and communication system for a sovereign digital society.
 > +
-> +  nativeBuildInputs = with pkgs; [ coreutils ];
+> +Swarm is a system of peer-to-peer networked nodes that create a decentralised storage and communication service. The system is economically self-sustaining due to a built-in incentive system enforced through smart contracts on the Ethereum blockchain.
 > +
-> +  subPackages = [ "cmd/bee" ];
-> +
-> +  buildFlags = with lib; optionalString ( hasAttr "goVersionString" versionSpec)
+> +Bee is a Swarm node implementation, written in Go.'';
+> +    license = with licenses; [ bsd3 ];
+> +    maintainers = with maintainers; [ attila-lendvai ];
+> +    platforms = platforms.all;
 
 ```suggestion
-  buildFlags = lib.optionalString ( lib.hasAttr "goVersionString" versionSpec)
 ```
+
+set by buildGoModule.
