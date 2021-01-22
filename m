@@ -1,35 +1,36 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.IOAsync: 0.77 -> 0.78
-Date: Fri, 22 Jan 2021 06:15:30 +0000
-Message-ID: <110440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.IOAsync: 0.77 -> 0.78
+Date: Fri, 22 Jan 2021 06:15:31 +0000
+Message-ID: <110440.patch.79ff3de8a542@nixpkgs.nixlore.dev>
+In-Reply-To: <110440@nixpkgs.nixlore.dev>
+References: <110440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110440/commits/79ff3de8a54213b61f42507dbf736b90f309d324
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://metacpan.org/release/PEVANS/IO-Async-0.78
-
-This includes a minor change for `perlPackages.NetAsyncPing` to disable network tests (i.e. cannot ping on `localhost`, and also needs to pull in `pkgs.iputils` for `/bin/ping` if otherwise.)  Let me know if this particular change needs its own PR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110440
-base-commit: dbc780569131988fc5e01191425ab2a30882f4dd
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8a5b9bd6ae52..aded5f1c95e2 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10149,10 +10149,10 @@ let
+ 
+   IOAsync = buildPerlModule {
+     pname = "IO-Async";
+-    version = "0.77";
++    version = "0.78";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-0.77.tar.gz";
+-      sha256 = "153rfnbs2xwvx559h0ilfr0g9pg30avjad3cad659is9bdmfipri";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-0.78.tar.gz";
++      sha256 = "sha256-P7UYhZd7hiGKiepC84yvvOWCO/SPqqLRhaGGwqNYNmw=";
+     };
+     preCheck = "rm t/50resolver.t"; # this test fails with "Temporary failure in name resolution" in sandbox
+     propagatedBuildInputs = [ Future StructDumb ];
