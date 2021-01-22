@@ -1,17 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Agda don't install Everything module
-Date: Fri, 22 Jan 2021 20:30:14 +0000
-Message-ID: <110512.r574598642@nixpkgs.nixlore.dev>
-In-Reply-To: <110512@nixpkgs.nixlore.dev>
-References: <110512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alsaLib: fix build under musl-libc
+Date: Fri, 22 Jan 2021 20:30:51 +0000
+Message-ID: <110413.merged.1611347451@nixpkgs.nixlore.dev>
+In-Reply-To: <110413@nixpkgs.nixlore.dev>
+References: <110413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#pullrequestreview-574598642
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110413
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alexarice <alexarice@users.noreply.github.com>
+Merged into staging as e73020d217c5fde7ea2434bd9061b3f16fd4a5d6.
