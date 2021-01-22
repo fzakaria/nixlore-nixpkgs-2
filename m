@@ -1,31 +1,27 @@
-From: "Andy Richardson" <andy.john.richardson@gmail.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.jpoissonnier.vscode-styled-components: Init at 1.4.1
-Date: Fri, 22 Jan 2021 10:35:33 +0000
-Message-ID: <110458.patch.6ee113404312@nixpkgs.nixlore.dev>
-In-Reply-To: <110458@nixpkgs.nixlore.dev>
-References: <110458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-big-picture: 1.0.0 -> 1.1.1
+Date: Fri, 22 Jan 2021 10:36:38 +0000
+Message-ID: <110201.rc562541327@nixpkgs.nixlore.dev>
+In-Reply-To: <110201.rc562477492@nixpkgs.nixlore.dev>
+References: <110201@nixpkgs.nixlore.dev> <110201.rc562477492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110458/commits/6ee113404312a71d5a07ef7a4498b235e3181b5d
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110201#discussion_r562541327
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-big-picture/default.nix b/pkgs/applications/version-management/git-and-tools/git-big-picture/default.nix
+> @@ -1,23 +1,19 @@
+> [...]
+> +  version = "1.1.1";
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "git-big-picture";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "14yf71iwgk78nw8w0bpijsnnl4vg3bvxsw3vvypxmbrc1nh0bdha";
+> +  src = fetchPypi {
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index c8c4e665a620..73105dda4fcc 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -343,7 +343,7 @@ let
-         meta = {
-           license = lib.licenses.mit;
-         };
--      }
-+      };
- 
-       justusadam.language-haskell = buildVscodeMarketplaceExtension {
-         mktplcRef = {
+Thanks!
