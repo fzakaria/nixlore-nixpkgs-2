@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocoap: init at 0.4b3
-Date: Fri, 22 Jan 2021 07:51:28 +0000
-Message-ID: <109482.r574015325@nixpkgs.nixlore.dev>
-In-Reply-To: <109482@nixpkgs.nixlore.dev>
-References: <109482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: Upgrade ocamlformat and ppxlib
+Date: Fri, 22 Jan 2021 08:15:30 +0000
+Message-ID: <109288.c765224681@nixpkgs.nixlore.dev>
+In-Reply-To: <109288@nixpkgs.nixlore.dev>
+References: <109288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109482#pullrequestreview-574015325
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109288#issuecomment-765224681
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aiocap seems like a well maintained library, but I just don't really like having "obsolete" libraries being trickled in with decent ones.
+Merged into master as bf010dac668c26989a6ffef967730076eb46ed12.
 
-New python interpreters will generally introduce breaking changes and have unmaintained libraries makes the process a lot more difficult
+I’ve made two changes to the first commit. I’ve first increased the `min_version` bound that was too optimistic. Then I’ve ensured that the versions of `ppxlib` that were already there were not modified by this commit (in particular, the order of the `buildInputs` is preserved): this trivially ensures that the thousands of packages that use `ppxlib` are not affected by this unrelated addition.
