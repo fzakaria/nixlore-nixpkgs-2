@@ -1,15 +1,27 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update all skaware packages (s6, s6-rc, execline etc)
-Date: Fri, 22 Jan 2021 10:17:41 +0000
-Message-ID: <110381.c765301393@nixpkgs.nixlore.dev>
-In-Reply-To: <110381@nixpkgs.nixlore.dev>
-References: <110381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bucklespring: init at 2021-01-21
+Date: Fri, 22 Jan 2021 10:17:52 +0000
+Message-ID: <110454.rc562529941@nixpkgs.nixlore.dev>
+In-Reply-To: <110454.patch.18ebebd35ed2@nixpkgs.nixlore.dev>
+References: <110454@nixpkgs.nixlore.dev> <110454.patch.18ebebd35ed2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110381#issuecomment-765301393
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r562529941
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Ah I see, the output is indeed a bit weird. I think I can provide a fix for this.
+> diff --git a/pkgs/applications/audio/bucklespring/default.nix b/pkgs/applications/audio/bucklespring/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +, openal
+> +, alure
+> +, libXtst
+> +, libX11
+> +}:
+> +
+> +with lib;
+
+Please do not use with lib over the entire scope.
