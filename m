@@ -1,38 +1,27 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-agent: 0.10.0 -> 0.11.0
-Date: Fri, 22 Jan 2021 11:32:28 +0000
-Message-ID: <110466.patch.f227aab6f350@nixpkgs.nixlore.dev>
-In-Reply-To: <110466@nixpkgs.nixlore.dev>
-References: <110466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-big-picture: 1.0.0 -> 1.1.1
+Date: Fri, 22 Jan 2021 11:33:04 +0000
+Message-ID: <110201.rc562571485@nixpkgs.nixlore.dev>
+In-Reply-To: <110201.rc561207739@nixpkgs.nixlore.dev>
+References: <110201@nixpkgs.nixlore.dev> <110201.rc561207739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110466/commits/f227aab6f350e3ff646569f8dfd9b29370647107
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110201#discussion_r562571485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-big-picture/default.nix b/pkgs/applications/version-management/git-and-tools/git-big-picture/default.nix
+> @@ -1,23 +1,19 @@
+> [...]
+>  
+> -  # NOTE: Tests are disabled due to unpackaged test dependency "Scruf".
+> -  #       When bumping to 1.1.0, please re-enable and use:
+> -  #checkInputs = [ cram git pytest ];
+> -  #checkPhase = "pytest test.py";
+> -  doCheck = false;
+> +  checkInputs = [ cram git graphviz pytest ];
+> +  checkPhase = "pytest test.py && cram test.cram";
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 719733330639..ea43e9aca4bd 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "agent";
--    sha256 = "1kliq6d3hg4bx9s5crdagirf2h3ljl0ikcyz0x0wb2ack6cgjsvm";
-+    sha256 = "092ry9gq9fpkkgsdymfwzdxz982pp0ljf2gs6mp419ivvllzwhiv";
-   };
- 
-   vendorSha256 = null;
+Then please take my word for it. This is how it is usually done and how it should be done here.
