@@ -1,19 +1,100 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add cgit sub-service (v2)
-Date: Fri, 22 Jan 2021 16:39:05 +0000
-Message-ID: <110270.c765537902@nixpkgs.nixlore.dev>
-In-Reply-To: <110270@nixpkgs.nixlore.dev>
-References: <110270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNodePackage: by default use Node.js' platforms
+Date: Fri, 22 Jan 2021 16:39:41 +0000
+Message-ID: <110437.c765538367@nixpkgs.nixlore.dev>
+In-Reply-To: <110437@nixpkgs.nixlore.dev>
+References: <110437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110270#issuecomment-765537902
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110437#issuecomment-765538367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse You have already had a look at #109915 which is superseded by this PR, so maybe you could guide us through the final steps to merge it?  The tests work on x86_64 but fail on aarch64 with
-```
-nix-instantiate: src/libexpr/attr-set.hh:55: void nix::Bindings::push_back(const nix::Attr&): Assertion `size_ < capacity_' failed.
-```
-Do you have any idea why or how to fix this?  If not, I guess we could just disable the test for aarch64.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110437` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- mirakurun
+- vimPlugins.coc-imselect
+
+  2 packages failed to build and already failed to build on hydra master:
+
+- joplin: log https://termbin.com/7lag <https://termbin.com/7lag>
+- spacegun: log https://termbin.com/gal7 <https://termbin.com/gal7>
+
+69 packages built:
+
+- antora
+- base16-builder
+- bitwarden-cli
+- castnow
+- create-cycle-app
+- cryptpad
+- epgstation
+- fast-cli
+- flood
+- fx
+- google-clasp
+- gtop
+- hueadm
+- imapnotify
+- lessc
+- mastodon-bot
+- matrix-appservice-slack
+- netlify-cli
+- pm2
+- postcss-cli
+- pscid
+- pulp
+- purescript-psa
+- redoc-cli
+- shout
+- sloc
+- thelounge
+- triton
+- vimPlugins.coc-css
+- vimPlugins.coc-diagnostic
+- vimPlugins.coc-emmet
+- vimPlugins.coc-eslint
+- vimPlugins.coc-git
+- vimPlugins.coc-go
+- vimPlugins.coc-highlight
+- vimPlugins.coc-html
+- vimPlugins.coc-java
+- vimPlugins.coc-jest
+- vimPlugins.coc-json
+- vimPlugins.coc-lists
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-metals
+- vimPlugins.coc-pairs
+- vimPlugins.coc-prettier
+- vimPlugins.coc-python
+- vimPlugins.coc-r-lsp
+- vimPlugins.coc-rls
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-smartf
+- vimPlugins.coc-snippets
+- vimPlugins.coc-solargraph
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tabnine
+- vimPlugins.coc-tslint
+- vimPlugins.coc-tslint-plugin
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-vetur
+- vimPlugins.coc-vimlsp
+- vimPlugins.coc-vimtex
+- vimPlugins.coc-wxml
+- vimPlugins.coc-yaml
+- vimPlugins.coc-yank
+- wasm-strip
+- wasm-text-gen
+- wast-refmt
+- webassemblyjs-cli
+- webassemblyjs-repl
+- wring
+- yaml-language-server
