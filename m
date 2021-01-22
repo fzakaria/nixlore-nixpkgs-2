@@ -1,46 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mackerel-agent: 0.71.0 -> 0.71.1
-Date: Fri, 22 Jan 2021 15:04:46 +0000
-Message-ID: <110496.patch.f7e83c30c0b4@nixpkgs.nixlore.dev>
-In-Reply-To: <110496@nixpkgs.nixlore.dev>
-References: <110496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.10.0 -> 0.11.0
+Date: Fri, 22 Jan 2021 15:07:16 +0000
+Message-ID: <110466.merged.1611328036@nixpkgs.nixlore.dev>
+In-Reply-To: <110466@nixpkgs.nixlore.dev>
+References: <110466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110496/commits/f7e83c30c0b4fdbf99fe5dc067af7079701a11d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/mackerel-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/mackerel-agent/default.nix b/pkgs/servers/monitoring/mackerel-agent/default.nix
-index 23d5ce11c1fc..a8cf124fc7e4 100644
---- a/pkgs/servers/monitoring/mackerel-agent/default.nix
-+++ b/pkgs/servers/monitoring/mackerel-agent/default.nix
-@@ -2,20 +2,20 @@
- 
- buildGoModule rec {
-   pname = "mackerel-agent";
--  version = "0.71.0";
-+  version = "0.71.1";
- 
-   src = fetchFromGitHub {
-     owner = "mackerelio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-qU2rU5uUBRFFXyDF+qrOpOOKewlN5SQQHoZW2twtNw4=";
-+    sha256 = "sha256-xEUIfmQX7I+I2wi53vc1JZYDweY9OAAUd2TZJ125+iw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-   checkInputs = lib.optionals (!stdenv.isDarwin) [ nettools ];
-   buildInputs = lib.optionals (!stdenv.isDarwin) [ iproute ];
- 
--  vendorSha256 = "sha256-EwQ5KaiVQbYISETcOMC173O99GeyyH1X5Q8YsWXsv3o=";
-+  vendorSha256 = "sha256-yomxALecP+PycelOmwrteK/LoW7wsst7os+jcbF46Bs=";
- 
-   subPackages = [ "." ];
- 
+Merged into master as 364bfa1e35e88b7bd56ea76989425764940b722f.
