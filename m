@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google set to limit Chromium usage of Google APIs
-Date: Fri, 22 Jan 2021 03:24:55 +0000
-Message-ID: <110245.c765094880@nixpkgs.nixlore.dev>
-In-Reply-To: <110245@nixpkgs.nixlore.dev>
-References: <110245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedroid: init at 1.2.1
+Date: Fri, 22 Jan 2021 03:35:30 +0000
+Message-ID: <110433.c765098186@nixpkgs.nixlore.dev>
+In-Reply-To: <110433@nixpkgs.nixlore.dev>
+References: <110433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110245#issuecomment-765094880
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110433#issuecomment-765098186
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I don't use chrome. Google does, what google wants.
+Result of `nixpkgs-review pr 110433` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think we have much of a choice, and will just provide what we can. I'm sure users will be aware that the limitation exists regardless of platform.
+  1 package built:
+
+- freedroid
