@@ -1,25 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1: use newScope to create package set
-Date: Fri, 22 Jan 2021 13:46:48 +0000
-Message-ID: <110459.rc562640771@nixpkgs.nixlore.dev>
-In-Reply-To: <110459.rc562605501@nixpkgs.nixlore.dev>
-References: <110459@nixpkgs.nixlore.dev> <110459.rc562605501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
+Date: Fri, 22 Jan 2021 13:47:43 +0000
+Message-ID: <110473.rc562641406@nixpkgs.nixlore.dev>
+In-Reply-To: <110473.rc562636184@nixpkgs.nixlore.dev>
+References: <110473@nixpkgs.nixlore.dev> <110473.rc562636184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110459#discussion_r562640771
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#discussion_r562641406
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2534,9 +2534,7 @@ in
->  
->    monetdb = callPackage ../servers/sql/monetdb { };
->  
-> -  monado = callPackage ../applications/graphics/monado {
-> -    inherit (gst_all_1) gstreamer gst-plugins-base;
-> -  };
-> +  monado = gst_all_1.callPackage ../applications/graphics/monado {  };
+> diff --git a/pkgs/applications/virtualization/toolbox/toolbox_paths.patch b/pkgs/applications/virtualization/toolbox/toolbox_paths.patch
+> @@ -0,0 +1,44 @@
+> [...]
+> +-		logrus.Debug("/mnt is a symbolic link to /var/mnt")
+> +-		mntLink = []string{"--mnt-link"}
+> +-	} else {
+> +-		mntMount = []string{"--volume", "/mnt:/mnt:rslave"}
+> +-	}
+> ++	if utils.PathExists("/mnt") {
+> ++    mntPath, _ := filepath.EvalSymlinks("/mnt")
+> ++    if mntPath == "/var/mnt" {
 
-Related RFC https://github.com/NixOS/rfcs/pull/83.
+TBH I'm not sure we need this patch anymore
