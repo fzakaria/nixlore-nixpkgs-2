@@ -1,67 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.starkbank-ecdsa: init at 1.1.0
-Date: Fri, 22 Jan 2021 09:53:59 +0000
-Message-ID: <110456.patch.cc4c7328ee9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.python-http-client: init at 3.3.1
+Date: Fri, 22 Jan 2021 09:54:00 +0000
+Message-ID: <110456.patch.8e8e759c7234@nixpkgs.nixlore.dev>
 In-Reply-To: <110456@nixpkgs.nixlore.dev>
 References: <110456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110456/commits/cc4c7328ee9e00b1a145b5ac23e288f7dba24b5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110456/commits/8e8e759c7234ba25245ae833a71b3d1e9882bbfc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../starkbank-ecdsa/default.nix               | 28 +++++++++++++++++++
+ .../python-http-client/default.nix            | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/starkbank-ecdsa/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-http-client/default.nix
 
-diff --git a/pkgs/development/python-modules/starkbank-ecdsa/default.nix b/pkgs/development/python-modules/starkbank-ecdsa/default.nix
+diff --git a/pkgs/development/python-modules/python-http-client/default.nix b/pkgs/development/python-modules/python-http-client/default.nix
 new file mode 100644
-index 000000000000..70b66b9a4683
+index 000000000000..f4b19ba379e4
 --- /dev/null
-+++ b/pkgs/development/python-modules/starkbank-ecdsa/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/python-http-client/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, mock
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "starkbank-ecdsa";
-+  version = "1.1.0";
++  pname = "python_http_client";
++  version = "3.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "starkbank";
-+    repo = "ecdsa-python";
-+    rev = "v${version}";
-+    sha256 = "03smk33zhmv1j1svgjnykak0jnw8yl0yv03i1gsasx71f33zmfwi";
++    owner = "sendgrid";
++    repo = "python-http-client";
++    rev = version;
++    sha256 = "0mbcg0vb9v41v7hbvycrxx5wyrf3ysvfgxkix8hn8c4x5l2lmidc";
 +  };
 +
-+  checkInputs = [ pytestCheckHook ];
-+  pytestFlagsArray = [ "-v tests/*.py" ];
-+  pythonImportsCheck = [ "ellipticcurve" ];
++  checkInputs = [
++    mock
++    pytestCheckHook
++  ];
++
++  # Failure was fixed by https://github.com/sendgrid/python-http-client/commit/6d62911ab0d0645b499e14bb17c302b48f3c10e4
++  disabledTests = [ "test__daterange" ];
++  pythonImportsCheck = [ "python_http_client" ];
 +
 +  meta = with lib; {
-+    description = "Python ECDSA library";
-+    homepage = "https://github.com/starkbank/ecdsa-python";
++    description = "Python HTTP library to call APIs";
++    homepage = "https://github.com/sendgrid/python-http-client";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5744c8db921a..dd49d205a3c7 100644
+index dd49d205a3c7..6cb0bf0eec8c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7365,6 +7365,8 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices;
-   };
+@@ -6197,6 +6197,8 @@ in {
  
-+  starkbank-ecdsa = callPackage ../development/python-modules/starkbank-ecdsa { };
+   python-hpilo = callPackage ../development/python-modules/python-hpilo { };
+ 
++  python-http-client = callPackage ../development/python-modules/python-http-client { };
 +
-   staticjinja = callPackage ../development/python-modules/staticjinja { };
- 
-   statistics = callPackage ../development/python-modules/statistics { };
+   python-igraph = callPackage ../development/python-modules/python-igraph {
+     pkg-config = pkgs.pkg-config;
+     igraph = pkgs.igraph;
