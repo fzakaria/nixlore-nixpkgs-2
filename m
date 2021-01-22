@@ -1,25 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move "unstable" from version to pname
-Date: Fri, 22 Jan 2021 08:35:39 +0000
-Message-ID: <110442.c765235744@nixpkgs.nixlore.dev>
-In-Reply-To: <110442@nixpkgs.nixlore.dev>
-References: <110442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/activemq: add type to configurationDir
+Date: Fri, 22 Jan 2021 08:35:41 +0000
+Message-ID: <110450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#issuecomment-765235744
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110450
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Changing the pname affects nix-env users.
+###### Motivation for this change
+fixes in the list of #76184
 
-so they don't get updates for installed packages, because the name does not exist anymore? that would be indeed very bad.
+###### Things done
 
-with the current rules, that would happen every time a package switches from stable to unstable release and the other way around
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-and i'm not sure if nix would update a package if the version changes from 0.5 to 2021-01-05
-
-this one time i didn't question the existing rules, but it looks like i should :grimacing: 
-
-so, how can we get to a consistent state from here. nixpkgs is a mess
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110450
+base-commit: 2d00719e46776f35701825ec1e1d30d5959beff7
