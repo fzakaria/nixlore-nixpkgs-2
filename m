@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/chrony: add support for Network Time Security (NTS) authentication
-Date: Fri, 22 Jan 2021 05:05:53 +0000
-Message-ID: <108578.c765127366@nixpkgs.nixlore.dev>
-In-Reply-To: <108578@nixpkgs.nixlore.dev>
-References: <108578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: native environment
+Date: Fri, 22 Jan 2021 08:49:48 +0000
+Message-ID: <108947.r574056575@nixpkgs.nixlore.dev>
+In-Reply-To: <108947@nixpkgs.nixlore.dev>
+References: <108947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108578#issuecomment-765127366
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108947#pullrequestreview-574056575
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/334
+Thanks for the work on this @kevingriffin 👍🏻
+
+Let's see how it works for people, and maybe it could be the default further down the line.
+
+Reviewed-by: bouk <bouk@users.noreply.github.com>
