@@ -1,32 +1,42 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] kfilemetadata: upgrade patch
+Subject: [PATCH 1/1] qbec: 0.12.2 -> 0.13.4
 Date: Fri, 22 Jan 2021 20:40:11 +0000
-Message-ID: <110536.patch.15fd83232c18@nixpkgs.nixlore.dev>
-In-Reply-To: <110536@nixpkgs.nixlore.dev>
-References: <110536@nixpkgs.nixlore.dev>
+Message-ID: <110537.patch.d2cf17892418@nixpkgs.nixlore.dev>
+In-Reply-To: <110537@nixpkgs.nixlore.dev>
+References: <110537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110536/commits/15fd83232c18905be84b477425cd5856ce5b6d35
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110537/commits/d2cf178924186a01312296b3366bef6dfa3b8a38
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Yaroslav Bolyukin <iam@lach.pw>
 ---
- .../kde-frameworks/kfilemetadata/cmake-install-paths.patch      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/qbec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch b/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch
-index 732f7b69c828..daeaf222b630 100644
---- a/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch
-+++ b/pkgs/development/libraries/kde-frameworks/kfilemetadata/cmake-install-paths.patch
-@@ -6,7 +6,7 @@ Index: kfilemetadata-5.18.0/src/CMakeLists.txt
-  
-  install(EXPORT KF5FileMetaDataTargets
-          NAMESPACE KF5::
---        DESTINATION ${LIB_INSTALL_DIR}/cmake/KF5FileMetaData
-+-        DESTINATION ${KDE_INSTALL_LIBDIR}/cmake/KF5FileMetaData
- +        DESTINATION ${KDE_INSTALL_FULL_CMAKEPACKAGEDIR}/KF5FileMetaData
-          FILE KF5FileMetaDataTargets.cmake)
-  
+diff --git a/pkgs/applications/networking/cluster/qbec/default.nix b/pkgs/applications/networking/cluster/qbec/default.nix
+index 18a753ca3cae..a4f15586ad0e 100644
+--- a/pkgs/applications/networking/cluster/qbec/default.nix
++++ b/pkgs/applications/networking/cluster/qbec/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "qbec";
+-  version = "0.12.2";
++  version = "0.13.4";
+ 
+   src = fetchFromGitHub {
+     owner = "splunk";
+     repo = "qbec";
+     rev = "v${version}";
+-    sha256 = "10bf9ja44n1gzhb5znqbmr1xjc87akrsdyxfvrz4f5bd3p1fh6j0";
++    sha256 = "sha256-jbGEkBBXb1dDv4E7vEPVyvDahz27Kpyo3taenCH/vfw=";
+   };
+ 
+-  vendorSha256 = "0xkmccm6cyw1p5mah7psbpfsfaw8f09r1a2k4iksfggrn9mimaam";
++  vendorSha256 = "sha256-rzxtLaGUl8hxcJ+GWlrkjN+f7mb0lXrtkHj/pBO8HzQ=";
+ 
+   doCheck = false;
+ 
