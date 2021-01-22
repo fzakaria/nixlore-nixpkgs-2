@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Clean up how linux and gcc config is specified
-Date: Fri, 22 Jan 2021 22:08:39 +0000
-Message-ID: <107214.c765712045@nixpkgs.nixlore.dev>
-In-Reply-To: <107214@nixpkgs.nixlore.dev>
-References: <107214@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server: nuked references to GHC causes hlint plugin to fail
+Date: Fri, 22 Jan 2021 22:19:30 +0000
+Message-ID: <107098.c765716300@nixpkgs.nixlore.dev>
+In-Reply-To: <107098@nixpkgs.nixlore.dev>
+References: <107098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107214#issuecomment-765712045
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107098#issuecomment-765716300
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverted in 0bc275e63423456d6deb650e146120c39c1e0723
-
-Please target staging to avoid the situation where people need to rebuild several hundred packages on PR reviews to master
-
-EDIT: grammar
+@peti The question here is this, and I think you are the most qualified to answer it, would not nuking those references fix the noticed issue under some circumstances or is the claimed relation in this issue just wrong?
