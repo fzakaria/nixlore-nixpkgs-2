@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadered: init at 1.4.1
-Date: Fri, 22 Jan 2021 09:00:00 +0000
-Message-ID: <100140.r574063701@nixpkgs.nixlore.dev>
-In-Reply-To: <100140@nixpkgs.nixlore.dev>
-References: <100140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
+Date: Fri, 22 Jan 2021 23:29:34 +0000
+Message-ID: <100155.c765742167@nixpkgs.nixlore.dev>
+In-Reply-To: <100155@nixpkgs.nixlore.dev>
+References: <100155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100140#pullrequestreview-574063701
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155#issuecomment-765742167
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Let's give this some testing in unstable.
