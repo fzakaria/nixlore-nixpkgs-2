@@ -1,73 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.python-http-client: init at 3.3.1
-Date: Fri, 22 Jan 2021 09:54:00 +0000
-Message-ID: <110456.patch.8e8e759c7234@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.sendgrid: init at 6.5.0
+Date: Fri, 22 Jan 2021 09:54:01 +0000
+Message-ID: <110456.patch.dc2f2bebce3f@nixpkgs.nixlore.dev>
 In-Reply-To: <110456@nixpkgs.nixlore.dev>
 References: <110456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110456/commits/8e8e759c7234ba25245ae833a71b3d1e9882bbfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110456/commits/dc2f2bebce3f0f7e669ce0ea4c0703a9c793586a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-http-client/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-http-client/default.nix
+ .../python-modules/sendgrid/default.nix       | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sendgrid/default.nix
 
-diff --git a/pkgs/development/python-modules/python-http-client/default.nix b/pkgs/development/python-modules/python-http-client/default.nix
+diff --git a/pkgs/development/python-modules/sendgrid/default.nix b/pkgs/development/python-modules/sendgrid/default.nix
 new file mode 100644
-index 000000000000..f4b19ba379e4
+index 000000000000..77cd35938635
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-http-client/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/sendgrid/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, mock
++, flask
 +, pytestCheckHook
++, python-http-client
++, pyyaml
++, starkbank-ecdsa
++, werkzeug
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python_http_client";
-+  version = "3.3.1";
++  pname = "sendgrid";
++  version = "6.5.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "sendgrid";
-+    repo = "python-http-client";
++    owner = pname;
++    repo = "sendgrid-python";
 +    rev = version;
-+    sha256 = "0mbcg0vb9v41v7hbvycrxx5wyrf3ysvfgxkix8hn8c4x5l2lmidc";
++    sha256 = "14kqjdv49486ksc1s0m0hc4k5nf9vn1v1g489mpib01hiiqxjp1b";
 +  };
 +
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
++  propagatedBuildInputs = [
++    python-http-client
++    starkbank-ecdsa
 +  ];
 +
-+  # Failure was fixed by https://github.com/sendgrid/python-http-client/commit/6d62911ab0d0645b499e14bb17c302b48f3c10e4
-+  disabledTests = [ "test__daterange" ];
-+  pythonImportsCheck = [ "python_http_client" ];
++  checkInputs = [
++    flask
++    pytestCheckHook
++    pyyaml
++    werkzeug
++  ];
++
++  # Exclude tests that require network access
++  pytestFlagsArray = [
++    "--ignore test/test_sendgrid.py"
++    "--ignore live_test.py"
++  ];
++
++  pythonImportsCheck = [ "sendgrid" ];
 +
 +  meta = with lib; {
-+    description = "Python HTTP library to call APIs";
-+    homepage = "https://github.com/sendgrid/python-http-client";
++    description = "Python client for SendGrid";
++    homepage = "https://github.com/sendgrid/sendgrid-python";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd49d205a3c7..6cb0bf0eec8c 100644
+index 6cb0bf0eec8c..fe4b5be4c5c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6197,6 +6197,8 @@ in {
+@@ -6981,6 +6981,8 @@ in {
  
-   python-hpilo = callPackage ../development/python-modules/python-hpilo { };
+   send2trash = callPackage ../development/python-modules/send2trash { };
  
-+  python-http-client = callPackage ../development/python-modules/python-http-client { };
++  sendgrid = callPackage ../development/python-modules/sendgrid { };
 +
-   python-igraph = callPackage ../development/python-modules/python-igraph {
-     pkg-config = pkgs.pkg-config;
-     igraph = pkgs.igraph;
+   sentencepiece = callPackage ../development/python-modules/sentencepiece { inherit (pkgs) sentencepiece pkg-config; };
+ 
+   sentinel = callPackage ../development/python-modules/sentinel { };
