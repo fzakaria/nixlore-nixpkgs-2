@@ -1,28 +1,25 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
-Date: Fri, 22 Jan 2021 17:43:23 +0000
-Message-ID: <110473.c765578259@nixpkgs.nixlore.dev>
-In-Reply-To: <110473@nixpkgs.nixlore.dev>
-References: <110473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
+Date: Fri, 22 Jan 2021 17:44:10 +0000
+Message-ID: <110491.rc562797813@nixpkgs.nixlore.dev>
+In-Reply-To: <110491.rc562714283@nixpkgs.nixlore.dev>
+References: <110491@nixpkgs.nixlore.dev> <110491.rc562714283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-765578259
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r562797813
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjlbach tested here. It's working! The only problem is that sudo doesn't have access to network, see:
+> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+> @@ -4,7 +4,7 @@
+> 
+>  Agda can be installed from `agda`:
+>  ```
+> -$ nix-env -iA agda
+> +$ nix-env -f '<nixpkgs>' -iA agda
 
-```bash
-$ ping google.com # normal user
-PING google.com (64.233.188.101) 56(84) bytes of data.
-64 bytes from tk-in-f101.1e100.net (64.233.188.101): icmp_seq=1 ttl=101 time=287 ms
-64 bytes from tk-in-f101.1e100.net (64.233.188.101): icmp_seq=2 ttl=101 time=286 ms
-64 bytes from tk-in-f101.1e100.net (64.233.188.101): icmp_seq=3 ttl=101 time=287 ms
+I would also like to update the [Agda manual](https://agda.readthedocs.io/en/v2.6.1.1/getting-started/installation.html#nixos) and to make the nix setup more accessible to non-nix-believers to make nix the default Agda built tool some day.
 
-$ sudo ping google.com # super user
-ping: google.com: Temporary failure in name resolution
-```
-
-Because of that I can't use dnf to install things.
+How about updating the installation command in Agda manual, adding a reference to the Nix manual section and replacing the command in the Nix manual with a reference to Nix search (like @turion suggested)?
