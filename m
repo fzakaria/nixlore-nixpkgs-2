@@ -1,34 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: rectify meta.license
-Date: Fri, 22 Jan 2021 22:36:43 +0000
-Message-ID: <110539.c765725432@nixpkgs.nixlore.dev>
-In-Reply-To: <110539@nixpkgs.nixlore.dev>
-References: <110539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 6.1.16 -> 6.1.18
+Date: Fri, 22 Jan 2021 22:39:57 +0000
+Message-ID: <110550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110539#issuecomment-765725432
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110550
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh... I saw your document and you do point up some interesting things. Yeah, I don't think we have a good standard nowadays to point up licenses when the package itself is a monolith that includes its own dependencies in it. Now that I think of it, some other packages probably have a similar issue, like Babashka (since we distribute the uberjar, not compile from source).
+###### Motivation for this change
 
-But also, IANAL, if all dependencies are compatible with the license of the project itself so the whole project ends up with the license of the most restrictive license. If some of the licenses is incompatible, well, this is a problem of the project and theoretically you can't use it in a legal way.
+In addition to the normal package update, fix the build in the 5.10 kernel.
 
-From the list of licenses you put:
+This closes https://github.com/NixOS/nixpkgs/issues/107648 and closes https://github.com/NixOS/nixpkgs/pull/108285.
 
--  Apache-2.0
--  GPL-2.0-or-later with Classpath-exception-2.0.
--  LGPL-2.1-or-later
--  LGPL-3.0-or-later
--  BSD-3-Clause
--  ISC
--  MIT
--  OFL-1.1
+###### Things done
 
-LGPL should be compatible with GPL, and or later should be compatible with later versions, so for the whole GPL part `gpl3Plus` probably is sufficient. BSD, ISC, MIT are all compatible with GPL too. I don't know OFL-1.1 though, but I just assume it is non-copyleft license so should be fine.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The Apache 2.0 and GPL 3.0 license seems to be compatible (https://www.apache.org/licenses/GPL-compatibility.html), but in one way only. That is, GPL 3.0. So the whole result as a whole should be also licensed as GPL 3.0 I think, and in the end I think the license is `gpl3Plus`.
-
-But as I said, IANAL.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110550
+base-commit: c6d4197e4f27877aae93dc92c68c75365aa17160
