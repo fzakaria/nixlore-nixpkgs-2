@@ -1,42 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbec: 0.12.2 -> 0.13.4
-Date: Fri, 22 Jan 2021 20:40:11 +0000
-Message-ID: <110537.patch.d2cf17892418@nixpkgs.nixlore.dev>
-In-Reply-To: <110537@nixpkgs.nixlore.dev>
-References: <110537@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] kinit: upgrade patches
+Date: Fri, 22 Jan 2021 20:40:12 +0000
+Message-ID: <110536.patch.47d5bebf6764@nixpkgs.nixlore.dev>
+In-Reply-To: <110536@nixpkgs.nixlore.dev>
+References: <110536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110537/commits/d2cf178924186a01312296b3366bef6dfa3b8a38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110536/commits/47d5bebf6764dacd2dc277b80ba4667eaae91d74
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Yaroslav Bolyukin <iam@lach.pw>
 ---
- pkgs/applications/networking/cluster/qbec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libraries/kde-frameworks/kinit/0001-kinit-libpath.patch     | 2 +-
+ .../kde-frameworks/kinit/0002-start_kdeinit-path.patch          | 2 +-
+ .../kde-frameworks/kinit/0003-kdeinit-extra-libs.patch          | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/qbec/default.nix b/pkgs/applications/networking/cluster/qbec/default.nix
-index 18a753ca3cae..a4f15586ad0e 100644
---- a/pkgs/applications/networking/cluster/qbec/default.nix
-+++ b/pkgs/applications/networking/cluster/qbec/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "qbec";
--  version = "0.12.2";
-+  version = "0.13.4";
- 
-   src = fetchFromGitHub {
-     owner = "splunk";
-     repo = "qbec";
-     rev = "v${version}";
--    sha256 = "10bf9ja44n1gzhb5znqbmr1xjc87akrsdyxfvrz4f5bd3p1fh6j0";
-+    sha256 = "sha256-jbGEkBBXb1dDv4E7vEPVyvDahz27Kpyo3taenCH/vfw=";
-   };
- 
--  vendorSha256 = "0xkmccm6cyw1p5mah7psbpfsfaw8f09r1a2k4iksfggrn9mimaam";
-+  vendorSha256 = "sha256-rzxtLaGUl8hxcJ+GWlrkjN+f7mb0lXrtkHj/pBO8HzQ=";
- 
-   doCheck = false;
- 
+diff --git a/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch b/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch
+index 21477394c915..a3e4014df509 100644
+--- a/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch
++++ b/pkgs/development/libraries/kde-frameworks/kinit/0001-kinit-libpath.patch
+@@ -20,7 +20,7 @@ index 8fff17a..0801b75 100644
+ -                //     https://sourceware.org/bugzilla/show_bug.cgi?id=13945
+ -                //     - so we try hacking it in ourselves
+ -                QString install_lib_dir = QFile::decodeName(
+--                        CMAKE_INSTALL_PREFIX "/" LIB_INSTALL_DIR "/");
++-                        CMAKE_INSTALL_PREFIX "/" KDE_INSTALL_LIBDIR "/");
+ -                QString orig_libpath = libpath;
+ -                libpath = install_lib_dir + libpath;
+ -                l.setFileName(libpath);
+diff --git a/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch b/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch
+index bf25b98d6c56..3728c3c58b83 100644
+--- a/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch
++++ b/pkgs/development/libraries/kde-frameworks/kinit/0002-start_kdeinit-path.patch
+@@ -15,7 +15,7 @@ index 891f50c..ef664ad 100644
+  #include <string.h>
+  #include <unistd.h>
+  
+--#define EXECUTE CMAKE_INSTALL_FULL_LIBEXECDIR_KF5 "/start_kdeinit"
++-#define EXECUTE KDE_INSTALL_FULL_LIBEXECDIR_KF5 "/start_kdeinit"
+ +#define EXECUTE "/run/wrappers/bin/start_kdeinit"
+  
+  #if KDEINIT_OOM_PROTECT
+diff --git a/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch b/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch
+index 9df8505b2929..499c975a9e2d 100644
+--- a/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch
++++ b/pkgs/development/libraries/kde-frameworks/kinit/0003-kdeinit-extra-libs.patch
+@@ -33,7 +33,7 @@ index 0801b75..622dd5f 100644
+ -// Completely unrelated to plugins.
+ -static QString findSharedLib(const QString &lib)
+ -{
+--    QString path = QFile::decodeName(CMAKE_INSTALL_PREFIX "/" LIB_INSTALL_DIR "/") + lib;
++-    QString path = QFile::decodeName(CMAKE_INSTALL_PREFIX "/" KDE_INSTALL_LIBDIR "/") + lib;
+ -    if (QFile::exists(path)) {
+ -        return path;
+ -    }
