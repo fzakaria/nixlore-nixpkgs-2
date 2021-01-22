@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Fri, 22 Jan 2021 10:26:25 +0000
-Message-ID: <109393.rc562535034@nixpkgs.nixlore.dev>
-In-Reply-To: <109393.patch.0dc5f1f6d66c@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev> <109393.patch.0dc5f1f6d66c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages: update most generated packages
+Date: Fri, 22 Jan 2021 11:39:41 +0000
+Message-ID: <109487.c765342240@nixpkgs.nixlore.dev>
+In-Reply-To: <109487@nixpkgs.nixlore.dev>
+References: <109487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r562535034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109487#issuecomment-765342240
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/bee/bee.nix b/pkgs/applications/networking/bee/bee.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +''A decentralised storage and communication system for a sovereign digital society.
-> +
-> +Swarm is a system of peer-to-peer networked nodes that create a decentralised storage and communication service. The system is economically self-sustaining due to a built-in incentive system enforced through smart contracts on the Ethereum blockchain.
-> +
-> +Bee is a Swarm node implementation, written in Go.'';
-> +    license = with licenses; [ bsd3 ];
-> +    maintainers = with maintainers; [ attila-lendvai ];
-> +    platforms = platforms.all;
-
-```suggestion
-```
-
-set by buildGoModule.
+I hope I haven't said anything that made you close this :'( anyway I submitted an update https://github.com/NixOS/nixpkgs/pull/110467 is there any specific package you would want me to update ? otherwise I hope you can rebase/reopen this later on.
