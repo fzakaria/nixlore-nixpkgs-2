@@ -1,19 +1,26 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.corn:_8.8.1_=E2=86=92_8.12.0?=
-Date: Fri, 22 Jan 2021 10:43:17 +0000
-Message-ID: <110366.r574144950@nixpkgs.nixlore.dev>
-In-Reply-To: <110366@nixpkgs.nixlore.dev>
-References: <110366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bucklespring: init at 2021-01-21
+Date: Fri, 22 Jan 2021 10:48:16 +0000
+Message-ID: <110454.rc562547806@nixpkgs.nixlore.dev>
+In-Reply-To: <110454.rc562529995@nixpkgs.nixlore.dev>
+References: <110454@nixpkgs.nixlore.dev> <110454.rc562529995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110366#pullrequestreview-574144950
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r562547806
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/bucklespring/default.nix b/pkgs/applications/audio/bucklespring/default.nix
+> @@ -0,0 +1,58 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +
+> +, legacy ? false
+> +, libinput
+> +, libudev
 
-I somehow missed that CoRN was packaged because `nix-review` didn't build it when run.
-
-Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
+odd, builds here with and without it (i think i added it before libinput)
+but pkgs.libudev is defined... (-> udev -> systemd)
