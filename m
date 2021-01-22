@@ -1,27 +1,21 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedroid: init at 1.2.1
-Date: Fri, 22 Jan 2021 03:59:25 +0000
-Message-ID: <110433.rc562373525@nixpkgs.nixlore.dev>
-In-Reply-To: <110433.patch.85007d94fbf4@nixpkgs.nixlore.dev>
-References: <110433@nixpkgs.nixlore.dev> <110433.patch.85007d94fbf4@nixpkgs.nixlore.dev>
+Subject: Re: Google set to limit Chromium usage of Google APIs
+Date: Fri, 22 Jan 2021 04:01:14 +0000
+Message-ID: <110245.c765105408@nixpkgs.nixlore.dev>
+In-Reply-To: <110245@nixpkgs.nixlore.dev>
+References: <110245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110433#discussion_r562373525
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110245#issuecomment-765105408
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/freedroid/default.nix b/pkgs/games/freedroid/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    comment     = "A clone of the classic game 'Paradroid' on Commodore 64";
-> +    categories  = "Game;ArcadeGame;";
-> +  }) ];
-> +
-> +  meta = with lib; {
-> +    description = "A clone of the classic game 'Paradroid' on Commodore 64";
-> +    homepage    = "https://github.com/ReinhardPrix/FreedroidClassic";
-> +    license     = licenses.gpl2;
+Yes, we should be able to pass these API keys from the environment instead of baking them in. From https://www.chromium.org/developers/how-tos/api-keys
 
-gpl2Plus or gpl2Only?
+> Providing Keys at Runtime
+> 
+> If you prefer, you can build a Chromium binary (or use a pre-built Chromium binary) without API keys baked in, and instead  provide them at runtime. To do so, set the environment variables GOOGLE_API_KEY, GOOGLE_DEFAULT_CLIENT_ID and GOOGLE_DEFAULT_CLIENT_SECRET to your "API key", "Client ID" and "Client secret" values respectively.
+
+(This of course doesn't change anything about our API keys becoming unusable after March 15, 2021)
