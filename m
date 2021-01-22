@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsyncd: build on darwin
-Date: Fri, 22 Jan 2021 11:44:45 +0000
-Message-ID: <109981.rc562576969@nixpkgs.nixlore.dev>
-In-Reply-To: <109981.rc562140316@nixpkgs.nixlore.dev>
-References: <109981@nixpkgs.nixlore.dev> <109981.rc562140316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx5-mozc: init at 2.26.4220.102
+Date: Fri, 22 Jan 2021 11:51:13 +0000
+Message-ID: <109735.c765347048@nixpkgs.nixlore.dev>
+In-Reply-To: <109735@nixpkgs.nixlore.dev>
+References: <109735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109981#discussion_r562576969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109735#issuecomment-765347048
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/lsyncd/default.nix b/pkgs/applications/networking/sync/lsyncd/default.nix
-> @@ -37,7 +41,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/axkibe/lsyncd";
->      description = "A utility that synchronizes local directories with remote targets";
->      license = licenses.gpl2;
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-    license = licenses.gpl2Plus;
-```
+Result of `nixpkgs-review pr 109735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Their source code states this https://github.com/axkibe/lsyncd/blob/master/inotify.c#L4.
+1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+2 packages built:
+
+- breakpad
+- fcitx5-mozc
