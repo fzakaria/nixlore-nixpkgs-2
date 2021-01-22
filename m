@@ -1,19 +1,18 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtxclient: Remove unneeded dependencies, add myself as maintainer.
-Date: Fri, 22 Jan 2021 14:46:20 +0000
-Message-ID: <110457.r574324304@nixpkgs.nixlore.dev>
-In-Reply-To: <110457@nixpkgs.nixlore.dev>
-References: <110457@nixpkgs.nixlore.dev>
+Subject: Re: modDirVersion 5.4.89-hardened specified in the Nix expression is wrong, it should be: 5.4.89.a-hardened
+Date: Fri, 22 Jan 2021 14:46:21 +0000
+Message-ID: <110302.c765452323@nixpkgs.nixlore.dev>
+In-Reply-To: <110302@nixpkgs.nixlore.dev>
+References: <110302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110457#pullrequestreview-574324304
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110302#issuecomment-765452323
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is essentially #108707 and should be fixed by 929f40967093bdcdd7ada92c1025879df8e1ea61 for 20.09.
+Hardened kernel 5.4.91.a should be coming through to the channel, `nixos-20.09.2660.da3378c4aaf` or later is available on the `nixos-20.09` channel.
 
-I built nheko with this and tested the chat a bit: looks all good to me.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Can you try `nixos-rebuild switch --upgrade` and let us know if that works for you?
