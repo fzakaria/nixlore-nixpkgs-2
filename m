@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
-Date: Fri, 22 Jan 2021 09:07:52 +0000
-Message-ID: <110405.rc562486382@nixpkgs.nixlore.dev>
-In-Reply-To: <110405.patch.1b6050092997@nixpkgs.nixlore.dev>
-References: <110405@nixpkgs.nixlore.dev> <110405.patch.1b6050092997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convco: init at 0.3.2
+Date: Fri, 22 Jan 2021 09:09:30 +0000
+Message-ID: <110375.rc562487309@nixpkgs.nixlore.dev>
+In-Reply-To: <110375.patch.65ea0f1482dc@nixpkgs.nixlore.dev>
+References: <110375@nixpkgs.nixlore.dev> <110375.patch.65ea0f1482dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405#discussion_r562486382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110375#discussion_r562487309
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-> @@ -1,34 +1,40 @@
-> [...]
->      url = "https://sourceware.org/elfutils/ftp/${version}/${pname}-${version}.tar.bz2";
-> -    sha256 = "17an1f67bfzxin482nbcxdl5qvywm27i9kypjyx8ilarbkivc9xq";
-> +    sha256 = "7MQGkU7fM18Lf8CE6+bEYMTW1Rdb/dZojBx42RRriFg=";
->    };
->  
-> -  patches = [ ./debug-info-from-env.patch ];
-> +  patches = [ ./debug-info-from-env.patch ]
-> +    ++ lib.optional stdenv.hostPlatform.isMusl ./musl-compat.patch;
+> diff --git a/pkgs/development/tools/convco/default.nix b/pkgs/development/tools/convco/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, rustPlatform, fetchFromGitHub, stdenv, libiconv, openssl, perl, pkg-config,
+> +}:
 
-Can we apply this patch all the time?
+```suggestion
+{ lib, rustPlatform, fetchFromGitHub, stdenv, libiconv, openssl, perl, pkg-config }:
+```
