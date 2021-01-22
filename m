@@ -1,30 +1,35 @@
-From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] multimc: add starcraft66 to maintainers
-Date: Fri, 22 Jan 2021 06:15:20 +0000
-Message-ID: <110439.patch.24667c0403f7@nixpkgs.nixlore.dev>
-In-Reply-To: <110439@nixpkgs.nixlore.dev>
-References: <110439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.IOAsync: 0.77 -> 0.78
+Date: Fri, 22 Jan 2021 06:15:30 +0000
+Message-ID: <110440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110439/commits/24667c0403f7c66fc141f34339847912f4bcb2e5
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110440
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/multimc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
-index c2fb0b5d3312..81fc1b98f366 100644
---- a/pkgs/games/multimc/default.nix
-+++ b/pkgs/games/multimc/default.nix
-@@ -34,6 +34,6 @@ in mkDerivation rec {
-     '';
-     platforms = platforms.linux;
-     license = licenses.lgpl21Plus;
--    maintainers = [ maintainers.cleverca22 ];
-+    maintainers = with maintainers; [ cleverca22 starcraft66 ];
-   };
- }
+https://metacpan.org/release/PEVANS/IO-Async-0.78
+
+This includes a minor change for `perlPackages.NetAsyncPing` to disable network tests (i.e. cannot ping on `localhost`, and also needs to pull in `pkgs.iputils` for `/bin/ping` if otherwise.)  Let me know if this particular change needs its own PR.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110440
+base-commit: dbc780569131988fc5e01191425ab2a30882f4dd
