@@ -1,60 +1,94 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.pytest-freezegun: run tests
-Date: Fri, 22 Jan 2021 12:31:32 +0000
-Message-ID: <110474.patch.090664f85c0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.virtualenv: enable tests
+Date: Fri, 22 Jan 2021 12:31:33 +0000
+Message-ID: <110474.patch.e975b7508269@nixpkgs.nixlore.dev>
 In-Reply-To: <110474@nixpkgs.nixlore.dev>
 References: <110474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110474/commits/090664f85c0d86e6c3231df6c6f76e8a9b40db94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110474/commits/e975b7508269b2f487ffd4a2ecc0aded28ce0ec3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-freezegun/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../python-modules/virtualenv/default.nix     | 50 ++++++++++++++++---
+ 1 file changed, 42 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-freezegun/default.nix b/pkgs/development/python-modules/pytest-freezegun/default.nix
-index 424d8fde2326..e5fbb6bb0707 100644
---- a/pkgs/development/python-modules/pytest-freezegun/default.nix
-+++ b/pkgs/development/python-modules/pytest-freezegun/default.nix
-@@ -1,18 +1,21 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index 233101728f85..8b64bddc5a4f 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -1,18 +1,25 @@
+ { buildPythonPackage
 -, fetchPypi
+-, lib
+-, stdenv
+-, pythonOlder
+-, isPy27
+ , appdirs
+ , contextlib2
++, cython
+ , distlib
++, fetchPypi
+ , filelock
++, fish
++, flaky
+ , importlib-metadata
+ , importlib-resources
 +, isPy27
-+, fetchFromGitHub
- , freezegun
- , pytest
++, lib
+ , pathlib2
++, pytest-freezegun
++, pytest-mock
++, pytest-timeout
 +, pytestCheckHook
++, pythonOlder
+ , setuptools_scm
+ , six
++, stdenv
  }:
  
  buildPythonPackage rec {
-   pname = "pytest-freezegun";
-   version = "0.4.2";
- 
--  src = fetchPypi {
--    inherit pname version;
--    extension = "zip";
--    sha256 = "19c82d5633751bf3ec92caa481fb5cffaac1787bd485f0df6436fd6242176949";
-+  src = fetchFromGitHub {
-+    owner = "ktosiek";
-+    repo = "pytest-freezegun";
-+    rev = version;
-+    sha256 = "10c4pbh03b4s1q8cjd75lr0fvyf9id0zmdk29566qqsmaz28npas";
-   };
- 
-   propagatedBuildInputs = [
-@@ -20,6 +23,10 @@ buildPythonPackage rec {
-     pytest
+@@ -47,10 +54,37 @@ buildPythonPackage rec {
+     ./0001-Check-base_prefix-and-base_exec_prefix-for-Python-2.patch
    ];
  
+-  meta = {
 +  checkInputs = [
++    cython
++    fish
++    flaky
++    pytest-freezegun
++    pytest-mock
++    pytest-timeout
 +    pytestCheckHook
 +  ];
 +
-   meta = with lib; {
-     description = "Wrap tests with fixtures in freeze_time";
-     homepage = "https://github.com/ktosiek/pytest-freezegun";
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  # Ignore tests which require network access
++  disabledTestFiles = [
++    "tests/unit/create/test_creator.py"
++    "tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
++  ];
++
++  disabledTests = [
++    "test_can_build_c_extensions"
++    "test_xonsh" # imports xonsh, which is not in pythonPackages
++  ];
++
++  pythonImportsCheck = [ "virtualenv" ];
++
++  meta = with lib; {
+     description = "A tool to create isolated Python environments";
+     homepage = "http://www.virtualenv.org";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ goibhniu ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ goibhniu ];
+   };
+ }
