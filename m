@@ -1,33 +1,35 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "Alexandre Macabies" <web+oss@zopieux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hastygram: new python3 package and NixOS module
-Date: Fri, 22 Jan 2021 18:23:50 +0000
-Message-ID: <110523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hastygram: init at 1.0.0
+Date: Fri, 22 Jan 2021 18:23:51 +0000
+Message-ID: <110523.patch.2578d5be05f6@nixpkgs.nixlore.dev>
+In-Reply-To: <110523@nixpkgs.nixlore.dev>
+References: <110523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110523/commits/2578d5be05f67cecd8ef23dbf2a4e76108e45691
 X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a new hastygram package and corresponding module, in two distinct commits. This is a Python + Yarn project providing a lightweight alternative web frontend for Instagram.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110523
-base-commit: 986cf21c45b798c97f2424e17b819af3ecf8083e
+ .../python-modules/hastygram/default.nix      |    79 +
+ .../hastygram/generate-dependencies.sh        |    17 +
+ .../python-modules/hastygram/package.json     |    38 +
+ .../hastygram/yarn-dependencies.nix           | 12309 ++++++++++++++++
+ pkgs/top-level/python-packages.nix            |     2 +
+ 5 files changed, 12445 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hastygram/default.nix
+ create mode 100755 pkgs/development/python-modules/hastygram/generate-dependencies.sh
+ create mode 100644 pkgs/development/python-modules/hastygram/package.json
+ create mode 100644 pkgs/development/python-modules/hastygram/yarn-dependencies.nix
+
+[nixlore: this patch is 497554 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/python-modules/hastygram/default.nix b/pkgs/development/python-modules/hastygram/default.nix
+diff --git a/pkgs/development/python-modules/hastygram/generate-dependencies.sh b/pkgs/development/python-modules/hastygram/generate-dependencies.sh
+diff --git a/pkgs/development/python-modules/hastygram/package.json b/pkgs/development/python-modules/hastygram/package.json
+diff --git a/pkgs/development/python-modules/hastygram/yarn-dependencies.nix b/pkgs/development/python-modules/hastygram/yarn-dependencies.nix
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/2578d5be05f67cecd8ef23dbf2a4e76108e45691.patch
