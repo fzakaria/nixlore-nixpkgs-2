@@ -1,31 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.fuse: 1.0.0 -> 1.0.1
-Date: Fri, 22 Jan 2021 15:37:44 +0000
-Message-ID: <110279.r574372842@nixpkgs.nixlore.dev>
-In-Reply-To: <110279@nixpkgs.nixlore.dev>
-References: <110279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] agda.withPackages: use GHC with ieee754 as default
+Date: Fri, 22 Jan 2021 15:38:18 +0000
+Message-ID: <110501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110279#pullrequestreview-574372842
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110501
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+As mentioned in the package description of ieee on Hackage,
+ieee is deprecated in favor of ieee754.
 
-LGTM
+###### Things done
+Change default `ghcWithPackages` in `agda.withPackages`.
 
-Result of nixpkgs-review pr 110279 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+    See "Hello World" in [nixos/tests/agda.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/agda.nix)
+- [x] Ensured that relevant documentation is up to date
 
-- bup
-- git-annex (haskellPackages.git-annex)
-- git-annex-metadata-gui
-- python37Packages.fuse
-- python37Packages.git-annex-adapter
-- python38Packages.fuse
-- python38Packages.git-annex-adapter
-- python39Packages.fuse
-- python39Packages.git-annex-adapter
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110501
+base-commit: 8ef056ba72657af59426ecb278ace792366146c5
