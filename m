@@ -1,42 +1,36 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tab-rs: 0.5.5 -> 0.5.6
-Date: Fri, 22 Jan 2021 02:19:30 +0000
-Message-ID: <110431.patch.754d6347b623@nixpkgs.nixlore.dev>
-In-Reply-To: <110431@nixpkgs.nixlore.dev>
-References: <110431@nixpkgs.nixlore.dev>
+Subject: Re: Google set to limit Chromium usage of Google APIs
+Date: Fri, 22 Jan 2021 02:25:03 +0000
+Message-ID: <110245.c765069712@nixpkgs.nixlore.dev>
+In-Reply-To: <110245@nixpkgs.nixlore.dev>
+References: <110245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110431/commits/754d6347b62368e3ed28a814a57d0d4845cb3cbd
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110245#issuecomment-765069712
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tab-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Further discussion
 
-diff --git a/pkgs/tools/misc/tab-rs/default.nix b/pkgs/tools/misc/tab-rs/default.nix
-index 24447dc74c32..b6c9b35ac870 100644
---- a/pkgs/tools/misc/tab-rs/default.nix
-+++ b/pkgs/tools/misc/tab-rs/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tab-rs";
--  version = "0.5.5";
-+  version = "0.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "austinjones";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "06nip7g5y7jslqj8anvn2z7w1c8yr0gl32bpnzv26xschan4gc2h";
-+    sha256 = "1gyl2dxyhh4d2lpxg9s5cx734sfs1kys5z5hjqfgbiny28hp9sw6";
-   };
- 
--  cargoSha256 = "1clpl9fi07lms0din8f9m4y6br5jg8k5xsklsqmvgdwf83wyn321";
-+  cargoSha256 = "1apjzn164kakb2snrq1wfl7grm72hkddi3am6d01h5kkngkp68qm";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
- 
+ - https://groups.google.com/a/chromium.org/g/embedder-dev/c/NXm7GIKTNTE/m/ec6ArH9SBwAJ
+
+With actual "answer"
+
+ - https://groups.google.com/a/chromium.org/g/embedder-dev/c/NXm7GIKTNTE/m/Qxcew5lfCAAJ
+
+* * *
+
+**edit** looks like this was cross-posted across two lists... I was confused by the interface... the content was already in the previous link.
+
+* * *
+
+Basically, unless Google backtracks, the API key will become unusable for a distro-level deployment. We could continue providing the derivation, with bring-your-own API keys. This would be expensive to build for end-users.
+
+I wonder if the keys are trivially replaceable in the resulting binary though. If they are, we could produce prebuilt *unusable* binaries, and let users "finish" the build with their own keys.
+
+**edit**: The archlinux devs state that [environment variables can be used for those](https://lists.archlinux.org/pipermail/arch-dev-public/2021-January/030271.html).
+
+* * *
+Pinging @jonringer and @worldofpeace as we probably will have to apply the same resolution to 20.09.
