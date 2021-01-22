@@ -1,29 +1,41 @@
 From: "Arjun Velagapudi" <arjunvelagapudi@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] include ganache-cli in nodePackages
-Date: Fri, 22 Jan 2021 22:24:18 +0000
-Message-ID: <110549.patch.90d3a37c19bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fixed editorconfig
+Date: Fri, 22 Jan 2021 22:24:19 +0000
+Message-ID: <110549.patch.26362632ed1a@nixpkgs.nixlore.dev>
 In-Reply-To: <110549@nixpkgs.nixlore.dev>
 References: <110549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110549/commits/90d3a37c19bcf4970ec41a3794f4da534a34a8a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110549/commits/26362632ed1a431ae446ccc9f879833f68c8d215
 X-GitHub-Login: arjunv27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/node-packages/composition.nix |    4 +-
- pkgs/development/node-packages/node-env.nix   |    8 +-
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 6615 ++++++++---------
- 4 files changed, 3229 insertions(+), 3399 deletions(-)
-
-[nixlore: this patch is 598678 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/development/node-packages/composition.nix   | 2 +-
+ pkgs/development/node-packages/node-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/node-packages/composition.nix b/pkgs/development/node-packages/composition.nix
-diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index c970861a86f0..c43e7cc7f25c 100644
+--- a/pkgs/development/node-packages/composition.nix
++++ b/pkgs/development/node-packages/composition.nix
+@@ -14,4 +14,4 @@ in
+ import ./node-packages.nix {
+   inherit (pkgs) fetchurl fetchgit;
+   inherit nodeEnv;
+-}
+\ No newline at end of file
++}
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/90d3a37c19bcf4970ec41a3794f4da534a34a8a2.patch
+index c556b92521e9..9f72c70de619 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -110798,4 +110798,4 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-}
+\ No newline at end of file
++}
