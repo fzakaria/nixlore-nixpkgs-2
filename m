@@ -1,37 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging] pythonPackages.virtualenv: 20.2.1 -> 20.3.1
-Date: Fri, 22 Jan 2021 12:31:30 +0000
-Message-ID: <110474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python2Packages.freezegun: 0.3.5 -> 0.3.15
+Date: Fri, 22 Jan 2021 12:31:31 +0000
+Message-ID: <110474.patch.54fb7a58006a@nixpkgs.nixlore.dev>
+In-Reply-To: <110474@nixpkgs.nixlore.dev>
+References: <110474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110474/commits/54fb7a58006a6610453792b8b6edb7e148df67bf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/109930 was reverted.
-
-~This pull request is problematic cause it disabled virtualenv on Python 2.7, which is no longer supported by pytest-freezegun. I do not understand how virtualenv manages to run the tests anyway: https://github.com/pypa/virtualenv/blob/20.4.0/setup.cfg#L97.~
-Solutions include
-* packaging a separate version of pytest-freezegun for Python 2.7 or
-* not running virtualenv's tests on Python 2.7.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110474
-base-commit: f92395cf3c51f3cbd60be22576160e1872bfddf9
+ pkgs/development/python-modules/freezegun/0.3.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/freezegun/0.3.nix b/pkgs/development/python-modules/freezegun/0.3.nix
+index 9dc88596f267..3ed4b6bc6ed3 100644
+--- a/pkgs/development/python-modules/freezegun/0.3.nix
++++ b/pkgs/development/python-modules/freezegun/0.3.nix
+@@ -11,17 +11,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "freezegun";
+-  version = "0.3.5";
++  version = "0.3.15";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "02ly89wwn0plcw8clkkzvxaw6zlpm8qyqpm9x2mfw4a0vppb4ngf";
++    sha256 = "e2062f2c7f95cc276a834c22f1a17179467176b624cc6f936e8bc3be5535ad1b";
+   };
+ 
+   propagatedBuildInputs = [ dateutil six ];
+   checkInputs = [ mock nose pytest ];
+-  # contains python3 specific code
+-  doCheck = !isPy27;
+ 
+   meta = with lib; {
+     description = "FreezeGun: Let your Python tests travel through time";
