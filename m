@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
-Date: Fri, 22 Jan 2021 01:13:10 +0000
-Message-ID: <107291.c765046281@nixpkgs.nixlore.dev>
-In-Reply-To: <107291@nixpkgs.nixlore.dev>
-References: <107291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Clean up how linux and gcc config is specified
+Date: Fri, 22 Jan 2021 01:24:25 +0000
+Message-ID: <107214.c765050529@nixpkgs.nixlore.dev>
+In-Reply-To: <107214@nixpkgs.nixlore.dev>
+References: <107214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107291#issuecomment-765046281
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107214#issuecomment-765050529
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(FYI: when this is circled back to, this PR needs to be based against the release-20.09 branch, not nixos-20.09.)
+I added a release notes for the breaking change. Can we get some final review on this?
