@@ -1,17 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda.withPackages: use GHC with ieee754 as default
-Date: Fri, 22 Jan 2021 16:36:37 +0000
-Message-ID: <110501.r574425103@nixpkgs.nixlore.dev>
-In-Reply-To: <110501@nixpkgs.nixlore.dev>
-References: <110501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: Init at 2.3.0
+Date: Fri, 22 Jan 2021 16:36:39 +0000
+Message-ID: <110505.c765536110@nixpkgs.nixlore.dev>
+In-Reply-To: <110505@nixpkgs.nixlore.dev>
+References: <110505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110501#pullrequestreview-574425103
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110505#issuecomment-765536110
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: turion <turion@users.noreply.github.com>
+Please fix the typo in your commit.
