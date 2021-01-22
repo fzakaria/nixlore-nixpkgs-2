@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mpd2: 3.0.2 -> 3.0.3
-Date: Fri, 22 Jan 2021 20:37:49 +0000
-Message-ID: <110530.merged.1611347869@nixpkgs.nixlore.dev>
-In-Reply-To: <110530@nixpkgs.nixlore.dev>
-References: <110530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
+Date: Fri, 22 Jan 2021 20:39:40 +0000
+Message-ID: <110365.r574604137@nixpkgs.nixlore.dev>
+In-Reply-To: <110365@nixpkgs.nixlore.dev>
+References: <110365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110530
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#pullrequestreview-574604137
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c245e9d2ffc443b9ca0742e54cdb1ba18663f481.
+Thank you for this! I have just tested it with mpv and it's working great.
+I'm just not entirely convinced by the `buildEnv` workaround: I'll try asking around if there's a better way.
