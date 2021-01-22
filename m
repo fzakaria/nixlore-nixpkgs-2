@@ -1,40 +1,59 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpgf: 6.14.12 -> 7.21.2
-Date: Fri, 22 Jan 2021 23:01:42 +0000
-Message-ID: <110551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpgf: 6.14.12 -> 7.21.2
+Date: Fri, 22 Jan 2021 23:01:43 +0000
+Message-ID: <110551.patch.f7989948f9ca@nixpkgs.nixlore.dev>
+In-Reply-To: <110551@nixpkgs.nixlore.dev>
+References: <110551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110551/commits/f7989948f9ca83469e6bc2535bcd15ecfb3869a9
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2015-6673.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- libpgf
-- pgf_graphics
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110551
-base-commit: 10a27d6d5296619de1a05538cd1d5b81b612b225
+ pkgs/development/libraries/libpgf/default.nix | 26 ++++++++-----------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpgf/default.nix b/pkgs/development/libraries/libpgf/default.nix
+index 280059fbab31..682ff485d65c 100644
+--- a/pkgs/development/libraries/libpgf/default.nix
++++ b/pkgs/development/libraries/libpgf/default.nix
+@@ -1,24 +1,20 @@
+-{ lib, stdenv, fetchurl, autoconf, automake, libtool, dos2unix }:
++{ lib, stdenv, fetchzip, autoreconfHook }:
+ 
+-with lib;
+-
+-let
+-  version = "6.14.12";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "libpgf";
+-  inherit version;
++  version = "7.21.2";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/libpgf/libpgf-src-${version}.tar.gz";
+-    sha256 = "1ssqjbh6l5jc04f67n47m9bqcigl46c6lgyabyi6cabnh1frk9dx";
++  src = fetchzip {
++    url = "mirror://sourceforge/${pname}/${pname}/${version}/${pname}.zip";
++    sha256 = "0l1j5b1d02jn27miggihlppx656i0pc70cn6x89j1rpj33zn0g9r";
+   };
+ 
+-  buildInputs = [ autoconf automake libtool dos2unix ];
+-
+-  preConfigure = "dos2unix configure.ac; sh autogen.sh";
++  nativeBuildInputs = [ autoreconfHook ];
+ 
+-# configureFlags = optional static "--enable-static --disable-shared";
++  autoreconfPhase = ''
++    mv README.txt README
++    sh autogen.sh
++  '';
+ 
+   meta = {
+     homepage = "https://www.libpgf.org/";
