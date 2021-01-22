@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mod: 0.4.0 -> 0.4.1
-Date: Fri, 22 Jan 2021 16:08:05 +0000
-Message-ID: <110506.patch.962f751627b7@nixpkgs.nixlore.dev>
-In-Reply-To: <110506@nixpkgs.nixlore.dev>
-References: <110506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [staging] python310Packages: fix package set
+Date: Fri, 22 Jan 2021 16:08:56 +0000
+Message-ID: <110507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110506/commits/962f751627b7211b4efe097a59b0b2bdb575d730
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110507
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mod/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+This should be enough to allow python310 wheels to build
 
-diff --git a/pkgs/development/tools/mod/default.nix b/pkgs/development/tools/mod/default.nix
-index 32fd2258daaf..c1d17bba57b9 100644
---- a/pkgs/development/tools/mod/default.nix
-+++ b/pkgs/development/tools/mod/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mod";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "marwan-at-work";
-     repo = "mod";
-     rev = "v${version}";
--    sha256 = "1n0pipbq4fjban8hsxhyl5w8xrl4ai1pvgd02i1j1awmm2l3ykzl";
-+    sha256 = "sha256-IPdZ2PSS4rYVoMxrunse8Z2NHXLjXAoBcDvB6D70ki0=";
-   };
- 
--  vendorSha256 = "032s62rjjq7bqiz5fg17yfkq4j4dsbl6vhvs1wf2sg8jvbqmvdwn";
-+  vendorSha256 = "sha256-1+06/yXi07iWZhcCEGNnoL2DpeVRYMW/NdyEhZQePbk=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110507
+base-commit: 1b9433b0f9abed1b70d511e019cb9114d624012f
