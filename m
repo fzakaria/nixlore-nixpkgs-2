@@ -1,35 +1,37 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 6.0.6 -> 6.0.10
-Date: Fri, 22 Jan 2021 03:52:49 +0000
-Message-ID: <110434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 6.0.6 -> 6.0.10
+Date: Fri, 22 Jan 2021 03:52:50 +0000
+Message-ID: <110434.patch.d9ed03a3882c@nixpkgs.nixlore.dev>
+In-Reply-To: <110434@nixpkgs.nixlore.dev>
+References: <110434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110434/commits/d9ed03a3882c98ba1ff980262c400a020a674bdd
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package update for bugfixes.
-
-Includes the setproctitle related fixes for crashes on darwin with apple silicon.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110434
-base-commit: 66e44425c6dfecbea68a5d6dc221ccd56561d4f1
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 799c26e82fdb..9eac9e2f2565 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -3,12 +3,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.0.6";
++  version = "6.0.10";
+   pname = "redis";
+ 
+   src = fetchurl {
+     url = "http://download.redis.io/releases/${pname}-${version}.tar.gz";
+-    sha256 = "151x6qicmrmlxkmiwi2vdq8p50d52b9gglp8csag6pmgcfqlkb8j";
++    sha256 = "1gc529nfh8frk4pynyjlnmzvwa0j9r5cmqwyd7537sywz6abifvr";
+   };
+ 
+   # Cross-compiling fixes
