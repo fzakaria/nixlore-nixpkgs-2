@@ -1,54 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pycognito: use pytestCheckHook
-Date: Fri, 22 Jan 2021 12:42:58 +0000
-Message-ID: <110476.patch.a3a366523b1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.hass-nabucasa: 0.39.0 -> 0.41.0
+Date: Fri, 22 Jan 2021 12:42:59 +0000
+Message-ID: <110476.patch.e9d1649b14c5@nixpkgs.nixlore.dev>
 In-Reply-To: <110476@nixpkgs.nixlore.dev>
 References: <110476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110476/commits/a3a366523b1bb5a641bd36ca4bad88a15f58ab40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110476/commits/e9d1649b14c551533f2b1e3dbf12b7834e658ac7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycognito/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../python-modules/hass-nabucasa/default.nix           |  4 ++--
+ pkgs/development/python-modules/pycognito/default.nix  | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycognito/default.nix b/pkgs/development/python-modules/pycognito/default.nix
-index 1a22932680dc..58c913c08ccc 100644
---- a/pkgs/development/python-modules/pycognito/default.nix
-+++ b/pkgs/development/python-modules/pycognito/default.nix
-@@ -6,6 +6,7 @@
- , envs
- , python-jose
- , requests
-+, pytestCheckHook
- , mock
- , isPy27
- }:
-@@ -16,7 +17,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 90ff3df89e14..326da651b018 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -4,13 +4,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "hass-nabucasa";
+-  version = "0.39.0";
++  version = "0.41.0";
  
    src = fetchFromGitHub {
-     owner = "pvizeli";
--    repo = "pycognito";
-+    repo = pname;
+     owner = "nabucasa";
+     repo = pname;
      rev = version;
-     sha256 = "sha256-RJeHPCTuaLN+zB0N0FGt4qrTI6++1ks5iBn64Cx0Psc=";
+-    sha256 = "1bsvwxddpp4dsq3k2320qrx5x9lscqzffzz1zj6fbwgc4741f01w";
++    sha256 = "sha256-ewWw3PyJGRHP23J6WBBWs9YGl4vTb9/j/soZ6n5wbLM=";
    };
-@@ -35,7 +36,13 @@ buildPythonPackage rec {
  
-   disabled = isPy27;
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/pycognito/default.nix b/pkgs/development/python-modules/pycognito/default.nix
+index 58c913c08ccc..511df9f07f55 100644
+--- a/pkgs/development/python-modules/pycognito/default.nix
++++ b/pkgs/development/python-modules/pycognito/default.nix
+@@ -1,14 +1,14 @@
+ { lib
++, boto3
+ , buildPythonPackage
+-, fetchFromGitHub
+ , cryptography
+-, boto3
+ , envs
++, fetchFromGitHub
++, isPy27
++, mock
++, pytestCheckHook
+ , python-jose
+ , requests
+-, pytestCheckHook
+-, mock
+-, isPy27
+ }:
  
--  checkInputs = [ mock ];
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [ "tests.py" ];
-+  pythonImportsCheck = [ "pycognito" ];
- 
-   meta = with lib; {
-     description = "Python class to integrate Boto3's Cognito client so it is easy to login users. With SRP support";
+ buildPythonPackage rec {
