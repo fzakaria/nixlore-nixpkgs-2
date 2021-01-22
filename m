@@ -1,54 +1,27 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcm: 1.1.3 -> 1.3.4
-Date: Fri, 22 Jan 2021 13:29:09 +0000
-Message-ID: <110480.patch.3e61deb190ac@nixpkgs.nixlore.dev>
-In-Reply-To: <110480@nixpkgs.nixlore.dev>
-References: <110480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
+Date: Fri, 22 Jan 2021 13:29:41 +0000
+Message-ID: <110473.rc562630712@nixpkgs.nixlore.dev>
+In-Reply-To: <110473.rc562605940@nixpkgs.nixlore.dev>
+References: <110473@nixpkgs.nixlore.dev> <110473.rc562605940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110480/commits/3e61deb190acdb61c6b047532e02e61f44dbf617
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#discussion_r562630712
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rcm/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/virtualization/toolbox/default.nix b/pkgs/applications/virtualization/toolbox/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    cd ../
+> +    mkdir -p $out/man/man1
+> +    find ./doc -name '*.md' | while read markdown_path; do
+> +      go-md2man \
+> +        -in $markdown_path \
+> +        -out $out/man/man1/$(basename -s .md $markdown_path)
+> +    done
+> +  '';
 
-diff --git a/pkgs/tools/misc/rcm/default.nix b/pkgs/tools/misc/rcm/default.nix
-index dc166f3d0b4d..6eea6fe7beba 100644
---- a/pkgs/tools/misc/rcm/default.nix
-+++ b/pkgs/tools/misc/rcm/default.nix
-@@ -1,12 +1,15 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "rcm";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchurl {
-     url = "https://thoughtbot.github.io/rcm/dist/rcm-${version}.tar.gz";
--    sha256 = "1bqk7rrp1ckzvsvl9wghsr77m8xl3a7yc5gqdsisz492dx2j8mck";
-+    sha256 = "sha256-mxGuN0Sc9NI07G0TSEeb/tMlPauhH36ed0BZhltmwko=";
-   };
- 
-   patches = [ ./fix-rcmlib-path.patch ];
-@@ -18,10 +21,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    description = "Management Suite for Dotfiles";
-     homepage = "https://github.com/thoughtbot/rcm";
-+    description = "Management Suite for Dotfiles";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ malyn ];
-+    maintainers = with maintainers; [ malyn AndersonTorres ];
-     platforms = with platforms; unix;
-   };
- }
+Oh no worries, just wanted to make sure I wasn't messing something up 😆
