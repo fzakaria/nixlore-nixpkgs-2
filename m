@@ -1,19 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: move "unstable" from version to pname
-Date: Fri, 22 Jan 2021 07:33:29 +0000
-Message-ID: <110442.r574004572@nixpkgs.nixlore.dev>
-In-Reply-To: <110442@nixpkgs.nixlore.dev>
-References: <110442@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 07:37:09 +0000
+Message-ID: <110442.rc562439142@nixpkgs.nixlore.dev>
+In-Reply-To: <110442.patch.e19569f6a7cf@nixpkgs.nixlore.dev>
+References: <110442@nixpkgs.nixlore.dev> <110442.patch.e19569f6a7cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#pullrequestreview-574004572
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#discussion_r562439142
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a big fan of including `unsable` in the pname. If I have "package a", it will still be a "package a" if I select a different release or commit. The package name should stay the same, but declare the difference through the version tag.
+> diff --git a/pkgs/games/frogatto/default.nix b/pkgs/games/frogatto/default.nix
+> @@ -14,9 +14,10 @@ let
+> [...]
+>      categories = "Game;ArcadeGame;";
+>    };
+> -  version = "unstable-2020-12-04";
+> +  pname = "frogatto-unstable";
+> +  version = "2020-12-04";
+>  in buildEnv {
+> -  name = "frogatto-${version}";
+> +  name = "${pname}-${version}"; # i don't know why this is needed
 
-I wasn't around when the `unstable` convention began, but my guess is that it was because we didn't have a good way to distinguish between a stable or unstable release. However, I think we have better conventions now (zfs vs zfsUnstable), and the differences can be determined by the version, which could have part of the rev, date of commit, or a pre-release tag.
+maybe it's needed because the package is build with `buildEnv`?
 
-EDIT: Grammar
+without it, the build fails with `name is missing`
