@@ -1,35 +1,55 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icr: 0.8.0 -> unstable-2020-10-05
-Date: Fri, 22 Jan 2021 04:37:42 +0000
-Message-ID: <110436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icr: 0.8.0 -> 0.8.0.20201006
+Date: Fri, 22 Jan 2021 04:37:43 +0000
+Message-ID: <110436.patch.93b4a986446a@nixpkgs.nixlore.dev>
+In-Reply-To: <110436@nixpkgs.nixlore.dev>
+References: <110436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110436/commits/93b4a986446a29991d629d80fc9e0e055b216106
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`icr` doesn't compile with a recent crystal without this.
-
-Cc @NixOS/crystal-lang
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110436
-base-commit: bacfa2d9200e08bf8f4b77607e9d90222638cff3
+ pkgs/development/tools/icr/default.nix | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/icr/default.nix b/pkgs/development/tools/icr/default.nix
+index 8e549b54f1ff..8182e499fcb7 100644
+--- a/pkgs/development/tools/icr/default.nix
++++ b/pkgs/development/tools/icr/default.nix
+@@ -1,15 +1,26 @@
+-{ stdenv, lib, fetchFromGitHub, crystal, shards, makeWrapper, pkg-config, which
+-, openssl, readline, libyaml, zlib }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, crystal
++, shards
++, makeWrapper
++, pkg-config
++, which
++, openssl
++, readline
++, libyaml
++, zlib
++}:
+ 
+ crystal.buildCrystalPackage rec {
+   pname = "icr";
+-  version = "0.8.0";
++  version = "unstable-2020-10-06";
+ 
+   src = fetchFromGitHub {
+     owner = "crystal-community";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1bz2bhs6csyg2rhrlknlvaiilq3vq8plxjh1hdxmbrfi3n6c7k5a";
++    repo = "icr";
++    rev = "8c57cd7c1fdf8088cb05c1587bd6c40d244a8a80";
++    sha256 = "sha256-b0w6oG2npNgdi2ZowMlJy0iUxQWqb9+DiruQl7Ztb0E=";
+   };
+ 
+   shardsFile = ./shards.nix;
