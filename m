@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move "unstable" from version to pname
-Date: Fri, 22 Jan 2021 07:23:31 +0000
-Message-ID: <110442.rc562433525@nixpkgs.nixlore.dev>
-In-Reply-To: <110442.patch.e19569f6a7cf@nixpkgs.nixlore.dev>
-References: <110442@nixpkgs.nixlore.dev> <110442.patch.e19569f6a7cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpfi: 1.5.3 -> 1.5.4
+Date: Fri, 22 Jan 2021 07:28:24 +0000
+Message-ID: <110108.c765196522@nixpkgs.nixlore.dev>
+In-Reply-To: <110108@nixpkgs.nixlore.dev>
+References: <110108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#discussion_r562433525
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110108#issuecomment-765196522
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/dsf2flac/default.nix b/pkgs/applications/audio/dsf2flac/default.nix
-> @@ -2,8 +2,8 @@
->  , taglib, zlib }:
->  
->  stdenv.mkDerivation rec {
-> -  pname = "dsf2flac";
-> -  version = "unstable-2018-01-02";
-> +  pname = "dsf2flac-unstable";
-
-this will break the build, as pname is used to determine the src
+@timokau @omasanori Is this known to be Sage-safe?
