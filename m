@@ -1,15 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nheko: 0.7.2 -> 0.8.0
-Date: Fri, 22 Jan 2021 08:19:49 +0000
-Message-ID: <110269.c765226718@nixpkgs.nixlore.dev>
-In-Reply-To: <110269@nixpkgs.nixlore.dev>
-References: <110269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linkchecker: unstable-2020-08-15 -> 10.0.0
+Date: Fri, 22 Jan 2021 08:23:11 +0000
+Message-ID: <110447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110269#issuecomment-765226718
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110447
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on enabling the voip support. I tried adding gstreamer and the recommended plugins (base, good, bad) but it's still missing something: the embedded video player is not working and call don't start.
+###### Motivation for this change
+
+Proper release with py3 support.
+
+Cc @steshaw
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110447
+base-commit: bf010dac668c26989a6ffef967730076eb46ed12
