@@ -1,32 +1,661 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/development/compilers: stdenv.lib -> lib
-Date: Fri, 22 Jan 2021 11:26:20 +0000
-Message-ID: <110465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/development/compilers: stdenv.lib -> lib
+Date: Fri, 22 Jan 2021 11:26:21 +0000
+Message-ID: <110465.patch.acc5f7b18a60@nixpkgs.nixlore.dev>
+In-Reply-To: <110465@nixpkgs.nixlore.dev>
+References: <110465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110465/commits/acc5f7b18a60bc9b1024e5e1882bf7362e6492e6
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Part of #108938
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110465
-base-commit: c52a11e741e4b9b1e54a485ae9895e76337f5f7f
+ pkgs/development/compilers/4th/default.nix    |  4 +-
+ pkgs/development/compilers/abcl/default.nix   |  8 +-
+ pkgs/development/compilers/acme/default.nix   |  4 +-
+ .../adoptopenjdk-bin/jdk-darwin-base.nix      |  6 +-
+ .../adoptopenjdk-bin/jdk-linux-base.nix       |  2 +-
+ .../adoptopenjdk-icedtea-web/default.nix      |  4 +-
+ pkgs/development/compilers/aldor/default.nix  |  6 +-
+ .../development/compilers/aliceml/default.nix |  6 +-
+ .../compilers/apache-flex-sdk/default.nix     |  4 +-
+ .../compilers/arachne-pnr/default.nix         |  8 +-
+ pkgs/development/compilers/asn1c/default.nix  |  4 +-
+ .../development/compilers/aspectj/default.nix |  6 +-
+ pkgs/development/compilers/ats/default.nix    |  8 +-
+ pkgs/development/compilers/ats2/default.nix   | 10 +--
+ pkgs/development/compilers/avian/default.nix  | 10 +--
+ pkgs/development/compilers/avra/default.nix   |  4 +-
+ pkgs/development/compilers/bigloo/default.nix | 12 +--
+ .../compilers/binaryen/default.nix            |  4 +-
+ .../compilers/bluespec/default.nix            |  6 +-
+ .../bs-platform/build-bs-platform.nix         |  4 +-
+ .../compilers/bs-platform/default.nix         |  6 +-
+ .../compilers/bs-platform/ocaml.nix           |  4 +-
+ pkgs/development/compilers/bupc/default.nix   |  4 +-
+ .../compilers/cakelisp/default.nix            |  6 +-
+ pkgs/development/compilers/carp/default.nix   |  8 +-
+ pkgs/development/compilers/cc65/default.nix   |  4 +-
+ pkgs/development/compilers/ccl/default.nix    |  4 +-
+ pkgs/development/compilers/chez/default.nix   | 12 +--
+ .../compilers/chicken/4/chicken.nix           |  9 +--
+ .../compilers/chicken/4/egg2nix.nix           |  6 +-
+ .../compilers/chicken/4/eggDerivation.nix     |  8 +-
+ .../compilers/chicken/5/chicken.nix           |  9 +--
+ .../compilers/chicken/5/egg2nix.nix           |  8 +-
+ .../compilers/chicken/5/eggDerivation.nix     |  8 +-
+ pkgs/development/compilers/ciao/default.nix   |  4 +-
+ pkgs/development/compilers/clasp/default.nix  | 12 +--
+ pkgs/development/compilers/clean/default.nix  |  6 +-
+ .../development/compilers/closure/default.nix |  4 +-
+ .../development/compilers/cmdstan/default.nix |  6 +-
+ pkgs/development/compilers/cmucl/binary.nix   |  8 +-
+ pkgs/development/compilers/colm/default.nix   |  4 +-
+ .../compilers/compcert/default.nix            |  6 +-
+ .../compilers/computecpp/default.nix          |  4 +-
+ pkgs/development/compilers/copper/default.nix |  4 +-
+ .../development/compilers/coreclr/default.nix |  4 +-
+ .../development/compilers/crystal/default.nix |  2 +-
+ .../compilers/cudatoolkit/common.nix          |  4 +-
+ pkgs/development/compilers/dale/default.nix   |  4 +-
+ pkgs/development/compilers/dasm/default.nix   |  4 +-
+ pkgs/development/compilers/dev86/default.nix  |  4 +-
+ pkgs/development/compilers/dmd/default.nix    | 10 +--
+ .../compilers/dotnet/build-dotnet.nix         |  8 +-
+ pkgs/development/compilers/ecl/16.1.2.nix     | 12 +--
+ pkgs/development/compilers/ecl/default.nix    | 12 +--
+ pkgs/development/compilers/eli/default.nix    |  8 +-
+ pkgs/development/compilers/elm/default.nix    | 14 ++--
+ .../compilers/elm/packages/elm-format.nix     |  4 +-
+ .../compilers/elm/packages/elm-instrument.nix |  4 +-
+ .../compilers/elm/packages/elm.nix            |  4 +-
+ .../compilers/elm/packages/elmi-to-json.nix   |  4 +-
+ .../compilers/elm/packages/indents.nix        |  4 +-
+ .../compilers/emscripten/default.nix          |  4 +-
+ pkgs/development/compilers/eql/default.nix    |  4 +-
+ .../compilers/factor-lang/default.nix         |  8 +-
+ pkgs/development/compilers/fasmg/default.nix  |  4 +-
+ pkgs/development/compilers/flasm/default.nix  |  4 +-
+ .../development/compilers/flutter/flutter.nix |  4 +-
+ pkgs/development/compilers/fpc/default.nix    |  4 +-
+ pkgs/development/compilers/fpc/lazarus.nix    |  2 +-
+ pkgs/development/compilers/fsharp/default.nix |  8 +-
+ .../compilers/fsharp41/default.nix            |  8 +-
+ pkgs/development/compilers/fstar/default.nix  |  4 +-
+ .../development/compilers/gavrasm/default.nix |  6 +-
+ .../compilers/gcc-arm-embedded/10/default.nix |  6 +-
+ .../compilers/gcc-arm-embedded/6/default.nix  |  6 +-
+ .../compilers/gcc-arm-embedded/7/default.nix  |  6 +-
+ .../compilers/gcc-arm-embedded/8/default.nix  |  6 +-
+ .../compilers/gcc-arm-embedded/9/default.nix  |  6 +-
+ pkgs/development/compilers/gcc/10/default.nix | 31 ++++----
+ .../development/compilers/gcc/4.8/default.nix | 21 +++---
+ .../development/compilers/gcc/4.9/default.nix | 21 +++---
+ pkgs/development/compilers/gcc/6/default.nix  | 27 +++----
+ pkgs/development/compilers/gcc/7/default.nix  | 33 +++++----
+ pkgs/development/compilers/gcc/8/default.nix  | 31 ++++----
+ pkgs/development/compilers/gcc/9/default.nix  | 31 ++++----
+ .../compilers/gcc/common/configure-flags.nix  |  8 +-
+ .../gcc/common/extra-target-flags.nix         |  2 +-
+ pkgs/development/compilers/gcl/2.6.13-pre.nix |  6 +-
+ pkgs/development/compilers/gcl/default.nix    |  4 +-
+ pkgs/development/compilers/gforth/default.nix |  8 +-
+ pkgs/development/compilers/ghc/8.10.1.nix     | 66 ++++++++---------
+ .../compilers/ghc/8.10.2-binary.nix           | 46 ++++++------
+ pkgs/development/compilers/ghc/8.10.2.nix     | 66 ++++++++---------
+ pkgs/development/compilers/ghc/8.10.3.nix     | 66 ++++++++---------
+ .../compilers/ghc/8.2.2-binary.nix            | 36 ++++-----
+ .../compilers/ghc/8.6.5-binary.nix            | 38 +++++-----
+ pkgs/development/compilers/ghc/8.6.5.nix      | 64 ++++++++--------
+ pkgs/development/compilers/ghc/8.8.2.nix      | 64 ++++++++--------
+ pkgs/development/compilers/ghc/8.8.3.nix      | 66 ++++++++---------
+ pkgs/development/compilers/ghc/8.8.4.nix      | 68 ++++++++---------
+ pkgs/development/compilers/ghc/9.0.1.nix      | 66 ++++++++---------
+ pkgs/development/compilers/ghc/head.nix       | 74 +++++++++----------
+ .../compilers/ghcjs-ng/8.6/stage0.nix         | 14 ++--
+ .../compilers/ghcjs-ng/ghcjs-base.nix         |  2 +-
+ pkgs/development/compilers/gleam/default.nix  |  6 +-
+ .../development/compilers/glslang/default.nix |  4 +-
+ .../compilers/gnatboot/default.nix            |  4 +-
+ .../compilers/gnu-cobol/default.nix           | 11 ++-
+ .../compilers/gnu-smalltalk/default.nix       | 12 +--
+ pkgs/development/compilers/go/1.14.nix        |  8 +-
+ pkgs/development/compilers/go/1.15.nix        |  8 +-
+ pkgs/development/compilers/go/1.4.nix         |  4 +-
+ pkgs/development/compilers/go/2-dev.nix       |  8 +-
+ .../development/compilers/gprolog/default.nix | 10 +--
+ .../compilers/graalvm/community-edition.nix   |  8 +-
+ .../development/compilers/graalvm/default.nix |  4 +-
+ .../compilers/graalvm/enterprise-edition.nix  |  8 +-
+ pkgs/development/compilers/gwt/2.4.0.nix      |  6 +-
+ pkgs/development/compilers/haxe/default.nix   |  4 +-
+ pkgs/development/compilers/hhvm/default.nix   |  4 +-
+ pkgs/development/compilers/hop/default.nix    |  6 +-
+ pkgs/development/compilers/iasl/default.nix   |  6 +-
+ pkgs/development/compilers/idris2/default.nix |  8 +-
+ .../development/compilers/inform6/default.nix |  6 +-
+ .../development/compilers/inform7/default.nix |  4 +-
+ .../intel-graphics-compiler/default.nix       |  6 +-
+ .../compilers/intercal/default.nix            |  4 +-
+ .../compilers/ios-cross-compile/9.2.nix       |  8 +-
+ pkgs/development/compilers/ispc/default.nix   |  4 +-
+ pkgs/development/compilers/jasmin/default.nix |  4 +-
+ .../compilers/javacard-devkit/default.nix     |  6 +-
+ .../compilers/jetbrains-jdk/default.nix       |  6 +-
+ pkgs/development/compilers/julia/1.0.nix      | 12 +--
+ pkgs/development/compilers/julia/1.3.nix      | 10 +--
+ pkgs/development/compilers/julia/1.5.nix      | 10 +--
+ pkgs/development/compilers/jwasm/default.nix  |  4 +-
+ pkgs/development/compilers/kotlin/default.nix |  8 +-
+ pkgs/development/compilers/ldc/generic.nix    | 18 ++---
+ .../compilers/llvm/10/clang/default.nix       | 18 ++---
+ .../compilers/llvm/10/compiler-rt.nix         | 28 +++----
+ .../development/compilers/llvm/10/default.nix | 22 +++---
+ .../compilers/llvm/10/libc++/default.nix      | 18 ++---
+ .../compilers/llvm/10/libc++abi.nix           | 24 +++---
+ .../compilers/llvm/10/libunwind.nix           |  4 +-
+ pkgs/development/compilers/llvm/10/lld.nix    |  6 +-
+ pkgs/development/compilers/llvm/10/lldb.nix   | 16 ++--
+ pkgs/development/compilers/llvm/10/llvm.nix   | 14 ++--
+ pkgs/development/compilers/llvm/10/openmp.nix |  4 +-
+ .../compilers/llvm/11/clang/default.nix       | 18 ++---
+ .../compilers/llvm/11/compiler-rt.nix         | 28 +++----
+ .../development/compilers/llvm/11/default.nix | 24 +++---
+ .../compilers/llvm/11/libc++/default.nix      | 14 ++--
+ .../compilers/llvm/11/libc++abi.nix           | 24 +++---
+ .../compilers/llvm/11/libunwind.nix           |  4 +-
+ pkgs/development/compilers/llvm/11/lld.nix    |  6 +-
+ pkgs/development/compilers/llvm/11/lldb.nix   | 16 ++--
+ pkgs/development/compilers/llvm/11/llvm.nix   | 14 ++--
+ pkgs/development/compilers/llvm/11/openmp.nix |  4 +-
+ .../compilers/llvm/5/clang/default.nix        | 16 ++--
+ .../compilers/llvm/5/compiler-rt.nix          | 28 +++----
+ pkgs/development/compilers/llvm/5/default.nix |  8 +-
+ .../compilers/llvm/5/libc++/default.nix       | 12 +--
+ .../compilers/llvm/5/libc++abi.nix            | 14 ++--
+ pkgs/development/compilers/llvm/5/lld.nix     |  6 +-
+ pkgs/development/compilers/llvm/5/lldb.nix    |  6 +-
+ pkgs/development/compilers/llvm/5/llvm.nix    | 38 +++++-----
+ pkgs/development/compilers/llvm/5/openmp.nix  |  4 +-
+ .../compilers/llvm/6/clang/default.nix        | 16 ++--
+ .../compilers/llvm/6/compiler-rt.nix          | 28 +++----
+ pkgs/development/compilers/llvm/6/default.nix |  8 +-
+ .../compilers/llvm/6/libc++/default.nix       | 12 +--
+ .../compilers/llvm/6/libc++abi.nix            | 14 ++--
+ pkgs/development/compilers/llvm/6/lld.nix     |  6 +-
+ pkgs/development/compilers/llvm/6/lldb.nix    |  6 +-
+ pkgs/development/compilers/llvm/6/llvm.nix    | 16 ++--
+ pkgs/development/compilers/llvm/6/openmp.nix  |  4 +-
+ .../compilers/llvm/7/clang/default.nix        | 20 ++---
+ .../compilers/llvm/7/compiler-rt.nix          | 30 ++++----
+ pkgs/development/compilers/llvm/7/default.nix | 16 ++--
+ .../compilers/llvm/7/libc++/default.nix       | 14 ++--
+ .../compilers/llvm/7/libc++abi.nix            | 22 +++---
+ pkgs/development/compilers/llvm/7/lld.nix     |  6 +-
+ pkgs/development/compilers/llvm/7/lldb.nix    |  8 +-
+ pkgs/development/compilers/llvm/7/llvm.nix    | 16 ++--
+ pkgs/development/compilers/llvm/7/openmp.nix  |  6 +-
+ .../compilers/llvm/8/clang/default.nix        | 20 ++---
+ .../compilers/llvm/8/compiler-rt.nix          | 30 ++++----
+ pkgs/development/compilers/llvm/8/default.nix | 22 +++---
+ .../compilers/llvm/8/libc++/default.nix       | 18 ++---
+ .../compilers/llvm/8/libc++abi.nix            | 24 +++---
+ .../compilers/llvm/8/libunwind.nix            |  4 +-
+ pkgs/development/compilers/llvm/8/lld.nix     |  6 +-
+ pkgs/development/compilers/llvm/8/lldb.nix    |  6 +-
+ pkgs/development/compilers/llvm/8/llvm.nix    | 14 ++--
+ pkgs/development/compilers/llvm/8/openmp.nix  |  4 +-
+ .../compilers/llvm/9/clang/default.nix        | 20 ++---
+ .../compilers/llvm/9/compiler-rt.nix          | 28 +++----
+ pkgs/development/compilers/llvm/9/default.nix | 22 +++---
+ .../compilers/llvm/9/libc++/default.nix       | 18 ++---
+ .../compilers/llvm/9/libc++abi.nix            | 24 +++---
+ .../compilers/llvm/9/libunwind.nix            |  4 +-
+ pkgs/development/compilers/llvm/9/lld.nix     |  6 +-
+ pkgs/development/compilers/llvm/9/lldb.nix    |  6 +-
+ pkgs/development/compilers/llvm/9/llvm.nix    | 14 ++--
+ pkgs/development/compilers/llvm/9/openmp.nix  |  4 +-
+ .../development/compilers/llvm/rocm/clang.nix |  6 +-
+ .../compilers/llvm/rocm/default.nix           |  2 +-
+ pkgs/development/compilers/llvm/rocm/lld.nix  |  4 +-
+ pkgs/development/compilers/llvm/rocm/llvm.nix | 12 +--
+ .../development/compilers/lobster/default.nix |  4 +-
+ pkgs/development/compilers/mcpp/default.nix   |  4 +-
+ .../development/compilers/mercury/default.nix |  6 +-
+ .../meta-build-env/default.nix                |  4 +-
+ pkgs/development/compilers/mezzo/default.nix  | 10 +--
+ .../compilers/microscheme/default.nix         |  4 +-
+ .../development/compilers/miranda/default.nix |  2 +-
+ .../compilers/mit-scheme/default.nix          |  4 +-
+ pkgs/development/compilers/mkcl/default.nix   |  4 +-
+ pkgs/development/compilers/mlkit/default.nix  |  4 +-
+ pkgs/development/compilers/mlton/20130715.nix | 12 +--
+ .../compilers/mlton/20180207-binary.nix       |  8 +-
+ pkgs/development/compilers/mono/generic.nix   | 10 +--
+ pkgs/development/compilers/mono/llvm.nix      |  8 +-
+ pkgs/development/compilers/mosml/default.nix  |  6 +-
+ pkgs/development/compilers/mozart/binary.nix  | 10 +--
+ pkgs/development/compilers/mruby/default.nix  |  4 +-
+ pkgs/development/compilers/nasm/default.nix   |  4 +-
+ pkgs/development/compilers/neko/default.nix   |  8 +-
+ .../development/compilers/obliv-c/default.nix |  8 +-
+ pkgs/development/compilers/ocaml/3.08.0.nix   |  2 +-
+ pkgs/development/compilers/ocaml/3.10.0.nix   |  4 +-
+ pkgs/development/compilers/ocaml/3.11.2.nix   |  4 +-
+ pkgs/development/compilers/ocaml/3.12.1.nix   |  4 +-
+ pkgs/development/compilers/ocaml/4.00.1.nix   |  6 +-
+ .../compilers/ocaml/ber-metaocaml.nix         |  6 +-
+ pkgs/development/compilers/ocaml/generic.nix  | 22 +++---
+ .../compilers/ocaml/metaocaml-3.09.nix        |  4 +-
+ pkgs/development/compilers/opa/default.nix    | 12 +--
+ pkgs/development/compilers/opendylan/bin.nix  |  6 +-
+ .../compilers/opendylan/default.nix           |  6 +-
+ pkgs/development/compilers/openjdk/11.nix     |  2 +-
+ pkgs/development/compilers/openjdk/12.nix     |  2 +-
+ pkgs/development/compilers/openjdk/13.nix     |  2 +-
+ pkgs/development/compilers/openjdk/14.nix     |  2 +-
+ .../compilers/openjdk/darwin/11.nix           |  4 +-
+ .../compilers/openjdk/darwin/8.nix            |  4 +-
+ .../compilers/openjdk/darwin/default.nix      |  4 +-
+ .../development/compilers/openjdk/default.nix |  2 +-
+ .../compilers/openjdk/openjfx/11.nix          |  2 +-
+ .../compilers/openjdk/openjfx/15.nix          |  2 +-
+ .../compilers/openspin/default.nix            |  4 +-
+ .../compilers/oraclejdk/jdk-linux-base.nix    | 10 +--
+ .../compilers/oraclejdk/jdk11-linux.nix       |  6 +-
+ .../compilers/oraclejdk/jdk14-linux.nix       |  6 +-
+ pkgs/development/compilers/orc/default.nix    |  6 +-
+ pkgs/development/compilers/osl/default.nix    |  4 +-
+ .../compilers/owl-lisp/default.nix            |  4 +-
+ .../compilers/pakcs/curry-base.nix            |  4 +-
+ .../compilers/pakcs/curry-frontend.nix        |  4 +-
+ pkgs/development/compilers/pakcs/default.nix  |  6 +-
+ pkgs/development/compilers/pforth/default.nix |  8 +-
+ pkgs/development/compilers/picat/default.nix  |  4 +-
+ pkgs/development/compilers/polyml/5.6.nix     | 12 +--
+ pkgs/development/compilers/polyml/5.7.nix     |  8 +-
+ pkgs/development/compilers/polyml/default.nix |  8 +-
+ pkgs/development/compilers/ponyc/default.nix  | 14 ++--
+ .../compilers/ponyc/pony-corral.nix           |  4 +-
+ .../compilers/ponyc/pony-stable.nix           |  8 +-
+ .../purescript/purescript/default.nix         |  2 +-
+ pkgs/development/compilers/qbe/default.nix    |  4 +-
+ pkgs/development/compilers/rasm/default.nix   |  4 +-
+ pkgs/development/compilers/reason/default.nix |  4 +-
+ pkgs/development/compilers/rgbds/default.nix  |  4 +-
+ pkgs/development/compilers/rust/binary.nix    | 14 ++--
+ pkgs/development/compilers/rust/cargo.nix     |  6 +-
+ pkgs/development/compilers/rust/clippy.nix    |  6 +-
+ .../compilers/rust/rls/default.nix            |  6 +-
+ pkgs/development/compilers/rust/rustc.nix     |  8 +-
+ pkgs/development/compilers/rust/rustfmt.nix   |  6 +-
+ .../compilers/sagittarius-scheme/default.nix  |  6 +-
+ pkgs/development/compilers/sbcl/2.0.9.nix     | 12 +--
+ pkgs/development/compilers/sbcl/bootstrap.nix |  6 +-
+ pkgs/development/compilers/sbcl/default.nix   | 12 +--
+ pkgs/development/compilers/scala/2.x.nix      |  2 +-
+ .../compilers/scala/dotty-bare.nix            |  4 +-
+ pkgs/development/compilers/sdcc/default.nix   |  4 +-
+ pkgs/development/compilers/seexpr/default.nix |  4 +-
+ .../development/compilers/serpent/default.nix |  4 +-
+ .../development/compilers/shaderc/default.nix |  4 +-
+ .../development/compilers/smlnj/bootstrap.nix |  8 +-
+ pkgs/development/compilers/smlnj/default.nix  |  4 +-
+ pkgs/development/compilers/solc/default.nix   | 19 +++--
+ .../development/compilers/souffle/default.nix |  6 +-
+ .../compilers/spasm-ng/default.nix            |  4 +-
+ .../spirv-llvm-translator/default.nix         |  4 +-
+ pkgs/development/compilers/squeak/default.nix |  6 +-
+ pkgs/development/compilers/stalin/default.nix |  4 +-
+ .../compilers/swi-prolog/default.nix          | 12 +--
+ pkgs/development/compilers/swift/default.nix  |  8 +-
+ pkgs/development/compilers/terra/default.nix  | 10 +--
+ pkgs/development/compilers/teyjus/default.nix |  6 +-
+ pkgs/development/compilers/tvm/default.nix    |  4 +-
+ pkgs/development/compilers/unison/default.nix | 10 +--
+ pkgs/development/compilers/urn/default.nix    |  6 +-
+ pkgs/development/compilers/urweb/default.nix  |  8 +-
+ pkgs/development/compilers/vala/default.nix   |  2 +-
+ pkgs/development/compilers/vlang/default.nix  |  6 +-
+ pkgs/development/compilers/vyper/default.nix  |  2 +-
+ pkgs/development/compilers/wcc/default.nix    |  4 +-
+ pkgs/development/compilers/wla-dx/default.nix |  4 +-
+ .../compilers/x11basic/default.nix            |  4 +-
+ pkgs/development/compilers/yap/default.nix    |  8 +-
+ pkgs/development/compilers/yasm/default.nix   |  4 +-
+ pkgs/development/compilers/z88dk/default.nix  |  4 +-
+ pkgs/development/compilers/zasm/default.nix   |  4 +-
+ pkgs/development/compilers/zig/default.nix    |  4 +-
+ pkgs/development/compilers/zulu/8.nix         |  4 +-
+ pkgs/development/compilers/zulu/default.nix   |  4 +-
+ .../libraries/physics/geant4/datasets.nix     |  2 +-
+ .../libraries/physics/geant4/default.nix      |  2 +-
+ 320 files changed, 1660 insertions(+), 1657 deletions(-)
+
+[nixlore: this patch is 518838 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/compilers/4th/default.nix b/pkgs/development/compilers/4th/default.nix
+diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
+diff --git a/pkgs/development/compilers/acme/default.nix b/pkgs/development/compilers/acme/default.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix b/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
+diff --git a/pkgs/development/compilers/aldor/default.nix b/pkgs/development/compilers/aldor/default.nix
+diff --git a/pkgs/development/compilers/aliceml/default.nix b/pkgs/development/compilers/aliceml/default.nix
+diff --git a/pkgs/development/compilers/apache-flex-sdk/default.nix b/pkgs/development/compilers/apache-flex-sdk/default.nix
+diff --git a/pkgs/development/compilers/arachne-pnr/default.nix b/pkgs/development/compilers/arachne-pnr/default.nix
+diff --git a/pkgs/development/compilers/asn1c/default.nix b/pkgs/development/compilers/asn1c/default.nix
+diff --git a/pkgs/development/compilers/aspectj/default.nix b/pkgs/development/compilers/aspectj/default.nix
+diff --git a/pkgs/development/compilers/ats/default.nix b/pkgs/development/compilers/ats/default.nix
+diff --git a/pkgs/development/compilers/ats2/default.nix b/pkgs/development/compilers/ats2/default.nix
+diff --git a/pkgs/development/compilers/avian/default.nix b/pkgs/development/compilers/avian/default.nix
+diff --git a/pkgs/development/compilers/avra/default.nix b/pkgs/development/compilers/avra/default.nix
+diff --git a/pkgs/development/compilers/bigloo/default.nix b/pkgs/development/compilers/bigloo/default.nix
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+diff --git a/pkgs/development/compilers/bluespec/default.nix b/pkgs/development/compilers/bluespec/default.nix
+diff --git a/pkgs/development/compilers/bs-platform/build-bs-platform.nix b/pkgs/development/compilers/bs-platform/build-bs-platform.nix
+diff --git a/pkgs/development/compilers/bs-platform/default.nix b/pkgs/development/compilers/bs-platform/default.nix
+diff --git a/pkgs/development/compilers/bs-platform/ocaml.nix b/pkgs/development/compilers/bs-platform/ocaml.nix
+diff --git a/pkgs/development/compilers/bupc/default.nix b/pkgs/development/compilers/bupc/default.nix
+diff --git a/pkgs/development/compilers/cakelisp/default.nix b/pkgs/development/compilers/cakelisp/default.nix
+diff --git a/pkgs/development/compilers/carp/default.nix b/pkgs/development/compilers/carp/default.nix
+diff --git a/pkgs/development/compilers/cc65/default.nix b/pkgs/development/compilers/cc65/default.nix
+diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
+diff --git a/pkgs/development/compilers/chez/default.nix b/pkgs/development/compilers/chez/default.nix
+diff --git a/pkgs/development/compilers/chicken/4/chicken.nix b/pkgs/development/compilers/chicken/4/chicken.nix
+diff --git a/pkgs/development/compilers/chicken/4/egg2nix.nix b/pkgs/development/compilers/chicken/4/egg2nix.nix
+diff --git a/pkgs/development/compilers/chicken/4/eggDerivation.nix b/pkgs/development/compilers/chicken/4/eggDerivation.nix
+diff --git a/pkgs/development/compilers/chicken/5/chicken.nix b/pkgs/development/compilers/chicken/5/chicken.nix
+diff --git a/pkgs/development/compilers/chicken/5/egg2nix.nix b/pkgs/development/compilers/chicken/5/egg2nix.nix
+diff --git a/pkgs/development/compilers/chicken/5/eggDerivation.nix b/pkgs/development/compilers/chicken/5/eggDerivation.nix
+diff --git a/pkgs/development/compilers/ciao/default.nix b/pkgs/development/compilers/ciao/default.nix
+diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+diff --git a/pkgs/development/compilers/clean/default.nix b/pkgs/development/compilers/clean/default.nix
+diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
+diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
+diff --git a/pkgs/development/compilers/cmucl/binary.nix b/pkgs/development/compilers/cmucl/binary.nix
+diff --git a/pkgs/development/compilers/colm/default.nix b/pkgs/development/compilers/colm/default.nix
+diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
+diff --git a/pkgs/development/compilers/computecpp/default.nix b/pkgs/development/compilers/computecpp/default.nix
+diff --git a/pkgs/development/compilers/copper/default.nix b/pkgs/development/compilers/copper/default.nix
+diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+diff --git a/pkgs/development/compilers/dale/default.nix b/pkgs/development/compilers/dale/default.nix
+diff --git a/pkgs/development/compilers/dasm/default.nix b/pkgs/development/compilers/dasm/default.nix
+diff --git a/pkgs/development/compilers/dev86/default.nix b/pkgs/development/compilers/dev86/default.nix
+diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+diff --git a/pkgs/development/compilers/ecl/16.1.2.nix b/pkgs/development/compilers/ecl/16.1.2.nix
+diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+diff --git a/pkgs/development/compilers/eli/default.nix b/pkgs/development/compilers/eli/default.nix
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-format.nix b/pkgs/development/compilers/elm/packages/elm-format.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-instrument.nix b/pkgs/development/compilers/elm/packages/elm-instrument.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm.nix b/pkgs/development/compilers/elm/packages/elm.nix
+diff --git a/pkgs/development/compilers/elm/packages/elmi-to-json.nix b/pkgs/development/compilers/elm/packages/elmi-to-json.nix
+diff --git a/pkgs/development/compilers/elm/packages/indents.nix b/pkgs/development/compilers/elm/packages/indents.nix
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+diff --git a/pkgs/development/compilers/eql/default.nix b/pkgs/development/compilers/eql/default.nix
+diff --git a/pkgs/development/compilers/factor-lang/default.nix b/pkgs/development/compilers/factor-lang/default.nix
+diff --git a/pkgs/development/compilers/fasmg/default.nix b/pkgs/development/compilers/fasmg/default.nix
+diff --git a/pkgs/development/compilers/flasm/default.nix b/pkgs/development/compilers/flasm/default.nix
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
+diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
+diff --git a/pkgs/development/compilers/fsharp/default.nix b/pkgs/development/compilers/fsharp/default.nix
+diff --git a/pkgs/development/compilers/fsharp41/default.nix b/pkgs/development/compilers/fsharp41/default.nix
+diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
+diff --git a/pkgs/development/compilers/gavrasm/default.nix b/pkgs/development/compilers/gavrasm/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/10/default.nix b/pkgs/development/compilers/gcc-arm-embedded/10/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/7/default.nix b/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/8/default.nix b/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/9/default.nix b/pkgs/development/compilers/gcc-arm-embedded/9/default.nix
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+diff --git a/pkgs/development/compilers/gcc/common/extra-target-flags.nix b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
+diff --git a/pkgs/development/compilers/gcl/2.6.13-pre.nix b/pkgs/development/compilers/gcl/2.6.13-pre.nix
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+diff --git a/pkgs/development/compilers/gforth/default.nix b/pkgs/development/compilers/gforth/default.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.2.nix b/pkgs/development/compilers/ghc/8.10.2.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.3.nix b/pkgs/development/compilers/ghc/8.10.3.nix
+diff --git a/pkgs/development/compilers/ghc/8.2.2-binary.nix b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
+diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+diff --git a/pkgs/development/compilers/ghcjs-ng/8.6/stage0.nix b/pkgs/development/compilers/ghcjs-ng/8.6/stage0.nix
+diff --git a/pkgs/development/compilers/ghcjs-ng/ghcjs-base.nix b/pkgs/development/compilers/ghcjs-ng/ghcjs-base.nix
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+diff --git a/pkgs/development/compilers/gnatboot/default.nix b/pkgs/development/compilers/gnatboot/default.nix
+diff --git a/pkgs/development/compilers/gnu-cobol/default.nix b/pkgs/development/compilers/gnu-cobol/default.nix
+diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
+diff --git a/pkgs/development/compilers/go/2-dev.nix b/pkgs/development/compilers/go/2-dev.nix
+diff --git a/pkgs/development/compilers/gprolog/default.nix b/pkgs/development/compilers/gprolog/default.nix
+diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
+diff --git a/pkgs/development/compilers/graalvm/enterprise-edition.nix b/pkgs/development/compilers/graalvm/enterprise-edition.nix
+diff --git a/pkgs/development/compilers/gwt/2.4.0.nix b/pkgs/development/compilers/gwt/2.4.0.nix
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+diff --git a/pkgs/development/compilers/hhvm/default.nix b/pkgs/development/compilers/hhvm/default.nix
+diff --git a/pkgs/development/compilers/hop/default.nix b/pkgs/development/compilers/hop/default.nix
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+diff --git a/pkgs/development/compilers/inform6/default.nix b/pkgs/development/compilers/inform6/default.nix
+diff --git a/pkgs/development/compilers/inform7/default.nix b/pkgs/development/compilers/inform7/default.nix
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+diff --git a/pkgs/development/compilers/intercal/default.nix b/pkgs/development/compilers/intercal/default.nix
+diff --git a/pkgs/development/compilers/ios-cross-compile/9.2.nix b/pkgs/development/compilers/ios-cross-compile/9.2.nix
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+diff --git a/pkgs/development/compilers/jasmin/default.nix b/pkgs/development/compilers/jasmin/default.nix
+diff --git a/pkgs/development/compilers/javacard-devkit/default.nix b/pkgs/development/compilers/javacard-devkit/default.nix
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+diff --git a/pkgs/development/compilers/julia/1.0.nix b/pkgs/development/compilers/julia/1.0.nix
+diff --git a/pkgs/development/compilers/julia/1.3.nix b/pkgs/development/compilers/julia/1.3.nix
+diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
+diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
+diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+diff --git a/pkgs/development/compilers/ldc/generic.nix b/pkgs/development/compilers/ldc/generic.nix
+diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt.nix b/pkgs/development/compilers/llvm/10/compiler-rt.nix
+diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/libc++/default.nix b/pkgs/development/compilers/llvm/10/libc++/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/libc++abi.nix b/pkgs/development/compilers/llvm/10/libc++abi.nix
+diff --git a/pkgs/development/compilers/llvm/10/libunwind.nix b/pkgs/development/compilers/llvm/10/libunwind.nix
+diff --git a/pkgs/development/compilers/llvm/10/lld.nix b/pkgs/development/compilers/llvm/10/lld.nix
+diff --git a/pkgs/development/compilers/llvm/10/lldb.nix b/pkgs/development/compilers/llvm/10/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/10/llvm.nix b/pkgs/development/compilers/llvm/10/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/10/openmp.nix b/pkgs/development/compilers/llvm/10/openmp.nix
+diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt.nix b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/libc++/default.nix b/pkgs/development/compilers/llvm/11/libc++/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/libc++abi.nix b/pkgs/development/compilers/llvm/11/libc++abi.nix
+diff --git a/pkgs/development/compilers/llvm/11/libunwind.nix b/pkgs/development/compilers/llvm/11/libunwind.nix
+diff --git a/pkgs/development/compilers/llvm/11/lld.nix b/pkgs/development/compilers/llvm/11/lld.nix
+diff --git a/pkgs/development/compilers/llvm/11/lldb.nix b/pkgs/development/compilers/llvm/11/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/11/llvm.nix b/pkgs/development/compilers/llvm/11/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/11/openmp.nix b/pkgs/development/compilers/llvm/11/openmp.nix
+diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/5/compiler-rt.nix b/pkgs/development/compilers/llvm/5/compiler-rt.nix
+diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
+diff --git a/pkgs/development/compilers/llvm/5/libc++/default.nix b/pkgs/development/compilers/llvm/5/libc++/default.nix
+diff --git a/pkgs/development/compilers/llvm/5/libc++abi.nix b/pkgs/development/compilers/llvm/5/libc++abi.nix
+diff --git a/pkgs/development/compilers/llvm/5/lld.nix b/pkgs/development/compilers/llvm/5/lld.nix
+diff --git a/pkgs/development/compilers/llvm/5/lldb.nix b/pkgs/development/compilers/llvm/5/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/5/openmp.nix b/pkgs/development/compilers/llvm/5/openmp.nix
+diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt.nix b/pkgs/development/compilers/llvm/6/compiler-rt.nix
+diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
+diff --git a/pkgs/development/compilers/llvm/6/libc++/default.nix b/pkgs/development/compilers/llvm/6/libc++/default.nix
+diff --git a/pkgs/development/compilers/llvm/6/libc++abi.nix b/pkgs/development/compilers/llvm/6/libc++abi.nix
+diff --git a/pkgs/development/compilers/llvm/6/lld.nix b/pkgs/development/compilers/llvm/6/lld.nix
+diff --git a/pkgs/development/compilers/llvm/6/lldb.nix b/pkgs/development/compilers/llvm/6/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/6/openmp.nix b/pkgs/development/compilers/llvm/6/openmp.nix
+diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
+diff --git a/pkgs/development/compilers/llvm/7/libc++/default.nix b/pkgs/development/compilers/llvm/7/libc++/default.nix
+diff --git a/pkgs/development/compilers/llvm/7/libc++abi.nix b/pkgs/development/compilers/llvm/7/libc++abi.nix
+diff --git a/pkgs/development/compilers/llvm/7/lld.nix b/pkgs/development/compilers/llvm/7/lld.nix
+diff --git a/pkgs/development/compilers/llvm/7/lldb.nix b/pkgs/development/compilers/llvm/7/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/7/openmp.nix b/pkgs/development/compilers/llvm/7/openmp.nix
+diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt.nix b/pkgs/development/compilers/llvm/8/compiler-rt.nix
+diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/libc++/default.nix b/pkgs/development/compilers/llvm/8/libc++/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/libc++abi.nix b/pkgs/development/compilers/llvm/8/libc++abi.nix
+diff --git a/pkgs/development/compilers/llvm/8/libunwind.nix b/pkgs/development/compilers/llvm/8/libunwind.nix
+diff --git a/pkgs/development/compilers/llvm/8/lld.nix b/pkgs/development/compilers/llvm/8/lld.nix
+diff --git a/pkgs/development/compilers/llvm/8/lldb.nix b/pkgs/development/compilers/llvm/8/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/8/llvm.nix b/pkgs/development/compilers/llvm/8/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/8/openmp.nix b/pkgs/development/compilers/llvm/8/openmp.nix
+diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt.nix b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/libc++/default.nix b/pkgs/development/compilers/llvm/9/libc++/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/libc++abi.nix b/pkgs/development/compilers/llvm/9/libc++abi.nix
+diff --git a/pkgs/development/compilers/llvm/9/libunwind.nix b/pkgs/development/compilers/llvm/9/libunwind.nix
+diff --git a/pkgs/development/compilers/llvm/9/lld.nix b/pkgs/development/compilers/llvm/9/lld.nix
+diff --git a/pkgs/development/compilers/llvm/9/lldb.nix b/pkgs/development/compilers/llvm/9/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/9/llvm.nix b/pkgs/development/compilers/llvm/9/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/9/openmp.nix b/pkgs/development/compilers/llvm/9/openmp.nix
+diff --git a/pkgs/development/compilers/llvm/rocm/clang.nix b/pkgs/development/compilers/llvm/rocm/clang.nix
+diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
+diff --git a/pkgs/development/compilers/llvm/rocm/lld.nix b/pkgs/development/compilers/llvm/rocm/lld.nix
+diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
+diff --git a/pkgs/development/compilers/lobster/default.nix b/pkgs/development/compilers/lobster/default.nix
+diff --git a/pkgs/development/compilers/mcpp/default.nix b/pkgs/development/compilers/mcpp/default.nix
+diff --git a/pkgs/development/compilers/mercury/default.nix b/pkgs/development/compilers/mercury/default.nix
+diff --git a/pkgs/development/compilers/meta-environment/meta-build-env/default.nix b/pkgs/development/compilers/meta-environment/meta-build-env/default.nix
+diff --git a/pkgs/development/compilers/mezzo/default.nix b/pkgs/development/compilers/mezzo/default.nix
+diff --git a/pkgs/development/compilers/microscheme/default.nix b/pkgs/development/compilers/microscheme/default.nix
+diff --git a/pkgs/development/compilers/miranda/default.nix b/pkgs/development/compilers/miranda/default.nix
+diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
+diff --git a/pkgs/development/compilers/mkcl/default.nix b/pkgs/development/compilers/mkcl/default.nix
+diff --git a/pkgs/development/compilers/mlkit/default.nix b/pkgs/development/compilers/mlkit/default.nix
+diff --git a/pkgs/development/compilers/mlton/20130715.nix b/pkgs/development/compilers/mlton/20130715.nix
+diff --git a/pkgs/development/compilers/mlton/20180207-binary.nix b/pkgs/development/compilers/mlton/20180207-binary.nix
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+diff --git a/pkgs/development/compilers/mono/llvm.nix b/pkgs/development/compilers/mono/llvm.nix
+diff --git a/pkgs/development/compilers/mosml/default.nix b/pkgs/development/compilers/mosml/default.nix
+diff --git a/pkgs/development/compilers/mozart/binary.nix b/pkgs/development/compilers/mozart/binary.nix
+diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
+diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
+diff --git a/pkgs/development/compilers/neko/default.nix b/pkgs/development/compilers/neko/default.nix
+diff --git a/pkgs/development/compilers/obliv-c/default.nix b/pkgs/development/compilers/obliv-c/default.nix
+diff --git a/pkgs/development/compilers/ocaml/3.08.0.nix b/pkgs/development/compilers/ocaml/3.08.0.nix
+diff --git a/pkgs/development/compilers/ocaml/3.10.0.nix b/pkgs/development/compilers/ocaml/3.10.0.nix
+diff --git a/pkgs/development/compilers/ocaml/3.11.2.nix b/pkgs/development/compilers/ocaml/3.11.2.nix
+diff --git a/pkgs/development/compilers/ocaml/3.12.1.nix b/pkgs/development/compilers/ocaml/3.12.1.nix
+diff --git a/pkgs/development/compilers/ocaml/4.00.1.nix b/pkgs/development/compilers/ocaml/4.00.1.nix
+diff --git a/pkgs/development/compilers/ocaml/ber-metaocaml.nix b/pkgs/development/compilers/ocaml/ber-metaocaml.nix
+diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+diff --git a/pkgs/development/compilers/ocaml/metaocaml-3.09.nix b/pkgs/development/compilers/ocaml/metaocaml-3.09.nix
+diff --git a/pkgs/development/compilers/opa/default.nix b/pkgs/development/compilers/opa/default.nix
+diff --git a/pkgs/development/compilers/opendylan/bin.nix b/pkgs/development/compilers/opendylan/bin.nix
+diff --git a/pkgs/development/compilers/opendylan/default.nix b/pkgs/development/compilers/opendylan/default.nix
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
+diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
+diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
+diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
+diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
+diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+diff --git a/pkgs/development/compilers/openspin/default.nix b/pkgs/development/compilers/openspin/default.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk11-linux.nix b/pkgs/development/compilers/oraclejdk/jdk11-linux.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk14-linux.nix b/pkgs/development/compilers/oraclejdk/jdk14-linux.nix
+diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
+diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
+diff --git a/pkgs/development/compilers/owl-lisp/default.nix b/pkgs/development/compilers/owl-lisp/default.nix
+diff --git a/pkgs/development/compilers/pakcs/curry-base.nix b/pkgs/development/compilers/pakcs/curry-base.nix
+diff --git a/pkgs/development/compilers/pakcs/curry-frontend.nix b/pkgs/development/compilers/pakcs/curry-frontend.nix
+diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
+diff --git a/pkgs/development/compilers/pforth/default.nix b/pkgs/development/compilers/pforth/default.nix
+diff --git a/pkgs/development/compilers/picat/default.nix b/pkgs/development/compilers/picat/default.nix
+diff --git a/pkgs/development/compilers/polyml/5.6.nix b/pkgs/development/compilers/polyml/5.6.nix
+diff --git a/pkgs/development/compilers/polyml/5.7.nix b/pkgs/development/compilers/polyml/5.7.nix
+diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+diff --git a/pkgs/development/compilers/ponyc/pony-corral.nix b/pkgs/development/compilers/ponyc/pony-corral.nix
+diff --git a/pkgs/development/compilers/ponyc/pony-stable.nix b/pkgs/development/compilers/ponyc/pony-stable.nix
+diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
+diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
+diff --git a/pkgs/development/compilers/rasm/default.nix b/pkgs/development/compilers/rasm/default.nix
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+diff --git a/pkgs/development/compilers/rgbds/default.nix b/pkgs/development/compilers/rgbds/default.nix
+diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+diff --git a/pkgs/development/compilers/rust/clippy.nix b/pkgs/development/compilers/rust/clippy.nix
+diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
+diff --git a/pkgs/development/compilers/sagittarius-scheme/default.nix b/pkgs/development/compilers/sagittarius-scheme/default.nix
+diff --git a/pkgs/development/compilers/sbcl/2.0.9.nix b/pkgs/development/compilers/sbcl/2.0.9.nix
+diff --git a/pkgs/development/compilers/sbcl/bootstrap.nix b/pkgs/development/compilers/sbcl/bootstrap.nix
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
+diff --git a/pkgs/development/compilers/scala/dotty-bare.nix b/pkgs/development/compilers/scala/dotty-bare.nix
+diff --git a/pkgs/development/compilers/sdcc/default.nix b/pkgs/development/compilers/sdcc/default.nix
+diff --git a/pkgs/development/compilers/seexpr/default.nix b/pkgs/development/compilers/seexpr/default.nix
+diff --git a/pkgs/development/compilers/serpent/default.nix b/pkgs/development/compilers/serpent/default.nix
+diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
+diff --git a/pkgs/development/compilers/smlnj/bootstrap.nix b/pkgs/development/compilers/smlnj/bootstrap.nix
+diff --git a/pkgs/development/compilers/smlnj/default.nix b/pkgs/development/compilers/smlnj/default.nix
+diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
+diff --git a/pkgs/development/compilers/spasm-ng/default.nix b/pkgs/development/compilers/spasm-ng/default.nix
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
+diff --git a/pkgs/development/compilers/stalin/default.nix b/pkgs/development/compilers/stalin/default.nix
+diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
+diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+diff --git a/pkgs/development/compilers/teyjus/default.nix b/pkgs/development/compilers/teyjus/default.nix
+diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+diff --git a/pkgs/development/compilers/urn/default.nix b/pkgs/development/compilers/urn/default.nix
+diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+diff --git a/pkgs/development/compilers/wcc/default.nix b/pkgs/development/compilers/wcc/default.nix
+diff --git a/pkgs/development/compilers/wla-dx/default.nix b/pkgs/development/compilers/wla-dx/default.nix
+diff --git a/pkgs/development/compilers/x11basic/default.nix b/pkgs/development/compilers/x11basic/default.nix
+diff --git a/pkgs/development/compilers/yap/default.nix b/pkgs/development/compilers/yap/default.nix
+diff --git a/pkgs/development/compilers/yasm/default.nix b/pkgs/development/compilers/yasm/default.nix
+diff --git a/pkgs/development/compilers/z88dk/default.nix b/pkgs/development/compilers/z88dk/default.nix
+diff --git a/pkgs/development/compilers/zasm/default.nix b/pkgs/development/compilers/zasm/default.nix
+diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
+diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
+diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
+diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/acc5f7b18a60bc9b1024e5e1882bf7362e6492e6.patch
