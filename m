@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jump: 0.30.1 -> 0.40.0
-Date: Fri, 22 Jan 2021 13:39:53 +0000
-Message-ID: <110481.patch.74aa06982e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <110481@nixpkgs.nixlore.dev>
-References: <110481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
+Date: Fri, 22 Jan 2021 13:40:19 +0000
+Message-ID: <110473.rc562636693@nixpkgs.nixlore.dev>
+In-Reply-To: <110473.rc562636184@nixpkgs.nixlore.dev>
+References: <110473@nixpkgs.nixlore.dev> <110473.rc562636184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110481/commits/74aa06982e2d29a14fbd7dbbd82b6f83cff59017
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#discussion_r562636693
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/jump/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/virtualization/toolbox/toolbox_paths.patch b/pkgs/applications/virtualization/toolbox/toolbox_paths.patch
+> @@ -0,0 +1,44 @@
+> [...]
+> +-		logrus.Debug("/mnt is a symbolic link to /var/mnt")
+> +-		mntLink = []string{"--mnt-link"}
+> +-	} else {
+> +-		mntMount = []string{"--volume", "/mnt:/mnt:rslave"}
+> +-	}
+> ++	if utils.PathExists("/mnt") {
+> ++    mntPath, _ := filepath.EvalSymlinks("/mnt")
+> ++    if mntPath == "/var/mnt" {
 
-diff --git a/pkgs/tools/system/jump/default.nix b/pkgs/tools/system/jump/default.nix
-index d91df3232c8a..fa0c2f73922c 100644
---- a/pkgs/tools/system/jump/default.nix
-+++ b/pkgs/tools/system/jump/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "jump";
--  version = "0.30.1";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "gsamokovarov";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0mph3bqfjnw3yf0a6ml3ccmkr1shviwvvq4d04ky4gppfy6z51jy";
-+    sha256 = "sha256-8Lfta4qDXYVSHG3UI8iUA6vIjBe5OIX7n0LC4OW1qMU=";
-   };
- 
--  vendorSha256 = "1500vim2lmkkls758pwhlx3piqbw6ap0nnhdwz9pcxih4s4as2nk";
-+  vendorSha256 = null;
- 
-   doCheck = false;
- 
+I can try, the other one closes an open non-nixos issue. This one is specific to nix.
