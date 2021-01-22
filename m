@@ -1,15 +1,15 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Fri, 22 Jan 2021 20:40:41 +0000
-Message-ID: <100655.c765672447@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 20:54:00 +0000
+Message-ID: <100655.c765678493@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-765672447
-X-GitHub-Login: LuigiPiucco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-765678493
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I discovered that, at least with my nvidia drivers, 32-bit games weren't working (tested with Steins;Gate). This was caused by a missing Vulkan ICD, I added it to the sysroot and now they work. If there's anyone willing to test this with AMD, I'd appreciate a lot. Probably, the same problem will occur.
+i updated my pressure-vessel with your changes and i'm getting the same error still, despite `RPATH` being set on the binaries now. is it working for you? what's your process?
