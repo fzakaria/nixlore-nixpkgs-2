@@ -1,38 +1,27 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Fri, 22 Jan 2021 09:49:09 +0000
-Message-ID: <100655.c765281871@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 17:10:04 +0000
+Message-ID: <100655.c765559912@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-765281871
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-765559912
+X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, i rebuilt my system with your changes to nixpkgs, turned on `programs.steam.enable`, and replaced `.steam/root/steamapps/common/SteamLinuxRuntime_soldier/pressure-vessel/{bin,lib}` with the results of the `nixos-buildable` branch of steam-runtime-tools, but when i try to run rocket league with proton 5.13-5 it exits immediately with this log:
+@ashkitten,
 
-```
-Starting app 252950
-ERROR: ld.so: object '/home/ash/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
-Loaded Config for Local Selection Path for App ID 252950, Controller 4: /home/ash/.local/share/Steam/steamapps/workshop/content/241100/1587909035/966483288118316973_legacy.bin
-ERROR: ld.so: object '/home/ash/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
-ERROR: ld.so: object '/home/ash/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
-Loaded Config for Local Selection Path for App ID 252950, Controller 4: /home/ash/.local/share/Steam/steamapps/workshop/content/241100/1587909035/966483288118316973_legacy.bin
->>> Adding process 1080 for game ID 252950
-GameAction [AppID 252950, ActionID 5] : LaunchApp changed task to WaitingGameWindow with ""
-pid 1084 != 1081, skipping destruction (fork without exec?)
-/home/ash/.local/share/Steam/steamapps/common/SteamLinuxRuntime_soldier/pressure-vessel/bin/pressure-vessel-adverb: error while loading shared libraries: libgmodule-2.0.so.0: cannot open shared object file: No such file or directory
-GameAction [AppID 252950, ActionID 5] : LaunchApp changed task to Completed with ""
->>> Adding process 1081 for game ID 252950
->>> Adding process 1082 for game ID 252950
-Game removed: AppID 252950 "", ProcID 1080 
-Uploaded AppInterfaceStats to Steam
-Exiting app 252950
-```
+First of all, thanks for testing it! It's indeed good that we try different machines.
 
-i'm guessing i was supposed to build the soldier runtime myself with the `ld-preload-nixos` branch, but i'm not sure how to do that.
+About the issue, the problem is that the the other libraries in `pressure-vessel/lib`, in particular to your log, libgio-2.0.so.0 -> libgmodule-2.0.so.0, don't have `RUNPATH`. The reason it worked on my machine is because I had some leftovers from a previous attempt that did have `RUNPATH` set. I can think of one fix for this:
 
-edit: also switched to the `client_beta` branch of the soldier runtime in steam and applied your patch to `_v2-entry-point` but it gives the same error.
+- Add `$ORIGIN` to the `RUNPATH`of the libraries bundled with pressure-vessel. @smcv, would there be a problem with that? Just to be clear, this:
+
+    > On a slightly different note, wouldn't you want the libraries for `soldier` to include `RUNPATH ${ORIGIN}`, so that they prefer the co-located curated libraries?
+
+    is not what I'm asking about. Just when bundling the libraries used by `pressure-vessel/bin`, can they be modified to look in their own directory for their dependencies? I noticed that the binaries already have `RUNPATH` point to pressure-vessel's lib directory. I imagine setting the libraries they will look for to also prefer a bundled version shouldn't be an issue, but maybe there's something I'm missing.
+
+Also, an unrelated problem you will face if you try to patchelf the libraries temporarily, is that I used a newer version of glib for my build than is bundled with pressure-vessel. And for this, I don't have a solution yet. I tried getting the old glib pressure-vessel links against, but for some reason it doesn't build. I tried all morning before deciding to give this update. This issue should not be present if pressure-vessel is built in the depot, but I'd like more people to test it before we get to that. I will try replacing the bundled libraries with newer versions for now, just to see if there aren't more problems.
