@@ -1,36 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] awscli: don't pin PyYAML
-Date: Fri, 22 Jan 2021 18:46:05 +0000
-Message-ID: <110525.patch.0f8ab41b390e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: unpin PyYAML
+Date: Fri, 22 Jan 2021 18:46:06 +0000
+Message-ID: <110525.patch.c65a1caf2f2c@nixpkgs.nixlore.dev>
 In-Reply-To: <110525@nixpkgs.nixlore.dev>
 References: <110525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525/commits/0f8ab41b390eab0945d9f96819c0175448f568c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525/commits/c65a1caf2f2c3d7335e3c50094d7719d93082f0b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also remove a substitution that no longer applies.
 ---
- pkgs/tools/admin/awscli/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 5b437e06afc2..a945e3eedd54 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -35,8 +35,12 @@ in with py.pkgs; buildPythonApplication rec {
-     sha256 = "sha256-G8HonN02eFcfMRhj9+cporugVsF7nDeHEopuHnbS1Is=";
-   };
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 3a6b5d353209..84c5038b041b 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -84,11 +84,11 @@ in with py.pkgs; buildPythonApplication rec {
  
-+  # https://github.com/aws/aws-cli/issues/4837
-+  # https://github.com/aws/aws-cli/pull/5887
    postPatch = ''
--    substituteInPlace setup.py --replace "docutils>=0.10,<0.16" "docutils>=0.10"
-+    substituteInPlace setup.py \
-+      --replace "docutils>=0.10,<0.16" "docutils>=0.10" \
-+      --replace "PyYAML>=3.10,<5.4" "PyYAML>=3.10"
-   '';
- 
-   # No tests included
+     substituteInPlace setup.py \
+-      --replace "aiohttp==3.7.1" "aiohttp>=3.6.3" \
+       --replace "attrs==19.3.0" "attrs>=19.3.0" \
+       --replace "bcrypt==3.1.7" "bcrypt>=3.1.7" \
+       --replace "cryptography==3.2" "cryptography" \
+       --replace "pip>=8.0.3,<20.3" "pip" \
++      --replace "pyyaml==5.3.1" "pyyaml>=5.3.1" \
+       --replace "requests==2.25.0" "requests>=2.24.0" \
+       --replace "ruamel.yaml==0.15.100" "ruamel.yaml>=0.15.100"
+     substituteInPlace tests/test_config.py --replace '"/usr"' '"/build/media"'
