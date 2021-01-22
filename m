@@ -1,15 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update most generated packages
-Date: Fri, 22 Jan 2021 11:39:41 +0000
-Message-ID: <109487.c765342240@nixpkgs.nixlore.dev>
-In-Reply-To: <109487@nixpkgs.nixlore.dev>
-References: <109487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-settings.stable: 460.27.04 -> 460.32.03
+Date: Fri, 22 Jan 2021 11:53:34 +0000
+Message-ID: <109395.c765348064@nixpkgs.nixlore.dev>
+In-Reply-To: <109395@nixpkgs.nixlore.dev>
+References: <109395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109487#issuecomment-765342240
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109395#issuecomment-765348064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope I haven't said anything that made you close this :'( anyway I submitted an update https://github.com/NixOS/nixpkgs/pull/110467 is there any specific package you would want me to update ? otherwise I hope you can rebase/reopen this later on.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 109395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- psensor
