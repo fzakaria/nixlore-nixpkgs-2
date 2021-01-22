@@ -1,22 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move "unstable" from version to pname
-Date: Fri, 22 Jan 2021 21:06:57 +0000
-Message-ID: <110442.c765684223@nixpkgs.nixlore.dev>
-In-Reply-To: <110442@nixpkgs.nixlore.dev>
-References: <110442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplz: dropping maintainership
+Date: Fri, 22 Jan 2021 21:09:11 +0000
+Message-ID: <110372.merged.1611349751@nixpkgs.nixlore.dev>
+In-Reply-To: <110372@nixpkgs.nixlore.dev>
+References: <110372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#issuecomment-765684223
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110372
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: There are already 120 packages following this convention.
-
-```
-[davidak@gaming:~/code/nixpkgs]$ egrep -R "pname.+=.+unstable" pkgs/ | wc -l
-120
-```
-
-After this change it's 479 (unstable packages).
+Merged into master as 932d8850c85775e5b2c911d55cddd715aea017c0.
