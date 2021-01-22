@@ -1,15 +1,24 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: 5.10.6 -> 5.10.9
-Date: Fri, 22 Jan 2021 18:08:31 +0000
-Message-ID: <110163.c765593328@nixpkgs.nixlore.dev>
-In-Reply-To: <110163@nixpkgs.nixlore.dev>
-References: <110163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Fri, 22 Jan 2021 18:09:10 +0000
+Message-ID: <110512.rc562815753@nixpkgs.nixlore.dev>
+In-Reply-To: <110512.rc562807904@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev> <110512.rc562807904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110163#issuecomment-765593328
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r562815753
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_merger
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -70,8 +72,8 @@ let
+>          installPhase = if installPhase != null then installPhase else ''
+>            runHook preInstall
+>            mkdir -p $out
+> -          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+> -          runHook postInstall
+> +          find -not \( -path ${everythingFile} -or -path ${interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+
+IIUC yes
