@@ -1,31 +1,29 @@
-From: "arjunv27" <arjunv27@users.noreply.github.com>
+From: "Arjun Velagapudi" <arjunvelagapudi@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ganache-cli: init at v6.12.2
-Date: Fri, 22 Jan 2021 21:58:23 +0000
-Message-ID: <110546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] include ganache-cli in nodePackages
+Date: Fri, 22 Jan 2021 21:58:24 +0000
+Message-ID: <110546.patch.90d3a37c19bc@nixpkgs.nixlore.dev>
+In-Reply-To: <110546@nixpkgs.nixlore.dev>
+References: <110546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110546/commits/90d3a37c19bcf4970ec41a3794f4da534a34a8a2
 X-GitHub-Login: arjunv27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110546
-base-commit: ffdc2886facd7cddb18e53c97df7e08f28d7e3db
+ .../development/node-packages/composition.nix |    4 +-
+ pkgs/development/node-packages/node-env.nix   |    8 +-
+ .../node-packages/node-packages.json          |    1 +
+ .../node-packages/node-packages.nix           | 6615 ++++++++---------
+ 4 files changed, 3229 insertions(+), 3399 deletions(-)
+
+[nixlore: this patch is 598678 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/composition.nix b/pkgs/development/node-packages/composition.nix
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/90d3a37c19bcf4970ec41a3794f4da534a34a8a2.patch
