@@ -1,27 +1,35 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedroid: init at 1.2.1
-Date: Fri, 22 Jan 2021 04:29:12 +0000
-Message-ID: <110433.rc562381103@nixpkgs.nixlore.dev>
-In-Reply-To: <110433.rc562373525@nixpkgs.nixlore.dev>
-References: <110433@nixpkgs.nixlore.dev> <110433.rc562373525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icr: 0.8.0 -> unstable-2020-10-05
+Date: Fri, 22 Jan 2021 04:37:42 +0000
+Message-ID: <110436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110433#discussion_r562381103
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110436
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/freedroid/default.nix b/pkgs/games/freedroid/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    comment     = "A clone of the classic game 'Paradroid' on Commodore 64";
-> +    categories  = "Game;ArcadeGame;";
-> +  }) ];
-> +
-> +  meta = with lib; {
-> +    description = "A clone of the classic game 'Paradroid' on Commodore 64";
-> +    homepage    = "https://github.com/ReinhardPrix/FreedroidClassic";
-> +    license     = licenses.gpl2;
+###### Motivation for this change
 
-Oh, I didn't know that `gpl2` was deprecated. Thanks! As far as I can discern, it's gpl2Only. They aren't very explicit about it, but the COPYING file is GPL2.
+`icr` doesn't compile with a recent crystal without this.
+
+Cc @NixOS/crystal-lang
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110436
+base-commit: bacfa2d9200e08bf8f4b77607e9d90222638cff3
