@@ -1,15 +1,21 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lua: 5.0.1 -> 5.0.2
-Date: Fri, 22 Jan 2021 13:18:24 +0000
-Message-ID: <110414.closed.1611321504@nixpkgs.nixlore.dev>
-In-Reply-To: <110414@nixpkgs.nixlore.dev>
-References: <110414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeciv: 2.6.2.1 -> 2.6.3
+Date: Fri, 22 Jan 2021 13:18:28 +0000
+Message-ID: <110417.c765390194@nixpkgs.nixlore.dev>
+In-Reply-To: <110417@nixpkgs.nixlore.dev>
+References: <110417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110414
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110417#issuecomment-765390194
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 110417` [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- freeciv
+- freeciv_gtk
+- freeciv_qt
