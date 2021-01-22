@@ -1,15 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evolution, epiphany: Webkitgtk bubblewrapper crashes when LD_LIBRARY path points into /run/current-system/** (the case on a pipewire system with jack emulation)
-Date: Fri, 22 Jan 2021 12:03:52 +0000
-Message-ID: <110468.c765352536@nixpkgs.nixlore.dev>
-In-Reply-To: <110468@nixpkgs.nixlore.dev>
-References: <110468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tmb: 0.1.0 -> 0.1.1
+Date: Fri, 22 Jan 2021 12:13:13 +0000
+Message-ID: <110469.merged.1611317593@nixpkgs.nixlore.dev>
+In-Reply-To: <110469@nixpkgs.nixlore.dev>
+References: <110469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110468#issuecomment-765352536
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110469
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Epiphany is also broken.
+Merged into master as 534e9cc6ca9323fb4897ba0bdaf8253a84a38611.
