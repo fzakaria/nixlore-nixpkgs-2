@@ -1,44 +1,17 @@
-From: "Nikita Ursol" <nikita20001116@gmail.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sord: 0.16.4 -> 0.16.8-20210112
-Date: Fri, 22 Jan 2021 20:42:02 +0000
-Message-ID: <110538.patch.fcf0bb34250f@nixpkgs.nixlore.dev>
-In-Reply-To: <110538@nixpkgs.nixlore.dev>
-References: <110538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] plasma5: 5.20 -> 5.21
+Date: Fri, 22 Jan 2021 20:46:22 +0000
+Message-ID: <110536.c765674964@nixpkgs.nixlore.dev>
+In-Reply-To: <110536@nixpkgs.nixlore.dev>
+References: <110536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110538/commits/fcf0bb34250f4c3128444dbe55aff4bb25f0929e
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110536#issuecomment-765674964
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sord/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Plasma 5.21 is not released yet, but it improves wayland support, so i testing it on nixos and upgrading patches, to make it released on NixOS at same time as in other distros :D 
 
-diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
-index befe6a34cd1c..38bfc1d3db2f 100644
---- a/pkgs/development/libraries/sord/default.nix
-+++ b/pkgs/development/libraries/sord/default.nix
-@@ -1,12 +1,16 @@
--{ lib, stdenv, fetchurl, pkg-config, python3, serd, pcre, wafHook }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, python3, serd, pcre, wafHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "sord";
--  version = "0.16.4";
-+  version = "0.16.8-20210112";
- 
--  src = fetchurl {
--    url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
--    sha256 = "1mwh4qvp9q4vgrgg5bz9sgjhxscncrylf2b06h0q55ddwzs9hndi";
-+  # Commit picked in mitigation of #109729
-+  src = fetchFromGitHub {
-+    owner = "drobilla";
-+    repo = pname;
-+    rev = "d2efdb2d026216449599350b55c2c85c0d3efb89";
-+    sha256 = "hHTwK+K6cj9MGO77a1IXiUZtEbXZ08cLGkYZ5eMOIVA=";
-+    fetchSubmodules = true;
-   };
- 
-   nativeBuildInputs = [ pkg-config python3 wafHook ];
+I am not sure if i should split kdeFrameworks upgrade to a different pull request, because plasma 5.20 seems to not support frameworks 5.76
