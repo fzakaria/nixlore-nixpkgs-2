@@ -1,37 +1,21 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Fri, 22 Jan 2021 17:04:41 +0000
-Message-ID: <109393.rc562773588@nixpkgs.nixlore.dev>
-In-Reply-To: <109393.rc562534222@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev> <109393.rc562534222@nixpkgs.nixlore.dev>
+Subject: Re: slimserver fails to communicate with Spotify on Raspberry Pi 4
+Date: Fri, 22 Jan 2021 17:39:46 +0000
+Message-ID: <109270.c765576318@nixpkgs.nixlore.dev>
+In-Reply-To: <109270@nixpkgs.nixlore.dev>
+References: <109270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r562773588
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109270#issuecomment-765576318
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/bee/bee-clef.nix b/pkgs/applications/networking/bee/bee-clef.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  # this intentionally reproduces the same directory structure as it
-> +  # is in the upstream repo, but only copies the files that are
-> +  # needed.
-> +  buildCommand = ''
-> +    mkdir -p $out/lib/systemd/system
-> +    mkdir -p $out/packaging/nix
-> +    sed -e 's|ExecStart=.*||' \
+Thank you very much for your hint on `systemd.services.slimserver.path`!
 
-@attila-lendvai `stdenv.mkDerivation` has a set of phases it will go through when building a package. First of all there's the `unpackPhase`, which extracts `src` into a directory if it's an archive (here it's not). Then comes the `patchPhase`, where all of the `patches` are applied. `configurePhase` comes next, but it's only relevant if you're building an autotools-style package (and you're not). `buildPhase` is after that, but since you're not actually building anything (just installing it into `$out`), this can be skipped as well. `checkPhase` is where any tests would be run on what was just built in `buildPhase`; again, irrelevant here. `installPhase` is where you actually put files into `$out`. `fixupPhase` is where nixpkgs-specific tweaks are applied (like `patchelf` and wrapper scripts). You can learn more about all of this [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh) and in the nixpkgs manual under the section about phases.
+[I tested it here](https://github.com/mfrischknecht/nixos-slimserver-raspi4/blob/9633768f2db9098d22b7219801494c403a442878/services/slimserver/default.nix#L7), and the `spotty` plugin for `slimserver` indeed picks up the correct helper binary if it's provided in this way, making further changes to the `slimserver` derivation unnecessary.
 
-So: in order, unpack -> patch -> configure -> build -> check -> install -> fixup
+Since my nix derivation for `spotty` currently won't work on every platform (see my comment above), I decided to just pull it in through a custom nix file in my own config (at least until #30742 is fixed). If anyone runs into the same issues, they're welcome to just copy the [spotty.nix](https://github.com/mfrischknecht/nixos-slimserver-raspi4/blob/9633768f2db9098d22b7219801494c403a442878/services/slimserver/spotty.nix) and [use-cargo-rust-crypto.patch](https://github.com/mfrischknecht/nixos-slimserver-raspi4/blob/9633768f2db9098d22b7219801494c403a442878/services/slimserver/use-cargo-rust-crypto.patch) files from my configuration.
 
-The suggestion to use patches instead of sed is because the underlying files might change between versions, possibly resulting in your sed invocations no longer doing anything, but you being unaware of this. Say if the `--configdir` option was renamed to `--config-dir`. The sed would simply not find any of these instances, not apply any replacements as a result, but still exit successfully — as nothing about the command actually failed. Patches error out loudly if they no longer apply.
-
-Since patches are static (as you said, they can't refer to `$out`), we need to craft a patch *template* and then substitute in our dynamic values. That's what the `substituteAll` does: it takes a file with a series of placeholders (formatted like `@foo@`, `@bar@`, etc), and fills them in. In the example I gave you, that's what the `inherit` is doing: it's the same as calling `substituteAll { src = ./fix-paths.patch; swaybg = <swaybg from surrounding scope>; }`, which then fills in the `@swaybg@` placeholder with the full path to that package's output.
-
-So: you get a more robust package recipe, while still being able to incorporate dynamic content.
-
-(Note: I have not reviewed whether these are the correct substitutions to make, or whether this package is sane/etc; I just noticed that you were wondering how to do something I had done recently, and thought you'd benefit from seeing it.)
+Since this setup works for my device (the only issue being some long rust compilation times), I'll close this issue. Thanks again for your help, @phile314! :-)
