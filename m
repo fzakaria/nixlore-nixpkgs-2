@@ -1,33 +1,28 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix kak plugins
-Date: Sat, 23 Jan 2021 19:01:03 +0000
-Message-ID: <110618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kak-vertical-selection: add missing `lib` argument
+Date: Sat, 23 Jan 2021 19:01:04 +0000
+Message-ID: <110618.patch.ad2b6d98bfd8@nixpkgs.nixlore.dev>
+In-Reply-To: <110618@nixpkgs.nixlore.dev>
+References: <110618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110618/commits/ad2b6d98bfd85700d3e7f699a8d90fe401826c41
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`lib` argument is missing from the derivations of couple of Kakoune plugins.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110618
-base-commit: 046a9cf4eaa2ae68009adda5c2cef692f8d2e0e7
+ .../editors/kakoune/plugins/kak-vertical-selection.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/kak-vertical-selection.nix b/pkgs/applications/editors/kakoune/plugins/kak-vertical-selection.nix
+index ccc80ac8d81d..2ef9d44854fb 100644
+--- a/pkgs/applications/editors/kakoune/plugins/kak-vertical-selection.nix
++++ b/pkgs/applications/editors/kakoune/plugins/kak-vertical-selection.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, lib }:
+ stdenv.mkDerivation {
+   name = "kak-vertical-selection";
+   version = "2019-04-11";
