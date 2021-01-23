@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shattered-pixel-dungeon: 0.8.2d -> 0.9.0b
-Date: Wed, 20 Jan 2021 15:00:52 +0000
-Message-ID: <99885.merged.1611154852@nixpkgs.nixlore.dev>
-In-Reply-To: <99885@nixpkgs.nixlore.dev>
-References: <99885@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: libcgroup-0.41: 1 advisory [8.1]
+Date: Sat, 23 Jan 2021 01:36:16 +0000
+Message-ID: <99797.c765812127@nixpkgs.nixlore.dev>
+In-Reply-To: <99797@nixpkgs.nixlore.dev>
+References: <99797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99885
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99797#issuecomment-765812127
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0cf05c4b94457d393ae6bac27a4aa6109367f8d.
+This one has been patched in 9843fdc532a75f34274fb781d69a2daa97a6a0d2.
+
+It could however benefit from an upgrade to the latest version but the security issue is resolved :) .
