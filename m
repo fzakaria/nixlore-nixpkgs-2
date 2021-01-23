@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lammps: stable_22Aug2018 -> stable_29Oct2020
-Date: Sat, 23 Jan 2021 16:07:03 +0000
-Message-ID: <110590.c766110706@nixpkgs.nixlore.dev>
-In-Reply-To: <110590@nixpkgs.nixlore.dev>
-References: <110590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioasuswrt: init at 1.3.2
+Date: Sat, 23 Jan 2021 16:09:20 +0000
+Message-ID: <110587.c766111022@nixpkgs.nixlore.dev>
+In-Reply-To: <110587@nixpkgs.nixlore.dev>
+References: <110587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110590#issuecomment-766110706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110587#issuecomment-766111022
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110590` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  4 packages marked as broken and skipped:
+Result of `nixpkgs-review pr 110587` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- python37Packages.dftfit
-- python37Packages.lammps-cython
-- python38Packages.dftfit
-- python38Packages.lammps-cython
+  1 package failed to build and are new build failure:
+
+- python39Packages.aioasuswrt: log was empty
+
+2 packages built:
+
+- python37Packages.aioasuswrt
+- python38Packages.aioasuswrt
