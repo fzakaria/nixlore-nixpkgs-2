@@ -1,15 +1,15 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvm_{5,6,8..11}: fix missing lib from stdenv.lib -> lib
-Date: Sat, 23 Jan 2021 23:41:25 +0000
-Message-ID: <110643.c766211151@nixpkgs.nixlore.dev>
-In-Reply-To: <110643@nixpkgs.nixlore.dev>
-References: <110643@nixpkgs.nixlore.dev>
+Subject: Re: AppImage xdg integration, fonts and cursor
+Date: Sat, 23 Jan 2021 23:42:37 +0000
+Message-ID: <110636.c766214908@nixpkgs.nixlore.dev>
+In-Reply-To: <110636@nixpkgs.nixlore.dev>
+References: <110636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110643#issuecomment-766211151
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110636#issuecomment-766214908
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 this is the PR against  `master`, I'll apply your suggestions here (from #110631).
+CC: @tilpner @bignaux @dtzWill (seems to be the people that did the most significant work here, sorry if you don't have enough context).
