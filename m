@@ -1,32 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gst-plugins-good: fix build with Qt
-Date: Sat, 23 Jan 2021 13:37:48 +0000
-Message-ID: <110595.patch.bc1f67fefcbf@nixpkgs.nixlore.dev>
-In-Reply-To: <110595@nixpkgs.nixlore.dev>
-References: <110595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-gmmlib: 20.3.3 -> 20.4.1
+Date: Sat, 23 Jan 2021 13:37:49 +0000
+Message-ID: <110596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595/commits/bc1f67fefcbfd2632268be162a7162344248a93d
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110596
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/good/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+And add myself as maintainer because we need a new one since 76bab4e9a7d
+(and I already maintain intel-media-driver which depends on gmmlib).
 
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index cdf1660d4fa3..3ab25863a808 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -156,6 +156,9 @@ stdenv.mkDerivation rec {
-   # fails 1 tests with "Unexpected critical/warning: g_object_set_is_valid_property: object class 'GstRtpStorage' has no property named ''"
-   doCheck = false;
- 
-+  # must be explicitely set since 5590e365
-+  dontWrapQtApps = true;
-+
-   meta = with lib; {
-     description = "GStreamer Good Plugins";
-     homepage = "https://gstreamer.freedesktop.org";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110596
+base-commit: 2176c7e1c2849f8862e3bac974d7e8a6a5d429a4
