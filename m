@@ -1,27 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycfdns: init at 1.2.1
-Date: Sat, 23 Jan 2021 22:22:37 +0000
-Message-ID: <110592.rc563206634@nixpkgs.nixlore.dev>
-In-Reply-To: <110592.rc563165220@nixpkgs.nixlore.dev>
-References: <110592@nixpkgs.nixlore.dev> <110592.rc563165220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 7.4.1 -> 7.5.0
+Date: Sat, 23 Jan 2021 22:22:49 +0000
+Message-ID: <110561.c766188994@nixpkgs.nixlore.dev>
+In-Reply-To: <110561@nixpkgs.nixlore.dev>
+References: <110561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110592#discussion_r563206634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110561#issuecomment-766188994
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycfdns/default.nix b/pkgs/development/python-modules/pycfdns/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, fetchFromGitHub
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pycfdns";
-> +  version = "1.2.1";
-> +
-> +  src = fetchFromGitHub {
+> Does not look like it but I am not 100% sure.
 
-I prefer to use the upstream location of the source when ever possible.
+After going through a couple of derivations that use `makeDesktopItem` I don't think it isn't necessary. [Example](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/munt/default.nix#L4)
+
+Edit: Error is gone
+```
+1 package built:
+gitkraken
+```
