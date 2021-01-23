@@ -1,23 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] plasma5: 5.20 -> 5.21
-Date: Sat, 23 Jan 2021 12:18:49 +0000
-Message-ID: <110536.rc563146163@nixpkgs.nixlore.dev>
-In-Reply-To: <110536.rc563145847@nixpkgs.nixlore.dev>
-References: <110536@nixpkgs.nixlore.dev> <110536.rc563145847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages: regenerate with node2nix 1.9.0
+Date: Sat, 23 Jan 2021 12:19:03 +0000
+Message-ID: <110545.c765939445@nixpkgs.nixlore.dev>
+In-Reply-To: <110545@nixpkgs.nixlore.dev>
+References: <110545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110536#discussion_r563146163
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110545#issuecomment-765939445
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/ksysguard.nix b/pkgs/desktops/plasma-5/ksysguard.nix
-> @@ -12,6 +13,6 @@ mkDerivation {
->    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
->    buildInputs = [
->      kconfig kcoreaddons kitemviews knewstuff kiconthemes libksysguard
-> -    kdelibs4support ki18n libcap libpcap lm_sensors
-> +    kdelibs4support ki18n libcap libpcap lm_sensors kdeFrameworks.networkmanager-qt libnl
-
-Yes, you MUST NOT pass in kdeFrameworks. Please refer to the Nixpkgs Manual for explanation.
+@svanderburg please fix the eval error.
