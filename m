@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.9.4 -> 0.10.0
-Date: Sat, 23 Jan 2021 16:56:24 +0000
-Message-ID: <109532.merged.1611420984@nixpkgs.nixlore.dev>
-In-Reply-To: <109532@nixpkgs.nixlore.dev>
-References: <109532@nixpkgs.nixlore.dev>
+Subject: Re: `nix run ...` error: unfree license, but no option to allow unfree
+Date: Sat, 23 Jan 2021 17:32:00 +0000
+Message-ID: <109421.c766146003@nixpkgs.nixlore.dev>
+In-Reply-To: <109421@nixpkgs.nixlore.dev>
+References: <109421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109532
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109421#issuecomment-766146003
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f337655757d998f87411b7abbdf9af65dac5e74.
+On Nix 2.4, you will need to pass `--impure` to allow Nix to read config / environment variables.
