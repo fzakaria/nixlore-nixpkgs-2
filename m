@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: enable security hardening flags
-Date: Sat, 23 Jan 2021 07:09:59 +0000
-Message-ID: <104091.c765880919@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 07:50:31 +0000
+Message-ID: <104091.c765884693@nixpkgs.nixlore.dev>
 In-Reply-To: <104091@nixpkgs.nixlore.dev>
 References: <104091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104091#issuecomment-765880919
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104091#issuecomment-765884693
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this. Go and Rust should be unaffected by this because they use cc only for linking, right? Another big elephant in the room: Does jdk still work?
+Rust and JDK work. Go seems to work, but PIE had to be disabled for `gitea`, so it needs more investigation. I have been running my system with this for more than a month without issue. Nearly all nixosTests pass with it; `nixosTests.charliecloud` seems to be the only one broken that is not broken on staging. In addition to PIE I added support for control flow integrity protection, stack clash protection, and C++ standard library hardening, but have not updated the commit message yet.
+
+There is still an issue with Clang warning about `-pie` when it is not needed, and I don't have hardware to test AArch64 or Intel Control-flow Enforcement Technology.
+
+There are also potential vulnerabilities in `nixUnstable` and `doxygen` that the C++ standard library hardening revealed, but I have not had time to investigate.
+
+I strongly assume there still are packages broken by this, but I don't know the best way to build all packages.
