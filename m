@@ -1,28 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptopp: 8.2.0 -> 8.4.0
-Date: Sat, 23 Jan 2021 14:27:13 +0000
-Message-ID: <110555.c766087717@nixpkgs.nixlore.dev>
-In-Reply-To: <110555@nixpkgs.nixlore.dev>
-References: <110555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages: regenerate with node2nix 1.9.0
+Date: Sat, 23 Jan 2021 14:28:12 +0000
+Message-ID: <110545.c766087894@nixpkgs.nixlore.dev>
+In-Reply-To: <110545@nixpkgs.nixlore.dev>
+References: <110545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110555#issuecomment-766087717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110545#issuecomment-766087894
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+@pacien Thanks, this seemed to do the trick. Just made a commit.
 
-Result of `nixpkgs-review pr 110555` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages marked as broken and skipped:
-
-- amule
-- amuleDaemon
-- amuleGui
-
-1 package built:
-
-- cryptopp
+I also modified these last two lines and the `node2nix` invocation: the `--no-copy-node-env` will always force the generator not to overwrite the existing `node-env.nix` file that the expression is referring to.
