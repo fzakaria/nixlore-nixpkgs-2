@@ -1,23 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: Clean up
-Date: Sat, 23 Jan 2021 14:38:01 +0000
-Message-ID: <110599.rc563160002@nixpkgs.nixlore.dev>
-In-Reply-To: <110599.patch.04fce1988815@nixpkgs.nixlore.dev>
-References: <110599@nixpkgs.nixlore.dev> <110599.patch.04fce1988815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: build with VoIP support
+Date: Sat, 23 Jan 2021 14:40:12 +0000
+Message-ID: <110595.rc563160221@nixpkgs.nixlore.dev>
+In-Reply-To: <110595.rc563155096@nixpkgs.nixlore.dev>
+References: <110595@nixpkgs.nixlore.dev> <110595.rc563155096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110599#discussion_r563160002
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595#discussion_r563160221
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -48,13 +48,11 @@
->  
->  assert cupsSupport -> cups != null;
+> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+> @@ -23,8 +23,22 @@
+>  , olm
+>  , pkg-config
+>  , nlohmann_json
+> +, voipSupport ? true
+> +  , gst_all_1
+> +  , libnice
 
-```suggestion
-```
-
-also the cups ? null can be removed.
+This is on purpose: it's to distinguish the optional packages, see this expression also [mpv-unwrapped](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/mpv/default.nix#L7).
