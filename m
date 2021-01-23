@@ -1,42 +1,33 @@
-From: "rkoe" <rkoe@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parallel: please remove or fix
-Date: Sat, 23 Jan 2021 19:42:40 +0000
-Message-ID: <110584.c766168056@nixpkgs.nixlore.dev>
-In-Reply-To: <110584@nixpkgs.nixlore.dev>
-References: <110584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 6.9.11-29 -> 6.9.11-57
+Date: Sat, 23 Jan 2021 19:48:10 +0000
+Message-ID: <110621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110584#issuecomment-766168056
-X-GitHub-Login: rkoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110621
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### Citation Nag
-> 
-> There is some precedence in packages like Minecraft where the EULA agreement is a specific option that the Nix user must switch from the default to true. Something like that for the "--will-cite" wrapper is the equivalent.
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/issues/109184 and https://github.com/NixOS/nixpkgs/issues/100302.
+According to https://nvd.nist.gov/vuln/detail/CVE-2020-29599, this fixes at least CVE-2020-29599.
 
-No, this is different. GNU parallel wants to use GPLv3 -- and GPLv3 does not allow further requirements or an additional EULA. And it's also not allowed to require the user to confirm additional, GPLv3-violating conditions.
+###### Things done
 
-If GNU parallel would use a different licence, which allows such additional requirements, then this bugreport would not exist.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> ## GPLv3, required/optional
-> 
-> From https://www.gnu.org/software/parallel/parallel_design.html
-> 
-> ```
-> As the request for citation is not a legal requirement this is acceptable under GPLv3 and cleared with Richard M. Stallman himself. Thus it does not fall under this: https://www.gnu.org/licenses/gpl-faq.en.html#RequireCitation
-> ```
-So, I can add any additional requirements to GPL-programs, as long as I say "oh, by the way it's not a legal requirement -- but of course, it's required"?
-Sorry, but if it's not a requirement, it should not try to tell the user that it's a requirement.
-
-> ## Buggy and replacements
-> 
-> GNU Parallel is far better and has more features than any alternative I've come across
-
-Yes, it has more features. But this also makes it very complex -- and it doesn't even get quoting right (!).
-
-> ## Conclusion
-> I've worked with the package as well as with upstream, would be willing to help coordinate/implement a solution.
-
-Glad to hear. I would be happy with every solution, which does not try to fool the user.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110621
+base-commit: 5fed56d1b04237f78f72399b1ad7c65ce295039e
