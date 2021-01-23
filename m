@@ -1,31 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pytest_xdist: 2.1.0 -> 2.2.0
-Date: Sat, 23 Jan 2021 15:06:54 +0000
-Message-ID: <110601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages:pytest-forked: run tests
+Date: Sat, 23 Jan 2021 15:06:55 +0000
+Message-ID: <110601.patch.7267c7bade71@nixpkgs.nixlore.dev>
+In-Reply-To: <110601@nixpkgs.nixlore.dev>
+References: <110601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110601/commits/7267c7bade711df09556a000dee06c69db1ee953
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also update inputs to match setup.py and add dotlambda to maintainers.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110601
-base-commit: 283ac312c6a779c7e791879cd0ff3b96ddf6163a
+ .../python-modules/pytest-forked/default.nix        | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
+index 89200f519e76..855e1fb470c2 100644
+--- a/pkgs/development/python-modules/pytest-forked/default.nix
++++ b/pkgs/development/python-modules/pytest-forked/default.nix
+@@ -2,7 +2,9 @@
+ , buildPythonPackage
+ , fetchPypi
+ , setuptools_scm
++, py
+ , pytest
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,19 +16,16 @@ buildPythonPackage rec {
+     sha256 = "6aa9ac7e00ad1a539c41bec6d21011332de671e938c7637378ec9710204e37ca";
+   };
+ 
+-  buildInputs = [ pytest setuptools_scm ];
++  nativeBuildInputs = [ setuptools_scm ];
+ 
+-  # Do not function
+-  doCheck = false;
++  propagatedBuildInputs = [ py pytest ];
+ 
+-  checkPhase = ''
+-    py.test testing
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = {
+     description = "Run tests in isolated forked subprocesses";
+     homepage = "https://github.com/pytest-dev/pytest-forked";
+     license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-
+ }
