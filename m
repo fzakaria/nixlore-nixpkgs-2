@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
-Date: Sat, 23 Jan 2021 17:51:13 +0000
-Message-ID: <109761.rc563179825@nixpkgs.nixlore.dev>
-In-Reply-To: <109761.patch.0c52d114d9e9@nixpkgs.nixlore.dev>
-References: <109761@nixpkgs.nixlore.dev> <109761.patch.0c52d114d9e9@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 17:53:40 +0000
+Message-ID: <109761.rc563180041@nixpkgs.nixlore.dev>
+In-Reply-To: <109761.rc563179825@nixpkgs.nixlore.dev>
+References: <109761@nixpkgs.nixlore.dev> <109761.rc563179825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563179825
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563180041
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          extraSettingsPaths = [ config.environment.etc."nomad.custom.json".source ];
 
-```suggestion
-          extraSettingsPaths = [ "/etc/nomad.custom.json" ];
-```
-
-Otherwise it's the store path, making the `environment.etc` part above unnecessary.
-
-The alternative is to inline it, but it's a good idea to test with a non-store path.
+Alrighty.
