@@ -1,12 +1,12 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
-Date: Sat, 23 Jan 2021 17:16:14 +0000
-Message-ID: <109761.rc563176184@nixpkgs.nixlore.dev>
-In-Reply-To: <109761.rc560340349@nixpkgs.nixlore.dev>
-References: <109761@nixpkgs.nixlore.dev> <109761.rc560340349@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 17:18:10 +0000
+Message-ID: <109761.rc563176429@nixpkgs.nixlore.dev>
+In-Reply-To: <109761.rc559807108@nixpkgs.nixlore.dev>
+References: <109761@nixpkgs.nixlore.dev> <109761.rc559807108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563176184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563176429
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
 > @@ -49,6 +49,18 @@ in
-> [...]
+>          '';
 >        };
 >  
 > +      settingsFiles = mkOption {
-> +        type = types.listOf (types.oneOf [ types.path types.str ]);
-> +        default = [];
-> +        description = ''
-> +          Additional settings files used to configure nomad. These files
-> +          will be watched for changes.
 
-Got it. I found this out the hard way by adding a test that never worked, but the good news is that this module now has a test!
-
-I'll fix up the documentation here.
+I think this is addressed by the fact that you can specify a directory in `extraSettingsPaths`.
