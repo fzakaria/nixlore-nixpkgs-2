@@ -1,15 +1,15 @@
-From: "pjjw" <pjjw@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
-Date: Thu, 21 Jan 2021 09:09:49 +0000
-Message-ID: <98915.c764491767@nixpkgs.nixlore.dev>
-In-Reply-To: <98915@nixpkgs.nixlore.dev>
-References: <98915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-provider-libvirt: base volume snapshot or copy
+Date: Sat, 23 Jan 2021 16:19:05 +0000
+Message-ID: <98992.merged.1611418745@nixpkgs.nixlore.dev>
+In-Reply-To: <98992@nixpkgs.nixlore.dev>
+References: <98992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#issuecomment-764491767
-X-GitHub-Login: pjjw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98992
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey just FYI i think this PR broke python extensions under musl libc, have a PR out to fix at #110293. looks like you all are talking about backporting this and it'd be a bummer to backport that breakage too.
+Merged into master as ec334a1b01c491faa3463c96717b71921dddef2c.
