@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sip_5: init at 5.5.0
-Date: Sat, 23 Jan 2021 22:11:40 +0000
-Message-ID: <108041.c766187678@nixpkgs.nixlore.dev>
-In-Reply-To: <108041@nixpkgs.nixlore.dev>
-References: <108041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] detect-secrets: 0.12.4 -> 0.14.3
+Date: Sat, 23 Jan 2021 22:44:21 +0000
+Message-ID: <107820.rc563208441@nixpkgs.nixlore.dev>
+In-Reply-To: <107820.patch.b5ce0eaa831f@nixpkgs.nixlore.dev>
+References: <107820@nixpkgs.nixlore.dev> <107820.patch.b5ce0eaa831f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108041#issuecomment-766187678
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107820#discussion_r563208441
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is fine but I would prefer if @jonringer could take another look at this.
+> diff --git a/pkgs/development/tools/detect-secrets/default.nix b/pkgs/development/tools/detect-secrets/default.nix
+> @@ -1,29 +1,52 @@
+> [...]
+> +, unidiff
+> +}:
+>  
+>  buildPythonApplication rec {
+>    pname = "detect-secrets";
+> -  version = "0.12.4";
+> +  version = "0.14.3";
+> +  disable = isPy27;
+
+```suggestion
+  disabled = isPy27;
+```
