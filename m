@@ -1,82 +1,42 @@
-From: "nyanotech" <nyanotechnology@gmail.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proxmark3-rrg: Initial commit
-Date: Sat, 23 Jan 2021 10:05:19 +0000
-Message-ID: <110575.patch.d935afe65583@nixpkgs.nixlore.dev>
-In-Reply-To: <110575@nixpkgs.nixlore.dev>
-References: <110575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{gradient_sdk,paperspace}: removed
+Date: Sat, 23 Jan 2021 10:11:14 +0000
+Message-ID: <110576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110575/commits/d935afe655831c56321d48a22b037ecaabaf5d06
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110576
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rfidresearchgroup fork is a significant fork from the upstream, and
-the build steps are more than a bit different, which is why I did this
-in a new file.
+###### Motivation for this change
 
-Also, add myself to the maintainers list
+The `python3Packages.gradient_sdk` package [is broken](https://hydra.nixos.org/build/134967105). The main motivation is to fix the build. However, this package is no longer maintained at PyPI (the project has been renamed and moved to a different repository).
+
+This change also removes `python3Packages.paperspace` (which depends on `gradient_sdk`). This package has also been renamed in PyPI and moved to a different repository.
+
+This pull request is an alternative to #110565
+
+###### Things done
+
+`nix-review wip` output:
+```
+6 packages removed:
+python3.7-gradient_sdk (†0.0.4) python3.7-paperspace (†0.2.0) python3.8-gradient_sdk (†0.0.4) python3.8-paperspace (†0.2.0) python3.9-gradient_sdk (†0.0.4) python3.9-paperspace (†0.2.0)
+```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../security/proxmark3/proxmark3-rrg.nix      | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/security/proxmark3/proxmark3-rrg.nix
-
-diff --git a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
-new file mode 100644
-index 000000000000..bf1bcd67d11d
---- /dev/null
-+++ b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, mkDerivation, fetchFromGitHub, pkg-config, gcc-arm-embedded, bluez5
-+, readline
-+
-+, hardwarePlatform ? "PM3RDV4"
-+
-+, hardwarePlatformExtras ? "" }:
-+
-+mkDerivation rec {
-+  pname = "proxmark3-rrg";
-+  version = "4.9237";
-+
-+  src = fetchFromGitHub {
-+    owner = "RfidResearchGroup";
-+    repo = "proxmark3";
-+    rev = "v${version}";
-+    sha256 = "13xrhvrsm73rfgqpgca6a37c3jixdkxvfggmacnnx5fdfb393bfx";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config gcc-arm-embedded ];
-+  buildInputs = [ bluez5 readline ];
-+
-+  makeFlags = [
-+    "PLATFORM=${hardwarePlatform}"
-+    "PLATFORM_EXTRAS=${hardwarePlatformExtras}"
-+  ];
-+
-+  installPhase = ''
-+    install -Dt $out/bin client/proxmark3
-+    install -Dt $out/firmware bootrom/obj/bootrom.elf armsrc/obj/fullimage.elf
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Client for proxmark3, powerful general purpose RFID tool";
-+    homepage = "https://rfidresearchgroup.com/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ nyanotech ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd86fed4cb29..a1d12f6f810b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7120,6 +7120,8 @@ in
-   inherit (callPackages ../tools/security/proxmark3 { gcc-arm-embedded = gcc-arm-embedded-8; })
-     proxmark3 proxmark3-unstable;
- 
-+  proxmark3-rrg = libsForQt5.callPackage ../tools/security/proxmark3/proxmark3-rrg.nix { };
-+
-   proxychains = callPackage ../tools/networking/proxychains { };
- 
-   proxify = callPackage ../tools/networking/proxify { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/110576
+base-commit: f6a583eeece936a1d917de67194fec4b6c74cf1f
