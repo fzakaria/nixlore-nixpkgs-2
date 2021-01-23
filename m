@@ -1,25 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sord: 0.16.4 -> unstable-2021-01-12
-Date: Sat, 23 Jan 2021 21:48:28 +0000
-Message-ID: <110612.rc563203596@nixpkgs.nixlore.dev>
-In-Reply-To: <110612.rc563197192@nixpkgs.nixlore.dev>
-References: <110612@nixpkgs.nixlore.dev> <110612.rc563197192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 6.12.3 -> 7.0.211
+Date: Sat, 23 Jan 2021 21:53:08 +0000
+Message-ID: <110632.rc563203992@nixpkgs.nixlore.dev>
+In-Reply-To: <110632.rc563202868@nixpkgs.nixlore.dev>
+References: <110632@nixpkgs.nixlore.dev> <110632.rc563202868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110612#discussion_r563203596
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110632#discussion_r563203992
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
-> @@ -1,12 +1,16 @@
-> -{ lib, stdenv, fetchurl, pkg-config, python3, serd, pcre, wafHook }:
-> +{ lib, stdenv, fetchFromGitHub, pkg-config, python3, serd, pcre, wafHook }:
+> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
+> @@ -49,6 +49,9 @@ in
+>        cp -r bin lib share $out/NX/
 >  
->  stdenv.mkDerivation rec {
->    pname = "sord";
-> -  version = "0.16.4";
-> +  version = "0.16.8-20210112";
+>        ln -s $out/NX/bin $out/bin
+> +      cp ${lib.getLib systemd}/lib/libudev.so $out/NX/lib/libudev.so.0
+> +      cp ${lib.getLib boost}/lib/libboost_system.so $out/NX/lib/libboost_system.so.1.53.0
+> +      cp ${lib.getLib boost}/lib/libboost_thread.so $out/NX/lib/libboost_thread.so.1.53.0
 
-I am pretty sure it is in the contributing guide somewhere.
+Yeah looks like while it makes it build it doesn't actually make `nxusbd-legacy` work.
+
+```
+❯ result/bin/nxusbd-legacy                                                                                                                                                                       ~/Documents/nixpkgs
+result/bin/nxusbd-legacy: /nix/store/i1ip8ywhr89ni1xidv4w1d3s9s0npgyd-nomachine-client-7.0.211/NX/lib/libstdc++.so.6: version `GLIBCXX_3.4.26' not found (required by /nix/store/i1ip8ywhr89ni1xidv4w1d3s9s0npgyd-nomachine-client-7.0.211/NX/lib/libboost_thread.so.1.53.0)
+result/bin/nxusbd-legacy: /nix/store/i1ip8ywhr89ni1xidv4w1d3s9s0npgyd-nomachine-client-7.0.211/NX/lib/libstdc++.so.6: version `CXXABI_1.3.9' not found (required by /nix/store/i1ip8ywhr89ni1xidv4w1d3s9s0npgyd-nomachine-client-7.0.211/NX/lib/libboost_thread.so.1.53.0)
+result/bin/nxusbd-legacy: /nix/store/i1ip8ywhr89ni1xidv4w1d3s9s0npgyd-nomachine-client-7.0.211/NX/lib/libstdc++.so.6: version `GLIBCXX_3.4.21' not found (required by /nix/store/i1ip8ywhr89ni1xidv4w1d3s9s0npgyd-nomachine-client-7.0.211/NX/lib/libboost_thread.so.1.53.0)
+```
