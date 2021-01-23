@@ -1,33 +1,35 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers/teams: add beam team
-Date: Sat, 23 Jan 2021 20:27:18 +0000
-Message-ID: <110623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add DianaOlympos
+Date: Sat, 23 Jan 2021 20:27:19 +0000
+Message-ID: <110623.patch.2222cdb6c8e7@nixpkgs.nixlore.dev>
+In-Reply-To: <110623@nixpkgs.nixlore.dev>
+References: <110623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623/commits/2222cdb6c8e76a88eb953ccb3c9d12ad673eb30c
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a beam team to better coordinate maintenance of BEAM-related packages and modules.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110623
-base-commit: 279e66e1067067416eb3e65602ed83efb55966bb
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b8f7b7d38f10..719043fc0c02 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2279,6 +2279,12 @@
+     githubId = 265220;
+     name = "David Leung";
+   };
++  DianaOlympos = {
++    email = "DianaOlympos@noreply.github.com";
++    github = "DianaOlympos";
++    githubId = 15774340;
++    name = "Thomas Depierre";
++  };
+   dipinhora = {
+     email = "dipinhora+github@gmail.com";
+     github = "dipinhora";
