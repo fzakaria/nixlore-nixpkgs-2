@@ -1,15 +1,17 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parallel: please remove or fix
-Date: Sat, 23 Jan 2021 12:51:45 +0000
-Message-ID: <110584.c765983101@nixpkgs.nixlore.dev>
-In-Reply-To: <110584@nixpkgs.nixlore.dev>
-References: <110584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: mark audio backend libs as optional, add missing plugin libs
+Date: Sat, 23 Jan 2021 12:52:35 +0000
+Message-ID: <110582.c765984216@nixpkgs.nixlore.dev>
+In-Reply-To: <110582@nixpkgs.nixlore.dev>
+References: <110582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110584#issuecomment-765983101
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110582#issuecomment-765984216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gnu parallel is licensed under [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.html). Could you please specify where exactly they are in violation of their license?
+> Adding such an option might be useful to avoid having to include PulseAudio and JACK on a system where reaper exclusively manages the audio device through ALSA.
+
+This would mean we would only need an option like disablePulseAudio. I want to avoid adding options for things no one uses or tests.
