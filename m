@@ -1,17 +1,44 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sat, 23 Jan 2021 18:30:25 +0000
-Message-ID: <110615.r574866463@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 18:31:17 +0000
+Message-ID: <110615.rc563184043@nixpkgs.nixlore.dev>
+In-Reply-To: <110615.rc563183657@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev> <110615.rc563183657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#pullrequestreview-574866463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r563184043
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's still missing the `*-monitor` files, though overriding specific array values are a problem, though it can be mitigated by overrides if it is based on the order of the elements in the array.
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -17,6 +17,26 @@ let
+> [...]
+> +  # Helpers for generating the pipewire JSON config file
+> +  mkSPAValueString = v:
+> +    if      builtins.isList       v then "[${lib.concatMapStringsSep " " mkSPAValueString v}]"
+> +    else if lib.types.attrs.check v then
+> +      "{${lib.concatStringsSep " " (mkSPAKeyValue { _SPA_DUP = v._type or "" == "_SPA_DUP"; } v)}}"
+> +    else lib.generators.mkValueStringDefault {} v;
+> +
+> +  mkSPAKeyValue = { _SPA_DUP ? false }: attrs: map (def: def.content) (lib.sortProperties
 
-Not quite sure about if the attribute sets are valid for the configuration, I only used a literal translation `"bluez5.msbc-support"`.
+The simplified version that just gets rid of the `_SPA_DUP`
+
+```nix
+  mkSPAValueString = v:
+    if builtins.isList v then "[${lib.concatMapStringsSep " " mkSPAValueString v}]"
+    else if lib.types.attrs.check v then
+      "{${lib.concatStringsSep " " (mkSPAKeyValue v)}}"
+    else lib.generators.mkValueStringDefault { } v;
+
+  mkSPAKeyValue = attrs: map (def: def.content) (
+    lib.sortProperties
+      (
+        lib.mapAttrsToList
+          (k: v: lib.mkOrder (v._priority or 1000) "${lib.escape [ "=" ] k} = ${mkSPAValueString (v._content or v)}")
+          attrs
+      )
+  );
+```
