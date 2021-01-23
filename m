@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add package wmderland
-Date: Thu, 21 Jan 2021 15:19:48 +0000
-Message-ID: <101852.r573434046@nixpkgs.nixlore.dev>
-In-Reply-To: <101852@nixpkgs.nixlore.dev>
-References: <101852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tilp2: init at 1.18
+Date: Sat, 23 Jan 2021 13:42:25 +0000
+Message-ID: <101796.c766071089@nixpkgs.nixlore.dev>
+In-Reply-To: <101796@nixpkgs.nixlore.dev>
+References: <101796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101852#pullrequestreview-573434046
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796#issuecomment-766071089
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Sorry, you slipped through my to-do list. Sadly on the meantime we got a contributing guide change you need to address.
+@luc65r please resolve the merge conflict.
