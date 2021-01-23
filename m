@@ -1,15 +1,15 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scenebuilder: init at 15.0.1 + scenic-view: init at 11.0.2
-Date: Sat, 23 Jan 2021 22:36:13 +0000
-Message-ID: <110398.c766192916@nixpkgs.nixlore.dev>
-In-Reply-To: <110398@nixpkgs.nixlore.dev>
-References: <110398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-big-picture: 1.0.0 -> 1.1.1
+Date: Sat, 23 Jan 2021 22:54:00 +0000
+Message-ID: <110201.c766195007@nixpkgs.nixlore.dev>
+In-Reply-To: <110201@nixpkgs.nixlore.dev>
+References: <110201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398#issuecomment-766192916
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110201#issuecomment-766195007
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplified installPhase to use makeWrapper.
+You are not in a python package and cannot directly use python packages in inputs. You need to use ``with python3Packages; [ cram ]`` instead.
