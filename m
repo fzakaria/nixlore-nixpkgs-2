@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Agda don't install Everything module
-Date: Sat, 23 Jan 2021 12:29:38 +0000
-Message-ID: <110512.rc563147250@nixpkgs.nixlore.dev>
-In-Reply-To: <110512.patch.688ebdc77dcc@nixpkgs.nixlore.dev>
-References: <110512@nixpkgs.nixlore.dev> <110512.patch.688ebdc77dcc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages: regenerate with node2nix 1.9.0
+Date: Sat, 23 Jan 2021 12:39:23 +0000
+Message-ID: <110545.c765966249@nixpkgs.nixlore.dev>
+In-Reply-To: <110545@nixpkgs.nixlore.dev>
+References: <110545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r563147250
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110545#issuecomment-765966249
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-> @@ -14,6 +14,9 @@ mkDerivation rec {
->    nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
->    preConfigure = ''
->      runhaskell GenerateEverything.hs
-> +    # We will only build/consider Everything.agda, in particular we don't want Everything*.agda
-> +    # do be copied to the store.
-> +    rm EverythingSafe.agda  EverythingSafeGuardedness.agda  EverythingSafeSizedTypes.agda
+@SuperSandro2000 This evaluation failure is caused by the `ldgallery/viewer` package, which I don't know yet how to regenerate properly (see the list above).
 
-```suggestion
-    rm EverythingSafe.agda EverythingSafeGuardedness.agda EverythingSafeSizedTypes.agda
-```
+@pacien @zowoq Could you help me fixing this package? Or alternatively, tell me how you invoke the generation script?
