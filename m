@@ -1,27 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioasuswrt: init at 1.3.2
-Date: Sat, 23 Jan 2021 14:24:59 +0000
-Message-ID: <110587.rc563158564@nixpkgs.nixlore.dev>
-In-Reply-To: <110587.patch.da5308523e81@nixpkgs.nixlore.dev>
-References: <110587@nixpkgs.nixlore.dev> <110587.patch.da5308523e81@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: Clean up
+Date: Sat, 23 Jan 2021 14:29:58 +0000
+Message-ID: <110599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110587#discussion_r563158564
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110599
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioasuswrt/default.nix b/pkgs/development/python-modules/aioasuswrt/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  # disabledTestFiles = [ "test_regex.py" ]; and variations don't work
-> +  pytestFlagsArray = [ "--ignore tests/test_regex.py" ];
-> +  pythonImportsCheck = [ "aioasuswrt" ];
-> +
-> +  meta = with lib; {
-> +    description = "Python module for Asuswrt";
-> +    homepage = "https://github.com/kennedyshead/aioasuswrt";
-> +    license = with licenses; [ gpl2Only ];
+###### Motivation for this change
 
-That seems incorrect: https://github.com/kennedyshead/aioasuswrt/blob/master/LICENSE.md
+- Reorder the expression according to https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-ordering.md
+- Do not use `with lib;` at top-level.
+- Use lib.optionals instead of lib.optional for cleaner style.
+- Replace docbook_xsl alias with docbook-xsl-nons.
+
+This will make it more in line with the incoming GTK 4 package. (https://github.com/NixOS/nixpkgs/pull/107405)
+
+Should be a no-op.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110599
+base-commit: ee2c73a84b9e544f27f40f9de7f538079b143583
