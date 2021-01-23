@@ -1,17 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitkraken: 7.4.1 -> 7.5.0
-Date: Sat, 23 Jan 2021 21:22:10 +0000
-Message-ID: <110561.c766181269@nixpkgs.nixlore.dev>
-In-Reply-To: <110561@nixpkgs.nixlore.dev>
-References: <110561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: don't mark home-assistant-frontend as missing
+Date: Sat, 23 Jan 2021 21:23:33 +0000
+Message-ID: <110630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110561#issuecomment-766181269
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110630
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 is [this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/gitkraken/default.nix?rgh-link-date=2021-01-23T19%3A38%3A09Z#L93-L94) even needed? The [desktop file](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/gitkraken/default.nix?rgh-link-date=2021-01-23T19%3A38%3A09Z#L68-L76) is created manually so there's not really a reason to substitute it.
+###### Motivation for this change
 
-Does not look like it but I am not 100% sure.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110630
+base-commit: 6cdd3c8d0f0e7999f61b29b4d8beeb6fe4d1e00d
