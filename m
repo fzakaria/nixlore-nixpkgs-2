@@ -1,32 +1,31 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] updater-emacs: Add missing `pkgs` in path to `withPackages`
-Date: Sat, 23 Jan 2021 20:38:34 +0000
-Message-ID: <110626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] updater-emacs: Add missing `pkgs` in path to `withPackages`
+Date: Sat, 23 Jan 2021 20:38:35 +0000
+Message-ID: <110626.patch.2887549800e8@nixpkgs.nixlore.dev>
+In-Reply-To: <110626@nixpkgs.nixlore.dev>
+References: <110626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110626/commits/2887549800e86a9c9b6be7f0281338cb43677378
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add missing `pkgs` in path to `withPackages`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110626
-base-commit: c6b5632d7066510ec7a2cb0d24b1b24dac94cf82
+ pkgs/applications/editors/emacs-modes/updater-emacs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs-modes/updater-emacs.nix b/pkgs/applications/editors/emacs-modes/updater-emacs.nix
+index bd965c8f1285..4c321065445c 100644
+--- a/pkgs/applications/editors/emacs-modes/updater-emacs.nix
++++ b/pkgs/applications/editors/emacs-modes/updater-emacs.nix
+@@ -1,7 +1,7 @@
+ let
+   pkgs = import ../../../.. {};
+ 
+-  emacsEnv = pkgs.emacs.withPackages (epkgs: let
++  emacsEnv = pkgs.emacs.pkgs.withPackages (epkgs: let
+ 
+     promise = epkgs.trivialBuild {
+       pname = "promise";
