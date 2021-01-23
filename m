@@ -1,32 +1,23 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Short-timed periodic freezes in Firefox
-Date: Fri, 22 Jan 2021 12:24:55 +0000
-Message-ID: <106018.c765362642@nixpkgs.nixlore.dev>
-In-Reply-To: <106018@nixpkgs.nixlore.dev>
-References: <106018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Sat, 23 Jan 2021 19:19:34 +0000
+Message-ID: <105910.rc563188987@nixpkgs.nixlore.dev>
+In-Reply-To: <105910.rc558825678@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev> <105910.rc558825678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106018#issuecomment-765362642
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r563188987
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this problem. The short-timed periodic freezes happen in
+> diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+> @@ -341,7 +344,7 @@ fi
+>  
+>  # First build Nix, since NixOS may require a newer version than the
+>  # current one.
+> -if [ -n "$rollback" -o "$action" = dry-build ]; then
+> +if [ -n "$rollback" -o -n "$generation" -o "$action" = dry-build ]; then
 
-- Mozilla Firefox 84.0.2
-- Thunderbird 78.6.1
-- KeePassXC 2.6.2
-
-They **don't** happen in:
-
-- Chromium 87.0.4280.141
-
-I'm using Plasma 5 and nixpkgs from 2eaeea7983d96469b61a0bf6e97ece9b4f78f966.
-
-```
-$ lspci | grep HD
-00:02.0 VGA compatible controller: Intel Corporation UHD Graphics 620 (Whiskey Lake) (rev 02)
-$ nix-info
-system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.3.10, channels(haslersn): "", nixpkgs: /nix/store/a9273mn03k5f208qqdwcs2s9m55nis7y-nixpkgs
-```
+Did I get it right: It should be removed for both `--generation` and `--rollback`?
