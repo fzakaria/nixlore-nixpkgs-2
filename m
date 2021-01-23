@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS legacy mounting not working after recent version update (zfs: 2.0.0 -> 2.0.1)
-Date: Sat, 23 Jan 2021 08:48:23 +0000
-Message-ID: <110376.c765890722@nixpkgs.nixlore.dev>
-In-Reply-To: <110376@nixpkgs.nixlore.dev>
-References: <110376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable F2FS compression
+Date: Sat, 23 Jan 2021 08:56:43 +0000
+Message-ID: <110542.c765891653@nixpkgs.nixlore.dev>
+In-Reply-To: <110542@nixpkgs.nixlore.dev>
+References: <110542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110376#issuecomment-765890722
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110542#issuecomment-765891653
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you check if this is fixed by https://github.com/openzfs/zfs/commit/03f036cbccdd8699f5fe8540ef317595a35bceb8 ?
+Unsure whether this should go to staging or not since it is an important feature but we only know of one user so far.
+
+Could you test out this branch @tommy4st?
