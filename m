@@ -1,18 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parallel: please remove or fix
-Date: Sat, 23 Jan 2021 13:59:58 +0000
-Message-ID: <110584.c766083873@nixpkgs.nixlore.dev>
-In-Reply-To: <110584@nixpkgs.nixlore.dev>
-References: <110584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wasmer: make cargoHash invariant to the Python version
+Date: Sat, 23 Jan 2021 14:00:53 +0000
+Message-ID: <110580.c766083988@nixpkgs.nixlore.dev>
+In-Reply-To: <110580@nixpkgs.nixlore.dev>
+References: <110580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110584#issuecomment-766083873
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110580#issuecomment-766083988
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> I would suggest you take this upstream instead of moving the discussion making to downstream packaging.
->Sorry, I guess there's no way to solve this upstream. The author knows this, but ignores it and uses lame excuses.
+> When I put in a wrong hash and tried building it with python 3.7, 3.8 and 3.9 I would get a different hash each time even before I used the python version in the dep.s
 
-Well, if GNU project continues listing GNU parallel as a GNU project software package under GPL3+, it is not solely about the project author, and it does count as evidence that the citing requirements are not a part of legal license (and the package is free).
+Putting in `fakeHash` (with this PR):
+
+```
+$ nix-build -A python37Packages.wasmer
+  specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+     got:    sha256-Rq5m9Lu6kePvohfhODLMOpGPFtCh0woTsQY2TufoiNQ=
+$ nix-build -A python38Packages.wasmer
+  specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+     got:    sha256-Rq5m9Lu6kePvohfhODLMOpGPFtCh0woTsQY2TufoiNQ=
+$ nix-build -A python39Packages.wasmer
+  specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+     got:    sha256-Rq5m9Lu6kePvohfhODLMOpGPFtCh0woTsQY2TufoiNQ=
+```
+
+The Python version should have no influence on vendoring. If it had, it would be a bug in our `fetchCargoTarball`.
