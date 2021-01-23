@@ -1,31 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 23 Jan 2021 13:16:58 +0000
-Message-ID: <110592.patch.3e6bc9edeb09@nixpkgs.nixlore.dev>
-In-Reply-To: <110592@nixpkgs.nixlore.dev>
-References: <110592@nixpkgs.nixlore.dev>
+Subject: Re: parallel: please remove or fix
+Date: Sat, 23 Jan 2021 13:21:04 +0000
+Message-ID: <110584.c766025864@nixpkgs.nixlore.dev>
+In-Reply-To: <110584@nixpkgs.nixlore.dev>
+References: <110584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110592/commits/3e6bc9edeb098d6436165a18902bd39823e6ad16
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110584#issuecomment-766025864
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+GNU parallel is annoying and I personally don’t think it’s good software (and the nag bar is the icing on the cake), but we shouldn’t dictate users whether they want to use this software or not.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 8ba845dc4316..48112c345729 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -121,7 +121,7 @@
-     "clicksend_tts" = ps: with ps; [ ];
-     "climate" = ps: with ps; [ ];
-     "cloud" = ps: with ps; [ aiohttp-cors hass-nabucasa ];
--    "cloudflare" = ps: with ps; [ ]; # missing inputs: pycfdns
-+    "cloudflare" = ps: with ps; [ pycfdns ];
-     "cmus" = ps: with ps; [ ]; # missing inputs: pycmus
-     "co2signal" = ps: with ps; [ ]; # missing inputs: co2signal
-     "coinbase" = ps: with ps; [ ]; # missing inputs: coinbase
+I don’t think there is anything actionable here, so I’m inclined to close this issue if there is no counterargument from a maintainer.
