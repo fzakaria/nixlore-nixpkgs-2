@@ -1,13 +1,13 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
-Date: Sat, 23 Jan 2021 15:49:04 +0000
-Message-ID: <109761.rc563167254@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 15:55:44 +0000
+Message-ID: <109761.rc563167919@nixpkgs.nixlore.dev>
 In-Reply-To: <109761.rc560340349@nixpkgs.nixlore.dev>
 References: <109761@nixpkgs.nixlore.dev> <109761.rc560340349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563167254
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563167919
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          Additional settings files used to configure nomad. These files
 > +          will be watched for changes.
 
-IIUC adding these paths to `restartTriggers` is sufficient to implement the described behavior.
+Sadly it isn't. This only works for values that are known at evaluation time, such as `config.environment.etc."nomad.json".source`. It results in a `X-Restart-Triggers` field which does not have any meaning besides changing the hash of the unit file. This means it will not read the contents of arbitrary paths at the host.
