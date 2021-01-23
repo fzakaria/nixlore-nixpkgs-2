@@ -1,26 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: fix dead link
-Date: Sat, 23 Jan 2021 22:29:58 +0000
-Message-ID: <110425.rc563207310@nixpkgs.nixlore.dev>
-In-Reply-To: <110425.rc562505912@nixpkgs.nixlore.dev>
-References: <110425@nixpkgs.nixlore.dev> <110425.rc562505912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
+Date: Sat, 23 Jan 2021 22:31:01 +0000
+Message-ID: <110473.c766189894@nixpkgs.nixlore.dev>
+In-Reply-To: <110473@nixpkgs.nixlore.dev>
+References: <110473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110425#discussion_r563207310
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-766189894
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
-> @@ -38,9 +38,9 @@ let
->      pname = "xrdp";
->  
->      src = fetchFromGitHub {
-> -      owner = "volth";
-> +      owner = "neutrinolabs";
->        repo = "xrdp";
-> -      rev = "refs/tags/runtime-cfg-path-${version}";  # Fixes https://github.com/neutrinolabs/xrdp/issues/609; not a patch on top of the official repo because "xorgxrdp.configureFlags" above includes "xrdp.src" which must be patched already
-> +      rev = "c2f9c44d08264e5374a0db5390dd36b9290885bd";  # Fixes https://github.com/neutrinolabs/xrdp/issues/609; not a patch on top of the official repo because "xorgxrdp.configureFlags" above includes "xrdp.src" which must be patched already
+@mjlbach My `xauth list` and `$DISPLAY` inside the container (Fedora 32):
 
-volth's account is no longer existing so I would prefer mirroring/forking it to somewhere.
+```bash
+$ xauth list
+watchmen/unix:  MIT-MAGIC-COOKIE-1  xxxxxxxxxxxxxxxxxxxxxxxxxxx
+#ffff#77617463686d656e#:  MIT-MAGIC-COOKIE-1  xxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+$ echo $DISPLAY 
+:1
+````
+
+My NixOS runs Gnome + GDM.
