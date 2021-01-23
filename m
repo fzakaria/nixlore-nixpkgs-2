@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
-Date: Thu, 21 Jan 2021 23:01:47 +0000
-Message-ID: <95536.c764996400@nixpkgs.nixlore.dev>
-In-Reply-To: <95536@nixpkgs.nixlore.dev>
-References: <95536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: don't allow mountpoints with trailing slash
+Date: Sat, 23 Jan 2021 16:32:51 +0000
+Message-ID: <95406.c766132787@nixpkgs.nixlore.dev>
+In-Reply-To: <95406@nixpkgs.nixlore.dev>
+References: <95406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#issuecomment-764996400
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95406#issuecomment-766132787
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-do-i-access-the-devshell-outpath-from-inside-flake-nix-to-bundle-cache-it/11089/5
+Done.
