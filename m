@@ -1,31 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tommy4st" <tommy4st@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Agda don't install Everything module
-Date: Sat, 23 Jan 2021 12:54:29 +0000
-Message-ID: <110512.c765986737@nixpkgs.nixlore.dev>
-In-Reply-To: <110512@nixpkgs.nixlore.dev>
-References: <110512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable F2FS compression
+Date: Sat, 23 Jan 2021 12:58:10 +0000
+Message-ID: <110542.c765992724@nixpkgs.nixlore.dev>
+In-Reply-To: <110542@nixpkgs.nixlore.dev>
+References: <110542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#issuecomment-765986737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110542#issuecomment-765992724
+X-GitHub-Login: tommy4st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> Could you test out this branch @tommy4st?
 
-Result of `nixpkgs-review pr 110512` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+If I did  it the correct way (clone the branch and run `nixos-rebuild -I $branch-path switch`), then everything works as expected. I can now assign the compress attribute and read the file.
 
-1 package marked as broken and skipped:
-
-- agdaPackages.iowa-stdlib
-
-6 packages built:
-
-- agdaPackages.agda-categories
-- agdaPackages.agda-prelude
-- agdaPackages.cubical
-- agdaPackages.functional-linear-algebra
-- agdaPackages.generic
-- agdaPackages.standard-library
+`nix-info` shows:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.6-zen1, NixOS, 21.03.git.9d342077cd7 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-21.03pre265130.f217c0ea7c1, home-manager, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
