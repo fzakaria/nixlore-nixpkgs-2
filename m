@@ -1,33 +1,32 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lammps: update GPL2 license field
-Date: Sat, 23 Jan 2021 13:16:20 +0000
-Message-ID: <110590.patch.dd9bc408afaf@nixpkgs.nixlore.dev>
-In-Reply-To: <110590@nixpkgs.nixlore.dev>
-References: <110590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/development/interpreters: stdenv.lib -> lib
+Date: Sat, 23 Jan 2021 13:16:51 +0000
+Message-ID: <110591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110590/commits/dd9bc408afaf8771982c12a7f5be61919883c967
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110591
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/lammps/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Part of #108938
 
-diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-index 4f5423863a28..c377d961820e 100644
---- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-@@ -59,8 +59,8 @@ stdenv.mkDerivation rec {
-       funding from the DOE. It is an open-source code, distributed freely
-       under the terms of the GNU Public License (GPL).
-       '';
--    homepage = "http://lammps.sandia.gov";
--    license = licenses.gpl2;
-+    homepage = "https://lammps.sandia.gov";
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.costrouc ];
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110591
+base-commit: 19f4c62d91855e8207aee3068ed5332e3ffa80de
