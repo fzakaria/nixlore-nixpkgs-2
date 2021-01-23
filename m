@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] re2: fix for pkgsStatic
-Date: Sat, 23 Jan 2021 23:54:30 +0000
-Message-ID: <110581.c766235409@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 23:54:44 +0000
+Message-ID: <110581.merged.1611446084@nixpkgs.nixlore.dev>
 In-Reply-To: <110581@nixpkgs.nixlore.dev>
 References: <110581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110581#issuecomment-766235409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110581
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked it manually and it builds.
+Merged into master as 43697057562d750004e9b9d12cd8bd772f5ee249.
