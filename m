@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-json: fix darwin build
-Date: Sat, 23 Jan 2021 18:52:29 +0000
-Message-ID: <110598.merged.1611427949@nixpkgs.nixlore.dev>
-In-Reply-To: <110598@nixpkgs.nixlore.dev>
-References: <110598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development: stdenv.lib -> lib
+Date: Sat, 23 Jan 2021 18:52:48 +0000
+Message-ID: <110613.r574868249@nixpkgs.nixlore.dev>
+In-Reply-To: <110613@nixpkgs.nixlore.dev>
+References: <110613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110598
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110613#pullrequestreview-574868249
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5562fc646d56ee832a24140cebdd539b690d5f2a.
+Approved.
+
+0 rebuilds
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
