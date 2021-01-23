@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CudaText: micro suggestion
-Date: Sat, 23 Jan 2021 14:27:50 +0000
-Message-ID: <109435.closed.1611412070@nixpkgs.nixlore.dev>
-In-Reply-To: <109435@nixpkgs.nixlore.dev>
-References: <109435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.9.4 -> 0.10.0
+Date: Sat, 23 Jan 2021 14:29:40 +0000
+Message-ID: <109532.c766088087@nixpkgs.nixlore.dev>
+In-Reply-To: <109532@nixpkgs.nixlore.dev>
+References: <109532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109532#issuecomment-766088087
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+this breaks python3Packages.transformers. Presumably because of overly restrictive pinning, but as maintainer you probably know better.
