@@ -1,24 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 6.1.16 -> 6.1.18
-Date: Sat, 23 Jan 2021 19:32:34 +0000
-Message-ID: <110550.c766166793@nixpkgs.nixlore.dev>
-In-Reply-To: <110550@nixpkgs.nixlore.dev>
-References: <110550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredwg: 0.10.1.3707 -> 0.12
+Date: Sat, 23 Jan 2021 19:32:40 +0000
+Message-ID: <110541.c766166805@nixpkgs.nixlore.dev>
+In-Reply-To: <110541@nixpkgs.nixlore.dev>
+References: <110541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110550#issuecomment-766166793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110541#issuecomment-766166805
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-4 packages marked as broken and skipped:
-linuxPackages_hardkernel_4_14.virtualbox linuxPackages_hardkernel_4_14.virtualboxGuestAdditions linuxPackages_hardkernel_latest.virtualbox linuxPackages_hardkernel_latest.virtualboxGuestAdditions
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-2 packages failed to build:
-linuxPackages-libre.virtualbox linuxPackages-libre.virtualboxGuestAdditions    
+Result of `nixpkgs-review pr 110541` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-39 packages built:
-linuxPackages.virtualbox linuxPackages.virtualboxGuestAdditions linuxPackages_4_14.virtualbox linuxPackages_4_14.virtualboxGuestAdditions linuxPackages_4_19.virtualbox linuxPackages_4_19.virtualboxGuestAdditions linuxPackages_4_4.virtualbox linuxPackages_4_4.virtualboxGuestAdditions linuxPackages_4_9.virtualbox linuxPackages_4_9.virtualboxGuestAdditions linuxPackages_5_10.virtualbox linuxPackages_5_10.virtualboxGuestAdditions linuxPackages_5_9.virtualbox linuxPackages_5_9.virtualboxGuestAdditions linuxPackages_hardened.virtualbox linuxPackages_hardened.virtualboxGuestAdditions linuxPackages_latest-libre.virtualbox linuxPackages_latest-libre.virtualboxGuestAdditions linuxPackages_latest_hardened.virtualbox linuxPackages_latest_hardened.virtualboxGuestAdditions linuxPackages_latest_xen_dom0.virtualbox linuxPackages_latest_xen_dom0.virtualboxGuestAdditions linuxPackages_latest_xen_dom0_hardened.virtualbox linuxPackages_latest_xen_dom0_hardened.virtualboxGuestAdditions linuxPackages_lqx.virtualbox linuxPackages_lqx.virtualboxGuestAdditions linuxPackages_testing_bcachefs.virtualbox linuxPackages_testing_bcachefs.virtualboxGuestAdditions linuxPackages_xen_dom0.virtualbox linuxPackages_xen_dom0.virtualboxGuestAdditions linuxPackages_xen_dom0_hardened.virtualbox linuxPackages_xen_dom0_hardened.virtualboxGuestAdditions linuxPackages_zen.virtualbox linuxPackages_zen.virtualboxGuestAdditions virtualbox virtualboxExtpack virtualboxHardened virtualboxHeadless virtualboxWithExtpack 
-```
+4 packages built:
+
+- libredwg
+- python37Packages.libredwg
+- python38Packages.libredwg
+- python39Packages.libredwg
