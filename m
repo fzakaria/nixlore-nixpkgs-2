@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proxmark3-rrg: Initial commit
-Date: Sat, 23 Jan 2021 12:47:40 +0000
-Message-ID: <110575.rc563148992@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 12:48:44 +0000
+Message-ID: <110575.rc563149141@nixpkgs.nixlore.dev>
 In-Reply-To: <110575.patch.d935afe65583@nixpkgs.nixlore.dev>
 References: <110575@nixpkgs.nixlore.dev> <110575.patch.d935afe65583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110575#discussion_r563148992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110575#discussion_r563149141
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
 > @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "RfidResearchGroup";
-> +    repo = "proxmark3";
-> +    rev = "v${version}";
-> +    sha256 = "13xrhvrsm73rfgqpgca6a37c3jixdkxvfggmacnnx5fdfb393bfx";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkgconfig gcc-arm-embedded ];
+> +{ lib, mkDerivation, stdenv, fetchFromGitHub, pkgconfig, gcc-arm-embedded
+> +, bluez5, qt5, readline
 
-```suggestion
-  nativeBuildInputs = [ pkg-config gcc-arm-embedded ];
-```
+qt5 should not be inputted directly but through libsForQt5.callPackage in top level.
