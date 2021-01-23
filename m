@@ -1,23 +1,32 @@
-From: "ilian" <ilian@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: mark audio backend libs as optional, add missing plugin libs
-Date: Sat, 23 Jan 2021 13:14:29 +0000
-Message-ID: <110582.c766017133@nixpkgs.nixlore.dev>
-In-Reply-To: <110582@nixpkgs.nixlore.dev>
-References: <110582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lammps: stable_22Aug2018 -> stable_29Oct2020
+Date: Sat, 23 Jan 2021 13:16:18 +0000
+Message-ID: <110590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110582#issuecomment-766017133
-X-GitHub-Login: ilian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110590
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Adding such an option might be useful to avoid having to include PulseAudio and JACK on a system where reaper exclusively manages the audio device through ALSA.
-> 
-> This would mean we would only need an option like disablePulseAudio. I want to avoid adding options for things no one uses or tests.
+###### Motivation for this change
+Update from an old 2018 version. Supersedes and closes https://github.com/NixOS/nixpkgs/pull/80614
 
-I don't see why we should add an option for only one of the two backends that are marked as optional in the `readme-linux.txt` inside the binary tarball.
-I think the `jackSupport` and `pulseaudioSupport` options make most sense to me instead of inverting the option since it is consistent with many existing packages that use JACK or PulseAudio. Examples include:
-- https://github.com/NixOS/nixpkgs/blob/d8d06d1cec862335f303d823dea6753488b8c944/pkgs/applications/audio/fmit/default.nix#L3
-- https://github.com/NixOS/nixpkgs/blob/e2fcf81d2a312f0bf83a7939988db2e63f79cf9f/pkgs/applications/audio/cmus/default.nix#L7-L10
-- https://github.com/NixOS/nixpkgs/blob/e2fcf81d2a312f0bf83a7939988db2e63f79cf9f/pkgs/applications/audio/moc/default.nix#L5-L6
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110590
+base-commit: aa47d87c826d30543e0a528c26e7619e3b1e493a
