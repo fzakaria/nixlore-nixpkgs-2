@@ -1,22 +1,26 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
-Date: Sat, 23 Jan 2021 23:00:19 +0000
-Message-ID: <110629.rc563210021@nixpkgs.nixlore.dev>
-In-Reply-To: <110629.rc563200887@nixpkgs.nixlore.dev>
-References: <110629@nixpkgs.nixlore.dev> <110629.rc563200887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 7.4.1 -> 7.5.0
+Date: Sat, 23 Jan 2021 23:01:34 +0000
+Message-ID: <110561.c766195775@nixpkgs.nixlore.dev>
+In-Reply-To: <110561@nixpkgs.nixlore.dev>
+References: <110561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#discussion_r563210021
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110561#issuecomment-766195775
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -139,6 +139,7 @@ mapAliases ({
->    draftsight = throw "draftsight has been removed, no longer available as freeware"; # added 2020-08-14
->    dvb_apps = throw "dvb_apps has been removed."; # added 2020-11-03
->    dwarf_fortress = dwarf-fortress; # added 2016-01-23
-> +  ec2instanceconnectcli = python3Packages.ec2instanceconnectcli; # added 2021-01-23
+> > Does not look like it but I am not 100% sure.
+> 
+> After going through a couple of derivations that use `makeDesktopItem` I don't think it isn't necessary. [Example](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/munt/default.nix#L4)
+> 
+> Edit: Error is gone
+> 
+> ```
+> 1 package built:
+> gitkraken
+> ```
 
-My thinking is that `ec2instanceconnectcli` is an alias for `python3Pacakges.ec2instanceconnectcli`. Is that incorrect?
+Yeah, probably an artifact from some other changes that was overlooked. Thanks for checking it out!
