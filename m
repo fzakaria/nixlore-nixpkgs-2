@@ -1,30 +1,31 @@
-From: "Philipp" <philipp+dev@xndr.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gst-plugins-good: Remove unnecessarily doubled line.
-Date: Sat, 23 Jan 2021 16:58:37 +0000
-Message-ID: <110608.patch.fce7366370ae@nixpkgs.nixlore.dev>
-In-Reply-To: <110608@nixpkgs.nixlore.dev>
-References: <110608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 1.15.2 -> 1.15.3
+Date: Sat, 23 Jan 2021 17:05:32 +0000
+Message-ID: <110609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110608/commits/fce7366370aee28f3328bd0b94f6d4fb8876640b
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110609
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/good/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 28145d142ccc..8b65a06b9697 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -138,7 +138,6 @@ stdenv.mkDerivation rec {
-     "-Dv4l2-gudev=disabled" # Linux-only
-     "-Dv4l2=disabled" # Linux-only
-     "-Dximagesrc=disabled" # Linux-only
--    "-Dpulse=disabled" # TODO check if we can keep this enabled
-   ] ++ optionals (!raspiCameraSupport) [
-     "-Drpicamsrc=disabled"
-   ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110609
+base-commit: 4f337655757d998f87411b7abbdf9af65dac5e74
