@@ -1,17 +1,27 @@
-From: "ccellado" <ccellado@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
-Date: Sat, 23 Jan 2021 19:52:29 +0000
-Message-ID: <102225.r574872262@nixpkgs.nixlore.dev>
-In-Reply-To: <102225@nixpkgs.nixlore.dev>
-References: <102225@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 21:12:48 +0000
+Message-ID: <102225.rc563200036@nixpkgs.nixlore.dev>
+In-Reply-To: <102225.rc515535532@nixpkgs.nixlore.dev>
+References: <102225@nixpkgs.nixlore.dev> <102225.rc515535532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#pullrequestreview-574872262
-X-GitHub-Login: ccellado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#discussion_r563200036
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchsrht/default.nix b/pkgs/build-support/fetchsrht/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +, name ? "source"
+> +, ... # For hash agility
+> +} @ args:
+> +
+> +with lib;
+> +
+> +if !(elem vc [ "git" "hg" ])
+> +  then throw "fetchFromSourcehut: Version control ${vc} is not supported"
 
-Reviewed-by: ccellado <ccellado@users.noreply.github.com>
+`lib.assertOneOf`
