@@ -1,17 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] re2: fix for pkgsStatic
-Date: Sat, 23 Jan 2021 12:53:47 +0000
-Message-ID: <110581.c765985787@nixpkgs.nixlore.dev>
-In-Reply-To: <110581@nixpkgs.nixlore.dev>
-References: <110581@nixpkgs.nixlore.dev>
+Subject: Re: parallel: please remove or fix
+Date: Sat, 23 Jan 2021 13:01:36 +0000
+Message-ID: <110584.c765997263@nixpkgs.nixlore.dev>
+In-Reply-To: <110584@nixpkgs.nixlore.dev>
+References: <110584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110581#issuecomment-765985787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110584#issuecomment-765997263
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ofBorg disagrees.
+This package is used in maintainers/scripts/check-maintainer-github-handles.sh and maintainers/scripts/update-luarocks-packages. If it should be removed we would need to find alternatives.
 
-Using lib.optional does 26 rebuilds which is totally fine to merge into master. Please only use rebuild avoiding hacks when it would cause stdenv rebuilds. This is not such change so we don't need to do it.
+I would suggest you take this upstream instead of moving the discussion to downstream packaging. Debian also ships this package in main like many other distros https://repology.org/project/parallel/information.
+
+> In addition, there's a simpler, less buggy alternative "parallel" program in moreutils.
+
+According to IRC this is not a drop in replacement.
