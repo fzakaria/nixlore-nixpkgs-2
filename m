@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpgf: 6.14.12 -> 7.21.2
-Date: Sat, 23 Jan 2021 20:06:29 +0000
-Message-ID: <110551.merged.1611432389@nixpkgs.nixlore.dev>
-In-Reply-To: <110551@nixpkgs.nixlore.dev>
-References: <110551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages: regenerate with node2nix 1.9.0
+Date: Sat, 23 Jan 2021 20:53:00 +0000
+Message-ID: <110545.r574875993@nixpkgs.nixlore.dev>
+In-Reply-To: <110545@nixpkgs.nixlore.dev>
+References: <110545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110545#pullrequestreview-574875993
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22168fbf9493cec24fe1ab675fedc133b9406a54.
+LGTM for my packages (just trivial changes in the generated files)
+* newman
+* n8n
+* commitizen
