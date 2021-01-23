@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/filesystems: don't allow mountpoints with trailing slash
-Date: Sat, 23 Jan 2021 16:32:51 +0000
-Message-ID: <95406.c766132787@nixpkgs.nixlore.dev>
-In-Reply-To: <95406@nixpkgs.nixlore.dev>
-References: <95406@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 16:33:19 +0000
+Message-ID: <95406.rc563171846@nixpkgs.nixlore.dev>
+In-Reply-To: <95406.rc470458860@nixpkgs.nixlore.dev>
+References: <95406@nixpkgs.nixlore.dev> <95406.rc470458860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95406#issuecomment-766132787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95406#discussion_r563171846
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -28,10 +29,10 @@ let
+> [...]
+>  
+>      options = {
+> -
+>        mountPoint = mkOption {
+>          example = "/mnt/usb";
+> -        type = nonEmptyStr;
+> +        type = addCheckDesc "non-empty without trailing slash" types.str
+> +          (s: isNonEmpty s && (builtins.match "(/|/.*[^/])" s) != null);
+
+We need to allow `/`.
