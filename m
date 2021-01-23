@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskell-language-server: nuked references to GHC causes hlint plugin to fail
-Date: Fri, 22 Jan 2021 22:19:30 +0000
-Message-ID: <107098.c765716300@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 00:01:05 +0000
+Message-ID: <107098.c765785087@nixpkgs.nixlore.dev>
 In-Reply-To: <107098@nixpkgs.nixlore.dev>
 References: <107098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107098#issuecomment-765716300
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107098#issuecomment-765785087
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti The question here is this, and I think you are the most qualified to answer it, would not nuking those references fix the noticed issue under some circumstances or is the claimed relation in this issue just wrong?
+I think we can close this. The culprit was that I didn't know about the `NIX_GHC...` env variables.
+
+Also, the upstream issue seems to be fixed: https://github.com/haskell/haskell-language-server/pull/1225.
