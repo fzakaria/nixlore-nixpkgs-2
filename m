@@ -1,15 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.initrd: add verbose option
-Date: Sat, 23 Jan 2021 21:04:39 +0000
-Message-ID: <108294.r574876673@nixpkgs.nixlore.dev>
-In-Reply-To: <108294@nixpkgs.nixlore.dev>
-References: <108294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swego: init at 0.7
+Date: Sat, 23 Jan 2021 21:28:38 +0000
+Message-ID: <108106.rc563201593@nixpkgs.nixlore.dev>
+In-Reply-To: <108106.patch.79a93b5bb589@nixpkgs.nixlore.dev>
+References: <108106@nixpkgs.nixlore.dev> <108106.patch.79a93b5bb589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108294#pullrequestreview-574876673
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108106#discussion_r563201593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/swego/default.nix b/pkgs/servers/swego/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +      Swiss army knife Webserver in Golang. Similar to the Python
+> +      SimpleHTTPServer but with many features.
+> +    '';
+> +    homepage = "https://github.com/nodauf/Swego";
+> +    license = with licenses; [ gpl2Only ];
+> +    maintainers = with maintainers; [ fab ];
+> +    # There is an issue with darwin
+> +    broken = !stdenv.isDarwin;
+
+```suggestion
+    broken = stdenv.isDarwin;
+```
+
+Otherwise you would mark it as broken on every platform except darwin.
