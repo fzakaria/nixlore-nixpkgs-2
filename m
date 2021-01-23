@@ -1,31 +1,37 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] re2: fix for pkgsStatic
-Date: Sat, 23 Jan 2021 11:55:17 +0000
-Message-ID: <110581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] re2: fix for pkgsStatic
+Date: Sat, 23 Jan 2021 11:55:18 +0000
+Message-ID: <110581.patch.d8f5767d7c8e@nixpkgs.nixlore.dev>
+In-Reply-To: <110581@nixpkgs.nixlore.dev>
+References: <110581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110581/commits/d8f5767d7c8e9e9845774d0cad21428033a7d544
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not using `lib.optional` to avoid changing the `.drv` hash.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110581
-base-commit: 10a27d6d5296619de1a05538cd1d5b81b612b225
+ pkgs/development/libraries/re2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
+index faa576faa0d0..c298058d5a02 100644
+--- a/pkgs/development/libraries/re2/default.nix
++++ b/pkgs/development/libraries/re2/default.nix
+@@ -17,10 +17,14 @@ stdenv.mkDerivation {
+     substituteInPlace Makefile  --replace "SED_INPLACE=sed -i '''" "SED_INPLACE=sed -i"
+   '';
+ 
++  buildFlags = if stdenv.hostPlatform.isStatic then [ "static" ] else null;
++
+   preCheck = "patchShebangs runtests";
+   doCheck = true;
+   checkTarget = "test";
+ 
++  installTargets = if stdenv.hostPlatform.isStatic then [ "static-install" ] else null;
++
+   doInstallCheck = true;
+   installCheckTarget = "testinstall";
+ 
