@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmvs: bump version to latest release and fix build
-Date: Tue, 19 Jan 2021 09:26:02 +0000
-Message-ID: <98134.c762715417@nixpkgs.nixlore.dev>
-In-Reply-To: <98134@nixpkgs.nixlore.dev>
-References: <98134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fix not working file deletion
+Date: Sat, 23 Jan 2021 14:52:21 +0000
+Message-ID: <98124.c766091148@nixpkgs.nixlore.dev>
+In-Reply-To: <98124@nixpkgs.nixlore.dev>
+References: <98124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98134#issuecomment-762715417
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124#issuecomment-766091148
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@SuperSandro2000 Done :)
