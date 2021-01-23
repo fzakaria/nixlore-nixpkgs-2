@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: generate apple packages preparing for update macos sdk
-Date: Sat, 23 Jan 2021 13:16:30 +0000
-Message-ID: <108590.merged.1611407790@nixpkgs.nixlore.dev>
-In-Reply-To: <108590@nixpkgs.nixlore.dev>
-References: <108590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/gitea: add cache option
+Date: Sat, 23 Jan 2021 18:18:47 +0000
+Message-ID: <108848.c766155549@nixpkgs.nixlore.dev>
+In-Reply-To: <108848@nixpkgs.nixlore.dev>
+References: <108848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108590
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848#issuecomment-766155549
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 963286d5b6f52b3fc8d3a510db755507c50a6bee.
+> Still needs some more automated tests. The redis cache already works fine using the unix socket.
+
+Should have sufficient test coverage now. Ready for review.
