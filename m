@@ -1,33 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: 6.9.11-29 -> 6.9.11-57
-Date: Sat, 23 Jan 2021 19:48:10 +0000
-Message-ID: <110621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 6.9.11-29 -> 6.9.11-57
+Date: Sat, 23 Jan 2021 19:48:11 +0000
+Message-ID: <110621.patch.35bffce75ce5@nixpkgs.nixlore.dev>
+In-Reply-To: <110621@nixpkgs.nixlore.dev>
+References: <110621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110621/commits/35bffce75ce502cc61302078ddcf0e650b1a7fde
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/issues/109184 and https://github.com/NixOS/nixpkgs/issues/100302.
-According to https://nvd.nist.gov/vuln/detail/CVE-2020-29599, this fixes at least CVE-2020-29599.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110621
-base-commit: 5fed56d1b04237f78f72399b1ad7c65ce295039e
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 42f157e53139..7c5baca25203 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -14,8 +14,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "6.9.11-29";
+-    sha256 = "0adjdpi91ya0g3v7y503n95833m25aibkim5swg5lnwjrba407hg";
++    version = "6.9.11-57";
++    sha256 = "006l6cl90s4wgwv8r9mfc39sfz798j8pjjc94qi7pssp56mrvf9j";
+     patches = [];
+   }
+     # Freeze version on mingw so we don't need to port the patch too often.
