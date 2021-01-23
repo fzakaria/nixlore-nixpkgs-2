@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-big-picture: 1.0.0 -> 1.1.1
-Date: Sat, 23 Jan 2021 22:54:00 +0000
-Message-ID: <110201.c766195007@nixpkgs.nixlore.dev>
-In-Reply-To: <110201@nixpkgs.nixlore.dev>
-References: <110201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] node-packages: updates, including node2nix 1.9.0
+Date: Sat, 23 Jan 2021 23:00:11 +0000
+Message-ID: <110394.rc563210003@nixpkgs.nixlore.dev>
+In-Reply-To: <110394@nixpkgs.nixlore.dev>
+References: <110394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110201#issuecomment-766195007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110394#discussion_r563210003
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are not in a python package and cannot directly use python packages in inputs. You need to use ``with python3Packages; [ cram ]`` instead.
+> diff --git a/pkgs/servers/zigbee2mqtt/update.sh b/pkgs/servers/zigbee2mqtt/update.sh
+> @@ -13,6 +13,7 @@ fi
+>  curl -LO $ZIGBEE2MQTT/package.json
+>  curl -LO $ZIGBEE2MQTT/npm-shrinkwrap.json
+>  
+> +which node2nix
+
+Is this a testing leftover?
