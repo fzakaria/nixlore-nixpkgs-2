@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tilp2: init at 1.18
-Date: Sat, 23 Jan 2021 22:06:39 +0000
-Message-ID: <101796.rc563205197@nixpkgs.nixlore.dev>
-In-Reply-To: <101796.patch.87d7a060c296@nixpkgs.nixlore.dev>
-References: <101796@nixpkgs.nixlore.dev> <101796.patch.87d7a060c296@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 22:06:43 +0000
+Message-ID: <101796.rc563205200@nixpkgs.nixlore.dev>
+In-Reply-To: <101796.patch.e69bd781e4a9@nixpkgs.nixlore.dev>
+References: <101796@nixpkgs.nixlore.dev> <101796.patch.e69bd781e4a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796#discussion_r563205197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796#discussion_r563205200
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libticables2/default.nix b/pkgs/development/libraries/libticables2/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/development/libraries/libticalcs2/default.nix b/pkgs/development/libraries/libticalcs2/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +      # TI-Nspire DirectLink
-> +      SUBSYSTEM=="usb", ATTR{idVendor}=="0451", ATTR{idProduct}=="e012", ENV{ID_PDA}="1"
-> +
-> +      LABEL="libticables_end"
-> +    EOF
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+> +  buildInputs = [
+> +    glib
+> +    libticonv
+> +    libtifiles2
+> +    libticables2
+> +    lzma
+> +    bzip2
+> +  ] ++ stdenv.lib.optionals stdenv.isLinux [
 
 ```suggestion
-  meta = with lib; {
+  ] ++ lib.optionals stdenv.isLinux [
 ```
