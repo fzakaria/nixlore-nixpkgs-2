@@ -1,48 +1,33 @@
-From: "Monson Shao" <holymonson@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add holymonson
-Date: Sat, 23 Jan 2021 13:30:43 +0000
-Message-ID: <110593.patch.99b3d904e73b@nixpkgs.nixlore.dev>
-In-Reply-To: <110593@nixpkgs.nixlore.dev>
-References: <110593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxqt: fix oxygen-icons5 attribute path
+Date: Sat, 23 Jan 2021 13:31:57 +0000
+Message-ID: <110594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110593/commits/99b3d904e73b8221345bde349a098e29898c66ce
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110594
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        | 6 ++++++
- pkgs/shells/zsh/zsh-prezto/default.nix | 1 +
- 2 files changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 134805b386f1..ed8ecc6cd277 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3699,6 +3699,12 @@
-     githubId = 896431;
-     name = "Chris Hodapp";
-   };
-+  holymonson = {
-+    email = "holymonson@gmail.com";
-+    github = "holymonson";
-+    githubId = 902012;
-+    name = "Monson Shao";
-+  };
-   hongchangwu = {
-     email = "wuhc85@gmail.com";
-     github = "hongchangwu";
-diff --git a/pkgs/shells/zsh/zsh-prezto/default.nix b/pkgs/shells/zsh/zsh-prezto/default.nix
-index 866552ec0d1d..9ff78975b75e 100644
---- a/pkgs/shells/zsh/zsh-prezto/default.nix
-+++ b/pkgs/shells/zsh/zsh-prezto/default.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-     description = "Prezto is the configuration framework for Zsh; it enriches the command line interface environment with sane defaults, aliases, functions, auto completion, and prompt themes";
-     homepage = "https://github.com/sorin-ionescu/prezto";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ holymonson ];
-     platforms = platforms.unix;
-   };
- }
+`kdeFrameworks.oxygen-icons5` does not exist anymore. Use `libsForQt5.oxygen-icons5` instead.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110594
+base-commit: 19f4c62d91855e8207aee3068ed5332e3ffa80de
