@@ -1,35 +1,84 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] llvm_{5,6,8..11}: fix missing lib from stdenv.lib -> lib
-Date: Sat, 23 Jan 2021 23:26:16 +0000
-Message-ID: <110643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] llvm_{5..11}: explicitly pass lib to openmp.nix
+Date: Sat, 23 Jan 2021 23:26:17 +0000
+Message-ID: <110643.patch.8675e2fa1b91@nixpkgs.nixlore.dev>
+In-Reply-To: <110643@nixpkgs.nixlore.dev>
+References: <110643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110643/commits/8675e2fa1b91af0c578b12c33600baaa86b8ae1a
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 this was a fallout of the stdenv.lib -> lib changes
-
-actually `llvm/7/` was fixed already.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110643
-base-commit: f1778cd90eea2c3d5dbca3aa55b6351697dad683
+ pkgs/development/compilers/llvm/10/openmp.nix | 2 +-
+ pkgs/development/compilers/llvm/11/openmp.nix | 2 +-
+ pkgs/development/compilers/llvm/5/openmp.nix  | 2 +-
+ pkgs/development/compilers/llvm/6/openmp.nix  | 2 +-
+ pkgs/development/compilers/llvm/8/openmp.nix  | 2 +-
+ pkgs/development/compilers/llvm/9/openmp.nix  | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/openmp.nix b/pkgs/development/compilers/llvm/10/openmp.nix
+index 2fa695d2d512..80571cf552ac 100644
+--- a/pkgs/development/compilers/llvm/10/openmp.nix
++++ b/pkgs/development/compilers/llvm/10/openmp.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib, stdenv
+ , fetch
+ , cmake
+ , llvm
+diff --git a/pkgs/development/compilers/llvm/11/openmp.nix b/pkgs/development/compilers/llvm/11/openmp.nix
+index b19d369a42e0..091a055bfab1 100644
+--- a/pkgs/development/compilers/llvm/11/openmp.nix
++++ b/pkgs/development/compilers/llvm/11/openmp.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib, stdenv
+ , fetch
+ , cmake
+ , llvm
+diff --git a/pkgs/development/compilers/llvm/5/openmp.nix b/pkgs/development/compilers/llvm/5/openmp.nix
+index 1af409229963..ac56b3c6578b 100644
+--- a/pkgs/development/compilers/llvm/5/openmp.nix
++++ b/pkgs/development/compilers/llvm/5/openmp.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib, stdenv
+ , fetch
+ , cmake
+ , llvm
+diff --git a/pkgs/development/compilers/llvm/6/openmp.nix b/pkgs/development/compilers/llvm/6/openmp.nix
+index 420bfe8c3bb6..3281117f4565 100644
+--- a/pkgs/development/compilers/llvm/6/openmp.nix
++++ b/pkgs/development/compilers/llvm/6/openmp.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib, stdenv
+ , fetch
+ , cmake
+ , llvm
+diff --git a/pkgs/development/compilers/llvm/8/openmp.nix b/pkgs/development/compilers/llvm/8/openmp.nix
+index ad2cd93fdb67..eb4fb53b6ac8 100644
+--- a/pkgs/development/compilers/llvm/8/openmp.nix
++++ b/pkgs/development/compilers/llvm/8/openmp.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib, stdenv
+ , fetch
+ , cmake
+ , llvm
+diff --git a/pkgs/development/compilers/llvm/9/openmp.nix b/pkgs/development/compilers/llvm/9/openmp.nix
+index 35997c9dda49..60e104e61cd6 100644
+--- a/pkgs/development/compilers/llvm/9/openmp.nix
++++ b/pkgs/development/compilers/llvm/9/openmp.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib, stdenv
+ , fetch
+ , cmake
+ , llvm
