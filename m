@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: stdenv.lib -> lib
-Date: Sat, 23 Jan 2021 20:23:32 +0000
-Message-ID: <110613.merged.1611433412@nixpkgs.nixlore.dev>
-In-Reply-To: <110613@nixpkgs.nixlore.dev>
-References: <110613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genxword: 2.0.1 -> 2.1.0
+Date: Sat, 23 Jan 2021 20:26:55 +0000
+Message-ID: <110611.c766174211@nixpkgs.nixlore.dev>
+In-Reply-To: <110611@nixpkgs.nixlore.dev>
+References: <110611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110611#issuecomment-766174211
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6b5632d7066510ec7a2cb0d24b1b24dac94cf82.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110611` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- genxword
