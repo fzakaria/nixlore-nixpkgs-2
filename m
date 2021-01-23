@@ -1,15 +1,17 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard client unstoppable?
-Date: Sat, 23 Jan 2021 05:03:21 +0000
-Message-ID: <110559.closed.1611378201@nixpkgs.nixlore.dev>
-In-Reply-To: <110559@nixpkgs.nixlore.dev>
-References: <110559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: init at 1.99.5
+Date: Sat, 23 Jan 2021 05:30:49 +0000
+Message-ID: <110564.c765870895@nixpkgs.nixlore.dev>
+In-Reply-To: <110564@nixpkgs.nixlore.dev>
+References: <110564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110559
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110564#issuecomment-765870895
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/448
