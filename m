@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reaper: mark audio backend libs as optional, add missing plugin libs
-Date: Sat, 23 Jan 2021 22:03:55 +0000
-Message-ID: <110582.c766186629@nixpkgs.nixlore.dev>
-In-Reply-To: <110582@nixpkgs.nixlore.dev>
-References: <110582@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 22:05:23 +0000
+Message-ID: <110582.rc563205037@nixpkgs.nixlore.dev>
+In-Reply-To: <110582.patch.32f19166bc09@nixpkgs.nixlore.dev>
+References: <110582@nixpkgs.nixlore.dev> <110582.patch.32f19166bc09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110582#issuecomment-766186629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110582#discussion_r563205037
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see why we should add an option for only one of the two backends that are marked as optional in the readme-linux.txt inside the binary tarball.
+> diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+> @@ -1,10 +1,35 @@
+> [...]
+> +, alsaLib
+> +, gtk3
+> +
+> +, jackSupport ? true, libjack2
+> +, pulseaudioSupport ? config.pulseaudio or true, libpulseaudio
+> +, mp3Support ? true, lame
+> +, ffmpegSupport ? true, ffmpeg
+> +, vlcSupport ? true, vlc
 
-
-Because we do not follow those upstream recommendations all the time. Usually nixpkgs packages are build with all available options if they work together and there is no other compelling reason to disable them. Incase of qemu there is a full packages with almost all options and a slim one with only the most necessary options for tests IIRC.
-
-> I think the jackSupport and pulseaudioSupport options make most sense to me instead of inverting the option since it is consistent with many existing packages that use JACK or PulseAudio. Examples include:
-
-Okay then we leave them like this.
+Do we really need options to disable mp3, ffmpeg and vlc support? Such options are normally not tested regularly and easily bit rot over time.
