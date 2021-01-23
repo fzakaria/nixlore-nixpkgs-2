@@ -1,28 +1,36 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cleanup Adobe Flash Player plugin support in Nixpkgs
-Date: Sat, 23 Jan 2021 05:36:35 +0000
-Message-ID: <110314.c765871445@nixpkgs.nixlore.dev>
-In-Reply-To: <110314@nixpkgs.nixlore.dev>
-References: <110314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: fix dead link
+Date: Sat, 23 Jan 2021 07:17:39 +0000
+Message-ID: <110425.rc563031553@nixpkgs.nixlore.dev>
+In-Reply-To: <110425.rc562505912@nixpkgs.nixlore.dev>
+References: <110425@nixpkgs.nixlore.dev> <110425.rc562505912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110314#issuecomment-765871445
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110425#discussion_r563031553
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related packages:
+> diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+> @@ -38,9 +38,9 @@ let
+>      pname = "xrdp";
+>  
+>      src = fetchFromGitHub {
+> -      owner = "volth";
+> +      owner = "neutrinolabs";
+>        repo = "xrdp";
+> -      rev = "refs/tags/runtime-cfg-path-${version}";  # Fixes https://github.com/neutrinolabs/xrdp/issues/609; not a patch on top of the official repo because "xorgxrdp.configureFlags" above includes "xrdp.src" which must be patched already
+> +      rev = "c2f9c44d08264e5374a0db5390dd36b9290885bd";  # Fixes https://github.com/neutrinolabs/xrdp/issues/609; not a patch on top of the official repo because "xorgxrdp.configureFlags" above includes "xrdp.src" which must be patched already
 
-- `pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/`
-- `pkgs/applications/networking/browsers/chromium/plugins.nix`
-- `pkgs/os-specific/linux/hal-flash`
-- `pkgs/applications/networking/browsers/firefox/wrapper.nix`
-- `pkgs/applications/networking/browsers/chromium/default.nix`
-- `pkgs/development/libraries/qt-5/modules/qtwebkit.nix` (`flashplayerFix`)
-- `pkgs/development/libraries/qt-4.x/4.8/default.nix` (`flashplayerFix`)
+> We should probably redo the patches on a newer version.
 
-Related documents:
+Yes.
+This is big work.
+While this PR fixes a build error caused by 404.
+Also it points where to find those patches which have to be redone.
 
-- `doc/using/configuration.xml`
-- `nixos/doc/manual/configuration/customizing-packages.xml`
+> Eventually they might also be garbage collected.
+
+Unlikely, as it is tagged in @volth repo.
+We can make another fork and tag this commit too to be sure about GC
