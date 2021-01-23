@@ -1,36 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 1.15.2 -> 1.15.3
-Date: Sat, 23 Jan 2021 17:05:33 +0000
-Message-ID: <110609.patch.ea3f9c2e09e3@nixpkgs.nixlore.dev>
-In-Reply-To: <110609@nixpkgs.nixlore.dev>
-References: <110609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eschalot: 2018-01-19 -> 1.2.0.20191006
+Date: Sat, 23 Jan 2021 17:07:08 +0000
+Message-ID: <110604.c766142215@nixpkgs.nixlore.dev>
+In-Reply-To: <110604@nixpkgs.nixlore.dev>
+References: <110604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110609/commits/ea3f9c2e09e373a11c83e69834afc183ba89e5be
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110604#issuecomment-766142215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 74eccc029ac0..de06a60fbf29 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -11,11 +11,11 @@ let
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "1.15.2";
-+  version = "1.15.3";
- 
-   src = python.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "1wnmgn0q4n2vp2cdwsc36acsy7c7w5vyxdglii3432mr5drrgcsx";
-+    sha256 = "a75b53e76fb8b4b394eca18fe74f622ca740bc13b7cbc02e6af5f50126b7aa0b";
-   };
- 
-   ESPHOME_USE_SUBPROCESS = "";
+Result of `nixpkgs-review pr 110604` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- eschalot
