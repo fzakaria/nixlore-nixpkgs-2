@@ -1,32 +1,32 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] falcon, hdf5-blosc: move cmake to nativeBuildInputs
-Date: Sat, 23 Jan 2021 12:49:27 +0000
-Message-ID: <110589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hdf5-blosc: move cmake to nativeBuildInputs
+Date: Sat, 23 Jan 2021 12:49:28 +0000
+Message-ID: <110589.patch.f12f79cb9f5c@nixpkgs.nixlore.dev>
+In-Reply-To: <110589@nixpkgs.nixlore.dev>
+References: <110589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110589/commits/f12f79cb9f5c7a4d07a6413f2ff0cb07488ece03
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`cmake` should be in `nativeBuildInputs`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110589
-base-commit: 10a27d6d5296619de1a05538cd1d5b81b612b225
+ pkgs/development/libraries/hdf5-blosc/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/hdf5-blosc/default.nix b/pkgs/development/libraries/hdf5-blosc/default.nix
+index 0879bb9ee9dd..985660ff9073 100644
+--- a/pkgs/development/libraries/hdf5-blosc/default.nix
++++ b/pkgs/development/libraries/hdf5-blosc/default.nix
+@@ -15,7 +15,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" "plugin" ];
+ 
+-  buildInputs = [ c-blosc cmake hdf5 ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ c-blosc hdf5 ];
+ 
+   preConfigure = ''
+     substituteInPlace CMakeLists.txt --replace 'set(BLOSC_INSTALL_DIR "''${CMAKE_CURRENT_BINARY_DIR}/blosc")' 'set(BLOSC_INSTALL_DIR "${c-blosc}")'
