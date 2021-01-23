@@ -1,23 +1,29 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
-Date: Sat, 23 Jan 2021 17:14:53 +0000
-Message-ID: <109761.rc563175984@nixpkgs.nixlore.dev>
-In-Reply-To: <109761.rc559807204@nixpkgs.nixlore.dev>
-References: <109761@nixpkgs.nixlore.dev> <109761.rc559807204@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jan 2021 17:16:14 +0000
+Message-ID: <109761.rc563176184@nixpkgs.nixlore.dev>
+In-Reply-To: <109761.rc560340349@nixpkgs.nixlore.dev>
+References: <109761@nixpkgs.nixlore.dev> <109761.rc560340349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563175984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563176184
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
-> @@ -87,7 +99,8 @@ in
->        wantedBy = [ "multi-user.target" ];
->        wants = [ "network-online.target" ];
->        after = [ "network-online.target" ];
-> -      restartTriggers = [ config.environment.etc."nomad.json".source ];
-> +      restartTriggers = [ config.environment.etc."nomad.json".source ]
+> @@ -49,6 +49,18 @@ in
+> [...]
+>        };
+>  
+> +      settingsFiles = mkOption {
+> +        type = types.listOf (types.oneOf [ types.path types.str ]);
+> +        default = [];
+> +        description = ''
+> +          Additional settings files used to configure nomad. These files
+> +          will be watched for changes.
 
-No, I removed it.
+Got it. I found this out the hard way by adding a test that never worked, but the good news is that this module now has a test!
+
+I'll fix up the documentation here.
