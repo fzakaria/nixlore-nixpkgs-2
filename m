@@ -1,58 +1,33 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcgroup: 0.41 -> 0.42.2
-Date: Sat, 23 Jan 2021 01:56:37 +0000
-Message-ID: <110560.patch.32fdb916a125@nixpkgs.nixlore.dev>
-In-Reply-To: <110560@nixpkgs.nixlore.dev>
-References: <110560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitkraken: 7.4.1 -> 7.5.0
+Date: Sat, 23 Jan 2021 02:09:30 +0000
+Message-ID: <110561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110560/commits/32fdb916a12536517412171baa893b573940f8b9
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110561
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libcgroup/default.nix | 23 ++++++++------------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/libcgroup/default.nix b/pkgs/os-specific/linux/libcgroup/default.nix
-index e40a59ce8233..6d6a8e7c21e1 100644
---- a/pkgs/os-specific/linux/libcgroup/default.nix
-+++ b/pkgs/os-specific/linux/libcgroup/default.nix
-@@ -1,26 +1,21 @@
--{ lib, stdenv, fetchurl, fetchpatch, pam, bison, flex }:
-+{ lib, stdenv, fetchFromGitHub, pam, bison, flex, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "libcgroup";
--  version = "0.41";
-+  version = "0.42.2";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/libcg/${pname}-${version}.tar.bz2";
--    sha256 = "0lgvyq37gq84sk30sg18admxaj0j0p5dq3bl6g74a1ppgvf8pqz4";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1h8s70lm6g7r0wj7j3xgj2g3j9fifvsy2pna6w0j3i5hh42qfms4";
-   };
- 
-   buildInputs = [ pam bison flex ];
--
--  patches = [
--    (fetchpatch {
--      name = "CVE-2018-14348.patch";
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/libcgroup/files/libcgroup-0.41-remove-umask.patch?id=33e9f4c81de754bbf76b893ea1133ed023f2a0e5";
--      sha256 = "1x0x29ld0cgmfwq4qy13s6d5c8sym1frfh1j2q47d8gfw6qaxka5";
--    })
--  ];
-+  nativeBuildInputs = [ autoreconfHook ];
- 
-   postPatch = ''
--    substituteInPlace src/tools/Makefile.in \
-+    substituteInPlace src/tools/Makefile.am \
-       --replace 'chmod u+s' 'chmod +x'
-   '';
- 
+GitKraken version [7.5.0](https://support.gitkraken.com/release-notes/current/#version-750) has been released.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110561
+base-commit: 1af6e3aeedce4e7c41738f847923daba186adeb9
