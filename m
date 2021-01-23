@@ -1,15 +1,25 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.IOAsync: 0.77 -> 0.78
-Date: Sat, 23 Jan 2021 11:48:15 +0000
-Message-ID: <110440.c765911130@nixpkgs.nixlore.dev>
-In-Reply-To: <110440@nixpkgs.nixlore.dev>
-References: <110440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Sat, 23 Jan 2021 11:57:09 +0000
+Message-ID: <110512.rc563143083@nixpkgs.nixlore.dev>
+In-Reply-To: <110512.rc562818646@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev> <110512.rc562818646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110440#issuecomment-765911130
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r563143083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 @stigtsp ! :tada:
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -70,8 +72,8 @@ let
+>          installPhase = if installPhase != null then installPhase else ''
+>            runHook preInstall
+>            mkdir -p $out
+> -          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+> -          runHook postInstall
+> +          find -not \( -path ${everythingFile} -or -path ${interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+> +  runHook postInstall
+
+Use Refined GitHub. It marks you spaces with dots and tabs with arrows.
