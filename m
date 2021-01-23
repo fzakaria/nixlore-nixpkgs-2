@@ -1,31 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/node-packages/default.nix
-Date: Sat, 23 Jan 2021 22:01:53 +0000
-Message-ID: <110634.patch.e6a047b14bff@nixpkgs.nixlore.dev>
-In-Reply-To: <110634@nixpkgs.nixlore.dev>
-References: <110634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/teams: add beam team
+Date: Sat, 23 Jan 2021 22:02:19 +0000
+Message-ID: <110623.c766186460@nixpkgs.nixlore.dev>
+In-Reply-To: <110623@nixpkgs.nixlore.dev>
+References: <110623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110634/commits/e6a047b14bff7621c677284756b84116892a5a45
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623#issuecomment-766186460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> With some cursory grepping, I wasn't able to find any mention of teams in other docs 😕
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index 8db05f156942..b0bd2afd148b 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -22,7 +22,7 @@ let
-       '';
-       postInstall = ''
-         wrapProgram $out/bin/aws-azure-login \
--            --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
-+            --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
-       '';
-     };
- 
+I did not check this but if the others don't do it then it is fine without it.
