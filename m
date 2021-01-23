@@ -1,19 +1,20 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parallel: please remove or fix
-Date: Sat, 23 Jan 2021 14:58:37 +0000
-Message-ID: <110584.c766091997@nixpkgs.nixlore.dev>
-In-Reply-To: <110584@nixpkgs.nixlore.dev>
-References: <110584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: Clean up
+Date: Sat, 23 Jan 2021 15:02:49 +0000
+Message-ID: <110599.rc563162561@nixpkgs.nixlore.dev>
+In-Reply-To: <110599.rc563160002@nixpkgs.nixlore.dev>
+References: <110599@nixpkgs.nixlore.dev> <110599.rc563160002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110584#issuecomment-766091997
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110599#discussion_r563162561
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  We could legally patch out the nagscreen.
+> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+> @@ -48,13 +48,11 @@
+>  
+>  assert cupsSupport -> cups != null;
 
-We could, but I don't think we should as a distribution take that position. They're asking for citations. If users are annoyed by that, `parallel` provides at least one way to silence it. If users are still annoyed they need to silence it, they could use something else or patch it themselves.
-
-I'm inclined to close this.
+I think this is to fail fast on systems that `null` `cups` in overlays or something.
