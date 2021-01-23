@@ -1,15 +1,26 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Agda don't install Everything module
-Date: Sat, 23 Jan 2021 22:26:31 +0000
-Message-ID: <110512.c766189412@nixpkgs.nixlore.dev>
-In-Reply-To: <110512@nixpkgs.nixlore.dev>
-References: <110512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: fix dead link
+Date: Sat, 23 Jan 2021 22:29:58 +0000
+Message-ID: <110425.rc563207310@nixpkgs.nixlore.dev>
+In-Reply-To: <110425.rc562505912@nixpkgs.nixlore.dev>
+References: <110425@nixpkgs.nixlore.dev> <110425.rc562505912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#issuecomment-766189412
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110425#discussion_r563207310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some refactorings to test the `interfaceFile` function. I basically moved the function definition to `lib.nix`, which is imported as `agdaLib` and exposed as `agda.lib`.
+> diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+> @@ -38,9 +38,9 @@ let
+>      pname = "xrdp";
+>  
+>      src = fetchFromGitHub {
+> -      owner = "volth";
+> +      owner = "neutrinolabs";
+>        repo = "xrdp";
+> -      rev = "refs/tags/runtime-cfg-path-${version}";  # Fixes https://github.com/neutrinolabs/xrdp/issues/609; not a patch on top of the official repo because "xorgxrdp.configureFlags" above includes "xrdp.src" which must be patched already
+> +      rev = "c2f9c44d08264e5374a0db5390dd36b9290885bd";  # Fixes https://github.com/neutrinolabs/xrdp/issues/609; not a patch on top of the official repo because "xorgxrdp.configureFlags" above includes "xrdp.src" which must be patched already
+
+volth's account is no longer existing so I would prefer mirroring/forking it to somewhere.
