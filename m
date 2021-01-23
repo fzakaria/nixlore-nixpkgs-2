@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.8.26-1 -> 0.8.27
-Date: Sat, 23 Jan 2021 12:29:03 +0000
-Message-ID: <110515.merged.1611404943@nixpkgs.nixlore.dev>
-In-Reply-To: <110515@nixpkgs.nixlore.dev>
-References: <110515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Sat, 23 Jan 2021 12:29:14 +0000
+Message-ID: <110512.c765952752@nixpkgs.nixlore.dev>
+In-Reply-To: <110512@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#issuecomment-765952752
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10a27d6d5296619de1a05538cd1d5b81b612b225.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- agdaPackages.iowa-stdlib
+
+6 packages built:
+
+- agdaPackages.agda-categories
+- agdaPackages.agda-prelude
+- agdaPackages.cubical
+- agdaPackages.functional-linear-algebra
+- agdaPackages.generic
+- agdaPackages.standard-library
