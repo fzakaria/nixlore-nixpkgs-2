@@ -1,39 +1,54 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gst-plugins-good: Add optional qt5Support
-Date: Sat, 23 Jan 2021 16:58:35 +0000
-Message-ID: <110608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gst-plugins-good: Add optional qt5Support
+Date: Sat, 23 Jan 2021 16:58:36 +0000
+Message-ID: <110608.patch.3162bc0e322d@nixpkgs.nixlore.dev>
+In-Reply-To: <110608@nixpkgs.nixlore.dev>
+References: <110608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110608/commits/3162bc0e322d4f6fb790651aa83910e158c6fbe8
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-nheko video calling (Drafted in PR #110595) needs qmlgl, so I put a switch into gst-plugins-good to enable it.
-I put another switch in for `lreleaseSupport`, because I don't think it's necessary in most cases but I would be happy to see it when I needed it while working on something.
-
-While working on it, I saw that pulse was disabled twice in the same block, so I also fixed that in another commit.
-
-Thanks @rnhmjoj for the help,
-ping @matthewbauer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 110608"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110608
-base-commit: 911d003b1f4c9f2f07ec4ff2e13e7f3c3f4d5ac7
+ pkgs/development/libraries/gstreamer/good/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 4bbdfdad69d0..28145d142ccc 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -30,6 +30,7 @@
+ , mpg123
+ , twolame
+ , gtkSupport ? false, gtk3 ? null
++, qt5Support ? false, qt5 ? null
+ , raspiCameraSupport ? false, libraspberrypi ? null
+ , enableJack ? true, libjack2
+ , libXdamage
+@@ -102,7 +103,12 @@ stdenv.mkDerivation rec {
+   ] ++ optionals gtkSupport [
+     # for gtksink
+     gtk3
+-  ] ++ optionals stdenv.isDarwin [
++  ] ++ optionals qt5Support (with qt5; [
++    qtbase
++    qtdeclarative
++    qtwayland
++    qtx11extras
++  ]) ++ optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Cocoa
+   ] ++ optionals stdenv.isLinux [
+     libv4l
+@@ -118,7 +124,8 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
+     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
+-    "-Dqt5=disabled" # not clear as of writing how to correctly pass in the required qt5 deps
++  ] ++ optionals (!qt5Support) [
++    "-Dqt5=disabled"
+   ] ++ optionals (!gtkSupport) [
+     "-Dgtk3=disabled"
+   ] ++ optionals (!enableJack) [
