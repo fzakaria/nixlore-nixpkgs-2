@@ -1,36 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pycfdns: init at 1.2.1
-Date: Sat, 23 Jan 2021 13:16:56 +0000
-Message-ID: <110592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pycfdns: init at 1.2.1
+Date: Sat, 23 Jan 2021 13:16:57 +0000
+Message-ID: <110592.patch.ca100334dfcf@nixpkgs.nixlore.dev>
+In-Reply-To: <110592@nixpkgs.nixlore.dev>
+References: <110592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110592/commits/ca100334dfcfe87f00826351a267bb6b809dcf3d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for updating Cloudflare DNS A records
-
-https://github.com/ludeeus/pycfdns
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110592
-base-commit: bba33c36fa09d86c26c5f34c46a6743abf607fa4
+ .../python-modules/pycfdns/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycfdns/default.nix
+
+diff --git a/pkgs/development/python-modules/pycfdns/default.nix b/pkgs/development/python-modules/pycfdns/default.nix
+new file mode 100644
+index 000000000000..ca0b0fe5ecf0
+--- /dev/null
++++ b/pkgs/development/python-modules/pycfdns/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, aiohttp
++, async-timeout
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "pycfdns";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "ludeeus";
++    repo = pname;
++    rev = version;
++    sha256 = "0df4695cb0h6f2lnn6dx4h5al2ra93zp1hzfaz07nj2gvirswp83";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    async-timeout
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pycfdns" ];
++
++  meta = with lib; {
++    description = "Python module for updating Cloudflare DNS A records";
++    homepage = "https://github.com/ludeeus/pycfdns";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 84c11b5cd0f1..14f8da228d73 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5205,6 +5205,8 @@ in {
+ 
+   pycdio = callPackage ../development/python-modules/pycdio { };
+ 
++  pycfdns = callPackage ../development/python-modules/pycfdns { };
++
+   pychart = callPackage ../development/python-modules/pychart { };
+ 
+   pychef = callPackage ../development/python-modules/pychef { };
