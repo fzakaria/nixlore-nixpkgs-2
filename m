@@ -1,12 +1,12 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] adoptopenjdk-bin: link jni_md.h to include folder
-Date: Sat, 23 Jan 2021 06:41:43 +0000
-Message-ID: <110567.patch.27f5088cd2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zulu, zulu8: link jni_md.h to include folder
+Date: Sat, 23 Jan 2021 06:41:44 +0000
+Message-ID: <110567.patch.9cc0da0f7f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <110567@nixpkgs.nixlore.dev>
 References: <110567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110567/commits/27f5088cd2bfc31eb6aabb3f7bd33ee195690d85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110567/commits/9cc0da0f7f4b686f799525400c8384b28e370618
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 See https://discourse.nixos.org/t/nix-shell-environment-to-debug-a-build-of-an-r-package/11010/4
 ---
- .../development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix | 3 +++
- pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix | 3 +++
+ pkgs/development/compilers/zulu/8.nix       | 3 +++
+ pkgs/development/compilers/zulu/default.nix | 3 +++
  2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-index 31a7346108e7..9479e15cd6fb 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-@@ -23,6 +23,9 @@ let cpuName = stdenv.hostPlatform.parsed.cpu.name;
- 
-     mv $sourceRoot $out
- 
-+    # jni.h expects jni_md.h to be in the header search path.
-+    ln -s $out/Contents/Home/include/darwin/*_md.h $out/Contents/Home/include/
-+
-     rm -rf $out/Home/demo
- 
-     # Remove some broken manpages.
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-index ed8935b00421..44126a54d5ba 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-@@ -65,6 +65,9 @@ let result = stdenv.mkDerivation rec {
- 
-     mv $sourceRoot $out
+diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
+index dd1660d9fec7..edbe3494a93d 100644
+--- a/pkgs/development/compilers/zulu/8.nix
++++ b/pkgs/development/compilers/zulu/8.nix
+@@ -70,6 +70,9 @@ in stdenv.mkDerivation {
+     mkdir -p $out
+     cp -r ./* "$out/"
  
 +    # jni.h expects jni_md.h to be in the header search path.
 +    ln -s $out/include/linux/*_md.h $out/include/
 +
-     rm -rf $out/demo
+     mkdir -p $out/nix-support
+     printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
  
-     # Remove some broken manpages.
+diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
+index c7b01877ad54..678a248785f7 100644
+--- a/pkgs/development/compilers/zulu/default.nix
++++ b/pkgs/development/compilers/zulu/default.nix
+@@ -72,6 +72,9 @@ in stdenv.mkDerivation {
+     mkdir -p $out
+     cp -r ./* "$out/"
+ 
++    # jni.h expects jni_md.h to be in the header search path.
++    ln -s $out/include/linux/*_md.h $out/include/
++
+     mkdir -p $out/nix-support
+     printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
+ 
