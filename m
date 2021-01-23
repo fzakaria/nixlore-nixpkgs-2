@@ -1,39 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eschalot: 2018-01-19 -> 1.2.0.20191006
-Date: Sat, 23 Jan 2021 16:09:24 +0000
-Message-ID: <110604.patch.b816ee9a0f76@nixpkgs.nixlore.dev>
-In-Reply-To: <110604@nixpkgs.nixlore.dev>
-References: <110604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdlog_1: add support for pkgsStatic
+Date: Sat, 23 Jan 2021 16:11:03 +0000
+Message-ID: <110586.c766111249@nixpkgs.nixlore.dev>
+In-Reply-To: <110586@nixpkgs.nixlore.dev>
+References: <110586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110604/commits/b816ee9a0f762e6cb4261bb01cf3baf2cfcc5f8b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110586#issuecomment-766111249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/eschalot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/security/eschalot/default.nix b/pkgs/tools/security/eschalot/default.nix
-index 046750616152..0c984c5d35e5 100644
---- a/pkgs/tools/security/eschalot/default.nix
-+++ b/pkgs/tools/security/eschalot/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eschalot";
--  version = "2018-01-19";
-+  version = "1.2.0.20191006";
- 
-   src = fetchFromGitHub {
-     owner = "ReclaimYourPrivacy";
-     repo = pname;
--    rev = "56a967b62631cfd3c7ef68541263dbd54cbbc2c4";
--    sha256 = "1iw1jrydasm9dmgpcdimd8dy9n281ys9krvf3fd3dlymkgsj604d";
-+    rev = "a45bad5b9a3e4939340ddd8a751ceffa3c0db76a";
-+    sha256 = "1wbi0azc2b57nmmx6c1wmvng70d9ph1s83yhnl5lxaaqaj85h22g";
-   };
- 
-   buildInputs = [ openssl ];
+Result of `nixpkgs-review pr 110586` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages marked as broken and skipped:
+
+- mtxclient
+- nheko
+- pdal
+- waybar
+
+  1 package failed to build and already failed to build on hydra master:
+
+- bear: log https://termbin.com/6hdue <https://termbin.com/6hdue>
+
+  8 packages failed to build and are new build failures:
+
+- python37Packages.qiskit: log was empty
+- python37Packages.qiskit-aer: log was empty
+- python37Packages.qiskit-aqua: log was empty
+- python37Packages.qiskit-ignis: log was empty
+- python38Packages.qiskit: log was empty
+- python38Packages.qiskit-aer: log was empty
+- python38Packages.qiskit-aqua: log was empty
+- python38Packages.qiskit-ignis: log was empty
+
+6 packages built:
+
+- hal-hardware-analyzer
+- python37Packages.tiledb
+- python38Packages.tiledb
+- spdlog (spdlog_1)
+- spdlog_0
+- tiledb
