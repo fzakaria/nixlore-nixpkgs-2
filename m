@@ -1,33 +1,40 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea: add passthru.tests
-Date: Sat, 23 Jan 2021 22:05:39 +0000
-Message-ID: <110635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: add passthru.tests
+Date: Sat, 23 Jan 2021 22:05:40 +0000
+Message-ID: <110635.patch.381957d0be67@nixpkgs.nixlore.dev>
+In-Reply-To: <110635@nixpkgs.nixlore.dev>
+References: <110635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110635/commits/381957d0be67ac022a42be762fb4a7e405298094
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference nixos tests to execute on package upgrades. The option is used by tools like nixpkgs-review and ofborg.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Reference nixos tests to execute on package upgrades.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110635
-base-commit: 1af6e3aeedce4e7c41738f847923daba186adeb9
+ pkgs/applications/version-management/gitea/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 20c2e5c9ce85..68b3a3e9099a 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -2,6 +2,7 @@
+ , git, bash, gzip, openssh, pam
+ , sqliteSupport ? true
+ , pamSupport ? true
++, nixosTests
+ }:
+ 
+ with lib;
+@@ -60,6 +61,8 @@ buildGoPackage rec {
+ 
+   goPackagePath = "code.gitea.io/gitea";
+ 
++  passthru.tests.gitea = nixosTests.gitea;
++
+   meta = {
+     description = "Git with a cup of tea";
+     homepage = "https://gitea.io";
