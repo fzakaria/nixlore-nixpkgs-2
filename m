@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setzer: 0.4.0 -> 0.4.1
-Date: Sat, 23 Jan 2021 17:21:30 +0000
-Message-ID: <110603.c766144440@nixpkgs.nixlore.dev>
-In-Reply-To: <110603@nixpkgs.nixlore.dev>
-References: <110603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: build with VoIP support
+Date: Sat, 23 Jan 2021 17:23:28 +0000
+Message-ID: <110595.c766144736@nixpkgs.nixlore.dev>
+In-Reply-To: <110595@nixpkgs.nixlore.dev>
+References: <110595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110603#issuecomment-766144440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595#issuecomment-766144736
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110603` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Audio call was by default in monitor mode in pavucontrol
+![image](https://user-images.githubusercontent.com/12595971/105609211-a4bd8880-5d9f-11eb-8266-e7808b8c247c.png)
 
-  1 package marked as broken and skipped:
-
-- setzer
+but if you switch that for non monitor microphone, it works.
