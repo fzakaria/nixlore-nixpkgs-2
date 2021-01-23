@@ -1,65 +1,73 @@
 From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.spinners: init at 0.0.24
-Date: Sat, 23 Jan 2021 04:40:59 +0000
-Message-ID: <110565.patch.ea0edd8e8bae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.halo: init at 0.0.31
+Date: Sat, 23 Jan 2021 04:41:00 +0000
+Message-ID: <110565.patch.cb9630893483@nixpkgs.nixlore.dev>
 In-Reply-To: <110565@nixpkgs.nixlore.dev>
 References: <110565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565/commits/ea0edd8e8baebeee466be3281f1623a58f9516cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565/commits/cb96308934837e9a812db198199e1252b0c11830
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spinners/default.nix       | 26 +++++++++++++++++++
+ .../python-modules/halo/default.nix           | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/spinners/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/halo/default.nix
 
-diff --git a/pkgs/development/python-modules/spinners/default.nix b/pkgs/development/python-modules/spinners/default.nix
+diff --git a/pkgs/development/python-modules/halo/default.nix b/pkgs/development/python-modules/halo/default.nix
 new file mode 100644
-index 000000000000..1e71296fd176
+index 000000000000..e167371b42a4
 --- /dev/null
-+++ b/pkgs/development/python-modules/spinners/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/halo/default.nix
+@@ -0,0 +1,34 @@
 +{ buildPythonPackage
++, colorama
 +, fetchPypi
 +, isPy27
-+, lib }:
++, lib
++, log-symbols
++, pytestCheckHook
++, six
++, spinners
++, termcolor }:
 +
 +buildPythonPackage rec {
-+  pname = "spinners";
-+  version = "0.0.24";
++  pname = "halo";
++  version = "0.0.31";
 +  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0zz2z6dpdjdq5z8m8w8dfi8by0ih1zrdq0caxm1anwhxg2saxdhy";
++    sha256 = "1mn97h370ggbc9vi6x8r6akd5q8i512y6kid2nvm67g93r9a6rvv";
 +  };
++
++  propagatedBuildInputs = [ colorama log-symbols termcolor six spinners ];
 +
 +  # Tests are not included in the PyPI distribution and the git repo does not have tagged releases
 +  doCheck = false;
-+  pythonImportsCheck = [ "spinners" ];
++  pythonImportsCheck = [ "halo" ];
 +
 +  meta = with lib; {
-+    description = "Spinners for the Terminal.";
-+    homepage = "https://github.com/manrajgrover/py-spinners";
++    description = "Beautiful Spinners for Terminal, IPython and Jupyter.";
++    homepage = "https://github.com/manrajgrover/halo";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ urbas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cfa1aecaf72c..a4420c5c3c31 100644
+index a4420c5c3c31..99e496a3b866 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7294,6 +7294,8 @@ in {
+@@ -2875,6 +2875,8 @@ in {
  
-   sphfile = callPackage ../development/python-modules/sphfile { };
+   ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
  
-+  spinners = callPackage ../development/python-modules/spinners { };
++  halo = callPackage ../development/python-modules/halo { };
 +
-   sphinxcontrib-applehelp = callPackage ../development/python-modules/sphinxcontrib-applehelp { };
+   handout = callPackage ../development/python-modules/handout { };
  
-   sphinxcontrib-autoapi = callPackage ../development/python-modules/sphinxcontrib-autoapi { };
+   HAP-python = callPackage ../development/python-modules/HAP-python { };
