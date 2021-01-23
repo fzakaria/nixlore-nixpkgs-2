@@ -1,35 +1,31 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] graalvm8-ce, graalvm11-ce: link jni_md.h to include folder
-Date: Sat, 23 Jan 2021 06:41:45 +0000
-Message-ID: <110567.patch.ff3e401d1228@nixpkgs.nixlore.dev>
-In-Reply-To: <110567@nixpkgs.nixlore.dev>
-References: <110567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alertmanager-bot: 0.4.0 -> 0.4.3
+Date: Sat, 23 Jan 2021 06:56:12 +0000
+Message-ID: <110568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110567/commits/ff3e401d1228ef096209af2d4fb42da0113c2d63
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110568
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://discourse.nixos.org/t/nix-shell-environment-to-debug-a-build-of-an-r-package/11010/4
----
- pkgs/development/compilers/graalvm/community-edition.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
-index 3a8fca2c1a05..0cecfe5889eb 100644
---- a/pkgs/development/compilers/graalvm/community-edition.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition.nix
-@@ -182,7 +182,10 @@ let
-           "11-darwin-amd64" = ''
-             echo ""
-           '';
--        }.${javaVersionPlatform};
-+        }.${javaVersionPlatform} + ''
-+          # jni.h expects jni_md.h to be in the header search path.
-+          ln -s $out/include/linux/*_md.h $out/include/
-+        '';
- 
-         dontStrip = true;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110568
+base-commit: b8c3cd13187937e4e391fcb1ede63fe6da55d97f
