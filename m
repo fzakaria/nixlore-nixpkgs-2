@@ -1,37 +1,129 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.gradient: build fix
-Date: Sat, 23 Jan 2021 04:40:56 +0000
-Message-ID: <110565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.gradient-utils: renamed from gradient_sdk
+Date: Sat, 23 Jan 2021 04:40:57 +0000
+Message-ID: <110565.patch.b92076c591ba@nixpkgs.nixlore.dev>
+In-Reply-To: <110565@nixpkgs.nixlore.dev>
+References: <110565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565/commits/b92076c591ba55e9a8323b6a3a4a1fc069ba1df6
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The main motivation was to fix [this  failing build](https://hydra.nixos.org/build/134967105/log).
-
-I think these are the minimal changes to fix the build. It's a bit concerning that so many new packages and so much renaming had to be done to fix this.
-
-@freezeboy: Shall we just remove the old `gradient-sdk` and `paperspace` packages instead of adding all of these new packages? No other package depends on them, so removal should be easy.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110565
-base-commit: a17a03e6a73861eb499f2496280b0ea1b1d6ddc0
+ .../python-modules/gradient-utils/default.nix | 34 +++++++++++++++++++
+ .../python-modules/gradient_sdk/default.nix   | 25 --------------
+ .../python-modules/paperspace/default.nix     |  4 +--
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 37 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gradient-utils/default.nix
+ delete mode 100644 pkgs/development/python-modules/gradient_sdk/default.nix
+
+diff --git a/pkgs/development/python-modules/gradient-utils/default.nix b/pkgs/development/python-modules/gradient-utils/default.nix
+new file mode 100644
+index 000000000000..d7c77dfc893e
+--- /dev/null
++++ b/pkgs/development/python-modules/gradient-utils/default.nix
+@@ -0,0 +1,34 @@
++{ buildPythonPackage
++, fetchPypi
++, hyperopt
++, lib
++, numpy
++, prometheus_client
++}:
++
++buildPythonPackage rec {
++  pname = "gradient-utils";
++  version = "0.3.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0a99yygv30vibfawk6zd1jd6lva8fjnr99l1ahaf0nqjyw6jl4nw";
++  };
++
++  postPatch = ''
++    sed -i 's/hyperopt==0.1.2/hyperopt>=0.1.2/' setup.py
++    sed -i 's/numpy==1.18.5/numpy>=1.18.5/' setup.py
++  '';
++
++  propagatedBuildInputs = [ hyperopt prometheus_client numpy ];
++
++  pythonImportsCheck = [ "gradient_utils" ];
++
++  meta = with lib; {
++    description = "Gradient ML SDK";
++    homepage    = "https://github.com/Paperspace/gradient-utils";
++    license     = licenses.mit;
++    platforms   = platforms.unix;
++    maintainers = with maintainers; [ freezeboy ];
++  };
++}
+diff --git a/pkgs/development/python-modules/gradient_sdk/default.nix b/pkgs/development/python-modules/gradient_sdk/default.nix
+deleted file mode 100644
+index 3dffb38f2ffc..000000000000
+--- a/pkgs/development/python-modules/gradient_sdk/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, fetchPypi, buildPythonPackage
+-, hyperopt
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "gradient_sdk";
+-  version = "0.0.4";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "Q9oeYjjgJf2lhxW1ypsweQAPpMglmW9PxgzMsgTqJkY=";
+-  };
+-
+-  propagatedBuildInputs = [ hyperopt ];
+-
+-  pythonImportsCheck = [ "gradient_sdk" ];
+-
+-  meta = with lib; {
+-    description = "Gradient ML SDK";
+-    homepage    = "https://github.com/Paperspace/gradient-sdk";
+-    license     = licenses.mit;
+-    platforms   = platforms.unix;
+-    maintainers = with maintainers; [ freezeboy ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/paperspace/default.nix b/pkgs/development/python-modules/paperspace/default.nix
+index 86dbffd76b76..c31624756899 100644
+--- a/pkgs/development/python-modules/paperspace/default.nix
++++ b/pkgs/development/python-modules/paperspace/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchPypi, buildPythonPackage
+ , boto3, requests, gradient_statsd, terminaltables
+ , click-completion , click-didyoumean, click-help-colors
+-, colorama, requests_toolbelt, gradient_sdk, progressbar2
++, colorama, requests_toolbelt, gradient-utils, progressbar2
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ boto3 requests gradient_statsd terminaltables
+     click-completion click-didyoumean click-help-colors requests_toolbelt
+-    colorama gradient_sdk progressbar2
++    colorama gradient-utils progressbar2
+   ];
+ 
+   # tries to use /homeless-shelter to mimic container usage, etc
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 23efec76c1f4..5c131c2a281a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2753,7 +2753,7 @@ in {
+ 
+   gpyopt = callPackage ../development/python-modules/gpyopt { };
+ 
+-  gradient_sdk = callPackage ../development/python-modules/gradient_sdk { };
++  gradient-utils = callPackage ../development/python-modules/gradient-utils { };
+ 
+   gradient_statsd = callPackage ../development/python-modules/gradient_statsd { };
+ 
