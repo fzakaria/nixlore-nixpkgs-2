@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udig: init at 2.0.0
-Date: Tue, 19 Jan 2021 11:06:57 +0000
-Message-ID: <101520.merged.1611054417@nixpkgs.nixlore.dev>
-In-Reply-To: <101520@nixpkgs.nixlore.dev>
-References: <101520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk15-bootstrap: fix i686 build
+Date: Sat, 23 Jan 2021 23:16:32 +0000
+Message-ID: <101474.c766197550@nixpkgs.nixlore.dev>
+In-Reply-To: <101474@nixpkgs.nixlore.dev>
+References: <101474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101520
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101474#issuecomment-766197550
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6186f92cb79b4fdb00de04e41b9f2d90f8549dbc.
+OpenJDK 14 is no longer in nixpkgs unstable. Is this still required for other newer versions of openjdk, maybe?
