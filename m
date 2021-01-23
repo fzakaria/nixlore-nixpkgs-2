@@ -1,15 +1,17 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Includes the necessary patches for the build in the 5.10 kernel
-Date: Sat, 23 Jan 2021 09:38:29 +0000
-Message-ID: <108285.c765896208@nixpkgs.nixlore.dev>
-In-Reply-To: <108285@nixpkgs.nixlore.dev>
-References: <108285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd: add verbose option
+Date: Sat, 23 Jan 2021 12:17:05 +0000
+Message-ID: <108294.c765936911@nixpkgs.nixlore.dev>
+In-Reply-To: <108294@nixpkgs.nixlore.dev>
+References: <108294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108285#issuecomment-765896208
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108294#issuecomment-765936911
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bryanasdev000 appreciate the effort you made on this PR, I've also been using the upstream patch with your changes.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/450
