@@ -1,17 +1,24 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodePackages: regenerate with node2nix 1.9.0
-Date: Sat, 23 Jan 2021 15:42:03 +0000
-Message-ID: <110545.c766100822@nixpkgs.nixlore.dev>
-In-Reply-To: <110545@nixpkgs.nixlore.dev>
-References: <110545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Sat, 23 Jan 2021 16:14:23 +0000
+Message-ID: <110512.rc563169892@nixpkgs.nixlore.dev>
+In-Reply-To: <110512.rc562807904@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev> <110512.rc562807904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110545#issuecomment-766100822
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r563169892
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk Good one! Yes let's have a look at it as soon as the work for this PR is done.
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -70,8 +72,8 @@ let
+>          installPhase = if installPhase != null then installPhase else ''
+>            runHook preInstall
+>            mkdir -p $out
+> -          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+> -          runHook postInstall
+> +          find -not \( -path ${everythingFile} -or -path ${interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
 
-The checks now have passed. I'm currently investigating how to fix `spacegun`.
+You could extend the test `nixos/tests/agda.nix` to cover this function though :shrug:
