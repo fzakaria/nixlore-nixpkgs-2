@@ -1,47 +1,58 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nheko: build with VoIP support
-Date: Sat, 23 Jan 2021 13:37:46 +0000
-Message-ID: <110595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nheko: build with VoIP support
+Date: Sat, 23 Jan 2021 13:37:47 +0000
+Message-ID: <110595.patch.59fb4293fc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <110595@nixpkgs.nixlore.dev>
+References: <110595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595/commits/59fb4293fc2ceb582e87d56388d86e165a686cb3
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Making calls (and fix the embedded media player).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-**notes:**
-
-1. The media player works but I still can't get calls to work. In particular is not finding any microphone.
-I tested with both alsa and pulseaudio on NixOS to no avail. On the other hand, the webcam is working.
-
-2. For a brief moment, after having switched to pulseaudio, it could detect the microphone and I managed to start a call, but nheko crashed as soon as I pressed the bottom green bar.
-
-3. It seems the problem with the audio sources detection can be traced to the gstreamer monitor: running this
-  
-    nix-shell --pure -p gst_all_1.gst-plugins-base --run 'gst-device-monitor-1.0'
-
-fails with `Failed to start device monitor!`. I would be good if someone else were to confirm this or put the blame on my setup. In theory it should just work and list all the audio and video sources.
-
-cc: @pstn
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110595
-base-commit: be1dbde1e17f1cd45ae5b57709be88bdf07b3f1b
+ .../instant-messengers/nheko/default.nix        | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index 57db6a0750e9..927f89c94939 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -23,6 +23,9 @@
+ , olm
+ , pkg-config
+ , nlohmann_json
++, voipSupport ? true
++, gst_all_1
++, libnice
+ }:
+ 
+ mkDerivation rec {
+@@ -59,12 +62,24 @@ mkDerivation rec {
+     qtquickcontrols2
+     qtgraphicaleffects
+     qtkeychain
+-  ] ++ lib.optional stdenv.isDarwin qtmacextras;
++  ] ++ lib.optional stdenv.isDarwin qtmacextras
++    ++ lib.optionals voipSupport (with gst_all_1; [
++      gstreamer
++      gst-plugins-base
++      (gst-plugins-good.override { qt5Support = true; })
++      gst-plugins-bad
++      libnice
++    ]);
+ 
+   cmakeFlags = [
+     "-DCOMPILE_QML=ON" # see https://github.com/Nheko-Reborn/nheko/issues/389
+   ];
+ 
++  preFixup = lib.optionalString voipSupport ''
++    # add gstreamer plugins path to the wrapper
++    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++  '';
++
+   meta = with lib; {
+     description = "Desktop client for the Matrix protocol";
+     homepage = "https://github.com/Nheko-Reborn/nheko";
