@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighttpd: 1.4.56 -> 1.4.58
-Date: Sat, 23 Jan 2021 14:39:25 +0000
-Message-ID: <110032.merged.1611412765@nixpkgs.nixlore.dev>
-In-Reply-To: <110032@nixpkgs.nixlore.dev>
-References: <110032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/nomad: add extraSettingsPaths option to nomad service
+Date: Sat, 23 Jan 2021 15:49:04 +0000
+Message-ID: <109761.rc563167254@nixpkgs.nixlore.dev>
+In-Reply-To: <109761.rc560340349@nixpkgs.nixlore.dev>
+References: <109761@nixpkgs.nixlore.dev> <109761.rc560340349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110032
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109761#discussion_r563167254
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9d9227040e8ee342d7e2a6d06078768a202ff69.
+> diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
+> @@ -49,6 +49,18 @@ in
+> [...]
+>        };
+>  
+> +      settingsFiles = mkOption {
+> +        type = types.listOf (types.oneOf [ types.path types.str ]);
+> +        default = [];
+> +        description = ''
+> +          Additional settings files used to configure nomad. These files
+> +          will be watched for changes.
+
+IIUC adding these paths to `restartTriggers` is sufficient to implement the described behavior.
