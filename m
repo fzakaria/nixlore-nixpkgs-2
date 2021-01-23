@@ -1,34 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytile: 5.1.0 -> 5.1.1
-Date: Sat, 23 Jan 2021 20:34:09 +0000
-Message-ID: <110624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytile: 5.1.0 -> 5.1.1
+Date: Sat, 23 Jan 2021 20:34:10 +0000
+Message-ID: <110624.patch.3c73686b21f0@nixpkgs.nixlore.dev>
+In-Reply-To: <110624@nixpkgs.nixlore.dev>
+References: <110624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110624/commits/3c73686b21f022071a520caac67d8f9d9c8f3442
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 5.1.1
-
-Change log: https://github.com/bachya/pytile/releases/tag/5.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110624
-base-commit: c6b5632d7066510ec7a2cb0d24b1b24dac94cf82
+ pkgs/development/python-modules/pytile/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
+index 52b3d828dedf..771ae4d13281 100644
+--- a/pkgs/development/python-modules/pytile/default.nix
++++ b/pkgs/development/python-modules/pytile/default.nix
+@@ -4,28 +4,29 @@
+ , aresponses
+ , buildPythonPackage
+ , fetchFromGitHub
+-, poetry
++, poetry-core
+ , pylint
+ , pytest-aiohttp
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonAtLeast
+ }:
++
+ buildPythonPackage rec {
+   pname = "pytile";
+-  version = "5.1.0";
++  version = "5.1.1";
+   disabled = pythonAtLeast "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "0hdyb8ca4ihqf7yfkr3hbpkwz7g182ycra151y5dxn0319fillc3";
++    sha256 = "sha256-bVoFTaK/Alemtc5I+Z/M9y/FWczvJ+P86R0DMD89/BM=";
+   };
+ 
+   format = "pyproject";
+ 
+-  nativeBuildInputs = [ poetry ];
++  nativeBuildInputs = [ poetry-core ];
+ 
+   propagatedBuildInputs = [
+     aiohttp
