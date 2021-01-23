@@ -1,40 +1,41 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Add VS Code extensions
-Date: Sat, 23 Jan 2021 01:32:21 +0000
-Message-ID: <110558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] vscode-extensions.rubymaniac.vscode-paste-and-indent: init at 0.0.8
+Date: Sat, 23 Jan 2021 01:32:22 +0000
+Message-ID: <110558.patch.fd72f6a8acd3@nixpkgs.nixlore.dev>
+In-Reply-To: <110558@nixpkgs.nixlore.dev>
+References: <110558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110558/commits/fd72f6a8acd346bd017c8b6992771416e60d1d29
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add support for a couple of missing VS Code extensions:
-- https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint
-- https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree
-- https://marketplace.visualstudio.com/items?itemName=HookyQR.beautify
-- https://marketplace.visualstudio.com/items?itemName=Rubymaniac.vscode-paste-and-indent
-- https://marketplace.visualstudio.com/items?itemName=jock.svg
-- https://marketplace.visualstudio.com/items?itemName=spywhere.guides
-- https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110558
-base-commit: f8013960c6a3823685a175b7e8288b48e1921b6c
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 64dce8223c92..8b3bf5544048 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -473,6 +473,18 @@ let
+         };
+       };
+ 
++      rubymaniac.vscode-paste-and-indent = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-paste-and-indent";
++          publisher = "Rubymaniac";
++          version = "0.0.8";
++          sha256 = "0fqwcvwq37ndms6vky8jjv0zliy6fpfkh8d9raq8hkinfxq6klgl";
++        };
++        meta = with lib; {
++          license = licenses.mit;
++        };
++      };
++
+       matklad.rust-analyzer = callPackage ./rust-analyzer {};
+ 
+       ocamllabs.ocaml-platform = buildVscodeMarketplaceExtension {
