@@ -1,42 +1,62 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: migrate to -fno-common
-Date: Sat, 23 Jan 2021 08:46:38 +0000
-Message-ID: <110571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc, clang11: don't force -fcommon on GCC 10 or clang11
+Date: Sat, 23 Jan 2021 08:46:39 +0000
+Message-ID: <110571.patch.5b47eb13accb@nixpkgs.nixlore.dev>
+In-Reply-To: <110571@nixpkgs.nixlore.dev>
+References: <110571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571/commits/5b47eb13accbe58e5f8ee3b4483fa4a4556ac9cf
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+GCC 10 sets -fno-common by default. This broke some packages, so
+when moving to GCC 10 we initially disabled this behavior. This
+commit reverts that, bringing us closer to the standard and
+upstream.
 
-GCC 10 [defaults to `-fno-common`](https://gcc.gnu.org/gcc-10/porting_to.html), a change that broke some packages. To ease the transition when migrating to GCC 10, we [changed the default back](https://github.com/NixOS/nixpkgs/commit/b1b3ca79073ba82b551906fd11cc0ca086f81894) in our build of GCC. This commit undoes that, bringing us closer to upstream and reducing our technical debt. (Clang, which [made the same change](https://reviews.llvm.org/D75056), also cites "performance and code-size benefits"; it's unclear if this is the case for GCC.)
-
-In an effort to reduce the potential breakage from this PR, I've made no effort to patch or upgrade packages broken by this. Instead, for any package that fails to build, I fix it by setting `NIX_CFLAGS_COMPILE = "-fcommon"`, i.e. returning to the status quo. This brings the vast majority of packages onto the new default, and has no risk of introducing new bugs due to incorrect patches. As the rest of the world migrates towards GCC 10, most of these will probably get fixed by upstream, and we can remove the flag; for the rest, we can decide whether to write/find a patch or keep the flag indefinitely.
-
-This PR is not ready to merge at this point. Before doing so, I'd like to try building at least these things:
-- [ ] The `configuration.nix` of the laptop I'm testing this on
-- [ ] Some (or all) of the configurations in `release.nix`
-- [ ] Packages listed as broken (or previously broken) in the [Gentoo](https://bugs.gentoo.org/705764) and [Fedora](https://bugzilla.redhat.com/show_bug.cgi?id=1792464) issues for migrating to GCC 10.
-
-It might also be a good idea to set up a hydra job.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Sergei Trofimovich <slyich@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110571
-base-commit: 4195ac320b9420cad19c03fa4f70cf3737f1e9ee
+ .../compilers/gcc/common/configure-flags.nix         |  3 ---
+ pkgs/development/compilers/llvm/11/clang/default.nix | 12 ------------
+ 2 files changed, 15 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index bebf91114d70..910d93d42da1 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -222,9 +222,6 @@ let
+     ++ lib.optionals (langD) [
+       "--with-target-system-zlib=yes"
+     ]
+-    # Make -fcommon default on gcc10
+-    # TODO: fix all packages (probably 100+) and remove that
+-    ++ lib.optional (version >= "10.1.0") "--with-specs=%{!fno-common:%{!fcommon:-fcommon}}"
+   ;
+ 
+ in configureFlags
+diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
+index 58439f02a5c9..4bcdb3ca78b4 100644
+--- a/pkgs/development/compilers/llvm/11/clang/default.nix
++++ b/pkgs/development/compilers/llvm/11/clang/default.nix
+@@ -50,18 +50,6 @@ let
+       ./purity.patch
+       # https://reviews.llvm.org/D51899
+       ./gnu-install-dirs.patch
+-      # Revert: [Driver] Default to -fno-common for all targets
+-      # https://reviews.llvm.org/D75056
+-      #
+-      # Maintains compatibility with packages that haven't been fixed yet, and
+-      # matches gcc10's configuration in nixpkgs.
+-      (fetchpatch {
+-        revert = true;
+-        url = "https://github.com/llvm/llvm-project/commit/0a9fc9233e172601e26381810d093e02ef410f65.diff";
+-        stripLen = 1;
+-        excludes = [ "docs/*" "test/*" ];
+-        sha256 = "0gxgmi0qbm89mq911dahallhi8m6wa9vpklklqmxafx4rplrr8ph";
+-      })
+       (substituteAll {
+         src = ../../clang-11-12-LLVMgold-path.patch;
+         libllvmLibdir = "${libllvm.lib}/lib";
