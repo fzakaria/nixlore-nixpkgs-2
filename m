@@ -1,27 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytest_xdist: 2.1.0 -> 2.2.0
-Date: Sat, 23 Jan 2021 15:08:30 +0000
-Message-ID: <110601.rc563163133@nixpkgs.nixlore.dev>
-In-Reply-To: <110601.patch.3d19493fa572@nixpkgs.nixlore.dev>
-References: <110601@nixpkgs.nixlore.dev> <110601.patch.3d19493fa572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 2.17.2 -> 2.18.2
+Date: Sat, 23 Jan 2021 15:24:41 +0000
+Message-ID: <110602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110601#discussion_r563163133
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110602
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-> @@ -1,28 +1,29 @@
-> [...]
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "0wh6pn66nncfs6ay0n863bgyriwsgppn8flx5l7551j1lbqkinc2";
-> +    sha256 = "1d8edbb1a45e8e1f8e44b1260583107fc23f8bc8da6d18cb331ff61d41258ecf";
->    };
->  
-> -  nativeBuildInputs = [ setuptools_scm pytest_6 ];
+###### Motivation for this change
 
-Same here: Should `pytest` be aded to `buildInputs`?
+Update pulumi-bin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110602
+base-commit: 9d6fd2ba135c5b5c85c3332604d39b43e93b8298
