@@ -1,22 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openmodelica marked as broken for years
-Date: Sat, 23 Jan 2021 12:46:13 +0000
-Message-ID: <110588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxmark3-rrg: Initial commit
+Date: Sat, 23 Jan 2021 12:46:31 +0000
+Message-ID: <110575.rc563148894@nixpkgs.nixlore.dev>
+In-Reply-To: <110575.patch.6a6867342ffa@nixpkgs.nixlore.dev>
+References: <110575@nixpkgs.nixlore.dev> <110575.patch.6a6867342ffa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110588
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110575#discussion_r563148894
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-openmodelica has been marked as broken since 1b56f7cbb497df74ffc078f9a6838263eb38cc43 and no attempt has been made to fix it. It also is improperly packaged, with dependencies such as autoconf, cmake, clang, among others placed in `buildInputs` instead of `nativeBuildInputs`
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6653,6 +6653,12 @@
+>      githubId = 7677321;
+>      name = "Paul Trehiou";
+>    };
+> +  nyanotech = {
 
-It still seems active, with the latest release on 2020-12-21, see https://openmodelica.org/newss/211-december-21-2020-openmodelica-1-16-2-released. So hopefully someone picks up maintenance of it.
-
-**Notify maintainers**
-@grwlf
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110588
+Please put this into a separate commit with the message ``maintainers: add nyanotech``.
