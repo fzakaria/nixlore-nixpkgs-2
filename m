@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-json: fix darwin build
-Date: Sat, 23 Jan 2021 18:51:33 +0000
-Message-ID: <110598.c766160225@nixpkgs.nixlore.dev>
-In-Reply-To: <110598@nixpkgs.nixlore.dev>
-References: <110598@nixpkgs.nixlore.dev>
+Subject: Re: parallel: please remove or fix
+Date: Sat, 23 Jan 2021 18:52:07 +0000
+Message-ID: <110584.c766160299@nixpkgs.nixlore.dev>
+In-Reply-To: <110584@nixpkgs.nixlore.dev>
+References: <110584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110598#issuecomment-766160225
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110584#issuecomment-766160299
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar This seems is ready for review/merge
+Well, that’s great, let’s reuse the patches from one of the other distros then. We are not violating the license of an open source project if we patch it (as long as we don’t touch the license) and there seems to be good precedence.
