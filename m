@@ -1,17 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] re2: fix for pkgsStatic
-Date: Sat, 23 Jan 2021 12:23:29 +0000
-Message-ID: <110581.c765945318@nixpkgs.nixlore.dev>
-In-Reply-To: <110581@nixpkgs.nixlore.dev>
-References: <110581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_11: 11.2.0 -> 11.2.1
+Date: Sat, 23 Jan 2021 12:23:30 +0000
+Message-ID: <110578.r574843279@nixpkgs.nixlore.dev>
+In-Reply-To: <110578@nixpkgs.nixlore.dev>
+References: <110578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110581#issuecomment-765945318
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110578#pullrequestreview-574843279
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is causing 26 rebuilds.
+Approved.
 
-ofBorg disagrees.
+Looks good to me!
+
+Reviewed-by: hugolgst <hugolgst@users.noreply.github.com>
