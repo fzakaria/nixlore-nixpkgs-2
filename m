@@ -1,33 +1,30 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cryptopp: 8.2.0 -> 8.4.0
-Date: Sat, 23 Jan 2021 00:15:10 +0000
-Message-ID: <110555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scylladb: mark as broken
+Date: Sat, 23 Jan 2021 00:15:11 +0000
+Message-ID: <110555.patch.88033a4862c1@nixpkgs.nixlore.dev>
+In-Reply-To: <110555@nixpkgs.nixlore.dev>
+References: <110555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110555/commits/88033a4862c1eb55929b8a4163da2137f377e6af
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes CVE-2019-14318.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The package does not build due to changes in Boost.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110555
-base-commit: 3322db8e36d0b32700737d8de7315bd9e9c2b21a
+ pkgs/servers/scylladb/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/scylladb/default.nix b/pkgs/servers/scylladb/default.nix
+index b0793d5e42a8..ecc79acfbe73 100644
+--- a/pkgs/servers/scylladb/default.nix
++++ b/pkgs/servers/scylladb/default.nix
+@@ -98,5 +98,6 @@ gcc8Stdenv.mkDerivation {
+     platforms = lib.platforms.linux;
+     hydraPlatforms = []; # It's huge ATM, about 18 GB.
+     maintainers = [ lib.maintainers.farlion ];
++    broken = true;
+   };
+ }
