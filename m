@@ -1,23 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedroid: init at 1.2.1
-Date: Sun, 24 Jan 2021 16:08:57 +0000
-Message-ID: <110433.rc563313863@nixpkgs.nixlore.dev>
-In-Reply-To: <110433.rc562509643@nixpkgs.nixlore.dev>
-References: <110433@nixpkgs.nixlore.dev> <110433.rc562509643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mod: 0.4.0 -> 0.4.1
+Date: Sun, 24 Jan 2021 16:16:58 +0000
+Message-ID: <110506.merged.1611505018@nixpkgs.nixlore.dev>
+In-Reply-To: <110506@nixpkgs.nixlore.dev>
+References: <110506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110433#discussion_r563313863
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110506
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/SDL_mixer/default.nix b/pkgs/development/libraries/SDL_mixer/default.nix
-> @@ -1,4 +1,9 @@
-> -{ stdenv, lib, fetchurl, SDL, libogg, libvorbis, smpeg, enableNativeMidi ? false, fluidsynth ? null }:
-> +{ stdenv, lib, fetchurl
-> +, SDL, libogg, libvorbis, smpeg, libmikmod
-> +, enableNativeMidi ? false
-> +, fluidsynth ? null
-
-Aha, I see. Thank you for your patience :-)
+Merged into master as a19fa156e2f0072974b6ffac569131fe61ec22c9.
