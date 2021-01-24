@@ -1,33 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solo5: add missing test dependencies
-Date: Sun, 24 Jan 2021 11:18:25 +0000
-Message-ID: <110674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solo5: add missing test dependencies
+Date: Sun, 24 Jan 2021 11:18:26 +0000
+Message-ID: <110674.patch.21ee5ea771b3@nixpkgs.nixlore.dev>
+In-Reply-To: <110674@nixpkgs.nixlore.dev>
+References: <110674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110674/commits/21ee5ea771b35aff00fea1b6a0dfff52befc4aa3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tests are broken on master since solo5 uses `getopt` from `util-linux` and `qemu-system-x86_64` from `qemu` in a test.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110674
-base-commit: 31e38da7337c501c4b3cb30f291a854ef4d6aba3
+ pkgs/os-specific/solo5/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/solo5/default.nix b/pkgs/os-specific/solo5/default.nix
+index 828b55fbba2f..2dbeca98051d 100644
+--- a/pkgs/os-specific/solo5/default.nix
++++ b/pkgs/os-specific/solo5/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, libseccomp }:
++{ lib, stdenv, fetchurl, pkg-config, libseccomp, util-linux, qemu }:
+ 
+ let version = "0.6.7";
+ in stdenv.mkDerivation {
+@@ -36,6 +36,7 @@ in stdenv.mkDerivation {
+   '';
+ 
+   doCheck = true;
++  checkInputs = [ util-linux qemu ];
+   checkPhase = if stdenv.hostPlatform.isLinux then
+     ''
+     patchShebangs tests
