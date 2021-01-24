@@ -1,37 +1,44 @@
-From: "vroad" <vroad@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dockerTools.buildImage deletes base image's /bin directory
-Date: Sun, 24 Jan 2021 10:37:33 +0000
-Message-ID: <110696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: 2021.1.4 -> 2021.1.5 (and more)
+Date: Sun, 24 Jan 2021 11:01:38 +0000
+Message-ID: <110653.c766328497@nixpkgs.nixlore.dev>
+In-Reply-To: <110653@nixpkgs.nixlore.dev>
+References: <110653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110696
-X-GitHub-Login: vroad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110653#issuecomment-766328497
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If centos image is specified for fromImage argument of dockerTools.buildImage, everything in /bin disappears (except packages installed with nix).
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-**Steps To Reproduce**
+Result of `nixpkgs-review pr 110653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1. clone my repository: https://github.com/vroad/nix-docker-base-image-test
-2. nix-build docker.nix
-3. docker load -i result
-4. Run `docker run --rm -it vroad/docker-base-image-test:latest ls -lah /bin/` to see files from base image is still there.
+3 packages marked as broken and skipped:
 
-**Expected behavior**
+- python39Packages.pyatmo
+- python39Packages.pybotvac
+- python39Packages.starlette
 
-/bin retains contents from centos image.
+  2 packages failed to build and are new build failures:
 
-**`nix-env --version` output**
-nix-env (Nix) 2.3.10
+- python37Packages.fastapi: log https://termbin.com/svje <https://termbin.com/svje>
+- python38Packages.fastapi: log https://termbin.com/lgxx <https://termbin.com/lgxx>
 
-**Additional context**
+12 packages built:
 
-If I specify empty array to `contents` argument, /bin is retained.
-
-I can't run any RUN instructions on Dockerfile with the newly created docker image as base, because '/bin/sh' no longer exist.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110696
+- datasette (python38Packages.datasette)
+- home-assistant
+- python37Packages.asgi-csrf
+- python37Packages.datasette
+- python37Packages.pyatmo
+- python37Packages.pybotvac
+- python37Packages.starlette
+- python38Packages.asgi-csrf
+- python38Packages.pyatmo
+- python38Packages.pybotvac
+- python38Packages.starlette
+- python39Packages.asgi-csrf
