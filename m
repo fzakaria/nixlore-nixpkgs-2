@@ -1,27 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doh-proxy-rust: init at 0.3.8
-Date: Tue, 19 Jan 2021 20:22:42 +0000
-Message-ID: <91318.rc560468256@nixpkgs.nixlore.dev>
-In-Reply-To: <91318.rc559517052@nixpkgs.nixlore.dev>
-References: <91318@nixpkgs.nixlore.dev> <91318.rc559517052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-generate-config: add Rust stub with tests
+Date: Sun, 24 Jan 2021 09:52:04 +0000
+Message-ID: <91353.c766320357@nixpkgs.nixlore.dev>
+In-Reply-To: <91353@nixpkgs.nixlore.dev>
+References: <91353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91318#discussion_r560468256
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91353#issuecomment-766320357
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/doh-proxy-rust/default.nix b/pkgs/servers/dns/doh-proxy-rust/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  doCheck = false; # no test suite, skip useless compile step
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/jedisct1/doh-server";
-> +    description = "Fast, mature, secure DoH server proxy written in Rust";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ stephank ];
-> +    platforms = platforms.all;
-
-I rebased on master with this change.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
