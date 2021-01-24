@@ -1,34 +1,18 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nheko: build with VoIP support
-Date: Sun, 24 Jan 2021 16:14:02 +0000
-Message-ID: <110595.c766375105@nixpkgs.nixlore.dev>
-In-Reply-To: <110595@nixpkgs.nixlore.dev>
-References: <110595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst-plugins-good: Add optional qt5Support
+Date: Sun, 24 Jan 2021 16:37:50 +0000
+Message-ID: <110608.c766391089@nixpkgs.nixlore.dev>
+In-Reply-To: <110608@nixpkgs.nixlore.dev>
+References: <110608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595#issuecomment-766375105
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110608#issuecomment-766391089
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased this onto #110608 with the additonal changeset
+So, I've investigated a bit the `lrelease` situation. This is a tool needed to compile translation files used by Qt applications.
+I looked at the gst-plugins-good [sources](https://github.com/GStreamer/gst-plugins-good/blob/master/ext/qt/qtplugin.pro) and found no mentions of translation (no `TRANSLATIONS` variable in the .pro or .ts files). Since the project builds and works without it I assume the meson message (`Program lrelease found: NO`) is a product of some default template/code generation but it can be ignored.
 
-```
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index e4473049ddc..3c08d9bae51 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -32,7 +32,9 @@ let
-   voipDeps = with gst_all_1; [
-     gstreamer
-     gst-plugins-base
--    gst-plugins-good
-+    (gst-plugins-good.override {
-+      qt5Support = true;
-+    })
-     gst-plugins-bad
-     libnice
-   ];
-```
-to enable qt5support in the gst plugin and successfully tested a video call.
+I think `lreleaseSupport` and qttools can be removed entirely.
