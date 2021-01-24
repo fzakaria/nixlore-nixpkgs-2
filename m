@@ -1,45 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.dulwich: 0.20.14 -> 0.20.15
-Date: Sun, 24 Jan 2021 03:07:53 +0000
-Message-ID: <107452.r574892241@nixpkgs.nixlore.dev>
-In-Reply-To: <107452@nixpkgs.nixlore.dev>
-References: <107452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
+Date: Sun, 24 Jan 2021 06:09:20 +0000
+Message-ID: <107424.c766298461@nixpkgs.nixlore.dev>
+In-Reply-To: <107424@nixpkgs.nixlore.dev>
+References: <107424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107452#pullrequestreview-574892241
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-766298461
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Reminder: Please review!**
 
-LGTM
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-Result of nixpkgs-review pr 107452 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  23 packages built:
+---
 
-- breezy (python38Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- errbot
-- flatpak-builder
-- hydra-unstable
-- klaus (python38Packages.klaus)
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python37Packages.breezy
-- python37Packages.check-manifest
-- python37Packages.dulwich
-- python37Packages.klaus
-- python38Packages.check-manifest
-- python38Packages.dulwich
-- python39Packages.dulwich
-- python39Packages.klaus
-- rabbitvcs
-- reno
-- vcstool
-- xandikos
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
