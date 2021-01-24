@@ -1,33 +1,67 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nomad-driver-podman: init at 0.2.0
-Date: Sun, 24 Jan 2021 15:33:17 +0000
-Message-ID: <110701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nomad-driver-podman: init at 0.2.0
+Date: Sun, 24 Jan 2021 15:33:18 +0000
+Message-ID: <110701.patch.af18ee1f2616@nixpkgs.nixlore.dev>
+In-Reply-To: <110701@nixpkgs.nixlore.dev>
+References: <110701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110701/commits/af18ee1f2616d11e8df33d1d95ed4c6070ace030
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Initialize the Nomad Podman driver at version 0.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110701
-base-commit: 5c7e19604efa1e325a34a04a410897bb5dde2efe
+ .../cluster/nomad-driver-podman/default.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
+new file mode 100644
+index 000000000000..fad83bb3dbf8
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
+@@ -0,0 +1,28 @@
++{ lib , buildGoModule , fetchFromGitHub, procps, podman }:
++
++buildGoModule rec {
++  pname = "nomad-driver-podman";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1a2alapqm7wnkjm9cg0gvi63pkaila9lhsa5razv0vprhg1k84gy";
++  };
++
++  vendorSha256 = "1zs5y0zfi8dd9w371hpmah4iwxahgvaf70biqqdw3c9yp6yw2rwq";
++
++  subPackages = [ "." ];
++
++  # some tests require a running podman service
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://www.github.com/hashicorp/nomad-driver-podman";
++    description = "Podman task driver for Nomad";
++    platforms = platforms.unix;
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ cpcloud ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aed59f0ca807..34c348ee575c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6448,6 +6448,8 @@ in
+     nvidiaGpuSupport = config.cudaSupport or false;
+   };
+ 
++  nomad-driver-podman = callPackage ../applications/networking/cluster/nomad-driver-podman { };
++
+   notable = callPackage ../applications/misc/notable { };
+ 
+   nvchecker = with python3Packages; toPythonApplication nvchecker;
