@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Sun, 24 Jan 2021 18:00:43 +0000
-Message-ID: <109561.rc563327495@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 18:04:49 +0000
+Message-ID: <109561.rc563327883@nixpkgs.nixlore.dev>
 In-Reply-To: <109561.rc562226775@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev> <109561.rc562226775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r563327495
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r563327883
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        cfg.generate_private_key == true || cfg.tls_cert != null ||
 > +        cfg.tls_key != null)
 
-I guess you meant to say
-> The reason was that cfg.tls_cert is both the path to the key you want to generate or the one provided by the user
+The generatePrivateKey option reduces the need for manual interaction upon first time setup, I don't think most people will use tlsCert/tslKey because if you do a reverse proxy, this will be handled by nginx.
 
-But I'm still very confused about this explanation. How about adding an explanation for how it works to the `tlsCert`, `tlsKey` and/or `generatePrivateKey` options?
-
-I think such a service is valuable if it reduces the need for manual interaction.
+Would it be excessive to add a generateTLS option (or generateTLSKey and generateTLSCert options) to make this more clear?
