@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dysnomia: add types
-Date: Sun, 24 Jan 2021 13:01:25 +0000
-Message-ID: <110679.rc563289383@nixpkgs.nixlore.dev>
-In-Reply-To: <110679.patch.ac46e2fd7ce5@nixpkgs.nixlore.dev>
-References: <110679@nixpkgs.nixlore.dev> <110679.patch.ac46e2fd7ce5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.26 -> 6.0.27
+Date: Sun, 24 Jan 2021 13:01:36 +0000
+Message-ID: <110668.rc563289400@nixpkgs.nixlore.dev>
+In-Reply-To: <110668.rc563286068@nixpkgs.nixlore.dev>
+References: <110668@nixpkgs.nixlore.dev> <110668.rc563286068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110679#discussion_r563289383
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110668#discussion_r563289400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
-> @@ -103,30 +103,36 @@ in
-> [...]
->          description = "An attribute set in which each attribute represents a machine property. Optionally, these values can be shell substitutions.";
-> +        type = types.attrsOf types.str;
->          default = {};
->        };
->  
->        containers = mkOption {
->          description = "An attribute set in which each key represents a container and each value an attribute set providing its configuration properties";
-> +        type = types.attrsOf types.attrs;
+> diff --git a/pkgs/tools/security/metasploit/update.sh b/pkgs/tools/security/metasploit/update.sh
+> @@ -12,6 +12,7 @@ sed -i "s#refs/tags/.*#refs/tags/$latest\"#" Gemfile
+>  bundler install
+>  bundix
+>  sed -i '/[ ]*dependencies =/d' gemset.nix
+> +sed -i -e '$a\' gemset.nix
 
-Should this be more specific?
+Indeed, thanks.
