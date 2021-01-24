@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3{9,10}: add tzdata to config
-Date: Sun, 24 Jan 2021 17:23:23 +0000
-Message-ID: <110622.c766398099@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 17:23:40 +0000
+Message-ID: <110622.c766398132@nixpkgs.nixlore.dev>
 In-Reply-To: <110622@nixpkgs.nixlore.dev>
 References: <110622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110622#issuecomment-766398099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110622#issuecomment-766398132
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, almost the exact same patch. lol
+I'll close in favor of  #103993
