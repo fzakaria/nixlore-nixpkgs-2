@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: Add installCheckPhase
-Date: Sat, 23 Jan 2021 23:40:02 +0000
-Message-ID: <110517.c766207867@nixpkgs.nixlore.dev>
-In-Reply-To: <110517@nixpkgs.nixlore.dev>
-References: <110517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.capstone: aarch64 platform name
+Date: Sun, 24 Jan 2021 00:01:28 +0000
+Message-ID: <110548.c766236454@nixpkgs.nixlore.dev>
+In-Reply-To: <110548@nixpkgs.nixlore.dev>
+References: <110548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110517#issuecomment-766207867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110548#issuecomment-766236454
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus build failed.
+@jonringer is this approach acceptable?
