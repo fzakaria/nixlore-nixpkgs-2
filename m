@@ -1,21 +1,19 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk15-bootstrap: fix i686 build
-Date: Sun, 24 Jan 2021 21:59:51 +0000
-Message-ID: <101474.c766439607@nixpkgs.nixlore.dev>
-In-Reply-To: <101474@nixpkgs.nixlore.dev>
-References: <101474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
+Date: Sun, 24 Jan 2021 22:35:51 +0000
+Message-ID: <101071.c766451705@nixpkgs.nixlore.dev>
+In-Reply-To: <101071@nixpkgs.nixlore.dev>
+References: <101071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101474#issuecomment-766439607
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-766451705
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this is still needed. The tests mentioned above are still failing.
+> @SuperSandro2000 sorry for the delay, I do not receive mail when a label is added.
 
-I took another go at building the packages and now also got similar segfaults as @andir.
+I added the automatically to several hundred PRs.
 
-The issue seems to be the used gcc version. I tried it with gcc 8, 9 and 10, and only the gcc8 build succeeds. When looking at the Debian build of `openjdk-12`, they also use at most [gcc8](https://salsa.debian.org/openjdk-team/openjdk/-/blob/openjdk-12/debian/rules#L286-287), so I switch the `opendk-12` build to `gcc8Stdenv`.
-
-@andir Can you please try to build the new version with gcc8 again?
+@Mic92 could you take a look at this?
