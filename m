@@ -1,33 +1,62 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] m4acut: Init at 0.1.2
-Date: Sun, 24 Jan 2021 06:16:41 +0000
-Message-ID: <110660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] m4acut: Init at 0.1.2
+Date: Sun, 24 Jan 2021 06:16:42 +0000
+Message-ID: <110660.patch.04bbff560d85@nixpkgs.nixlore.dev>
+In-Reply-To: <110660@nixpkgs.nixlore.dev>
+References: <110660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110660/commits/04bbff560d851e706aa6c8d3efda9ac68a0ad743
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make m4acut available.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-    0 → 39,646,096
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110660
-base-commit: 916815204eac9e4a41f263dd9855e51380135674
+ pkgs/applications/audio/m4acut/default.nix | 23 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/audio/m4acut/default.nix
+
+diff --git a/pkgs/applications/audio/m4acut/default.nix b/pkgs/applications/audio/m4acut/default.nix
+new file mode 100644
+index 000000000000..6dab4668b913
+--- /dev/null
++++ b/pkgs/applications/audio/m4acut/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, autoreconfHook, fetchFromGitHub, l-smash }:
++stdenv.mkDerivation rec {
++  pname = "m4acut";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "nu774";
++    repo = "m4acut";
++    rev = "v${version}";
++    sha256 = "1hzf9f1fzmlpnxjaxhs2w22wzb28vd87ycaddnix1mmhvh3nvzkd";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ l-smash ];
++
++  meta = with lib; {
++    description = "Losslessly & gaplessly cut m4a (AAC in MP4) files.";
++    homepage = "https://github.com/nu774/m4acut";
++    license = with licenses; [ bsdOriginal zlib ];
++    maintainers = [ maintainers.chkno ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80f893ac8ec5..00610269eeef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23216,6 +23216,8 @@ in
+ 
+   lyx = libsForQt5.callPackage ../applications/misc/lyx { };
+ 
++  m4acut = callPackage ../applications/audio/m4acut { };
++
+   mac = callPackage ../development/libraries/mac { };
+ 
+   macdylibbundler = callPackage ../development/tools/misc/macdylibbundler { inherit (darwin) cctools; };
