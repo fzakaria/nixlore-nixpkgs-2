@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader 2020.12 -> 2021.01
-Date: Sun, 24 Jan 2021 01:51:22 +0000
-Message-ID: <110648.rc563223812@nixpkgs.nixlore.dev>
-In-Reply-To: <110648.patch.26994cd38489@nixpkgs.nixlore.dev>
-References: <110648@nixpkgs.nixlore.dev> <110648.patch.26994cd38489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix libretro.play on gcc10
+Date: Sun, 24 Jan 2021 01:58:05 +0000
+Message-ID: <110650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110648#discussion_r563223812
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110650
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
-> @@ -11,12 +11,12 @@
-> [...]
->  in stdenv.mkDerivation rec {
->    pname = "koreader";
-> -  version = "2020.12";
-> +  version = "2021.01";
->  
->    src = fetchurl {
->      url =
->        "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
+Update to latest play which supports gcc 10.
 
-```suggestion
-    url = "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
-```
+Also fix on macOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110650
+base-commit: 51ea8553760a2bb7bedd2575d149722767b28763
