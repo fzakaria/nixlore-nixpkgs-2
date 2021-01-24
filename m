@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vault: Support multiple config files (no secrets in store)
-Date: Sat, 23 Jan 2021 23:10:53 +0000
-Message-ID: <108411.r574883168@nixpkgs.nixlore.dev>
-In-Reply-To: <108411@nixpkgs.nixlore.dev>
-References: <108411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd: add verbose option
+Date: Sun, 24 Jan 2021 02:06:30 +0000
+Message-ID: <108294.c766275560@nixpkgs.nixlore.dev>
+In-Reply-To: <108294@nixpkgs.nixlore.dev>
+References: <108294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108411#pullrequestreview-574883168
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108294#issuecomment-766275560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @GrahamcOfBorg test grub
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+aarch64 failed.
