@@ -1,15 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: rectify meta.license
-Date: Sun, 24 Jan 2021 09:38:09 +0000
-Message-ID: <110539.c766318654@nixpkgs.nixlore.dev>
-In-Reply-To: <110539@nixpkgs.nixlore.dev>
-References: <110539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.10.7 -> 0.10.8
+Date: Sun, 24 Jan 2021 09:55:42 +0000
+Message-ID: <110518.r574913270@nixpkgs.nixlore.dev>
+In-Reply-To: <110518@nixpkgs.nixlore.dev>
+References: <110518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110539#issuecomment-766318654
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110518#pullrequestreview-574913270
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and adapted to current MMC version in master.
+Approved.
+
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
