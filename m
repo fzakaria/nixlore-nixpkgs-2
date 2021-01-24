@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow fetchipfs to work with gateways
-Date: Sat, 23 Jan 2021 21:02:34 +0000
-Message-ID: <93662.c766178459@nixpkgs.nixlore.dev>
-In-Reply-To: <93662@nixpkgs.nixlore.dev>
-References: <93662@nixpkgs.nixlore.dev>
+Subject: Re: lightworks needs libGL.so.1
+Date: Sun, 24 Jan 2021 17:31:11 +0000
+Message-ID: <94012.c766399219@nixpkgs.nixlore.dev>
+In-Reply-To: <94012@nixpkgs.nixlore.dev>
+References: <94012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93662#issuecomment-766178459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94012#issuecomment-766399219
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
