@@ -1,27 +1,17 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Sun, 24 Jan 2021 18:19:02 +0000
-Message-ID: <109561.rc563329663@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.rc562226775@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.rc562226775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/nomad: enforce specific data_dir semantics
+Date: Sun, 24 Jan 2021 18:20:01 +0000
+Message-ID: <109768.r574955923@nixpkgs.nixlore.dev>
+In-Reply-To: <109768@nixpkgs.nixlore.dev>
+References: <109768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r563329663
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109768#pullrequestreview-574955923
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,179 @@
-> [...]
-> +        };
-> +      };
-> +    }
-> +    )
-> +    (lib.mkIf
-> +      (cfg.enable &&
-> +        cfg.generate_private_key == true || cfg.tls_cert != null ||
-> +        cfg.tls_key != null)
+Approved.
 
-I think the changes make it clearer. Let me know what you think.
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
