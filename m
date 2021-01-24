@@ -1,27 +1,19 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/teams: add beam team
-Date: Sun, 24 Jan 2021 08:19:53 +0000
-Message-ID: <110623.rc563256327@nixpkgs.nixlore.dev>
-In-Reply-To: <110623.patch.35056b3b61a9@nixpkgs.nixlore.dev>
-References: <110623@nixpkgs.nixlore.dev> <110623.patch.35056b3b61a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.26 -> 6.0.27
+Date: Sun, 24 Jan 2021 08:22:48 +0000
+Message-ID: <110668.c766310396@nixpkgs.nixlore.dev>
+In-Reply-To: <110668@nixpkgs.nixlore.dev>
+References: <110668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623#discussion_r563256327
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110668#issuecomment-766310396
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -29,6 +29,20 @@ with lib.maintainers; {
-> [...]
-> +    members = [
-> +      Br1ght0ne
-> +      ankhers
-> +      couchemar
-> +      gleber
-> +      happysalada
-> +      havvy
-> +      sjmackenzie
+Result of `nixpkgs-review pr 110668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please remove my account name.
+  1 package built:
+
+- msf (metasploit)
