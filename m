@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] node-packages: updates, including node2nix 1.9.0
-Date: Sun, 24 Jan 2021 14:13:32 +0000
-Message-ID: <110394.rc563298614@nixpkgs.nixlore.dev>
-In-Reply-To: <110394@nixpkgs.nixlore.dev>
-References: <110394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] pythonPackages.virtualenv: 20.2.1 -> 20.3.1
+Date: Sun, 24 Jan 2021 14:18:14 +0000
+Message-ID: <110474.rc563299322@nixpkgs.nixlore.dev>
+In-Reply-To: <110474.rc562620375@nixpkgs.nixlore.dev>
+References: <110474@nixpkgs.nixlore.dev> <110474.rc562620375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110394#discussion_r563298614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110474#discussion_r563299322
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-> @@ -2,6 +2,7 @@
->  , git, bash, gzip, openssh, pam
->  , sqliteSupport ? true
->  , pamSupport ? true
-> +, nixosTests
+> diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+> @@ -47,10 +54,34 @@ buildPythonPackage rec {
+> [...]
+> +
+> +  preCheck = "export HOME=$(mktemp -d)";
+> +
+> +  # Ignore tests which requires network access
+> +  pytestFlagsArray = [
+> +    "--ignore tests/unit/create/test_creator.py"
+> +    "--ignore tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+> +  ];
 
-Can you drop this commit?
+@dotlambda you forgot this.
