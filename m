@@ -1,15 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.caqti: init at 1.3.0
-Date: Sun, 24 Jan 2021 18:55:42 +0000
-Message-ID: <110657.c766412682@nixpkgs.nixlore.dev>
-In-Reply-To: <110657@nixpkgs.nixlore.dev>
-References: <110657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: fix zsh exit code
+Date: Sun, 24 Jan 2021 19:14:17 +0000
+Message-ID: <110676.merged.1611515657@nixpkgs.nixlore.dev>
+In-Reply-To: <110676@nixpkgs.nixlore.dev>
+References: <110676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110657#issuecomment-766412682
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110676
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review.  I fixed up the comments, plus made some corrections to `ocamlPackages.mariadb`.
+Merged into master as 52fc21b10f7c0a26c71734c41d7c1103fbdf8c40.
