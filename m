@@ -1,22 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convco: init at 0.3.2
-Date: Sun, 24 Jan 2021 12:37:45 +0000
-Message-ID: <110375.c766341247@nixpkgs.nixlore.dev>
-In-Reply-To: <110375@nixpkgs.nixlore.dev>
-References: <110375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] vlc: 3.0.11.1 -> 3.0.12
+Date: Sun, 24 Jan 2021 12:40:58 +0000
+Message-ID: <110386.r574926318@nixpkgs.nixlore.dev>
+In-Reply-To: <110386@nixpkgs.nixlore.dev>
+References: <110386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110375#issuecomment-766341247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110386#pullrequestreview-574926318
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 110375` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+nixpkgs-review says:
 
-1 package built:
+```
+19 packages built:
+libsForQt5.elisa libsForQt5.phonon-backend-vlc libsForQt512.phonon-backend-vlc libsForQt514.elisa libsForQt514.phonon-backend-vlc libvlc megaglest minitube obs-linuxbrowser obs-studio obs-v4l2sink obs-wlrobs pympress python27Packages.python-vlc python37Packages.python-vlc python38Packages.python-vlc strawberry tribler vlc
+```
 
-- convco
+Only obs-ndi failed which seems to be expected.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
