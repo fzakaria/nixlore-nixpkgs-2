@@ -1,17 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: updates
-Date: Sun, 24 Jan 2021 00:45:21 +0000
-Message-ID: <110644.c766250564@nixpkgs.nixlore.dev>
-In-Reply-To: <110644@nixpkgs.nixlore.dev>
-References: <110644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development/python-modules: stdenv.lib -> lib
+Date: Sun, 24 Jan 2021 00:52:03 +0000
+Message-ID: <110645.r574887406@nixpkgs.nixlore.dev>
+In-Reply-To: <110645@nixpkgs.nixlore.dev>
+References: <110645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110644#issuecomment-766250564
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110645#pullrequestreview-574887406
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I dont get your comment, this is all generated as recommended by:
-`pkgs/misc/vim-plugins/update.py  --add tami5/sql.nvim --add nvim-telescope/telescope-frecency.nvim --add wbthomason/packer.nvim`
-Checking out changes commit by commit is quite straightforward.
+Approved.
+
+0 rebuilds
+
+Reviewed-by: siraben <siraben@users.noreply.github.com>
