@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: samba-4.12.6: 3 advisories [10.0]
-Date: Sat, 23 Jan 2021 22:18:35 +0000
-Message-ID: <99848.c766188520@nixpkgs.nixlore.dev>
-In-Reply-To: <99848@nixpkgs.nixlore.dev>
-References: <99848@nixpkgs.nixlore.dev>
+Subject: Re: Ability to override kicad-unstable version
+Date: Sun, 24 Jan 2021 05:07:58 +0000
+Message-ID: <100045.c766292562@nixpkgs.nixlore.dev>
+In-Reply-To: <100045@nixpkgs.nixlore.dev>
+References: <100045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99848#issuecomment-766188520
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100045#issuecomment-766292562
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.samba.org/samba/security/CVE-2018-1057.html and https://www.samba.org/samba/security/CVE-2018-1050.html only affect Samba < 4.8
+with #100066 merged, can this issue not be closed?
