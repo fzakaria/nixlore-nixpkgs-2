@@ -1,27 +1,81 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] pythonPackages.virtualenv: 20.2.1 -> 20.3.1
-Date: Sun, 24 Jan 2021 15:38:29 +0000
-Message-ID: <110474.rc563309890@nixpkgs.nixlore.dev>
-In-Reply-To: <110474.rc562620375@nixpkgs.nixlore.dev>
-References: <110474@nixpkgs.nixlore.dev> <110474.rc562620375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: Init at 2.3.0
+Date: Sun, 24 Jan 2021 15:40:46 +0000
+Message-ID: <110505.c766369814@nixpkgs.nixlore.dev>
+In-Reply-To: <110505@nixpkgs.nixlore.dev>
+References: <110505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110474#discussion_r563309890
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110505#issuecomment-766369814
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-> @@ -47,10 +54,34 @@ buildPythonPackage rec {
-> [...]
-> +
-> +  preCheck = "export HOME=$(mktemp -d)";
-> +
-> +  # Ignore tests which requires network access
-> +  pytestFlagsArray = [
-> +    "--ignore tests/unit/create/test_creator.py"
-> +    "--ignore tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
-> +  ];
+@andyrichardson So had some time today and I figured it out. This is how I got it to work:
 
-It doesn't work. See https://github.com/NixOS/nixpkgs/pull/108529#issuecomment-766361674.
+```nix
+hashicorp.terraform = callPackage ./hashicorp-terraform {};
+```
+
+---
+
+**default.nix**
+```nix
+{ lib, fetchurl, vscode-utils, terraform-ls }:
+
+vscode-utils.buildVscodeMarketplaceExtension rec {
+  mktplcRef = {
+    name = "terraform";
+    publisher = "hashicorp";
+    version = "2.4.0";
+  };
+
+  vsix = fetchurl {
+    name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
+    url = "https://github.com/hashicorp/vscode-terraform/releases/download/v${mktplcRef.version}/terraform-${mktplcRef.version}.vsix";
+    sha256 = "14waz0yv25f4l46y84px2g58qnawbzp1p24zrfjqlxmp99kx009n";
+  };
+
+  patches = [ ./fix-terraform-ls.patch ];
+
+  postPatch = ''
+    substituteInPlace out/extension.js --replace TERRAFORM-LS-PATH ${terraform-ls}/bin/terraform-ls
+  '';
+
+  meta = with lib; { 
+    license = licenses.mit; 
+  };
+}
+```
+
+---
+
+**fix-terraform-ls.patch**
+```patch
+diff --git a/out/extension.js b/out/extension.js
+index 1de8aab..e2b3a3e 100644
+--- a/out/extension.js
++++ b/out/extension.js
+@@ -204,19 +204,7 @@ function pathToBinary() {
+         if (!_pathToBinaryPromise) {
+             let command = vscodeUtils_1.config('terraform').get('languageServer.pathToBinary');
+             if (!command) { // Skip install/upgrade if user has set custom binary path
+-                const installDir = `${extensionPath}/lsp`;
+-                const installer = new languageServerInstaller_1.LanguageServerInstaller();
+-                try {
+-                    yield installer.install(installDir);
+-                }
+-                catch (err) {
+-                    vscode.window.showErrorMessage(err);
+-                    throw err;
+-                }
+-                finally {
+-                    yield installer.cleanupZips(installDir);
+-                }
+-                command = `${installDir}/terraform-ls`;
++                command = 'TERRAFORM-LS-PATH';
+             }
+             _pathToBinaryPromise = Promise.resolve(command);
+         }
+```
