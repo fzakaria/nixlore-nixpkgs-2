@@ -1,25 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate to -fno-common
-Date: Sun, 24 Jan 2021 14:20:50 +0000
-Message-ID: <110571.rc563299649@nixpkgs.nixlore.dev>
-In-Reply-To: <110571.rc563270244@nixpkgs.nixlore.dev>
-References: <110571@nixpkgs.nixlore.dev> <110571.rc563270244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0 (fix the build)
+Date: Sun, 24 Jan 2021 14:23:51 +0000
+Message-ID: <110688.c766356334@nixpkgs.nixlore.dev>
+In-Reply-To: <110688@nixpkgs.nixlore.dev>
+References: <110688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571#discussion_r563299649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688#issuecomment-766356334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
-> @@ -17,6 +17,11 @@ in stdenv.mkDerivation {
->  
->    enableParallelBuilding = true;
->  
-> +  # GCC 10 changed this default, causing cpio not to compile. This was
-> +  # necessary as of Jan 2021 (version 2.13); if a new release comes out, check
-> +  # if it's still needed and remove it if not.
-> +  NIX_CFLAGS_COMPILE = "-fcommon";
+Result of `nixpkgs-review pr 110688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It goes to staging anyway so we don't really need to worry about stdenv rebuilds.
+  2 packages marked as broken and skipped:
+
+- python39Packages.scikit-tda
+- python39Packages.umap-learn
+
+  5 packages failed to build:
+
+- python37Packages.scikit-tda
+- python37Packages.umap-learn
+- python38Packages.scikit-tda
+- python38Packages.umap-learn
+- python39Packages.pynndescent
+
+  2 packages built:
+
+- python37Packages.pynndescent
+- python38Packages.pynndescent
