@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/buildbot: add pythonPackages type
-Date: Sun, 24 Jan 2021 12:21:31 +0000
-Message-ID: <110682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/buildbot: add pythonPackages type
+Date: Sun, 24 Jan 2021 12:21:32 +0000
+Message-ID: <110682.patch.72691e14ec26@nixpkgs.nixlore.dev>
+In-Reply-To: <110682@nixpkgs.nixlore.dev>
+References: <110682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110682/commits/72691e14ec2616aa359c6395265464d7a57cd918
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes in the list of #76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110682
-base-commit: c2785a405b0ce956fa0ede82963d7951a7ff10f1
+ .../modules/services/continuous-integration/buildbot/master.nix  | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
+index e1950b91382b..d30d94c53cc3 100644
+--- a/nixos/modules/services/continuous-integration/buildbot/master.nix
++++ b/nixos/modules/services/continuous-integration/buildbot/master.nix
+@@ -223,6 +223,7 @@ in {
+       };
+ 
+       pythonPackages = mkOption {
++        type = types.listOf types.package;
+         default = pythonPackages: with pythonPackages; [ ];
+         defaultText = "pythonPackages: with pythonPackages; [ ]";
+         description = "Packages to add the to the PYTHONPATH of the buildbot process.";
