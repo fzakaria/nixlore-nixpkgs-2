@@ -1,17 +1,25 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] mutt: fix for CVE-2021-3181
-Date: Sun, 24 Jan 2021 14:04:47 +0000
-Message-ID: <110692.c766353458@nixpkgs.nixlore.dev>
-In-Reply-To: <110692@nixpkgs.nixlore.dev>
-References: <110692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zydis: init at 3.1.0
+Date: Sun, 24 Jan 2021 14:09:50 +0000
+Message-ID: <110642.rc563298218@nixpkgs.nixlore.dev>
+In-Reply-To: <110642.patch.ed4a34a945ba@nixpkgs.nixlore.dev>
+References: <110642@nixpkgs.nixlore.dev> <110642.patch.ed4a34a945ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110692#issuecomment-766353458
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110642#discussion_r563298218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should wait to for the CVE evaluation
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29702,4 +29702,6 @@ in
+>    lc3tools = callPackage ../development/tools/lc3tools {};
+>  
+>    zktree = callPackage ../applications/misc/zktree {};
+> +
+> +  zydis = callPackage ../development/tools/zydis { };
 
-I thought so. I didn't expect this to get merged, I just wanted to have a go at it and thought might as well also upload it. I'll set this to draft but I can close it if there's no reason to keep it.
+```suggestion
+  zydis = callPackage ../development/libraries/zydis { };
+```
