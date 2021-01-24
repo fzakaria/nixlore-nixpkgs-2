@@ -1,33 +1,33 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chiaki: 2.0.1 -> 2.1.0 (+ licensing fix)
-Date: Sun, 24 Jan 2021 06:53:00 +0000
-Message-ID: <110661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chiaki: fix license information (GPLv3+ -> AGPLv3)
+Date: Sun, 24 Jan 2021 06:53:01 +0000
+Message-ID: <110661.patch.4c45543736b1@nixpkgs.nixlore.dev>
+In-Reply-To: <110661@nixpkgs.nixlore.dev>
+References: <110661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110661/commits/4c45543736b129577cda381fd3226f5eabe2d514
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release, and I noticed while checking old changelogs that we missed a relicensing during the 2.0 version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This was changed by upstream in the 2.0 release and missed when we
+update the nixpkgs package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110661
-base-commit: 2a9f33600cd8aa3c72fdcdbcc74bdd8096b81ab3
+ pkgs/games/chiaki/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+index e3a2560ac101..8acd9deff401 100644
+--- a/pkgs/games/chiaki/default.nix
++++ b/pkgs/games/chiaki/default.nix
+@@ -57,7 +57,7 @@ mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
+     description = "Free and Open Source PlayStation Remote Play Client";
+-    license = licenses.gpl3Plus;
++    license = licenses.agpl3Only;
+     maintainers = with maintainers; [ delroth ];
+     platforms = platforms.all;
+   };
