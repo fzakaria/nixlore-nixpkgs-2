@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoreconfHook: make overridable
-Date: Sun, 24 Jan 2021 23:47:54 +0000
-Message-ID: <110728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoreconfHook: make overridable
+Date: Sun, 24 Jan 2021 23:47:55 +0000
+Message-ID: <110728.patch.f8b82c802b72@nixpkgs.nixlore.dev>
+In-Reply-To: <110728@nixpkgs.nixlore.dev>
+References: <110728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110728/commits/f8b82c802b72f270284e774cf15a170160c6bd4b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Some packages have specific autotools requirements that don't apply to
 any other packages.  We want to be able to use autoreconfHook for
@@ -27,20 +27,43 @@ custom autoreconfHook can be passed to a package like this:
 
 And we can simplify the definitions of our existing autoreconfHook264
 and autoreconfHook269 attributes.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110728
-base-commit: b08546147319998ae98771d94de62521831325dc
+ pkgs/top-level/all-packages.nix | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eae36ef2a49e..f43302a3cbb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -112,17 +112,21 @@ in
+     { name = "auto-blas-hook"; deps = [ blas lapack ]; }
+     ../build-support/setup-hooks/audit-blas.sh;
+ 
+-  autoreconfHook = makeSetupHook
+-    { deps = [ autoconf automake gettext libtool ]; }
+-    ../build-support/setup-hooks/autoreconf.sh;
+-
+-  autoreconfHook264 = makeSetupHook
+-    { deps = [ autoconf264 automake111x gettext libtool ]; }
+-    ../build-support/setup-hooks/autoreconf.sh;
++  autoreconfHook = callPackage (
++    { makeSetupHook, autoconf, automake, gettext, libtool }:
++    makeSetupHook
++      { deps = [ autoconf automake gettext libtool ]; }
++      ../build-support/setup-hooks/autoreconf.sh
++  ) { };
++
++  autoreconfHook264 = autoreconfHook.override {
++    autoconf = autoconf264;
++    automake = automake111x;
++  };
+ 
+-  autoreconfHook269 = makeSetupHook
+-    { deps = [ autoconf269 automake gettext libtool ]; }
+-    ../build-support/setup-hooks/autoreconf.sh;
++  autoreconfHook269 = autoreconfHook.override {
++    autoconf = autoconf269;
++  };
+ 
+   autoPatchelfHook = makeSetupHook { name = "auto-patchelf-hook"; }
+     ../build-support/setup-hooks/auto-patchelf.sh;
