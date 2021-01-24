@@ -1,21 +1,29 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
-Date: Sun, 24 Jan 2021 06:09:20 +0000
-Message-ID: <107424.c766298461@nixpkgs.nixlore.dev>
-In-Reply-To: <107424@nixpkgs.nixlore.dev>
-References: <107424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ike-scan: init at 1.9.4
+Date: Sun, 24 Jan 2021 07:46:55 +0000
+Message-ID: <107314.rc563252804@nixpkgs.nixlore.dev>
+In-Reply-To: <107314.rc563224852@nixpkgs.nixlore.dev>
+References: <107314@nixpkgs.nixlore.dev> <107314.rc563224852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-766298461
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107314#discussion_r563252804
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/tools/security/ike-scan/default.nix b/pkgs/tools/security/ike-scan/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    autoconf
+> +    automake
+> +    openssl
+> +  ];
+> +
+> +  preConfigure = ''
+> +    aclocal
+> +    autoreconf -s -i
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Thanks for your feedback.
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Changed.
