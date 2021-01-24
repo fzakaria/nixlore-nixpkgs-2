@@ -1,23 +1,27 @@
 From: "dguenther" <dguenther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
-Date: Sun, 24 Jan 2021 05:13:31 +0000
-Message-ID: <110652.rc563239076@nixpkgs.nixlore.dev>
-In-Reply-To: <110652.rc563225985@nixpkgs.nixlore.dev>
-References: <110652@nixpkgs.nixlore.dev> <110652.rc563225985@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 05:13:49 +0000
+Message-ID: <110652.rc563239097@nixpkgs.nixlore.dev>
+In-Reply-To: <110652.rc563226113@nixpkgs.nixlore.dev>
+References: <110652@nixpkgs.nixlore.dev> <110652.rc563226113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r563239076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r563239097
 X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -61,8 +64,8 @@ in stdenv.mkDerivation rec {
+> @@ -98,17 +102,16 @@ in stdenv.mkDerivation rec {
+> [...]
+>        | xargs sed -i 's/yarn install/yarn install --offline/g'
 >  
->      # to get hash values use nix-build -A code-server.prefetchYarnCache
->      outputHash = {
-> -      x86_64-linux = "1443qwkllb714s4qw3b9y1mcc6p2ykgc02pw2k3z2gczvvr0g8qv";
-> -      aarch64-linux = "1443qwkllb714s4qw3b9y1mcc6p2ykgc02pw2k3z2gczvvr0g8qv";
+> +    substituteInPlace ci/dev/postinstall.sh \
+> +      --replace 'yarn' 'yarn --ignore-scripts'
+> +
+>      # remove download of coder-cloud agent
+> -    sed -i ':a;N;$!ba;s/OS=.*agent//' ci/build/npm-postinstall.sh
+> +    sed -i ':a;N;$!ba;s/\n  OS=.*work"\n  fi\n//' ci/build/npm-postinstall.sh
 
-I had removed it since it wasn't in `meta.platforms`, I'll add it back though
+👍 I'll add a patch for this
