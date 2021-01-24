@@ -1,27 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Sat, 23 Jan 2021 23:11:07 +0000
-Message-ID: <109393.rc563210927@nixpkgs.nixlore.dev>
-In-Reply-To: <109393.rc563158391@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev> <109393.rc563158391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diskcache: 4.1.0 -> 5.1.0
+Date: Sun, 24 Jan 2021 00:08:58 +0000
+Message-ID: <109362.c766241879@nixpkgs.nixlore.dev>
+In-Reply-To: <109362@nixpkgs.nixlore.dev>
+References: <109362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r563210927
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109362#issuecomment-766241879
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/bee/bee-clef.nix b/pkgs/applications/networking/bee/bee-clef.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  # this intentionally reproduces the same directory structure as it
-> +  # is in the upstream repo, but only copies the files that are
-> +  # needed.
-> +  installPhase = ''
-> +    mkdir -p $out/lib/systemd/system
-> +    cp packaging/clef-service $out
-> +    #TODO delme substituteAll ${./ensure-clef-account} $out/ensure-clef-account
-> +    cp ${./ensure-clef-account} $out/ensure-clef-account
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Another possibility you could consider is installing the `bee-clef` files in the `go-ethereum` package as well, since they are mostly text files the impact on size should be minimal and it'd save a second package.
+Result of `nixpkgs-review pr 109362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- python37Packages.diskcache
+- python37Packages.slicedimage
+- python38Packages.diskcache
+- python38Packages.slicedimage
+- python39Packages.diskcache
