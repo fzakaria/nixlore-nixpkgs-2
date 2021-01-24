@@ -1,45 +1,27 @@
-From: "ishan9299" <ishan9299@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM doesn't show the wayland session when logging in.
-Date: Sun, 24 Jan 2021 11:31:58 +0000
-Message-ID: <110288.c766332602@nixpkgs.nixlore.dev>
-In-Reply-To: <110288@nixpkgs.nixlore.dev>
-References: <110288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Sun, 24 Jan 2021 11:41:48 +0000
+Message-ID: <110512.rc563279483@nixpkgs.nixlore.dev>
+In-Reply-To: <110512.rc563274923@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev> <110512.rc563274923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110288#issuecomment-766332602
-X-GitHub-Login: ishan9299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r563279483
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried some things  
-```nix
-  services = {
-    xserver = {
-      enable = true;
-      layout = "us"; # keyboard layout
-      # Enable GDM
-      displayManager = {
-        lightdm.enable = false;
-        defaultSession = "sway";
-        gdm.enable = true;
-        gdm.debug = true;
-        gdm.wayland = true;
-      };
-      desktopManager = {
-        gnome3.enable = true;
-        xterm.enable = false;
-      };
-      # Enable TouchInputs
-      libinput.enable = true;
-    };
-    gnome3 = {
-      # gnome-remote-desktop.enable = true;
-      gnome-keyring.enable = true;
-      sushi.enable = true;
-      gnome-user-share.enable = true;
-      core-shell.enable = true;
-    };
-  };
-```
-Inshort I added sway as the default session for gdm but sway doesn't show up. The logs above complain about missing session files `/run/gdm/.config/gnome-session/sessions/gnome.session` maybe this is the reason?
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -70,13 +70,13 @@ let
+> [...]
+>          '';
+>        };
+>  in
+>  {
+>    mkDerivation = args: stdenv.mkDerivation (args // defaults args);
+>  
+> -  inherit withPackages withPackages';
+> +  inherit withPackages withPackages' agdaLib;
+
+You're absolutely right, there isn't. I first defined `agdaLib` here before I copied the approach from haskell-modules. This is an artifact I forgot to undo, sorry about that.
