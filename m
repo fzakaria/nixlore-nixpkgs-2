@@ -1,62 +1,40 @@
-From: "lloeki" <lloeki@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Sat, 23 Jan 2021 10:26:25 +0000
-Message-ID: <95903.c765901714@nixpkgs.nixlore.dev>
-In-Reply-To: <95903@nixpkgs.nixlore.dev>
-References: <95903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.coloredlogs: disable tests on darwin
+Date: Sun, 24 Jan 2021 00:59:52 +0000
+Message-ID: <96037.c766252530@nixpkgs.nixlore.dev>
+In-Reply-To: <96037@nixpkgs.nixlore.dev>
+References: <96037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-765901714
-X-GitHub-Login: lloeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96037#issuecomment-766252530
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been wondering about the triplet, notably the `aarch64` part. I'm not sure this has been discussed before (I've been crawling the threads but could don't find anything, so sorry if this has been settled already).
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I did expect it to be `aarch64` initially but once I got my hand on a M1 machine I realised Apple builds stuff as `arm64`:
+Result of `nixpkgs-review pr 96037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ clang --version
-Apple clang version 12.0.0 (clang-1200.0.32.28)
-Target: arm64-apple-darwin20.2.0
-Thread model: posix
-InstalledDir: /Library/Developer/CommandLineTools/usr/bin
-```
+19 packages built:
 
-This has consequences where e.g gems get published as such:
-
-```
-$ /usr/bin/ruby -e 'puts RUBY_PLATFORM'    # Apple provided Ruby
-universal.arm64e-darwin20
-$ /usr/bin/ruby -e 'puts Gem::Platform.local'
-universal-darwin-20                        # rubygems will look for that binary gem platform and try to find arm64e in the fat dylib
-$ ruby -e 'puts RUBY_PLATFORM'             # hand-built by ruby-build
-arm64-darwin20
-$ ruby -e 'puts Gem::Platform.local'
-arm64-darwin-20                            # rubygems will look for that binary gem platform and will load an arm64 dylib
-```
-
-The difference between arm64 and arm64e is [Pointer Authentication](https://developer.apple.com/documentation/security/preparing_your_app_to_work_with_pointer_authentication).
-
-`arch(1)` mentions:
-
-```
-$ man arch
-
-     The arch_name argument must be one of the currently supported architectures:
-
-           i386     32-bit intel
-           x86_64   64-bit intel
-           x86_64h  64-bit intel (haswell)
-           arm64    64-bit arm
-           arm64e   64-bit arm (Apple Silicon)
-
-     If the binary does not contain code for arch_name, the arch command may try to select a close match. If arm64 is
-     specified and not found, arm64e will be tried next. If this happens, the order the architectures will be tried
-     is not guaranteed.
-```
-
-Note: I've built a binary gem for Apple's Ruby and it ended up being arm64, which (apparently, not 100% sure) then prevented the arm64 dylib to be loaded by the arm64e binary. I've yet to find a way to build as arm64e from the CLI (The only documented way I found was through Xcode).
-
-Anyone has more insights on that triplet?
+- coloredlogs (python38Packages.coloredlogs)
+- executor (python38Packages.executor)
+- ocrmypdf
+- python37Packages.coloredlogs
+- python37Packages.executor
+- python37Packages.property-manager
+- python37Packages.rotate-backups
+- python37Packages.update-dotdee
+- python37Packages.zigpy-znp
+- python38Packages.property-manager
+- rotate-backups (python38Packages.rotate-backups)
+- update-dotdee (python38Packages.update-dotdee)
+- python38Packages.zigpy-znp
+- python39Packages.coloredlogs
+- python39Packages.executor
+- python39Packages.property-manager
+- python39Packages.rotate-backups
+- python39Packages.update-dotdee
+- python39Packages.zigpy-znp
