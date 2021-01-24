@@ -1,64 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0
-Date: Sun, 24 Jan 2021 13:07:09 +0000
-Message-ID: <110688.patch.a1e458ccdbb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/development/python-modules/pynndescent/default.nix
+Date: Sun, 24 Jan 2021 13:07:10 +0000
+Message-ID: <110688.patch.3012c1c88442@nixpkgs.nixlore.dev>
 In-Reply-To: <110688@nixpkgs.nixlore.dev>
 References: <110688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688/commits/a1e458ccdbb22cdd1333de0d1a9c5e84df3659c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688/commits/3012c1c8844294c61f3cb68729d6f8c3a5849af3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../python-modules/umap-learn/default.nix            | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pynndescent/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
-index f471fbef4c8c..b9abe2bb7682 100644
---- a/pkgs/development/python-modules/umap-learn/default.nix
-+++ b/pkgs/development/python-modules/umap-learn/default.nix
-@@ -6,22 +6,25 @@
- , scikitlearn
- , scipy
- , numba
-+, pynndescent
-+, tensorflow
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "umap-learn";
--  version = "0.4.5";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "lmcinnes";
-     repo = "umap";
-     rev = version;
--    sha256 = "080by8h4rxr5ijx8vp8kn952chiqz029j26c04k4js4g9s7201bq";
-+    sha256 = "sha256-2Z5RDi4bz8hh8zMwkcCQY9NrGaVd1DJEBOmrCl2oSvM=";
+diff --git a/pkgs/development/python-modules/pynndescent/default.nix b/pkgs/development/python-modules/pynndescent/default.nix
+index fd0aa18de14a..aab8f4e743a2 100644
+--- a/pkgs/development/python-modules/pynndescent/default.nix
++++ b/pkgs/development/python-modules/pynndescent/default.nix
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    };
  
-   checkInputs = [
-     nose
-+    tensorflow
-     pytestCheckHook
-   ];
- 
-@@ -30,8 +33,13 @@ buildPythonPackage rec {
-     scikitlearn
-     scipy
-     numba
-+    pynndescent
-   ];
- 
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-   disabledTests = [
-     # Plot functionality requires additional packages.
-     # These test also fail with 'RuntimeError: cannot cache function' error.
+   patches = [
+-    # fixes tests, included in next version
++    # fixes tests, included in 0.5.2
+     (fetchpatch {
+       url = "https://github.com/lmcinnes/pynndescent/commit/ef5d8c3c3bfe976063b6621e3e0734c0c22d813b.patch";
+       sha256 = "sha256-49n3kevs3wpzd4FfZVKmNpF2o1V8pJs4KOx8zCAhR3s=";
