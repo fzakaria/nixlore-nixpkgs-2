@@ -1,30 +1,32 @@
-From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/autofs: add timeout type
-Date: Sun, 24 Jan 2021 12:18:23 +0000
-Message-ID: <110681.patch.91311fcb462d@nixpkgs.nixlore.dev>
-In-Reply-To: <110681@nixpkgs.nixlore.dev>
-References: <110681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/buildbot: add pythonPackages type
+Date: Sun, 24 Jan 2021 12:21:31 +0000
+Message-ID: <110682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110681/commits/91311fcb462d7ff4365ccb96898efe7c1cf211b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110682
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/autofs.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+fixes in the list of #76184
 
-diff --git a/nixos/modules/services/misc/autofs.nix b/nixos/modules/services/misc/autofs.nix
-index 5e7c1e668288..541f0d2db19f 100644
---- a/nixos/modules/services/misc/autofs.nix
-+++ b/nixos/modules/services/misc/autofs.nix
-@@ -52,6 +52,7 @@ in
-       };
- 
-       timeout = mkOption {
-+        type = types.int;
-         default = 600;
-         description = "Set the global minimum timeout, in seconds, until directories are unmounted";
-       };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110682
+base-commit: c2785a405b0ce956fa0ede82963d7951a7ff10f1
