@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chrony: add types
-Date: Sun, 24 Jan 2021 13:18:52 +0000
-Message-ID: <110686.merged.1611494332@nixpkgs.nixlore.dev>
-In-Reply-To: <110686@nixpkgs.nixlore.dev>
-References: <110686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix double quoted strings in one-liners
+Date: Sun, 24 Jan 2021 13:19:15 +0000
+Message-ID: <110670.c766346947@nixpkgs.nixlore.dev>
+In-Reply-To: <110670@nixpkgs.nixlore.dev>
+References: <110670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110670#issuecomment-766346947
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dd579a3e6f53dda3bec15f1f298a6e9fc023c70.
+> There is @volth's Nix parser in Scala. Apparently, it has some bugs when processing double-quoted strings 
+
+Oh I mean pushing the patches under NixOS/nixpkgs directly, do you email or run a command etc.?
