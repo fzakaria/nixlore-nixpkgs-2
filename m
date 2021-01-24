@@ -1,15 +1,27 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: 5.5.1 -> 5.5.3
-Date: Fri, 22 Jan 2021 12:45:06 +0000
-Message-ID: <103162.c765372004@nixpkgs.nixlore.dev>
-In-Reply-To: <103162@nixpkgs.nixlore.dev>
-References: <103162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glimpse: init at 0.2.0
+Date: Sun, 24 Jan 2021 01:01:01 +0000
+Message-ID: <103288.rc563219896@nixpkgs.nixlore.dev>
+In-Reply-To: <103288.patch.ae6023bfda58@nixpkgs.nixlore.dev>
+References: <103288@nixpkgs.nixlore.dev> <103288.patch.ae6023bfda58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103162#issuecomment-765372004
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288#discussion_r563219896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't look like this got backported
+> diff --git a/pkgs/applications/graphics/glimpse/wrapper.nix b/pkgs/applications/graphics/glimpse/wrapper.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    for each in glimpse-${versionBranch} glimpse-console-${versionBranch}; do
+> +      wrapProgram $out/bin/$each \
+> +        --set GIMP2_PLUGINDIR "$out/lib/glimpse/2.0" \
+> +        --set GIMP2_DATADIR "$out/share/glimpse/2.0" \
+> +        --prefix GTK_PATH : "${gnome3.gnome-themes-extra}/lib/gtk-2.0" \
+> +        ${toString extraArgs}
+> +    done
+> +    set +x
+
+Left from debugging?
