@@ -1,27 +1,22 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Agda don't install Everything module
-Date: Sun, 24 Jan 2021 12:33:22 +0000
-Message-ID: <110512.rc563285632@nixpkgs.nixlore.dev>
-In-Reply-To: <110512.rc563283240@nixpkgs.nixlore.dev>
-References: <110512@nixpkgs.nixlore.dev> <110512.rc563283240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convco: init at 0.3.2
+Date: Sun, 24 Jan 2021 12:37:45 +0000
+Message-ID: <110375.c766341247@nixpkgs.nixlore.dev>
+In-Reply-To: <110375@nixpkgs.nixlore.dev>
+References: <110375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r563285632
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110375#issuecomment-766341247
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/agda-packages.nix b/pkgs/top-level/agda-packages.nix
-> @@ -8,10 +8,14 @@ let
-> [...]
->      inherit mkDerivation;
->  
-> -    agda = withPackages [] // { inherit withPackages; };
-> +    agdaLib = import ../build-support/agda/lib.nix {
-> +      inherit lib;
-> +    };
-> +
-> +    agda = withPackages [] // { inherit withPackages; lib = agdaLib; };
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Ok, forget my last comment, then.
+Result of `nixpkgs-review pr 110375` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- convco
