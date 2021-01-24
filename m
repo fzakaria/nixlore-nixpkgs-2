@@ -1,25 +1,22 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] node-packages: updates, including node2nix 1.9.0
-Date: Sun, 24 Jan 2021 10:49:59 +0000
-Message-ID: <110394.c766327137@nixpkgs.nixlore.dev>
-In-Reply-To: <110394@nixpkgs.nixlore.dev>
-References: <110394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Sun, 24 Jan 2021 11:03:05 +0000
+Message-ID: <110512.rc563274788@nixpkgs.nixlore.dev>
+In-Reply-To: <110512.patch.226299e1a2e8@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev> <110512.patch.226299e1a2e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110394#issuecomment-766327137
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#discussion_r563274788
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you need to revert any changes to zigbee2mqtt because of
-> 
-> ```
-> Auto-merging pkgs/development/node-packages/node-env.nix
-> Automatic merge went well; stopped before committing as requested
-> error: stack overflow (possible infinite recursion)
-> ```
+> diff --git a/pkgs/top-level/agda-packages.nix b/pkgs/top-level/agda-packages.nix
+> @@ -1,17 +1,20 @@
+>  { pkgs, lib, callPackage, newScope, Agda }:
+>  
+>  let
+> +  agdaLib = import ../build-support/agda/lib.nix {
 
-I updated the PR to make only the minimal changes to make things evaluate for zigbee2mqtt, which indeed seems to make nixpkgs-review start again.
-
-I'm curious how you found out zigbee2mqtt was the problem here - `nix-env -f . -qaP --xml --out-path --show-trace --meta` works without problems for me so didn't give any insight.
+If you put this into the part with all the packages then it could be inserted into everything with `callPackage`. I'm not sure which way is better
