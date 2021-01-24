@@ -1,18 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst-plugins-good: Add optional qt5Support
-Date: Sun, 24 Jan 2021 16:37:50 +0000
-Message-ID: <110608.c766391089@nixpkgs.nixlore.dev>
-In-Reply-To: <110608@nixpkgs.nixlore.dev>
-References: <110608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-jade1: 1.10 -> 1.11
+Date: Sun, 24 Jan 2021 16:50:59 +0000
+Message-ID: <110705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110608#issuecomment-766391089
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110705
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I've investigated a bit the `lrelease` situation. This is a tool needed to compile translation files used by Qt applications.
-I looked at the gst-plugins-good [sources](https://github.com/GStreamer/gst-plugins-good/blob/master/ext/qt/qtplugin.pro) and found no mentions of translation (no `TRANSLATIONS` variable in the .pro or .ts files). Since the project builds and works without it I assume the meson message (`Program lrelease found: NO`) is a product of some default template/code generation but it can be ignored.
+###### Motivation for this change
 
-I think `lreleaseSupport` and qttools can be removed entirely.
+Update to version [1.11](https://github.com/madmaxms/theme-jade-1/releases/tag/v1.11)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110705
+base-commit: 4d1a2b2477724d6907ee61db4ac8e4e7a49a0a89
