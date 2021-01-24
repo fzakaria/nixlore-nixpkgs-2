@@ -1,25 +1,52 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate to -fno-common
-Date: Sun, 24 Jan 2021 10:31:28 +0000
-Message-ID: <110571.rc563271316@nixpkgs.nixlore.dev>
-In-Reply-To: <110571.rc563270244@nixpkgs.nixlore.dev>
-References: <110571@nixpkgs.nixlore.dev> <110571.rc563270244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/debug: add traceFnSeqN
+Date: Sun, 24 Jan 2021 10:35:28 +0000
+Message-ID: <110672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571#discussion_r563271316
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110672
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
-> @@ -17,6 +17,11 @@ in stdenv.mkDerivation {
->  
->    enableParallelBuilding = true;
->  
-> +  # GCC 10 changed this default, causing cpio not to compile. This was
-> +  # necessary as of Jan 2021 (version 2.13); if a new release comes out, check
-> +  # if it's still needed and remove it if not.
-> +  NIX_CFLAGS_COMPILE = "-fcommon";
+###### Motivation for this change
 
-Also it looks like gentoo has a fix for this: https://bugs.gentoo.org/705900
+Immensely helpful when you want to see the changes a function makes to
+its value as it passes through.
+
+Example:
+```
+$ nix-instantiate --strict --eval -E '(with import ./lib; traceFnSeqN 2 "id" (x: x) { a.b.c = 3; })'
+trace: {
+  fn = "id";
+  from = {
+    a = {
+      b = {…};
+    };
+  };
+  to = {
+    a = {
+      b = {…};
+    };
+  };
+}
+{ a = { b = { c = 3; }; }; }
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110672
+base-commit: b7871c3f2da1a38bccd839401f6113f734f62e43
