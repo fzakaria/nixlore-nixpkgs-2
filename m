@@ -1,20 +1,20 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hindsight: init at 2021.01.16
-Date: Sun, 24 Jan 2021 03:31:59 +0000
-Message-ID: <110620.rc563231380@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 03:32:19 +0000
+Message-ID: <110620.rc563231422@nixpkgs.nixlore.dev>
 In-Reply-To: <110620.patch.13526d8d58cb@nixpkgs.nixlore.dev>
 References: <110620@nixpkgs.nixlore.dev> <110620.patch.13526d8d58cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110620#discussion_r563231380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110620#discussion_r563231422
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/puremagic/default.nix b/pkgs/development/python-modules/puremagic/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, pythonPackages, fetchFromGitHub }:
+> diff --git a/pkgs/development/python-modules/xlsx2html/default.nix b/pkgs/development/python-modules/xlsx2html/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, pythonPackages, fetchPypi }:
 > +
 > +with pythonPackages;
 > +
