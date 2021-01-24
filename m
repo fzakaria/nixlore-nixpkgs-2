@@ -1,17 +1,22 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sun, 24 Jan 2021 19:27:21 +0000
-Message-ID: <110615.c766417704@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brackets: drop
+Date: Sun, 24 Jan 2021 19:28:19 +0000
+Message-ID: <110709.rc563337984@nixpkgs.nixlore.dev>
+In-Reply-To: <110709.patch.89cb93aefed7@nixpkgs.nixlore.dev>
+References: <110709@nixpkgs.nixlore.dev> <110709.patch.89cb93aefed7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-766417704
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110709#discussion_r563337984
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it builds and the config file looks ~~horrible~~ somewhat usable but the daemon fails to launch with: `pipewire[32692]: daemon 0x7ffde1ef2070: could not load module "libpipewire-module-metadata": Protocol error`. Need to figure out why that happens.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -70,6 +70,7 @@ mapAliases ({
+>    bazaarTools = throw "bazaar has been deprecated by breezy."; # added 2020-04-19
+>    beegfs = throw "beegfs has been removed."; # added 2019-11-24
+>    bluezFull = bluez; # Added 2019-12-03
+> +  brackets = throw "brackets has been removed, it was unmaintained and had open vulnerabilities";
 
-There are also a couple of config files for the media session that need to be generated...
+can u add a date on this line?
