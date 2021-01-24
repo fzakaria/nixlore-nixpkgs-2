@@ -1,17 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix double quoted strings in one-liners
-Date: Sun, 24 Jan 2021 13:19:15 +0000
-Message-ID: <110670.c766346947@nixpkgs.nixlore.dev>
-In-Reply-To: <110670@nixpkgs.nixlore.dev>
-References: <110670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0 (fix the build)
+Date: Sun, 24 Jan 2021 13:19:30 +0000
+Message-ID: <110688.rc563291643@nixpkgs.nixlore.dev>
+In-Reply-To: <110688.patch.3012c1c88442@nixpkgs.nixlore.dev>
+References: <110688@nixpkgs.nixlore.dev> <110688.patch.3012c1c88442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110670#issuecomment-766346947
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688#discussion_r563291643
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is @volth's Nix parser in Scala. Apparently, it has some bugs when processing double-quoted strings 
+> diff --git a/pkgs/development/python-modules/pynndescent/default.nix b/pkgs/development/python-modules/pynndescent/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "74a05a54d13573a38878781d44812ac6df97d8762a56f9bb5dd87a99911820fe";
+> +  };
+> +
+> +  patches = [
+> +    # fixes tests, included in next version
 
-Oh I mean pushing the patches under NixOS/nixpkgs directly, do you email or run a command etc.?
+```suggestion
+    # fixes tests, included in 0.5.2
+```
