@@ -1,77 +1,44 @@
 From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rpm: add zstd support
-Date: Sun, 24 Jan 2021 21:10:36 +0000
-Message-ID: <110713.c766432757@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 21:11:26 +0000
+Message-ID: <110713.c766432874@nixpkgs.nixlore.dev>
 In-Reply-To: <110713@nixpkgs.nixlore.dev>
 References: <110713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110713#issuecomment-766432757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110713#issuecomment-766432874
 X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+None of the errors seem related.
 
-  2 packages failed to build:
+The lattice error:
 
-- aliza
-- lattice-diamond
-
-  54 packages built:
-
-- bluejeans-gui
-- clair
-- clickshare-csc1
-- clmagma
-- createrepo_c
-- dell-530cdn
-- diffoscope
-- doodle
-- drawio
-- dsseries
-- dtrx
-- ec2-utils
-- epkowa
-- epm
-- epson-201106w
-- epson-workforce-635-nx625-series
-- epson_201207w
-- flatpak-builder
-- gnunet
-- gnunet-gtk
-- gutenprintBin
-- hpmyroom
-- hydra-unstable
-- intel-ocl
-- libdnf
-- libextractor
-- libmodulemd
-- libsolv
-- megacli
-- microdnf
-- mkl
-- nice-dcv-client
-- perl530Packages.RPM2
-- perl532Packages.RPM2
-- postscript-lexmark
-- python37Packages.libmodulemd
-- python37Packages.mkl-service
-- python37Packages.osc
-- python37Packages.rpm
-- python38Packages.libmodulemd
-- python38Packages.mkl-service
-- python38Packages.osc
-- rpm (python38Packages.rpm)
-- python39Packages.libmodulemd
-- python39Packages.mkl-service
-- python39Packages.osc
-- python39Packages.rpm
-- rpm-ostree
-- rpmextract
-- scaleft
-- snowsql
-- vdrPlugins.xineliboutput
-- vk-messenger
-- yandex-disk
+```
+error: --- Error --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix
+builder for '/nix/store/61gpchjl3pmnkgx82dnbpl64s1c8g76h-diamond_3_10-base_x64-111-2-x86_64-linux.rpm.drv' failed with exit code 1; last 10 log lines:
+  ***
+  Unfortunately, we cannot download file diamond_3_10-base_x64-111-2-x86_64-linux.rpm automatically.
+  Please go to http://www.latticesemi.com/view_document?document_id=52180 to download it yourself, and add it to the Nix store
+  using either
+    nix-store --add-fixed sha256 diamond_3_10-base_x64-111-2-x86_64-linux.rpm
+  or
+    nix-prefetch-url --type sha256 file:///path/to/diamond_3_10-base_x64-111-2-x86_64-linux.rpm
+  
+  ***
+  ```
+  
+  The Aliza error:
+  
+  ```
+  builder for '/nix/store/ajqx4pqkhaqskfmpv4lyav2zf9psjs3c-aliza.rpm.drv' failed with exit code 1; last 7 log lines:
+  
+  trying https://drive.google.com/uc?export=download&id=1nggavPhY_633T-AW9PdkcAgbWtzv3QKG
+    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                   Dload  Upload   Total   Spent    Left  Speed
+    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  curl: (22) The requested URL returned error: 404 
+  error: cannot download aliza.rpm from any mirror
+  ```
