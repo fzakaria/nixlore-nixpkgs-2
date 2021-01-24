@@ -1,31 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.glances-api: fix description
-Date: Sun, 24 Jan 2021 08:27:41 +0000
-Message-ID: <110669.patch.6a12c0b99ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <110669@nixpkgs.nixlore.dev>
-References: <110669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytest_xdist: 2.1.0 -> 2.2.0
+Date: Sun, 24 Jan 2021 09:30:52 +0000
+Message-ID: <110601.rc563264150@nixpkgs.nixlore.dev>
+In-Reply-To: <110601.rc563163052@nixpkgs.nixlore.dev>
+References: <110601@nixpkgs.nixlore.dev> <110601.rc563163052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110669/commits/6a12c0b99ea021cd1c697dbb77ce46c65ca17ae5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110601#discussion_r563264150
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glances-api/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
+> @@ -14,19 +14,14 @@ buildPythonPackage rec {
+>      sha256 = "6aa9ac7e00ad1a539c41bec6d21011332de671e938c7637378ec9710204e37ca";
+>    };
+>  
+> -  buildInputs = [ pytest setuptools_scm ];
 
-diff --git a/pkgs/development/python-modules/glances-api/default.nix b/pkgs/development/python-modules/glances-api/default.nix
-index 23e152c300f3..2f5a1416e41c 100644
---- a/pkgs/development/python-modules/glances-api/default.nix
-+++ b/pkgs/development/python-modules/glances-api/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "glances_api" ];
- 
-   meta = with lib; {
--    description = "Python Wrapper for interacting with the Volkszahler API";
-+    description = "Python API for interacting with Glances";
-     homepage = "https://github.com/home-assistant-ecosystem/python-glances-api";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
+But that would break packages that use `pytest_xdist` and e.g. `pytest_4`.
