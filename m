@@ -1,29 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ike-scan: init at 1.9.4
-Date: Sun, 24 Jan 2021 07:46:55 +0000
-Message-ID: <107314.rc563252804@nixpkgs.nixlore.dev>
-In-Reply-To: <107314.rc563224852@nixpkgs.nixlore.dev>
-References: <107314@nixpkgs.nixlore.dev> <107314.rc563224852@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 07:57:59 +0000
+Message-ID: <107314.c766307797@nixpkgs.nixlore.dev>
+In-Reply-To: <107314@nixpkgs.nixlore.dev>
+References: <107314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107314#discussion_r563252804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107314#issuecomment-766307797
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ike-scan/default.nix b/pkgs/tools/security/ike-scan/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    autoconf
-> +    automake
-> +    openssl
-> +  ];
-> +
-> +  preConfigure = ''
-> +    aclocal
-> +    autoreconf -s -i
+Result of `nixpkgs-review pr 107314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for your feedback.
+  1 package built:
 
-Changed.
+- ike-scan
