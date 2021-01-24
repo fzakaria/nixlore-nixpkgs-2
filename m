@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.14.0
-Date: Sat, 23 Jan 2021 22:28:18 +0000
-Message-ID: <104782.rc563207157@nixpkgs.nixlore.dev>
-In-Reply-To: <104782.patch.96a0d30eb0d4@nixpkgs.nixlore.dev>
-References: <104782@nixpkgs.nixlore.dev> <104782.patch.96a0d30eb0d4@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 02:43:51 +0000
+Message-ID: <104782.rc563227621@nixpkgs.nixlore.dev>
+In-Reply-To: <104782.rc563207157@nixpkgs.nixlore.dev>
+References: <104782@nixpkgs.nixlore.dev> <104782.rc563207157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#discussion_r563207157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#discussion_r563227621
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -with py.pkgs;
 > +with python3.pkgs;
 
-I would prefer moving this to where it is needed.
+I think this is okay, mostly because it's not mixing toolchains. Since it's a "standard" python package, I think the context is apparent enough. However, if it was also doing some c++/rust builds, and something more complicated; then I would agree that scoping is vital.
