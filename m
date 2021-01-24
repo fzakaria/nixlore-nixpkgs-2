@@ -1,22 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytest_xdist: 2.1.0 -> 2.2.0
-Date: Sun, 24 Jan 2021 09:30:52 +0000
-Message-ID: <110601.rc563264150@nixpkgs.nixlore.dev>
-In-Reply-To: <110601.rc563163052@nixpkgs.nixlore.dev>
-References: <110601@nixpkgs.nixlore.dev> <110601.rc563163052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: 21.03 -> 21.05
+Date: Sun, 24 Jan 2021 09:34:42 +0000
+Message-ID: <110666.rc563264521@nixpkgs.nixlore.dev>
+In-Reply-To: <110666.patch.b228182734ac@nixpkgs.nixlore.dev>
+References: <110666@nixpkgs.nixlore.dev> <110666.patch.b228182734ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110601#discussion_r563264150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110666#discussion_r563264521
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
-> @@ -14,19 +14,14 @@ buildPythonPackage rec {
->      sha256 = "6aa9ac7e00ad1a539c41bec6d21011332de671e938c7637378ec9710204e37ca";
->    };
->  
-> -  buildInputs = [ pytest setuptools_scm ];
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -6,7 +6,7 @@
+>   <title>Release 20.09 (“Nightingale”, 2020.10/27)</title>
+> 
+>    <para>
+> -   Support is planned until the end of April 2021, handing over to 21.03.
+> +   Support is planned until the end of April 2021, handing over to 21.05.
 
-But that would break packages that use `pytest_xdist` and e.g. `pytest_4`.
+```suggestion
+   Support is planned until the end of June 2021, handing over to 21.05.
+```
