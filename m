@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] luarocks-nix: update 20190907 -> 20210122
-Date: Sun, 24 Jan 2021 00:03:00 +0000
-Message-ID: <110467.c766236684@nixpkgs.nixlore.dev>
-In-Reply-To: <110467@nixpkgs.nixlore.dev>
-References: <110467@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 00:03:57 +0000
+Message-ID: <110467.rc563215411@nixpkgs.nixlore.dev>
+In-Reply-To: <110467.rc563215311@nixpkgs.nixlore.dev>
+References: <110467@nixpkgs.nixlore.dev> <110467.rc563215311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110467#issuecomment-766236684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110467#discussion_r563215411
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
+> @@ -1,14 +1,11 @@
+> [...]
+>      repo = "luarocks-nix";
+> -    rev = "73b8772e56fd39dfffda9e3b13e9eb31e93d5cde";
+> -    sha256 = "00jgshygw439pbaxg7yph3ijia6nid9r1br416wdbyl5wqhlhm1y";
+> +    rev = "v3.5.0_nix";
+> +    sha256 = "sha256-Ea3PVkCaUPO/mvVZtHtD1G9T/Yom28M9oN6duY4ovHk=";
+>    };
+> -  patches = [
+> -    ./darwin-3.1.3.patch
 
-Result of `nixpkgs-review pr 110467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-4 packages built:
-
-- lua51Packages.luarocks-nix
-- luarocks-nix (luaPackages.luarocks-nix)
-- lua53Packages.luarocks-nix
-- luajitPackages.luarocks-nix
+it's still needed by luarocks that runs an older version
