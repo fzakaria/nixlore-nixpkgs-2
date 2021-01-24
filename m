@@ -1,17 +1,19 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.gradient: build fix
-Date: Sun, 24 Jan 2021 20:38:22 +0000
-Message-ID: <110565.c766427886@nixpkgs.nixlore.dev>
-In-Reply-To: <110565@nixpkgs.nixlore.dev>
-References: <110565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix libretro.play on gcc10
+Date: Sun, 24 Jan 2021 20:42:50 +0000
+Message-ID: <110650.c766428523@nixpkgs.nixlore.dev>
+In-Reply-To: <110650@nixpkgs.nixlore.dev>
+References: <110650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565#issuecomment-766427886
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110650#issuecomment-766428523
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000: adding tests will be a significant undertaking. I have refrained from adding them to keep the PR small. Let me know if I should still go ahead and add tests.
+Result of `nixpkgs-review pr 110650` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Other than that the PR is ready to go.
+  1 package built:
+
+- libretro.play
