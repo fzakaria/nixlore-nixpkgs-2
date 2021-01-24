@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Qt: Do not require mkDerivation
-Date: Sun, 24 Jan 2021 23:09:51 +0000
-Message-ID: <108888.c766456648@nixpkgs.nixlore.dev>
-In-Reply-To: <108888@nixpkgs.nixlore.dev>
-References: <108888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update 21.03 to 21.05
+Date: Sun, 24 Jan 2021 23:18:28 +0000
+Message-ID: <108899.r575001638@nixpkgs.nixlore.dev>
+In-Reply-To: <108899@nixpkgs.nixlore.dev>
+References: <108899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108888#issuecomment-766456648
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108899#pullrequestreview-575001638
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind squashing related commits? Mostly looking at the ~6 fixup commits for qtbase-setup-hook.sh
+Approved.
+
+Diff LGTM as well.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
