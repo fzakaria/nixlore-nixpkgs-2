@@ -1,15 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.initrd: add verbose option
-Date: Sun, 24 Jan 2021 06:19:07 +0000
-Message-ID: <108294.c766299253@nixpkgs.nixlore.dev>
-In-Reply-To: <108294@nixpkgs.nixlore.dev>
-References: <108294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swego: init at 0.7
+Date: Sun, 24 Jan 2021 08:01:35 +0000
+Message-ID: <108106.rc563254409@nixpkgs.nixlore.dev>
+In-Reply-To: <108106.rc563201593@nixpkgs.nixlore.dev>
+References: <108106@nixpkgs.nixlore.dev> <108106.rc563201593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108294#issuecomment-766299253
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108106#discussion_r563254409
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed the error log says something about not being able to find the hard disk (?).
+> diff --git a/pkgs/servers/swego/default.nix b/pkgs/servers/swego/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +      Swiss army knife Webserver in Golang. Similar to the Python
+> +      SimpleHTTPServer but with many features.
+> +    '';
+> +    homepage = "https://github.com/nodauf/Swego";
+> +    license = with licenses; [ gpl2Only ];
+> +    maintainers = with maintainers; [ fab ];
+> +    # There is an issue with darwin
+> +    broken = !stdenv.isDarwin;
+
+Thanks, @SuperSandro2000 
+
+
+Note to myself: Not very smart to set `NIXPKGS_ALLOW_BROKEN=1` while working on packages.
