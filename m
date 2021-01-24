@@ -1,23 +1,33 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda.withPackages: use GHC with ieee754 as default
-Date: Sun, 24 Jan 2021 13:01:43 +0000
-Message-ID: <110501.rc563289403@nixpkgs.nixlore.dev>
-In-Reply-To: <110501.rc563289242@nixpkgs.nixlore.dev>
-References: <110501@nixpkgs.nixlore.dev> <110501.rc563289242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Sun, 24 Jan 2021 13:18:46 +0000
+Message-ID: <110512.c766346885@nixpkgs.nixlore.dev>
+In-Reply-To: <110512@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110501#discussion_r563289403
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#issuecomment-766346885
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/agda.nix b/nixos/tests/agda.nix
-> @@ -36,6 +36,8 @@ in
->          "cp ${hello-world} HelloWorld.agda"
->      )
->      machine.succeed("agda -l standard-library -i . -c HelloWorld.agda")
-> +    # Check execution
-> +    machine.succeed('test "$(./HelloWorld)" = "Hello World!"')
+> Another option would be using `lib.extend` to add the functions to `lib` for this scope (instead of passing round `lib` and `agdaLib` everywhere
 
-Perhaps, I am not an expert on testing, but if it works and gives a nice error message then that is surely an improvement
+Sounds good. IIURC that also allow us to write `pkgs.agdaPackages.lib.interfaceFile`, which would also be better IMO. Unfortunately I don't know how to use `lib.extend`
+
+I tried to replace
+
+```
+agdaLib = ...
+```
+with
+```
+lib = lib.extend (final: prev: {
+  inherit (import ../build-support/agda/lib.nix {
+    inherit lib;
+  });
+});
+```
+
+but this doesn't work.
