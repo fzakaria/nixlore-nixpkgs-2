@@ -1,32 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tts: unstable-2020-06-17 -> 0.0.9
-Date: Sun, 24 Jan 2021 13:23:18 +0000
-Message-ID: <110690.rc563292092@nixpkgs.nixlore.dev>
-In-Reply-To: <110690.rc563291874@nixpkgs.nixlore.dev>
-References: <110690@nixpkgs.nixlore.dev> <110690.rc563291874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix double quoted strings in one-liners
+Date: Sun, 24 Jan 2021 13:25:36 +0000
+Message-ID: <110670.c766347790@nixpkgs.nixlore.dev>
+In-Reply-To: <110670@nixpkgs.nixlore.dev>
+References: <110670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110690#discussion_r563292092
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110670#issuecomment-766347790
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-> @@ -88,17 +83,23 @@ python3Packages.buildPythonApplication rec {
-> [...]
->  
->    postInstall = ''
->      cp -r TTS/server/templates/ $out/${python3.sitePackages}/TTS/server
-> +    # cython modules are not installed for some reasons
-> +    (
-> +      cd TTS/tts/layers/glow_tts/monotonic_align
-> +      ${python3Packages.python.interpreter} setup.py install --prefix=$out
-> +    )
+> > There is @volth's Nix parser in Scala. Apparently, it has some bugs when processing double-quoted strings
+> 
+> Oh I mean pushing the patches under NixOS/nixpkgs directly, do you email or run a command etc.?
 
-Yes: 
-
-```
-$ bash -c '(false)'; echo $?
-1
-```
+all patches are visible under NixOS/nixpkgs
+yours too: https://github.com/nixos/nixpkgs/commit/b228182734ac783882249391d2b232b7ae9689cd.patch
