@@ -1,87 +1,37 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "vroad" <vroad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/debug: add traceFnSeqN
-Date: Sun, 24 Jan 2021 10:35:29 +0000
-Message-ID: <110672.patch.41e13149f72b@nixpkgs.nixlore.dev>
-In-Reply-To: <110672@nixpkgs.nixlore.dev>
-References: <110672@nixpkgs.nixlore.dev>
+Subject: dockerTools.buildImage deletes base image's /bin directory
+Date: Sun, 24 Jan 2021 10:37:33 +0000
+Message-ID: <110696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110672/commits/41e13149f72bf1a5ef6a0f9b1da7c1c31cbc108a
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110696
+X-GitHub-Login: vroad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Immensely helpful when you want to see the changes a function makes to
-its value as it passes through.
+**Describe the bug**
+If centos image is specified for fromImage argument of dockerTools.buildImage, everything in /bin disappears (except packages installed with nix).
 
-Example:
+**Steps To Reproduce**
 
-```
-$ nix-instantiate --strict --eval -E '(with import ./lib; traceFnSeqN 2 "id" (x: x) { a.b.c = 3; })'
-trace: {
-  fn = "id";
-  from = {
-    a = {
-      b = {…};
-    };
-  };
-  to = {
-    a = {
-      b = {…};
-    };
-  };
-}
-{ a = { b = { c = 3; }; }; }
-```
+1. clone my repository: https://github.com/vroad/nix-docker-base-image-test
+2. nix-build docker.nix
+3. docker load -i result
+4. Run `docker run --rm -it vroad/docker-base-image-test:latest ls -lah /bin/` to see files from base image is still there.
+
+**Expected behavior**
+
+/bin retains contents from centos image.
+
+**`nix-env --version` output**
+nix-env (Nix) 2.3.10
+
+**Additional context**
+
+If I specify empty array to `contents` argument, /bin is retained.
+
+I can't run any RUN instructions on Dockerfile with the newly created docker image as base, because '/bin/sh' no longer exist.
+
 ---
- lib/debug.nix   | 22 ++++++++++++++++++++++
- lib/default.nix |  2 +-
- 2 files changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/lib/debug.nix b/lib/debug.nix
-index ea6aed60ab43..e3ca3352397e 100644
---- a/lib/debug.nix
-+++ b/lib/debug.nix
-@@ -148,6 +148,28 @@ rec {
-   /* A combination of `traceVal` and `traceSeqN`. */
-   traceValSeqN = traceValSeqNFn id;
- 
-+  /* Trace the input and output of a function `f` named `name`,
-+  both down to `depth`.
-+
-+  This is useful for adding around a function call,
-+  to see the before/after of values as they are transformed.
-+
-+     Example:
-+       traceFnSeqN 2 "id" (x: x) { a.b.c = 3; }
-+       trace: { fn = "id"; from = { a.b = {…}; }; to = { a.b = {…}; }; }
-+       => { a.b.c = 3; }
-+  */
-+  traceFnSeqN = depth: name: f: v:
-+    let res = f v;
-+    in lib.traceSeqN
-+        (depth + 1)
-+        {
-+          fn = name;
-+          from = v;
-+          to = res;
-+        }
-+        res;
-+
- 
-   # -- TESTING --
- 
-diff --git a/lib/default.nix b/lib/default.nix
-index f985266ed938..803f1f765647 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -130,7 +130,7 @@ let
-       assertMsg assertOneOf;
-     inherit (self.debug) addErrorContextToAttrs traceIf traceVal traceValFn
-       traceXMLVal traceXMLValMarked traceSeq traceSeqN traceValSeq
--      traceValSeqFn traceValSeqN traceValSeqNFn traceShowVal
-+      traceValSeqFn traceValSeqN traceValSeqNFn traceFnSeqN traceShowVal
-       traceShowValMarked showVal traceCall traceCall2 traceCall3
-       traceValIfNot runTests testAllTrue traceCallXml attrNamesToStr;
-     inherit (self.misc) maybeEnv defaultMergeArg defaultMerge foldArgs
+GitHub: https://github.com/NixOS/nixpkgs/issues/110696
