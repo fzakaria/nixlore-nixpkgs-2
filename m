@@ -1,31 +1,15 @@
-From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Document why we don't enable createHome
-Date: Sun, 24 Jan 2021 21:44:16 +0000
-Message-ID: <110722.patch.6f298e14a591@nixpkgs.nixlore.dev>
-In-Reply-To: <110722@nixpkgs.nixlore.dev>
-References: <110722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0 (fix the build)
+Date: Sun, 24 Jan 2021 21:50:31 +0000
+Message-ID: <110688.c766438267@nixpkgs.nixlore.dev>
+In-Reply-To: <110688@nixpkgs.nixlore.dev>
+References: <110688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110722/commits/6f298e14a59164cc208b0b3132d829794d3aeb5e
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688#issuecomment-766438267
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Cole Helbling <cole.e.helbling@outlook.com>
----
- nixos/modules/services/continuous-integration/hydra/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-index 98e791797a75..887a0cbf9a7a 100644
---- a/nixos/modules/services/continuous-integration/hydra/default.nix
-+++ b/nixos/modules/services/continuous-integration/hydra/default.nix
-@@ -231,6 +231,7 @@ in
-     users.users.hydra =
-       { description = "Hydra";
-         group = "hydra";
-+        # We don't enable `createHome` here because the creation of the home directory is handled by the hydra-init service below.
-         home = baseDir;
-         useDefaultShell = true;
-         uid = config.ids.uids.hydra;
+@GrahamcOfBorg build python38Packages.umap-learn python37Packages.umap-learn
