@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bacula: adding types to all options
-Date: Sun, 24 Jan 2021 15:22:25 +0000
-Message-ID: <110444.c766366994@nixpkgs.nixlore.dev>
-In-Reply-To: <110444@nixpkgs.nixlore.dev>
-References: <110444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable F2FS compression
+Date: Sun, 24 Jan 2021 15:27:08 +0000
+Message-ID: <110542.r574941306@nixpkgs.nixlore.dev>
+In-Reply-To: <110542@nixpkgs.nixlore.dev>
+References: <110542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110444#issuecomment-766366994
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110542#pullrequestreview-574941306
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi please fix the merge conflict.
+Approved.
+
+Won't affect most people since it's hidden away in the F2Fs module, and the change looks simple enough. :+1:
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
