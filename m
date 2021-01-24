@@ -1,25 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix libretro.play on gcc10
-Date: Sun, 24 Jan 2021 22:45:48 +0000
-Message-ID: <110650.c766453018@nixpkgs.nixlore.dev>
-In-Reply-To: <110650@nixpkgs.nixlore.dev>
-References: <110650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-audit: init at 1.0.0
+Date: Sun, 24 Jan 2021 22:50:06 +0000
+Message-ID: <110646.r574999118@nixpkgs.nixlore.dev>
+In-Reply-To: <110646@nixpkgs.nixlore.dev>
+References: <110646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110650#issuecomment-766453018
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110646#pullrequestreview-574999118
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does fix the build, although when testing a game I get:
+Approved.
 
-```
-❯ retroarch
-[CDROM] No sg devices found and sg kernel module is not loaded.
-InitializeImpl
-Error: GLX 1.2 and up are not supported
-[1]    14889 segmentation fault (core dumped)  retroarch
-```
-
-Same game works fine on the last working nixpkgs version.
+Reviewed-by: marsam <marsam@users.noreply.github.com>
