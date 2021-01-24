@@ -1,35 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate use of stdenv.lib across Nixpkgs
-Date: Sun, 24 Jan 2021 02:29:51 +0000
-Message-ID: <108938.c766279037@nixpkgs.nixlore.dev>
-In-Reply-To: <108938@nixpkgs.nixlore.dev>
-References: <108938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11.stable: 455.45.01 -> 460.32.03
+Date: Sun, 24 Jan 2021 02:33:52 +0000
+Message-ID: <108795.c766279408@nixpkgs.nixlore.dev>
+In-Reply-To: <108795@nixpkgs.nixlore.dev>
+References: <108795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108938#issuecomment-766279037
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108795#issuecomment-766279408
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More accurate regex: (the one above captures stuff like `stdenv.cc.cc.lib`
+Hey @danieldk, I observed similar errors recently but the odd thing is that rerunning the build will subsequently succeed. Seems like for some odd reason the nvidia-settings build became (or was) flaky.
 
-```
-$ for i in pkgs/*; do printf "%s %s\n" "$i" "$(rg '[sS]tdenv[a-zA-Z0-9]*\.lib\b' "$i" | wc -l)"; done
-pkgs/applications 0
-pkgs/build-support 36
-pkgs/common-updater 0
-pkgs/data 0
-pkgs/desktops 0
-pkgs/development 94
-pkgs/games 0
-pkgs/misc 1
-pkgs/os-specific 0
-pkgs/pkgs-lib 0
-pkgs/servers 0
-pkgs/shells 0
-pkgs/stdenv 1
-pkgs/test 0
-pkgs/tools 0
-pkgs/top-level 0
-```
+EDIT: To clarify, happened twice in the last week and I try to rebuild daily at the end of the day.
