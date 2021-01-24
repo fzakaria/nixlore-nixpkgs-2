@@ -1,31 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hindsight: init at 2021.01.16
-Date: Sun, 24 Jan 2021 03:34:17 +0000
-Message-ID: <110620.rc563231529@nixpkgs.nixlore.dev>
-In-Reply-To: <110620.patch.13526d8d58cb@nixpkgs.nixlore.dev>
-References: <110620@nixpkgs.nixlore.dev> <110620.patch.13526d8d58cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins/overrides.nix: stdenv.lib -> lib
+Date: Sun, 24 Jan 2021 03:56:19 +0000
+Message-ID: <110656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110620#discussion_r563231529
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110656
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hindsight/default.nix b/pkgs/development/tools/hindsight/default.nix
-> @@ -0,0 +1,70 @@
-> +{ lib, pythonPackages, fetchFromGitHub, nodejs, nodePackages }:
-> +
-> +with pythonPackages;
-> +
-> +buildPythonApplication rec {
+###### Motivation for this change
+Part of #108938
 
-```suggestion
-{ lib, python3, fetchFromGitHub, nodejs, nodePackages }:
+###### Things done
 
-with python3.pkgs;
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-buildPythonApplication rec {
-```
-
-easier to track what is in the namespace if you only import other top-level attrs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110656
+base-commit: c846241bac6a7e37fc89cb503bb75a971b00632b
