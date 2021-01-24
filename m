@@ -1,32 +1,38 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/amuled: add types
-Date: Sun, 24 Jan 2021 12:15:26 +0000
-Message-ID: <110680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/amuled: add types
+Date: Sun, 24 Jan 2021 12:15:27 +0000
+Message-ID: <110680.patch.6054aa2bc1fe@nixpkgs.nixlore.dev>
+In-Reply-To: <110680@nixpkgs.nixlore.dev>
+References: <110680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110680/commits/6054aa2bc1fe0af0d2bf8dfac3a61ef6b8b0bb4a
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes in the list of #76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110680
-base-commit: c2785a405b0ce956fa0ede82963d7951a7ff10f1
+ nixos/modules/services/networking/amuled.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/amuled.nix b/nixos/modules/services/networking/amuled.nix
+index 1128ee2c3e61..c843d8921931 100644
+--- a/nixos/modules/services/networking/amuled.nix
++++ b/nixos/modules/services/networking/amuled.nix
+@@ -24,6 +24,7 @@ in
+       };
+ 
+       dataDir = mkOption {
++        type = types.str;
+         default = ''/home/${user}/'';
+         description = ''
+           The directory holding configuration, incoming and temporary files.
+@@ -31,6 +32,7 @@ in
+       };
+ 
+       user = mkOption {
++        type = types.nullOr types.str;
+         default = null;
+         description = ''
+           The user the AMule daemon should run as.
