@@ -1,24 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 6.12.3 -> 7.0.211
-Date: Sun, 24 Jan 2021 20:31:56 +0000
-Message-ID: <110632.rc563345665@nixpkgs.nixlore.dev>
-In-Reply-To: <110632.rc563202868@nixpkgs.nixlore.dev>
-References: <110632@nixpkgs.nixlore.dev> <110632.rc563202868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.gradient: build fix
+Date: Sun, 24 Jan 2021 20:36:32 +0000
+Message-ID: <110565.rc563346220@nixpkgs.nixlore.dev>
+In-Reply-To: <110565.rc563147756@nixpkgs.nixlore.dev>
+References: <110565@nixpkgs.nixlore.dev> <110565.rc563147756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110632#discussion_r563345665
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565#discussion_r563346220
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-> @@ -49,6 +49,9 @@ in
->        cp -r bin lib share $out/NX/
->  
->        ln -s $out/NX/bin $out/bin
-> +      cp ${lib.getLib systemd}/lib/libudev.so $out/NX/lib/libudev.so.0
-> +      cp ${lib.getLib boost}/lib/libboost_system.so $out/NX/lib/libboost_system.so.1.53.0
-> +      cp ${lib.getLib boost}/lib/libboost_thread.so $out/NX/lib/libboost_thread.so.1.53.0
+> diff --git a/pkgs/development/python-modules/log-symbols/default.nix b/pkgs/development/python-modules/log-symbols/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "log-symbols";
+> +  version = "0.0.14";
+> +  disabled = isPy27;
+> +
+> +  src = fetchPypi {
+> +    # the package is named log-symbols but PyPI files are named log_symbols
+> +    pname = "log_symbols";
 
-On Arch, with the same nomachine version installed I don't end up with a `nxusbd-legacy` binary installed. So I figure it's not essential.
+Changed to `log_symbols`.
