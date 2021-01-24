@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.dynamic-panel-transparency: init at 35
-Date: Sun, 24 Jan 2021 02:02:56 +0000
-Message-ID: <109875.merged.1611453776@nixpkgs.nixlore.dev>
-In-Reply-To: <109875@nixpkgs.nixlore.dev>
-References: <109875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.31.18 -> 14.31.24
+Date: Sun, 24 Jan 2021 08:58:15 +0000
+Message-ID: <109985.c766313809@nixpkgs.nixlore.dev>
+In-Reply-To: <109985@nixpkgs.nixlore.dev>
+References: <109985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109985#issuecomment-766313809
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d6d14a0a9ba8468be385bb2465ba27560104666.
+Related: [Sage Trac #30316](https://trac.sagemath.org/ticket/30316) (although we are already ahead of upstream)
+
+I will revisit after reviewing other upgrades upstream planned for Sage 9.3.
