@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luarocks-nix: update 20190907 -> 20210122
-Date: Sun, 24 Jan 2021 00:03:57 +0000
-Message-ID: <110467.rc563215411@nixpkgs.nixlore.dev>
-In-Reply-To: <110467.rc563215311@nixpkgs.nixlore.dev>
-References: <110467@nixpkgs.nixlore.dev> <110467.rc563215311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: 3.0.11.1 -> 3.0.12
+Date: Sun, 24 Jan 2021 00:09:25 +0000
+Message-ID: <110379.c766242172@nixpkgs.nixlore.dev>
+In-Reply-To: <110379@nixpkgs.nixlore.dev>
+References: <110379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110467#discussion_r563215411
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110379#issuecomment-766242172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
-> @@ -1,14 +1,11 @@
-> [...]
->      repo = "luarocks-nix";
-> -    rev = "73b8772e56fd39dfffda9e3b13e9eb31e93d5cde";
-> -    sha256 = "00jgshygw439pbaxg7yph3ijia6nid9r1br416wdbyl5wqhlhm1y";
-> +    rev = "v3.5.0_nix";
-> +    sha256 = "sha256-Ea3PVkCaUPO/mvVZtHtD1G9T/Yom28M9oN6duY4ovHk=";
->    };
-> -  patches = [
-> -    ./darwin-3.1.3.patch
+> I presume obs-ndi did not build for you because a dependency is unfree and/or requires a manual download of sources?
 
-it's still needed by luarocks that runs an older version
+It requires a manual download.
