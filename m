@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] node-packages: updates, including node2nix 1.9.0
-Date: Sun, 24 Jan 2021 01:29:46 +0000
-Message-ID: <110394.c766272198@nixpkgs.nixlore.dev>
-In-Reply-To: <110394@nixpkgs.nixlore.dev>
-References: <110394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-minimock: include version in build flags
+Date: Sun, 24 Jan 2021 01:31:23 +0000
+Message-ID: <110427.merged.1611451883@nixpkgs.nixlore.dev>
+In-Reply-To: <110427@nixpkgs.nixlore.dev>
+References: <110427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110394#issuecomment-766272198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110427
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to revert any changes to zigbee2mqtt because of 
-
-```
-Auto-merging pkgs/development/node-packages/node-env.nix
-Automatic merge went well; stopped before committing as requested
-error: stack overflow (possible infinite recursion)
-```
+Merged into master as bee0930f473010bd83a38afc4cb1d6e7bdfe65d5.
