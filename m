@@ -1,36 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.myjwt: init at 1.4.0
-Date: Sun, 24 Jan 2021 12:30:10 +0000
-Message-ID: <109645.c766340216@nixpkgs.nixlore.dev>
-In-Reply-To: <109645@nixpkgs.nixlore.dev>
-References: <109645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages: init xenstore, xenstore_transport, vchan, tls-mirage, conduit-mirage and cohttp-mirage
+Date: Sun, 24 Jan 2021 12:54:29 +0000
+Message-ID: <109621.rc563288442@nixpkgs.nixlore.dev>
+In-Reply-To: <109621.rc563192474@nixpkgs.nixlore.dev>
+References: <109621@nixpkgs.nixlore.dev> <109621.rc563192474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109645#issuecomment-766340216
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109621#discussion_r563288442
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/ocaml-modules/vchan/default.nix b/pkgs/development/ocaml-modules/vchan/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/mirage/ocaml-vchan/releases/download/v${version}/vchan-v${version}.tbz";
+> +    sha256 = "7a6cc89ff8ba7144d6cef3f36722f40deedb3cefff0f7be1b2f3b7b2a2b41747";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    ppx_sexp_conv
 
-Result of `nixpkgs-review pr 109645` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package marked as broken and skipped:
-
-- python39Packages.myjwt
-
-  2 packages failed to build and are new build failures:
-
-- python37Packages.myjwt: log https://termbin.com/lt4m <https://termbin.com/lt4m>
-- python38Packages.myjwt: log https://termbin.com/ebxl <https://termbin.com/ebxl>
-
-6 packages built:
-
-- python37Packages.exrex
-- python37Packages.questionary
-- python38Packages.exrex
-- python38Packages.questionary
-- python39Packages.exrex
-- python39Packages.questionary
+Maybe not in the source, but after compilation, it ends up in the `dune-package` and `META` files.
