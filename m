@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janet: 1.13.1 -> 1.14.1
-Date: Sun, 24 Jan 2021 16:38:48 +0000
-Message-ID: <110479.merged.1611506328@nixpkgs.nixlore.dev>
-In-Reply-To: <110479@nixpkgs.nixlore.dev>
-References: <110479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2021.01.18.00 -> 2021.01.18.01
+Date: Sun, 24 Jan 2021 16:39:15 +0000
+Message-ID: <110470.merged.1611506355@nixpkgs.nixlore.dev>
+In-Reply-To: <110470@nixpkgs.nixlore.dev>
+References: <110470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110470
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2045d32af9d3c05b2dd23027a31ab79063ff415.
+Merged into master as 75880b72946a17cfd1fc8aa21e4b67cb10eccc51.
