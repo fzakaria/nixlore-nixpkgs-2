@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0 (fix the build)
-Date: Sun, 24 Jan 2021 13:19:30 +0000
-Message-ID: <110688.rc563291643@nixpkgs.nixlore.dev>
-In-Reply-To: <110688.patch.3012c1c88442@nixpkgs.nixlore.dev>
-References: <110688@nixpkgs.nixlore.dev> <110688.patch.3012c1c88442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tts: unstable-2020-06-17 -> 0.0.9
+Date: Sun, 24 Jan 2021 13:20:24 +0000
+Message-ID: <110690.rc563291793@nixpkgs.nixlore.dev>
+In-Reply-To: <110690.patch.5fc4e480f2bf@nixpkgs.nixlore.dev>
+References: <110690@nixpkgs.nixlore.dev> <110690.patch.5fc4e480f2bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688#discussion_r563291643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110690#discussion_r563291793
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynndescent/default.nix b/pkgs/development/python-modules/pynndescent/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
+> @@ -47,35 +47,30 @@ python3Packages.buildPythonApplication rec {
 > [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "74a05a54d13573a38878781d44812ac6df97d8762a56f9bb5dd87a99911820fe";
-> +  };
-> +
-> +  patches = [
-> +    # fixes tests, included in next version
+> -    rev = "72a6ac54c8cfaa407fc64b660248c6a788bdd381";
+> -    sha256 = "1wvs264if9n5xzwi7ryxvwj1j513szp6sfj6n587xk1fphi0921f";
+> +    rev = "d320ccf6c66671087ee69561b651f7f877a584af";
+> +    sha256 = "sha256-11WajttY2Y0Ng4vOnFX11A3VnMbd3BIDSxt24ScdOaM=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
 
-```suggestion
-    # fixes tests, included in 0.5.2
-```
+Can fetchpatch be removed from inputs?
