@@ -1,15 +1,15 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] vlc: 3.0.11.1 -> 3.0.12
-Date: Sun, 24 Jan 2021 12:54:02 +0000
-Message-ID: <110386.c766343324@nixpkgs.nixlore.dev>
-In-Reply-To: <110386@nixpkgs.nixlore.dev>
-References: <110386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disfetch: 1.13 -> 1.14
+Date: Sun, 24 Jan 2021 12:57:51 +0000
+Message-ID: <110202.c766343850@nixpkgs.nixlore.dev>
+In-Reply-To: <110202@nixpkgs.nixlore.dev>
+References: <110202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110386#issuecomment-766343324
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110202#issuecomment-766343850
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erictapen yes obs-ndi requires ndi which in turn requires manual source download. Sadly I cannot retrieve the sources without specifying personal information, otherwise I would've tested it.
+@llathasa-veleth Could you elaborate on why this needs a backport?
