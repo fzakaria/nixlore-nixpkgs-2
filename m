@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: Add a "USE flag" for Wayland support
-Date: Sun, 24 Jan 2021 13:59:14 +0000
-Message-ID: <110693.c766352511@nixpkgs.nixlore.dev>
-In-Reply-To: <110693@nixpkgs.nixlore.dev>
-References: <110693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] mutt: fix for CVE-2021-3181
+Date: Sun, 24 Jan 2021 14:04:47 +0000
+Message-ID: <110692.c766353458@nixpkgs.nixlore.dev>
+In-Reply-To: <110692@nixpkgs.nixlore.dev>
+References: <110692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110693#issuecomment-766352511
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110692#issuecomment-766353458
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to disable this on darwin or the stdenv breaks.
+> I think we should wait to for the CVE evaluation
+
+I thought so. I didn't expect this to get merged, I just wanted to have a go at it and thought might as well also upload it. I'll set this to draft but I can close it if there's no reason to keep it.
