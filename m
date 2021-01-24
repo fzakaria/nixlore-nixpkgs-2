@@ -1,31 +1,31 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fish: Fix foreign-env function path
-Date: Sun, 24 Jan 2021 13:08:01 +0000
-Message-ID: <110689.patch.6230ff7dd8ef@nixpkgs.nixlore.dev>
-In-Reply-To: <110689@nixpkgs.nixlore.dev>
-References: <110689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tts: unstable-2020-06-17 -> 0.0.9
+Date: Sun, 24 Jan 2021 13:08:24 +0000
+Message-ID: <110690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110689/commits/6230ff7dd8ef1b2489befbd30493cc77c3e40420
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110690
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/fish.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+~We need to wait until a function model is released: https://github.com/mozilla/TTS/pull/592#issuecomment-766327178~
 
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index d3f7d3eb1af5..392f06eb9332 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -24,7 +24,7 @@ let
-     "source /etc/fish/${file}.fish"
-   else
-     ''
--      set fish_function_path ${pkgs.fishPlugins.foreign-env}/share/fish-foreign-env/functions $fish_function_path
-+      set fish_function_path ${pkgs.fishPlugins.foreign-env}/share/fish/vendor_functions.d $fish_function_path
-       fenv source /etc/fish/foreign-env/${file} > /dev/null
-       set -e fish_function_path[1]
-     '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110690
+base-commit: b1c006f05599b41b798e47baa4d9ba6d1a8c07a5
