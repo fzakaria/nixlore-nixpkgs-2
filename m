@@ -1,36 +1,27 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solo5: add missing test dependencies
-Date: Sun, 24 Jan 2021 11:18:26 +0000
-Message-ID: <110674.patch.21ee5ea771b3@nixpkgs.nixlore.dev>
-In-Reply-To: <110674@nixpkgs.nixlore.dev>
-References: <110674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
+Date: Sun, 24 Jan 2021 11:18:45 +0000
+Message-ID: <110663.rc563276703@nixpkgs.nixlore.dev>
+In-Reply-To: <110663.rc563275982@nixpkgs.nixlore.dev>
+References: <110663@nixpkgs.nixlore.dev> <110663.rc563275982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110674/commits/21ee5ea771b35aff00fea1b6a0dfff52befc4aa3
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#discussion_r563276703
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/solo5/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/kakoune/plugins/kak-lsp.nix b/pkgs/applications/editors/kakoune/plugins/kak-lsp.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  cargoSha256 = "0g67s6n45rxvv1q5s7x5ajh5n16p68bhlsrsjp46qamrraz63d68";
+> +
+> +  meta = with lib; {
+> +    description = "Kakoune Language Server Protocol Client";
+> +    homepage = "https://github.com/kak-lsp/kak-lsp";
+> +    license = licenses.unlicense;
+> +    maintainers = with maintainers; [ abbe ];
+> +    platform = platforms.all;
 
-diff --git a/pkgs/os-specific/solo5/default.nix b/pkgs/os-specific/solo5/default.nix
-index 828b55fbba2f..2dbeca98051d 100644
---- a/pkgs/os-specific/solo5/default.nix
-+++ b/pkgs/os-specific/solo5/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, libseccomp }:
-+{ lib, stdenv, fetchurl, pkg-config, libseccomp, util-linux, qemu }:
- 
- let version = "0.6.7";
- in stdenv.mkDerivation {
-@@ -36,6 +36,7 @@ in stdenv.mkDerivation {
-   '';
- 
-   doCheck = true;
-+  checkInputs = [ util-linux qemu ];
-   checkPhase = if stdenv.hostPlatform.isLinux then
-     ''
-     patchShebangs tests
+Updated, thanks!
