@@ -1,17 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix double quoted strings in one-liners
-Date: Sun, 24 Jan 2021 11:12:05 +0000
-Message-ID: <110670.r574919026@nixpkgs.nixlore.dev>
-In-Reply-To: <110670@nixpkgs.nixlore.dev>
-References: <110670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] m4acut: Init at 0.1.2
+Date: Sun, 24 Jan 2021 11:12:14 +0000
+Message-ID: <110660.rc563275883@nixpkgs.nixlore.dev>
+In-Reply-To: <110660.patch.22075f6e11df@nixpkgs.nixlore.dev>
+References: <110660@nixpkgs.nixlore.dev> <110660.patch.22075f6e11df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110670#pullrequestreview-574919026
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110660#discussion_r563275883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/m4acut/default.nix b/pkgs/applications/audio/m4acut/default.nix
+> @@ -0,0 +1,23 @@
+> +{ autoreconfHook, fetchFromGitHub, l-smash, lib, stdenv }:
 
-This should only be merged if it doesn't cause any rebuilds.
+```suggestion
+{ lib, stdenv, autoreconfHook, fetchFromGitHub, l-smash }:
+```
