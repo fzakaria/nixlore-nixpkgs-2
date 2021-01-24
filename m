@@ -1,33 +1,36 @@
-From: "ilian" <ilian@users.noreply.github.com>
+From: "ilian" <ilian@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-rt_5_4: 5.4.84-rt47 -> 5.4.93-rt51
-Date: Sun, 24 Jan 2021 15:39:48 +0000
-Message-ID: <110702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-rt: use latest version
+Date: Sun, 24 Jan 2021 15:39:49 +0000
+Message-ID: <110702.patch.bdd8b2889bcd@nixpkgs.nixlore.dev>
+In-Reply-To: <110702@nixpkgs.nixlore.dev>
+References: <110702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110702/commits/bdd8b2889bcd56d0b0a6c8725480d7da4e554d69
 X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Linux kernel with RT patches from version 5.4.84 to 5.4.93.
-Compiles and runs without any issues on my machine.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Take the last kernel version listed in sha256sums.asc when
+multiple versions are listed.
+We assume that the patches listed in sha256sums.asc are ordered by
+increasing version number.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110702
-base-commit: 4c9e23d6ad66de77dbc4ca80d3cbca7fdb3b06fb
+ pkgs/os-specific/linux/kernel/update-rt.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/update-rt.sh b/pkgs/os-specific/linux/kernel/update-rt.sh
+index 4cbd45524a86..8cac5929252d 100755
+--- a/pkgs/os-specific/linux/kernel/update-rt.sh
++++ b/pkgs/os-specific/linux/kernel/update-rt.sh
+@@ -36,7 +36,8 @@ file-version() {
+ latest-rt-version() {
+     branch="$1" # e.g. 5.4
+     curl -sL "$mirror/projects/rt/$branch/sha256sums.asc" |
+-        sed -ne '/.patch.xz/ { s/.*patch-\(.*\).patch.xz/\1/; p; q }'
++        sed -ne '/.patch.xz/ { s/.*patch-\(.*\).patch.xz/\1/p}' |
++        tail -n 1
+ }
+ 
+ update-if-needed() {
