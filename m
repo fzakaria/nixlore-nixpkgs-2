@@ -1,16 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/libinput: change mouse device defaults
-Date: Sun, 24 Jan 2021 18:29:26 +0000
-Message-ID: <110350.c766408522@nixpkgs.nixlore.dev>
-In-Reply-To: <110350@nixpkgs.nixlore.dev>
-References: <110350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: fix update script
+Date: Sun, 24 Jan 2021 18:58:57 +0000
+Message-ID: <110096.rc563334370@nixpkgs.nixlore.dev>
+In-Reply-To: <110096.patch.339403c4d658@nixpkgs.nixlore.dev>
+References: <110096@nixpkgs.nixlore.dev> <110096.patch.339403c4d658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350#issuecomment-766408522
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110096#discussion_r563334370
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/applications/editors/vscode/update-vscode.sh b/pkgs/applications/editors/vscode/update-vscode.sh
+> @@ -16,8 +16,7 @@ fi
+> 
+>  # VSCode
+> 
+> -VSCODE_VER=$(curl -s -L "https://code.visualstudio.com/Download" | grep "is now available" | awk -F'' '{print $1}' | awk -F'>' '{print $NF}')
+> -VSCODE_VER=$(curl -s -L "https://code.visualstudio.com/updates/v${VSCODE_VER/./_}" | grep "Downloads:" | awk -F'code.visualstudio.com/' '{print $2}' | awk -F'/' '{print $1}')
+> +VSCODE_VER=$(curl --silent https://api.github.com/repos/Microsoft/vscode/releases/latest | jq --raw-output .tag_name)
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Would be nice to add `curl --fail ...` too.
