@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
-Date: Sun, 24 Jan 2021 02:23:59 +0000
-Message-ID: <110652.rc563226052@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 02:24:07 +0000
+Message-ID: <110652.rc563226070@nixpkgs.nixlore.dev>
 In-Reply-To: <110652.patch.c841fa4908cb@nixpkgs.nixlore.dev>
 References: <110652@nixpkgs.nixlore.dev> <110652.patch.c841fa4908cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r563226052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r563226070
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
 > @@ -137,17 +143,21 @@ in stdenv.mkDerivation rec {
 > [...]
-> -    # skip browser downloads for playwright
-> -    export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="true"
-> -
->      # skip unnecessary electron download
->      export ELECTRON_SKIP_BINARY_DOWNLOAD=1
 > +
-> +  '' + stdenv.lib.strings.optionalString stdenv.isLinux ''
+> +    # set nodedir, so we can build binaries later
+> +    npm config set nodedir "${nodeSources}"
+> +
+> +    # skip browser downloads for playwright. Browser downloads are patched
+> +    # out entirely on Darwin
+> +    export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="true"
 > +
 
 ```suggestion
-  '' + lib.optionalString stdenv.isLinux ''
+    export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="true"
 ```
