@@ -1,23 +1,19 @@
-From: "jbcrail" <jbcrail@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zydis: init at 3.1.0
-Date: Sun, 24 Jan 2021 04:34:41 +0000
-Message-ID: <110642.rc563236120@nixpkgs.nixlore.dev>
-In-Reply-To: <110642.rc563219329@nixpkgs.nixlore.dev>
-References: <110642@nixpkgs.nixlore.dev> <110642.rc563219329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/build-support: stdenv.lib -> lib
+Date: Sun, 24 Jan 2021 04:41:34 +0000
+Message-ID: <110655.r574895635@nixpkgs.nixlore.dev>
+In-Reply-To: <110655@nixpkgs.nixlore.dev>
+References: <110655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110642#discussion_r563236120
-X-GitHub-Login: jbcrail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110655#pullrequestreview-574895635
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29702,4 +29702,6 @@ in
->    lc3tools = callPackage ../development/tools/lc3tools {};
->  
->    zktree = callPackage ../applications/misc/zktree {};
-> +
-> +  zydis = callPackage ../development/libraries/zydis {};
+Approved.
 
-Thanks, I moved this to `development/tools` instead.
+Looks reasonable, haven’t tried evaluating.
+
+Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
