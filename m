@@ -1,17 +1,27 @@
-From: "PeterZainzinger" <PeterZainzinger@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Sun, 24 Jan 2021 12:03:32 +0000
-Message-ID: <109477.c766336694@nixpkgs.nixlore.dev>
-In-Reply-To: <109477@nixpkgs.nixlore.dev>
-References: <109477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bee: init at 0.4.2
+Date: Sun, 24 Jan 2021 12:05:04 +0000
+Message-ID: <109393.rc563282105@nixpkgs.nixlore.dev>
+In-Reply-To: <109393.rc563157526@nixpkgs.nixlore.dev>
+References: <109393@nixpkgs.nixlore.dev> <109393.rc563157526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#issuecomment-766336694
-X-GitHub-Login: PeterZainzinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r563282105
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created an issue in the flutter repo. The problem in the tarball is pretty obviously on their side.
+> diff --git a/nixos/modules/services/networking/bee-clef.nix b/nixos/modules/services/networking/bee-clef.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  options = {
+> +    services.bee-clef = {
+> +      enable = mkEnableOption "clef external signer instance for Ethereum Swarm Bee";
+> +
+> +      data-dir = mkOption {
+> +        type = types.nullOr types.str;
+> +        default = "/var/lib/bee-clef";
+> +        description = "Data dir for bee-clef.";
 
-https://github.com/flutter/flutter/issues/74589
+ok, i have re-added the dots, except in the meta.
