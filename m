@@ -1,19 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update 21.03 to 21.05
-Date: Sun, 24 Jan 2021 23:18:28 +0000
-Message-ID: <108899.r575001638@nixpkgs.nixlore.dev>
-In-Reply-To: <108899@nixpkgs.nixlore.dev>
-References: <108899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ajour: init at 0.6.3
+Date: Sun, 24 Jan 2021 23:35:58 +0000
+Message-ID: <108738.c766460625@nixpkgs.nixlore.dev>
+In-Reply-To: <108738@nixpkgs.nixlore.dev>
+References: <108738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108899#pullrequestreview-575001638
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108738#issuecomment-766460625
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM as well.
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+The kdeApplications problem was introduced by #102168
