@@ -1,53 +1,70 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Revert "Remove types.functionTo."
-Date: Sun, 24 Jan 2021 17:04:47 +0000
-Message-ID: <110707.patch.b454af298d05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lib/tests/modules: add a test for the functionTo type
+Date: Sun, 24 Jan 2021 17:04:48 +0000
+Message-ID: <110707.patch.43243539b33d@nixpkgs.nixlore.dev>
 In-Reply-To: <110707@nixpkgs.nixlore.dev>
 References: <110707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110707/commits/b454af298d0511f43564c5ba2c2b9576bffc025a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110707/commits/43243539b33d8fb0b2d14a3f9b79d6b641b74e2c
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4ff1ab5a56f1280d2de319ad4eb4b2796e07ed35.
-
-We need this to type options like:
-services.xserver.windowManager.xmonad.extraPackages that specify functions that
-take an attribute set containing packages / plugins and return a list containing
-a selection of the values in this set.
-
-The reason we need a dedicated type for this is to have the correct merge
-behaviour. Without the functionTo type merging multiple function option
-definitions results in an evaluation error. The functionTo type merges
-definitions by returning a new function that applies the functions of all the
-definitions to the given input and merges the result.
-
-(cherry picked from commit 7ed41ff5e7e633dd64866398ee497ac02736a3a5)
+(cherry picked from commit 478af112e83df806bd8a51174834d2a130fbdeb9)
 ---
- lib/types.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ lib/tests/modules.sh             |  3 +++
+ lib/tests/modules/functionTo.nix | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 lib/tests/modules/functionTo.nix
 
-diff --git a/lib/types.nix b/lib/types.nix
-index ee891f8231b6..0810a43ed0eb 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -453,6 +453,16 @@ rec {
-       functor = (defaultFunctor name) // { wrapped = elemType; };
-     };
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 309c5311361c..2d3a696e980a 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -262,6 +262,9 @@ checkConfigOutput true config.value.mkbefore ./types-anything/mk-mods.nix
+ checkConfigOutput 1 config.value.nested.foo ./types-anything/mk-mods.nix
+ checkConfigOutput baz config.value.nested.bar.baz ./types-anything/mk-mods.nix
  
-+    functionTo = elemType: mkOptionType {
-+      name = "function that evaluates to a(n) ${elemType.name}";
-+      check = isFunction;
-+      merge = loc: defs:
-+        fnArgs: elemType.merge loc (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs);
-+      getSubOptions = elemType.getSubOptions;
-+      getSubModules = elemType.getSubModules;
-+      substSubModules = m: functionTo (elemType.substSubModules m);
++# Check the merge behaviour of the functionTo type.
++checkConfigOutput "a b" config.result ./functionTo.nix
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/functionTo.nix b/lib/tests/modules/functionTo.nix
+new file mode 100644
+index 000000000000..591d9a47f93d
+--- /dev/null
++++ b/lib/tests/modules/functionTo.nix
+@@ -0,0 +1,29 @@
++{ lib, config, ... }:
++
++with lib;
++
++{
++  options = {
++    selector = mkOption {
++      default = _pkgs : [];
++      type = with types; functionTo (listOf str);
++      description = ''
++        Some descriptive text
++      '';
 +    };
 +
-     # A submodule (like typed attribute set). See NixOS manual.
-     submodule = modules: submoduleWith {
-       shorthandOnlyDefinesConfig = true;
++    result = mkOption {
++      type = types.str;
++      default = toString (config.selector {
++        a = "a";
++        b = "b";
++        c = "c";
++      });
++    };
++  };
++
++  config = lib.mkMerge [
++    { selector = pkgs: [ pkgs.a ]; }
++    { selector = pkgs: [ pkgs.b ]; }
++  ];
++}
