@@ -1,32 +1,38 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediaelch: 2.8.4 -> 2.8.6
-Date: Sun, 24 Jan 2021 15:09:22 +0000
-Message-ID: <110699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediaelch: 2.8.4 -> 2.8.6
+Date: Sun, 24 Jan 2021 15:09:23 +0000
+Message-ID: <110699.patch.32989d49ce2c@nixpkgs.nixlore.dev>
+In-Reply-To: <110699@nixpkgs.nixlore.dev>
+References: <110699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110699/commits/32989d49ce2ce70c6f8247bbfe28981d7845a9f6
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110699
-base-commit: 9ac594329b623e14ff54cb1cb4df9c918c5ebc11
+ pkgs/applications/misc/mediaelch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+index d437cfda44fa..f19cbee8b79f 100644
+--- a/pkgs/applications/misc/mediaelch/default.nix
++++ b/pkgs/applications/misc/mediaelch/default.nix
+@@ -13,13 +13,13 @@
+ 
+ mkDerivation rec {
+   pname = "mediaelch";
+-  version = "2.8.4";
++  version = "2.8.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Komet";
+     repo = "MediaElch";
+     rev = "v${version}";
+-    sha256 = "00jwmpdwbn6rgaha0iimcbwg9pwb8ilpjgxhv0p13j2c6dcisjzh";
++    sha256 = "1134vw7hr0mpqcsxjq4bqmg5760dngz17bzj97ypfc5cvzcxjh43";
+     fetchSubmodules = true;
+   };
+ 
