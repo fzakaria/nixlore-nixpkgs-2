@@ -1,19 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tilp2: init at 1.18
-Date: Sun, 24 Jan 2021 14:02:08 +0000
-Message-ID: <101796.r574933389@nixpkgs.nixlore.dev>
-In-Reply-To: <101796@nixpkgs.nixlore.dev>
-References: <101796@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 14:16:18 +0000
+Message-ID: <101796.rc563299014@nixpkgs.nixlore.dev>
+In-Reply-To: <101796.rc516247108@nixpkgs.nixlore.dev>
+References: <101796@nixpkgs.nixlore.dev> <101796.rc516247108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796#pullrequestreview-574933389
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796#discussion_r563299014
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/math/gfm/default.nix b/pkgs/applications/science/math/gfm/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    pkgconfig
+> +  ];
+> +
+> +  buildInputs = [
+> +    gnome2.gtk
 
-LGTM. Thanks for doing this.
-
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+Then I would prefer using gtk2.
