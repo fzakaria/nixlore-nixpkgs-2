@@ -1,27 +1,19 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Sun, 24 Jan 2021 12:05:04 +0000
-Message-ID: <109393.rc563282105@nixpkgs.nixlore.dev>
-In-Reply-To: <109393.rc563157526@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev> <109393.rc563157526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
+Date: Sun, 24 Jan 2021 12:15:11 +0000
+Message-ID: <109477.c766338449@nixpkgs.nixlore.dev>
+In-Reply-To: <109477@nixpkgs.nixlore.dev>
+References: <109477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r563282105
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#issuecomment-766338449
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bee-clef.nix b/nixos/modules/services/networking/bee-clef.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  options = {
-> +    services.bee-clef = {
-> +      enable = mkEnableOption "clef external signer instance for Ethereum Swarm Bee";
-> +
-> +      data-dir = mkOption {
-> +        type = types.nullOr types.str;
-> +        default = "/var/lib/bee-clef";
-> +        description = "Data dir for bee-clef.";
+@PeterZainzinger Actually I do think the issue is in our side. We need to do the build in two steps, the first one will download the deps and the second one will build the derivation. I gave it a try in this branch: https://github.com/thiagokokada/nixpkgs/commit/e2e30e0777fe64783109a2a52edda091921d9f3d
 
-ok, i have re-added the dots, except in the meta.
+It almost works, the dependency resolution now works correctly. But it fails later on with `Unable to open file /build/flutter/bin/cache/flutter_tools.snapshot for writing snapshot`. The old `HOME=../..` trick seems to not work anymore.
+
+If someone knows how to fix this issue it would be welcome.
