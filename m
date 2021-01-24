@@ -1,25 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: 21.03 -> 21.05
-Date: Sun, 24 Jan 2021 09:34:42 +0000
-Message-ID: <110666.rc563264521@nixpkgs.nixlore.dev>
-In-Reply-To: <110666.patch.b228182734ac@nixpkgs.nixlore.dev>
-References: <110666@nixpkgs.nixlore.dev> <110666.patch.b228182734ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix double quoted strings in one-liners
+Date: Sun, 24 Jan 2021 09:45:12 +0000
+Message-ID: <110670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110666#discussion_r563264521
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110670
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -6,7 +6,7 @@
->   <title>Release 20.09 (“Nightingale”, 2020.10/27)</title>
-> 
->    <para>
-> -   Support is planned until the end of April 2021, handing over to 21.03.
-> +   Support is planned until the end of April 2021, handing over to 21.05.
+###### Motivation for this change
+Prior discussion: #108099
+Authored by @kvtb
 
-```suggestion
-   Support is planned until the end of June 2021, handing over to 21.05.
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110670
+base-commit: 513a3ea66508726937f65c257c79edd67059cef6
