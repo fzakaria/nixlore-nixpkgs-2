@@ -1,13 +1,13 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] agda.withPackages: use GHC with ieee754 as default
-Date: Sun, 24 Jan 2021 13:00:12 +0000
-Message-ID: <110501.rc563289242@nixpkgs.nixlore.dev>
-In-Reply-To: <110501.patch.67e43b7453ec@nixpkgs.nixlore.dev>
-References: <110501@nixpkgs.nixlore.dev> <110501.patch.67e43b7453ec@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 13:01:43 +0000
+Message-ID: <110501.rc563289403@nixpkgs.nixlore.dev>
+In-Reply-To: <110501.rc563289242@nixpkgs.nixlore.dev>
+References: <110501@nixpkgs.nixlore.dev> <110501.rc563289242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110501#discussion_r563289242
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110501#discussion_r563289403
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,12 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Check execution
 > +    machine.succeed('test "$(./HelloWorld)" = "Hello World!"')
 
-Maybe we should write the test like
-
-```
-assert "Hello World!" in machine.succeed(
-  "./HelloWorld"
-), "HelloWorld does not run properly"
-```
-
-which would be consistent with other test files.
+Perhaps, I am not an expert on testing, but if it works and gives a nice error message then that is surely an improvement
