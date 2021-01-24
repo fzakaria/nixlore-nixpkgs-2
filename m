@@ -1,70 +1,133 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lib/tests/modules: add a test for the functionTo type
-Date: Sun, 24 Jan 2021 17:04:48 +0000
-Message-ID: <110707.patch.43243539b33d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos: use functionTo to prevent evaluation errors while merging
+Date: Sun, 24 Jan 2021 17:04:49 +0000
+Message-ID: <110707.patch.8ac4b251c8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <110707@nixpkgs.nixlore.dev>
 References: <110707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110707/commits/43243539b33d8fb0b2d14a3f9b79d6b641b74e2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110707/commits/8ac4b251c8a319909a29aa103101eeed82ca7d3e
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 478af112e83df806bd8a51174834d2a130fbdeb9)
----
- lib/tests/modules.sh             |  3 +++
- lib/tests/modules/functionTo.nix | 29 +++++++++++++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 lib/tests/modules/functionTo.nix
+Without this patch merging options like
+services.xserver.windowManager.xmonad.extraPackages
+results in the evaluation error:
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 309c5311361c..2d3a696e980a 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -262,6 +262,9 @@ checkConfigOutput true config.value.mkbefore ./types-anything/mk-mods.nix
- checkConfigOutput 1 config.value.nested.foo ./types-anything/mk-mods.nix
- checkConfigOutput baz config.value.nested.bar.baz ./types-anything/mk-mods.nix
+  error: value is a list while a set was expected, at nixpkgs/lib/options.nix:77:23
+
+With this patch we get the desired merging behaviour that just concatenates the
+resulting package lists.
+
+(cherry picked from commit 6e99f9fdecb1f28308c8e0aed0fc851737354864)
+
+Co-Authored-By: Silvan Mosberger <contact@infinisil.com>
+---
+ nixos/modules/services/development/hoogle.nix         | 1 +
+ nixos/modules/services/misc/gitit.nix                 | 1 +
+ nixos/modules/services/misc/ihaskell.nix              | 1 +
+ nixos/modules/services/misc/octoprint.nix             | 1 +
+ nixos/modules/services/monitoring/netdata.nix         | 1 +
+ nixos/modules/services/networking/supybot.nix         | 1 +
+ nixos/modules/services/x11/window-managers/exwm.nix   | 1 +
+ nixos/modules/services/x11/window-managers/xmonad.nix | 1 +
+ 8 files changed, 8 insertions(+)
+
+diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
+index a661e3acae3e..6d6c88b9b2aa 100644
+--- a/nixos/modules/services/development/hoogle.nix
++++ b/nixos/modules/services/development/hoogle.nix
+@@ -25,6 +25,7 @@ in {
+     };
  
-+# Check the merge behaviour of the functionTo type.
-+checkConfigOutput "a b" config.result ./functionTo.nix
-+
- cat <<EOF
- ====== module tests ======
- $pass Pass
-diff --git a/lib/tests/modules/functionTo.nix b/lib/tests/modules/functionTo.nix
-new file mode 100644
-index 000000000000..591d9a47f93d
---- /dev/null
-+++ b/lib/tests/modules/functionTo.nix
-@@ -0,0 +1,29 @@
-+{ lib, config, ... }:
-+
-+with lib;
-+
-+{
-+  options = {
-+    selector = mkOption {
-+      default = _pkgs : [];
-+      type = with types; functionTo (listOf str);
-+      description = ''
-+        Some descriptive text
-+      '';
-+    };
-+
-+    result = mkOption {
-+      type = types.str;
-+      default = toString (config.selector {
-+        a = "a";
-+        b = "b";
-+        c = "c";
-+      });
-+    };
-+  };
-+
-+  config = lib.mkMerge [
-+    { selector = pkgs: [ pkgs.a ]; }
-+    { selector = pkgs: [ pkgs.b ]; }
-+  ];
-+}
+     packages = mkOption {
++      type = types.functionTo (types.listOf types.package);
+       default = hp: [];
+       defaultText = "hp: []";
+       example = "hp: with hp; [ text lens ]";
+diff --git a/nixos/modules/services/misc/gitit.nix b/nixos/modules/services/misc/gitit.nix
+index 1ec030549f98..f09565283f3c 100644
+--- a/nixos/modules/services/misc/gitit.nix
++++ b/nixos/modules/services/misc/gitit.nix
+@@ -42,6 +42,7 @@ let
+       };
+ 
+       extraPackages = mkOption {
++        type = types.functionTo (types.listOf types.package);
+         default = self: [];
+         example = literalExample ''
+           haskellPackages: [
+diff --git a/nixos/modules/services/misc/ihaskell.nix b/nixos/modules/services/misc/ihaskell.nix
+index 684a242d7385..c7332b87803a 100644
+--- a/nixos/modules/services/misc/ihaskell.nix
++++ b/nixos/modules/services/misc/ihaskell.nix
+@@ -21,6 +21,7 @@ in
+       };
+ 
+       extraPackages = mkOption {
++        type = types.functionTo (types.listOf types.package);
+         default = self: [];
+         example = literalExample ''
+           haskellPackages: [
+diff --git a/nixos/modules/services/misc/octoprint.nix b/nixos/modules/services/misc/octoprint.nix
+index a69e65073050..5a64946f9f63 100644
+--- a/nixos/modules/services/misc/octoprint.nix
++++ b/nixos/modules/services/misc/octoprint.nix
+@@ -66,6 +66,7 @@ in
+       };
+ 
+       plugins = mkOption {
++        type = types.functionTo (types.listOf types.package);
+         default = plugins: [];
+         defaultText = "plugins: []";
+         example = literalExample "plugins: with plugins; [ themeify stlviewer ]";
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index db51fdbd2c61..d5b679097b30 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -77,6 +77,7 @@ in {
+           '';
+         };
+         extraPackages = mkOption {
++          type = types.functionTo (types.listOf types.package);
+           default = ps: [];
+           defaultText = "ps: []";
+           example = literalExample ''
+diff --git a/nixos/modules/services/networking/supybot.nix b/nixos/modules/services/networking/supybot.nix
+index 864c3319c547..332c3ced06f0 100644
+--- a/nixos/modules/services/networking/supybot.nix
++++ b/nixos/modules/services/networking/supybot.nix
+@@ -64,6 +64,7 @@ in
+       };
+ 
+       extraPackages = mkOption {
++        type = types.functionTo (types.listOf types.package);
+         default = p: [];
+         description = ''
+           Extra Python packages available to supybot plugins. The
+diff --git a/nixos/modules/services/x11/window-managers/exwm.nix b/nixos/modules/services/x11/window-managers/exwm.nix
+index 3e97d28d83b5..0743f35c1d31 100644
+--- a/nixos/modules/services/x11/window-managers/exwm.nix
++++ b/nixos/modules/services/x11/window-managers/exwm.nix
+@@ -37,6 +37,7 @@ in
+         description = "Enable an uncustomised exwm configuration.";
+       };
+       extraPackages = mkOption {
++        type = types.functionTo (types.listOf types.package);
+         default = self: [];
+         example = literalExample ''
+           epkgs: [
+diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+index 2bb4827be9d5..fe8ed3812511 100644
+--- a/nixos/modules/services/x11/window-managers/xmonad.nix
++++ b/nixos/modules/services/x11/window-managers/xmonad.nix
+@@ -53,6 +53,7 @@ in {
+       };
+ 
+       extraPackages = mkOption {
++        type = types.functionTo (types.listOf types.package);
+         default = self: [];
+         defaultText = "self: []";
+         example = literalExample ''
