@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parachute: init at 0.9.1
-Date: Sun, 24 Jan 2021 01:28:09 +0000
-Message-ID: <110430.c766272076@nixpkgs.nixlore.dev>
-In-Reply-To: <110430@nixpkgs.nixlore.dev>
-References: <110430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] node-packages: updates, including node2nix 1.9.0
+Date: Sun, 24 Jan 2021 01:29:46 +0000
+Message-ID: <110394.c766272198@nixpkgs.nixlore.dev>
+In-Reply-To: <110394@nixpkgs.nixlore.dev>
+References: <110394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110430#issuecomment-766272076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110394#issuecomment-766272198
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel can you take a look at this?
+I think you need to revert any changes to zigbee2mqtt because of 
+
+```
+Auto-merging pkgs/development/node-packages/node-env.nix
+Automatic merge went well; stopped before committing as requested
+error: stack overflow (possible infinite recursion)
+```
