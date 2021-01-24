@@ -1,33 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0 (fix the build)
-Date: Sun, 24 Jan 2021 14:23:51 +0000
-Message-ID: <110688.c766356334@nixpkgs.nixlore.dev>
-In-Reply-To: <110688@nixpkgs.nixlore.dev>
-References: <110688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
+Date: Sun, 24 Jan 2021 14:25:05 +0000
+Message-ID: <110652.rc563300149@nixpkgs.nixlore.dev>
+In-Reply-To: <110652.rc563226200@nixpkgs.nixlore.dev>
+References: <110652@nixpkgs.nixlore.dev> <110652.rc563226200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688#issuecomment-766356334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r563300149
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -166,11 +176,24 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    # Playwright is only needed for tests, we can disable it for builds.
+> +    # There's an environment variable to disable downloads, but the package makes a breaking call to
+> +    # sw_vers before that variable is checked.
+> +    patch -p1 -i ${./darwin-playwright.patch}
+> +
+> +    # fsevents build fails on Darwin. It's an optional package, but the subsequent rebuild
+> +    # treats it as mandatory
+> +    patch -p1 -i ${./darwin-fsevents.patch}
 
-  2 packages marked as broken and skipped:
-
-- python39Packages.scikit-tda
-- python39Packages.umap-learn
-
-  5 packages failed to build:
-
-- python37Packages.scikit-tda
-- python37Packages.umap-learn
-- python38Packages.scikit-tda
-- python38Packages.umap-learn
-- python39Packages.pynndescent
-
-  2 packages built:
-
-- python37Packages.pynndescent
-- python38Packages.pynndescent
+Can you add a comment that the file only exists on darwin?
