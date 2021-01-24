@@ -1,28 +1,37 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "dguenther" <dguenther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.localSystem gccarch issue
-Date: Sun, 24 Jan 2021 02:11:20 +0000
-Message-ID: <110651.c766276014@nixpkgs.nixlore.dev>
-In-Reply-To: <110651@nixpkgs.nixlore.dev>
-References: <110651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
+Date: Sun, 24 Jan 2021 02:13:04 +0000
+Message-ID: <110652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110651#issuecomment-766276014
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652
+X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My issue started with:
-```
-9c213398b312e0f0bb9cdf05090fd20223a82ad0 is the first bad commit
-commit 9c213398b312e0f0bb9cdf05090fd20223a82ad0
-Author: John Ericson <John.Ericson@Obsidian.Systems>
-Date:   Fri Jan 22 20:33:55 2021 -0500
+###### Motivation for this change
 
-    lib: Clean up how linux and gcc config is specified
-    
-    Second attempt of 8929989614589ee3acd070a6409b2b9700c92d65; see that
-    commit for details.
-    
-    This reverts commit 0bc275e63423456d6deb650e146120c39c1e0723.
-```
+Updates code-server to 3.8.0.
+
+3.8.0 removes the need to run VSCode patches and fetch submodules, which simplifies the script a bit.
+
+I added support for Darwin, tested on macOS 10.15.7 -- It required patching the install scripts of a few packages that aren't needed at runtime. I used `patch` for this rather than `sed` because it seemed easier to review the changes, but let me know if one or the other is preferred and I can switch it out if necessary.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110652
+base-commit: 71e471636a0ff9d5467341867f7c25da22fcc726
