@@ -1,35 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivy: 0.9.3 -> 1.0.0
-Date: Sun, 24 Jan 2021 11:07:56 +0000
-Message-ID: <107106.c766329496@nixpkgs.nixlore.dev>
-In-Reply-To: <107106@nixpkgs.nixlore.dev>
-References: <107106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.darling.src: fix build on case-sensitive filesystems
+Date: Sun, 24 Jan 2021 11:26:34 +0000
+Message-ID: <107431.c766331941@nixpkgs.nixlore.dev>
+In-Reply-To: <107431@nixpkgs.nixlore.dev>
+References: <107431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107106#issuecomment-766329496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107431#issuecomment-766331941
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 107106` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- archivy
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-archivy:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern 'beautifulsoup4 ==' doesn't match anything in file 'requirements.txt'
-```
-Please check the offending substituteInPlace for typos or changes in source.
+@veprbl this has been fixed on upstream https://github.com/darlinghq/darling/commit/ea5f07d38a0d4667b4fdda42b131250e4b7c7296 , should we use an updated source instead of fixing it here? We need darling to update xnu and Libsystem.
