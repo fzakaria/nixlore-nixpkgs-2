@@ -1,34 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] openjpeg_1: drop
-Date: Sun, 24 Jan 2021 16:54:33 +0000
-Message-ID: <110706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] krita: use openjpeg_2
+Date: Sun, 24 Jan 2021 16:54:34 +0000
+Message-ID: <110706.patch.27c6e5dd9f2b@nixpkgs.nixlore.dev>
+In-Reply-To: <110706@nixpkgs.nixlore.dev>
+References: <110706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110706/commits/27c6e5dd9f2b8b9b64c9bbf8d32f22a37eec70af
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-open vulnerabilities: https://github.com/NixOS/nixpkgs/issues/109201
-
-Should we backport this to 20.09 in order to completely fix https://github.com/NixOS/nixpkgs/issues/109201?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110706
-base-commit: 40f27ff2bef9e5ca1f0753c229e7df0d999fc60c
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 71ec34213a3f..442a97aa6f3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22964,9 +22964,7 @@ in
+ 
+   kpt = callPackage ../applications/networking/cluster/kpt { };
+ 
+-  krita = libsForQt5.callPackage ../applications/graphics/krita {
+-    openjpeg = openjpeg_1;
+-  };
++  krita = libsForQt5.callPackage ../applications/graphics/krita { };
+ 
+   krusader = libsForQt5.callPackage ../applications/misc/krusader { };
+ 
