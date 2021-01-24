@@ -1,28 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: service.uwsgi not creating runDir directory
-Date: Sun, 24 Jan 2021 13:08:31 +0000
-Message-ID: <110691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tts: unstable-2020-06-17 -> 0.0.9
+Date: Sun, 24 Jan 2021 13:10:51 +0000
+Message-ID: <110690.c766345716@nixpkgs.nixlore.dev>
+In-Reply-To: <110690@nixpkgs.nixlore.dev>
+References: <110690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110691
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110690#issuecomment-766345716
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-NixOS service `service.uwsgi` doesn't create the directory `runDir`. This means that the user must manually create that directory and set its ownership and permissions properly, otherwise uwsgi systemd service fails. It'd be nice if those were created automatically because it's not trivial for the user to realize that the failure means that this needs to be done and also it's not trivial how exactly to create the directory (path, ownership, permissions).
-
-**To Reproduce**
-
-If needed, I can add this a bit later when I have more time.
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module: service.uwsgi
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110691
+umap-learn is also updated here: https://github.com/NixOS/nixpkgs/pull/110688
