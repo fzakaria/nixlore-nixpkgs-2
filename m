@@ -1,17 +1,21 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Sun, 24 Jan 2021 18:44:57 +0000
-Message-ID: <109561.c766410913@nixpkgs.nixlore.dev>
-In-Reply-To: <109561@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poly2tri-c: updated github repo source location to another mirror
+Date: Sun, 24 Jan 2021 19:35:30 +0000
+Message-ID: <109812.c766418817@nixpkgs.nixlore.dev>
+In-Reply-To: <109812@nixpkgs.nixlore.dev>
+References: <109812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-766410913
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109812#issuecomment-766418817
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up setting settings.client_api.registration_disabled to default true, which means you *won't* be able to log into your own server by default without either `services.matrix-dendrite.settings.client_api.registration_disabled = true;` or `services.matrix-dendrite.settings.client_api.registration_shared_secret = "mysecretpassword";`
+The new repo does not look active either. It just contains the same stuff google code exporter spat out.
 
-This is more secure, maybe a bit annoying though. I also don't like that it's store-readable, so I didn't make it an option.
+And I would not particularly trust the original repo either (even if it was owned by the original author) – people do get hacked occasionally. If it is updated in the future, hopefully ofborg will ping me and I will do at least a brief code audit.
+
+Or maybe GEGL will move on to a maintained library before then.
+
+Upstream issue related to this: https://gitlab.gnome.org/GNOME/gegl/-/issues/214#note_1002908
