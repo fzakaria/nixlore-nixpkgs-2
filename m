@@ -1,34 +1,36 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages: use callPackagesWith from nixpkgs lib
-Date: Sun, 24 Jan 2021 20:18:33 +0000
-Message-ID: <110716.patch.a35934f5d3d1@nixpkgs.nixlore.dev>
-In-Reply-To: <110716@nixpkgs.nixlore.dev>
-References: <110716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.labgrid: init at 0.3.1
+Date: Sun, 24 Jan 2021 20:19:29 +0000
+Message-ID: <110717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110716/commits/a35934f5d3d11ef0ee87f1ae62d7db2b27c5ad6e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110717
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2f78ee7e816ae39f86bae2e6c61b2d14d3fe3ff4 accidentally changed this from
-(nixpkgs) stdenv.lib to (beam-modules) lib', which broke things.
-This changes it back to (nixpkgs) lib.
----
- pkgs/development/beam-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Labgrid is an embedded control and testing library, this package
+packages the minimum to let the client and core-library work.
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index 4c25522635ef..4f312129b387 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -6,7 +6,7 @@ let
-   lib' = pkgs.callPackage ./lib.nix {};
- 
-   # FIXME: add support for overrideScope
--  callPackageWithScope = scope: drv: args: lib'.callPackageWith scope drv args;
-+  callPackageWithScope = scope: drv: args: lib.callPackageWith scope drv args;
-   mkScope = scope: pkgs // scope;
- 
-   packages = self:
+Labgrid also has a check for a specific pyserial port we maintain in the project.
+Not sure how to deal with this and whether packaging the fork for nixos is fine.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110717
+base-commit: 25420cd7876abeb4eae04912db700de79e51121b
