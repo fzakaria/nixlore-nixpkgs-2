@@ -1,51 +1,53 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Bring back `types.functionTo`
-Date: Sun, 24 Jan 2021 17:04:46 +0000
-Message-ID: <110707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Revert "Remove types.functionTo."
+Date: Sun, 24 Jan 2021 17:04:47 +0000
+Message-ID: <110707.patch.b454af298d05@nixpkgs.nixlore.dev>
+In-Reply-To: <110707@nixpkgs.nixlore.dev>
+References: <110707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110707/commits/b454af298d0511f43564c5ba2c2b9576bffc025a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation for this change
-We have a bunch of NixOS options that can be assigned a function, like
-```nix
-{
-  services.hoogle.packages = p: [ p.aeson ];
-}
-```
-These options currently all have no type specified, because there is no fitting type for that. Despite that, such options still work just fine, due to the default merging strategy being used in such a case: https://github.com/NixOS/nixpkgs/blob/f6dcf0919004123cfd9d99fc73027fa435d73ef9/lib/options.nix#L119-L123
+This reverts commit 4ff1ab5a56f1280d2de319ad4eb4b2796e07ed35.
 
-This PR (re)introduces `types.functionTo`, which specifies that merging behavior explicitly, with more control over it. This is a cherry-pick with some fixes from https://github.com/NixOS/nixpkgs/pull/44626.
+We need this to type options like:
+services.xserver.windowManager.xmonad.extraPackages that specify functions that
+take an attribute set containing packages / plugins and return a list containing
+a selection of the values in this set.
 
-### History
-- Dec 2012: @shlevy [introduces](ce6d4070a616554c0ca6948338b47cb192f7306a) `functionTo`
-- Sep 2013: @oxij makes [first use](b3f4040512b360397bb8989a85776335ff3c2847) of it
-- Aug 2014: @nbp [Removes the need](https://github.com/NixOS/nixpkgs/pull/3866) for @oxij's use of `functionTo` and `functionTo` as well
-- Aug 2018: @basvandijk [points out](https://github.com/NixOS/nixpkgs/pull/38698#issuecomment-410894310) that we need a `types.selectorFunction` since there's a number of options needing such a type, so they open https://github.com/NixOS/nixpkgs/pull/44601 to add it
-  - In the PR, @oxij [points out](https://github.com/NixOS/nixpkgs/pull/44601#issuecomment-411092134) that `selectorFunction` is just a less generic version of the previous `functionTo` and suggests readding it instead, so https://github.com/NixOS/nixpkgs/pull/44626 is created
-  - @nbp Strongly opposes both PR's and [closes](https://github.com/NixOS/nixpkgs/pull/44601#issuecomment-411226577) them
-- Jan 2021: @turion opens https://github.com/NixOS/nixpkgs/pull/109035, which implements such a `selectorFunction` type locally to the module, which motivates this PR
+The reason we need a dedicated type for this is to have the correct merge
+behaviour. Without the functionTo type merging multiple function option
+definitions results in an evaluation error. The functionTo type merges
+definitions by returning a new function that applies the functions of all the
+definitions to the given input and merges the result.
 
-In the discussions from 2018, a number of alternatives have been brought up, but the simplicity and safety of `p: [ p.aeson ]` is just unbeatable. This has become a pattern in nixpkgs which we can't avoid that easily anymore, even if an alternative would be more suitable.
-
-### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 7ed41ff5e7e633dd64866398ee497ac02736a3a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110707
-base-commit: 1913ea8a9762752577c4a92aa89b0ee2326902ef
+ lib/types.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index ee891f8231b6..0810a43ed0eb 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -453,6 +453,16 @@ rec {
+       functor = (defaultFunctor name) // { wrapped = elemType; };
+     };
+ 
++    functionTo = elemType: mkOptionType {
++      name = "function that evaluates to a(n) ${elemType.name}";
++      check = isFunction;
++      merge = loc: defs:
++        fnArgs: elemType.merge loc (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs);
++      getSubOptions = elemType.getSubOptions;
++      getSubModules = elemType.getSubModules;
++      substSubModules = m: functionTo (elemType.substSubModules m);
++    };
++
+     # A submodule (like typed attribute set). See NixOS manual.
+     submodule = modules: submoduleWith {
+       shorthandOnlyDefinesConfig = true;
