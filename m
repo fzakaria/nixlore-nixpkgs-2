@@ -1,24 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 6.12.3 -> 7.0.211
-Date: Sun, 24 Jan 2021 02:13:55 +0000
-Message-ID: <110632.rc563225328@nixpkgs.nixlore.dev>
-In-Reply-To: <110632.rc563202868@nixpkgs.nixlore.dev>
-References: <110632@nixpkgs.nixlore.dev> <110632.rc563202868@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.localSystem gccarch issue
+Date: Sun, 24 Jan 2021 02:15:25 +0000
+Message-ID: <110651.c766276420@nixpkgs.nixlore.dev>
+In-Reply-To: <110651@nixpkgs.nixlore.dev>
+References: <110651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110632#discussion_r563225328
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110651#issuecomment-766276420
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-> @@ -49,6 +49,9 @@ in
->        cp -r bin lib share $out/NX/
->  
->        ln -s $out/NX/bin $out/bin
-> +      cp ${lib.getLib systemd}/lib/libudev.so $out/NX/lib/libudev.so.0
-> +      cp ${lib.getLib boost}/lib/libboost_system.so $out/NX/lib/libboost_system.so.1.53.0
-> +      cp ${lib.getLib boost}/lib/libboost_thread.so $out/NX/lib/libboost_thread.so.1.53.0
-
-Thats because we do not have ``libboost_thread.so.1.53.0`` in master. For libudev you need to use libudev0-shim.
+My issue was caused by a changed I didn't catch on the release notes:
+```
++   <listitem>
++    <para>
++     Platforms, like <varname>stdenv.hostPlatform</varname>, no longer have a <varname>platform</varname> attribute.
++     It has been (mostly) flattoned away:
++    </para>
++    <itemizedlist>
++     <listitem><para><varname>platform.gcc</varname> is now <varname>gcc</varname></para></listitem>
++     <listitem><para><literal>platform.kernel*</literal> is now <literal>linux-kernel.*</literal></para></listitem>
++    </itemizedlist>
+```
