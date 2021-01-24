@@ -1,39 +1,49 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] linux: 5.4.91 -> 5.4.92
-Date: Sun, 24 Jan 2021 18:14:20 +0000
-Message-ID: <110711.patch.91f2b043e62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] linux-hardened: Fix update script
+Date: Sun, 24 Jan 2021 18:14:21 +0000
+Message-ID: <110711.patch.db82c52d0aef@nixpkgs.nixlore.dev>
 In-Reply-To: <110711@nixpkgs.nixlore.dev>
 References: <110711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110711/commits/91f2b043e62ba65b1ac7a2debf239627dd6d1869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110711/commits/db82c52d0aefae8ec25f2e24c24a5309322f4e25
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/update.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 28a481b2f8ae..0469b731b894 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index b831c6491095..e96ac9ca8554 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -101,7 +101,7 @@ def verify_openpgp_signature(
  
- buildLinux (args // rec {
--  version = "5.4.91";
-+  version = "5.4.92";
+ def fetch_patch(*, name: str, release_info: ReleaseInfo) -> Optional[Patch]:
+     release = release_info.release
+-    extra = f'.{release_info.version[-1]}'
++    extra = f'-{release_info.version[-1]}'
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+     def find_asset(filename: str) -> str:
+         try:
+@@ -138,7 +138,7 @@ def fetch_patch(*, name: str, release_info: ReleaseInfo) -> Optional[Patch]:
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "05swzh4gb0mk6wzza0k6b0283cygkvj8a2d2b2gab6sb0fxn208f";
-+    sha256 = "1zcl4dadyfrgmx6rh0ncy403rsqb1qs092m6zr6b3i14i3wpz4y0";
-   };
- } // (args.argsOverride or {}))
+ def parse_version(version_str: str) -> Version:
+     version: Version = []
+-    for component in version_str.split("."):
++    for component in re.split('\.|\-', version_str):
+         try:
+             version.append(int(component))
+         except ValueError:
+@@ -208,7 +208,7 @@ failures = False
+ releases = {}
+ for release in repo.get_releases():
+     version = parse_version(release.tag_name)
+-    # needs to look like e.g. 5.6.3.a
++    # needs to look like e.g. 5.6.3-hardened1
+     if len(version) < 4:
+         continue
+ 
