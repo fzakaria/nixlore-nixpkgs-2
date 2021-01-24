@@ -1,27 +1,23 @@
-From: "PeterZainzinger" <PeterZainzinger@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Sun, 24 Jan 2021 12:53:42 +0000
-Message-ID: <109477.c766343271@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 12:59:51 +0000
+Message-ID: <109477.c766344078@nixpkgs.nixlore.dev>
 In-Reply-To: <109477@nixpkgs.nixlore.dev>
 References: <109477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#issuecomment-766343271
-X-GitHub-Login: PeterZainzinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#issuecomment-766344078
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok , wasnt aware of that trick. Learned something here, thx! 
+> In an perfect world there would be something like pub2nix :) But if flutter_tools is something that doesn't evolve with every version I think we are fine here.
 
-In an perfect world there would be something like pub2nix :) But if flutter_tools is something that doesn't evolve with every version I think we are fine here. Maybe a possibility to override this hash from mkFlutter would be nice. 
+I think how this derivation is currently it could eventually evolve to a more generic build (like `buildDartPackage`), since it is not that different from other derivations from other languages (like `buildGoPackage`).
 
-BTW, Flutter works an my machine as well with 428a6a01cf6da5f7c3b8e999992b7226b98370d3
+>  Maybe a possibility to override this hash from mkFlutter would be nice.
 
-```
-❯ flutter --version                                                                                                                    nix-shell
-Flutter 1.22.5 • channel stable • https://github.com/flutter/flutter.git
-Framework • revision 7891006299 (6 weeks ago) • 2020-12-10 11:54:40 -0800
-Engine • revision ae90085a84
-Tools • Dart 2.10.5
-```
+Coincidentally had the same idea. Please test it with commit 1b838f969c699cdc4fd09f6b91dfdd300f36e110 (everything is the same so it will not even trigger a build).
+
+Can you review and approve @PeterZainzinger? Also need re-reviews from @GRBurst @ericdallo @babariviere and @SuperSandro2000.
