@@ -1,19 +1,22 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] m4acut: Init at 0.1.2
-Date: Mon, 25 Jan 2021 19:50:11 +0000
-Message-ID: <110660.rc564000105@nixpkgs.nixlore.dev>
-In-Reply-To: <110660.rc563275883@nixpkgs.nixlore.dev>
-References: <110660@nixpkgs.nixlore.dev> <110660.rc563275883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: mark audio backend libs as optional, add missing plugin libs
+Date: Mon, 25 Jan 2021 19:50:26 +0000
+Message-ID: <110582.c767071301@nixpkgs.nixlore.dev>
+In-Reply-To: <110582@nixpkgs.nixlore.dev>
+References: <110582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110660#discussion_r564000105
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110582#issuecomment-767071301
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/m4acut/default.nix b/pkgs/applications/audio/m4acut/default.nix
-> @@ -0,0 +1,23 @@
-> +{ autoreconfHook, fetchFromGitHub, l-smash, lib, stdenv }:
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Done.
+Result of `nixpkgs-review pr 110582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- reaper
