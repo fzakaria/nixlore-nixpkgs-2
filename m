@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxkbcommon: Enable libxkbregistry
-Date: Mon, 25 Jan 2021 14:02:12 +0000
-Message-ID: <110773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxkbcommon: Enable libxkbregistry
+Date: Mon, 25 Jan 2021 14:02:13 +0000
+Message-ID: <110773.patch.3762bb53900c@nixpkgs.nixlore.dev>
+In-Reply-To: <110773@nixpkgs.nixlore.dev>
+References: <110773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110773/commits/3762bb53900c0c3b1ec6c124225ad50d6f2e5b58
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,19 @@ depend on the $libxkbcommon output because of the xkbcli binary (though
 we could move that into a $bin output).
 As a result it seems best not to install libxkbregistry into a dedicated
 output path.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110773
-base-commit: 428e0fdc540fb01cb02720009e40f83308877f34
+ pkgs/development/libraries/libxkbcommon/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index 5d9878c33f46..70dd9cb7bbf8 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -31,7 +31,6 @@ stdenv.mkDerivation rec {
+     "-Dxkb-config-root=${xkeyboard_config}/etc/X11/xkb"
+     "-Dxkb-config-extra-path=/etc/xkb" # default=$sysconfdir/xkb ($out/etc)
+     "-Dx-locale-root=${libX11.out}/share/X11/locale"
+-    "-Denable-xkbregistry=false" # Optional, separate library (TODO: Install into extra output)
+     "-Denable-wayland=${lib.boolToString withWaylandSupport}"
+   ];
+ 
