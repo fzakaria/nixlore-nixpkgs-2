@@ -1,16 +1,27 @@
-From: "hartwork" <hartwork@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-big-picture: 1.0.0 -> 1.1.1
-Date: Mon, 25 Jan 2021 00:44:44 +0000
-Message-ID: <110201.c766472780@nixpkgs.nixlore.dev>
-In-Reply-To: <110201@nixpkgs.nixlore.dev>
-References: <110201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkchecker: unstable-2020-08-15 -> 10.0.0
+Date: Mon, 25 Jan 2021 01:14:11 +0000
+Message-ID: <110447.rc563416622@nixpkgs.nixlore.dev>
+In-Reply-To: <110447.rc562524865@nixpkgs.nixlore.dev>
+References: <110447@nixpkgs.nixlore.dev> <110447.rc562524865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110201#issuecomment-766472780
-X-GitHub-Login: hartwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110447#discussion_r563416622
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil thanks for your help!
-@SuperSandro2000 CI is green thanks to @Infinisil — ready to merge?
+> diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
+> @@ -4,13 +4,13 @@ with python3Packages;
+> [...]
+> +  version = "10.0.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = pname;
+>      repo = pname;
+> -    rev = "0086c28b3a419faa60562f2713346996062c03c2";
+> -    sha256 = "0am5id8vqlqn1gb9jri0vjgiq5ffgrjq8yzdk1zc98gn2n0397wl";
+> +    rev = "v" + version;
+
+I get the latter is more commonly seen in nixpkgs, but otherwise why?
