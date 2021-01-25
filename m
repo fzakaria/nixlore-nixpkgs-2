@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openjpeg_1: drop
-Date: Mon, 25 Jan 2021 10:00:15 +0000
-Message-ID: <110706.rc563595391@nixpkgs.nixlore.dev>
-In-Reply-To: <110706.rc563565750@nixpkgs.nixlore.dev>
-References: <110706@nixpkgs.nixlore.dev> <110706.rc563565750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hindsight: init at 2021.01.16
+Date: Mon, 25 Jan 2021 10:00:19 +0000
+Message-ID: <110620.c766699076@nixpkgs.nixlore.dev>
+In-Reply-To: <110620@nixpkgs.nixlore.dev>
+References: <110620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110706#discussion_r563595391
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110620#issuecomment-766699076
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -402,6 +402,7 @@ mapAliases ({
->    opencl-icd = ocl-icd; # added 2017-01-20
->    openexr_ctl = ctl; # added 2018-04-25
->    openjpeg_1 = throw "openjpeg_1 has been removed, use openjpeg_2 instead"; # added 2021-01-24
-> +  openjpeg_2 = openjpeg; # added 2021-01-25
->    openjpeg_2_1 = openjpeg_2; # added 2018-10-25
+> I am going to block this until #110394 is merged.
 
-I was referring to `openjpeg_2_1`.
+#110545 was just merged instead
