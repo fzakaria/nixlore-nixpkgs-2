@@ -1,31 +1,137 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] warzone2100: add fgaz to maintainers
-Date: Mon, 25 Jan 2021 12:07:57 +0000
-Message-ID: <110761.patch.7db3b75d2107@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] warzone2100: 3.3.0 -> 3.4.1
+Date: Mon, 25 Jan 2021 12:07:58 +0000
+Message-ID: <110761.patch.321f70a6035e@nixpkgs.nixlore.dev>
 In-Reply-To: <110761@nixpkgs.nixlore.dev>
 References: <110761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110761/commits/7db3b75d2107ad28467cfb621ca5dfa37580d6d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110761/commits/321f70a6035ee7fa311bc2a05b2a9f9490da6eb6
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/warzone2100/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/warzone2100/default.nix | 88 +++++++++++++++++++++++-------
+ 1 file changed, 69 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-index 1f6e2995a2ae..cd371e210753 100644
+index cd371e210753..ce330536b751 100644
 --- a/pkgs/games/warzone2100/default.nix
 +++ b/pkgs/games/warzone2100/default.nix
-@@ -62,7 +62,7 @@ mkDerivation rec {
-     '';
-     homepage = "http://wz2100.net";
-     license = licenses.gpl2Plus;
--    maintainers = [ maintainers.astsmtl ];
-+    maintainers = with maintainers; [ astsmtl fgaz ];
-     platforms = platforms.linux;
+@@ -1,6 +1,33 @@
+-{ lib, stdenv, mkDerivation, fetchurl, autoconf, automake
+-, perl, unzip, zip, which, pkg-config, qtbase, qtscript
+-, SDL2, libtheora, openal, glew, physfs, fribidi, libXrandr
++{ lib
++, mkDerivation
++, fetchurl
++, cmake
++, ninja
++, zip, unzip
++, pkg-config
++, asciidoctor
++, gettext
++
++, qtbase
++, qtscript
++, SDL2
++, libtheora
++, libvorbis
++, openal
++, openalSoft
++, glew
++, physfs
++, fribidi
++, libXrandr
++, miniupnpc
++, libsodium
++, curl
++, libpng
++, freetype
++, harfbuzz
++, sqlite
++, which
++
+ , withVideos ? false
+ }:
+ 
+@@ -14,38 +41,61 @@ in
+ 
+ mkDerivation rec {
+   inherit pname;
+-  version  = "3.3.0";
++  version  = "3.4.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/releases/${version}/${pname}-${version}_src.tar.xz";
+-    sha256 = "1s0n67rh32g0bgq72p4qzkcqjlw58gc70r4r6gl9k90pil9chj6c";
++    url = "mirror://sourceforge/${pname}/releases/${version}/${pname}_src.tar.xz";
++    sha256 = "0savalmw1kp1sf8vg5aqrl5hc77p4jacxy5y9qj8k2hi2vqdfb7a";
    };
- }
+ 
+   buildInputs = [
+-    qtbase qtscript SDL2 libtheora openal
+-    glew physfs fribidi libXrandr
++    qtbase
++    qtscript
++    SDL2
++    libtheora
++    libvorbis
++    openal
++    openalSoft
++    glew
++    physfs
++    fribidi
++    libXrandr
++    miniupnpc
++    libsodium
++    curl
++    libpng
++    freetype
++    harfbuzz
++    sqlite
+   ];
++
+   nativeBuildInputs = [
+-    perl zip unzip pkg-config autoconf automake
++    cmake
++    ninja
++    zip unzip
++    asciidoctor
++    gettext
+   ];
+ 
+-  preConfigure = "./autogen.sh";
+-
+   postPatch = ''
+     substituteInPlace lib/exceptionhandler/dumpinfo.cpp \
+-                      --replace "which %s" "${which}/bin/which %s"
++                      --replace '"which "' '"${which}/bin/which "'
+     substituteInPlace lib/exceptionhandler/exceptionhandler.cpp \
+                       --replace "which %s" "${which}/bin/which %s"
+   '';
+ 
+-  configureFlags = [ "--with-distributor=NixOS" ];
+-
+-  hardeningDisable = [ "format" ];
+-
+-  enableParallelBuilding = true;
++  cmakeFlags = [
++    "-DWZ_DISTRIBUTOR=NixOS"
++    # The cmake builder automatically sets CMAKE_INSTALL_BINDIR to an absolute
++    # path, but this results in an error.
++    # By resetting it, we let the CMakeLists set it to an accepted value
++    # based on prefix.
++    "-DCMAKE_INSTALL_BINDIR="
++  ];
+ 
+-  postInstall = lib.optionalString withVideos
+-    "cp ${sequences_src} $out/share/warzone2100/sequences.wz";
++  postInstall = lib.optionalString withVideos ''
++    cp ${sequences_src} $out/share/warzone2100/sequences.wz
++  '';
+ 
+   meta = with lib; {
+     description = "A free RTS game, originally developed by Pumpkin Studios";
