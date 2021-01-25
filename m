@@ -1,35 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.14.0
-Date: Mon, 25 Jan 2021 01:16:19 +0000
-Message-ID: <104782.c766480673@nixpkgs.nixlore.dev>
-In-Reply-To: <104782@nixpkgs.nixlore.dev>
-References: <104782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux bootstrap tools: fix tests on ppc64
+Date: Mon, 25 Jan 2021 10:34:10 +0000
+Message-ID: <104742.c766719734@nixpkgs.nixlore.dev>
+In-Reply-To: <104742@nixpkgs.nixlore.dev>
+References: <104742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#issuecomment-766480673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104742#issuecomment-766719734
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 104782` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- aws-sam-cli
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-aws-sam-cli:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern 'serverlessrepo==0.1.9' doesn't match anything in file 'requirements/base.txt'
-```
-Please check the offending substituteInPlace for typos or changes in source.
+Also tested on i686-linux (via --argstr localSystem and --extra-platforms) and aarch64-linux (on a RPi4).
