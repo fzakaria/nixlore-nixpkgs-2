@@ -1,46 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/uwsgi: set up the default runtime directory
-Date: Mon, 25 Jan 2021 13:13:52 +0000
-Message-ID: <110770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/searx: fix build
+Date: Mon, 25 Jan 2021 13:13:53 +0000
+Message-ID: <110770.patch.4ff48ea01cc2@nixpkgs.nixlore.dev>
+In-Reply-To: <110770@nixpkgs.nixlore.dev>
+References: <110770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110770/commits/4ff48ea01cc277de07168caf625fd4a03b5dc710
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix issue #110691
-
-###### Things done
-
-- [x] Tested via
-  - [x] `nixosTests.uwsgi`
-  - [x] `nixosTests.searx`
-  - [x] `nixosTests.ihatemoney`
-  - [x] running this command and checking the directory with `stat`:
-
-        nix-build -E '(import ./nixos { configuration = { config, pkgs, ... }: { 
-            services.uwsgi = {
-            enable = true;
-            plugins = [ "python3" ];
-            instance = {
-              type = "emperor";
-              vassals = {
-                foobar = {
-                  type = "normal";
-                  socket = "${config.services.uwsgi.runDir}/foobar.sock";
-                };
-              };
-            };
-          };
-          users.users.root.password = "";
-          }; }).vm'
-
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+yq-go has been updated with breaking changes to the syntax.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110770
-base-commit: db4cede4160f25143fd882ba92e3cc2cd5f93ae0
+ nixos/tests/searx.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
+index 22c1967b8160..7c28eea30d20 100644
+--- a/nixos/tests/searx.nix
++++ b/nixos/tests/searx.nix
+@@ -81,8 +81,9 @@ import ./make-test-python.nix ({ pkgs, ...} :
+           base.wait_for_unit("searx-init")
+           base.wait_for_file("/run/searx/settings.yml")
+           output = base.succeed(
+-              "${pkgs.yq-go}/bin/yq r /run/searx/settings.yml"
+-              " 'engines.(name==startpage).shortcut'"
++              "${pkgs.yq-go}/bin/yq eval"
++              " '.engines[] | select(.name==\"startpage\") | .shortcut'"
++              " /run/searx/settings.yml"
+           ).strip()
+           assert output == "start", "Settings not merged"
+ 
