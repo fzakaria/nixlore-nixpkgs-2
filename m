@@ -1,35 +1,31 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/searx: fix build
-Date: Mon, 25 Jan 2021 13:13:53 +0000
-Message-ID: <110770.patch.4ff48ea01cc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/uwsgi: set up the default runtime directory
+Date: Mon, 25 Jan 2021 13:13:54 +0000
+Message-ID: <110770.patch.f62d2652e21e@nixpkgs.nixlore.dev>
 In-Reply-To: <110770@nixpkgs.nixlore.dev>
 References: <110770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110770/commits/4ff48ea01cc277de07168caf625fd4a03b5dc710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110770/commits/f62d2652e21edc74ff25e70fd416ae42c4584868
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yq-go has been updated with breaking changes to the syntax.
+Fix issue #110691
 ---
- nixos/tests/searx.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-servers/uwsgi.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
-index 22c1967b8160..7c28eea30d20 100644
---- a/nixos/tests/searx.nix
-+++ b/nixos/tests/searx.nix
-@@ -81,8 +81,9 @@ import ./make-test-python.nix ({ pkgs, ...} :
-           base.wait_for_unit("searx-init")
-           base.wait_for_file("/run/searx/settings.yml")
-           output = base.succeed(
--              "${pkgs.yq-go}/bin/yq r /run/searx/settings.yml"
--              " 'engines.(name==startpage).shortcut'"
-+              "${pkgs.yq-go}/bin/yq eval"
-+              " '.engines[] | select(.name==\"startpage\") | .shortcut'"
-+              " /run/searx/settings.yml"
-           ).strip()
-           assert output == "start", "Settings not merged"
+diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
+index 506cd364a65a..2dfc39c847aa 100644
+--- a/nixos/modules/services/web-servers/uwsgi.nix
++++ b/nixos/modules/services/web-servers/uwsgi.nix
+@@ -209,6 +209,7 @@ in {
+         KillSignal = "SIGQUIT";
+         AmbientCapabilities = cfg.capabilities;
+         CapabilityBoundingSet = cfg.capabilities;
++        RuntimeDirectory = mkIf (cfg.runDir == "/run/uwsgi") "uwsgi";
+       };
+     };
  
