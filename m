@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bindfs: 1.14.8 -> 1.14.9
-Date: Mon, 25 Jan 2021 18:01:38 +0000
-Message-ID: <110727.merged.1611597698@nixpkgs.nixlore.dev>
-In-Reply-To: <110727@nixpkgs.nixlore.dev>
-References: <110727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/disnix nixos/dysnomia: drop modules
+Date: Mon, 25 Jan 2021 18:01:45 +0000
+Message-ID: <110799.c767004289@nixpkgs.nixlore.dev>
+In-Reply-To: <110799@nixpkgs.nixlore.dev>
+References: <110799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110727
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110799#issuecomment-767004289
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a5e4b7df8f843084ddef7b73438c54875d68177.
+@svanderburg
