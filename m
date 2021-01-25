@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fold -> foldr
-Date: Mon, 25 Jan 2021 08:36:06 +0000
-Message-ID: <110742.rc563540874@nixpkgs.nixlore.dev>
-In-Reply-To: <110742@nixpkgs.nixlore.dev>
-References: <110742@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jan 2021 08:39:32 +0000
+Message-ID: <110742.rc563542905@nixpkgs.nixlore.dev>
+In-Reply-To: <110742.rc563540874@nixpkgs.nixlore.dev>
+References: <110742@nixpkgs.nixlore.dev> <110742.rc563540874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110742#discussion_r563540874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110742#discussion_r563542905
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        # right fold with assoc operator is same as left fold
 > +        # right foldr with assoc operator is same as left fold
 
-That comment is not right.
+Thanks.
