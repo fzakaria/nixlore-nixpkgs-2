@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ijq: init at 0.2.3
-Date: Mon, 25 Jan 2021 19:58:07 +0000
-Message-ID: <110809.c767075502@nixpkgs.nixlore.dev>
-In-Reply-To: <110809@nixpkgs.nixlore.dev>
-References: <110809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: use system libsodium
+Date: Mon, 25 Jan 2021 20:03:23 +0000
+Message-ID: <110807.c767078665@nixpkgs.nixlore.dev>
+In-Reply-To: <110807@nixpkgs.nixlore.dev>
+References: <110807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110809#issuecomment-767075502
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110807#issuecomment-767078665
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+"ofborg[bot]" <notifications@github.com> writes:
+> @ofborg[bot] requested your review on: NixOS/nixpkgs#110807 clightning: use system libsodium.
 
-  1 package built:
+haven't tested at runtime but seems to build ok from here
 
-- ijq
+post-merge ACK b002d7455d1a543b09a6c5305b53af9e6f30d926
