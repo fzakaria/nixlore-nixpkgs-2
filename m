@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytest-check: 0.3.9 -> 1.0.1, staticjinja: 0.4.0 -> 1.0.3
-Date: Mon, 25 Jan 2021 14:26:48 +0000
-Message-ID: <110776.r575446669@nixpkgs.nixlore.dev>
-In-Reply-To: <110776@nixpkgs.nixlore.dev>
-References: <110776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentsdb: mark as insecure
+Date: Mon, 25 Jan 2021 14:28:01 +0000
+Message-ID: <110775.r575448205@nixpkgs.nixlore.dev>
+In-Reply-To: <110775@nixpkgs.nixlore.dev>
+References: <110775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110776#pullrequestreview-575446669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110775#pullrequestreview-575448205
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Maybe we want to remove it entirely because it has no maintainer either.
