@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.brottsplatskartan: init at 1.0.5
-Date: Mon, 25 Jan 2021 20:29:54 +0000
-Message-ID: <110816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.brottsplatskartan: init at 1.0.5
+Date: Mon, 25 Jan 2021 20:29:55 +0000
+Message-ID: <110816.patch.30d63caad662@nixpkgs.nixlore.dev>
+In-Reply-To: <110816@nixpkgs.nixlore.dev>
+References: <110816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110816/commits/30d63caad6621c7c6550aab37f3dab948aeced76
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python API wrapper for brottsplatskartan.se
-
-https://github.com/chrillux/brottsplatskartan
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110816
-base-commit: 41adb8acc18b8902d06901e2bc365c960097db0b
+ .../brottsplatskartan/default.nix             | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/brottsplatskartan/default.nix
+
+diff --git a/pkgs/development/python-modules/brottsplatskartan/default.nix b/pkgs/development/python-modules/brottsplatskartan/default.nix
+new file mode 100644
+index 000000000000..c1390416f07a
+--- /dev/null
++++ b/pkgs/development/python-modules/brottsplatskartan/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-cov
++, pytestCheckHook
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "brottsplatskartan";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "chrillux";
++    repo = pname;
++    rev = version;
++    sha256 = "07iwmnchvpw156j23yfccg4c32izbwm8b02bjr1xgmcwzbq21ks9";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  checkInputs = [
++    pytest-cov
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "brottsplatskartan" ];
++
++  meta = with lib; {
++    description = "Python API wrapper for brottsplatskartan.se";
++    homepage = "https://github.com/chrillux/brottsplatskartan";
++    license = with licenses; [ gpl2Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d37d837e4e12..38c9715f946d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1044,6 +1044,8 @@ in {
+ 
+   brotlipy = callPackage ../development/python-modules/brotlipy { };
+ 
++  brottsplatskartan = callPackage ../development/python-modules/brottsplatskartan { };
++
+   browser-cookie3 = callPackage ../development/python-modules/browser-cookie3 { };
+ 
+   browsermob-proxy = disabledIf isPy3k (callPackage ../development/python-modules/browsermob-proxy { });
