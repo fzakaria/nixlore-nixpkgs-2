@@ -1,25 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: fix build when desktop file does not exist
-Date: Mon, 25 Jan 2021 12:04:40 +0000
-Message-ID: <110721.rc563672239@nixpkgs.nixlore.dev>
-In-Reply-To: <110721.rc563436259@nixpkgs.nixlore.dev>
-References: <110721@nixpkgs.nixlore.dev> <110721.rc563436259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_stagit:_0.9.1_=E2=86=92_0.9.4?=
+Date: Mon, 25 Jan 2021 12:06:31 +0000
+Message-ID: <110760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110721#discussion_r563672239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110760
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -143,7 +143,7 @@ stdenv.mkDerivation rec {
->  
->    postFixup = ''
->      # the .desktop is both invalid and pointless
-> -    rm $out/share/applications/qemu.desktop
-> +    rm $out/share/applications/qemu.desktop || true
+###### Motivation for this change
+[Changelog](https://git.codemadness.org/stagit/log.html)
 
-> Some of our builds are not producing .desktop files
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Did not know that. Maybe add a comment about this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110760
+base-commit: 7a59fcdf4e8b9012730bef8cdc2e0ab434a74015
