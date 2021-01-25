@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wrappers: fix applying capabilities
-Date: Mon, 25 Jan 2021 13:45:45 +0000
-Message-ID: <109342.c766826568@nixpkgs.nixlore.dev>
-In-Reply-To: <109342@nixpkgs.nixlore.dev>
-References: <109342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
+Date: Mon, 25 Jan 2021 14:06:09 +0000
+Message-ID: <109477.rc563747337@nixpkgs.nixlore.dev>
+In-Reply-To: <109477.rc563690912@nixpkgs.nixlore.dev>
+References: <109477@nixpkgs.nixlore.dev> <109477.rc563690912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109342#issuecomment-766826568
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r563747337
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone at least test if it still works on aarch64 because of big endian?
+> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+> @@ -1,40 +1,25 @@
+> [...]
+> -    filename = "flutter_linux_${version}-${channel}.tar.xz";
+> -    sha256Hash = "166qb4qbv051bc71yj7c0vrkamhvzz3fp3mz318qzm947mydwjj5";
+> -    patches = getPatches ./patches/dev;
+> -    dart = dart_dev;
+> +    patches = getPatches ./patches;
+> +    src = fetchurl {
+> +      url =
+> +        "https://storage.googleapis.com/flutter_infra/releases/${channel}/linux/${filename}";
+
+This is done by `nixfmt`, but yeah it is ugly. Undoing it.
