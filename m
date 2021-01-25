@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfio: init at 3.8
-Date: Mon, 25 Jan 2021 17:57:17 +0000
-Message-ID: <110322.rc563927918@nixpkgs.nixlore.dev>
-In-Reply-To: <110322.rc561956699@nixpkgs.nixlore.dev>
-References: <110322@nixpkgs.nixlore.dev> <110322.rc561956699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzstream: init at 1.5
+Date: Mon, 25 Jan 2021 17:57:44 +0000
+Message-ID: <110330.rc563928470@nixpkgs.nixlore.dev>
+In-Reply-To: <110330.patch.8d6960141862@nixpkgs.nixlore.dev>
+References: <110330@nixpkgs.nixlore.dev> <110330.patch.8d6960141862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110322#discussion_r563927918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110330#discussion_r563928470
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/elfio/default.nix b/pkgs/development/libraries/elfio/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/libraries/gzstream/default.nix b/pkgs/development/libraries/gzstream/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "serge1";
-> +    repo = "ELFIO";
-> +    rev = "Release_${version}";
-> +    sha256 = "1h6q4nf19wpgzrz0wycl60s200r642jv41k1ffmqncgf92qy4yyv";
+> +    url = "https://archive.org/download/httpswww.cs.unc.eduresearchcompgeomgzstreamgzstream.tgz/gzstream.tgz";
+> +    sha256 = "00y19pqjsdj5zcrx4p9j56pl73vayfwnb7y2hvp423nx0cwv5b4r";
 > +  };
 > +
-> +  phases = [ "unpackPhase" "installPhase" ];
+> +  buildInputs = [ zlib ];
+> +
+> +  # Remove precompiled object file.
+> +  preBuild = ''
 
-Yes, please.
+```suggestion
+  postPatch = ''
+```
