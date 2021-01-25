@@ -1,15 +1,22 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/teams: add beam team
-Date: Mon, 25 Jan 2021 16:28:55 +0000
-Message-ID: <110623.c766938566@nixpkgs.nixlore.dev>
-In-Reply-To: <110623@nixpkgs.nixlore.dev>
-References: <110623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
+Date: Mon, 25 Jan 2021 16:34:48 +0000
+Message-ID: <110787.rc563864339@nixpkgs.nixlore.dev>
+In-Reply-To: <110787.rc563854173@nixpkgs.nixlore.dev>
+References: <110787@nixpkgs.nixlore.dev> <110787.rc563854173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623#issuecomment-766938566
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787#discussion_r563864339
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am fine with being added to this list with the caveat that I do not currently have a lot of time, at least until this virus clears up a little more in my area.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -494,4 +494,26 @@ rec {
+>    zip = builtins.trace
+>      "lib.zip is deprecated, use lib.zipAttrsWith instead" zipAttrsWith;
+>  
+> +  /* Return the cartesian product of attribute set value combinations.
+
+done.
