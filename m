@@ -1,23 +1,24 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openjpeg_1: drop
-Date: Mon, 25 Jan 2021 10:02:49 +0000
-Message-ID: <110706.rc563597142@nixpkgs.nixlore.dev>
-In-Reply-To: <110706.rc563565750@nixpkgs.nixlore.dev>
-References: <110706@nixpkgs.nixlore.dev> <110706.rc563565750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py-sonic: 0.7.7 -> 0.7.8
+Date: Mon, 25 Jan 2021 10:02:50 +0000
+Message-ID: <110745.c766700760@nixpkgs.nixlore.dev>
+In-Reply-To: <110745@nixpkgs.nixlore.dev>
+References: <110745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110706#discussion_r563597142
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110745#issuecomment-766700760
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -402,6 +402,7 @@ mapAliases ({
->    opencl-icd = ocl-icd; # added 2017-01-20
->    openexr_ctl = ctl; # added 2018-04-25
->    openjpeg_1 = throw "openjpeg_1 has been removed, use openjpeg_2 instead"; # added 2021-01-24
-> +  openjpeg_2 = openjpeg; # added 2021-01-25
->    openjpeg_2_1 = openjpeg_2; # added 2018-10-25
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Oh wait, that was the one you pointed out. Nevermind :)
+Result of `nixpkgs-review pr 110745` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.py-sonic
+- python38Packages.py-sonic
+- python39Packages.py-sonic
