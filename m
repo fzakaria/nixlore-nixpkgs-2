@@ -1,31 +1,22 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] netdata: facilitate building netdata with cloud support
-Date: Sun, 24 Jan 2021 17:34:33 +0000
-Message-ID: <92782.rc563324285@nixpkgs.nixlore.dev>
-In-Reply-To: <92782.rc547379151@nixpkgs.nixlore.dev>
-References: <92782@nixpkgs.nixlore.dev> <92782.rc547379151@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jan 2021 00:17:11 +0000
+Message-ID: <92782.c766467112@nixpkgs.nixlore.dev>
+In-Reply-To: <92782@nixpkgs.nixlore.dev>
+References: <92782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#discussion_r563324285
-X-GitHub-Login: leotaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#issuecomment-766467112
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/netdata/mosquitto.nix b/pkgs/tools/system/netdata/mosquitto.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    cd lib
-> +    make install
-> +  '';
-> +
-> +  postInstall = ''
-> +    cp $out/lib/libmosquitto_static.a $out/lib/libmosquitto.a
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Ok, I have switched the two lines to hardlinking now.
+Result of `nixpkgs-review pr 92782` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> ln should be used when symlinking static libs in out or even mv
+1 package built:
 
-You are aware that we are not using symlinking here, right? I am now using hardlinking, which is a different concept which is why I am unsure if I should use it in derivations.
+- netdata
