@@ -1,17 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "kf5grd" <kf5grd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: fix dylib on darwin
-Date: Mon, 25 Jan 2021 18:54:29 +0000
-Message-ID: <110740.c767036429@nixpkgs.nixlore.dev>
-In-Reply-To: <110740@nixpkgs.nixlore.dev>
-References: <110740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keybase,keybase-gui,kbfs: 5.5.2 -> 5.6.1
+Date: Mon, 25 Jan 2021 18:58:34 +0000
+Message-ID: <110811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110740#issuecomment-767036429
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110811
+X-GitHub-Login: kf5grd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for fixing this up, I wondered about darwin yesterday, but forgot to test.
+keybase,keybase-gui,kbfs: 5.5.2 -> 5.6.1
+###### Motivation for this change
+New version of Keybase released today: https://github.com/keybase/client/releases/tag/v5.6.1
 
-Can confirm `nixUnstable` built fine for me on darwin with this and `:doc` in `nix repl` works as expected.
+###### Things done
+I tested this by creating an overlay in my own configuration.nix file and rebuilding. Everything builds and runs as expected
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110811
+base-commit: 9ce1caa63c9c806e705cd0d282a4aa920dce76fd
