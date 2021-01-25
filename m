@@ -1,42 +1,41 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk: 11.0.9+11 -> 11.0.10+9
-Date: Mon, 25 Jan 2021 21:15:39 +0000
-Message-ID: <110821.patch.8d1391434612@nixpkgs.nixlore.dev>
-In-Reply-To: <110821@nixpkgs.nixlore.dev>
-References: <110821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Mon, 25 Jan 2021 21:16:24 +0000
+Message-ID: <110822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110821/commits/8d1391434612094da07cfd2b91fb2c9c84eeaf3d
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+First @Church- are you fine with this? I kept you as an author but added myself as a co-author.
+@midchildan you also gave feedback on the original pull request. Would you like to give some again?
 
-diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index 18440a718d19..a24dca373f1e 100644
---- a/pkgs/development/compilers/openjdk/11.nix
-+++ b/pkgs/development/compilers/openjdk/11.nix
-@@ -11,8 +11,8 @@
- let
-   major = "11";
-   minor = "0";
--  update = "9";
--  build = "11";
-+  update = "10";
-+  build = "9";
- 
-   openjdk = stdenv.mkDerivation rec {
-     pname = "openjdk" + lib.optionalString headless "-headless";
-@@ -22,7 +22,7 @@ let
-       owner = "openjdk";
-       repo = "jdk${major}u";
-       rev = "jdk-${version}";
--      sha256 = "11j2rqz9nag5y562g99py4p72f2kv4wwwyrnaspmrzax00wynyx7";
-+      sha256 = "06pm3hpz4ggiqwvkgzxr39y9kga7vk4flakfznz5979bvgb926vw";
-     };
- 
-     nativeBuildInputs = [ pkg-config autoconf ];
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/97225 stalled and there is no local certificate authoritiy which can e.g. be used instead of letsencrypt for local deployments or testing.
+
+###### Things done
+
+> nixos: Adding module for step-ca, set up by default to allow for both regular x.509 certs and SSH certs as well.
+Also add a possibility for ACME and implement systemd hardening. Addressed all feedback from the original PR.
+
+Edit: I will fix the EditorStyle complaints tomorrow (and also the TODOs that are easy to fix)
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110822
+base-commit: 6834d03bb5614e0bf3b5f272728fdef25e8397c9
