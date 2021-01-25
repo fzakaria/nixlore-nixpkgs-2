@@ -1,33 +1,37 @@
-From: "Sorixelle" <Sorixelle@users.noreply.github.com>
+From: "Ruby Iris Juric" <ruby@srxl.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] py-sonic: 0.7.7 -> 0.7.8
-Date: Mon, 25 Jan 2021 08:34:29 +0000
-Message-ID: <110745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] py-sonic: 0.7.7 -> 0.7.8
+Date: Mon, 25 Jan 2021 08:34:30 +0000
+Message-ID: <110745.patch.fa676b0e1761@nixpkgs.nixlore.dev>
+In-Reply-To: <110745@nixpkgs.nixlore.dev>
+References: <110745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110745/commits/fa676b0e1761ffae48474dde316419dea8ca5fb0
 X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update package to latest version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110745
-base-commit: 40f27ff2bef9e5ca1f0753c229e7df0d999fc60c
+ pkgs/development/python-modules/py-sonic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-sonic/default.nix b/pkgs/development/python-modules/py-sonic/default.nix
+index ebaf5f7f64f6..c35e650e18bb 100644
+--- a/pkgs/development/python-modules/py-sonic/default.nix
++++ b/pkgs/development/python-modules/py-sonic/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "py-sonic";
+-  version = "0.7.7";
++  version = "0.7.8";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "4cea42a2b0dc2ed0fd8568d6bf0509cfa2675a8b1c347ce9364a00881ebc0272";
++    sha256 = "1nfpiry1jlgcyxcs5zamyfxwdvdiwg4yw0v8jysfc74hm362rg7d";
+   };
+ 
+   # package has no tests
