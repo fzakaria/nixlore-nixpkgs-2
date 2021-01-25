@@ -1,15 +1,27 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate to -fno-common
-Date: Mon, 25 Jan 2021 10:00:42 +0000
-Message-ID: <110571.c766699350@nixpkgs.nixlore.dev>
-In-Reply-To: <110571@nixpkgs.nixlore.dev>
-References: <110571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: fix dylib on darwin
+Date: Mon, 25 Jan 2021 10:02:07 +0000
+Message-ID: <110740.c766700310@nixpkgs.nixlore.dev>
+In-Reply-To: <110740@nixpkgs.nixlore.dev>
+References: <110740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110571#issuecomment-766699350
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110740#issuecomment-766700310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bah, there's a merge conflict, but if I try to merge in https://github.com/NixOS/nixpkgs/commit/aa8868c7cca8d30706a68a876d048968c83e1cf1 (the output of `git merge-base origin/master origin/staging`), the PR pulls in a bunch of unrelated commits for some reason.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110740` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages built:
+
+- disnix
+- dydisnix
+- lowdown
+- nix-update
+- nixFlakes (nixUnstable)
+- nixpkgs-review
