@@ -1,54 +1,32 @@
-From: "Nikita Ursol" <nikita20001116@gmail.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi: wrap gdk-pixbuf, fixes svg icons
-Date: Mon, 25 Jan 2021 18:15:34 +0000
-Message-ID: <110805.patch.2058ec85f6af@nixpkgs.nixlore.dev>
-In-Reply-To: <110805@nixpkgs.nixlore.dev>
-References: <110805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqldeveloper: 20.2.0.175.1842 -> 20.4.0.379.2205
+Date: Mon, 25 Jan 2021 18:17:57 +0000
+Message-ID: <110806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110805/commits/2058ec85f6af2b0afd7c2df62c9a88e57c279edf
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110806
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rofi/wrapper.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+###### Motivation for this change
+freshness
 
-diff --git a/pkgs/applications/misc/rofi/wrapper.nix b/pkgs/applications/misc/rofi/wrapper.nix
-index 4e69f9cce145..6115544e79fc 100644
---- a/pkgs/applications/misc/rofi/wrapper.nix
-+++ b/pkgs/applications/misc/rofi/wrapper.nix
-@@ -1,4 +1,4 @@
--{ symlinkJoin, lib, rofi-unwrapped, makeWrapper, hicolor-icon-theme, theme ? null, plugins ? [] }:
-+{ symlinkJoin, lib, rofi-unwrapped, makeWrapper, wrapGAppsHook, gdk-pixbuf, hicolor-icon-theme, theme ? null, plugins ? [] }:
- 
- symlinkJoin {
-   name = "rofi-${rofi-unwrapped.version}";
-@@ -7,16 +7,23 @@ symlinkJoin {
-     rofi-unwrapped.out
-   ] ++ (lib.forEach plugins (p: p.out));
- 
--  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
-+  buildInputs = [ gdk-pixbuf ];
-+
-   preferLocalBuild = true;
-   passthru.unwrapped = rofi-unwrapped;
-+
-+  dontWrapGApps = true;
-+
-   postBuild = ''
-     rm -rf $out/bin
-     mkdir $out/bin
-     ln -s ${rofi-unwrapped}/bin/* $out/bin
--
-     rm $out/bin/rofi
-+
-+    gappsWrapperArgsHook
-     makeWrapper ${rofi-unwrapped}/bin/rofi $out/bin/rofi \
-+      ''${gappsWrapperArgs[@]} \
-       --prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share \
-       ${lib.optionalString (plugins != []) ''--prefix XDG_DATA_DIRS : ${lib.concatStringsSep ":" (lib.forEach plugins (p: "${p.out}/share"))}''} \
-       ${lib.optionalString (theme != null) ''--add-flags "-theme ${theme}"''} \
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110806
+base-commit: 7a5e4b7df8f843084ddef7b73438c54875d68177
