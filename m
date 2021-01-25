@@ -1,24 +1,22 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 6.12.3 -> 7.0.211
-Date: Mon, 25 Jan 2021 08:52:07 +0000
-Message-ID: <110632.rc563550535@nixpkgs.nixlore.dev>
-In-Reply-To: <110632.rc563202868@nixpkgs.nixlore.dev>
-References: <110632@nixpkgs.nixlore.dev> <110632.rc563202868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble: replace python and qt514 with python3 and qt5
+Date: Mon, 25 Jan 2021 09:14:36 +0000
+Message-ID: <110746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110632#discussion_r563550535
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110746
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-> @@ -49,6 +49,9 @@ in
->        cp -r bin lib share $out/NX/
->  
->        ln -s $out/NX/bin $out/bin
-> +      cp ${lib.getLib systemd}/lib/libudev.so $out/NX/lib/libudev.so.0
-> +      cp ${lib.getLib boost}/lib/libboost_system.so $out/NX/lib/libboost_system.so.1.53.0
-> +      cp ${lib.getLib boost}/lib/libboost_thread.so $out/NX/lib/libboost_thread.so.1.53.0
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Same goes for the `-legacy.so` file, btw.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110746
+base-commit: 40f27ff2bef9e5ca1f0753c229e7df0d999fc60c
