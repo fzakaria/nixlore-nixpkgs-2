@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] postsrsd: 1.6 -> 1.10
-Date: Mon, 25 Jan 2021 16:26:54 +0000
-Message-ID: <110763.merged.1611592014@nixpkgs.nixlore.dev>
-In-Reply-To: <110763@nixpkgs.nixlore.dev>
-References: <110763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
+Date: Mon, 25 Jan 2021 16:27:00 +0000
+Message-ID: <110663.c766937251@nixpkgs.nixlore.dev>
+In-Reply-To: <110663@nixpkgs.nixlore.dev>
+References: <110663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110763
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-766937251
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 827aedbac5983ea50845aa3c552e3a00039af78b.
+> > Should I open a new PR, or overwrite this one ?
+> 
+> Overwriting and changing the title would be fine for me.
+
+Pushed, thanks!
