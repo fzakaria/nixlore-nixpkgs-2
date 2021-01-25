@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Meshroom
-Date: Mon, 25 Jan 2021 04:30:30 +0000
-Message-ID: <94127.c766532257@nixpkgs.nixlore.dev>
-In-Reply-To: <94127@nixpkgs.nixlore.dev>
-References: <94127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teip: init at 1.2.1
+Date: Mon, 25 Jan 2021 16:54:31 +0000
+Message-ID: <94094.c766955797@nixpkgs.nixlore.dev>
+In-Reply-To: <94094@nixpkgs.nixlore.dev>
+References: <94094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94127#issuecomment-766532257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94094#issuecomment-766955797
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
