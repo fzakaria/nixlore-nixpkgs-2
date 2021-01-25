@@ -1,17 +1,19 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
-Date: Mon, 25 Jan 2021 21:32:28 +0000
-Message-ID: <110365.c767126632@nixpkgs.nixlore.dev>
-In-Reply-To: <110365@nixpkgs.nixlore.dev>
-References: <110365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.8.5 -> 0.8.6
+Date: Mon, 25 Jan 2021 21:41:06 +0000
+Message-ID: <110159.c767130895@nixpkgs.nixlore.dev>
+In-Reply-To: <110159@nixpkgs.nixlore.dev>
+References: <110159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#issuecomment-767126632
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110159#issuecomment-767130895
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @rnhmjoj for the suggestions. That looks cleaner than my workaround.
+Result of `nixpkgs-review pr 110159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@tadeokondrak: Your attempt looks very nice, since it doesn’t rely on hacks (environment variables) like mine, thank you! It worked when I tried it with a basic setup in vsedit, however I didn’t yet have the time to test it with mpv or in more depth. Do you want to open a new PR for your implementation?
+  1 package built:
+
+- oil
