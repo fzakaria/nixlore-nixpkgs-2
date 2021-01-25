@@ -1,22 +1,20 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
-Date: Mon, 25 Jan 2021 16:34:48 +0000
-Message-ID: <110787.rc563864339@nixpkgs.nixlore.dev>
-In-Reply-To: <110787.rc563854173@nixpkgs.nixlore.dev>
-References: <110787@nixpkgs.nixlore.dev> <110787.rc563854173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "webkitgtk: enable WPE_RENDERER"
+Date: Mon, 25 Jan 2021 16:37:25 +0000
+Message-ID: <110738.r575582441@nixpkgs.nixlore.dev>
+In-Reply-To: <110738@nixpkgs.nixlore.dev>
+References: <110738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787#discussion_r563864339
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110738#pullrequestreview-575582441
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -494,4 +494,26 @@ rec {
->    zip = builtins.trace
->      "lib.zip is deprecated, use lib.zipAttrsWith instead" zipAttrsWith;
->  
-> +  /* Return the cartesian product of attribute set value combinations.
+Approved.
 
-done.
+Didn't test that the programs work again, but if they did before this commit it's highly likely.
+Thanks for the revert, I would hope to be able to re-enable this again at some point.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
