@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pifi: init at 0.4.11
-Date: Mon, 25 Jan 2021 21:38:11 +0000
-Message-ID: <110814.rc564060660@nixpkgs.nixlore.dev>
-In-Reply-To: <110814.patch.b8a347db93fc@nixpkgs.nixlore.dev>
-References: <110814@nixpkgs.nixlore.dev> <110814.patch.b8a347db93fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
+Date: Mon, 25 Jan 2021 21:39:09 +0000
+Message-ID: <110813.c767129931@nixpkgs.nixlore.dev>
+In-Reply-To: <110813@nixpkgs.nixlore.dev>
+References: <110813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110814#discussion_r564060660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-767129931
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pifi/gemset.nix b/pkgs/applications/audio/pifi/gemset.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +    source = {
-> +      remotes = ["https://rubygems.org"];
-> +      sha256 = "0rn8z8hda4h41a64l0zhkiwz2vxw9b1nb70gl37h1dg2k874yrlv";
-> +      type = "gem";
-> +    };
-> +    version = "2.0.10";
-> +  };
-> +}
+> I still need to investigate the problem case as described in #110545, most likely caused by `zigbee2mqtt`
 
-Missing final new line.
+It is definitely zigbee2mqtt because this exact same problem happened once before.
+
+When someone tries this with nixpkgs-review make sure to pass ``--eval local`` otherwise you are using ofborg results which do not have this problem.
