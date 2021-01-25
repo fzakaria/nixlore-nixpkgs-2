@@ -1,29 +1,23 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix ar command path in GHC
-Date: Mon, 25 Jan 2021 09:51:04 +0000
-Message-ID: <110695.c766693562@nixpkgs.nixlore.dev>
-In-Reply-To: <110695@nixpkgs.nixlore.dev>
-References: <110695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix build when desktop file does not exist
+Date: Mon, 25 Jan 2021 09:52:02 +0000
+Message-ID: <110721.rc563589674@nixpkgs.nixlore.dev>
+In-Reply-To: <110721.rc563436259@nixpkgs.nixlore.dev>
+References: <110721@nixpkgs.nixlore.dev> <110721.rc563436259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110695#issuecomment-766693562
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110721#discussion_r563589674
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout 
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -143,7 +143,7 @@ stdenv.mkDerivation rec {
+>  
+>    postFixup = ''
+>      # the .desktop is both invalid and pointless
+> -    rm $out/share/applications/qemu.desktop
+> +    rm $out/share/applications/qemu.desktop || true
 
-> How can I test that this works? What does "not working" look like? Why does this need to be patched?
-
-See #55995. tl;dr: `nix run -f /path/to/nixpkgs haskell.compiler.ghc8103 cabal-install`, then `cabal get unordered-containers-0.2.13.0 && cd unordered-containers-0.2.13.0 && cabal v2-build`. Before applying the fix, there'll be an error message like: `cabal: The program 'ar' is required but it could not be found.`.
-
-> Can you rebase this on the haskell-updates branch as well?
-
-Done. Should I change the PR to target `haskell-updates` instead of `master` as well?
-
-@xaverdh
-
-> Nice, this should resolve #55995 if I am not mistaken?
-
-Yes.
+We will have to either use `|| true`, `-f` or make the nix code emit different code here. That is that I understand the reasoning right. Some of our builds are not producing `.desktop` files and thus we must choose one of those options. The suggestion from @SuperSandro2000 would make this diff a no-op.
