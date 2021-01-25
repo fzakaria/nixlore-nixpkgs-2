@@ -1,19 +1,15 @@
-From: "samrose" <samrose@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [20.09] fluent-bit: 1.5.4 -> 1.6.8
-Date: Mon, 25 Jan 2021 15:16:04 +0000
-Message-ID: <110781.r575498109@nixpkgs.nixlore.dev>
-In-Reply-To: <110781@nixpkgs.nixlore.dev>
-References: <110781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pytest-check: 0.3.9 -> 1.0.1, staticjinja: 0.4.0 -> 1.0.3
+Date: Mon, 25 Jan 2021 15:19:52 +0000
+Message-ID: <110776.c766889904@nixpkgs.nixlore.dev>
+In-Reply-To: <110776@nixpkgs.nixlore.dev>
+References: <110776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110781#pullrequestreview-575498109
-X-GitHub-Login: samrose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110776#issuecomment-766889904
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Thank you
-
-Reviewed-by: samrose <samrose@users.noreply.github.com>
+Fixed
