@@ -1,27 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Mon, 25 Jan 2021 14:10:33 +0000
-Message-ID: <109477.rc563750561@nixpkgs.nixlore.dev>
-In-Reply-To: <109477.rc563691902@nixpkgs.nixlore.dev>
-References: <109477@nixpkgs.nixlore.dev> <109477.rc563691902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wrappers: fix applying capabilities
+Date: Mon, 25 Jan 2021 14:35:49 +0000
+Message-ID: <109342.c766858623@nixpkgs.nixlore.dev>
+In-Reply-To: <109342@nixpkgs.nixlore.dev>
+References: <109342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r563750561
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109342#issuecomment-766858623
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/repository.nix b/pkgs/development/compilers/flutter/repository.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  buildInputs = [ dart ];
-> +
-> +  buildPhase = ''
-> +    export PUB_CACHE="$out"
-> +    export FLUTTER_ROOT="$(pwd)"
-> +    export FLUTTER_TOOLS_DIR="$FLUTTER_ROOT/packages/flutter_tools"
-> +
-> +    (cd "$FLUTTER_TOOLS_DIR" && ${dart}/bin/pub get)
-
-Actually in this case we don't need to go back to the original directory, so I did only the `pushd` part. But in the `flutter.nix`  did both since it express the intention better.
+I believe that (normal) aarch64 is little endian.
+```
+[vcunat@aarch64.nixos.community:~]$ lscpu | grep Endian
+Byte Order:          Little Endian
+```
+EDIT: or more concretely that we don't have any big endian among hydra.nixos.org platforms.
