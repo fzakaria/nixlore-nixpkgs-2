@@ -1,61 +1,32 @@
 From: "Jonathan Strickland" <djanatyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hhexen: init at 1.6.3
-Date: Mon, 25 Jan 2021 16:52:22 +0000
-Message-ID: <110792.patch.f2e2a070ae58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hhexen: fix meta
+Date: Mon, 25 Jan 2021 16:52:23 +0000
+Message-ID: <110792.patch.29f835979ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <110792@nixpkgs.nixlore.dev>
 References: <110792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110792/commits/f2e2a070ae586bb2722370884b16db00556c337e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110792/commits/29f835979ff992e0f4f2d8d165364d61a0565ded
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/games/hhexen/default.nix   | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/games/hhexen/default.nix
+ pkgs/games/hhexen/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/games/hhexen/default.nix b/pkgs/games/hhexen/default.nix
-new file mode 100644
-index 000000000000..bb2d9056a4e2
---- /dev/null
+index bb2d9056a4e2..6f5ebc75ff18 100644
+--- a/pkgs/games/hhexen/default.nix
 +++ b/pkgs/games/hhexen/default.nix
-@@ -0,0 +1,22 @@
-+{ fetchurl, SDL, stdenv }:
-+
-+stdenv.mkDerivation rec {
-+  name = "hhexen";
-+  version = "1.6.3";
-+  src = fetchurl {
-+    url = "mirror://sourceforge/hhexen/hhexen-${version}-src.tgz";
-+    sha256 = "1jwccqawbdn0rjn5p59j21rjy460jdhps7zwn2z0gq9biggw325b";
-+  };
-+
-+  buildInputs = [ SDL ];
-+  installPhase = ''
-+    install -Dm755 hhexen-gl -t $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Linux port of Raven Game's Hexen";
-+    homepage = "http://hhexen.sourceforge.net/hhexen.html";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ djanatyn ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 650088b4cfd2..191007666e64 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27185,6 +27185,8 @@ in
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     install -Dm755 hhexen-gl -t $out/bin
+   '';
  
-   gnome-tour = callPackage ../desktops/gnome-3/core/gnome-tour { };
- 
-+  hhexen = callPackage ../games/hhexen { };
-+
-   hsetroot = callPackage ../tools/X11/hsetroot { };
- 
-   imwheel = callPackage ../tools/X11/imwheel { };
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Linux port of Raven Game's Hexen";
+     homepage = "http://hhexen.sourceforge.net/hhexen.html";
+     license = licenses.gpl2Plus;
