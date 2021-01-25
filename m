@@ -1,66 +1,32 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zen-kernels: 5.10.9 -> 5.10.10
-Date: Mon, 25 Jan 2021 17:33:34 +0000
-Message-ID: <110797.patch.500908d7f0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <110797@nixpkgs.nixlore.dev>
-References: <110797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oraclejdk8: 8u271 -> 8u281
+Date: Mon, 25 Jan 2021 17:35:09 +0000
+Message-ID: <110798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110797/commits/500908d7f0c3a03dde2544973fe1d482d5329ca2
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110798
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lqx2's parent is the same commit as zen1's
----
- pkgs/os-specific/linux/kernel/linux-lqx.nix | 6 +++---
- pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Patch release, update recommended by upstream.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-index 35df8e99ddca..31e8f762e1c1 100644
---- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
- 
- let
--  version = "5.10.9";
--  suffix = "lqx1";
-+  version = "5.10.10";
-+  suffix = "lqx2";
- in
- 
- buildLinux (args // {
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "1j0rz4j1br7kzg9zb5l2xz60ccr4iwjndxq3f4gml8s3fb4cpp6f";
-+    sha256 = "1cjgx9qjfkiaalqkcdmibsrq2frwd621rwcg6w05ms4w9lnwi3af";
-   };
- 
-   extraMeta = {
-diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index aa73e7b8a3e8..1f39d3511c51 100644
---- a/pkgs/os-specific/linux/kernel/linux-zen.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, buildLinux, ... } @ args:
- 
- let
--  version = "5.10.9";
-+  version = "5.10.10";
-   suffix = "zen1";
- in
- 
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "0p7w2ib8aac0cx16fksr8870kmijw86hbzdkjsq1ww07ifnb4qir";
-+    sha256 = "0jsi2q8k1w5zs5l6z1brm2mxpl9arv6n6linc8yj6xc75nydw6w4";
-   };
- 
-   extraMeta = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110798
+base-commit: e06e84759533c03b308b8b706da33908b4ef1cb9
