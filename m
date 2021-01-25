@@ -1,32 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] wavpack: 5.3.0 -> 5.4.0
-Date: Mon, 25 Jan 2021 11:24:25 +0000
-Message-ID: <110754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wavpack: 5.3.0 -> 5.4.0
+Date: Mon, 25 Jan 2021 11:24:26 +0000
+Message-ID: <110754.patch.5c481af056b1@nixpkgs.nixlore.dev>
+In-Reply-To: <110754@nixpkgs.nixlore.dev>
+References: <110754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110754/commits/5c481af056b11ce45929c23d223ff5b645061cbd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/109228
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/dbry/WavPack/releases/tag/5.4.0
+(cherry picked from commit 09e2b9aa82207ec2814be8c44d37bcb94a3408b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110754
-base-commit: 8593ce317d5b29e8c8e212f7c8b50393a8e91e8c
+ pkgs/development/libraries/wavpack/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
+index 78794430860c..e723fa48f230 100644
+--- a/pkgs/development/libraries/wavpack/default.nix
++++ b/pkgs/development/libraries/wavpack/default.nix
+@@ -1,21 +1,25 @@
+-{ stdenv, fetchurl, libiconv }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wavpack";
+-  version = "5.3.0";
++  version = "5.4.0";
+ 
+   enableParallelBuilding = true;
+ 
++  nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = stdenv.lib.optional stdenv.isDarwin libiconv;
+ 
+-  src = fetchurl {
+-    url = "http://www.wavpack.com/${pname}-${version}.tar.bz2";
+-    sha256 = "00baiag7rlkzc6545dqdp4p5sr7xc3n97n7qdkgx58c544x0pw5n";
++  src = fetchFromGitHub {
++    owner = "dbry";
++    repo = "WavPack";
++    rev = version;
++    sha256 = "1b6szk2vmnqnv5w7h8yc1iazjlidlraq1lwjbmc3fi0snbn6qj44";
+   };
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Hybrid audio compression format";
+-    homepage    = "http://www.wavpack.com/";
++    homepage    = "https://www.wavpack.com/";
++    changelog   = "https://github.com/dbry/WavPack/releases/tag/${version}";
+     license     = licenses.bsd3;
+     platforms   = platforms.unix;
+     maintainers = with maintainers; [ codyopel ];
