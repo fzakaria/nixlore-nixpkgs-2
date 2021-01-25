@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: Enable libxkbregistry
-Date: Mon, 25 Jan 2021 14:38:49 +0000
-Message-ID: <110773.c766860870@nixpkgs.nixlore.dev>
-In-Reply-To: <110773@nixpkgs.nixlore.dev>
-References: <110773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poly2tri-c: move away from untrusted repo to one that is owned by its Nixpkgs maintainer
+Date: Mon, 25 Jan 2021 14:45:33 +0000
+Message-ID: <110764.c766865366@nixpkgs.nixlore.dev>
+In-Reply-To: <110764@nixpkgs.nixlore.dev>
+References: <110764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110773#issuecomment-766860870
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110764#issuecomment-766865366
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian packages it as libxkbcommon-doc, libxkbregistry-dev and libxkbregistry0.
-
-But please remember that Debian creates a package for almost anything.
+Backport in 91ec5829df97d956c633b9af864642a069e1d771.
