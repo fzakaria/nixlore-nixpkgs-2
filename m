@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teip: init at 1.2.1
-Date: Mon, 25 Jan 2021 16:54:31 +0000
-Message-ID: <94094.c766955797@nixpkgs.nixlore.dev>
-In-Reply-To: <94094@nixpkgs.nixlore.dev>
-References: <94094@nixpkgs.nixlore.dev>
+Subject: Re: module request: virtualisation -- ESXi image, guest support
+Date: Mon, 25 Jan 2021 16:54:55 +0000
+Message-ID: <94104.c766956113@nixpkgs.nixlore.dev>
+In-Reply-To: <94104@nixpkgs.nixlore.dev>
+References: <94104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94094#issuecomment-766955797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94104#issuecomment-766956113
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
