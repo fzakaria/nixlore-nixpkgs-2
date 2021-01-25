@@ -1,19 +1,22 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nodePackages: regenerate with node2nix 1.9.0"
-Date: Mon, 25 Jan 2021 12:41:52 +0000
-Message-ID: <110752.c766789625@nixpkgs.nixlore.dev>
-In-Reply-To: <110752@nixpkgs.nixlore.dev>
-References: <110752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
+Date: Mon, 25 Jan 2021 12:44:14 +0000
+Message-ID: <110652.rc563695148@nixpkgs.nixlore.dev>
+In-Reply-To: <110652.patch.c841fa4908cb@nixpkgs.nixlore.dev>
+References: <110652@nixpkgs.nixlore.dev> <110652.patch.c841fa4908cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110752#issuecomment-766789625
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r563695148
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > maybe @raboof can also cherry pick some of my changes (e.g. the `spacegun` fix)
-> 
-> He indicated on IRC that you should continue this. Maybe you should try to contact him to coordinate this.
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, stdenv, fetchFromGitHub, buildGoModule, makeWrapper, runCommand
+>  , moreutils, jq, git, zip, rsync, pkg-config, yarn, python2
+> -, nodejs-12_x, libsecret, xorg, ripgrep, nettools }:
+> +, nodejs-12_x, libsecret, xorg, ripgrep, darwin}:
 
-TBQH I think @svanderburg is more qualified to take this on, but if I find some time I'll try and update #110394 - please don't wait for me though :D
+Please do not input darwin directly but inherit the frameworks and packages you need.
