@@ -1,22 +1,33 @@
-From: "cxandru" <cxandru@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package auctex fails to be fetched
-Date: Mon, 25 Jan 2021 17:32:16 +0000
-Message-ID: <110796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zen-kernels: 5.10.9 -> 5.10.10
+Date: Mon, 25 Jan 2021 17:33:33 +0000
+Message-ID: <110797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110796
-X-GitHub-Login: cxandru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110797
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-At current unstable:
- - channels(root): `"nixos-21.03pre265130.f217c0ea7c1, nixpkgs-20.09pre218717.05f0934825c"`
-`emacsWithPackages` fails to build auctex. The problem seems to be that it tries to fetch `https://elpa.gnu.org/packages/auctex-13.0.3.tar`, but that archive does not exist, instead for auctex the archives of all but the most up-to-date version (currently 13.0.4) are of the form `.tar.lz` (see https://elpa.gnu.org/packages/auctex.html)
+lqx2's parent is the same commit as zen1's
 
-**Notify maintainers**
-@adisbladis I think?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/110796
+GitHub: https://github.com/NixOS/nixpkgs/pull/110797
+base-commit: e06e84759533c03b308b8b706da33908b4ef1cb9
