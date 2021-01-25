@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: Enable libxkbregistry
-Date: Mon, 25 Jan 2021 23:39:22 +0000
-Message-ID: <110773.merged.1611617962@nixpkgs.nixlore.dev>
-In-Reply-To: <110773@nixpkgs.nixlore.dev>
-References: <110773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
+Date: Mon, 25 Jan 2021 23:55:36 +0000
+Message-ID: <110629.rc564122482@nixpkgs.nixlore.dev>
+In-Reply-To: <110629.patch.264d47e82d99@nixpkgs.nixlore.dev>
+References: <110629@nixpkgs.nixlore.dev> <110629.patch.264d47e82d99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#discussion_r564122482
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 90cca3790492f32e605ac83614d47a13f9b1e869.
+> diff --git a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    sha256 = "sha256-VaCyCnEhSx1I3bNo57p0IXf92+tO1tT7KSUXzO1IyIU=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ boto3 ];
+> +
+> +  meta = with lib; {
+> +    description = "Command Line Interface for AWS EC2 Instance Connect";
+> +    homepage = "https://aws.amazon.com/cli/";
+
+```suggestion
+    homepage = "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html";
+```
+
+taken from pypi.
