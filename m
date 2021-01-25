@@ -1,32 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.09] postsrsd: 1.6 -> 1.10
-Date: Mon, 25 Jan 2021 12:24:00 +0000
-Message-ID: <110763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] postsrsd: 1.6 -> 1.7
+Date: Mon, 25 Jan 2021 12:24:01 +0000
+Message-ID: <110763.patch.ccf39ef7582f@nixpkgs.nixlore.dev>
+In-Reply-To: <110763@nixpkgs.nixlore.dev>
+References: <110763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110763/commits/ccf39ef7582fb90eb01299cc0d3fc87a51d0d7c6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/109216
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4aabd257ead0b9fffdab5271dbcd8087249f32bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110763
-base-commit: 03207b82a4fc3d50dd06cc210a83b8a1c858c5fc
+ pkgs/servers/mail/postsrsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/postsrsd/default.nix b/pkgs/servers/mail/postsrsd/default.nix
+index 845c42374322..5a543ed8ba3d 100644
+--- a/pkgs/servers/mail/postsrsd/default.nix
++++ b/pkgs/servers/mail/postsrsd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "postsrsd";
+-  version = "1.6";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "roehling";
+     repo = "postsrsd";
+     rev = version;
+-    sha256 = "1dza22f0zlzsvr2dpnmsg8m8mj9rgdk0pzm1wvxrcfwyi8899ggm";
++    sha256 = "11yr557m60a62m4wxi20lr8kmagjrgndmnwlxzr241bwb20ba96x";
+   };
+ 
+   cmakeFlags = [ "-DGENERATE_SRS_SECRET=OFF" "-DINIT_FLAVOR=systemd" ];
