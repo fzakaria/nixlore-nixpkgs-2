@@ -1,15 +1,15 @@
-From: "pjjw" <pjjw@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
-Date: Mon, 25 Jan 2021 15:06:43 +0000
-Message-ID: <110405.c766880772@nixpkgs.nixlore.dev>
-In-Reply-To: <110405@nixpkgs.nixlore.dev>
-References: <110405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 6.1.16 -> 6.1.18
+Date: Mon, 25 Jan 2021 15:36:06 +0000
+Message-ID: <110550.merged.1611588966@nixpkgs.nixlore.dev>
+In-Reply-To: <110550@nixpkgs.nixlore.dev>
+References: <110550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405#issuecomment-766880772
-X-GitHub-Login: pjjw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110550
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure i understand, that's what i'm doing here, just pulling the minimum set of patches from alpine master- but the commit you refer to is also for an older ver of elfutils and has incompatible patches. the other bits I was just letting nixfmt do its thing, is that not suggested?
+Merged into master as 68b6d6ca8e84a3f4840ec7f72278a038aefb3664.
