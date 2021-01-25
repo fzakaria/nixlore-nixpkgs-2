@@ -1,27 +1,31 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry,mindustry-server: 122.1 -> 123.1
-Date: Mon, 25 Jan 2021 18:06:50 +0000
-Message-ID: <110793.rc563934137@nixpkgs.nixlore.dev>
-In-Reply-To: <110793.rc563931893@nixpkgs.nixlore.dev>
-References: <110793@nixpkgs.nixlore.dev> <110793.rc563931893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pikopixel: 1.0-b9e -> 1.0-b10
+Date: Mon, 25 Jan 2021 18:07:29 +0000
+Message-ID: <110802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110793#discussion_r563934137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110802
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-> @@ -30,45 +30,31 @@ let
-> [...]
-> +    rev = "73860909189c9c42924eb82e9b4a0eab2a4d5e1c";
-> +    sha256 = "1gm3r16a539hm8jbc14mfxn7v88dv40vr7nzwmpifnz54qarkg3m";
->    };
->  
->    patches = [
->      ./0001-fix-include-path-for-SDL2-on-linux.patch
-> -    # upstream fix for https://github.com/Anuken/Arc/issues/40, remove on next release
-> -    (fetchpatch {
+###### Motivation for this change
 
-Done
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110802
+base-commit: 7a5e4b7df8f843084ddef7b73438c54875d68177
