@@ -1,15 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5-packages.nix: consistently make all libraries with same qt5 version
-Date: Mon, 25 Jan 2021 09:41:09 +0000
-Message-ID: <102168.c766687482@nixpkgs.nixlore.dev>
-In-Reply-To: <102168@nixpkgs.nixlore.dev>
-References: <102168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add step-ca 0.15.5
+Date: Mon, 25 Jan 2021 14:55:44 +0000
+Message-ID: <102131.c766872434@nixpkgs.nixlore.dev>
+In-Reply-To: <102131@nixpkgs.nixlore.dev>
+References: <102131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102168#issuecomment-766687482
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102131#issuecomment-766872434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or `plasma5Packages.kdeApplications.dolphin-plugins`.
+Good catch! Closing as duplicate. Maybe we want to add an alias for this?
