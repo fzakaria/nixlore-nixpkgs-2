@@ -1,23 +1,27 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-horizon-client: 2006 -> 2012
-Date: Mon, 25 Jan 2021 20:49:59 +0000
-Message-ID: <110780.rc564033755@nixpkgs.nixlore.dev>
-In-Reply-To: <110780.rc563790006@nixpkgs.nixlore.dev>
-References: <110780@nixpkgs.nixlore.dev> <110780.rc563790006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
+Date: Mon, 25 Jan 2021 20:50:04 +0000
+Message-ID: <110787.rc564033802@nixpkgs.nixlore.dev>
+In-Reply-To: <110787.rc564023803@nixpkgs.nixlore.dev>
+References: <110787@nixpkgs.nixlore.dev> <110787.rc564023803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110780#discussion_r564033755
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787#discussion_r564033802
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-> @@ -37,7 +37,7 @@
->  , zlib
->  }:
->  let
-> -  version = "2006";
-> +  version = "2012";
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -494,4 +494,26 @@ rec {
+> [...]
+> +      in builtins.map f attrValues;
+> +    crossApply = attrName: attrValues: list:
+> +      builtins.concatMap (set: crossMap set attrName attrValues) list;
+> +    crossSet = set: let
+> +        names = builtins.attrNames set;
+> +        f = (list: name: crossApply name (set."${name}") list);
+> +      in builtins.foldl' f [{}] names;
+> +  in crossSet;
 
-Converted to a Draft while I look into an update script. It seems less impossible than I previously thought.
+you're right, looks much cleaner. i incorporated your suggestion.
