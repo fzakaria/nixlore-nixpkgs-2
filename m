@@ -1,27 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.14.0
-Date: Sun, 24 Jan 2021 02:43:51 +0000
-Message-ID: <104782.rc563227621@nixpkgs.nixlore.dev>
-In-Reply-To: <104782.rc563207157@nixpkgs.nixlore.dev>
-References: <104782@nixpkgs.nixlore.dev> <104782.rc563207157@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jan 2021 01:16:16 +0000
+Message-ID: <104782.c766480662@nixpkgs.nixlore.dev>
+In-Reply-To: <104782@nixpkgs.nixlore.dev>
+References: <104782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#discussion_r563227621
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#issuecomment-766480662
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-> @@ -4,54 +4,15 @@
-> [...]
-> -      });
-> -    };
-> -  };
-> -
-> -in
-> -
-> -with py.pkgs;
-> +with python3.pkgs;
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I think this is okay, mostly because it's not mixing toolchains. Since it's a "standard" python package, I think the context is apparent enough. However, if it was also doing some c++/rust builds, and something more complicated; then I would agree that scoping is vital.
+Result of `nixpkgs-review pr 104782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- aws-sam-cli
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+aws-sam-cli:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'serverlessrepo==0.1.9' doesn't match anything in file 'requirements/base.txt'
+```
+Please check the offending substituteInPlace for typos or changes in source.
