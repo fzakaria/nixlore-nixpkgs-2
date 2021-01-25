@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: samba-4.12.6: 3 advisories [10.0]
-Date: Mon, 25 Jan 2021 15:34:25 +0000
-Message-ID: <99848.closed.1611588865@nixpkgs.nixlore.dev>
-In-Reply-To: <99848@nixpkgs.nixlore.dev>
-References: <99848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple: init at 1174
+Date: Mon, 25 Jan 2021 18:42:10 +0000
+Message-ID: <99656.c767029325@nixpkgs.nixlore.dev>
+In-Reply-To: <99656@nixpkgs.nixlore.dev>
+References: <99656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99848
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#issuecomment-767029325
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've gotten in contact with the pineapple guys, and helped them out getting the early access source code [available on GitHub](https://github.com/pineappleEA/pineapple-src).
+Closing this PR in favour of #110810, as this builds it from source and is more up-to-date.
