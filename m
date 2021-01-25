@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptopp: 8.2.0 -> 8.4.0
-Date: Mon, 25 Jan 2021 14:42:24 +0000
-Message-ID: <110555.r575462851@nixpkgs.nixlore.dev>
-In-Reply-To: <110555@nixpkgs.nixlore.dev>
-References: <110555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halide: Enable on platforms.all
+Date: Mon, 25 Jan 2021 14:48:17 +0000
+Message-ID: <110106.merged.1611586097@nixpkgs.nixlore.dev>
+In-Reply-To: <110106@nixpkgs.nixlore.dev>
+References: <110106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110555#pullrequestreview-575462851
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110106
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please put the scylladb change in a separate commit.
+Merged into master as e610806903601b8bd6b80426c5789dc77632b6a3.
