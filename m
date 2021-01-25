@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halide: Enable on platforms.all
-Date: Mon, 25 Jan 2021 14:48:17 +0000
-Message-ID: <110106.merged.1611586097@nixpkgs.nixlore.dev>
-In-Reply-To: <110106@nixpkgs.nixlore.dev>
-References: <110106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cxxopts: init at 2.2.1
+Date: Mon, 25 Jan 2021 14:51:20 +0000
+Message-ID: <110441.rc563782083@nixpkgs.nixlore.dev>
+In-Reply-To: <110441.patch.c4d9c37cb788@nixpkgs.nixlore.dev>
+References: <110441@nixpkgs.nixlore.dev> <110441.patch.c4d9c37cb788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110441#discussion_r563782083
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e610806903601b8bd6b80426c5789dc77632b6a3.
+> diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jarro2783";
+> +    repo = name;
+> +    rev = "v${version}";
+> +    sha256 = "0d3y747lsh1wkalc39nxd088rbypxigm991lk3j91zpn56whrpha";
+> +  };
+> +
+> +  buildInputs = lib.optional enableUnicodeHelp [ icu.dev ];
+
+```suggestion
+  buildInputs = lib.optional enableUnicodeHelp [ icu ];
+```
