@@ -1,17 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam-installer: init at 2.0.7
-Date: Mon, 25 Jan 2021 17:15:33 +0000
-Message-ID: <106346.c766970549@nixpkgs.nixlore.dev>
-In-Reply-To: <106346@nixpkgs.nixlore.dev>
-References: <106346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre 4.23.0 -> 5.10.1
+Date: Mon, 25 Jan 2021 17:47:36 +0000
+Message-ID: <106550.rc563920474@nixpkgs.nixlore.dev>
+In-Reply-To: <106550.rc563852341@nixpkgs.nixlore.dev>
+References: <106550@nixpkgs.nixlore.dev> <106550.rc563852341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106346#issuecomment-766970549
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106550#discussion_r563920474
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW, it won’t build unless `useDune2` is set.
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -42,9 +43,20 @@ mkDerivation rec {
+>      # the unrar patch is not from debian
+>    ] ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
+>  
+> +  escaped_pyqt5_dir = builtins.replaceStrings ["/"] ["\\/"] (toString python3Packages.pyqt5);
+> +  platform_tag =
+> +    if stdenv.hostPlatform.isDarwin then
+> +      ''\"WS_MACX\"''
 
-Thanks for the hint, forgot to test this PR against the updated `opam-file-format`. Should be working now.
+Changed, indeed looks better.
