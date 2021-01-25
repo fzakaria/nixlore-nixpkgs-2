@@ -1,32 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] p11-kit: 0.23.21 -> 0.23.22
-Date: Mon, 25 Jan 2021 14:04:40 +0000
-Message-ID: <110774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p11-kit: 0.23.21 -> 0.23.22
+Date: Mon, 25 Jan 2021 14:04:41 +0000
+Message-ID: <110774.patch.7b2c6d0eff39@nixpkgs.nixlore.dev>
+In-Reply-To: <110774@nixpkgs.nixlore.dev>
+References: <110774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110774/commits/7b2c6d0eff3988d4432026160194757714ed4d42
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/109207
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 552628ec52ee6a8f9aab0abcb500337a1c22a0de)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110774
-base-commit: 8593ce317d5b29e8c8e212f7c8b50393a8e91e8c
+ pkgs/development/libraries/p11-kit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+index 46f520e41e4a..5c6e35b43cdb 100644
+--- a/pkgs/development/libraries/p11-kit/default.nix
++++ b/pkgs/development/libraries/p11-kit/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "p11-kit";
+-  version = "0.23.21";
++  version = "0.23.22";
+ 
+   src = fetchFromGitHub {
+     owner = "p11-glue";
+     repo = pname;
+     rev = version;
+-    sha256 = "1w24brn8j3vwfp07p2hldw2ci06pk1cx1dvjk8jjxkccp20fk958";
++    sha256 = "sha256-erWqElJr0iESNUk9EZiJRmSMYhns8GxuFLNw7mIIIWs=";
+   };
+ 
+   outputs = [ "out" "dev"];
