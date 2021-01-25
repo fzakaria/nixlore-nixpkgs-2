@@ -1,35 +1,40 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "Mikhail Klementev" <blame@dumpstack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pygdbmi: 0.9.0.2 -> 0.10.0.0, gdbgui: 0.13.2.1 -> 0.14.0.2
-Date: Mon, 25 Jan 2021 15:44:31 +0000
-Message-ID: <110785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pygdbmi: 0.9.0.2 -> 0.10.0.0
+Date: Mon, 25 Jan 2021 15:44:32 +0000
+Message-ID: <110785.patch.d745d128b6d0@nixpkgs.nixlore.dev>
+In-Reply-To: <110785@nixpkgs.nixlore.dev>
+References: <110785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110785/commits/d745d128b6d02673430481b5239f4ace696415cf
 X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump pygdbmi to the latest version, and gdbgui which is depends on it.
-
-Note: gdbgui was broken on the unstable branch, so there is also a fix of dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110785
-base-commit: 68b6d6ca8e84a3f4840ec7f72278a038aefb3664
+ pkgs/development/python-modules/pygdbmi/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygdbmi/default.nix b/pkgs/development/python-modules/pygdbmi/default.nix
+index b3d1fb3d26df..c1be042dc7d9 100644
+--- a/pkgs/development/python-modules/pygdbmi/default.nix
++++ b/pkgs/development/python-modules/pygdbmi/default.nix
+@@ -7,15 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygdbmi";
+-  version = "0.9.0.2";
++  version = "0.10.0.0";
+ 
+   src = fetchFromGitHub {
+-    #inherit pname version;
+-    #inherit pname version;
+     owner = "cs01";
+     repo = "pygdbmi";
+     rev = version;
+-    sha256 = "01isx7912dbalmc3xsafk1a1n6bzzfrjn2363djcq0v57rqii53d";
++    sha256 = "0a6b3zyxwdcb671c6lrwxm8fhvsbjh0m8hf1r18m9dha86laimjr";
+   };
+ 
+   checkInputs = [ gdb ];
