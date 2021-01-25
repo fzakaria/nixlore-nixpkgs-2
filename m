@@ -1,31 +1,39 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clightning: use system libsodium
-Date: Mon, 25 Jan 2021 18:24:25 +0000
-Message-ID: <110807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clightning: use system libsodium
+Date: Mon, 25 Jan 2021 18:24:26 +0000
+Message-ID: <110807.patch.b002d7455d1a@nixpkgs.nixlore.dev>
+In-Reply-To: <110807@nixpkgs.nixlore.dev>
+References: <110807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110807/commits/b002d7455d1a543b09a6c5305b53af9e6f30d926
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110807
-base-commit: 7f355dcc4ee4beb9f3ba6a4bd9a3f353069fe58d
+ pkgs/applications/blockchains/clightning.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/blockchains/clightning.nix b/pkgs/applications/blockchains/clightning.nix
+index fa4d8b8d4da4..745ac349975c 100644
+--- a/pkgs/applications/blockchains/clightning.nix
++++ b/pkgs/applications/blockchains/clightning.nix
+@@ -10,6 +10,7 @@
+ , unzip
+ , which
+ , gmp
++, libsodium
+ , python3
+ , sqlite
+ , zlib
+@@ -28,7 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autogen autoconf automake gettext libtool pkg-config py3 unzip which ];
+ 
+-  buildInputs = [ gmp sqlite zlib ];
++  buildInputs = [ gmp libsodium sqlite zlib ];
+ 
+   postPatch = ''
+     patchShebangs \
