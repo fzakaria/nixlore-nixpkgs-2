@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bindfs: 1.14.8 -> 1.14.9
-Date: Mon, 25 Jan 2021 01:12:27 +0000
-Message-ID: <110727.rc563416365@nixpkgs.nixlore.dev>
-In-Reply-To: <110727.patch.95ab0eda16d4@nixpkgs.nixlore.dev>
-References: <110727@nixpkgs.nixlore.dev> <110727.patch.95ab0eda16d4@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jan 2021 01:12:38 +0000
+Message-ID: <110727.c766479851@nixpkgs.nixlore.dev>
+In-Reply-To: <110727@nixpkgs.nixlore.dev>
+References: <110727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110727#discussion_r563416365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110727#issuecomment-766479851
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bindfs/default.nix b/pkgs/tools/filesystems/bindfs/default.nix
-> @@ -1,12 +1,12 @@
-> [...]
->  
->    src = fetchurl {
->      url    = "https://bindfs.org/downloads/${pname}-${version}.tar.gz";
-> -    sha256 = "15y4brlcrqhxl6z73785m0dr1vp2q3wc6xss08x9jjr0apzmmjp5";
-> +    sha256 = "0fnij365dn4ihkpfc92x63inxxwpminzffyj55krp1w02canpl5n";
->    };
->  
->    dontStrip = true;
+Changelog
+```
+2021-01-24  Martin Pärtel <martin dot partel at gmail dot com>
 
-Why do we not strip here?
+	* Non-zero exit code when unable to chdir into source dir (issue #93).
+	* Pass through "-o fsname" to FUSE (issue #94).
+	* Released 1.14.9
+```
