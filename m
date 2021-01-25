@@ -1,32 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] opentsdb: mark as insecure
-Date: Mon, 25 Jan 2021 17:59:59 +0000
-Message-ID: <110801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentsdb: mark as insecure
+Date: Mon, 25 Jan 2021 18:00:00 +0000
+Message-ID: <110801.patch.22e5a4c8047f@nixpkgs.nixlore.dev>
+In-Reply-To: <110801@nixpkgs.nixlore.dev>
+References: <110801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110801/commits/22e5a4c8047f88e9ea485f9fb38efdec1c297eac
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #109205
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/OpenTSDB/opentsdb/issues/2051 has not been addressed yet
+(cherry picked from commit 570daf897f9c5a3745f3daa495cd6b80c7f8b830)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110801
-base-commit: 827aedbac5983ea50845aa3c552e3a00039af78b
+ pkgs/tools/misc/opentsdb/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/misc/opentsdb/default.nix b/pkgs/tools/misc/opentsdb/default.nix
+index 3b9623d5ad0a..9a6634fe926b 100644
+--- a/pkgs/tools/misc/opentsdb/default.nix
++++ b/pkgs/tools/misc/opentsdb/default.nix
+@@ -32,5 +32,8 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     platforms = stdenv.lib.platforms.linux;
+     maintainers = [ maintainers.ocharles ];
++    knownVulnerabilities = [
++      "CVE-2020-35476" # https://github.com/OpenTSDB/opentsdb/issues/2051
++    ];
+   };
+ }
