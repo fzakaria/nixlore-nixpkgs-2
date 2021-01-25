@@ -1,31 +1,63 @@
-From: "Patryk" <61631089+patrykf03@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rtl8192: change version to maintain consistency
-Date: Mon, 25 Jan 2021 15:48:32 +0000
-Message-ID: <110786.patch.95decf5db76d@nixpkgs.nixlore.dev>
-In-Reply-To: <110786@nixpkgs.nixlore.dev>
-References: <110786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.gradient: build fix
+Date: Mon, 25 Jan 2021 15:54:38 +0000
+Message-ID: <110565.c766914567@nixpkgs.nixlore.dev>
+In-Reply-To: <110565@nixpkgs.nixlore.dev>
+References: <110565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110786/commits/95decf5db76d7a41b7341208ce3752bcac155b66
-X-GitHub-Login: patrykf03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565#issuecomment-766914567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8192eu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/os-specific/linux/rtl8192eu/default.nix b/pkgs/os-specific/linux/rtl8192eu/default.nix
-index bcc5e00852d7..86e64b368000 100644
---- a/pkgs/os-specific/linux/rtl8192eu/default.nix
-+++ b/pkgs/os-specific/linux/rtl8192eu/default.nix
-@@ -6,7 +6,7 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
- 
- in stdenv.mkDerivation rec {
-   name = "rtl8192eu-${kernel.version}-${version}";
--  version = "unstable-2021-01-11";
-+  version = "4.4.1.20210111";
- 
-   src = fetchFromGitHub {
-     owner = "Mange";
+Result of `nixpkgs-review pr 110565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+15 packages built:
+
+- python37Packages.gradient
+- python37Packages.gradient-utils
+- python37Packages.halo
+- python37Packages.log-symbols
+- python37Packages.spinners
+- python38Packages.gradient
+- python38Packages.gradient-utils
+- python38Packages.halo
+- python38Packages.log-symbols
+- python38Packages.spinners
+- python39Packages.gradient
+- python39Packages.gradient-utils
+- python39Packages.halo
+- python39Packages.log-symbols
+- python39Packages.spinners
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python37Packages.gradient-utils:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+
+python38Packages.gradient-utils:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+
+python39Packages.gradient-utils:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
