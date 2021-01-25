@@ -1,20 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: use system libsodium
-Date: Mon, 25 Jan 2021 20:03:23 +0000
-Message-ID: <110807.c767078665@nixpkgs.nixlore.dev>
-In-Reply-To: <110807@nixpkgs.nixlore.dev>
-References: <110807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: mark audio backend libs as optional, add missing plugin libs
+Date: Mon, 25 Jan 2021 20:06:16 +0000
+Message-ID: <110582.merged.1611605176@nixpkgs.nixlore.dev>
+In-Reply-To: <110582@nixpkgs.nixlore.dev>
+References: <110582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110807#issuecomment-767078665
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110582
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"ofborg[bot]" <notifications@github.com> writes:
-> @ofborg[bot] requested your review on: NixOS/nixpkgs#110807 clightning: use system libsodium.
-
-haven't tested at runtime but seems to build ok from here
-
-post-merge ACK b002d7455d1a543b09a6c5305b53af9e6f30d926
+Merged into master as fc5c93018166d3efad208791e77c013f6ab97ec9.
