@@ -1,43 +1,23 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akvcam: 1.1.1 -> 1.2.0
-Date: Mon, 25 Jan 2021 10:32:09 +0000
-Message-ID: <110741.c766718474@nixpkgs.nixlore.dev>
-In-Reply-To: <110741@nixpkgs.nixlore.dev>
-References: <110741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nodePackages: regenerate with node2nix 1.9.0"
+Date: Mon, 25 Jan 2021 10:32:38 +0000
+Message-ID: <110752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110741#issuecomment-766718474
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#110545
 
-  2 packages marked as broken and skipped:
+@svanderburg
 
-- linuxPackages_hardkernel_4_14.akvcam
-- linuxPackages_hardkernel_latest.akvcam
+This breaks eval on master because zigbee2mqtt can't be currently updated. If it is updated nixpkgs-review fails with ``error: stack overflow (possible infinite recursion)`` if no ofborg eval results are available. 
 
-  1 package failed to build:
+~~I've reopened #110394 which does not update zigbee2mqtt which avoids this.~~
 
-- linuxPackages-libre.akvcam
-
-  16 packages built:
-
-- linuxPackages.akvcam (linuxPackages_5_4.akvcam)
-- linuxPackages_4_14.akvcam
-- linuxPackages_4_19.akvcam
-- linuxPackages_4_4.akvcam
-- linuxPackages_4_9.akvcam
-- linuxPackages_5_10.akvcam (linuxPackages_latest.akvcam)
-- linuxPackages_hardened.akvcam
-- linuxPackages_latest-libre.akvcam
-- linuxPackages_latest_hardened.akvcam
-- linuxPackages_latest_xen_dom0.akvcam
-- linuxPackages_latest_xen_dom0_hardened.akvcam
-- linuxPackages_lqx.akvcam
-- linuxPackages_testing_bcachefs.akvcam
-- linuxPackages_xen_dom0.akvcam
-- linuxPackages_xen_dom0_hardened.akvcam
-- linuxPackages_zen.akvcam
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110752
+base-commit: ce7b327a52d1b82f82ae061754545b1c54b06c66
