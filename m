@@ -1,19 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pifi: init at 0.4.11
-Date: Mon, 25 Jan 2021 21:59:39 +0000
-Message-ID: <110814.c767139972@nixpkgs.nixlore.dev>
-In-Reply-To: <110814@nixpkgs.nixlore.dev>
-References: <110814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.18.1 -> 0.18.5
+Date: Mon, 25 Jan 2021 22:11:49 +0000
+Message-ID: <110817.c767147135@nixpkgs.nixlore.dev>
+In-Reply-To: <110817@nixpkgs.nixlore.dev>
+References: <110817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110814#issuecomment-767139972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110817#issuecomment-767147135
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note sure why this happens:
-```
-$ nix-env -f /home/hotpi/.cache/nixpkgs-review/pr-110814-1/nixpkgs -qaP --xml --out-path --show-trace                                                                                       error: stack overflow (possible infinite recursion)                                                                                                                                         $ git worktree prune                                                                                                                                                                        Traceback (most recent call last):                                                                                                                                                            File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/bin/.nixpkgs-review-wrapped", line 9, in <module>                                                                      sys.exit(main())                                                                                                                                                                          File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/lib/python3.8/site-packages/nixpkgs_review/__init__.py", line 10, in main                                              cli.main(command, args)                                                                                                                                                                   File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/lib/python3.8/site-packages/nixpkgs_review/cli/__init__.py", line 242, in main                                         args.func(args)                                                                                                                                                                           File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/lib/python3.8/site-packages/nixpkgs_review/cli/pr.py", line 62, in pr_command                                          contexts.append((pr, builddir.path, review.build_pr(pr)))                                                                                                                                 File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/lib/python3.8/site-packages/nixpkgs_review/review.py", line 212, in build_pr                                           return self.build_commit(base_rev, pr_rev)                                                                                                                                                File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/lib/python3.8/site-packages/nixpkgs_review/review.py", line 153, in build_commit                                       base_packages = list_packages(str(self.worktree_dir()))                                                                                                                                   File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/lib/python3.8/site-packages/nixpkgs_review/review.py", line 316, in list_packages                                      return parse_packages_xml(nix_env.stdout)                                                                                                                                                 File "/nix/store/kxyf9jaz17dxmx23psp6kiqxi56b2xlp-nixpkgs-review-2.5.0/lib/python3.8/site-packages/nixpkgs_review/review.py", line 257, in parse_packages_xml                                 for (event, elem) in context:                                                                                                                                                             File "/nix/store/2wwb85hrvvfzkhrlwcj3pqi60nlbi9cq-python3-3.8.7/lib/python3.8/xml/etree/ElementTree.py", line 1233, in iterator                                                               root = pullparser._close_and_return_root()                                                                                                                                                File "/nix/store/2wwb85hrvvfzkhrlwcj3pqi60nlbi9cq-python3-3.8.7/lib/python3.8/xml/etree/ElementTree.py", line 1280, in _close_and_return_root                                                 root = self._parser.close()
-xml.etree.ElementTree.ParseError: no element found: line 23201, column 0
-```
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110817` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- tilt
