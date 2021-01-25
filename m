@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-cobol: 2.2 -> 3.1.2
-Date: Mon, 25 Jan 2021 18:01:56 +0000
-Message-ID: <110791.rc563931227@nixpkgs.nixlore.dev>
-In-Reply-To: <110791.patch.80027b2272b9@nixpkgs.nixlore.dev>
-References: <110791@nixpkgs.nixlore.dev> <110791.patch.80027b2272b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hhexen: init at 1.6.3
+Date: Mon, 25 Jan 2021 18:02:30 +0000
+Message-ID: <110792.rc563931584@nixpkgs.nixlore.dev>
+In-Reply-To: <110792.patch.ff0595a9c527@nixpkgs.nixlore.dev>
+References: <110792@nixpkgs.nixlore.dev> <110792.patch.ff0595a9c527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110791#discussion_r563931227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110792#discussion_r563931584
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gnu-cobol/default.nix b/pkgs/development/compilers/gnu-cobol/default.nix
-> @@ -31,8 +28,8 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/games/hhexen/default.nix b/pkgs/games/hhexen/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
->    meta = with lib; {
->      description = "An open-source COBOL compiler";
-> -    homepage = "https://sourceforge.net/projects/open-cobol/";
-> -    license = licenses.gpl3;
-> +    homepage = "https://sourceforge.net/projects/gnucobol/";
-> +    license = with licenses; [ gpl3Only lgpl3Only ];
->      maintainers = with maintainers; [ ericsagnes ];
->      platforms = with platforms; linux ++ darwin;
+> +  };
+> +
+> +  buildInputs = [ SDL ];
+> +  installPhase = ''
+> +    install -Dm755 hhexen-gl -t $out/bin
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
 
-Maybe we want to replace that with all.
+```suggestion
+  meta = with lib; {
+```
