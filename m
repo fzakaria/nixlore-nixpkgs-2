@@ -1,17 +1,34 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: service.uwsgi not creating runDir directory
-Date: Mon, 25 Jan 2021 13:09:30 +0000
-Message-ID: <110691.c766804654@nixpkgs.nixlore.dev>
-In-Reply-To: <110691@nixpkgs.nixlore.dev>
-References: <110691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] tomb: 2.7 -> 2.9
+Date: Mon, 25 Jan 2021 13:11:30 +0000
+Message-ID: <110769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110691#issuecomment-766804654
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110769
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right! :+1: So, `RuntimeDirectory` couldn't be used if custom `runDir` wasn't under `/run/`. Maybe then use `RuntimeDirectory` if `runDir` is under `/run/` and otherwise tell the user to create the directory manually?
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/106249
 
-Or, alternatively, a backwards incompatible change could be that `runDir` is interpreted to mean the path under `/run`. So, `runDir = "uwsgi"` would mean `RuntimeDirectory=uwsgi` which means `/run/uwsgi` path. But, indeed, this is backwards incompatible as such. Unless, `runDir` is interpreted as `RuntimeDirectory` if it has no leading slash.. So, `runDir = "/foo/bar"` would mean `/foo/bar` but `runDir = "foo/bar"` would mean `/run/foo/bar`... Ok, I'm getting a bit carried away.. :smile: But I would find it sufficient if the users were forced to use `RuntimeDirectory` instead of abitrary path.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @Roxxers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110769
+base-commit: 2132156eeb26908afed15766b94ba6c56c5d4d10
