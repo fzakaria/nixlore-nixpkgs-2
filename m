@@ -1,22 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level, lib: Remove platform attribute of platforms
-Date: Mon, 25 Jan 2021 17:25:07 +0000
-Message-ID: <110544.rc563903481@nixpkgs.nixlore.dev>
-In-Reply-To: <110544.rc563828722@nixpkgs.nixlore.dev>
-References: <110544@nixpkgs.nixlore.dev> <110544.rc563828722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remctl: init at 3.17
+Date: Mon, 25 Jan 2021 17:28:46 +0000
+Message-ID: <110336.rc563906251@nixpkgs.nixlore.dev>
+In-Reply-To: <110336.patch.f334e1e3bdc7@nixpkgs.nixlore.dev>
+References: <110336@nixpkgs.nixlore.dev> <110336.patch.f334e1e3bdc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110544#discussion_r563903481
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110336#discussion_r563906251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-> @@ -103,6 +103,6 @@ in
->  
->      system.build.installBootLoader = builder;
->      system.boot.loader.id = "raspberrypi";
-> -    system.boot.loader.kernelFile = platform.kernelTarget;
+> diff --git a/pkgs/development/python-modules/remctl/default.nix b/pkgs/development/python-modules/remctl/default.nix
+> @@ -0,0 +1,12 @@
+> [...]
+> +
+> +buildPythonPackage {
+> +  inherit (remctl) pname version meta;
+> +  src = remctl.pythonsrc;
+> +  postPatch = ''
+> +    sed -i '/install_requires/d' setup.py
+> +  '';
+> +  buildInputs = [ pkgs.remctl ];
 
-Sorry, I will fix. How should I test this?
+```suggestion
+  buildInputs = [ remctl ];
+```
