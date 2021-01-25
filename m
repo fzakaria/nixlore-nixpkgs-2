@@ -1,74 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.brottsplatskartan: init at 1.0.5
-Date: Mon, 25 Jan 2021 20:29:55 +0000
-Message-ID: <110816.patch.30d63caad662@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Mon, 25 Jan 2021 20:29:56 +0000
+Message-ID: <110816.patch.416c13f9d938@nixpkgs.nixlore.dev>
 In-Reply-To: <110816@nixpkgs.nixlore.dev>
 References: <110816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110816/commits/30d63caad6621c7c6550aab37f3dab948aeced76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110816/commits/416c13f9d938bf5e93ec2f42b57c2291262ec14c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../brottsplatskartan/default.nix             | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/brottsplatskartan/default.nix
+ pkgs/development/python-modules/brottsplatskartan/default.nix | 2 +-
+ pkgs/servers/home-assistant/component-packages.nix            | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/brottsplatskartan/default.nix b/pkgs/development/python-modules/brottsplatskartan/default.nix
-new file mode 100644
-index 000000000000..c1390416f07a
---- /dev/null
+index c1390416f07a..8daf79f208d6 100644
+--- a/pkgs/development/python-modules/brottsplatskartan/default.nix
 +++ b/pkgs/development/python-modules/brottsplatskartan/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytest-cov
-+, pytestCheckHook
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "brottsplatskartan";
-+  version = "1.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "chrillux";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "07iwmnchvpw156j23yfccg4c32izbwm8b02bjr1xgmcwzbq21ks9";
-+  };
-+
-+  propagatedBuildInputs = [ requests ];
-+
-+  checkInputs = [
-+    pytest-cov
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "brottsplatskartan" ];
-+
-+  meta = with lib; {
-+    description = "Python API wrapper for brottsplatskartan.se";
-+    homepage = "https://github.com/chrillux/brottsplatskartan";
-+    license = with licenses; [ gpl2Only ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d37d837e4e12..38c9715f946d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1044,6 +1044,8 @@ in {
- 
-   brotlipy = callPackage ../development/python-modules/brotlipy { };
- 
-+  brottsplatskartan = callPackage ../development/python-modules/brottsplatskartan { };
-+
-   browser-cookie3 = callPackage ../development/python-modules/browser-cookie3 { };
- 
-   browsermob-proxy = disabledIf isPy3k (callPackage ../development/python-modules/browsermob-proxy { });
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python API wrapper for brottsplatskartan.se";
+     homepage = "https://github.com/chrillux/brottsplatskartan";
+-    license = with licenses; [ gpl2Only ];
++    license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
+ }
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 0f0737595af2..b4c5660df463 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -96,7 +96,7 @@
+     "braviatv" = ps: with ps; [ bravia-tv ];
+     "broadlink" = ps: with ps; [ broadlink ];
+     "brother" = ps: with ps; [ brother ];
+-    "brottsplatskartan" = ps: with ps; [ ]; # missing inputs: brottsplatskartan
++    "brottsplatskartan" = ps: with ps; [ brottsplatskartan ];
+     "browser" = ps: with ps; [ ];
+     "brunt" = ps: with ps; [ ]; # missing inputs: brunt
+     "bsblan" = ps: with ps; [ bsblan ];
