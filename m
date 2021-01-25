@@ -1,17 +1,17 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodePackages: regenerate with node2nix 1.9.0
-Date: Mon, 25 Jan 2021 10:39:04 +0000
-Message-ID: <110545.c766722695@nixpkgs.nixlore.dev>
-In-Reply-To: <110545@nixpkgs.nixlore.dev>
-References: <110545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move "unstable" from version to pname
+Date: Mon, 25 Jan 2021 10:46:33 +0000
+Message-ID: <110442.c766726948@nixpkgs.nixlore.dev>
+In-Reply-To: <110442@nixpkgs.nixlore.dev>
+References: <110442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110545#issuecomment-766722695
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#issuecomment-766726948
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raboof This is weird. I need to investigate it. In the meantime we should probably revert with this PR: #110752 
+It is not about appearing up to date on repology. Repology uses version data from distros as a proxy for project versions so if we used version that is greater than the latest stable version and cannot be filtered out, it would actually mark other distros as outdated. That could only lead to nixpkgs being blacklisted as a whole.
 
-@SuperSandro2000 feel free to do the revert
+Also note that your proposed format is actually used by some projects for their official releases so we still would not be able to distinguish VCS snapshots from official releases. ([first one I found by `grep`ing](https://invisible-island.net/mawk/mawk.html))
