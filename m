@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Mon, 25 Jan 2021 12:36:47 +0000
-Message-ID: <109477.rc563690912@nixpkgs.nixlore.dev>
-In-Reply-To: <109477.patch.5f72a823deea@nixpkgs.nixlore.dev>
-References: <109477@nixpkgs.nixlore.dev> <109477.patch.5f72a823deea@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jan 2021 12:37:42 +0000
+Message-ID: <109477.rc563691477@nixpkgs.nixlore.dev>
+In-Reply-To: <109477.patch.d87aba56a855@nixpkgs.nixlore.dev>
+References: <109477@nixpkgs.nixlore.dev> <109477.patch.d87aba56a855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r563690912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#discussion_r563691477
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
-> @@ -1,40 +1,25 @@
+> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+> @@ -30,47 +30,44 @@
 > [...]
-> -    filename = "flutter_linux_${version}-${channel}.tar.xz";
-> -    sha256Hash = "166qb4qbv051bc71yj7c0vrkamhvzz3fp3mz318qzm947mydwjj5";
-> -    patches = getPatches ./patches/dev;
-> -    dart = dart_dev;
-> +    patches = getPatches ./patches;
-> +    src = fetchurl {
-> +      url =
-> +        "https://storage.googleapis.com/flutter_infra/releases/${channel}/linux/${filename}";
+> +      export FLUTTER_ROOT="$(pwd)"
+> +      export FLUTTER_TOOLS_DIR="$FLUTTER_ROOT/packages/flutter_tools"
+> +      export SCRIPT_PATH="$FLUTTER_TOOLS_DIR/bin/flutter_tools.dart"
+>  
+> -      HOME=../.. # required for pub upgrade --offline, ~/.pub-cache
+> -                 # path is relative otherwise it's replaced by /build/flutter
+> +      mkdir -p "$out/bin/cache"
+> +      export SNAPSHOT_PATH="$out/bin/cache/flutter_tools.snapshot"
 
-```suggestion
-      url = "https://storage.googleapis.com/flutter_infra/releases/${channel}/linux/${filename}";
-```
+Just a note: Quotes are not really required because $out can't contain any character which needs quoting.
