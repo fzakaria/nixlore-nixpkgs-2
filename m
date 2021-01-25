@@ -1,61 +1,56 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.rtl8192eu: 4.4.1.20200620 -> unstable-2021-01-11
-Date: Mon, 25 Jan 2021 16:47:24 +0000
-Message-ID: <110786.r575592349@nixpkgs.nixlore.dev>
-In-Reply-To: <110786@nixpkgs.nixlore.dev>
-References: <110786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: Enable libxkbregistry
+Date: Mon, 25 Jan 2021 16:48:28 +0000
+Message-ID: <110773.c766951718@nixpkgs.nixlore.dev>
+In-Reply-To: <110773@nixpkgs.nixlore.dev>
+References: <110773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110786#pullrequestreview-575592349
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110773#issuecomment-766951718
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @primeos Do you know how much it adds in terms of closure size?
 
-Result of `nixpkgs-review pr 110786` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Right, I forgot to check and provide that information :o
 
-  1 package failed to build:
-
-- linuxPackages-libre.rtl8192eu
-
-  16 packages built:
-
-- linuxPackages.rtl8192eu
-- linuxPackages_4_14.rtl8192eu
-- linuxPackages_4_19.rtl8192eu
-- linuxPackages_4_4.rtl8192eu
-- linuxPackages_4_9.rtl8192eu
-- linuxPackages_5_10.rtl8192eu
-- linuxPackages_hardened.rtl8192eu
-- linuxPackages_latest-libre.rtl8192eu
-- linuxPackages_latest_hardened.rtl8192eu
-- linuxPackages_latest_xen_dom0.rtl8192eu
-- linuxPackages_latest_xen_dom0_hardened.rtl8192eu
-- linuxPackages_lqx.rtl8192eu
-- linuxPackages_testing_bcachefs.rtl8192eu
-- linuxPackages_xen_dom0.rtl8192eu
-- linuxPackages_xen_dom0_hardened.rtl8192eu
-- linuxPackages_zen.rtl8192eu
-
-Error for `linuxPackages-libre.rtl8192eu`:
+Console output:
+```console
+$ # Before / without this PR:
+$ for output in out dev doc; do nix path-info --size $(nix-build -A libxkbcommon.$output) && nix path-info --closure-size $(nix-build -A libxkbcommon.$output); done | column -t
+/nix/store/ks6j3z7ycp9y246dw09pbhgrsci45a5j-libxkbcommon-1.0.3      449536
+/nix/store/ks6j3z7ycp9y246dw09pbhgrsci45a5j-libxkbcommon-1.0.3      43429712
+/nix/store/ckirmdja00wb209aqqlgwz9f3j0i1m11-libxkbcommon-1.0.3-dev  314272
+/nix/store/ckirmdja00wb209aqqlgwz9f3j0i1m11-libxkbcommon-1.0.3-dev  43743984
+/nix/store/h8gkpsx3bkl57j9mclmmiqvyh852lkfk-libxkbcommon-1.0.3-doc  1026736
+/nix/store/h8gkpsx3bkl57j9mclmmiqvyh852lkfk-libxkbcommon-1.0.3-doc  1026736
+$ # After / with this PR:
+$ for output in out dev doc; do nix path-info --size $(nix-build -A libxkbcommon.$output) && nix path-info --closure-size $(nix-build -A libxkbcommon.$output); done | column -t
+/nix/store/0ahpqm5ll42bbrkiw052gll8wv67mswh-libxkbcommon-1.0.3      512160
+/nix/store/0ahpqm5ll42bbrkiw052gll8wv67mswh-libxkbcommon-1.0.3      45346264
+/nix/store/fc0xcnyhj2amk47hjq7zaqgz6ngvpgiz-libxkbcommon-1.0.3-dev  339136
+/nix/store/fc0xcnyhj2amk47hjq7zaqgz6ngvpgiz-libxkbcommon-1.0.3-dev  45685400
+/nix/store/cq7ws1w9sc1ygi4zr0zlg23mc5admrw1-libxkbcommon-1.0.3-doc  1026736
+/nix/store/cq7ws1w9sc1ygi4zr0zlg23mc5admrw1-libxkbcommon-1.0.3-doc  1026736
 ```
-builder for '/nix/store/hg7kjfjgffx9p5wcpc2yg19g31x6va1l-linux-config-5.4.92.drv' failed with exit code 1; last 10 log lines:
-  applying patch /nix/store/mnlqwys9dxznjcvq4w3s0435s9ql8qv8-bridge-stp-helper.patch
-  patching file net/bridge/br_private.h
-  Hunk #1 succeeded at 46 (offset 7 lines).
-  applying patch /nix/store/mbz5gln1q4swlzmqs2399br98qjif9kn-request-key-helper.patch
-  patching file security/keys/request_key.c
-  applying patch /nix/store/2lr5rrl7ipi8yf0vw8bacqxv1xaw7gph-rtl8761b-support.patch
-  patching file drivers/bluetooth/btrtl.c
-  Hunk #1 FAILED at 130.
-  Hunk #2 succeeded at 255 (offset 4 lines).
-  1 out of 2 hunks FAILED -- saving rejects to file drivers/bluetooth/btrtl.c.rej
-cannot build derivation '/nix/store/rvnjsf94c4lccjjyivq9133xvp61l7vj-linux-5.4.92.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ssv533mzgzdlh1r28jdn8vhy3hnra5ih-rtl8192eu-5.4.92-unstable-2021-01-11.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6jhfl1x1prwvdka6hp9jyx1ib72a04aq-env.drv': 1 dependencies couldn't be built
-```
-I don't think that is related to this PR, so LGTM :)
 
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+I forgot to mention that the libxml2 dependency which I added in the previous PR is only needed for `libxkbregistry` (I only realized that later while looking at `meson.build`). Luckily it isn't that big though:
+```
++---/nix/store/4cny85dmpnfcfvmf7s50q90gn8pngna2-libxml2-2.9.10
+|   +---/nix/store/gafigwfaimlziam6qhw1m8dz4h952g1n-glibc-2.32-35 [...]
+|   +---/nix/store/lnjmyxgqq27dsmnc2sxwa7hn448bzc4k-zlib-1.2.11
+|   |   +---/nix/store/gafigwfaimlziam6qhw1m8dz4h952g1n-glibc-2.32-35 [...]
+|   +---/nix/store/4cny85dmpnfcfvmf7s50q90gn8pngna2-libxml2-2.9.10 [...]
+```
+
+The main contributor to the `libxml2` closure is `glibc` but that's obviously already in `libxkbcommon`'s closure anyway:
+```console
+$ nix path-info -S /nix/store/4cny85dmpnfcfvmf7s50q90gn8pngna2-libxml2-2.9.10
+/nix/store/4cny85dmpnfcfvmf7s50q90gn8pngna2-libxml2-2.9.10	   34791952
+$ nix path-info -S /nix/store/gafigwfaimlziam6qhw1m8dz4h952g1n-glibc-2.32-35
+/nix/store/gafigwfaimlziam6qhw1m8dz4h952g1n-glibc-2.32-35	   32938024
+```
+
+So I assume it should be fine.
