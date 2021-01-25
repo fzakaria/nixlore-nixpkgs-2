@@ -1,52 +1,32 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nextcloud-exporter: 0.3.0 -> 0.4.0
-Date: Mon, 25 Jan 2021 14:50:37 +0000
-Message-ID: <110778.patch.80e077f5f25a@nixpkgs.nixlore.dev>
-In-Reply-To: <110778@nixpkgs.nixlore.dev>
-References: <110778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dysnomia nixos/disnix: Drop modules
+Date: Mon, 25 Jan 2021 14:55:45 +0000
+Message-ID: <110779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110778/commits/80e077f5f25aa8befd19c73e35371001b41f6a60
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110779
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/nextcloud-exporter.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+###### Motivation for this change
+#72962
 
-diff --git a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-index a04bd6d9a9a0..e07c8a5a5c0b 100644
---- a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-@@ -2,26 +2,16 @@
- 
- buildGoModule rec {
-   pname = "prometheus-nextcloud-exporter";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "xperimental";
-     repo = "nextcloud-exporter";
-     rev = "v${version}";
--    sha256 = "1nmw1hkxgdp7nibrn1gz0lry0666rcc55s3kkfx64ykw6bnl0l34";
-+    sha256 = "0kq0ka2gjlibl7vhk3s4z15ja5ai7cmwl144gj4dyhylp2xzr72a";
-   };
- 
--  patches = [
--    # fixes failing test, remove with next update
--    # see https://github.com/xperimental/nextcloud-exporter/pull/25
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/xperimental/nextcloud-exporter/pull/25.patch";
--      sha256 = "03jvqlqbs5g6ijncx6vxkgwq646yrjlrm0lk2q5vhfjrgrkv0alv";
--      includes = [ "internal/config/config_test.go" ];
--    })
--  ];
--
--  vendorSha256 = "0xdjphki0p03n6g5b4mm2x0rgm902rnbvq8r6p4r45k3mv8cggmf";
-+  vendorSha256 = "0qs3p4jl8p0323bklrrhxzql7652pm6a1hj9ch9xyfhkwsx87l4d";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) nextcloud; };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110779
+base-commit: e610806903601b8bd6b80426c5789dc77632b6a3
