@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
-Date: Mon, 25 Jan 2021 17:05:00 +0000
-Message-ID: <110365.c766963133@nixpkgs.nixlore.dev>
-In-Reply-To: <110365@nixpkgs.nixlore.dev>
-References: <110365@nixpkgs.nixlore.dev>
+Subject: Re: Evolution, epiphany: Webkitgtk bubblewrapper crashes when LD_LIBRARY path points into /run/current-system/** (the case on a pipewire system with jack emulation)
+Date: Mon, 25 Jan 2021 17:06:37 +0000
+Message-ID: <110468.c766964305@nixpkgs.nixlore.dev>
+In-Reply-To: <110468@nixpkgs.nixlore.dev>
+References: <110468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#issuecomment-766963133
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110468#issuecomment-766964305
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested `symlinkJoin`, as before, with mpv and mvtools and everything looks good.
+... realizes these aren't executable
