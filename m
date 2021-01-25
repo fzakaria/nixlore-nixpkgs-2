@@ -1,20 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove go_bootstrap from all-packages.nix
-Date: Mon, 25 Jan 2021 17:00:24 +0000
-Message-ID: <110794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] cryptopp: 8.2.0 -> 8.4.0
+Date: Mon, 25 Jan 2021 17:01:13 +0000
+Message-ID: <110795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110794
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110795
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it make sense to remove go_bootstrap from `all-packages.nix`?
-No-one is supposed to use it except for the expressions in `pkgs/development/compilers/go`.
-Also, vulnix creates a lot of reports regarding it which just clutter the issue tracker.
+###### Motivation for this change
 
-cc @NixOS/golang
+Fixes CVE-2019-14318.
+
+Cherry picked from commit eefdd0983997458528f78445d04066b6d3fc147d.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/110794
+GitHub: https://github.com/NixOS/nixpkgs/pull/110795
+base-commit: ee33fe927d34d18ee04629a120103dfb9dad85e8
