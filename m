@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
-Date: Mon, 25 Jan 2021 21:55:00 +0000
-Message-ID: <110365.c767137641@nixpkgs.nixlore.dev>
-In-Reply-To: <110365@nixpkgs.nixlore.dev>
-References: <110365@nixpkgs.nixlore.dev>
+Subject: Re: ZFS legacy mounting not working after recent version update (zfs: 2.0.0 -> 2.0.1)
+Date: Mon, 25 Jan 2021 22:04:24 +0000
+Message-ID: <110376.c767143566@nixpkgs.nixlore.dev>
+In-Reply-To: <110376@nixpkgs.nixlore.dev>
+References: <110376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#issuecomment-767137641
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110376#issuecomment-767143566
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's my attempt at this which I think is more reliable, because it modifies VapourSynth's shared library:
-
-Indeed, but it's more complex: I don't think I can review this.
-
-Anyway, since plugins path can be configured via `SystemPluginDir`, would it be possible to patch vapoursynth to load a custom generated vapoursynth.conf that points to $out? This would not require an environment variable or adding new code.
+Guys, just to report, I'm in the latest zen with ZFS 2.0.1-1 with encryption, unstable channel and I'm not having any problems.
