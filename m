@@ -1,19 +1,32 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
-Date: Mon, 25 Jan 2021 16:27:00 +0000
-Message-ID: <110663.c766937251@nixpkgs.nixlore.dev>
-In-Reply-To: <110663@nixpkgs.nixlore.dev>
-References: <110663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] sqlcipher: 4.4.0 -> 4.4.2
+Date: Mon, 25 Jan 2021 16:27:38 +0000
+Message-ID: <110790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-766937251
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110790
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Should I open a new PR, or overwrite this one ?
-> 
-> Overwriting and changing the title would be fine for me.
+###### Motivation for this change
+fixes #106239
 
-Pushed, thanks!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110790
+base-commit: 827aedbac5983ea50845aa3c552e3a00039af78b
