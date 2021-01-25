@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: cvs-1.12.13: 1 advisory [7.5]
-Date: Mon, 25 Jan 2021 13:34:05 +0000
-Message-ID: <109153.closed.1611581645@nixpkgs.nixlore.dev>
-In-Reply-To: <109153@nixpkgs.nixlore.dev>
-References: <109153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-cpufreq: init module
+Date: Mon, 25 Jan 2021 14:25:40 +0000
+Message-ID: <109065.c766851500@nixpkgs.nixlore.dev>
+In-Reply-To: <109065@nixpkgs.nixlore.dev>
+References: <109065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109153
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109065#issuecomment-766851500
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Alright, I rebased to master and updated the module.
