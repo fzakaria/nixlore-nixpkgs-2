@@ -1,24 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level, lib: Remove platform attribute of platforms
-Date: Mon, 25 Jan 2021 15:49:18 +0000
-Message-ID: <110544.rc563828722@nixpkgs.nixlore.dev>
-In-Reply-To: <110544.patch.9c213398b312@nixpkgs.nixlore.dev>
-References: <110544@nixpkgs.nixlore.dev> <110544.patch.9c213398b312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptopp: 8.2.0 -> 8.4.0
+Date: Mon, 25 Jan 2021 16:08:40 +0000
+Message-ID: <110555.c766924812@nixpkgs.nixlore.dev>
+In-Reply-To: <110555@nixpkgs.nixlore.dev>
+References: <110555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110544#discussion_r563828722
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110555#issuecomment-766924812
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-> @@ -103,6 +103,6 @@ in
->  
->      system.build.installBootLoader = builder;
->      system.boot.loader.id = "raspberrypi";
-> -    system.boot.loader.kernelFile = platform.kernelTarget;
-
-`linux-kernel` does not exist in this scope. `platform` comes from `inherit (pkgs.stdenv.hostPlatform) platform;` and is now unused.
-
-This does not evaluate.
+Done, thanks for the review @dotlambda.
