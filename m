@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: fix dylib on darwin
-Date: Mon, 25 Jan 2021 17:24:32 +0000
-Message-ID: <110740.c766977465@nixpkgs.nixlore.dev>
-In-Reply-To: <110740@nixpkgs.nixlore.dev>
-References: <110740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "webkitgtk: enable WPE_RENDERER"
+Date: Mon, 25 Jan 2021 17:24:39 +0000
+Message-ID: <110738.c766977532@nixpkgs.nixlore.dev>
+In-Reply-To: <110738@nixpkgs.nixlore.dev>
+References: <110738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110740#issuecomment-766977465
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110738#issuecomment-766977532
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I don't think that's possible. That message appears to be part of evaluation `citrix-workspace`, which is maybe being rebuild because of webkitgtk changing. Actually, rebuilding webkitgtk is a huge chore... Involving several hours so I don't recommend using nix review on this PR
