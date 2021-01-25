@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.brottsplatskartan: init at 1.0.5
-Date: Mon, 25 Jan 2021 20:44:43 +0000
-Message-ID: <110816.c767101293@nixpkgs.nixlore.dev>
-In-Reply-To: <110816@nixpkgs.nixlore.dev>
-References: <110816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqldeveloper: 20.2.0.175.1842 -> 20.4.0.379.2205
+Date: Mon, 25 Jan 2021 20:45:11 +0000
+Message-ID: <110806.merged.1611607511@nixpkgs.nixlore.dev>
+In-Reply-To: <110806@nixpkgs.nixlore.dev>
+References: <110806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110816#issuecomment-767101293
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff May I ask why you are packaging all those Home Assistant dependencies? Seems like you're taking on a huge burden by maintaining all of them?
+Merged into master as 08870e614006da45e7441aa12381acccb13b6b81.
