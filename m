@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 25 Jan 2021 12:52:36 +0000
-Message-ID: <110569.c766794930@nixpkgs.nixlore.dev>
-In-Reply-To: <110569@nixpkgs.nixlore.dev>
-References: <110569@nixpkgs.nixlore.dev>
+Subject: Re: service.uwsgi not creating runDir directory
+Date: Mon, 25 Jan 2021 12:53:15 +0000
+Message-ID: <110691.c766795288@nixpkgs.nixlore.dev>
+In-Reply-To: <110691@nixpkgs.nixlore.dev>
+References: <110691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110569#issuecomment-766794930
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110691#issuecomment-766795288
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/110729
+ Ah, ok! So, could `RuntimeDirectory` be used here? It would create the directory during every service start and deletes it at every service stop?
