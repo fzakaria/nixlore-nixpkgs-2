@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0 (fix the build)
-Date: Mon, 25 Jan 2021 12:09:02 +0000
-Message-ID: <110688.c766772141@nixpkgs.nixlore.dev>
-In-Reply-To: <110688@nixpkgs.nixlore.dev>
-References: <110688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkcdpass: py2 -> py3, add manpage and run tests
+Date: Mon, 25 Jan 2021 12:09:55 +0000
+Message-ID: <110744.rc563675327@nixpkgs.nixlore.dev>
+In-Reply-To: <110744.patch.430affdff56b@nixpkgs.nixlore.dev>
+References: <110744@nixpkgs.nixlore.dev> <110744.patch.430affdff56b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688#issuecomment-766772141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110744#discussion_r563675327
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you skipped building tensorflow here, I built it on my machine.
+> diff --git a/pkgs/development/python-modules/xkcdpass/default.nix b/pkgs/development/python-modules/xkcdpass/default.nix
+> @@ -12,14 +14,21 @@ buildPythonPackage rec {
+> [...]
+> +    installManPage *.?
+> +    install -Dm444 -t $out/share/doc/${pname} README*
+> +  '';
+>  
+>    meta = with lib; {
+> -    homepage = "https://pypi.python.org/pypi/xkcdpass/";
+>      description = "Generate secure multiword passwords/passphrases, inspired by XKCD";
+> +    homepage = "https://pypi.python.org/pypi/xkcdpass/";
 
-Yes I do.
-
-> does not build all packages (e.g. lumo, tensorflow or pytorch).
+Moving `homepage` seems unintentional.
