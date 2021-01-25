@@ -1,22 +1,22 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
-Date: Mon, 25 Jan 2021 16:16:07 +0000
-Message-ID: <110629.rc563849690@nixpkgs.nixlore.dev>
-In-Reply-To: <110629.rc563200887@nixpkgs.nixlore.dev>
-References: <110629@nixpkgs.nixlore.dev> <110629.rc563200887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
+Date: Mon, 25 Jan 2021 16:21:52 +0000
+Message-ID: <110787.rc563854173@nixpkgs.nixlore.dev>
+In-Reply-To: <110787.patch.123045a57056@nixpkgs.nixlore.dev>
+References: <110787@nixpkgs.nixlore.dev> <110787.patch.123045a57056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#discussion_r563849690
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787#discussion_r563854173
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -139,6 +139,7 @@ mapAliases ({
->    draftsight = throw "draftsight has been removed, no longer available as freeware"; # added 2020-08-14
->    dvb_apps = throw "dvb_apps has been removed."; # added 2020-11-03
->    dwarf_fortress = dwarf-fortress; # added 2016-01-23
-> +  ec2instanceconnectcli = python3Packages.ec2instanceconnectcli; # added 2021-01-23
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -494,4 +494,26 @@ rec {
+>    zip = builtins.trace
+>      "lib.zip is deprecated, use lib.zipAttrsWith instead" zipAttrsWith;
+>  
+> +  /* Return the cartesian product of attribute set value combinations.
 
-Thanks for the feedback. I'll update accordingly.
+It would be extra awesome if this documentation would be in the nixpkgs manual.
