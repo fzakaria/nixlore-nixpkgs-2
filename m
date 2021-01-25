@@ -1,23 +1,49 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cors-backdoor: init at 1.0.6
-Date: Mon, 25 Jan 2021 09:37:01 +0000
-Message-ID: <110748.c766685089@nixpkgs.nixlore.dev>
-In-Reply-To: <110748@nixpkgs.nixlore.dev>
-References: <110748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdlog: propagate fmt
+Date: Mon, 25 Jan 2021 09:37:22 +0000
+Message-ID: <110730.c766685268@nixpkgs.nixlore.dev>
+In-Reply-To: <110730@nixpkgs.nixlore.dev>
+References: <110730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110748#issuecomment-766685089
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110730#issuecomment-766685268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review fails:
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```
-HEAD is now at 40f27ff2bef Merge pull request #110545 from svanderburg/node2nix-update
-$ nix-env -f /home/aengelen/.cache/nixpkgs-review/pr-110748-1/nixpkgs -qaP --xml --out-path --show-trace
-error: stack overflow (possible infinite recursion)
-```
+Result of `nixpkgs-review pr 110730` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-but that seems like a problem with master, not with this PR in particular - possibly https://github.com/NixOS/nixpkgs/pull/110545#issuecomment-766689376
+4 packages marked as broken and skipped:
+
+- mtxclient
+- nheko
+- pdal
+- waybar
+
+  1 package failed to build and already failed to build on hydra master:
+
+- bear: log https://termbin.com/r2ur <https://termbin.com/r2ur>
+
+  8 packages failed to build and are new build failures:
+
+- python37Packages.qiskit: log was empty
+- python37Packages.qiskit-aer: log was empty
+- python37Packages.qiskit-aqua: log was empty
+- python37Packages.qiskit-ignis: log was empty
+- python38Packages.qiskit: log was empty
+- python38Packages.qiskit-aer: log was empty
+- python38Packages.qiskit-aqua: log was empty
+- python38Packages.qiskit-ignis: log was empty
+
+6 packages built:
+
+- hal-hardware-analyzer
+- python37Packages.tiledb
+- python38Packages.tiledb
+- spdlog (spdlog_1)
+- spdlog_0
+- tiledb
