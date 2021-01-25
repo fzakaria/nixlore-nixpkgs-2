@@ -1,40 +1,108 @@
 From: "Mikhail Klementev" <blame@dumpstack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pygdbmi: 0.9.0.2 -> 0.10.0.0
-Date: Mon, 25 Jan 2021 15:44:32 +0000
-Message-ID: <110785.patch.d745d128b6d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gdbgui: 0.13.2.1 -> 0.14.0.2
+Date: Mon, 25 Jan 2021 15:44:33 +0000
+Message-ID: <110785.patch.38b140b3e1a7@nixpkgs.nixlore.dev>
 In-Reply-To: <110785@nixpkgs.nixlore.dev>
 References: <110785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110785/commits/d745d128b6d02673430481b5239f4ace696415cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110785/commits/38b140b3e1a7ba55268e4af9c57ae938f0a28289
 X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygdbmi/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../development/tools/misc/gdbgui/default.nix | 47 +++++++++++++++++--
+ 1 file changed, 43 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygdbmi/default.nix b/pkgs/development/python-modules/pygdbmi/default.nix
-index b3d1fb3d26df..c1be042dc7d9 100644
---- a/pkgs/development/python-modules/pygdbmi/default.nix
-+++ b/pkgs/development/python-modules/pygdbmi/default.nix
-@@ -7,15 +7,13 @@
+diff --git a/pkgs/development/tools/misc/gdbgui/default.nix b/pkgs/development/tools/misc/gdbgui/default.nix
+index c01bb61f4f69..4a694ed87f4f 100644
+--- a/pkgs/development/tools/misc/gdbgui/default.nix
++++ b/pkgs/development/tools/misc/gdbgui/default.nix
+@@ -3,6 +3,10 @@
+ , fetchPypi
+ , gdb
+ , flask
++, six
++, bidict
++, python-engineio
++, python-socketio
+ , flask-socketio
+ , flask-compress
+ , pygdbmi
+@@ -12,14 +16,48 @@
+ , eventlet
+ , }:
  
- buildPythonPackage rec {
-   pname = "pygdbmi";
--  version = "0.9.0.2";
-+  version = "0.10.0.0";
++let
++  # gdbgui only works with the latest previous major version of flask-socketio,
++  # which depends itself on the latest previous major versions of dependencies.
++  python-engineio' = python-engineio.overridePythonAttrs (old: rec {
++    version = "3.14.2";
++    src = fetchPypi {
++      inherit (old) pname;
++      inherit version;
++      sha256 = "119halljynqsgswlhlh750qv56js1p7j52sc0nbwxh8450zmbd7a";
++    };
++    propagatedBuildInputs = [ six ];
++    doCheck = false;
++  });
++  python-socketio' = python-socketio.overridePythonAttrs (old: rec {
++    version = "4.6.1";
++    src = fetchPypi {
++      inherit (old) pname;
++      inherit version;
++      sha256 = "047syhrrxh327p0fnab0d1zy25zijnj3gs1qg3kjpsy1jaj5l7yd";
++    };
++    propagatedBuildInputs = [ bidict python-engineio' ];
++    doCheck = false;
++  });
++  flask-socketio' = flask-socketio.overridePythonAttrs (old: rec {
++    version = "4.3.2";
++    src = fetchPypi {
++      inherit (old) pname;
++      inherit version;
++      sha256 = "0s2xs9kv9cbwy8bcxszhdwlcb9ldv0fj33lwilf5vypj0wsin01p";
++    };
++    propagatedBuildInputs = [ flask python-socketio' ];
++    doCheck = false;
++  });
++in
+ buildPythonApplication rec {
+   pname = "gdbgui";
+-  version = "0.13.2.1";
++  version = "0.14.0.2";
  
-   src = fetchFromGitHub {
--    #inherit pname version;
--    #inherit pname version;
-     owner = "cs01";
-     repo = "pygdbmi";
-     rev = version;
--    sha256 = "01isx7912dbalmc3xsafk1a1n6bzzfrjn2363djcq0v57rqii53d";
-+    sha256 = "0a6b3zyxwdcb671c6lrwxm8fhvsbjh0m8hf1r18m9dha86laimjr";
+   buildInputs = [ gdb ];
+   propagatedBuildInputs = [
+     flask
+-    flask-socketio
++    flask-socketio'
+     flask-compress
+     pygdbmi
+     pygments
+@@ -30,13 +68,14 @@ buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0zn5wi47m8pn4amx574ryyhqvhynipxzyxbx0878ap6g36vh6l1h";
++    sha256 = "1v6wwsncgnhlg5c7gsmzcp52hfblfnz5kf5pk4d0zybflsxak02d";
    };
  
-   checkInputs = [ gdb ];
+   postPatch = ''
+     echo ${version} > gdbgui/VERSION.txt
+     # remove upper version bound
+     sed -ie 's!, <.*"!"!' setup.py
++    sed -i 's/greenlet==/greenlet>=/' setup.py
+   '';
+ 
+   postInstall = ''
+@@ -52,6 +91,6 @@ buildPythonApplication rec {
+     homepage = "https://www.gdbgui.com/";
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ yrashk ];
++    maintainers = with maintainers; [ yrashk dump_stack ];
+   };
+ }
