@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-review.x86_64-darwin fails to build, blocking unstable
-Date: Mon, 25 Jan 2021 09:59:57 +0000
-Message-ID: <110750.c766698834@nixpkgs.nixlore.dev>
-In-Reply-To: <110750@nixpkgs.nixlore.dev>
-References: <110750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openjpeg_1: drop
+Date: Mon, 25 Jan 2021 10:00:15 +0000
+Message-ID: <110706.rc563595391@nixpkgs.nixlore.dev>
+In-Reply-To: <110706.rc563565750@nixpkgs.nixlore.dev>
+References: <110706@nixpkgs.nixlore.dev> <110706.rc563565750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110750#issuecomment-766698834
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110706#discussion_r563595391
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should even make nixUnstable its own channel blocker.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -402,6 +402,7 @@ mapAliases ({
+>    opencl-icd = ocl-icd; # added 2017-01-20
+>    openexr_ctl = ctl; # added 2018-04-25
+>    openjpeg_1 = throw "openjpeg_1 has been removed, use openjpeg_2 instead"; # added 2021-01-24
+> +  openjpeg_2 = openjpeg; # added 2021-01-25
+>    openjpeg_2_1 = openjpeg_2; # added 2018-10-25
+
+I was referring to `openjpeg_2_1`.
