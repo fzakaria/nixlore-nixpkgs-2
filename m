@@ -1,39 +1,39 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] fluent-bit: 1.6.6 -> 1.6.7
-Date: Mon, 25 Jan 2021 15:03:48 +0000
-Message-ID: <110781.patch.da7ed2d110a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] fluent-bit: 1.6.7 -> 1.6.8
+Date: Mon, 25 Jan 2021 15:03:49 +0000
+Message-ID: <110781.patch.ffae2ba00ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <110781@nixpkgs.nixlore.dev>
 References: <110781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110781/commits/da7ed2d110a5a9b2b745e6a8bd01e3448ed36dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110781/commits/ffae2ba00ae5450a831b5edbb850342d7c9b1681
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 38ba3954db0ec5043b92d94db45f6e868ef6f044)
+(cherry picked from commit 2f109e7a60707ad6f822b97fdb93f69a27de701a)
 ---
  pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-index 2f736a63d977..ec1a0072a559 100644
+index ec1a0072a559..60860c197e88 100644
 --- a/pkgs/tools/misc/fluent-bit/default.nix
 +++ b/pkgs/tools/misc/fluent-bit/default.nix
 @@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
    pname = "fluent-bit";
--  version = "1.6.6";
-+  version = "1.6.7";
+-  version = "1.6.7";
++  version = "1.6.8";
  
    src = fetchFromGitHub {
      owner = "fluent";
      repo = "fluent-bit";
      rev = "v${version}";
--    sha256 = "0hkl0wb1xsq7z7gbmblq4fj42llw58lxgvm41z7bliq8a2qg3hv9";
-+    sha256 = "1rybz69yhjm1g8m6wmn6v143a65y69w2fvs62yr8n1r92cadzbia";
+-    sha256 = "1rybz69yhjm1g8m6wmn6v143a65y69w2fvs62yr8n1r92cadzbia";
++    sha256 = "1k8ghz8xwy7v4y4r4xc690ig7qmn0mkvynplwn66j44fgdpg0v1s";
    };
  
    nativeBuildInputs = [ cmake flex bison ];
