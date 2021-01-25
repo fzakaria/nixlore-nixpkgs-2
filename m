@@ -1,22 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level, lib: Remove platform attribute of platforms
-Date: Mon, 25 Jan 2021 18:08:53 +0000
-Message-ID: <110544.rc563935458@nixpkgs.nixlore.dev>
-In-Reply-To: <110544.rc563828722@nixpkgs.nixlore.dev>
-References: <110544@nixpkgs.nixlore.dev> <110544.rc563828722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
+Date: Mon, 25 Jan 2021 19:25:28 +0000
+Message-ID: <110365.c767055144@nixpkgs.nixlore.dev>
+In-Reply-To: <110365@nixpkgs.nixlore.dev>
+References: <110365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110544#discussion_r563935458
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#issuecomment-767055144
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-> @@ -103,6 +103,6 @@ in
->  
->      system.build.installBootLoader = builder;
->      system.boot.loader.id = "raspberrypi";
-> -    system.boot.loader.kernelFile = platform.kernelTarget;
+Here's my attempt at this which I think is more reliable, because it modifies VapourSynth's shared library:
 
-See https://github.com/NixOS/nixpkgs/pull/110803
+https://github.com/tadeokondrak/nixpkgs/commit/1f00195d337fc330469f8b54c5f3c64b5480b689
+
+I also changed VSEdit to allow adding plugins without rebuilding:
+
+https://github.com/tadeokondrak/nixpkgs/commit/d35511d82ab07cf1d5f22a62b76061c9cfc2e6f1
