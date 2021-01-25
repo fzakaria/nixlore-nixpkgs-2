@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: fix dylib on darwin
-Date: Mon, 25 Jan 2021 10:07:02 +0000
-Message-ID: <110740.c766703359@nixpkgs.nixlore.dev>
-In-Reply-To: <110740@nixpkgs.nixlore.dev>
-References: <110740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] samba: 4.12.6 -> 4.12.11
+Date: Mon, 25 Jan 2021 10:10:40 +0000
+Message-ID: <110638.c766705528@nixpkgs.nixlore.dev>
+In-Reply-To: <110638@nixpkgs.nixlore.dev>
+References: <110638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110740#issuecomment-766703359
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110638#issuecomment-766705528
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the first time I tried this nixUnstable was still failing, but I tried to build again and it passed. I'm not sure if a test is flaky, or if it depends on sandbox behavior, or something else.
+Did not test but the code looks good. Samba has proven great backwards compatiblity (I switched from 4.12 to 4.13 without any manual steps) so I guess this won't break anything
