@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.brottsplatskartan: init at 1.0.5
-Date: Mon, 25 Jan 2021 22:23:25 +0000
-Message-ID: <110816.merged.1611613405@nixpkgs.nixlore.dev>
-In-Reply-To: <110816@nixpkgs.nixlore.dev>
-References: <110816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyedimax: init at 0.2.1
+Date: Mon, 25 Jan 2021 22:28:13 +0000
+Message-ID: <110820.c767155050@nixpkgs.nixlore.dev>
+In-Reply-To: <110820@nixpkgs.nixlore.dev>
+References: <110820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110820#issuecomment-767155050
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 080e13d54b3852ea7f450ab91d8ec1a6062e3551.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110820` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pyedimax
+- python38Packages.pyedimax
+- python39Packages.pyedimax
