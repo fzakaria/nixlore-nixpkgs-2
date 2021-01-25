@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: libgcrypt-1.5.6: 1 advisory [4.9]
-Date: Mon, 25 Jan 2021 23:01:43 +0000
-Message-ID: <106203.c767168440@nixpkgs.nixlore.dev>
-In-Reply-To: <106203@nixpkgs.nixlore.dev>
-References: <106203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre 4.23.0 -> 5.10.1
+Date: Mon, 25 Jan 2021 23:53:19 +0000
+Message-ID: <106550.c767187802@nixpkgs.nixlore.dev>
+In-Reply-To: <106550@nixpkgs.nixlore.dev>
+References: <106550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106203#issuecomment-767168440
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106550#issuecomment-767187802
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on my understanding we're only using `libgcrypt`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/spotify/default.nix#L3 though I could be mistaken.
+I think it would be a good idea if someone who has experience with calibre could look at this and confirm that everything is looking good.
