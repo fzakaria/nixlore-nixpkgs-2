@@ -1,21 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fold -> foldr
-Date: Mon, 25 Jan 2021 13:51:45 +0000
-Message-ID: <110742.r575413913@nixpkgs.nixlore.dev>
-In-Reply-To: <110742@nixpkgs.nixlore.dev>
-References: <110742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: Add a "USE flag" for Wayland support
+Date: Mon, 25 Jan 2021 13:52:06 +0000
+Message-ID: <110693.merged.1611582726@nixpkgs.nixlore.dev>
+In-Reply-To: <110693@nixpkgs.nixlore.dev>
+References: <110693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110742#pullrequestreview-575413913
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110693
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Next up, somebody should go through uses of `foldr` to check whether we can gain memory or speed savings by using `foldl'` instead.
-
-Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
+Merged into staging as 428e0fdc540fb01cb02720009e40f83308877f34.
