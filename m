@@ -1,32 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] groovy: 3.0.3 -> 3.0.7
-Date: Mon, 25 Jan 2021 11:54:29 +0000
-Message-ID: <110758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] groovy: 3.0.3 -> 3.0.6
+Date: Mon, 25 Jan 2021 11:54:30 +0000
+Message-ID: <110758.patch.359d7bc35ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <110758@nixpkgs.nixlore.dev>
+References: <110758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110758/commits/359d7bc35ec2cf0a54c2ca294fe7c36befb4a145
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/109180
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4365578bdf945936e9c8eefc46614ccadf0e32b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110758
-base-commit: 03207b82a4fc3d50dd06cc210a83b8a1c858c5fc
+ pkgs/development/interpreters/groovy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
+index 97e997bdd693..d075eb4e3f1c 100644
+--- a/pkgs/development/interpreters/groovy/default.nix
++++ b/pkgs/development/interpreters/groovy/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "groovy";
+-  version = "3.0.3";
++  version = "3.0.6";
+ 
+   src = fetchurl {
+     url = "http://dl.bintray.com/groovy/maven/apache-groovy-binary-${version}.zip";
+-    sha256 = "0xdm70b61pdj8z3g08az16y9b6cpz5hv7iwvwfyfyxrjdi47h419";
++    sha256 = "1wimpcg4nyxykbkh407d7h0b828vmrf7sv412mgmif57p3aw433f";
+   };
+ 
+   buildInputs = [ unzip makeWrapper ];
