@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meta issue for zoom-us
-Date: Mon, 25 Jan 2021 13:42:34 +0000
-Message-ID: <107495.c766824554@nixpkgs.nixlore.dev>
-In-Reply-To: <107495@nixpkgs.nixlore.dev>
-References: <107495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] beam-packages: move wxSupport arg up to package set, add beam_nox
+Date: Mon, 25 Jan 2021 17:20:19 +0000
+Message-ID: <107394.c766974592@nixpkgs.nixlore.dev>
+In-Reply-To: <107394@nixpkgs.nixlore.dev>
+References: <107394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107495#issuecomment-766824554
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107394#issuecomment-766974592
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Using a `--pure` `nix-shell` [and unsetting `SSL_CERT_FILE` and `NIX_SSL_CERT_FILE` before running `zoom-us`] did indeed make it show correctly
+> My personal opinion is that it should be removed from the "bootstrapping" arguments
 
-Ok now you can check the output of `env` and and unset/change variables until it no longer breaks.
+I agree.
