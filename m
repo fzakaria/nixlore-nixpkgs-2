@@ -1,23 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: Add installCheckPhase
-Date: Mon, 25 Jan 2021 16:16:35 +0000
-Message-ID: <110517.c766930196@nixpkgs.nixlore.dev>
-In-Reply-To: <110517@nixpkgs.nixlore.dev>
-References: <110517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbazaar-client: 2.4.9 -> 2.4.10
+Date: Mon, 25 Jan 2021 16:23:11 +0000
+Message-ID: <110521.r575568074@nixpkgs.nixlore.dev>
+In-Reply-To: <110521@nixpkgs.nixlore.dev>
+References: <110521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110517#issuecomment-766930196
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110521#pullrequestreview-575568074
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 110517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I ran `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 110521"`. The package builds fine. I tried the executable and it launches fine. However I did not test past the server configuration.
 
-2 packages built:
+Would be nice in the future to base on the .tar.gz package instead of the .deb. But anyways that is a nice to have.
 
-- ammonite (ammonite_2_13)
-- ammonite_2_12
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
