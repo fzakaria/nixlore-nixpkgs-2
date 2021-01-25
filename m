@@ -1,15 +1,22 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dysnomia nixos/disnix: Drop modules
-Date: Mon, 25 Jan 2021 15:59:29 +0000
-Message-ID: <110779.closed.1611590369@nixpkgs.nixlore.dev>
-In-Reply-To: <110779@nixpkgs.nixlore.dev>
-References: <110779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moreutils: 0.63 -> 0.65
+Date: Mon, 25 Jan 2021 16:00:43 +0000
+Message-ID: <110757.c766919000@nixpkgs.nixlore.dev>
+In-Reply-To: <110757@nixpkgs.nixlore.dev>
+References: <110757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110779
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110757#issuecomment-766919000
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110757` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- moreutils
