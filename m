@@ -1,57 +1,46 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavpack: 5.3.0 -> 5.4.0
-Date: Mon, 25 Jan 2021 11:24:26 +0000
-Message-ID: <110754.patch.5c481af056b1@nixpkgs.nixlore.dev>
-In-Reply-To: <110754@nixpkgs.nixlore.dev>
-References: <110754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vim: add lspsaga-nvim, zephyr-nvim, oceanic-material
+Date: Mon, 25 Jan 2021 11:25:33 +0000
+Message-ID: <110747.c766749107@nixpkgs.nixlore.dev>
+In-Reply-To: <110747@nixpkgs.nixlore.dev>
+References: <110747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110754/commits/5c481af056b11ce45929c23d223ff5b645061cbd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110747#issuecomment-766749107
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dbry/WavPack/releases/tag/5.4.0
-(cherry picked from commit 09e2b9aa82207ec2814be8c44d37bcb94a3408b8)
----
- pkgs/development/libraries/wavpack/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
-index 78794430860c..e723fa48f230 100644
---- a/pkgs/development/libraries/wavpack/default.nix
-+++ b/pkgs/development/libraries/wavpack/default.nix
-@@ -1,21 +1,25 @@
--{ stdenv, fetchurl, libiconv }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, libiconv }:
- 
- stdenv.mkDerivation rec {
-   pname = "wavpack";
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   enableParallelBuilding = true;
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = stdenv.lib.optional stdenv.isDarwin libiconv;
- 
--  src = fetchurl {
--    url = "http://www.wavpack.com/${pname}-${version}.tar.bz2";
--    sha256 = "00baiag7rlkzc6545dqdp4p5sr7xc3n97n7qdkgx58c544x0pw5n";
-+  src = fetchFromGitHub {
-+    owner = "dbry";
-+    repo = "WavPack";
-+    rev = version;
-+    sha256 = "1b6szk2vmnqnv5w7h8yc1iazjlidlraq1lwjbmc3fi0snbn6qj44";
-   };
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Hybrid audio compression format";
--    homepage    = "http://www.wavpack.com/";
-+    homepage    = "https://www.wavpack.com/";
-+    changelog   = "https://github.com/dbry/WavPack/releases/tag/${version}";
-     license     = licenses.bsd3;
-     platforms   = platforms.unix;
-     maintainers = with maintainers; [ codyopel ];
+Result of `nixpkgs-review pr 110747` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+25 packages built:
+
+- spacevim
+- vimPlugins.ale
+- vimPlugins.caw-vim
+- vimPlugins.chadtree
+- vimPlugins.coc-explorer
+- vimPlugins.coc-nvim
+- vimPlugins.denite-git
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.nvim-lspconfig
+- vimPlugins.oceanic-material
+- vimPlugins.oceanic-next
+- vimPlugins.plenary-nvim
+- vimPlugins.sql-nvim
+- vimPlugins.tagbar
+- vimPlugins.telescope-nvim
+- vimPlugins.vim-dadbod
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-lsc
+- vimPlugins.vim-repeat
+- vimPlugins.vim-vinegar
+- vimPlugins.vimtex
+- vimPlugins.zephyr-nvim
