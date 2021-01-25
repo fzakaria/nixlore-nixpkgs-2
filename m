@@ -1,38 +1,42 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk: 11.0.9+11 -> 11.0.10+9
-Date: Mon, 25 Jan 2021 21:15:38 +0000
-Message-ID: <110821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk: 11.0.9+11 -> 11.0.10+9
+Date: Mon, 25 Jan 2021 21:15:39 +0000
+Message-ID: <110821.patch.8d1391434612@nixpkgs.nixlore.dev>
+In-Reply-To: <110821@nixpkgs.nixlore.dev>
+References: <110821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110821/commits/8d1391434612094da07cfd2b91fb2c9c84eeaf3d
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Applied latest patch version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-```
- asbachb@nixo-t14s  ~/dev/src/nix/nixpkgs/result/bin  ./java -version                                                                                          
-openjdk version "11.0.10" 2021-01-19
-OpenJDK Runtime Environment (build 11.0.10+0-adhoc..source)
-OpenJDK 64-Bit Server VM (build 11.0.10+0-adhoc..source, mixed mode)
-```
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110821
-base-commit: cc76e9d74a926bdb34a76557c99477870facb582
+ pkgs/development/compilers/openjdk/11.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+index 18440a718d19..a24dca373f1e 100644
+--- a/pkgs/development/compilers/openjdk/11.nix
++++ b/pkgs/development/compilers/openjdk/11.nix
+@@ -11,8 +11,8 @@
+ let
+   major = "11";
+   minor = "0";
+-  update = "9";
+-  build = "11";
++  update = "10";
++  build = "9";
+ 
+   openjdk = stdenv.mkDerivation rec {
+     pname = "openjdk" + lib.optionalString headless "-headless";
+@@ -22,7 +22,7 @@ let
+       owner = "openjdk";
+       repo = "jdk${major}u";
+       rev = "jdk-${version}";
+-      sha256 = "11j2rqz9nag5y562g99py4p72f2kv4wwwyrnaspmrzax00wynyx7";
++      sha256 = "06pm3hpz4ggiqwvkgzxr39y9kga7vk4flakfznz5979bvgb926vw";
+     };
+ 
+     nativeBuildInputs = [ pkg-config autoconf ];
