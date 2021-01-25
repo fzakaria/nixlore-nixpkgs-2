@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase,keybase-gui,kbfs: 5.5.2 -> 5.6.1
-Date: Mon, 25 Jan 2021 22:20:45 +0000
-Message-ID: <110811.merged.1611613245@nixpkgs.nixlore.dev>
-In-Reply-To: <110811@nixpkgs.nixlore.dev>
-References: <110811@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-review.x86_64-darwin fails to build, blocking unstable
+Date: Mon, 25 Jan 2021 22:20:54 +0000
+Message-ID: <110750.c767151680@nixpkgs.nixlore.dev>
+In-Reply-To: <110750@nixpkgs.nixlore.dev>
+References: <110750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110750#issuecomment-767151680
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a0f5fb2e742ceb4f25aaeff14dfe8a442782a4a.
+unstable has advanced
