@@ -1,16 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] pythonPackages.pyyaml: 5.3.1 -> 5.4.1
-Date: Mon, 25 Jan 2021 11:16:29 +0000
-Message-ID: <110525.c766744049@nixpkgs.nixlore.dev>
-In-Reply-To: <110525@nixpkgs.nixlore.dev>
-References: <110525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
+Date: Mon, 25 Jan 2021 11:40:26 +0000
+Message-ID: <110405.rc563659009@nixpkgs.nixlore.dev>
+In-Reply-To: <110405.patch.1b6050092997@nixpkgs.nixlore.dev>
+References: <110405@nixpkgs.nixlore.dev> <110405.patch.1b6050092997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525#issuecomment-766744049
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405#discussion_r563659009
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I successfully ran the awscli test on my machine and built some other random packages.
-However, I noticed that ddt fails: https://github.com/datadriventests/ddt/issues/95.
+> diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+> @@ -1,47 +1,100 @@
+> [...]
+> +  meta = with lib; {
+>      homepage = "https://sourceware.org/elfutils/";
+>      description = "A set of utilities to handle ELF objects";
+> -    platforms = lib.platforms.linux;
+> -    license = lib.licenses.gpl3;
+> -    maintainers = [ lib.maintainers.eelco ];
+> +    platforms = platforms.linux;
+> +    license = licenses.gpl3;
+
+gpl3Plus or gpl3Only?
