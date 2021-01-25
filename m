@@ -1,17 +1,32 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "patrykf03" <patrykf03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/teams: add beam team
-Date: Mon, 25 Jan 2021 15:47:09 +0000
-Message-ID: <110623.c766909211@nixpkgs.nixlore.dev>
-In-Reply-To: <110623@nixpkgs.nixlore.dev>
-References: <110623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.rtl8192eu: 4.4.1.20200620 -> unstable-2021-01-11
+Date: Mon, 25 Jan 2021 15:48:30 +0000
+Message-ID: <110786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623#issuecomment-766909211
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110786
+X-GitHub-Login: patrykf03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My intention was for this Draft PR to start these discussions regarding desired team members. Part of the reason it's marked as a draft is to ensure we don't make any changes without consent and buy-in from all involved. I figured it was better to have something tangible to discuss.
+###### Motivation for this change
+fixed the build on recent kernels
 
-To be clear for those that have requested to be removed, as this PR exists currently, that would also remove you as maintainers of the specific BEAM packages. Is that the desired effect?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110786
+base-commit: b2f3bd4d79398246a5ce1ea7dfc906d092d1def4
