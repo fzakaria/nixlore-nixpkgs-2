@@ -1,22 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halide: Enable on platforms.all
-Date: Mon, 25 Jan 2021 12:25:24 +0000
-Message-ID: <110106.c766780876@nixpkgs.nixlore.dev>
-In-Reply-To: <110106@nixpkgs.nixlore.dev>
-References: <110106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rstcheck: init at 3.3.1
+Date: Mon, 25 Jan 2021 12:33:07 +0000
+Message-ID: <110553.rc563688743@nixpkgs.nixlore.dev>
+In-Reply-To: <110553.patch.627314541dee@nixpkgs.nixlore.dev>
+References: <110553@nixpkgs.nixlore.dev> <110553.patch.627314541dee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110106#issuecomment-766780876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110553#discussion_r563688743
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6794,6 +6794,8 @@ in {
+>    else
+>      callPackage ../development/python-modules/rsa/4_0.nix { };
+>  
+> +  rstcheck = callPackage ../development/python-modules/rstcheck { inherit (pkgs) docutils; };
 
-Result of `nixpkgs-review pr 110106` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- halide
+```suggestion
+  rstcheck = callPackage ../development/python-modules/rstcheck {
+    inherit (pkgs) docutils;
+  };
+```
