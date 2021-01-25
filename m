@@ -1,23 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Don't `createHome` for the `hydra` user
-Date: Sun, 24 Jan 2021 23:56:53 +0000
-Message-ID: <110722.rc563405506@nixpkgs.nixlore.dev>
-In-Reply-To: <110722.rc563402023@nixpkgs.nixlore.dev>
-References: <110722@nixpkgs.nixlore.dev> <110722.rc563402023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] libtiff: fix build on darwin
+Date: Mon, 25 Jan 2021 00:04:23 +0000
+Message-ID: <110729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110722#discussion_r563405506
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110729
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-> @@ -231,7 +231,6 @@ in
->      users.users.hydra =
->        { description = "Hydra";
->          group = "hydra";
-> -        createHome = true;
->          home = baseDir;
+Now that libtiff is using cmake, we need to let cmake
+set the build rpath for the tests to pass on darwin.
+The rpaths are rewritten at installation so
+the output libraries should be unaffected.
 
-Better yet, we should add to the NixOS manual to never use `createHome` to provision directories. It is almost **always** a bad idea.
+(This won't be needed anymore if we eventually merge https://github.com/NixOS/nixpkgs/pull/108496)
+
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/92708 (cc @L-as)
+https://github.com/NixOS/nixpkgs/pull/110569 (cc @FRidh)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110729
+base-commit: cc8fd11ffb7fe5cd7f1cfa75ea987429f1b2e77d
