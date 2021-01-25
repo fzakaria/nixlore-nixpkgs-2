@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: 0.10.0 -> 1.0.3
-Date: Mon, 25 Jan 2021 14:05:11 +0000
-Message-ID: <108004.c766838912@nixpkgs.nixlore.dev>
-In-Reply-To: <108004@nixpkgs.nixlore.dev>
-References: <108004@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox: Unable to compile VirtualBox kernel modules with kernel 5.10
+Date: Mon, 25 Jan 2021 15:36:06 +0000
+Message-ID: <107648.closed.1611588966@nixpkgs.nixlore.dev>
+In-Reply-To: <107648@nixpkgs.nixlore.dev>
+References: <107648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108004#issuecomment-766838912
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107648
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> “Add libxkbregistry as configure-time optional library.” Is this included in the package? Can it be built separately?
-
-I've had some time to look into this and opened #110773 with a brief reasoning for my approach. Feel free to add your thoughts/opinions or other feedback.
+Closed.
