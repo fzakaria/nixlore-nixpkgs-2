@@ -1,32 +1,37 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "milahu" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cnijfilter2: update to 5.90
-Date: Mon, 25 Jan 2021 10:28:04 +0000
-Message-ID: <110751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cnijfilter2: update to 5.90
+Date: Mon, 25 Jan 2021 10:28:05 +0000
+Message-ID: <110751.patch.515e1af38d2d@nixpkgs.nixlore.dev>
+In-Reply-To: <110751@nixpkgs.nixlore.dev>
+References: <110751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110751/commits/515e1af38d2da7cf614fdb5f221297db22169bbf
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-version update. some printer drivers are missing in the old version, for example canon pixma g5000 series
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110751
-base-commit: bacfa2d9200e08bf8f4b77607e9d90222638cff3
+ pkgs/misc/cups/drivers/cnijfilter2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/cups/drivers/cnijfilter2/default.nix b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
+index ce11f4a0551b..b6d145f2b0f4 100644
+--- a/pkgs/misc/cups/drivers/cnijfilter2/default.nix
++++ b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
+@@ -4,11 +4,11 @@
+ stdenv.mkDerivation {
+   pname = "cnijfilter2";
+ 
+-  version = "5.70";
++  version = "5.90";
+ 
+   src = fetchzip {
+-    url = "http://gdlp01.c-wss.com/gds/0/0100009930/01/cnijfilter2-source-5.70-1.tar.gz";
+-    sha256 = "045zjsmaidn1m44ki6m1018gjzbj77gm234n5i2lshxpbzpyh0is";
++    url = "http://gdlp01.c-wss.com/gds/4/0100010484/01/cnijfilter2-source-5.90-1.tar.gz";
++    sha256 = "c23cdef3ed28763ea3025422cbf1926e6ddec7c8c845ec52ce65b21e653f72fa";
+   };
+ 
+   buildInputs = [
