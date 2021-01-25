@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "webkitgtk: enable WPE_RENDERER"
-Date: Mon, 25 Jan 2021 23:27:19 +0000
-Message-ID: <110738.merged.1611617239@nixpkgs.nixlore.dev>
-In-Reply-To: <110738@nixpkgs.nixlore.dev>
-References: <110738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spglib: init at 1.16.0
+Date: Mon, 25 Jan 2021 23:37:14 +0000
+Message-ID: <110753.c767182049@nixpkgs.nixlore.dev>
+In-Reply-To: <110753@nixpkgs.nixlore.dev>
+References: <110753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110753#issuecomment-767182049
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04095230e0b8da91116d97bc6f26f94f667ead4d.
+> Do have a suggestion or do you know of a similar case?
+
+The change would probably need to happen on the python side because it would be easier. There we could do something like in the python top level file:
+
+```
+spglib = callPackages ../.. {
+  inherit (pkgs.spglib) src;
+};
+```
+
+But I am not sure if this would be a good idea.
