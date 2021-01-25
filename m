@@ -1,23 +1,26 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendht: 2.1.6 -> 2.1.10
-Date: Mon, 25 Jan 2021 21:08:56 +0000
-Message-ID: <110205.c767114065@nixpkgs.nixlore.dev>
-In-Reply-To: <110205@nixpkgs.nixlore.dev>
-References: <110205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.avion: init at 0.10
+Date: Mon, 25 Jan 2021 21:16:16 +0000
+Message-ID: <110399.rc564048456@nixpkgs.nixlore.dev>
+In-Reply-To: <110399.rc562280540@nixpkgs.nixlore.dev>
+References: <110399@nixpkgs.nixlore.dev> <110399.rc562280540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110205#issuecomment-767114065
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110399#discussion_r564048456
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/bluepy-devices/default.nix b/pkgs/development/python-modules/bluepy-devices/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+> +, bluepy
+> +, buildPythonPackage
+> +, fetchPypi
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "bluepy-devices";
 
-  1 package marked as broken and skipped:
-
-- ring-daemon
-
-  1 package built:
-
-- opendht
+Thanks, changed to `bluepy_devices`.
