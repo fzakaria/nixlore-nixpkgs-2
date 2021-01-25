@@ -1,15 +1,23 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nodePackages: regenerate with node2nix 1.9.0"
-Date: Mon, 25 Jan 2021 10:49:22 +0000
-Message-ID: <110752.c766728514@nixpkgs.nixlore.dev>
-In-Reply-To: <110752@nixpkgs.nixlore.dev>
-References: <110752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: replace python and qt514 with python3 and qt5
+Date: Mon, 25 Jan 2021 10:52:08 +0000
+Message-ID: <110746.rc563630309@nixpkgs.nixlore.dev>
+In-Reply-To: <110746.patch.dc8bebb906a9@nixpkgs.nixlore.dev>
+References: <110746@nixpkgs.nixlore.dev> <110746.patch.dc8bebb906a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110752#issuecomment-766728514
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110746#discussion_r563630309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe @raboof can also cherry pick some of my changes (e.g. the `spacegun` fix)
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -25,7 +25,7 @@ let
+>      patches = (source.patches or [])
+>        ++ [ ./fix-rnnoise-argument.patch ];
+>  
+> -    nativeBuildInputs = [ pkg-config python qt5.qmake ]
+> +    nativeBuildInputs = [ pkg-config python3 qt5.qmake ]
+
+Shouldn't this use libsForQt5 instead of passing qmake in?
