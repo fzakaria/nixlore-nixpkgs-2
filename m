@@ -1,31 +1,46 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_stagit:_0.9.1_=E2=86=92_0.9.4?=
-Date: Mon, 25 Jan 2021 12:06:31 +0000
-Message-ID: <110760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_stagit:_0.9.1_=E2=86=92_0.9.4?=
+Date: Mon, 25 Jan 2021 12:06:32 +0000
+Message-ID: <110760.patch.3b8f71d9a222@nixpkgs.nixlore.dev>
+In-Reply-To: <110760@nixpkgs.nixlore.dev>
+References: <110760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110760/commits/3b8f71d9a222cefff7b85251ea60877d59f41fe3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://git.codemadness.org/stagit/log.html)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110760
-base-commit: 7a59fcdf4e8b9012730bef8cdc2e0ab434a74015
+ pkgs/development/tools/stagit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/stagit/default.nix b/pkgs/development/tools/stagit/default.nix
+index 1cabcfe044f3..f74698bb11ea 100644
+--- a/pkgs/development/tools/stagit/default.nix
++++ b/pkgs/development/tools/stagit/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stagit";
+-  version = "0.9.1";
++  version = "0.9.4";
+ 
+   src = fetchgit {
+     url = "git://git.codemadness.org/stagit";
+     rev = version;
+-    sha256 = "0gh28spkry9wbmdj0hmvz3680fvbyzab9cifhj1p76f4fz27rnv9";
++    sha256 = "1n0f2pf4gmqnkx4kfn2c79zx2vk4xkg03h7wvdigijkkbhs7a3pm";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "git static site generator";
+-    homepage = "https://git.codemadness.org/stagit/";
++    homepage = "https://git.codemadness.org/stagit/file/README.html";
+     license = licenses.mit;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ jb55 ];
