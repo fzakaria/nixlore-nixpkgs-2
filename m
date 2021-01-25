@@ -1,15 +1,15 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support: stdenv.lib -> lib
-Date: Mon, 25 Jan 2021 03:07:55 +0000
-Message-ID: <110655.merged.1611544075@nixpkgs.nixlore.dev>
-In-Reply-To: <110655@nixpkgs.nixlore.dev>
-References: <110655@nixpkgs.nixlore.dev>
+Subject: Re: Assertion failed: (request.expectedETag == res.etag)
+Date: Mon, 25 Jan 2021 03:08:37 +0000
+Message-ID: <110734.c766510593@nixpkgs.nixlore.dev>
+In-Reply-To: <110734@nixpkgs.nixlore.dev>
+References: <110734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110734#issuecomment-766510593
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa8868c7cca8d30706a68a876d048968c83e1cf1.
+Duplicate of https://github.com/NixOS/nix/issues/4469. There's also a workaround or two in that thread.
