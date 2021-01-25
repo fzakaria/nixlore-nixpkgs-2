@@ -1,39 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
-Date: Mon, 25 Jan 2021 20:32:30 +0000
-Message-ID: <110787.rc564023803@nixpkgs.nixlore.dev>
-In-Reply-To: <110787.patch.123045a57056@nixpkgs.nixlore.dev>
-References: <110787@nixpkgs.nixlore.dev> <110787.patch.123045a57056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilt: 0.18.1 -> 0.18.5
+Date: Mon, 25 Jan 2021 20:33:08 +0000
+Message-ID: <110817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787#discussion_r564023803
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110817
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -494,4 +494,26 @@ rec {
-> [...]
-> +      in builtins.map f attrValues;
-> +    crossApply = attrName: attrValues: list:
-> +      builtins.concatMap (set: crossMap set attrName attrValues) list;
-> +    crossSet = set: let
-> +        names = builtins.attrNames set;
-> +        f = (list: name: crossApply name (set."${name}") list);
-> +      in builtins.foldl' f [{}] names;
-> +  in crossSet;
+###### Motivation for this change
+New version released:
+https://github.com/tilt-dev/tilt/releases/tag/v0.18.5
 
-I feel like the `let in` are a bit distracting, how about
-```nix
-{
-  cartesianProductOfSets = attrsOfLists:
-    lib.foldl' (listOfAttrs: attrName:
-      concatMap (attrs:
-        map (listValue: attrs // { ${attrName} = listValue; }) attrsOfLists.${attrName}
-      ) listOfAttrs
-    ) [{}] (attrNames attrsOfLists);
-}
-```
+###### Things done
 
-Instead
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110817
+base-commit: 41adb8acc18b8902d06901e2bc365c960097db0b
