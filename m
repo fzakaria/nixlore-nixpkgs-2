@@ -1,32 +1,37 @@
-From: "ilian" <ilian@users.noreply.github.com>
+From: "ilian" <ilian@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moreutils: 0.63 -> 0.65
-Date: Mon, 25 Jan 2021 11:49:02 +0000
-Message-ID: <110757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moreutils: 0.63 -> 0.65
+Date: Mon, 25 Jan 2021 11:49:03 +0000
+Message-ID: <110757.patch.1ddc7304121b@nixpkgs.nixlore.dev>
+In-Reply-To: <110757@nixpkgs.nixlore.dev>
+References: <110757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110757/commits/1ddc7304121b2ebdc052b55a73bcfec5c1d78a12
 X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update moreutils to version 0.65
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110757
-base-commit: cc75b0e3b55646c141efa10fcf8c81f55daf8a9a
+ pkgs/tools/misc/moreutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
+index 5d39cb00b95a..ad2d0127ab05 100644
+--- a/pkgs/tools/misc/moreutils/default.nix
++++ b/pkgs/tools/misc/moreutils/default.nix
+@@ -3,12 +3,12 @@
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "moreutils";
+-  version = "0.63";
++  version = "0.65";
+ 
+   src = fetchgit {
+     url = "git://git.joeyh.name/moreutils";
+     rev = "refs/tags/${version}";
+-    sha256 = "17sszmcdck4w01hgcq7vd25p2iw3yzvjwx1yf20jg85gzs1dplrd";
++    sha256 = "17r80xs756c5vv4ghh901c8abraqqfp7ncagv9ys4il3jngfqbrb";
+   };
+ 
+   preBuild = ''
