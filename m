@@ -1,25 +1,23 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "dguenther" <dguenther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 2.0.0 -> 3.0.0
-Date: Tue, 26 Jan 2021 21:45:47 +0000
-Message-ID: <110895.c767848016@nixpkgs.nixlore.dev>
-In-Reply-To: <110895@nixpkgs.nixlore.dev>
-References: <110895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
+Date: Tue, 26 Jan 2021 21:47:10 +0000
+Message-ID: <110652.rc564855776@nixpkgs.nixlore.dev>
+In-Reply-To: <110652.rc563254032@nixpkgs.nixlore.dev>
+References: <110652@nixpkgs.nixlore.dev> <110652.rc563254032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110895#issuecomment-767848016
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r564855776
+X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output of nixpkgs-review:
-```
-2 packages failed to build:
-python37Packages.intake python38Packages.intake
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -220,6 +230,6 @@ in stdenv.mkDerivation rec {
+>      homepage = "https://github.com/cdr/code-server";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ offline ];
+> -    platforms = ["x86_64-linux"];
+> +    platforms = [ "x86_64-linux" "x86_64-darwin" ];
 
-12 packages built:
-arrow-cpp python37Packages.datasets python37Packages.google-cloud-bigquery \
-python37Packages.ibis-framework python37Packages.pyarrow python37Packages.tokenizers \
-python37Packages.transformers python38Packages.datasets python38Packages.google-cloud-bigquery \
-python38Packages.pyarrow python38Packages.tokenizers python38Packages.transformers
-```
+👍  It looks like aarch64 hasn't been in `platforms` so far. I'll try adding it, but if the build fails, I may take out `aarch64` from the yarn package hashes, since I don't currently have a way to work on `aarch64` packages.
