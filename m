@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.rstcheck: init at 3.3.1
-Date: Tue, 26 Jan 2021 00:29:09 +0000
-Message-ID: <110553.c767200300@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jan 2021 00:30:46 +0000
+Message-ID: <110553.c767200847@nixpkgs.nixlore.dev>
 In-Reply-To: <110553@nixpkgs.nixlore.dev>
 References: <110553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110553#issuecomment-767200300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110553#issuecomment-767200847
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,12 +15,12 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 110553` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 110553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages failed to build and are new build failures:
 
-- python37Packages.rstcheck: log https://termbin.com/5fcn <https://termbin.com/5fcn>
-- python39Packages.rstcheck: log https://termbin.com/8ici <https://termbin.com/8ici>
+- python37Packages.rstcheck: log https://termbin.com/dohc <https://termbin.com/dohc>
+- python39Packages.rstcheck: log https://termbin.com/0yxl <https://termbin.com/0yxl>
 
 1 package built:
 
