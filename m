@@ -1,34 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Shrink the ZFS closure by making mail support optional
-Date: Tue, 26 Jan 2021 00:01:58 +0000
-Message-ID: <109345.rc564124726@nixpkgs.nixlore.dev>
-In-Reply-To: <109345.patch.1ed5b6a28530@nixpkgs.nixlore.dev>
-References: <109345@nixpkgs.nixlore.dev> <109345.patch.1ed5b6a28530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bee: init at 0.4.2
+Date: Tue, 26 Jan 2021 00:02:51 +0000
+Message-ID: <109393.rc564125012@nixpkgs.nixlore.dev>
+In-Reply-To: <109393.patch.3f144583c923@nixpkgs.nixlore.dev>
+References: <109393@nixpkgs.nixlore.dev> <109393.patch.3f144583c923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109345#discussion_r564124726
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r564125012
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -8,8 +8,8 @@
->  , libtirpc
->  , nfs-utils
->  , gawk, gnugrep, gnused, systemd
-> -, smartmontools, sysstat, sudo
-> -, pkg-config
-> +, smartmontools, enableMail ? false
-> +, sysstat, sudo, pkg-config
+> diff --git a/pkgs/applications/networking/bee/bee-clef.nix b/pkgs/applications/networking/bee/bee-clef.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  ];
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/bee-clef/
+> +    mkdir -p $out/lib/systemd/system/
+> +    cp packaging/bee-clef.service $out/lib/systemd/system/
 
-It is not clear for me which packages belong to enableMail.
-
-Edit:
-
-Maybe like this if we only need smartmontools.
-
-```suggestion
-, sysstat, sudo, pkg-config
-, enableMail ? false, smartmontools
-```
+Possibly I missed some conversation earlier, but I think it makes sense to patch `.service` files in the package so they aren't **completely** useless out of the box. `ExecStart=/usr/sbin/bee ...` -> `ExecStart=/nix/store/.../bin/bee ...` is less confusing and more useful overall. But I concede, we will be overriding the `ExecStart` anyways, so practically speaking it is a moot point.
