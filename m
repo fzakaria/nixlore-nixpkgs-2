@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libvirt: 6.8.0 -> 7.0.0
-Date: Tue, 26 Jan 2021 22:24:05 +0000
-Message-ID: <110874.c767866919@nixpkgs.nixlore.dev>
-In-Reply-To: <110874@nixpkgs.nixlore.dev>
-References: <110874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
+Date: Tue, 26 Jan 2021 22:24:56 +0000
+Message-ID: <110629.c767867339@nixpkgs.nixlore.dev>
+In-Reply-To: <110629@nixpkgs.nixlore.dev>
+References: <110629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110874#issuecomment-767866919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#issuecomment-767867339
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +15,10 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 110874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 110629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build and already failed to build on hydra master:
+3 packages built:
 
-- libvmi: log was empty
-
-30 packages built:
-
-- collectd
-- collectd-data
-- docker-machine-kvm
-- docker-machine-kvm2
-- gnome3.gnome-boxes
-- haskellPackages.libvirt-hs
-- libguestfs
-- libvirt
-- libvirt-glib
-- minikube
-- minishift
-- perl530Packages.SysVirt
-- perl532Packages.SysVirt
-- python37Packages.guestfs
-- python37Packages.libvirt
-- python38Packages.guestfs
-- python38Packages.libvirt
-- python39Packages.guestfs
-- python39Packages.libvirt
-- rubyPackages.ruby-libvirt (rubyPackages_2_6.ruby-libvirt)
-- rubyPackages_2_5.ruby-libvirt
-- rubyPackages_2_7.ruby-libvirt
-- terraform-full
-- terraform-providers.libvirt
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-viewer
-- virtlyst
+- python37Packages.ec2instanceconnectcli
+- python38Packages.ec2instanceconnectcli
+- python39Packages.ec2instanceconnectcli
