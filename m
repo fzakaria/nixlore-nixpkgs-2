@@ -1,27 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.gym: Remove stale substituteInPlace, pythonPackages.*: Disable tests, treewide: update permanent url redirects
-Date: Tue, 26 Jan 2021 08:47:37 +0000
-Message-ID: <110824.rc564338369@nixpkgs.nixlore.dev>
-In-Reply-To: <110824@nixpkgs.nixlore.dev>
-References: <110824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spglib: init at 1.16.0
+Date: Tue, 26 Jan 2021 08:50:05 +0000
+Message-ID: <110753.c767395884@nixpkgs.nixlore.dev>
+In-Reply-To: <110753@nixpkgs.nixlore.dev>
+References: <110753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110824#discussion_r564338369
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110753#issuecomment-767395884
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qreactor/default.nix b/pkgs/development/python-modules/qreactor/default.nix
-> @@ -24,14 +23,13 @@ buildPythonPackage rec {
-> [...]
-> -  ];
-> -
->    pythonImportsCheck = [
->      "qreactor"
->    ];
->  
-> +  # no tests executed
-> +  doCheck = false;
-
-Why remove this? While there are no explicit tests, it does test compiling the code works, right?
+I took a look at the python package: it uses `fetchpypi` to get the sources and simply switching the sources to the plain GithHub sources failed and would require more work. I would suggest to keep the plain C-version and python version separate for now.
