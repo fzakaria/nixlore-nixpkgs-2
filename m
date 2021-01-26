@@ -1,19 +1,19 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.10
-Date: Tue, 26 Jan 2021 19:17:38 +0000
-Message-ID: <110863.rc564768056@nixpkgs.nixlore.dev>
-In-Reply-To: <110863.rc564692127@nixpkgs.nixlore.dev>
-References: <110863@nixpkgs.nixlore.dev> <110863.rc564692127@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jan 2021 19:17:48 +0000
+Message-ID: <110863.rc564768189@nixpkgs.nixlore.dev>
+In-Reply-To: <110863.rc564691917@nixpkgs.nixlore.dev>
+References: <110863@nixpkgs.nixlore.dev> <110863.rc564691917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#discussion_r564768056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#discussion_r564768189
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mqtt/mosquitto/1.x.nix b/pkgs/servers/mqtt/mosquitto/1.x.nix
-> @@ -1,15 +1,26 @@
+> diff --git a/pkgs/servers/mqtt/mosquitto/2.x.nix b/pkgs/servers/mqtt/mosquitto/2.x.nix
+> @@ -0,0 +1,65 @@
 > [...]
 > +, libxslt
 > +, c-ares
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, systemd ? null
 > +, withSystemd ? stdenv.isLinux
 
-In 8c00b51
+In 9a46e5cfa70dc2aff946623ea2c770d60aa63a22
