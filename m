@@ -1,28 +1,36 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Tue, 26 Jan 2021 13:39:56 +0000
-Message-ID: <110822.rc564516284@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.patch.ddd8849c8273@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.patch.ddd8849c8273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.shodan: 1.24.0 -> 1.25.0
+Date: Tue, 26 Jan 2021 13:41:18 +0000
+Message-ID: <110853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r564516284
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +let cfg = config.services.step-ca;
-> +
-> +in {
-> +  options = {
-> +    services.step-ca = {
-> +      enable = lib.mkEnableOption "Step CA PKI Server.";
+###### Motivation for this change
+Update to latest upstream release
 
-Periods should be excluded when using `mkEnableOption`. `mkEnableOption` is a simple wrapper around `mkOption`, and it already includes a period in the `description`.
+Change log: https://github.com/achillean/shodan-python/blob/master/CHANGELOG.md#1250
 
-https://github.com/NixOS/nixpkgs/blob/13a6565c4c5fd34c4dcaf3fc06471a49e100b8ab/lib/options.nix#L92-L99
+`pythonImportsCheck` was added in the process.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110853
+base-commit: 13a6565c4c5fd34c4dcaf3fc06471a49e100b8ab
