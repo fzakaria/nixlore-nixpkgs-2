@@ -1,15 +1,15 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-devedition-bin app icons collide with firefox
-Date: Mon, 25 Jan 2021 08:59:58 +0000
-Message-ID: <93734.c766661718@nixpkgs.nixlore.dev>
-In-Reply-To: <93734@nixpkgs.nixlore.dev>
-References: <93734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
+Date: Tue, 26 Jan 2021 01:09:00 +0000
+Message-ID: <93659.c767214145@nixpkgs.nixlore.dev>
+In-Reply-To: <93659@nixpkgs.nixlore.dev>
+References: <93659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93734#issuecomment-766661718
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#issuecomment-767214145
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd still like a solve for this.
+Fixed permission of `/run/user/$uid` for non-`root` users.
