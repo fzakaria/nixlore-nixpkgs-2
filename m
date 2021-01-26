@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zz: 0.1 -> unstable-2021-01-26
-Date: Tue, 26 Jan 2021 15:00:02 +0000
-Message-ID: <110849.merged.1611673202@nixpkgs.nixlore.dev>
-In-Reply-To: <110849@nixpkgs.nixlore.dev>
-References: <110849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
+Date: Tue, 26 Jan 2021 15:00:29 +0000
+Message-ID: <110629.rc564578006@nixpkgs.nixlore.dev>
+In-Reply-To: <110629.rc564162245@nixpkgs.nixlore.dev>
+References: <110629@nixpkgs.nixlore.dev> <110629.rc564162245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#discussion_r564578006
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b749b2afa6f4ec5467c0e1cb3b86bb6a16056253.
+> diff --git a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  # has no tests
+> +  doCheck = false;
+> +  
+> +  pythonImportsCheck = [ "ec2instanceconnectcli" ];
+> +
+> +  meta = with lib; {
+> +    description = "Command Line Interface for AWS EC2 Instance Connect";
+> +    homepage = "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html";
+
+I think that would be better.
