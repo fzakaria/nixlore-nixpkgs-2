@@ -1,30 +1,31 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/deluge: add type
-Date: Tue, 26 Jan 2021 19:54:35 +0000
-Message-ID: <110882.patch.3f04d61e6efc@nixpkgs.nixlore.dev>
-In-Reply-To: <110882@nixpkgs.nixlore.dev>
-References: <110882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cntlm: add types
+Date: Tue, 26 Jan 2021 19:55:44 +0000
+Message-ID: <110875.rc564791671@nixpkgs.nixlore.dev>
+In-Reply-To: <110875.patch.de2ff917d079@nixpkgs.nixlore.dev>
+References: <110875@nixpkgs.nixlore.dev> <110875.patch.de2ff917d079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110882/commits/3f04d61e6efce7c899474d049873a0cdb1f2947f
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110875#discussion_r564791671
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/deluge.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/networking/cntlm.nix b/nixos/modules/services/networking/cntlm.nix
+> @@ -75,11 +78,13 @@ in
+> [...]
+>        default = [];
+> +      type = types.listOf types.str;
+>        example = [ "*.example.com" "example.com" ];
+>      };
+>  
+>      port = mkOption {
+>        default = [3128];
+> +      type = types.int;
 
-diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
-index 45398cb26138..7ca4fdcf64d4 100644
---- a/nixos/modules/services/torrent/deluge.nix
-+++ b/nixos/modules/services/torrent/deluge.nix
-@@ -41,6 +41,7 @@ in {
- 
-         openFilesLimit = mkOption {
-           default = openFilesLimit;
-+          type = types.either types.int types.str;
-           description = ''
-             Number of files to allow deluged to open.
-           '';
+```suggestion
+      type = types.listOf types.port;
+```
+1. looks like it needs to be a list
+2. `types.port` exists and is more specific
