@@ -1,31 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nheko: build with VoIP support
-Date: Tue, 26 Jan 2021 18:43:38 +0000
-Message-ID: <110595.rc564746141@nixpkgs.nixlore.dev>
-In-Reply-To: <110595.rc563155096@nixpkgs.nixlore.dev>
-References: <110595@nixpkgs.nixlore.dev> <110595.rc563155096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sudo:_1.9.5p1_=E2=86=92_1.9.5p2?=
+Date: Tue, 26 Jan 2021 18:46:01 +0000
+Message-ID: <110872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595#discussion_r564746141
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110872
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-> @@ -23,8 +23,22 @@
->  , olm
->  , pkg-config
->  , nlohmann_json
-> +, voipSupport ? true
-> +  , gst_all_1
-> +  , libnice
+###### Motivation for this change
+Sudo reported a critical security vulnerability today and the fix is included in sudo 1.9.5p2. This PR updates the package and adds
 
->  Also mpv is not a good reference here because no one changed that line in 5 years and you introduced that formatting 6fabc51 .
+###### Things done
 
-Indeed, I mentioned mpv because I contributed, but it's not a pattern I came up with.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> I would like to see that removed to make treewide changes easier where this formatting is not assumed.
-
-Changing the formatting just so that a regex can perform changes does not seem like a sensible idea.
-It should be the other way around, to me.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110872
+base-commit: bacfe1b23042f101ca133feb098a673302b670d8
