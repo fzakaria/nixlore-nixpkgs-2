@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terragrunt: 0.27.1 -> 0.27.3
-Date: Tue, 26 Jan 2021 18:24:20 +0000
-Message-ID: <110864.merged.1611685460@nixpkgs.nixlore.dev>
-In-Reply-To: <110864@nixpkgs.nixlore.dev>
-References: <110864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
+Date: Tue, 26 Jan 2021 18:29:19 +0000
+Message-ID: <110663.c767739981@nixpkgs.nixlore.dev>
+In-Reply-To: <110663@nixpkgs.nixlore.dev>
+References: <110663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110864
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-767739981
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6f2333654c17293a802ca04da8227e38ef276a1.
+> You need to add kak-lsp to the arguments, otherwise it will not be found.
+> 
+> ```
+> error: --- UndefinedVarError ----------------------------------------------------------------------------------------------------------- nix-env
+> at: (3:2) in file: /home/sebi/.cache/nixpkgs-review/pr-110663/nixpkgs/pkgs/applications/editors/kakoune/plugins/default.nix
+> 
+>      2|
+>      3| {
+>       |  ^
+>      4|   inherit parinfer-rust rep kak-lsp;
+> 
+> undefined variable 'kak-lsp'
+> ```
+
+Ofcourse, and sorry, I overlooked that. It now builds fine when referenced with `kakounePlugins.kak-lsp`.
+
+Thanks!
