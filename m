@@ -1,27 +1,29 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
-Date: Tue, 26 Jan 2021 18:17:32 +0000
-Message-ID: <110663.c767732643@nixpkgs.nixlore.dev>
-In-Reply-To: <110663@nixpkgs.nixlore.dev>
-References: <110663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test/dnscrypt-wrapper: fix test
+Date: Tue, 26 Jan 2021 18:22:46 +0000
+Message-ID: <110871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-767732643
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110871
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to add kak-lsp to the arguments, otherwise it will not be found.
+###### Motivation for this change
 
-```
-error: --- UndefinedVarError ----------------------------------------------------------------------------------------------------------- nix-env
-at: (3:2) in file: /home/sebi/.cache/nixpkgs-review/pr-110663/nixpkgs/pkgs/applications/editors/kakoune/plugins/default.nix
+The test was broken by the inclusion of the default dnscrypt-proxy
+configuration in e4c49db6.
 
-     2|
-     3| {
-      |  ^
-     4|   inherit parinfer-rust rep kak-lsp;
 
-undefined variable 'kak-lsp'
-```
+###### Things done
+
+- [x] Tested via `nixosTests.dnscrypt-wrapper`
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @waynr @Atemu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110871
+base-commit: 44b20586717defe6765f258f5acbcea89de7a440
