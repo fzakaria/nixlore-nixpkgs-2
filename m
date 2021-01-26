@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't compile aarch64 images on x86_64 with qemu aarch64 binfmt and flake master
-Date: Tue, 26 Jan 2021 11:13:24 +0000
-Message-ID: <110540.c767474602@nixpkgs.nixlore.dev>
-In-Reply-To: <110540@nixpkgs.nixlore.dev>
-References: <110540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.avion: init at 0.10
+Date: Tue, 26 Jan 2021 13:31:30 +0000
+Message-ID: <110399.c767542356@nixpkgs.nixlore.dev>
+In-Reply-To: <110399@nixpkgs.nixlore.dev>
+References: <110399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110540#issuecomment-767474602
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110399#issuecomment-767542356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to write a NixOS test for this? Simply testing the build of a NixOS image for aarch64 from x86_64 seems impossible cause you would need network access.
+Result of `nixpkgs-review pr 110399` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages marked as broken and skipped:
+
+- python37Packages.avion
+- python37Packages.bluepy-devices
+- python37Packages.csrmesh
+- python38Packages.avion
+- python38Packages.bluepy-devices
+- python38Packages.csrmesh
+- python39Packages.avion
+- python39Packages.bluepy-devices
+- python39Packages.csrmesh
