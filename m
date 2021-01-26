@@ -1,27 +1,32 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.10
-Date: Tue, 26 Jan 2021 19:17:48 +0000
-Message-ID: <110863.rc564768189@nixpkgs.nixlore.dev>
-In-Reply-To: <110863.rc564691917@nixpkgs.nixlore.dev>
-References: <110863@nixpkgs.nixlore.dev> <110863.rc564691917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libvirt: 6.8.0 -> 7.0.0
+Date: Tue, 26 Jan 2021 19:20:04 +0000
+Message-ID: <110874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#discussion_r564768189
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110874
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mqtt/mosquitto/2.x.nix b/pkgs/servers/mqtt/mosquitto/2.x.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +, libxslt
-> +, c-ares
-> +, libuuid
-> +, libuv
-> +, libwebsockets_3_1
-> +, openssl
-> +, systemd ? null
-> +, withSystemd ? stdenv.isLinux
+###### Motivation for this change
+Update libvirt to version `7.0.0`. Removed unknow mesonFlags.
 
-In 9a46e5cfa70dc2aff946623ea2c770d60aa63a22
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110874
+base-commit: c46b679be03303111d3b14d4e65495766c6b01e9
