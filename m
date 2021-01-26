@@ -1,12 +1,12 @@
 From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Tue, 26 Jan 2021 01:23:59 +0000
-Message-ID: <109393.rc564153066@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jan 2021 01:29:41 +0000
+Message-ID: <109393.rc564154869@nixpkgs.nixlore.dev>
 In-Reply-To: <109393.rc564123662@nixpkgs.nixlore.dev>
 References: <109393@nixpkgs.nixlore.dev> <109393.rc564123662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r564153066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r564154869
 X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          chmod 0600 ${password-file}
 > +          chown bee:bee ${password-file}
 
-makes sense, i'm deleting the chown. but why is the chmod questionable? shall we leave it to the user to specify the proper group, and if the file is group-readable, then it's his mistake? i have no idea what the default umask is there.
+re user/group config (i cannot answer up there): yes, i'm interested. i was also planning to look into adding that eventually, but only somewhere down the road, when i have some more experience with nix.
+
+at first i was aiming for simplicity and clarity, and least deviation from upstream.
