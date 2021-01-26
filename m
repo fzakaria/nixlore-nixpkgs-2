@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom, atom-beta: fix not working file deletion
-Date: Sat, 23 Jan 2021 21:58:14 +0000
-Message-ID: <98124.merged.1611439094@nixpkgs.nixlore.dev>
-In-Reply-To: <98124@nixpkgs.nixlore.dev>
-References: <98124@nixpkgs.nixlore.dev>
+Subject: Re: Test whether all agda packages build on CI
+Date: Tue, 26 Jan 2021 11:29:20 +0000
+Message-ID: <98209.c767482508@nixpkgs.nixlore.dev>
+In-Reply-To: <98209@nixpkgs.nixlore.dev>
+References: <98209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98209#issuecomment-767482508
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1af6e3aeedce4e7c41738f847923daba186adeb9.
+It's possible to do this semi-manually in a nix repl with:
+
+`nix-repl> :b agda.withPackages (lib.attrValues (lib.filterAttrs (name: value: (builtins.isAttrs value && builtins.hasAttr "isAgdaDerivation" value && value.isAgdaDerivation && !value.meta.broken)) agdaPackages))`
