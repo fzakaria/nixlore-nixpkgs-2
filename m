@@ -1,32 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] treewide: Fix or comment where fetchFromGitHub fetches a commit which is not on a branch on the specified repo
-Date: Tue, 26 Jan 2021 14:19:47 +0000
-Message-ID: <110857@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] snipes: replace commit which doesn't belong to any branch with parent commit and recreate patch
+Date: Tue, 26 Jan 2021 14:19:48 +0000
+Message-ID: <110857.patch.5d4a0aeee556@nixpkgs.nixlore.dev>
+In-Reply-To: <110857@nixpkgs.nixlore.dev>
+References: <110857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857/commits/5d4a0aeee55635e0c8107933c363377adb0341fd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/20836#issuecomment-767380571
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110857
-base-commit: 268c19049db8ce719ee681a9e0693dc923934946
+ pkgs/games/snipes/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/snipes/default.nix b/pkgs/games/snipes/default.nix
+index 66188ba0efe8..01b24ee434c3 100644
+--- a/pkgs/games/snipes/default.nix
++++ b/pkgs/games/snipes/default.nix
+@@ -13,13 +13,15 @@ in stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner  = "Davidebyzero";
+     repo   = "Snipes";
+-    rev    = "343e14104b7848eb1f882401888e685b7918ef9f";
+-    sha256 = "1rl70d5miak34warbwfv27z11vln4lvf7maqqc78z0gdc5zivdv2";
++    rev    = "594af45108e07aa4159c3babc9b5e53609c3fd6e";
++    sha256 = "0gmh38swm74jmljy0bq27ipqzb4h8y9rzwc1j6harbd9qqz5knac";
+   };
+ 
+   postPatch = ''
+     substitute config-sample.h config.h \
+       --replace SnipesConsole.ttf $out/share/snipes/SnipesConsole.ttf
++    substituteInPlace GNUmakefile \
++      --replace 'CFLAGS=-Werror -Wall' 'CFLAGS=-Wall'
+   '';
+ 
+   enableParallelBuilding = true;
