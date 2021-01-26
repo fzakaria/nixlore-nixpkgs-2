@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mediathekview: 13.5.1 -> 13.7.0
-Date: Tue, 26 Jan 2021 08:03:09 +0000
-Message-ID: <110833.patch.fe1e5e369857@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mediathekview: enable JRE preview option
+Date: Tue, 26 Jan 2021 08:03:10 +0000
+Message-ID: <110833.patch.cf6ce5970188@nixpkgs.nixlore.dev>
 In-Reply-To: <110833@nixpkgs.nixlore.dev>
 References: <110833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110833/commits/fe1e5e369857f30dc2f8d462994aa5f8d7a86fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110833/commits/cf6ce59701888fc055cc46fcd5e0dff1d85e0a2c
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mediathekview/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/mediathekview/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
-index 6a8731dd72eb..ccb512744920 100644
+index ccb512744920..1e4f47852651 100644
 --- a/pkgs/applications/video/mediathekview/default.nix
 +++ b/pkgs/applications/video/mediathekview/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, makeWrapper, jre }:
+@@ -16,13 +16,13 @@ stdenv.mkDerivation rec {
+     install -m644 MediathekView.jar $out/lib
  
- stdenv.mkDerivation rec {
--  version = "13.5.1";
-+  version = "13.7.0";
-   pname = "mediathekview";
-   src = fetchurl {
-     url = "https://download.mediathekview.de/stabil/MediathekView-${version}-linux.tar.gz";
--    sha256 = "0fixr6drim0wmh4q44zikcla4mrnm44nm95d5naqsgx6idalddrc";
-+    sha256 = "sha256-9SQUsxs/Zt7YaZo6FdeEF3MOUO3IbkDGwV5i72/X4bk=";
-   };
+     makeWrapper ${jre}/bin/java $out/bin/mediathek \
+-      --add-flags "-Xmx1G -jar $out/lib/MediathekView.jar"
++      --add-flags "-Xmx1G --enable-preview -jar $out/lib/MediathekView.jar"
  
-   nativeBuildInputs = [ makeWrapper ];
+     makeWrapper ${jre}/bin/java $out/bin/MediathekView \
+-      --add-flags "-Xmx1G -jar $out/lib/MediathekView.jar"
++      --add-flags "-Xmx1G --enable-preview -jar $out/lib/MediathekView.jar"
+ 
+     makeWrapper ${jre}/bin/java $out/bin/MediathekView_ipv4 \
+-      --add-flags "-Xmx1G -Djava.net.preferIPv4Stack=true -jar $out/lib/MediathekView.jar"
++      --add-flags "-Xmx1G --enable-preview -Djava.net.preferIPv4Stack=true -jar $out/lib/MediathekView.jar"
+   '';
+ 
+   meta = with lib; {
