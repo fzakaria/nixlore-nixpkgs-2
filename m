@@ -1,21 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] openjpeg_1: drop
-Date: Tue, 26 Jan 2021 15:14:07 +0000
-Message-ID: <110759.c767610546@nixpkgs.nixlore.dev>
-In-Reply-To: <110759@nixpkgs.nixlore.dev>
-References: <110759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-fhs-userenv: fixes for mount points
+Date: Tue, 26 Jan 2021 15:14:11 +0000
+Message-ID: <110825.c767610586@nixpkgs.nixlore.dev>
+In-Reply-To: <110825@nixpkgs.nixlore.dev>
+References: <110825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110759#issuecomment-767610546
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110825#issuecomment-767610586
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- calligra
-- gmic-qt-krita
-- krita
+I am only using two appimage apps: `rambox` and `ledger-live-desktop`. I had issues on both which are fixed by this PR. I think besides appimages the other big user of FHS is Steam, which I don't use and therefore haven't tested. Probably makes sense to test manually before merging this PR.
