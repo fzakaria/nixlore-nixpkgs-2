@@ -1,18 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.4 -> 1.5
-Date: Tue, 26 Jan 2021 12:01:56 +0000
-Message-ID: <110830.c767497890@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jan 2021 12:05:31 +0000
+Message-ID: <110830.c767499621@nixpkgs.nixlore.dev>
 In-Reply-To: <110830@nixpkgs.nixlore.dev>
 References: <110830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#issuecomment-767497890
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#issuecomment-767499621
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> And after all that effort we went to have graceful deprecation of modules cry Sounds like we shouldn't remove the deprecated modules from `Everything.agda`?
-
-This would keep stuff working but the reality is that every downstream library needs a new release every time standard library updates as things shouldn't really be using deprecated modules
+@MatthewDaggitt It's great that you put effort into graceful deprecation. The real problem is that Agda has no clear concept of what a package consists of, so we just build everything in `Everything.agda`, and nothing else. If people would make a local copy of `agda-stdlib`, they could still use the deprecated module, it would then be built when it's used. But `nixpkgs` tries to be "cleaner" than that and fail if anyone uses a deprecated module.
