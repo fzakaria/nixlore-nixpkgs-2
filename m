@@ -1,39 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] pythonPackages.coloredlogs: Disable tests for darwin on all python versions
-Date: Tue, 26 Jan 2021 00:38:31 +0000
-Message-ID: <110824.patch.9e94dd6b8f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <110824@nixpkgs.nixlore.dev>
-References: <110824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] legendary-gl: 0.20.1 -> 0.20.6
+Date: Tue, 26 Jan 2021 00:39:47 +0000
+Message-ID: <110823.c767204118@nixpkgs.nixlore.dev>
+In-Reply-To: <110823@nixpkgs.nixlore.dev>
+References: <110823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110824/commits/9e94dd6b8f6fac906301c94182369e3bd2999c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110823#issuecomment-767204118
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coloredlogs/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/python-modules/coloredlogs/default.nix b/pkgs/development/python-modules/coloredlogs/default.nix
-index 48d13ab49dd2..caa783bb8238 100644
---- a/pkgs/development/python-modules/coloredlogs/default.nix
-+++ b/pkgs/development/python-modules/coloredlogs/default.nix
-@@ -8,7 +8,6 @@
- , pytest
- , mock
- , util-linux
--, isPy38
- }:
- 
- buildPythonPackage rec {
-@@ -24,7 +23,7 @@ buildPythonPackage rec {
- 
-   # capturer is broken on darwin / py38, so we skip the test until a fix for
-   # https://github.com/xolox/python-capturer/issues/10 is released.
--  doCheck = !(isPy38 && stdenv.isDarwin);
-+  doCheck = !stdenv.isDarwin;
-   checkPhase = ''
-     PATH=$PATH:$out/bin pytest . -k "not test_plain_text_output_format \
-                                      and not test_auto_install"
+Result of `nixpkgs-review pr 110823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- legendary-gl
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+legendary-gl:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
