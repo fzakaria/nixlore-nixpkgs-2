@@ -1,30 +1,19 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/flashpolicyd: add types
-Date: Tue, 26 Jan 2021 20:03:00 +0000
-Message-ID: <110884.patch.6efb84984eac@nixpkgs.nixlore.dev>
-In-Reply-To: <110884@nixpkgs.nixlore.dev>
-References: <110884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: 0.4.4 -> 0.5.0
+Date: Tue, 26 Jan 2021 20:03:04 +0000
+Message-ID: <110837.c767793750@nixpkgs.nixlore.dev>
+In-Reply-To: <110837@nixpkgs.nixlore.dev>
+References: <110837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110884/commits/6efb84984eac160985ba16652048f83d5399691d
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110837#issuecomment-767793750
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/flashpolicyd.nix | 1 +
- 1 file changed, 1 insertion(+)
+Why duplicate everything instead of an override with just treesitter ?
 
-diff --git a/nixos/modules/services/networking/flashpolicyd.nix b/nixos/modules/services/networking/flashpolicyd.nix
-index 7f25083307c7..d3ac78430ca3 100644
---- a/nixos/modules/services/networking/flashpolicyd.nix
-+++ b/nixos/modules/services/networking/flashpolicyd.nix
-@@ -50,6 +50,7 @@ in
-       };
- 
-       policy = mkOption {
-+        type = types.lines;
-         default =
-           ''
-             <?xml version="1.0"?>
+I am on the fence for this one. I've wanted to provide a neovim nightly in nixpkgs for a long time but was afraid it would be rejected (for valid reasons: if everyone starts packaging a pseudo-nigthly for its software, it can get out of hands). Instead I've added a flake to neovim so that one can install a true nightly via flakes see https://nixos.wiki/wiki/Neovim for doc.
+
+As a datapoint, I hope we can release 0.5 in Ferbuary and no later than March so there is not long to wait.
