@@ -1,36 +1,27 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: i3-dmenu-desktop no longer works
-Date: Tue, 26 Jan 2021 13:09:15 +0000
-Message-ID: <110852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: 0.4.4 -> 0.5.0
+Date: Tue, 26 Jan 2021 13:17:19 +0000
+Message-ID: <110837.rc564501488@nixpkgs.nixlore.dev>
+In-Reply-To: <110837.rc564492557@nixpkgs.nixlore.dev>
+References: <110837@nixpkgs.nixlore.dev> <110837.rc564492557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110852
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110837#discussion_r564501488
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+> @@ -31,13 +32,13 @@ let
+> [...]
+> +    version = "0.5.0";
+>  
+>      src = fetchFromGitHub {
+>        owner = "neovim";
+>        repo = "neovim";
+> -      rev = "v${version}";
+> -      sha256 = "11zyj6jvkwas3n6w1ckj3pk6jf81z1g7ngg4smmwm7c27y2a6f2m";
+> +      rev = "78f0f00cd5f6f09320851e51fe61eb818e595f39";
 
-After a recent upgrade on unstable, I can no longer launch apps using i3-dmenu-desktop. I get the following error message when invoking it from the console:
-
-### Steps to reproduce
-
-```
-$ i3-dmenu-desktop 
-/nix/store/qq2bc9dlmxyjavn4n02lbrivvnqqx9b2-mpv-with-scripts-0.33.0/share/applications/mpv.desktop is encountered a second time at /nix/store/0akzg9fx7yi2cgzlxs41fymprnnjvcrm-perl-5.32.0/lib/perl5/5.32.0/File/Find.pm line 79.
-```
-
-I think it's complaining because I've installed mpv both in my system profile and in my user profile. However, this used to work just fine.
-
-## Technical details
-
-Last commit known to work: b333263534e
-This commit definitely doesn't work: de121de16ef
-
-Unfortunately, bisecting is not easy as it requires installing the entire system (it is technically possible though...)
-
-There was a big CPAN update on dec 13 (cc @stigtsp). Maybe related?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110852
+This PR will be updated once `0.5.0` is released. `0.5.0` will be a stable release.
