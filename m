@@ -1,21 +1,36 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
-Date: Tue, 26 Jan 2021 17:45:10 +0000
-Message-ID: <110663.c767712105@nixpkgs.nixlore.dev>
-In-Reply-To: <110663@nixpkgs.nixlore.dev>
-References: <110663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.zope.interface: 5.1.0 -> 5.1.2
+Date: Tue, 26 Jan 2021 17:46:59 +0000
+Message-ID: <110868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-767712105
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110868
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The change to `pkgs/tools/misc/kak-lsp/default.nix` looks good, thanks for the update.
-> 
-> You add the same file again at `pkgs/applications/editors/kakoune/plugins/kak-lsp.nix`, which is not necessary.
-> You can add `kak-lsp` to `kakounePlugins` with `inherit kak-lsp;` in the beginning of `pkgs/applications/editors/kakoune/plugins/default.nix` (just add it to the list of `inherit parinfer-rust rep;` and to the package inputs in the first line).
-> `inherit pkgname;` is equivalent to `pkgname = pkgname;`: It adds an attribute with the same name as a variable from the current scope.
+(cherry picked from commit ee7591e5962ac274adc779b7c84421b79380557e)
 
-Sorry, I missed the fact that I pushed my commit on the top of existing. Thanks for pointing out. Pushed again, and now there is only one commit containing both changes. Let me know if you like me to split into two commits in this same PR.
+###### Motivation for this change
+https://github.com/matrix-org/synapse/issues/7176
+
+cc @Ma27 @FRidh
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110868
+base-commit: 635d3bb0ed4eb3a228a5be50c71e7c119c4fa21f
