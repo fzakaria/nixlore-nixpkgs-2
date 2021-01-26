@@ -1,36 +1,44 @@
-From: "Ivan Jager" <aij+git@mrph.org>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rr: Build with gcc9
-Date: Tue, 26 Jan 2021 12:18:13 +0000
-Message-ID: <110846.patch.b60b4023d72b@nixpkgs.nixlore.dev>
-In-Reply-To: <110846@nixpkgs.nixlore.dev>
-References: <110846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: allow overriding package inputs per docker package
+Date: Tue, 26 Jan 2021 12:19:35 +0000
+Message-ID: <110847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110846/commits/b60b4023d72b468ec734fba83d902a9b9f6a3625
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110847
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To work around linking errors with gcc10
+Previously we could not override the input packages to docker at all as
+that had been shadowed due to the usage of inherit in all-package.nix.
 
-    src/AddressSpace.cc:1632: undefined reference to `rr_syscall_addr'
+We are now mixing the "variable" variables for the build and the
+dependency declarations for the package and using callPackage as if each
+of the docker packages would be separate files that we evaluate.
 
-Fixes #110756
+This now enables overriding e.g. iptables for a single verison of
+docker which previously was not feasible without importing the
+default.nix again (and passing different arguments).
+
+> pkgs.docker.override { iptables = pkgs.iptables-nftables-compat; }
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/analysis/rr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-index b63713f00073..c0121d242177 100644
---- a/pkgs/development/tools/analysis/rr/default.nix
-+++ b/pkgs/development/tools/analysis/rr/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchFromGitHub, cmake, libpfm, zlib, pkg-config, python3Packages, which, procps, gdb, capnproto }:
-+{ lib, gcc9Stdenv, fetchFromGitHub, cmake, libpfm, zlib, pkg-config, python3Packages, which, procps, gdb, capnproto }:
- 
--stdenv.mkDerivation rec {
-+gcc9Stdenv.mkDerivation rec {
-   version = "5.4.0";
-   pname = "rr";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/110847
+base-commit: 13a6565c4c5fd34c4dcaf3fc06471a49e100b8ab
