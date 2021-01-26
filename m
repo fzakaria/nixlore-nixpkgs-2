@@ -1,64 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.gym: Remove stale substituteInPlace, pythonPackages.*: Disable tests, treewide: update permanent url redirects
-Date: Tue, 26 Jan 2021 12:32:48 +0000
-Message-ID: <110824.c767512834@nixpkgs.nixlore.dev>
-In-Reply-To: <110824@nixpkgs.nixlore.dev>
-References: <110824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] home-assistant: mark as insecure
+Date: Tue, 26 Jan 2021 12:33:19 +0000
+Message-ID: <110848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110824#issuecomment-767512834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110848
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+The package from nixos-unstable should be used instead.
 
-Result of `nixpkgs-review pr 110824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-3 packages marked as broken and skipped:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.rl-coach
-- python38Packages.rl-coach
-- python39Packages.baselines
-
-37 packages built:
-
-- coloredlogs (python38Packages.coloredlogs)
-- executor (python38Packages.executor)
-- ocrmypdf
-- python37Packages.baselines
-- python37Packages.capturer
-- python37Packages.coloredlogs
-- python37Packages.executor
-- python37Packages.gym
-- python37Packages.property-manager
-- python37Packages.qimage2ndarray
-- python37Packages.roboschool
-- python37Packages.rotate-backups
-- python37Packages.stytra
-- python37Packages.update-dotdee
-- python37Packages.zigpy-znp
-- python38Packages.baselines
-- python38Packages.capturer
-- python38Packages.gym
-- python38Packages.property-manager
-- python38Packages.qimage2ndarray
-- python38Packages.roboschool
-- rotate-backups (python38Packages.rotate-backups)
-- python38Packages.stytra
-- update-dotdee (python38Packages.update-dotdee)
-- python38Packages.zigpy-znp
-- python39Packages.capturer
-- python39Packages.coloredlogs
-- python39Packages.executor
-- python39Packages.gym
-- python39Packages.property-manager
-- python39Packages.qimage2ndarray
-- python39Packages.roboschool
-- python39Packages.rotate-backups
-- python39Packages.update-dotdee
-- python39Packages.zigpy-znp
-- qnotero
-- rofimoji
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110848
+base-commit: 4c5da17f28fe749cd7df975dce8ef708a5e5c42f
