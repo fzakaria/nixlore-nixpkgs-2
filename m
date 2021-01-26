@@ -1,15 +1,22 @@
-From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.4 -> 1.5
-Date: Tue, 26 Jan 2021 20:47:24 +0000
-Message-ID: <110830.c767817681@nixpkgs.nixlore.dev>
-In-Reply-To: <110830@nixpkgs.nixlore.dev>
-References: <110830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/teams: add beam team
+Date: Tue, 26 Jan 2021 20:52:25 +0000
+Message-ID: <110623.rc564824811@nixpkgs.nixlore.dev>
+In-Reply-To: <110623.rc563849007@nixpkgs.nixlore.dev>
+References: <110623@nixpkgs.nixlore.dev> <110623.rc563849007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#issuecomment-767817681
-X-GitHub-Login: ryanorendorff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623#discussion_r564824811
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turion I added `v0.2` tag for the `functional-linear-algebra` package that should work with agda stdlib 1.5. Should I make a PR on top of this one to add that new commit?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2267,6 +2267,12 @@
+>      githubId = 265220;
+>      name = "David Leung";
+>    };
+> +  DianaOlympos = {
+
+thanks!
