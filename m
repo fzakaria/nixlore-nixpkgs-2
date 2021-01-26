@@ -1,33 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starboard: 0.8.0 -> 0.9.0
-Date: Tue, 26 Jan 2021 19:47:27 +0000
-Message-ID: <110879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starboard: 0.8.0 -> 0.9.0
+Date: Tue, 26 Jan 2021 19:47:28 +0000
+Message-ID: <110879.patch.9d9f863aa5fe@nixpkgs.nixlore.dev>
+In-Reply-To: <110879@nixpkgs.nixlore.dev>
+References: <110879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110879/commits/9d9f863aa5fe2256306b7bd55e4db5a56806e7fa
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump starboard to `0.9.0`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110879
-base-commit: c46b679be03303111d3b14d4e65495766c6b01e9
+ pkgs/applications/networking/cluster/starboard/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
+index 3850eb756382..0ce692402e1b 100644
+--- a/pkgs/applications/networking/cluster/starboard/default.nix
++++ b/pkgs/applications/networking/cluster/starboard/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "starboard";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-KRVMgrJ7xtv2SYa249sSDV8PObStAe+UGEgZWv43sk4=";
++    sha256 = "sha256-BzOpP34UumGaAL+vc+lkCKBuK8i0zAWzpMLuPszupQI=";
+   };
+ 
+-  vendorSha256 = "sha256-AIMa0lUXFGvhnt8v7l+NIhXLlik5cGYL1OqINNElnx0=";
++  vendorSha256 = "sha256-XOneGFTtoxuHnjGVse15Ypfo7vO3ReeGs46qLG619aM=";
+ 
+   subPackages = [ "cmd/starboard" ];
+ 
