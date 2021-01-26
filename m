@@ -1,49 +1,73 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] hdl-dump: replace commit which doesn't belong to any branch with latest master which changes only CI after several force pushes
-Date: Tue, 26 Jan 2021 14:19:49 +0000
-Message-ID: <110857.patch.0b90d2948659@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] gr-ais: fetch commit from master and use fetchpatch for PR commit
+Date: Tue, 26 Jan 2021 14:19:50 +0000
+Message-ID: <110857.patch.b00ab7489e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <110857@nixpkgs.nixlore.dev>
 References: <110857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857/commits/0b90d2948659a212b40e70f9bc4087cfac856530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857/commits/b00ab7489e0f1411b0d36b3d729aa44362b3fb0a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/hdl-dump/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/applications/radio/gnuradio/ais.nix | 34 +++++++++++++++++-------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/misc/hdl-dump/default.nix b/pkgs/tools/misc/hdl-dump/default.nix
-index 6a6af1391bda..e5f3afb03d57 100644
---- a/pkgs/tools/misc/hdl-dump/default.nix
-+++ b/pkgs/tools/misc/hdl-dump/default.nix
-@@ -1,20 +1,19 @@
--{ lib, stdenv
+diff --git a/pkgs/applications/radio/gnuradio/ais.nix b/pkgs/applications/radio/gnuradio/ais.nix
+index 94556561439d..8d6e8509772c 100644
+--- a/pkgs/applications/radio/gnuradio/ais.nix
++++ b/pkgs/applications/radio/gnuradio/ais.nix
+@@ -1,10 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, boost, gnuradio
+-, makeWrapper, cppunit, gr-osmosdr, log4cpp
+-, pythonSupport ? true, python, swig
 +{ lib
 +, stdenv
- , fetchFromGitHub
- , upx
++, fetchFromGitHub
++, cmake
++, pkg-config
++, boost
++, gnuradio
++, makeWrapper
++, cppunit
++, gr-osmosdr
++, log4cpp
++, pythonSupport ? true
++, python
++, swig
++, fetchpatch
  }:
  
--let
--  version = "20202807";
-+stdenv.mkDerivation rec {
-   pname = "hdl-dump";
--in stdenv.mkDerivation {
--  inherit pname version;
-+  version = "20202807";
- 
-   # Using AkuHAK's repo because playstation2's repo is outdated
+-assert pythonSupport -> python != null && swig != null;
+-
+ stdenv.mkDerivation {
+   pname = "gr-ais";
+   version = "2015-12-20";
+@@ -12,14 +22,20 @@ stdenv.mkDerivation {
    src = fetchFromGitHub {
-     owner = "AKuHAK";
-     repo = pname;
--    rev = "be37e112a44772a1341c867dc3dfee7381ce9e59";
--    sha256 = "0akxak6hm11h8z6jczxgr795s4a8czspwnhl3swqxp803dvjdx41";
-+    rev = "0c98b235c83c0fca1da93648f05ea5f940a4aee0";
-+    sha256 = "1s3wflqjjlcslpa9n5chr8dbamhmfk88885dzw68apz4vf6g27iq";
+     owner = "bistromath";
+     repo = "gr-ais";
+-    # Upstream PR: https://github.com/bistromath/gr-ais/commit/8502d0252a2a1a9b8d1a71795eaeb5d820684054
+-    rev = "8502d0252a2a1a9b8d1a71795eaeb5d820684054";
+-    sha256 = "1b9j0kc74cw12a7jv4lii77dgzqzg2s8ndzp4xmisxksgva1qfvh";
++    rev = "cdc1f52745853f9c739c718251830eb69704b26e";
++    sha256 = "1vl3kk8xr2mh5lf31zdld7yzmwywqffffah8iblxdzblgsdwxfl6";
    };
  
-   buildInputs = [ upx ];
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/bistromath/gr-ais/commit/8502d0252a2a1a9b8d1a71795eaeb5d820684054.patch";
++      sha256 = "1cwalphldvf6dbhzwz1gi53z0cb4921qsvlz4138q7m6dxccvssg";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake makeWrapper pkg-config ];
+   buildInputs = [ boost gnuradio cppunit gr-osmosdr log4cpp ]
+-             ++ lib.optionals pythonSupport [ python swig ];
++    ++ lib.optionals pythonSupport [ python swig ];
+ 
+   postInstall = ''
+     for prog in "$out"/bin/*; do
