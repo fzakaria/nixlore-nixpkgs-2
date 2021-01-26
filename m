@@ -1,29 +1,35 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
-Date: Tue, 26 Jan 2021 20:18:06 +0000
-Message-ID: <110813.c767802052@nixpkgs.nixlore.dev>
-In-Reply-To: <110813@nixpkgs.nixlore.dev>
-References: <110813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nicotine-plus: 1.4.1 -> 3.0.6
+Date: Tue, 26 Jan 2021 20:35:16 +0000
+Message-ID: <110888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-767802052
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110888
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm the weird thing is, I just have successfully built `zigbee2mqtt` locally.
+###### Motivation for this change
 
-Also, the following evaluation:
+Our Nicotine+ is quite old.
 
-```bash
-nix-env -f . -qaP --xml --out-path --show-trace
-```
+https://nicotine-plus.github.io/nicotine-plus/NEWS.html
 
-works for me.
+###### Things done
 
-Hmm indeed I get a stack stackoverflow/infinite recursion when I run:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```bash
-nix-review wip
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110888
+base-commit: 1dff38cae5b9764b467196d60520e1e3be419a93
