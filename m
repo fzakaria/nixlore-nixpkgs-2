@@ -1,15 +1,17 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/acme: Fixes for account creation and remove tmpfiles usage
-Date: Tue, 26 Jan 2021 08:51:48 +0000
-Message-ID: <106857.c767396772@nixpkgs.nixlore.dev>
-In-Reply-To: <106857@nixpkgs.nixlore.dev>
-References: <106857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/luksroot: add renewKey option
+Date: Tue, 26 Jan 2021 10:06:24 +0000
+Message-ID: <107038.c767438333@nixpkgs.nixlore.dev>
+In-Reply-To: <107038@nixpkgs.nixlore.dev>
+References: <107038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106857#issuecomment-767396772
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107038#issuecomment-767438333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, I don't have any more changes to make to this.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/451
