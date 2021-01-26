@@ -1,17 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix ar command path in GHC
-Date: Tue, 26 Jan 2021 08:38:33 +0000
-Message-ID: <110695.c767390134@nixpkgs.nixlore.dev>
-In-Reply-To: <110695@nixpkgs.nixlore.dev>
-References: <110695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
+Date: Tue, 26 Jan 2021 08:43:21 +0000
+Message-ID: <110832.rc564335718@nixpkgs.nixlore.dev>
+In-Reply-To: <110832.rc564315664@nixpkgs.nixlore.dev>
+References: <110832@nixpkgs.nixlore.dev> <110832.rc564315664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110695#issuecomment-767390134
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#discussion_r564335718
+X-GitHub-Login: HolgerPeters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TerrorJack Can you edit this PR to add a comment to link to the upstream PR, and add an explanation of why we can't just pull this from upstream?
+> diff --git a/pkgs/development/python-modules/hg-git/0.8.12.nix b/pkgs/development/python-modules/hg-git/0.8.12.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +      sha256 = "12r4qzbc5xcqwv0kvf8g4wjji7n45421zkbf6i75vyi4nl6n4j15";
+> +    };
+> +
+> +  meta = with lib; {
+> +    description = "Push and pull from a Git server using Mercurial";
+> +    homepage = "http://hg-git.github.com/";
+> +    maintainers = with maintainers; [ koral ];
+> +    license = stdenv.lib.licenses.gpl2;
 
-I'd like to make sure we can track when this patch is no longer needed (so we know when it can be removed from nixpkgs).
+gpl2Only https://foss.heptapod.net/mercurial/hg-git/-/blob/branch/default/COPYING
