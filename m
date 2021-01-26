@@ -1,23 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ser2net, gensio: bump to 4.3.2 and 2.2.3
-Date: Tue, 26 Jan 2021 15:13:33 +0000
-Message-ID: <110855.c767610192@nixpkgs.nixlore.dev>
-In-Reply-To: <110855@nixpkgs.nixlore.dev>
-References: <110855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] openjpeg_1: drop
+Date: Tue, 26 Jan 2021 15:14:07 +0000
+Message-ID: <110759.c767610546@nixpkgs.nixlore.dev>
+In-Reply-To: <110759@nixpkgs.nixlore.dev>
+References: <110759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110855#issuecomment-767610192
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110759#issuecomment-767610546
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 110759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 110855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  3 packages built:
 
-2 packages built:
-
-- gensio
-- ser2net
+- calligra
+- gmic-qt-krita
+- krita
