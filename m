@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_stagit:_0.9.1_=E2=86=92_0.9.4?=
-Date: Tue, 26 Jan 2021 17:21:03 +0000
-Message-ID: <110760.merged.1611681663@nixpkgs.nixlore.dev>
-In-Reply-To: <110760@nixpkgs.nixlore.dev>
-References: <110760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
+Date: Tue, 26 Jan 2021 17:21:25 +0000
+Message-ID: <110629.rc564690192@nixpkgs.nixlore.dev>
+In-Reply-To: <110629.rc564162245@nixpkgs.nixlore.dev>
+References: <110629@nixpkgs.nixlore.dev> <110629.rc564162245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110760
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#discussion_r564690192
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 966489a0312f80e4dd20189f885bc12d6723a9ac.
+> diff --git a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  # has no tests
+> +  doCheck = false;
+> +  
+> +  pythonImportsCheck = [ "ec2instanceconnectcli" ];
+> +
+> +  meta = with lib; {
+> +    description = "Command Line Interface for AWS EC2 Instance Connect";
+> +    homepage = "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html";
+
+Updated and rebased.
