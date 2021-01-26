@@ -1,32 +1,42 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fprot: add type
-Date: Tue, 26 Jan 2021 20:04:57 +0000
-Message-ID: <110885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fprot: add type
+Date: Tue, 26 Jan 2021 20:04:58 +0000
+Message-ID: <110885.patch.6fe2cf0140ff@nixpkgs.nixlore.dev>
+In-Reply-To: <110885@nixpkgs.nixlore.dev>
+References: <110885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110885/commits/6fe2cf0140ff68b3010fd55d1c6ce61557f3b566
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110885
-base-commit: 4c9a74aa459dc525fcfdfb3019b234f68de66c8a
+ nixos/modules/services/security/fprot.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/security/fprot.nix b/nixos/modules/services/security/fprot.nix
+index 3a0b08b3c6d8..df60d553e85b 100644
+--- a/nixos/modules/services/security/fprot.nix
++++ b/nixos/modules/services/security/fprot.nix
+@@ -16,16 +16,19 @@ in {
+           description = ''
+             product.data file. Defaults to the one supplied with installation package.
+           '';
++          type = types.path;
+         };
+ 
+         frequency = mkOption {
+           default = 30;
++          type = types.int;
+           description = ''
+             Update virus definitions every X minutes.
+           '';
+         };
+ 
+         licenseKeyfile = mkOption {
++          type = types.path;
+           description = ''
+             License keyfile. Defaults to the one supplied with installation package.
+           '';
