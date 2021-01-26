@@ -1,38 +1,20 @@
-From: "TilCreator" <tilcreator@tc-j.de>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waifu2x-converter-cpp: 5.3.3 -> 5.3.4
-Date: Tue, 26 Jan 2021 14:32:59 +0000
-Message-ID: <110859.patch.38e0c5145218@nixpkgs.nixlore.dev>
-In-Reply-To: <110859@nixpkgs.nixlore.dev>
-References: <110859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages: Updates Elm node packages to latest versions.
+Date: Tue, 26 Jan 2021 14:35:14 +0000
+Message-ID: <110845.c767581907@nixpkgs.nixlore.dev>
+In-Reply-To: <110845@nixpkgs.nixlore.dev>
+References: <110845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110859/commits/38e0c5145218e1455c1224e46910ca62afb1bb83
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110845#issuecomment-767581907
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/waifu2x-converter-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I had a brief looks and to me it seems
 
-diff --git a/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix b/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
-index 083db90a9b08..bffd9ea0378a 100644
---- a/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
-+++ b/pkgs/tools/graphics/waifu2x-converter-cpp/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "waifu2x-converter-cpp";
--  version = "5.3.3";
-+  version = "5.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "DeadSix27";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04r0xyjknvcwk70ilj1p3qwlcz3i6sqgcp0qbc9qwxnsgrrgz09w";
-+    sha256 = "0rv8bnyxz89za6gwk9gmdbaf3j7c1j52mip7h81rir288j35m84x";
-   };
- 
-   patchPhase = ''
+1. elm-review removed npm dependecy on binwrap.
+2. elm-json is still a dependecy but it's not downloaded on installation but rather when elm-review starts.
+
+The simplest way to solve this is to remove `patchBinwrap` call for elm review. The downside is that that way we would let elm-review to fetch it's own elm-json binary and not the one we build as a part of package set.
