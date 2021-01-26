@@ -1,36 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wasabi: 0.8.0 -> 0.8.1
-Date: Tue, 26 Jan 2021 19:52:09 +0000
-Message-ID: <110869.c767787557@nixpkgs.nixlore.dev>
-In-Reply-To: <110869@nixpkgs.nixlore.dev>
-References: <110869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/elasticsearch-curator: add type
+Date: Tue, 26 Jan 2021 19:53:25 +0000
+Message-ID: <110881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110869#issuecomment-767787557
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110881
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+#76184
 
-Result of `nixpkgs-review pr 110869` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  3 packages failed to build and are new build failures:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.textacy: log was empty
-- python38Packages.textacy: log was empty
-- python39Packages.textacy: log was empty
-
-9 packages built:
-
-- python37Packages.spacy
-- python37Packages.thinc
-- python37Packages.wasabi
-- python38Packages.spacy
-- python38Packages.thinc
-- python38Packages.wasabi
-- python39Packages.spacy
-- python39Packages.thinc
-- python39Packages.wasabi
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110881
+base-commit: c46b679be03303111d3b14d4e65495766c6b01e9
