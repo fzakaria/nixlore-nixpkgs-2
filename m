@@ -1,26 +1,22 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: 0.4.4 -> 0.5.0
-Date: Tue, 26 Jan 2021 16:57:59 +0000
-Message-ID: <110837.rc564673401@nixpkgs.nixlore.dev>
-In-Reply-To: <110837.patch.68a780e669e8@nixpkgs.nixlore.dev>
-References: <110837@nixpkgs.nixlore.dev> <110837.patch.68a780e669e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] treewide: Fix or comment where fetchFromGitHub fetches a commit which is not on a branch on the specified repo
+Date: Tue, 26 Jan 2021 16:58:54 +0000
+Message-ID: <110857.rc564674087@nixpkgs.nixlore.dev>
+In-Reply-To: <110857.rc564602894@nixpkgs.nixlore.dev>
+References: <110857@nixpkgs.nixlore.dev> <110857.rc564602894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110837#discussion_r564673401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857#discussion_r564674087
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25292,8 +25292,16 @@ in
->        luajit;
->    };
->  
-> +  neovim-nightly-unwrapped = callPackage ../applications/editors/neovim/nightly.nix {
-> +    lua =
-> +      # neovim doesn't work with luajit on aarch64: https://github.com/neovim/neovim/issues/7879
-> +      if stdenv.isAarch64 then lua5_1 else
-> +      luajit;
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -7,6 +7,7 @@ buildLinux (args // {
+>    src = fetchFromGitHub {
+>      owner = "koverstreet";
+>      repo = "bcachefs";
+> +    # commit does not exist on any branch on the target repository
 
-This bug doesn't seem to apply anymore (it was closed quite long time ago).
+No, I mean, I found this exactly commit in `master`.
