@@ -1,27 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Tue, 26 Jan 2021 00:00:05 +0000
-Message-ID: <109393.rc564124135@nixpkgs.nixlore.dev>
-In-Reply-To: <109393.patch.c61c0cc04f46@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev> <109393.patch.c61c0cc04f46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Shrink the ZFS closure by making mail support optional
+Date: Tue, 26 Jan 2021 00:01:20 +0000
+Message-ID: <109345.rc564124556@nixpkgs.nixlore.dev>
+In-Reply-To: <109345.patch.a206194b4ec0@nixpkgs.nixlore.dev>
+References: <109345@nixpkgs.nixlore.dev> <109345.patch.a206194b4ec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r564124135
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109345#discussion_r564124556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bee-clef.nix b/nixos/modules/services/networking/bee-clef.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +          "${pkgs.bee-clef}/share/bee-clef/clef-service stop"
-> +        ];
-> +        # NOTE this would create the dir with the wrong permissions
-> +        #StateDirectory = "${cfg.data-dir}";
-> +      };
-> +
-> +      # NOTE for now nothing is installed into /etc/bee-clef/. the config files are used as read-only from the package.
-> +      preStart = with cfg; ''
+> diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
+> @@ -1,5 +1,6 @@
+>  { lib, stdenv, fetchurl, autoreconfHook
+> -, mailutils, inetutils
+> +, mailutils, enableMail ? true
 
-Personally I find the `with cfg;` bit confusing... you don't gain much, I think it might be best to leave as `${cfg.data-dir}`... but that is just my opinion - feel free to entirely disregard this comment :+1:
+```suggestion
+, enableMail ? true, mailutils
+```
