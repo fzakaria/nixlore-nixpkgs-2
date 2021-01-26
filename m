@@ -1,23 +1,25 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
-Date: Tue, 26 Jan 2021 21:45:01 +0000
-Message-ID: <110652.rc564854585@nixpkgs.nixlore.dev>
-In-Reply-To: <110652.rc564668238@nixpkgs.nixlore.dev>
-References: <110652@nixpkgs.nixlore.dev> <110652.rc564668238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 2.0.0 -> 3.0.0
+Date: Tue, 26 Jan 2021 21:45:47 +0000
+Message-ID: <110895.c767848016@nixpkgs.nixlore.dev>
+In-Reply-To: <110895@nixpkgs.nixlore.dev>
+References: <110895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r564854585
-X-GitHub-Login: dguenther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110895#issuecomment-767848016
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -129,6 +130,9 @@ in stdenv.mkDerivation rec {
->    '';
->  
->    configurePhase = ''
-> +    # run yarn offline by default
-> +    echo '--install.offline true' >> .yarnrc
+Output of nixpkgs-review:
+```
+2 packages failed to build:
+python37Packages.intake python38Packages.intake
 
-As far as I can tell, this flag is only available in `.yarnrc`, not in the config -- I tried using `yarn config set` instead, but it seemed to have no effect.
+12 packages built:
+arrow-cpp python37Packages.datasets python37Packages.google-cloud-bigquery \
+python37Packages.ibis-framework python37Packages.pyarrow python37Packages.tokenizers \
+python37Packages.transformers python38Packages.datasets python38Packages.google-cloud-bigquery \
+python38Packages.pyarrow python38Packages.tokenizers python38Packages.transformers
+```
