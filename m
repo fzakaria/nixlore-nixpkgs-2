@@ -1,41 +1,72 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.gym: Remove stale substituteInPlace, pythonPackages.*: Disable tests, treewide: update permanent url redirects
-Date: Tue, 26 Jan 2021 09:40:26 +0000
-Message-ID: <110824.rc564373389@nixpkgs.nixlore.dev>
-In-Reply-To: <110824.rc564338369@nixpkgs.nixlore.dev>
-References: <110824@nixpkgs.nixlore.dev> <110824.rc564338369@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jan 2021 09:42:39 +0000
+Message-ID: <110824.c767424868@nixpkgs.nixlore.dev>
+In-Reply-To: <110824@nixpkgs.nixlore.dev>
+References: <110824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110824#discussion_r564373389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110824#issuecomment-767424868
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qreactor/default.nix b/pkgs/development/python-modules/qreactor/default.nix
-> @@ -24,14 +23,13 @@ buildPythonPackage rec {
-> [...]
-> -  ];
-> -
->    pythonImportsCheck = [
->      "qreactor"
->    ];
->  
-> +  # no tests executed
-> +  doCheck = false;
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-> If it's equivalent, why does pythonImportsCheck not need the pyqt5 input?
+Result of `nixpkgs-review pr 110824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It takes propagatedBuildInputs and does something like ``python -c 'import X'``
+3 packages marked as broken and skipped:
 
-> Also I'm still not sure what the advantage of explicitly disabling checks is
+- python37Packages.rl-coach
+- python38Packages.rl-coach
+- python39Packages.baselines
 
-We do not surprisingly execute tests when updating.
+  5 packages failed to build and are new build failures:
 
-> it just means when upstream ever starts adding tests we're likely to miss them.
+- inkcut: log was empty
+- inkscape-extensions.inkcut: log was empty
+- python37Packages.qreactor: log https://termbin.com/gzzs <https://termbin.com/gzzs>
+- python38Packages.qreactor: log https://termbin.com/j7rs <https://termbin.com/j7rs>
+- python39Packages.qreactor: log https://termbin.com/m31h <https://termbin.com/m31h>
 
-That is the duty of the maintainer to check. For Python the importsCheck is usually enough and catches the same bugs as running the tests itself for small packages. Most other test failures are logic mistakes.
+37 packages built:
 
-> Perhaps at least say something about it in the commit message?
-
-This is the 5th PR of this kind and to be honest I am to lazy to do a proper description.
+- coloredlogs (python38Packages.coloredlogs)
+- executor (python38Packages.executor)
+- ocrmypdf
+- python37Packages.baselines
+- python37Packages.capturer
+- python37Packages.coloredlogs
+- python37Packages.executor
+- python37Packages.gym
+- python37Packages.property-manager
+- python37Packages.qimage2ndarray
+- python37Packages.roboschool
+- python37Packages.rotate-backups
+- python37Packages.stytra
+- python37Packages.update-dotdee
+- python37Packages.zigpy-znp
+- python38Packages.baselines
+- python38Packages.capturer
+- python38Packages.gym
+- python38Packages.property-manager
+- python38Packages.qimage2ndarray
+- python38Packages.roboschool
+- rotate-backups (python38Packages.rotate-backups)
+- python38Packages.stytra
+- update-dotdee (python38Packages.update-dotdee)
+- python38Packages.zigpy-znp
+- python39Packages.capturer
+- python39Packages.coloredlogs
+- python39Packages.executor
+- python39Packages.gym
+- python39Packages.property-manager
+- python39Packages.qimage2ndarray
+- python39Packages.roboschool
+- python39Packages.rotate-backups
+- python39Packages.update-dotdee
+- python39Packages.zigpy-znp
+- qnotero
+- rofimoji
