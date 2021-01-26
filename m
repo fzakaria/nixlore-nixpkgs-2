@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: replace python and qt514 with python3 and qt5
-Date: Tue, 26 Jan 2021 15:08:35 +0000
-Message-ID: <110746.rc564584542@nixpkgs.nixlore.dev>
-In-Reply-To: <110746.rc563630309@nixpkgs.nixlore.dev>
-References: <110746@nixpkgs.nixlore.dev> <110746.rc563630309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-fhs-userenv: fixes for mount points
+Date: Tue, 26 Jan 2021 15:10:57 +0000
+Message-ID: <110825.c767608462@nixpkgs.nixlore.dev>
+In-Reply-To: <110825@nixpkgs.nixlore.dev>
+References: <110825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110746#discussion_r564584542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110825#issuecomment-767608462
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-> @@ -25,7 +25,7 @@ let
->      patches = (source.patches or [])
->        ++ [ ./fix-rnnoise-argument.patch ];
->  
-> -    nativeBuildInputs = [ pkg-config python qt5.qmake ]
-> +    nativeBuildInputs = [ pkg-config python3 qt5.qmake ]
+Links in `rambox-pro` still doesn't work for me, but this may be related to #108995 since I use `release-20.09`.
 
-I am not sure. It could double wrap maybe.
+My only issue with this PR is that it affects everything that uses `buildFHSUserEnv`, so the implications are probably bigger than I have as context.
+
+Maybe @Atemu or @abbradar can help reviewing here :thinking: ?
