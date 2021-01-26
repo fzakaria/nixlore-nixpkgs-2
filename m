@@ -1,33 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] linuxPackages.acpi-call: Replace commit with equivalent from master
-Date: Tue, 26 Jan 2021 14:19:56 +0000
-Message-ID: <110857.patch.0e80a5f6cb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] pythonPackages.nmigen-soc: Replace commit with equivalent, author changed
+Date: Tue, 26 Jan 2021 14:19:57 +0000
+Message-ID: <110857.patch.7c450f4674c5@nixpkgs.nixlore.dev>
 In-Reply-To: <110857@nixpkgs.nixlore.dev>
 References: <110857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857/commits/0e80a5f6cb1a5c6711c630153a326466f750cfc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857/commits/7c450f4674c5ac0de4cff66db59147a4df5923bc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/acpi-call/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nmigen-soc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/acpi-call/default.nix b/pkgs/os-specific/linux/acpi-call/default.nix
-index 87535b92e465..b79f0bd84f2f 100644
---- a/pkgs/os-specific/linux/acpi-call/default.nix
-+++ b/pkgs/os-specific/linux/acpi-call/default.nix
-@@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/nmigen-soc/default.nix b/pkgs/development/python-modules/nmigen-soc/default.nix
+index 4c15e65e62b2..afc0c63a38f8 100644
+--- a/pkgs/development/python-modules/nmigen-soc/default.nix
++++ b/pkgs/development/python-modules/nmigen-soc/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "acpi_call";
--    rev = "3d7c9fe5ed3fc5ed5bafd39d54b1fdc7a09ce710";
--    sha256 = "09kp8zl392h99wjwzqrdw2xcfnsc944hzmfwi8n1y7m2slpdybv3";
-+    rev = "fe4cd0124099b88b61f83006023bc0d95e742e75";
-+    sha256 = "1rksbg78i7y2wzam9p6kbhx8rmkaiq0kqg8nj7k0j6d25m79289s";
+     owner = "nmigen";
+     repo = "nmigen-soc";
+-    rev = "f1b009c7e075bca461d10ec963a7eaa3bf4dfc14";
++    rev = "f5b5cd563e8e8d081b0535c4554c02b5456ee8b4";
+     sha256 = "04kjaq9qp6ac3h0r1wlb4jyz56bb52l1rikmz1x7azvnr10xhrad";
    };
  
-   hardeningDisable = [ "pic" ];
