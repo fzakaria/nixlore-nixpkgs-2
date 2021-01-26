@@ -1,31 +1,62 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.cached-property: 1.5.1 -> 1.5.2
-Date: Tue, 26 Jan 2021 10:04:35 +0000
-Message-ID: <110835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cached-property: 1.5.1 -> 1.5.2
+Date: Tue, 26 Jan 2021 10:04:36 +0000
+Message-ID: <110835.patch.881073362e68@nixpkgs.nixlore.dev>
+In-Reply-To: <110835@nixpkgs.nixlore.dev>
+References: <110835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110835/commits/881073362e6843b09f2da0c02ce20524f78eb380
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110835
-base-commit: 117addb0f8387072dbb287a75846c97f0589a90c
+ .../cached-property/default.nix               | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cached-property/default.nix b/pkgs/development/python-modules/cached-property/default.nix
+index d25e2e963dc3..72bf870c37b5 100644
+--- a/pkgs/development/python-modules/cached-property/default.nix
++++ b/pkgs/development/python-modules/cached-property/default.nix
+@@ -1,28 +1,25 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+-, pytest
++, fetchPypi
++, pytestCheckHook
+ , freezegun
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cached-property";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+-  # conftest.py is missing in PyPI tarball
+-  src = fetchFromGitHub {
+-    owner = "pydanny";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0xh0pwmiikx0il9nnfyf034ydmlw6992s0d209agd9j5d3s2k5q6";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "9fa5755838eecbb2d234c3aa390bd80fbd3ac6b6869109bfc1b499f7bd89a130";
+   };
+ 
+-  checkInputs = [ pytest freezegun ];
++  checkInputs = [ pytestCheckHook freezegun ];
+ 
+-  # https://github.com/pydanny/cached-property/issues/131
+-  checkPhase = ''
+-    py.test -k "not test_threads_ttl_expiry"
+-  '';
++  disabledTests = [
++    # https://github.com/pydanny/cached-property/issues/131
++    "test_threads_ttl_expiry"
++  ];
+ 
+   meta = {
+     description = "A decorator for caching properties in classes";
