@@ -1,27 +1,18 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "kit-ty-kate" <kit-ty-kate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scenebuilder: init at 15.0.1 + scenic-view: init at 11.0.2
-Date: Tue, 26 Jan 2021 15:53:28 +0000
-Message-ID: <110398.c767637931@nixpkgs.nixlore.dev>
-In-Reply-To: <110398@nixpkgs.nixlore.dev>
-References: <110398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.7 -> 1.7.8
+Date: Tue, 26 Jan 2021 16:31:32 +0000
+Message-ID: <110374.c767664287@nixpkgs.nixlore.dev>
+In-Reply-To: <110374@nixpkgs.nixlore.dev>
+References: <110374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398#issuecomment-767637931
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110374#issuecomment-767664287
+X-GitHub-Login: kit-ty-kate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The derivation is built successfully, but clicking `Open` from the menu causes `GLib-GIO-ERROR`.
+The option the opam-repository took is to simply patch 1.7.7: https://github.com/ocaml/opam-repository/pull/18041.
+I'm not sure how NixOS deals with conflicts but since extlib and extlib-compat are incompatible it was not the right solution for us.
 
-Outputs:
-```console
-[nix-shell:~/.cache/nixpkgs-review/pr-110398]$ scenebuilder
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-Jan 26, 2021 11:01:16 PM com.oracle.javafx.scenebuilder.app.SceneBuilderApp logTimestamp
-INFO: JavaFX Scene Builder started
-
-(java:14910): GLib-GIO-ERROR **: 23:01:30.364: No GSettings schemas are installed on the system
-Trace/breakpoint trap (core dumped)
-
-```
+Furthermore the compat version adds more incompatible modules than previous version of extlib so I would suggest not to use it in NixOS.
