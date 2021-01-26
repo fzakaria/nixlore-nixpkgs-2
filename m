@@ -1,55 +1,24 @@
-From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
-Date: Tue, 26 Jan 2021 08:53:31 +0000
-Message-ID: <110832.rc564342222@nixpkgs.nixlore.dev>
-In-Reply-To: <110832.rc564316873@nixpkgs.nixlore.dev>
-References: <110832@nixpkgs.nixlore.dev> <110832.rc564316873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.4 -> 1.5
+Date: Tue, 26 Jan 2021 08:56:40 +0000
+Message-ID: <110830.c767399484@nixpkgs.nixlore.dev>
+In-Reply-To: <110830@nixpkgs.nixlore.dev>
+References: <110830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#discussion_r564342222
-X-GitHub-Login: HolgerPeters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#issuecomment-767399484
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/mercurial/4.9.nix b/pkgs/applications/version-management/mercurial/4.9.nix
-> @@ -10,7 +10,7 @@
->  }:
->  
->  let
-> -  inherit (python2Packages) docutils hg-git dulwich python;
-> +  inherit (python2Packages) docutils hg-git-0.8.2 dulwich python;
 
-sorry, not sure I understand I am fairly new to nix packaging. Like so?
+> **Edit:** Aha. This is because Relation.Binary.OrderMorphism has been deprecated and removed from std-lib's `Everything.agda`. As a consequence, we are no longer precompiling it; but on-demand compilation triggered by the categories library fails because of missing write permissions.
 
-```diff
-diff --git a/pkgs/applications/version-management/mercurial/4.9.nix b/pkgs/applications/version-management/mercurial/4.9.nix
-index 472ea0b7c20..3379f6a4138 100644
---- a/pkgs/applications/version-management/mercurial/4.9.nix
-+++ b/pkgs/applications/version-management/mercurial/4.9.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv, fetchurl, python2Packages, makeWrapper, unzip
- , guiSupport ? false, tk ? null
- , ApplicationServices
-+, hg-git ? hg-git-0.8
- , mercurialSrc ? fetchurl rec {
-     meta.name = "mercurial-${meta.version}";
-     meta.version = "4.9.1";
-@@ -10,7 +11,7 @@
- }:
+Yes, I agree that this is what happens.
 
- let
--  inherit (python2Packages) docutils hg-git-0.8.2 dulwich python;
-+  inherit (python2Packages) docutils hg-git dulwich python;
+> **Edit²:** I propose we upgrade standard-library to 1.5 (hence merge this pull request), but then also submit a pull request to upstream agda-categories, rendering it compatible with the new standard-library, and then update our package for agda-categories. What do you think?
 
- in python2Packages.buildPythonApplication {
+I think it's better to have it the other way around. The aim is to always have a working agda library set. Every package in the following set should build: `lib.filterAttrs (name: value: (builtins.isAttrs value && builtins.hasAttr "isAgdaDerivation" value && value.isAgdaDerivation && !value.meta.broken)) agdaPackages`
 
-@@ -24,7 +25,7 @@ in python2Packages.buildPythonApplication {
-   buildInputs = [ makeWrapper docutils unzip ]
-     ++ lib.optionals stdenv.isDarwin [ ApplicationServices ];
-
--  propagatedBuildInputs = [ hg-git-0.8.12 dulwich ];
-+  propagatedBuildInputs = [ hg-git dulwich ];
-
-   makeFlags = [ "PREFIX=$(out)" ];
-   ```
+So the PR to `agda-categories` should go first. Maybe they'll merge it very quickly, maybe they'll even release a new version soon. If this happens within a few days, update that as well, and we can merge both together. If it takes longer, we can temporarily point nixpkgs to the fixed fork.
