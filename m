@@ -1,54 +1,27 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "dguenther" <dguenther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Tue, 26 Jan 2021 16:21:44 +0000
-Message-ID: <110822.rc564645021@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
+Date: Tue, 26 Jan 2021 16:22:36 +0000
+Message-ID: <110652.rc564645653@nixpkgs.nixlore.dev>
+In-Reply-To: <110652.rc563226200@nixpkgs.nixlore.dev>
+References: <110652@nixpkgs.nixlore.dev> <110652.rc563226200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r564645021
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r564645653
+X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -166,11 +176,24 @@ in stdenv.mkDerivation rec {
 > [...]
-> +        LockPersonality = "true";
-> +        RestrictRealtime = "true";
-> +        RestrictSUIDSGID= "true";
-> +        RemoveIPC = "true";
-> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
-> +        SystemCallArchitectures = "native";
-> +        MemoryDenyWriteExecute = "true";
-> +	      DynamicUser = true;
+> +    # Playwright is only needed for tests, we can disable it for builds.
+> +    # There's an environment variable to disable downloads, but the package makes a breaking call to
+> +    # sw_vers before that variable is checked.
+> +    patch -p1 -i ${./darwin-playwright.patch}
+> +
+> +    # fsevents build fails on Darwin. It's an optional package, but the subsequent rebuild
+> +    # treats it as mandatory
+> +    patch -p1 -i ${./darwin-fsevents.patch}
 
-Other options of concern are:
-
-<dl>
-<dt>ProcSubset</dt>
-<dd>
-From systemd.exec(5) <https://www.freedesktop.org/software/systemd/man/systemd.exec.html>:
-
-<blockquote>this option is useful only in a few, specific cases, and is not suitable for most non-trivial programs.</blockquote>
-</dd>
-<dt>CapabilityBoundingSet</dt>
-<dd>Similar concerns with `SystemCallFilter`.</dd>
-<dt>ProtectHostname</dt>
-<dd>
-From systemd.exec(5) <https://www.freedesktop.org/software/systemd/man/systemd.exec.html>:
-<blockquote>Note that when this option is enabled for a service hostname changes no longer propagate from the system into the service, it is hence not suitable for services that need to take notice of system hostname changes dynamically.</blockquote>
-
-I have the feeling this might cause problems in some cases with the ACME API server.
-</dd>
-<dt>RestrictAddressFamilies</dt>
-<dd>I feel slightly uneasy about this one too, but maybe we can keep this one. Either way, I think we should include  `AF_UNIX` in the allowed protocols because of its wide use. Its absence might cause problems in future releases, if not now.</dd>
-</dl>
-
-Other minor stuff:
-
-<dl>
-<dt>ProtectSystem, ProtectHome, PrivateTmp, RestrictSUIDSGID, RemoveIPC</dt>
-<dd>These would be enabled when `DynamicUser` is enabled.</dd>
-</dl>
+Yep, added this
