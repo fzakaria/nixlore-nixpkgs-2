@@ -1,21 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix ar command path in GHC
-Date: Tue, 26 Jan 2021 09:14:49 +0000
-Message-ID: <110695.r576152678@nixpkgs.nixlore.dev>
-In-Reply-To: <110695@nixpkgs.nixlore.dev>
-References: <110695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediathekview: 13.5.1 -> 13.7.0
+Date: Tue, 26 Jan 2021 09:21:28 +0000
+Message-ID: <110833.c767412768@nixpkgs.nixlore.dev>
+In-Reply-To: <110833@nixpkgs.nixlore.dev>
+References: <110833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110695#pullrequestreview-576152678
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110833#issuecomment-767412768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I think this looks pretty good. Thanks a lot to both of you for your efforts! :+1:
+Result of `nixpkgs-review pr 110833` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Let's wait for the build bot to confirm that everything compiles, and then we should merge so that these patches make into this weeks merge of `haskell-updates` into `master`.
+1 package built:
 
-Reviewed-by: peti <peti@users.noreply.github.com>
+- mediathekview
