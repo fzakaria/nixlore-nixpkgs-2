@@ -1,18 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nicotine-plus: 1.4.1 -> 3.0.6
-Date: Tue, 26 Jan 2021 21:03:19 +0000
-Message-ID: <110888.c767826034@nixpkgs.nixlore.dev>
-In-Reply-To: <110888@nixpkgs.nixlore.dev>
-References: <110888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: replace python and qt514 with python3 and qt5
+Date: Tue, 26 Jan 2021 21:05:57 +0000
+Message-ID: <110746.merged.1611695157@nixpkgs.nixlore.dev>
+In-Reply-To: <110746@nixpkgs.nixlore.dev>
+References: <110746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110888#issuecomment-767826034
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110746
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-(nicotine-plus:12677): GLib-GIO-ERROR **: 21:42:56.631: No GSettings schemas are installed on the system
-fish: “nix run .#nicotine-plus” terminated by signal SIGTRAP (Trace or breakpoint trap)
-```
+Merged into master as 6d96b2655ea884c5a0a9a148671419ca110ace01.
