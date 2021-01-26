@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TerrorJack" <TerrorJack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
-Date: Tue, 26 Jan 2021 08:10:59 +0000
-Message-ID: <110832.rc564316873@nixpkgs.nixlore.dev>
-In-Reply-To: <110832@nixpkgs.nixlore.dev>
-References: <110832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix ar command path in GHC
+Date: Tue, 26 Jan 2021 08:16:50 +0000
+Message-ID: <110695.c767378930@nixpkgs.nixlore.dev>
+In-Reply-To: <110695@nixpkgs.nixlore.dev>
+References: <110695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#discussion_r564316873
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110695#issuecomment-767378930
+X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/mercurial/4.9.nix b/pkgs/applications/version-management/mercurial/4.9.nix
-> @@ -10,7 +10,7 @@
->  }:
->  
->  let
-> -  inherit (python2Packages) docutils hg-git dulwich python;
-> +  inherit (python2Packages) docutils hg-git-0.8.2 dulwich python;
-
-Please put the version in an inherit in top level and leave hg-git here.
+@cdepillabout https://gitlab.haskell.org/ghc/ghc/-/merge_requests/4885
