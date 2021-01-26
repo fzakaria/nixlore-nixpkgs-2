@@ -1,35 +1,41 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin.xnu: update and restructure
-Date: Tue, 26 Jan 2021 11:08:33 +0000
-Message-ID: <110840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin.apple-source-releases: better debug
+Date: Tue, 26 Jan 2021 11:08:34 +0000
+Message-ID: <110840.patch.2157526950fc@nixpkgs.nixlore.dev>
+In-Reply-To: <110840@nixpkgs.nixlore.dev>
+References: <110840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110840/commits/2157526950fc6edb0059f37f31033504a736bd40
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating darwin.xnu, this should fix most header issues in #101229.
-It contains part of #109368 and #110685 , only last commit is really related to this PR.
-
-cc @matthewbauer @veprbl @siraben @SuperSandro2000 , could some one call ofborg test darwin.xnu darwin.Libsystem ?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110840
-base-commit: efee2df4c47b310290d5ddd4f60ca288c1b7ebcc
+ pkgs/os-specific/darwin/apple-source-releases/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+index 234349315421..0dc66051e1f8 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+@@ -170,7 +170,7 @@ let
+     installCheckPhase = ''
+       cd $out/include
+ 
+-      result=$(diff -u "$appleHeadersPath" <(find * -type f | sort) --label "Listed in appleHeaders" --label "Found in \$out/include" || true)
++      result=$(diff -u "$appleHeadersPath" <(find * -type f | sort) --label "Listed in appleHeaders" --label "Found in $out/include" || true)
+ 
+       if [ -z "$result" ]; then
+         echo "Apple header list is matched."
+@@ -193,7 +193,8 @@ let
+   applePackage' = namePath: version: sdkName: sha256: let
+     pname = builtins.head (lib.splitString "/" namePath);
+     appleDerivation = appleDerivation' pname version sdkName sha256;
+-    callPackage = pkgs.newScope (packages // pkgs.darwin // { inherit appleDerivation; });
++
++    callPackage = pkgs.newScope (pkgs.darwin // packages // { inherit appleDerivation; });
+   in callPackage (./. + "/${namePath}");
+ 
+   applePackage = namePath: sdkName: sha256: let
