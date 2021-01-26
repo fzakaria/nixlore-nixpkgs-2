@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waifu2x-converter-cpp: 5.3.3 -> 5.3.4
-Date: Tue, 26 Jan 2021 15:32:23 +0000
-Message-ID: <110859.merged.1611675143@nixpkgs.nixlore.dev>
-In-Reply-To: <110859@nixpkgs.nixlore.dev>
-References: <110859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] treewide: Fix or comment where fetchFromGitHub fetches a commit which is not on a branch on the specified repo
+Date: Tue, 26 Jan 2021 15:32:52 +0000
+Message-ID: <110857.rc564604461@nixpkgs.nixlore.dev>
+In-Reply-To: <110857.rc564590227@nixpkgs.nixlore.dev>
+References: <110857@nixpkgs.nixlore.dev> <110857.rc564590227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857#discussion_r564604461
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6b9cff6cb88fea08b7b343308fafce9cc6f3915.
+> diff --git a/pkgs/applications/audio/artyFX/default.nix b/pkgs/applications/audio/artyFX/default.nix
+> @@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "openAVproductions";
+>      repo = "openAV-ArtyFX";
+> -    rev = "492587461b50d140455aa3c98d915eb8673bebf0";
+> +    rev = "8c542627d936a01b1d97825e7f26a8e95633f7aa";
+
+I don't really want to update anything with this PR. Could you open a new PR with that update?
