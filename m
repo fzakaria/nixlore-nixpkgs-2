@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: 2.46 -> 2.47
-Date: Tue, 26 Jan 2021 21:52:40 +0000
-Message-ID: <110021.r576793136@nixpkgs.nixlore.dev>
-In-Reply-To: <110021@nixpkgs.nixlore.dev>
-References: <110021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Wesnoth: 1.14.14 -> 1.14.15
+Date: Tue, 26 Jan 2021 23:32:11 +0000
+Message-ID: <109847.c767898934@nixpkgs.nixlore.dev>
+In-Reply-To: <109847@nixpkgs.nixlore.dev>
+References: <109847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110021#pullrequestreview-576793136
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109847#issuecomment-767898934
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Merging based on approval by @tomberek :+1:
