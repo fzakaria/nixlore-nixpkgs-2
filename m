@@ -1,32 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test/dnscrypt-wrapper: fix test
-Date: Tue, 26 Jan 2021 18:22:47 +0000
-Message-ID: <110871.patch.0b4d5b741baa@nixpkgs.nixlore.dev>
-In-Reply-To: <110871@nixpkgs.nixlore.dev>
-References: <110871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terragrunt: 0.27.1 -> 0.27.3
+Date: Tue, 26 Jan 2021 18:24:11 +0000
+Message-ID: <110864.c767736724@nixpkgs.nixlore.dev>
+In-Reply-To: <110864@nixpkgs.nixlore.dev>
+References: <110864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110871/commits/0b4d5b741baa91f583496acf9b135d00f87834cb
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110864#issuecomment-767736724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test was broken by the inclusion of the default dnscrypt-proxy
-configuration in e4c49db6.
----
- nixos/tests/dnscrypt-wrapper/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/nixos/tests/dnscrypt-wrapper/default.nix b/nixos/tests/dnscrypt-wrapper/default.nix
-index d5c09172308c..1bdd064e1130 100644
---- a/nixos/tests/dnscrypt-wrapper/default.nix
-+++ b/nixos/tests/dnscrypt-wrapper/default.nix
-@@ -31,6 +31,7 @@ import ../make-test-python.nix ({ pkgs, ... }: {
- 
-     client = { lib, ... }:
-       { services.dnscrypt-proxy2.enable = true;
-+        services.dnscrypt-proxy2.upstreamDefaults = false;
-         services.dnscrypt-proxy2.settings = {
-           server_names = [ "server" ];
-           static.server.stamp = "sdns://AQAAAAAAAAAAEDE5Mi4xNjguMS4xOjUzNTMgFEHYOv0SCKSuqR5CDYa7-58cCBuXO2_5uTSVU9wNQF0WMi5kbnNjcnlwdC1jZXJ0LnNlcnZlcg";
+Result of `nixpkgs-review pr 110864` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- terragrunt
