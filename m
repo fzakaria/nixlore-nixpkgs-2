@@ -1,21 +1,27 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediathekview: 13.5.1 -> 13.7.0
-Date: Tue, 26 Jan 2021 11:01:52 +0000
-Message-ID: <110833.c767468548@nixpkgs.nixlore.dev>
-In-Reply-To: <110833@nixpkgs.nixlore.dev>
-References: <110833@nixpkgs.nixlore.dev>
+Subject: Package request: Foxit Reader
+Date: Tue, 26 Jan 2021 11:07:03 +0000
+Message-ID: <110839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110833#issuecomment-767468548
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110839
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> 
-> > Version bump. **When testing please make a backup of yout configuration as citing from the release page:**
-> 
-> Does this require a changelog entry?
+**Project description**
 
-I guess in principal it would be nice to document that, but other packages like afaik syncthing and joplin had non-backwards compatible updates without changelog entries.
+Foxit Reader goes beyond a PDF viewer, it's ConnectedPDF Powered. ConnectedPDF is leading edge technology that powers cloud-based services for PDF files.
+
+The issue with this package is that it has a UI installer which makes it harder to package and the source is not open.
+
+**Metadata**
+
+* homepage URL: [Foxit Software](https://www.foxitsoftware.com)
+* source URL: [Foxit Reader](https://www.foxitsoftware.com/pdf-reader/)
+* license: [unfree](https://www.foxitsoftware.com/pdf-reader/eula.html)
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/110839
