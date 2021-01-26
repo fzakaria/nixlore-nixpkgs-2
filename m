@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] netdata: facilitate building netdata with cloud support
-Date: Mon, 25 Jan 2021 00:17:37 +0000
-Message-ID: <92782.c766467187@nixpkgs.nixlore.dev>
-In-Reply-To: <92782@nixpkgs.nixlore.dev>
-References: <92782@nixpkgs.nixlore.dev>
+Subject: Re: Can't run `getcap` in steam-run (symbol lookup error: getcap: undefined symbol: cap_get_nsowner)
+Date: Tue, 26 Jan 2021 17:02:01 +0000
+Message-ID: <92795.c767684538@nixpkgs.nixlore.dev>
+In-Reply-To: <92795@nixpkgs.nixlore.dev>
+References: <92795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#issuecomment-766467187
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92795#issuecomment-767684538
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 92782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- netdata
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
