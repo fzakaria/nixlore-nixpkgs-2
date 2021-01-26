@@ -1,64 +1,32 @@
-From: "tu-maurice" <valentin.gehrke@zom.bi>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.xapps: 1.8.9 -> 2.0.6
-Date: Tue, 26 Jan 2021 21:07:25 +0000
-Message-ID: <110890.patch.1d594486bdc1@nixpkgs.nixlore.dev>
-In-Reply-To: <110890@nixpkgs.nixlore.dev>
-References: <110890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.10
+Date: Tue, 26 Jan 2021 21:08:31 +0000
+Message-ID: <110863.c767828796@nixpkgs.nixlore.dev>
+In-Reply-To: <110863@nixpkgs.nixlore.dev>
+References: <110863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110890/commits/1d594486bdc175909b328b2471e161c330e795e1
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#issuecomment-767828796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/cinnamon/xapps/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
-index f9429a071cc6..7be80048e3c2 100644
---- a/pkgs/desktops/cinnamon/xapps/default.nix
-+++ b/pkgs/desktops/cinnamon/xapps/default.nix
-@@ -1,5 +1,4 @@
- { fetchFromGitHub
--, fetchpatch
- , glib
- , gobject-introspection
- , gtk3
-@@ -22,22 +21,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xapps";
--  version = "1.8.9";
-+  version = "2.0.6";
- 
-   outputs = [ "out" "dev" ];
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/linuxmint/xapp/pull/110/commits/208563d4e2bbcfbeb4425d05f649867065c37615.patch";
--      sha256 = "0brqndfgawhayrm36cjh6fkff274729jivjq3h5jx93lprvl2zih";
--    })
--  ];
--
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "01jx7612p0c0pi0r7fn5g08s6zjfmq1gfm5hi0fkzl0fxf2cx7a7";
-+    sha256 = "11qbz547qlfsvkz4bdxhryrsf10aw5jc2f1glbik7pvmmm87gf4f";
-   };
- 
-   # TODO: https://github.com/NixOS/nixpkgs/issues/36468
-@@ -91,6 +83,10 @@ stdenv.mkDerivation rec {
-     # Patch pastebin & inxi location
-     sed "s|/usr/bin/pastebin|$out/bin/pastebin|" -i scripts/upload-system-info
-     sed "s|'inxi'|'${inxi}/bin/inxi'|" -i scripts/upload-system-info
-+
-+    # Patch gtk3 module target dir
-+    substituteInPlace libxapp/meson.build \
-+         --replace "gtk3_dep.get_pkgconfig_variable('libdir')" "'$out'"
-   '';
- 
-   meta = with lib; {
+Result of `nixpkgs-review pr 110863` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- collectd
+- collectd-data
+
+  1 package failed to build and already failed to build on hydra master:
+
+- domoticz: log https://termbin.com/w3wm <https://termbin.com/w3wm>
+
+2 packages built:
+
+- mosquitto (mosquitto-1)
+- mosquitto-2
