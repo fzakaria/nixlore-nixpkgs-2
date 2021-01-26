@@ -1,46 +1,22 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: broadcom_sta: wifi interface showing up as eth0 since a recent nixos-unstable update
-Date: Tue, 26 Jan 2021 22:07:09 +0000
-Message-ID: <110898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: 0.8.0 -> 0.9.0
+Date: Tue, 26 Jan 2021 22:09:13 +0000
+Message-ID: <110879.c767859989@nixpkgs.nixlore.dev>
+In-Reply-To: <110879@nixpkgs.nixlore.dev>
+References: <110879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110898
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110879#issuecomment-767859989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-My wifi don't seem to work and I only see a eth0 interface. I don't have an ethernet port on this laptop.
+Result of `nixpkgs-review pr 110879` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I think eth0 is supposed to get renamed to wlp2s0.
+1 package built:
 
-I'm deploying from my desktop to my laptop using deploy.rs. Maybe there's a problem too with my config.
-
-**To Reproduce**
-1. install the latest nixos-unstable
-2. run `ip a`
-
-**Expected behavior**
-
-**Screenshots**
-
-**Additional context**
-
-**Notify maintainers**
-
-@phreedom
-
-**Metadata**
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110898
+- starboard
