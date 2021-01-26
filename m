@@ -1,27 +1,22 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Tue, 26 Jan 2021 14:55:22 +0000
-Message-ID: <110822.rc564573654@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.patch.ddd8849c8273@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.patch.ddd8849c8273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: 0.4.4 -> 0.5.0
+Date: Tue, 26 Jan 2021 14:57:54 +0000
+Message-ID: <110837.c767599708@nixpkgs.nixlore.dev>
+In-Reply-To: <110837@nixpkgs.nixlore.dev>
+References: <110837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r564573654
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110837#issuecomment-767599708
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +  options = {
-> +    services.step-ca = {
-> +      enable = lib.mkEnableOption "Step CA PKI Server.";
-> +      stateDir = lib.mkOption {
-> +        type = lib.types.str;
-> +        default = "step-ca";
-> +        description = "Directory name in /var/lib/ to store Step CA Service data";
-> +      };
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Maybe remove this option entirely? I think it's rarely, if ever, going to be changed.
+Result of `nixpkgs-review pr 110837` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- neovim-nightly-unwrapped: log https://termbin.com/go51x <https://termbin.com/go51x>
