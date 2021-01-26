@@ -1,27 +1,23 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "indocomsoft" <indocomsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
-Date: Tue, 26 Jan 2021 01:52:45 +0000
-Message-ID: <110629.rc564162245@nixpkgs.nixlore.dev>
-In-Reply-To: <110629.patch.264d47e82d99@nixpkgs.nixlore.dev>
-References: <110629@nixpkgs.nixlore.dev> <110629.patch.264d47e82d99@nixpkgs.nixlore.dev>
+Subject: Re: qemu 5.2.0: rm: cannot remove '.../share/applications/qemu.desktop': No such file or directory
+Date: Tue, 26 Jan 2021 02:01:31 +0000
+Message-ID: <110772.c767232543@nixpkgs.nixlore.dev>
+In-Reply-To: <110772@nixpkgs.nixlore.dev>
+References: <110772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#discussion_r564162245
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110772#issuecomment-767232543
+X-GitHub-Login: indocomsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  # has no tests
-> +  doCheck = false;
-> +  
-> +  pythonImportsCheck = [ "ec2instanceconnectcli" ];
-> +
-> +  meta = with lib; {
-> +    description = "Command Line Interface for AWS EC2 Instance Connect";
-> +    homepage = "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html";
+It was actually pulled in as part of my nixos configuration:
+```
+  boot.binfmt.emulatedSystems = [
+    "aarch64-linux"
+    "armv7l-linux"
+  ];
+```
 
-Another viable option here would be https://github.com/aws/aws-ec2-instance-connect-cli
+I suspect this is the reason that the desktop files are not created, and thus cannot be removed?
