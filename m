@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/consul: add types
-Date: Tue, 26 Jan 2021 19:50:23 +0000
-Message-ID: <110880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/consul: add types
+Date: Tue, 26 Jan 2021 19:50:24 +0000
+Message-ID: <110880.patch.b0d9ce74cd4f@nixpkgs.nixlore.dev>
+In-Reply-To: <110880@nixpkgs.nixlore.dev>
+References: <110880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110880/commits/b0d9ce74cd4f8ed21fe0df010397ac1820d5e807
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110880
-base-commit: e5ce05cc1eee0b8d890726e9826791ef95c51793
+ nixos/modules/services/networking/consul.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+index f7d2afead06c..bfaea4e167c2 100644
+--- a/nixos/modules/services/networking/consul.nix
++++ b/nixos/modules/services/networking/consul.nix
+@@ -99,6 +99,7 @@ in
+ 
+       extraConfig = mkOption {
+         default = { };
++        type = types.attrsOf types.anything;
+         description = ''
+           Extra configuration options which are serialized to json and added
+           to the config.json file.
