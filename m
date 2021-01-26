@@ -1,70 +1,44 @@
-From: "Anna Kudriavtsev" <anna328p@gmail.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] byrd: init at git-20200312
-Date: Tue, 26 Jan 2021 04:30:26 +0000
-Message-ID: <110831.patch.4b01132b14eb@nixpkgs.nixlore.dev>
-In-Reply-To: <110831@nixpkgs.nixlore.dev>
-References: <110831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.4 -> 1.5
+Date: Tue, 26 Jan 2021 05:11:08 +0000
+Message-ID: <110830.c767300084@nixpkgs.nixlore.dev>
+In-Reply-To: <110830@nixpkgs.nixlore.dev>
+References: <110830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110831/commits/4b01132b14eb8b69619c79c8955604786bde9b93
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#issuecomment-767300084
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terminal-emulators/byrd/default.nix       | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/terminal-emulators/byrd/default.nix
+The test run succeeded just fine! :-)
 
-diff --git a/pkgs/applications/terminal-emulators/byrd/default.nix b/pkgs/applications/terminal-emulators/byrd/default.nix
-new file mode 100644
-index 000000000000..2bb77f301e6b
---- /dev/null
-+++ b/pkgs/applications/terminal-emulators/byrd/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, vte, libconfig, glib, pkg-config }:
-+
-+stdenv.mkDerivation {
-+  pname = "byrd";
-+  version = "1.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "Flyken271";
-+    repo = "Byrd";
-+    rev = "b65b677ea504592e4d3b45c32bb75342e03956f5";
-+    sha256 = "1d575bly2ywgp8nmsddr976i5w3nvh23h8lak2n4m2rjmm3n9wxg";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ vte glib libconfig ];
-+
-+  buildPhase = ''
-+    gcc main.c -o byrd $(pkg-config --libs --cflags vte-2.91 libconfig)
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    install -m 0755 -t $out/bin byrd
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A simple and easy terminal for Linux written in C";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ anna328p ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2e37677aca30..75df629d5475 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -743,6 +743,8 @@ in
- 
-   archi = callPackage ../tools/misc/archi { };
- 
-+  byrd = callPackage ../applications/terminal-emulators/byrd {};
-+
-   cool-retro-term = libsForQt5.callPackage ../applications/terminal-emulators/cool-retro-term { };
- 
-   eterm = callPackage ../applications/terminal-emulators/eterm { };
+However, I noticed a problem with the categories library. After upgrading to stdlib 1.5, its compilation fails with:
+
+```
+ Checking Categories.Adjoint.Instance.0-Truncation (/build/source/src/Categories/Adjoint/Instance/0-Truncation.agda).
+  Checking Categories.Category.Construction.0-Groupoid (/build/source/src/Categories/Category/Construction/0-Groupoid.agda). 
+  Checking Categories.Category.Instance.Groupoids (/build/source/src/Categories/Category/Instance/Groupoids.agda).
+  Checking Categories.Functor.Instance.0-Truncation (/build/source/src/Categories/Functor/Instance/0-Truncation.agda).
+ Checking Categories.Adjoint.Instance.01-Truncation (/build/source/src/Categories/Adjoint/Instance/01-Truncation.agda).
+  Checking Relation.Binary.OrderMorphism (/nix/store/0wbmxylcp4mjm40ghj6rf7d1lhafly9s-standard-library-1.5/src/Relation/Binary/OrderMorphism.agda).
+Failed to write interface /nix/store/0wbmxylcp4mjm40ghj6rf7d1lhafly9s-standard-library-1.5/src/Relation/Binary/OrderMorphism.agdai.
+/build/source/src/Categories/Adjoint/Instance/01-Truncation.agda:11,1-60
+/nix/store/0wbmxylcp4mjm40ghj6rf7d1lhafly9s-standard-library-1.5/src/Relation/Binary/OrderMorphism.agdai:
+openBinaryFile: permission denied (Permission denied)
+builder for '/nix/store/98q18lp471h0mzj79afxqspz82i1375d-agda-categories-0.1.4.drv' failed with exit code 1
+cannot build derivation '/nix/store/ippc4pcj16qmdsa879qb9f7cp63mgi7a-libraries.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3crj84m1avs17ljgsm4v6nby16y0272m-agdaWithPackages-2.6.1.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/3crj84m1avs17ljgsm4v6nby16y0272m-agdaWithPackages-2.6.1.2.drv' failed
+```
+
+You should be able to reproduce this with
+
+    $ nix-shell -I nixpkgs=https://github.com/iblech/nixpkgs/archive/patch-agdastdlib15.tar.gz -p "agda.withPackages (p: [ p.standard-library p.agda-categories ])"
+
+I will try to look into that tomorrow (but can't promise).
+
+**Edit:** Aha. This is because Relation.Binary.OrderMorphism has been deprecated and removed from std-lib's `Everything.agda`. As a consequence, we are no longer precompiling it; but on-demand compilation triggered by the categories library fails because of missing write permissions.
+
+**Edit²:** I propose we upgrade standard-library to 1.5 (hence merge this pull request), but then also submit a pull request to upstream agda-categories, rendering it compatible with the new standard-library, and then update our package for agda-categories. What do you think?
