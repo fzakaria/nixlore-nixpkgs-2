@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
-Date: Mon, 25 Jan 2021 23:56:57 +0000
-Message-ID: <110629.r575903885@nixpkgs.nixlore.dev>
-In-Reply-To: <110629@nixpkgs.nixlore.dev>
-References: <110629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-horizon-client: 2006 -> 2012
+Date: Tue, 26 Jan 2021 00:29:10 +0000
+Message-ID: <110780.c767200307@nixpkgs.nixlore.dev>
+In-Reply-To: <110780@nixpkgs.nixlore.dev>
+References: <110780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#pullrequestreview-575903885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110780#issuecomment-767200307
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- vmware-horizon-client
