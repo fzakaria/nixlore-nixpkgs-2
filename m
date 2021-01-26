@@ -1,53 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.10
-Date: Tue, 26 Jan 2021 18:07:14 +0000
-Message-ID: <110863.c767726080@nixpkgs.nixlore.dev>
-In-Reply-To: <110863@nixpkgs.nixlore.dev>
-References: <110863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: modules/prometheus: finish exporter setup
+Date: Tue, 26 Jan 2021 18:09:35 +0000
+Message-ID: <110870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#issuecomment-767726080
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110870
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+The last step, in which the exporter is hooked up to the server, was missing.
 
-Result of `nixpkgs-review pr 110863` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+See https://christine.website/blog/prometheus-grafana-loki-nixos-2020-11-20
 
-5 packages built:
+###### Motivation for this change
 
-- collectd
-- collectd-data
-- domoticz
-- mosquitto (mosquitto-1)
-- mosquitto-2
+###### Things done
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-mosquitto-2:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern '/sbin/ldconfig' doesn't match anything in file 'lib/CMakeLists.txt'
-substituteStream(): WARNING: pattern '/sbin/ldconfig' doesn't match anything in file 'lib/cpp/CMakeLists.txt'
-substituteStream(): WARNING: pattern '/sbin/ldconfig' doesn't match anything in file 'src/CMakeLists.txt'
-```
-Please check the offending substituteInPlace for typos or changes in source.
-
-mosquitto:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern '/sbin/ldconfig' doesn't match anything in file 'lib/CMakeLists.txt'
-substituteStream(): WARNING: pattern '/sbin/ldconfig' doesn't match anything in file 'lib/cpp/CMakeLists.txt'
-substituteStream(): WARNING: pattern '/sbin/ldconfig' doesn't match anything in file 'src/CMakeLists.txt'
-```
-Please check the offending substituteInPlace for typos or changes in source.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110870
+base-commit: 44b20586717defe6765f258f5acbcea89de7a440
