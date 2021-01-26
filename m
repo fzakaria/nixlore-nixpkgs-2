@@ -1,27 +1,26 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Tue, 26 Jan 2021 16:32:54 +0000
-Message-ID: <110822.rc564653946@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
+Date: Tue, 26 Jan 2021 16:42:31 +0000
+Message-ID: <110652.rc564661426@nixpkgs.nixlore.dev>
+In-Reply-To: <110652.rc563695148@nixpkgs.nixlore.dev>
+References: <110652@nixpkgs.nixlore.dev> <110652.rc563695148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r564653946
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r564661426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        LockPersonality = "true";
-> +        RestrictRealtime = "true";
-> +        RestrictSUIDSGID= "true";
-> +        RemoveIPC = "true";
-> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
-> +        SystemCallArchitectures = "native";
-> +        MemoryDenyWriteExecute = "true";
-> +	      DynamicUser = true;
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, stdenv, fetchFromGitHub, buildGoModule, makeWrapper, runCommand
+>  , moreutils, jq, git, zip, rsync, pkg-config, yarn, python2
+> -, nodejs-12_x, libsecret, xorg, ripgrep, nettools }:
+> +, nodejs-12_x, libsecret, xorg, ripgrep, darwin}:
 
-The remaining options looks fine to me.
+You need to add the following between the two {} in the call Package call in all-packages:
+
+```
+inherit (darwin.apple_sdk.frameworks AppKit
+```
