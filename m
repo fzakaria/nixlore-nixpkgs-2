@@ -1,19 +1,33 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
-Date: Tue, 26 Jan 2021 04:22:40 +0000
-Message-ID: <110663.c767286840@nixpkgs.nixlore.dev>
-In-Reply-To: <110663@nixpkgs.nixlore.dev>
-References: <110663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] byrd: init at git-20200312
+Date: Tue, 26 Jan 2021 04:30:25 +0000
+Message-ID: <110831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-767286840
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110831
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you reuse the top-level kak-lsp package like it is done for parinfer-rust and rep?
+###### Motivation for this change
 
-Sorry, I'm confused. This PR (the latest commit) changes the file `pkgs/tools/misc/kak-lsp/default.nix` and that file is already referenced in `pkgs/top-level/all-packages.nix`. If this is not what you expect, then could you please elaborate ?
+byrd is a simple terminal emulator.
 
-Thanks!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110831
+base-commit: ebc22e9921fbcc66ce4c4711e79ba5eb1cc01495
