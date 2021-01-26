@@ -1,35 +1,36 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mediathekview: 13.5.1 -> 13.7.0
-Date: Tue, 26 Jan 2021 08:03:08 +0000
-Message-ID: <110833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mediathekview: 13.5.1 -> 13.7.0
+Date: Tue, 26 Jan 2021 08:03:09 +0000
+Message-ID: <110833.patch.fe1e5e369857@nixpkgs.nixlore.dev>
+In-Reply-To: <110833@nixpkgs.nixlore.dev>
+References: <110833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110833/commits/fe1e5e369857f30dc2f8d462994aa5f8d7a86fdf
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump. **When testing please make a backup of yout configuration as citing from the release page:**
-
-**Erstellt vor dem Update zwingend ein Backup eurer Konfiguration! Ein Mischbetrieb von 13.7 und älteren Versionen ist ohne Verlust von Downloadhistorie und anderen Parametern NICHT möglich!!!**
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110833
-base-commit: f0a821afc5c66c9878665073c2b247790f269088
+ pkgs/applications/video/mediathekview/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
+index 6a8731dd72eb..ccb512744920 100644
+--- a/pkgs/applications/video/mediathekview/default.nix
++++ b/pkgs/applications/video/mediathekview/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, makeWrapper, jre }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "13.5.1";
++  version = "13.7.0";
+   pname = "mediathekview";
+   src = fetchurl {
+     url = "https://download.mediathekview.de/stabil/MediathekView-${version}-linux.tar.gz";
+-    sha256 = "0fixr6drim0wmh4q44zikcla4mrnm44nm95d5naqsgx6idalddrc";
++    sha256 = "sha256-9SQUsxs/Zt7YaZo6FdeEF3MOUO3IbkDGwV5i72/X4bk=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
