@@ -1,12 +1,12 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] varnish62: 6.2.2 -> 6.2.3
-Date: Tue, 26 Jan 2021 21:12:43 +0000
-Message-ID: <110892.patch.bfc2799d5138@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] varnish63: 6.3.1 -> 6.3.2
+Date: Tue, 26 Jan 2021 21:12:44 +0000
+Message-ID: <110892.patch.9a6fb4d89587@nixpkgs.nixlore.dev>
 In-Reply-To: <110892@nixpkgs.nixlore.dev>
 References: <110892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110892/commits/bfc2799d5138dd69f05e3f9c6275e785874a268d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110892/commits/9a6fb4d89587ad9ecba9c0bd3b0107a5c23bc823
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index eee2eb825e8a..d7ac051c4e97 100644
+index d7ac051c4e97..1fbb36257d26 100644
 --- a/pkgs/servers/varnish/default.nix
 +++ b/pkgs/servers/varnish/default.nix
-@@ -45,8 +45,8 @@ in
-     sha256 = "0njs6xpc30nc4chjdm4d4g63bigbxhi4dc46f4az3qcz51r8zl2a";
-   };
-   varnish62 = common {
--    version = "6.2.2";
--    sha256 = "10s3qdvb95pkwp3wxndrigb892h0109yqr8dw4smrhfi0knhnfk5";
-+    version = "6.2.3";
-+    sha256 = "02b6pqh5j1d4n362n42q42bfjzjrngd6x49b13q7wzsy6igd1jsy";
+@@ -49,7 +49,7 @@ in
+     sha256 = "02b6pqh5j1d4n362n42q42bfjzjrngd6x49b13q7wzsy6igd1jsy";
    };
    varnish63 = common {
-     version = "6.3.1";
+-    version = "6.3.1";
+-    sha256 = "0xa14pd68zpi5hxcax3arl14rcmh5d1cdwa8gv4l5f23mmynr8ni";
++    version = "6.3.2";
++    sha256 = "1f5ahzdh3am6fij5jhiybv3knwl11rhc5r3ig1ybzw55ai7788q8";
+   };
+ }
