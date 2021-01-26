@@ -1,23 +1,34 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: replace python and qt514 with python3 and qt5
-Date: Tue, 26 Jan 2021 10:19:47 +0000
-Message-ID: <110746.rc564399940@nixpkgs.nixlore.dev>
-In-Reply-To: <110746.rc563630309@nixpkgs.nixlore.dev>
-References: <110746@nixpkgs.nixlore.dev> <110746.rc563630309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.teslajsonpy: 0.10.4 -> 0.11.0
+Date: Tue, 26 Jan 2021 10:20:11 +0000
+Message-ID: <110836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110746#discussion_r564399940
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110836
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-> @@ -25,7 +25,7 @@ let
->      patches = (source.patches or [])
->        ++ [ ./fix-rnnoise-argument.patch ];
->  
-> -    nativeBuildInputs = [ pkg-config python qt5.qmake ]
-> +    nativeBuildInputs = [ pkg-config python3 qt5.qmake ]
+###### Motivation for this change
+Update to latest upstream release 0.11.0
 
-Is it safe to replace callPackages with libsForQt5.callPackage?
+Change log: https://github.com/zabuldon/teslajsonpy/blob/dev/CHANGELOG.md#v0110-2021-01-12
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110836
+base-commit: 117addb0f8387072dbb287a75846c97f0589a90c
