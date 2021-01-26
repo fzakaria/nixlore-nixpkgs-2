@@ -1,25 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yams: init at 0.7.3
-Date: Tue, 26 Jan 2021 20:56:38 +0000
-Message-ID: <110887.rc564827234@nixpkgs.nixlore.dev>
-In-Reply-To: <110887.patch.5036a877761e@nixpkgs.nixlore.dev>
-References: <110887@nixpkgs.nixlore.dev> <110887.patch.5036a877761e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ZTS: init zfs test suite nixos tests (WIP)
+Date: Tue, 26 Jan 2021 21:02:58 +0000
+Message-ID: <110873.rc564830920@nixpkgs.nixlore.dev>
+In-Reply-To: <110873@nixpkgs.nixlore.dev>
+References: <110873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110887#discussion_r564827234
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110873#discussion_r564830920
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/yams/default.nix b/pkgs/applications/audio/yams/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, fetchgit, python3Packages }:
-> +
-> +python3Packages.buildPythonPackage rec {
-> +  pname = "yams";
-> +  version = "0.7.3";
-> +
-> +  src = fetchgit {
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -146,7 +146,8 @@ let
+>          done
+>  
+>          # Remove tests because they add a runtime dependency on gcc
+> -        rm -rf $out/share/zfs/zfs-tests
+> +        # TODO(mindavi): Should we optionally remove these? How does that work?
+> +        #rm -rf $out/share/zfs/zfs-tests
 
-Use `fetchFromGitHub`.
+Just put them in a different output.
