@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.9.9-3 -> 0.9.10-5
-Date: Tue, 26 Jan 2021 18:37:04 +0000
-Message-ID: <110865.merged.1611686224@nixpkgs.nixlore.dev>
-In-Reply-To: <110865@nixpkgs.nixlore.dev>
-References: <110865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
+Date: Tue, 26 Jan 2021 18:42:28 +0000
+Message-ID: <110663.r576651697@nixpkgs.nixlore.dev>
+In-Reply-To: <110663@nixpkgs.nixlore.dev>
+References: <110663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110865
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#pullrequestreview-576651697
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bacfe1b23042f101ca133feb098a673302b670d8.
+Approved.
+
+Thank you!
+
+Result of `nixpkgs-review pr 110663` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kak-lsp
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
