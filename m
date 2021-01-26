@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2instanceconnectcli: init at 1.0.2
-Date: Tue, 26 Jan 2021 15:00:29 +0000
-Message-ID: <110629.rc564578006@nixpkgs.nixlore.dev>
-In-Reply-To: <110629.rc564162245@nixpkgs.nixlore.dev>
-References: <110629@nixpkgs.nixlore.dev> <110629.rc564162245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rr: Build with gcc9
+Date: Tue, 26 Jan 2021 15:02:14 +0000
+Message-ID: <110846.c767602652@nixpkgs.nixlore.dev>
+In-Reply-To: <110846@nixpkgs.nixlore.dev>
+References: <110846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110629#discussion_r564578006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110846#issuecomment-767602652
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  # has no tests
-> +  doCheck = false;
-> +  
-> +  pythonImportsCheck = [ "ec2instanceconnectcli" ];
-> +
-> +  meta = with lib; {
-> +    description = "Command Line Interface for AWS EC2 Instance Connect";
-> +    homepage = "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html";
+We could ask upstream, I suppose.
 
-I think that would be better.
+I had looked into this shortly and couldn't see any patch or report matching this.  (I tried building their master with our expression, too)  Also, Fedora uses gcc 10 and I couldn't spot any countermeasure [there](https://src.fedoraproject.org/rpms/rr/tree/master) either.  Overall I don't understand why this happens, though my knowledge about using assembler in C like this is basically zero.
