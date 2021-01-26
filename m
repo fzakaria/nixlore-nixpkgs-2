@@ -1,21 +1,21 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scenebuilder: init at 15.0.1 + scenic-view: init at 11.0.2
-Date: Tue, 26 Jan 2021 19:20:39 +0000
-Message-ID: <110398.c767769958@nixpkgs.nixlore.dev>
-In-Reply-To: <110398@nixpkgs.nixlore.dev>
-References: <110398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.19.0 -> 2.20.0
+Date: Tue, 26 Jan 2021 21:42:47 +0000
+Message-ID: <110513.c767846534@nixpkgs.nixlore.dev>
+In-Reply-To: <110513@nixpkgs.nixlore.dev>
+References: <110513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398#issuecomment-767769958
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110513#issuecomment-767846534
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing, it seems that due to javafx using gtk adding gappsWrapperArgs to the wrapper might be necessary. On my system this seems to be propagated somewhere in my system environment, so I cannot really tell if this is sufficient.
+**Reminder: Please review!**
 
-Just for reference, are you running on nixos or on a different distribution? I'm testing on nixos-unstable with i3 as a window manager (usually I'm the one with the missing desktop environment variables :D).
+Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-I only added the hook for scenebuilder, it might be also needed for scenic-view.
+---
 
-Another problem I've noticed is that font selection dialogs do not work, I get "Several fonts have same family and style". But I suspect that this is not really packaging related.
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
