@@ -1,27 +1,27 @@
-From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
-Date: Tue, 26 Jan 2021 08:43:21 +0000
-Message-ID: <110832.rc564335718@nixpkgs.nixlore.dev>
-In-Reply-To: <110832.rc564315664@nixpkgs.nixlore.dev>
-References: <110832@nixpkgs.nixlore.dev> <110832.rc564315664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.gym: Remove stale substituteInPlace, pythonPackages.*: Disable tests, treewide: update permanent url redirects
+Date: Tue, 26 Jan 2021 08:47:37 +0000
+Message-ID: <110824.rc564338369@nixpkgs.nixlore.dev>
+In-Reply-To: <110824@nixpkgs.nixlore.dev>
+References: <110824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#discussion_r564335718
-X-GitHub-Login: HolgerPeters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110824#discussion_r564338369
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hg-git/0.8.12.nix b/pkgs/development/python-modules/hg-git/0.8.12.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/python-modules/qreactor/default.nix b/pkgs/development/python-modules/qreactor/default.nix
+> @@ -24,14 +23,13 @@ buildPythonPackage rec {
 > [...]
-> +      sha256 = "12r4qzbc5xcqwv0kvf8g4wjji7n45421zkbf6i75vyi4nl6n4j15";
-> +    };
-> +
-> +  meta = with lib; {
-> +    description = "Push and pull from a Git server using Mercurial";
-> +    homepage = "http://hg-git.github.com/";
-> +    maintainers = with maintainers; [ koral ];
-> +    license = stdenv.lib.licenses.gpl2;
+> -  ];
+> -
+>    pythonImportsCheck = [
+>      "qreactor"
+>    ];
+>  
+> +  # no tests executed
+> +  doCheck = false;
 
-gpl2Only https://foss.heptapod.net/mercurial/hg-git/-/blob/branch/default/COPYING
+Why remove this? While there are no explicit tests, it does test compiling the code works, right?
