@@ -1,33 +1,51 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.trivialBuild: add missing stdenv argument
-Date: Tue, 26 Jan 2021 14:59:52 +0000
-Message-ID: <110861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.trivialBuild: add missing stdenv argument
+Date: Tue, 26 Jan 2021 14:59:53 +0000
+Message-ID: <110861.patch.f46bfb972d13@nixpkgs.nixlore.dev>
+In-Reply-To: <110861@nixpkgs.nixlore.dev>
+References: <110861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110861/commits/f46bfb972d1313b1c201569e373fe225fb803ae4
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fix fallout of #110687 (generic.nix requires stdenv).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110861
-base-commit: b749b2afa6f4ec5467c0e1cb3b86bb6a16056253
+ pkgs/build-support/emacs/generic.nix | 2 +-
+ pkgs/build-support/emacs/trivial.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/emacs/generic.nix b/pkgs/build-support/emacs/generic.nix
+index 588699517baf..d84fa24923df 100644
+--- a/pkgs/build-support/emacs/generic.nix
++++ b/pkgs/build-support/emacs/generic.nix
+@@ -1,6 +1,6 @@
+ # generic builder for Emacs packages
+ 
+-{ lib, stdenv, emacs, texinfo }:
++{ lib, stdenv, emacs, texinfo, ... }:
+ 
+ with lib;
+ 
+diff --git a/pkgs/build-support/emacs/trivial.nix b/pkgs/build-support/emacs/trivial.nix
+index 9a36b44a270d..f1aa078df272 100644
+--- a/pkgs/build-support/emacs/trivial.nix
++++ b/pkgs/build-support/emacs/trivial.nix
+@@ -1,12 +1,12 @@
+ # trivial builder for Emacs packages
+ 
+-{ lib, texinfo, ... }@envargs:
++{ callPackage, lib, ... }@envargs:
+ 
+ with lib;
+ 
+ args:
+ 
+-import ./generic.nix envargs ({
++callPackage ./generic.nix envargs ({
+   buildPhase = ''
+     runHook preBuild
+ 
