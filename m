@@ -1,15 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sudo:_1.9.5p1_=E2=86=92_1.9.5p2?=
-Date: Tue, 26 Jan 2021 19:11:28 +0000
-Message-ID: <110872.c767764759@nixpkgs.nixlore.dev>
-In-Reply-To: <110872@nixpkgs.nixlore.dev>
-References: <110872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wasabi: 0.8.0 -> 0.8.1
+Date: Tue, 26 Jan 2021 19:13:08 +0000
+Message-ID: <110869.c767765671@nixpkgs.nixlore.dev>
+In-Reply-To: <110869@nixpkgs.nixlore.dev>
+References: <110869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110872#issuecomment-767764759
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110869#issuecomment-767765671
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in 93c2261684ea8c65606d7167b5d52b8da7d7778a.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages failed to build and are new build failures:
+
+- python37Packages.textacy: log https://termbin.com/1qk9 <https://termbin.com/1qk9>
+- python38Packages.textacy: log https://termbin.com/7ha9 <https://termbin.com/7ha9>
+- python39Packages.textacy: log https://termbin.com/jglc <https://termbin.com/jglc>
+
+9 packages built:
+
+- python37Packages.spacy
+- python37Packages.thinc
+- python37Packages.wasabi
+- python38Packages.spacy
+- python38Packages.thinc
+- python38Packages.wasabi
+- python39Packages.spacy
+- python39Packages.thinc
+- python39Packages.wasabi
