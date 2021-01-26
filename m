@@ -1,15 +1,17 @@
-From: "kit-ty-kate" <kit-ty-kate@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.7 -> 1.7.8
-Date: Tue, 26 Jan 2021 16:49:17 +0000
-Message-ID: <110374.c767675949@nixpkgs.nixlore.dev>
-In-Reply-To: <110374@nixpkgs.nixlore.dev>
-References: <110374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.5
+Date: Tue, 26 Jan 2021 17:03:14 +0000
+Message-ID: <110093.c767685324@nixpkgs.nixlore.dev>
+In-Reply-To: <110093@nixpkgs.nixlore.dev>
+References: <110093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110374#issuecomment-767675949
-X-GitHub-Login: kit-ty-kate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110093#issuecomment-767685324
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the two patches I cherry-picked were taken from the upstream's master branch: https://github.com/ygrek/ocaml-extlib/pull/55
+I think we want to keep both mosquitto 1.x and 2.x
+
+Superseded by https://github.com/NixOS/nixpkgs/pull/110863
