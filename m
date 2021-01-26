@@ -1,19 +1,36 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cntlm: add types
-Date: Tue, 26 Jan 2021 19:51:29 +0000
-Message-ID: <110875.r576706280@nixpkgs.nixlore.dev>
-In-Reply-To: <110875@nixpkgs.nixlore.dev>
-References: <110875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wasabi: 0.8.0 -> 0.8.1
+Date: Tue, 26 Jan 2021 19:52:09 +0000
+Message-ID: <110869.c767787557@nixpkgs.nixlore.dev>
+In-Reply-To: <110869@nixpkgs.nixlore.dev>
+References: <110869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110875#pullrequestreview-576706280
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110869#issuecomment-767787557
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Please rename your commit message to follow the format mentioned in our [CONTRIBUTING document](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) -- specifically, replace the backslash with a forward slash: `nixos/cntlm`.
+Result of `nixpkgs-review pr 110869` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Amongst other things, this makes it easier to grep the git log.
+  3 packages failed to build and are new build failures:
+
+- python37Packages.textacy: log was empty
+- python38Packages.textacy: log was empty
+- python39Packages.textacy: log was empty
+
+9 packages built:
+
+- python37Packages.spacy
+- python37Packages.thinc
+- python37Packages.wasabi
+- python38Packages.spacy
+- python38Packages.thinc
+- python38Packages.wasabi
+- python39Packages.spacy
+- python39Packages.thinc
+- python39Packages.wasabi
