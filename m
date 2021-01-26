@@ -1,40 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] snipes: replace commit which doesn't belong to any branch with parent commit and recreate patch
-Date: Tue, 26 Jan 2021 14:19:48 +0000
-Message-ID: <110857.patch.5d4a0aeee556@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] hdl-dump: replace commit which doesn't belong to any branch with latest master which changes only CI after several force pushes
+Date: Tue, 26 Jan 2021 14:19:49 +0000
+Message-ID: <110857.patch.0b90d2948659@nixpkgs.nixlore.dev>
 In-Reply-To: <110857@nixpkgs.nixlore.dev>
 References: <110857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857/commits/5d4a0aeee55635e0c8107933c363377adb0341fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110857/commits/0b90d2948659a212b40e70f9bc4087cfac856530
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/snipes/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/hdl-dump/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/games/snipes/default.nix b/pkgs/games/snipes/default.nix
-index 66188ba0efe8..01b24ee434c3 100644
---- a/pkgs/games/snipes/default.nix
-+++ b/pkgs/games/snipes/default.nix
-@@ -13,13 +13,15 @@ in stdenv.mkDerivation {
+diff --git a/pkgs/tools/misc/hdl-dump/default.nix b/pkgs/tools/misc/hdl-dump/default.nix
+index 6a6af1391bda..e5f3afb03d57 100644
+--- a/pkgs/tools/misc/hdl-dump/default.nix
++++ b/pkgs/tools/misc/hdl-dump/default.nix
+@@ -1,20 +1,19 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , upx
+ }:
+ 
+-let
+-  version = "20202807";
++stdenv.mkDerivation rec {
+   pname = "hdl-dump";
+-in stdenv.mkDerivation {
+-  inherit pname version;
++  version = "20202807";
+ 
+   # Using AkuHAK's repo because playstation2's repo is outdated
    src = fetchFromGitHub {
-     owner  = "Davidebyzero";
-     repo   = "Snipes";
--    rev    = "343e14104b7848eb1f882401888e685b7918ef9f";
--    sha256 = "1rl70d5miak34warbwfv27z11vln4lvf7maqqc78z0gdc5zivdv2";
-+    rev    = "594af45108e07aa4159c3babc9b5e53609c3fd6e";
-+    sha256 = "0gmh38swm74jmljy0bq27ipqzb4h8y9rzwc1j6harbd9qqz5knac";
+     owner = "AKuHAK";
+     repo = pname;
+-    rev = "be37e112a44772a1341c867dc3dfee7381ce9e59";
+-    sha256 = "0akxak6hm11h8z6jczxgr795s4a8czspwnhl3swqxp803dvjdx41";
++    rev = "0c98b235c83c0fca1da93648f05ea5f940a4aee0";
++    sha256 = "1s3wflqjjlcslpa9n5chr8dbamhmfk88885dzw68apz4vf6g27iq";
    };
  
-   postPatch = ''
-     substitute config-sample.h config.h \
-       --replace SnipesConsole.ttf $out/share/snipes/SnipesConsole.ttf
-+    substituteInPlace GNUmakefile \
-+      --replace 'CFLAGS=-Werror -Wall' 'CFLAGS=-Wall'
-   '';
- 
-   enableParallelBuilding = true;
+   buildInputs = [ upx ];
