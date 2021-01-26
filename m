@@ -1,23 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Don't `createHome` for the `hydra` user
-Date: Tue, 26 Jan 2021 23:21:35 +0000
-Message-ID: <110722.rc564906087@nixpkgs.nixlore.dev>
-In-Reply-To: <110722.rc563402023@nixpkgs.nixlore.dev>
-References: <110722@nixpkgs.nixlore.dev> <110722.rc563402023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Tue, 26 Jan 2021 23:24:02 +0000
+Message-ID: <110822.rc564906970@nixpkgs.nixlore.dev>
+In-Reply-To: <110822.rc564563715@nixpkgs.nixlore.dev>
+References: <110822@nixpkgs.nixlore.dev> <110822.rc564563715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110722#discussion_r564906087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r564906970
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-> @@ -231,7 +231,6 @@ in
->      users.users.hydra =
->        { description = "Hydra";
->          group = "hydra";
-> -        createHome = true;
->          home = baseDir;
+> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +      port = lib.mkOption {
+> +        type = lib.types.port;
+> +        default = 8443;
+> +        description = "Port to listen on.";
+> +      };
+> +      passwordFile = lib.mkOption {
+> +        type = lib.types.path;
+> +        default = null; # TODO test this
 
-@Gabriel439 perfectly reasonable. @zimbatm was able to provide a few arguments against using `createHome` for service directory provisioning [here](https://github.com/NixOS/nixpkgs/pull/56265#discussion_r267018798).
+I think you mean the `example` should be set to that value, not the `default`. The `default` should definitely remain `null`.
