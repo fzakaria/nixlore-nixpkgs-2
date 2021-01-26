@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.9.9-3 -> 0.9.10-5
-Date: Tue, 26 Jan 2021 18:11:28 +0000
-Message-ID: <110865.c767729023@nixpkgs.nixlore.dev>
-In-Reply-To: <110865@nixpkgs.nixlore.dev>
-References: <110865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
+Date: Tue, 26 Jan 2021 18:17:32 +0000
+Message-ID: <110663.c767732643@nixpkgs.nixlore.dev>
+In-Reply-To: <110663@nixpkgs.nixlore.dev>
+References: <110663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110865#issuecomment-767729023
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-767732643
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+You need to add kak-lsp to the arguments, otherwise it will not be found.
 
-Result of `nixpkgs-review pr 110865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+error: --- UndefinedVarError ----------------------------------------------------------------------------------------------------------- nix-env
+at: (3:2) in file: /home/sebi/.cache/nixpkgs-review/pr-110663/nixpkgs/pkgs/applications/editors/kakoune/plugins/default.nix
 
-1 package built:
+     2|
+     3| {
+      |  ^
+     4|   inherit parinfer-rust rep kak-lsp;
 
-- _1password-gui
+undefined variable 'kak-lsp'
+```
