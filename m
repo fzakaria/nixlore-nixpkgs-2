@@ -1,21 +1,23 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.4 -> 1.5
-Date: Tue, 26 Jan 2021 17:28:54 +0000
-Message-ID: <110830.c767701580@nixpkgs.nixlore.dev>
-In-Reply-To: <110830@nixpkgs.nixlore.dev>
-References: <110830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grocy: add new option to configure http security headers
+Date: Tue, 26 Jan 2021 17:41:01 +0000
+Message-ID: <110860.rc564704006@nixpkgs.nixlore.dev>
+In-Reply-To: <110860.patch.c84a3081f905@nixpkgs.nixlore.dev>
+References: <110860@nixpkgs.nixlore.dev> <110860.patch.c84a3081f905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#issuecomment-767701580
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110860#discussion_r564704006
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I didn't know about our policy of always having a working Agda library set
+> diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
+> @@ -24,6 +24,19 @@ in {
+>        '';
+>      };
+>  
+> +    nginx.securityHeaders = mkOption {
+> +      type = types.str;
 
-It's not really set in stone, we're all in the process of figuring this out. My aim is that nixpkgs plays a similar role for Agda like stackage does for Haskell.
-
->  I'll try to look into the upstream issues!
-
-That definitely a good idea. Often, a short PR is all it needs.
+This should be `types.lines`. Otherwise it's not possible to append config add several places.
