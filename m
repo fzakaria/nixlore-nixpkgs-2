@@ -1,15 +1,17 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.4 -> 1.5
-Date: Tue, 26 Jan 2021 17:26:35 +0000
-Message-ID: <110830.c767700056@nixpkgs.nixlore.dev>
-In-Reply-To: <110830@nixpkgs.nixlore.dev>
-References: <110830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] cryptopp: 8.2.0 -> 8.4.0
+Date: Tue, 26 Jan 2021 17:27:08 +0000
+Message-ID: <110795.r576587033@nixpkgs.nixlore.dev>
+In-Reply-To: <110795@nixpkgs.nixlore.dev>
+References: <110795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#issuecomment-767700056
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110795#pullrequestreview-576587033
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for your comments! I didn't know about our policy of always having a working Agda library set, but I totally agree that it is a sensible goal :-) Then let's hold off for now. I'll try to look into the upstream issues!
+Changes requested.
+
+The commit message should start with `pythonPackages.pycryptopp`.
