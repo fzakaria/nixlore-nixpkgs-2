@@ -1,38 +1,36 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.libvirt: 6.8.0 -> 7.0.0
-Date: Tue, 26 Jan 2021 19:20:06 +0000
-Message-ID: <110874.patch.00010abd3860@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] perlPackages.SysVirt: 6.3.0 -> 7.0.0
+Date: Tue, 26 Jan 2021 19:20:07 +0000
+Message-ID: <110874.patch.c3f3c9f23add@nixpkgs.nixlore.dev>
 In-Reply-To: <110874@nixpkgs.nixlore.dev>
 References: <110874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110874/commits/00010abd38605609595f8861518d5b0e2414f3d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110874/commits/c3f3c9f23adddda821cfa24c818a429630a79339
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libvirt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
-index ee2d88b4c049..98b8a7c9e558 100644
---- a/pkgs/development/python-modules/libvirt/default.nix
-+++ b/pkgs/development/python-modules/libvirt/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index b87e528d4afe..ff5fe7b79e93 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -19257,10 +19257,10 @@ let
  
- buildPythonPackage rec {
-   pname = "libvirt";
--  version = "6.8.0";
-+  version = "7.0.0";
- 
-   src = assert version == libvirt.version; fetchFromGitLab {
-     owner = "libvirt";
-     repo = "libvirt-python";
-     rev = "v${version}";
--    sha256 = "sha256-A3eRfzQAfubyPefDlq5bAiFJ/G90D2JKdJO2Em0wE00=";
-+    sha256 = "0vdvpqiypxis8wny7q39qps050zi13l66pnpa47040q6bar0d4xw";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+   SysVirt = buildPerlModule rec {
+     pname = "Sys-Virt";
+-    version = "6.3.0";
++    version = "7.0.0";
+    src = fetchurl {
+-      url = "mirror://cpan/authors/id/D/DA/DANBERR/Sys-Virt-v6.3.0.tar.gz";
+-      sha256 = "6333fe3c554322fec5a3e1890b08a4ea4f39b0fbb506b3592688a5785a488f39";
++      url = "mirror://cpan/authors/id/D/DA/DANBERR/Sys-Virt-v7.0.0.tar.gz";
++      sha256 = "1w3div7p86kz9mmcdzmap7fi8hxvzs4nfglks044ihgi5la14r1y";
+     };
+     nativeBuildInputs = [ pkgs.pkg-config ];
+     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];
