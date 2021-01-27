@@ -1,15 +1,15 @@
-From: "archseer" <archseer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix NixOS cross compilation: Revert "[nix-update-cpan] perlPackages.HTTPDaemon: 6.01 -> 6.12"
-Date: Wed, 27 Jan 2021 08:22:41 +0000
-Message-ID: <110908.c768118513@nixpkgs.nixlore.dev>
-In-Reply-To: <110908@nixpkgs.nixlore.dev>
-References: <110908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 4.3.4 -> 5.1.0
+Date: Wed, 27 Jan 2021 08:42:01 +0000
+Message-ID: <110889.merged.1611736921@nixpkgs.nixlore.dev>
+In-Reply-To: <110889@nixpkgs.nixlore.dev>
+References: <110889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110908#issuecomment-768118513
-X-GitHub-Login: archseer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110889
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I'm specifically looking at NixOS builds: I was able to cross-compile NixOS via mobile-nixos after reverting this commit.
+Merged into master as e74fd33ada9e5d26ec57f3e245fe1ed49e8563fa.
