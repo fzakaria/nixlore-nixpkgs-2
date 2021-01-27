@@ -1,25 +1,37 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 2.0.0 -> 3.0.0
-Date: Wed, 27 Jan 2021 01:08:35 +0000
-Message-ID: <110895.rc564948125@nixpkgs.nixlore.dev>
-In-Reply-To: <110895.patch.c0449e4f2f25@nixpkgs.nixlore.dev>
-References: <110895@nixpkgs.nixlore.dev> <110895.patch.c0449e4f2f25@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs: fix eval
+Date: Wed, 27 Jan 2021 01:09:54 +0000
+Message-ID: <110903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110895#discussion_r564948125
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110903
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-> @@ -34,6 +34,12 @@ buildPythonPackage rec {
->      export PYARROW_PARALLEL=$NIX_BUILD_CORES
->    '';
->  
-> +  # Deselect a single test because pyarrow prints a 2-line error message where
-> +  # only a single line is expected. The additional line of output comes from
-> +  # the glog library which is an optional dependency of arrow-cpp that is
-> +  # enabled in nixpkgs.
+This was causing release-cross to fail hydra eval, so it hasn't been
+building for the last few days. So note that although ghcjs still
+does not build, this fixes eval so the jobset can proceed.
 
-Reported upstream https://issues.apache.org/jira/browse/ARROW-11393
+Verified with `hydra-eval-jobs pkgs/top-level/release-cross.nix -I nixpkgs=.`
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110903
+base-commit: ebc22e9921fbcc66ce4c4711e79ba5eb1cc01495
