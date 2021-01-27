@@ -1,38 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] postsrsd: 1.9 -> 1.10 (#110211)
-Date: Wed, 27 Jan 2021 04:02:47 +0000
-Message-ID: <110910.patch.d8f3ef1c1435@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] poly2tri-c: move away from untrusted repo to one that is owned by its Nixpkgs maintainer
+Date: Wed, 27 Jan 2021 04:02:48 +0000
+Message-ID: <110910.patch.b193bc75adad@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/d8f3ef1c1435ac0bafc5afae6c4ea3ca704ee40d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/b193bc75adad98359d2a48d90bb7dfec1cf264c8
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See also:
+https://gitlab.gnome.org/GNOME/gegl/-/issues/214#note_1002908
+https://github.com/NixOS/nixpkgs/pull/109812
 ---
- pkgs/servers/mail/postsrsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/poly2tri-c/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/mail/postsrsd/default.nix b/pkgs/servers/mail/postsrsd/default.nix
-index 978a3f6216bc..2ba07ee5739e 100644
---- a/pkgs/servers/mail/postsrsd/default.nix
-+++ b/pkgs/servers/mail/postsrsd/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/poly2tri-c/default.nix b/pkgs/development/libraries/poly2tri-c/default.nix
+index 1f0ee81da951..cdfd376add1c 100644
+--- a/pkgs/development/libraries/poly2tri-c/default.nix
++++ b/pkgs/development/libraries/poly2tri-c/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv
+-, fetchFromGitHub
++, fetchFromGitLab
+ , autoreconfHook
+ , pkg-config
+ , glib
+@@ -11,9 +11,10 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "postsrsd";
--  version = "1.9";
-+  version = "1.10";
+   outputs = [ "bin" "out" "dev" ];
  
-   src = fetchFromGitHub {
-     owner = "roehling";
-     repo = "postsrsd";
-     rev = version;
--    sha256 = "0kmdm8nwb40cs4wvxv2kapjbiy4h6924zmx8h1kk7j3j9yjshl1p";
-+    sha256 = "sha256-AqOHHOnGqOnIw5hPPiJjUJFiwngTux7gwn8qig0t7hs=";
+-  src = fetchFromGitHub {
+-    owner = "Mattey40";
+-    repo = "poly2tri-c";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "jtojnar";
++    repo = pname;
+     rev = "p2tc-${version}";
+     sha256 = "158vm3wqfxs22b74kqc4prlvjny38qqm3kz5wrgasmx0qciwh0g8";
    };
- 
-   cmakeFlags = [ "-DGENERATE_SRS_SECRET=OFF" "-DINIT_FLAVOR=systemd" ];
