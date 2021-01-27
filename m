@@ -1,43 +1,38 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] appimage-run: don't chdir to the appimage
-Date: Wed, 27 Jan 2021 04:02:15 +0000
-Message-ID: <110910.patch.f54f718871ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] wesnoth: 1.14.14 -> 1.14.15
+Date: Wed, 27 Jan 2021 04:02:16 +0000
+Message-ID: <110910.patch.39cf1f651bf8@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/f54f718871ed34cc8e6a71905349d34f00d6fd6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/39cf1f651bf82e94bff5722334eadec29463b7d1
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this allows to pass relative paths to appimages as argument
-
-fixes #108426
 ---
- pkgs/build-support/appimage/appimage-exec.sh | 4 ++--
+ pkgs/games/wesnoth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
-index 7986c589667b..4ff6802e6453 100755
---- a/pkgs/build-support/appimage/appimage-exec.sh
-+++ b/pkgs/build-support/appimage/appimage-exec.sh
-@@ -75,15 +75,15 @@ apprun() {
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index eda6dfb717c9..205937028a73 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -6,13 +6,13 @@
  
- wrap() {
+ stdenv.mkDerivation rec {
+   pname = "wesnoth";
+-  version = "1.14.14";
++  version = "1.14.15";
  
--  cd "$APPDIR" || exit
-   # quite same in appimageTools
-   export APPIMAGE_SILENT_INSTALL=1
+   src = fetchFromGitHub {
+     rev = version;
+     owner = "wesnoth";
+     repo = "wesnoth";
+-    sha256 = "0rawcm3d1qwf4wxqcbjipl6h30sfv7z70viji28q4givi5hysvka";
++    sha256 = "sha256-HbQy5yhNe6HFydipqh2wWcyLfIjbdRjcBQaqAOtBJsY=";
+   };
  
-   if [ -n "$APPIMAGE_DEBUG_EXEC" ]; then
-+    cd "$APPDIR" || true
-     exec "$APPIMAGE_DEBUG_EXEC"
-   fi
- 
--  exec ./AppRun "$@"
-+  exec "$APPDIR/AppRun" "$@"
- }
- 
- usage() {
+   nativeBuildInputs = [ cmake pkg-config ];
