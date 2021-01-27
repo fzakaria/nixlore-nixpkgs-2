@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: pre20201205_a5d85d0 -> pre20210219_548437c
-Date: Wed, 27 Jan 2021 14:42:12 +0000
-Message-ID: <109309.c768331750@nixpkgs.nixlore.dev>
-In-Reply-To: <109309@nixpkgs.nixlore.dev>
-References: <109309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools: move everything to the top level
+Date: Wed, 27 Jan 2021 14:53:33 +0000
+Message-ID: <109396.c768339280@nixpkgs.nixlore.dev>
+In-Reply-To: <109396@nixpkgs.nixlore.dev>
+References: <109396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-768331750
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109396#issuecomment-768339280
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if we can't merge this because of darwin yet, we should at least apply the patch from https://github.com/NixOS/nix/pull/4470.
+Thank you for doing this. Probably going to win my favorite PR of year award ;-)
