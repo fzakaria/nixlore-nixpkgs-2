@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sylk: 2.9.4 -> 3.0.0
-Date: Wed, 27 Jan 2021 14:17:02 +0000
-Message-ID: <110937.merged.1611757022@nixpkgs.nixlore.dev>
-In-Reply-To: <110937@nixpkgs.nixlore.dev>
-References: <110937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.oci-seccomp-bpf-hook: 1.2.0 -> 1.2.1
+Date: Wed, 27 Jan 2021 14:17:40 +0000
+Message-ID: <110931.rc565342946@nixpkgs.nixlore.dev>
+In-Reply-To: <110931.rc565330843@nixpkgs.nixlore.dev>
+References: <110931@nixpkgs.nixlore.dev> <110931.rc565330843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110937
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110931#discussion_r565342946
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f73437e14de3bdbda1dc912075eeac3e6e89372.
+> diff --git a/pkgs/os-specific/linux/oci-seccomp-bpf-hook/default.nix b/pkgs/os-specific/linux/oci-seccomp-bpf-hook/default.nix
+> @@ -10,12 +10,12 @@
+> [...]
+>      owner = "containers";
+>      repo = "oci-seccomp-bpf-hook";
+>      rev = "v${version}";
+> -    sha256 = "143x4daixzhhhpli1l14r7dr7dn3q42w8dddr16jzhhwighsirqw";
+> +    sha256 = "0zbrpv6j4gd4l36zl2dljazdm85qlqwchf0xvmnaywcj8c8b49xw";
+>    };
+>    vendorSha256 = null;
+>    doCheck = false;
+
+Hm, let me check if we can get those tests working…
