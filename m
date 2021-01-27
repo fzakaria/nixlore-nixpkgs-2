@@ -1,25 +1,27 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
-Date: Wed, 27 Jan 2021 20:50:22 +0000
-Message-ID: <110813.c768568376@nixpkgs.nixlore.dev>
-In-Reply-To: <110813@nixpkgs.nixlore.dev>
-References: <110813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Wed, 27 Jan 2021 20:56:42 +0000
+Message-ID: <110822.rc565627693@nixpkgs.nixlore.dev>
+In-Reply-To: <110822.patch.ddd8849c8273@nixpkgs.nixlore.dev>
+References: <110822@nixpkgs.nixlore.dev> <110822.patch.ddd8849c8273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-768568376
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565627693
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 yes I know.
+> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +            --name ${cfg.name} \
+> +            --dns ${cfg.hostname} \
+> +            --address ${cfg.address}:${toString cfg.port} \
+> +            --provisioner ${cfg.provisioner} \
+> +            --password-file ${cfg.passwordFile} \
+> +            ${lib.optionalString (cfg.rootFile != null) " --root=${cfg.rootFile} "} \
+> +            ${lib.optionalString (cfg.keyFile != null) " --key=${cfg.keyFile} "} \
+> +            ${lib.optionalString (cfg.acmeProvisioner != null) "step ca provisioner add ${cfg.acmeProvisioner} --type ACME"}
 
-This is weird situation. I think this problem is not caused by infinite recursion, but most likely by recursing too deeply. Maybe this condition is triggered when we evaluate all derivations on a cold cache, but not an individual package or a sub set.
-
-What I think might contribute to this problem is the store derivations of NPM package deployments -- basically all dependencies including transitive dependencies in the entire closure become a direct dependency of the package to be deployed. Sadly, I see more and more NPM projects that use a substantial amount of dependencies (mostly micro-packages with only single functions).
-
-For example, I see many packages in the closure of `zigbee` that are very small, such as the `isarray` package, which people probably should not use.
-
-The only way to break out of this cycle, is probably a partial upgrade in which some packages are deployed with node2nix 1.9.0 and some still with 1.8.0. A binary cache probably contributes to the fact that not everything needs to be evaluated.
-
-The real solution, of course, would be to change `node2nix` to not generate such large store derivations. It is already on my drawing board. This is obviously something that requires quite a bit of rework that will cost some time.
+I tested that this \ thing works locally (especially if the last line is empty) but I would like some confirmation.
