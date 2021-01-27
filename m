@@ -1,17 +1,27 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] environment.nix: Split "less -R" into PAGER and LESS
-Date: Wed, 27 Jan 2021 21:09:51 +0000
-Message-ID: <110960.r577760244@nixpkgs.nixlore.dev>
-In-Reply-To: <110960@nixpkgs.nixlore.dev>
-References: <110960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Wed, 27 Jan 2021 21:10:19 +0000
+Message-ID: <110822.rc565635390@nixpkgs.nixlore.dev>
+In-Reply-To: <110822.rc565627693@nixpkgs.nixlore.dev>
+References: <110822@nixpkgs.nixlore.dev> <110822.rc565627693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110960#pullrequestreview-577760244
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565635390
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +            --name ${cfg.name} \
+> +            --dns ${cfg.hostname} \
+> +            --address ${cfg.address}:${toString cfg.port} \
+> +            --provisioner ${cfg.provisioner} \
+> +            --password-file ${cfg.passwordFile} \
+> +            ${lib.optionalString (cfg.rootFile != null) " --root=${cfg.rootFile} "} \
+> +            ${lib.optionalString (cfg.keyFile != null) " --key=${cfg.keyFile} "} \
+> +            ${lib.optionalString (cfg.acmeProvisioner != null) "step ca provisioner add ${cfg.acmeProvisioner} --type ACME"}
 
-Reviewed-by: bqv <bqv@users.noreply.github.com>
+Found it, one \ too much.
