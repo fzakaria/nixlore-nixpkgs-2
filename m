@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
-Date: Wed, 27 Jan 2021 17:41:51 +0000
-Message-ID: <110787.c768455480@nixpkgs.nixlore.dev>
-In-Reply-To: <110787@nixpkgs.nixlore.dev>
-References: <110787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.xapps: 1.8.9 -> 2.0.6
+Date: Wed, 27 Jan 2021 17:46:38 +0000
+Message-ID: <110890.c768458274@nixpkgs.nixlore.dev>
+In-Reply-To: <110890@nixpkgs.nixlore.dev>
+References: <110890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787#issuecomment-768455480
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110890#issuecomment-768458274
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tbh I think we can just deprecate `crossLists`. I think it's just an inferior version of this function here, and any usages of `crossLists` can be replaced with a more easily-readable version of this function.
+Shall I solve the warnings for python-xapp in the same pull request or do a separate one and upgrade it as well?
