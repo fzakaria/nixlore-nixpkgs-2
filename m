@@ -1,38 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatasmota: 0.2.6 -> 0.2.7
-Date: Wed, 27 Jan 2021 22:59:48 +0000
-Message-ID: <110966.patch.32c34aee20ff@nixpkgs.nixlore.dev>
-In-Reply-To: <110966@nixpkgs.nixlore.dev>
-References: <110966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nb: init at 5.7.8
+Date: Wed, 27 Jan 2021 23:00:07 +0000
+Message-ID: <110962.rc565697132@nixpkgs.nixlore.dev>
+In-Reply-To: <110962.rc565653730@nixpkgs.nixlore.dev>
+References: <110962@nixpkgs.nixlore.dev> <110962.rc565653730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110966/commits/32c34aee20ff29fd4bc56a49aeaafc2a87add278
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962#discussion_r565697132
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/nb/default.nix b/pkgs/applications/misc/nb/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "xwmx";
+> +    repo = "nb";
+> +    rev = version;
+> +    sha256 = "1sw09sgskzsn3dy4ipvl52hwh5k3cwqfhjnm7rmxbzcpfk3jm3sp";
+> +  };
+> +
+> +  buildInputs = [ bash git ];
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index d375effd1609..44665c1177d2 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.2.6";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "emontnemery";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-kRTgHFRnhjLM2DhKNy9HDKIsRk+w0AKP+o0hy8w+3ys=";
-+    sha256 = "sha256-QOireN6uRIa7UBKsE63r6yT+mzfs8uOGzzDcNahELws=";
-   };
- 
-   propagatedBuildInputs = [
+Shouldn't makeWrapper be used for such things?
