@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mosquitto module prohibits some configurations
-Date: Wed, 27 Jan 2021 01:58:00 +0000
-Message-ID: <107355.c767956888@nixpkgs.nixlore.dev>
-In-Reply-To: <107355@nixpkgs.nixlore.dev>
-References: <107355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
+Date: Wed, 27 Jan 2021 09:43:06 +0000
+Message-ID: <107424.c768163467@nixpkgs.nixlore.dev>
+In-Reply-To: <107424@nixpkgs.nixlore.dev>
+References: <107424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107355#issuecomment-767956888
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-768163467
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant: https://github.com/NixOS/nixpkgs/pull/110863
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
