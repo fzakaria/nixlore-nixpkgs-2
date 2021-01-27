@@ -1,34 +1,40 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidenv: do not copy verbosely
-Date: Wed, 27 Jan 2021 10:08:16 +0000
-Message-ID: <110919.patch.b98bfb6536d3@nixpkgs.nixlore.dev>
-In-Reply-To: <110919@nixpkgs.nixlore.dev>
-References: <110919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: 0.35.1 -> 0.36.0
+Date: Wed, 27 Jan 2021 10:08:22 +0000
+Message-ID: <110896.c768178012@nixpkgs.nixlore.dev>
+In-Reply-To: <110896@nixpkgs.nixlore.dev>
+References: <110896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110919/commits/b98bfb6536d3e3aa5f47e028aa3311fb5be7fe0c
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110896#issuecomment-768178012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verbose copying can exceed hydra's output limit,
-causing spurious failures. For example, see:
-https://hydra.nixos.org/eval/1644892?filter=android
----
- pkgs/development/mobile/androidenv/deploy-androidpackage.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackage.nix b/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
-index 4f9db98c0062..f23558ebc5c4 100644
---- a/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
-+++ b/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation ({
-     packageBaseDir=$out/libexec/android-sdk/${package.path}
-     mkdir -p $packageBaseDir
-     cd $packageBaseDir
--    cp -av $sourceRoot/* .
-+    cp -a $sourceRoot/* .
-     ${patchInstructions}
-   '';
- 
+Result of `nixpkgs-review pr 110896` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build and already failed to build on hydra master:
+
+- ameba: log was empty
+- crystal: log was empty
+- crystal2nix: log was empty
+- icr: log was empty
+- oq: log was empty
+
+  2 packages failed to build and are new build failures:
+
+- (crystal_0_36): log was empty
+- lucky-cli: log was empty
+```
+Semantic: instance var doesn't infer type to be nilable if using self.class in call in assign
+Semantic: pointer allows using pointer with subclass
+Semantic: primitives types pointer of int
+Failures:
+1) Crystal::Command::FormatCommand formats stdin (bug + show-backtrace)
+Error running at_exit handler: Nil assertion failed
+make: *** [Makefile:104: compiler_spec] Error 1
+```
