@@ -1,33 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qemu-guest-agent: fix start service
-Date: Wed, 27 Jan 2021 11:03:28 +0000
-Message-ID: <110927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/qemu-guest-agent: add statedir
+Date: Wed, 27 Jan 2021 11:03:29 +0000
+Message-ID: <110927.patch.e65d8e484547@nixpkgs.nixlore.dev>
+In-Reply-To: <110927@nixpkgs.nixlore.dev>
+References: <110927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110927/commits/e65d8e4845470be056f759d7fbe390b4dcccc070
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix start qemu-guest-agent service
-
-cc @Mic92 @blitz @flokli
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110927
-base-commit: 06a7c0e95bf5cc2dd38773e05c28159d2a42c46c
+ nixos/modules/virtualisation/qemu-guest-agent.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
+index 6a735f451a7e..3824d0c168f7 100644
+--- a/nixos/modules/virtualisation/qemu-guest-agent.nix
++++ b/nixos/modules/virtualisation/qemu-guest-agent.nix
+@@ -30,9 +30,12 @@ in {
+       systemd.services.qemu-guest-agent = {
+         description = "Run the QEMU Guest Agent";
+         serviceConfig = {
+-          ExecStart = "${cfg.package}/bin/qemu-ga";
++          ExecStart = "${cfg.package}/bin/qemu-ga --statedir /run/qemu-ga";
+           Restart = "always";
+           RestartSec = 0;
++          # Runtime directory and mode
++          RuntimeDirectory = "qemu-ga";
++          RuntimeDirectoryMode = "0755";
+         };
+       };
+     }
