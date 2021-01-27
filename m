@@ -1,21 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] cryptopp: 8.2.0 -> 8.4.0
-Date: Wed, 27 Jan 2021 13:18:16 +0000
-Message-ID: <110795.c768279317@nixpkgs.nixlore.dev>
-In-Reply-To: <110795@nixpkgs.nixlore.dev>
-References: <110795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodejs: 10.23.1 -> 10.23.2, 15.6.0 -> 15.7.0
+Date: Wed, 27 Jan 2021 13:20:07 +0000
+Message-ID: <110934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110795#issuecomment-768279317
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110934
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading the [release notes](https://github.com/weidai11/cryptopp/releases), it looks like 8.4.0 actually reintroduces CVE-2019-14318.
+###### Motivation for this change
 
-Only 8.3.0 does have the fix, [but it seems to make things worse](https://github.com/weidai11/cryptopp/issues/994#issuecomment-752389621).
+###### Things done
 
-So I guess it'd make sense to revert this PR? It doesn't have a security benefit and it breaks packages.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-See also my comment on the [original PR](https://github.com/NixOS/nixpkgs/pull/110555#issuecomment-768277887).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110934
+base-commit: 9c5389e47a6d7ab8a5110c12e84e57d22fd3af41
