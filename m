@@ -1,40 +1,33 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Sylk: 2.9.4 -> 3.0.0
-Date: Wed, 27 Jan 2021 13:48:46 +0000
-Message-ID: <110937.patch.ee71a72267c3@nixpkgs.nixlore.dev>
-In-Reply-To: <110937@nixpkgs.nixlore.dev>
-References: <110937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-gstreamer: init at 0.2.1
+Date: Wed, 27 Jan 2021 13:51:18 +0000
+Message-ID: <110938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110937/commits/ee71a72267c36f616e2a2095c82994b2bef9eea5
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110938
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/Sylk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/Sylk/default.nix b/pkgs/applications/networking/Sylk/default.nix
-index 7391ad4c688c..3759a09e700f 100644
---- a/pkgs/applications/networking/Sylk/default.nix
-+++ b/pkgs/applications/networking/Sylk/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "Sylk";
--  version = "2.9.4";
-+  version = "3.0.0";
- in
- 
- appimageTools.wrapType2 rec {
-@@ -10,7 +10,7 @@ appimageTools.wrapType2 rec {
- 
-   src = fetchurl {
-     url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
--    hash = "sha256-LnJ8Pd+AHIrHrYpIx+rxnFKZ1uh2viDHC5TaU1BL62s=";
-+    hash = "sha256-A+SFkGDg+I1lPJ56XPaRfBUktyjSttcsZSqgXvw9sDs=";
-   };
- 
-   profile = ''
+This package adds obs-gstreamer plugin, that allows using gstreamer pipelines in OBS Studio
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110938
+base-commit: 5547b2f67042994ec0155cef24296681dc7fba5a
