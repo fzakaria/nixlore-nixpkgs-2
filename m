@@ -1,33 +1,49 @@
-From: "Joseph Crail" <jbcrail@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] maintainers: add jbcrail
-Date: Wed, 27 Jan 2021 04:02:31 +0000
-Message-ID: <110910.patch.aa2c0b210563@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] Revert "webkitgtk: enable WPE_RENDERER"
+Date: Wed, 27 Jan 2021 04:02:32 +0000
+Message-ID: <110910.patch.c0d053ea0ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/aa2c0b210563b3d8b61ec81a5cd9b9f02d8d593e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/c0d053ea0ee2a1ff35f3251376fbca44e33a37c3
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 132f7e6cfed4eaefe2aac9c867e5549b8e37591c.
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/webkitgtk/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ed8ecc6cd277..c2995557485b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10496,4 +10496,10 @@
-     github = "zupo";
-     githubId = 311580;
-   };
-+  jbcrail = {
-+    name = "Joseph Crail";
-+    email = "jbcrail@gmail.com";
-+    github = "jbcrail";
-+    githubId = 6038;
-+  };
- }
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 1abfd3a9194c..9bf91da6cd90 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -51,8 +51,6 @@
+ , xdg-dbus-proxy
+ , substituteAll
+ , glib
+-, libwpe
+-, libwpe-fdo
+ }:
+ 
+ assert enableGeoLocation -> geoclue2 != null;
+@@ -122,8 +120,6 @@ stdenv.mkDerivation rec {
+     libsecret
+     libtasn1
+     libwebp
+-    libwpe
+-    libwpe-fdo
+     libxkbcommon
+     libxml2
+     libxslt
+@@ -158,6 +154,7 @@ stdenv.mkDerivation rec {
+     "-DENABLE_INTROSPECTION=ON"
+     "-DPORT=GTK"
+     "-DUSE_LIBHYPHEN=OFF"
++    "-DUSE_WPE_RENDERER=OFF"
+   ] ++ optionals stdenv.isDarwin [
+     "-DENABLE_GRAPHICS_CONTEXT_3D=OFF"
+     "-DENABLE_GTKDOC=OFF"
