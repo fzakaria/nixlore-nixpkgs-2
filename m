@@ -1,24 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
-Date: Wed, 27 Jan 2021 21:52:04 +0000
-Message-ID: <108228.c768601009@nixpkgs.nixlore.dev>
-In-Reply-To: <108228@nixpkgs.nixlore.dev>
-References: <108228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: init at 1.3.0
+Date: Wed, 27 Jan 2021 22:25:23 +0000
+Message-ID: <108388.r577816044@nixpkgs.nixlore.dev>
+In-Reply-To: <108388@nixpkgs.nixlore.dev>
+References: <108388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228#issuecomment-768601009
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108388#pullrequestreview-577816044
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW I would have suggested using the iab abstraction in libcap (introduced in libcap-2.33). What you are trying to do would then look like this
-> 
-> cap_t working = cap_get_proc();
-> cap_iab_t iab = cap_iab_init();
-> cap_iab_fill(iab, CAP_IAB_AMB, working, CAP_PERMITTED);
-> cap_iab_set_proc(iab);
-> cap_free(iab);
-> cap_free(working);
+Approved.
 
-But how does one get the capabilities of a file without string parsing?
+LGTM
+
+Result of nixpkgs-review pr 108388 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- cargo-valgrind
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
