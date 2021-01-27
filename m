@@ -1,24 +1,28 @@
-From: "Jakobu5" <Jakobu5@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grocy: add new option to configure http security headers
-Date: Wed, 27 Jan 2021 09:37:48 +0000
-Message-ID: <110860.rc565159508@nixpkgs.nixlore.dev>
-In-Reply-To: <110860.rc564704277@nixpkgs.nixlore.dev>
-References: <110860@nixpkgs.nixlore.dev> <110860.rc564704277@nixpkgs.nixlore.dev>
+Subject: Re: systemd device-timeout settings are not congruent
+Date: Wed, 27 Jan 2021 09:39:44 +0000
+Message-ID: <110916.c768161567@nixpkgs.nixlore.dev>
+In-Reply-To: <110916@nixpkgs.nixlore.dev>
+References: <110916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110860#discussion_r565159508
-X-GitHub-Login: Jakobu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110916#issuecomment-768161567
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
-> @@ -24,6 +24,19 @@ in {
->        '';
->      };
->  
-> +    nginx.securityHeaders = mkOption {
-> +      type = types.str;
-> +      default = ''
+Side observation:
 
-Maybe the option should be `types.bool`. If `false` no headers will be included into the configuration. If `true` a set of security headers will be included into the configuration.
+Using `nofail`, e.g.
+
+```
+    options = [
+      "x-systemd.device-timeout=5s"
+      "nofail"
+    ];
+```
+
+makes `nixos-rebuild switch` always succed, independent of the timeout setting. This may be what you want to use if the device may be attached or not at any given time, and you don't want `nixos-rebuild` to fail.
+
+Note that this doesn't simply ignore the timeout error: It also makes that `nixos-rebuild switch` does not wait for the operation to finish, e.g. `nixos-rebuild` terminates, and then 5 seconds (the configured timeout) later `journalctl` shows the timeout as expiring.
