@@ -1,17 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernelPatches: drop export_kernel_fpu_functions
-Date: Wed, 27 Jan 2021 20:37:40 +0000
-Message-ID: <110958.r577737139@nixpkgs.nixlore.dev>
-In-Reply-To: <110958@nixpkgs.nixlore.dev>
-References: <110958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zen-kernels: 5.10.10 -> 5.10.11
+Date: Wed, 27 Jan 2021 20:37:47 +0000
+Message-ID: <110959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110958#pullrequestreview-577737139
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110959
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Depends on https://github.com/NixOS/nixpkgs/pull/110958.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110959
+base-commit: 6834d03bb5614e0bf3b5f272728fdef25e8397c9
