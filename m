@@ -1,15 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] Revert: cryptopp: 8.2.0 -> 8.4.0
-Date: Wed, 27 Jan 2021 13:56:04 +0000
-Message-ID: <110935.merged.1611755764@nixpkgs.nixlore.dev>
-In-Reply-To: <110935@nixpkgs.nixlore.dev>
-References: <110935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giara: init at 0.3
+Date: Wed, 27 Jan 2021 13:56:24 +0000
+Message-ID: <110939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110935
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110939
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 6e20bc617d686b2281f59f4ed9e5da487d7c8ca9.
+###### Motivation for this change
+Continues the work initiated by @Atemu here: https://github.com/NixOS/nixpkgs/pull/99188
+
+###### Things done
+
+Updated the source reference to version 0.3
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110939
+base-commit: f32d7e4e032e83955659ba31bdcdc605ff0dfbab
