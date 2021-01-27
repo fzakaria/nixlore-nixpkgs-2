@@ -1,27 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Wed, 27 Jan 2021 21:10:19 +0000
-Message-ID: <110822.rc565635390@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc565627693@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc565627693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.6.1 -> 78.7.0 [High security fixes]
+Date: Wed, 27 Jan 2021 21:14:19 +0000
+Message-ID: <110922.merged.1611782059@nixpkgs.nixlore.dev>
+In-Reply-To: <110922@nixpkgs.nixlore.dev>
+References: <110922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565635390
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110922
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +            --name ${cfg.name} \
-> +            --dns ${cfg.hostname} \
-> +            --address ${cfg.address}:${toString cfg.port} \
-> +            --provisioner ${cfg.provisioner} \
-> +            --password-file ${cfg.passwordFile} \
-> +            ${lib.optionalString (cfg.rootFile != null) " --root=${cfg.rootFile} "} \
-> +            ${lib.optionalString (cfg.keyFile != null) " --key=${cfg.keyFile} "} \
-> +            ${lib.optionalString (cfg.acmeProvisioner != null) "step ca provisioner add ${cfg.acmeProvisioner} --type ACME"}
-
-Found it, one \ too much.
+Merged into master as 7e1d556c0ba191ac4e8bfe790533af6efaecf6e2.
