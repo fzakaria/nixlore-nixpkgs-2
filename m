@@ -1,58 +1,43 @@
-From: "1000101" <b1000101@pm.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/63] terraform-providers: vultr 1.4.1 -> 1.5.0 (#103305)
-Date: Wed, 27 Jan 2021 22:42:28 +0000
-Message-ID: <110964.patch.546714e91459@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/63] terraform-providers.lxd: 1.3.0 -> 1.4.0
+Date: Wed, 27 Jan 2021 22:42:29 +0000
+Message-ID: <110964.patch.c9a5a012c77d@nixpkgs.nixlore.dev>
 In-Reply-To: <110964@nixpkgs.nixlore.dev>
 References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/546714e91459be067dbdae23dc3015eced49e986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/c9a5a012c77de0e9fef6d7cb64623a5c18906d19
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e50eb89d529e1c6da1075b904ba9507bc0878351)
+(cherry picked from commit 005461a0a6d948735de009f2cf039bad7d6a968a)
 ---
- .../networking/cluster/terraform-providers/default.nix | 10 ----------
- .../cluster/terraform-providers/providers.json         |  6 +++---
- 2 files changed, 3 insertions(+), 13 deletions(-)
+ .../networking/cluster/terraform-providers/lxd/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index ebe787a25192..6ce7ad6092af 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -149,16 +149,6 @@ let
-       '';
-     });
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix b/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
+index d64178b1e658..a583bc335142 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
+@@ -2,16 +2,16 @@
  
--    # provider was moved to the `vultr` organization, but kept the old references:
--    # https://github.com/vultr/terraform-provider-vultr/pull/67
--    # this override should be removed as soon as new version (>1.4.1) is released.
--    vultr = automated-providers.vultr.overrideAttrs (attrs: {
--      prePatch = attrs.prePatch or "" + ''
--        substituteInPlace go.mod --replace terraform-providers/terraform-provider-vultr vultr/terraform-provider-vultr
--        substituteInPlace main.go --replace terraform-providers/terraform-provider-vultr vultr/terraform-provider-vultr
--      '';
--    });
--
-     # Packages that don't fit the default model
-     ansible = callPackage ./ansible {};
-     cloudfoundry = callPackage ./cloudfoundry {};
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 83843a82a669..3136529baed4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1017,9 +1017,9 @@
-   "vultr": {
-     "owner": "vultr",
-     "repo": "terraform-provider-vultr",
--    "rev": "v1.4.1",
--    "sha256": "1jx9p4bwpa5zxig6gfk4akfsnbivvyhwcw8id2ch2ga9a67pwald",
--    "version": "1.4.1"
-+    "rev": "v1.5.0",
-+    "sha256": "04qy366ignn53bbdj9s3032qr1x7h84q36qzl5ywydlw2va0qbsd",
-+    "version": "1.5.0"
-   },
-   "wavefront": {
-     "owner": "terraform-providers",
+ buildGoModule rec {
+   pname = "terraform-provider-lxd";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sl1pm4t";
+     repo = "terraform-provider-lxd";
+     rev = "v${version}";
+-    sha256 = "1k54021178zybh9dqly2ly8ji9x5rka8dn9xd6rv7gkcl5w3y6fv";
++    sha256 = "00gj7zj45wm9sf7a7nybjijdrdr00g2yf8h41c6j679a6nfnx0fd";
+   };
+ 
+-  vendorSha256 = "1shdpl1zsbbpc3mfs0l65ykq2h15ggvqylaixcap4j4lfl7m9my0";
++  vendorSha256 = "0xq8zgx8h47pc88nkdvy5skpr8vk87b4212mm5msfxk8n7nl4fi2";
+ 
+   doCheck = false;
+ 
