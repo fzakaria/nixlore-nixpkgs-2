@@ -1,19 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.6.3 -> 0.7.3
-Date: Wed, 27 Jan 2021 15:12:43 +0000
-Message-ID: <110941.c768352465@nixpkgs.nixlore.dev>
-In-Reply-To: <110941@nixpkgs.nixlore.dev>
-References: <110941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.elmtooling.elm-ls-vscode: init at 2.0.1
+Date: Wed, 27 Jan 2021 15:16:11 +0000
+Message-ID: <110788.rc565391229@nixpkgs.nixlore.dev>
+In-Reply-To: <110788.rc563930829@nixpkgs.nixlore.dev>
+References: <110788@nixpkgs.nixlore.dev> <110788.rc563930829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110941#issuecomment-768352465
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110788#discussion_r565391229
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -189,6 +189,23 @@ let
+> [...]
+> +      elmtooling.elm-ls-vscode = buildVscodeMarketplaceExtension {
+> +        meta = with lib; {
+> +          changelog = "https://marketplace.visualstudio.com/items/Elmtooling.elm-ls-vscode/changelog";
+> +          description = "Elm language server";
+> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Elmtooling.elm-ls-vscode";
+> +          homepage = "https://github.com/elm-tooling/elm-language-client-vscode";
+> +          license = licenses.mit;
+> +          maintainers = with maintainers; [ mcwitt ];
 
-  1 package built:
-
-- fluxcd
+@SuperSandro2000 thanks, fixed!
