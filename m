@@ -1,41 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ivan Kovnatsky" <sevenfourk@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/63] terraform-providers.libvirt: 0.6.2 -> 0.6.3
-Date: Wed, 27 Jan 2021 22:42:30 +0000
-Message-ID: <110964.patch.fec7291ce617@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/63] terraform-providers.gitlab: 2.9.0 -> 3.1.0
+Date: Wed, 27 Jan 2021 22:42:31 +0000
+Message-ID: <110964.patch.15a6f671364e@nixpkgs.nixlore.dev>
 In-Reply-To: <110964@nixpkgs.nixlore.dev>
 References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/fec7291ce61767f32e3fe5c77f95279e5ddc0e0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/15a6f671364eceec084836de968663fe9ba68aad
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 198a576820ef3f6b41fdf4f5e5303433b2165005)
+(cherry picked from commit c73b85d2c3673a68fd9c860d243d05a4cf25466d)
 ---
- .../cluster/terraform-providers/libvirt/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../cluster/terraform-providers/providers.json           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-index 42ed3d21066f..4662a315a8c4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-@@ -19,7 +19,7 @@
- 
- buildGoPackage rec {
-   pname = "terraform-provider-libvirt";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   goPackagePath = "github.com/dmacvicar/terraform-provider-libvirt";
- 
-@@ -27,7 +27,7 @@ buildGoPackage rec {
-     owner = "dmacvicar";
-     repo = "terraform-provider-libvirt";
-     rev = "v${version}";
--    sha256 = "1wkpns047ccff0clfb1108wjax1qb5v06hky0i3h2wpzysll7r7b";
-+    sha256 = "0ak2lpnv6h0i7lzfcggd90jpfhvsasdr6nflkflk2drlcpalggj9";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 3136529baed4..30a339e7ee0c 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -333,11 +333,12 @@
+     "version": "3.1.0"
+   },
+   "gitlab": {
+-    "owner": "terraform-providers",
++    "owner": "gitlabhq",
++    "provider-source-address": "registry.terraform.io/gitlabhq/gitlab",
+     "repo": "terraform-provider-gitlab",
+-    "rev": "v2.9.0",
+-    "sha256": "0l0b69nxxskpsylcgli2sm9qq7p4hw96dsri24w38shhnxmpysbb",
+-    "version": "2.9.0"
++    "rev": "v3.1.0",
++    "sha256": "1an34ckz7lz1k25lkjpbmls55zp9pacr46vjnjjpqx6bx5s95f5g",
++    "version": "3.1.0"
+   },
+   "google": {
+     "owner": "terraform-providers",
