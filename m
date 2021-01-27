@@ -1,15 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
-Date: Wed, 27 Jan 2021 12:28:45 +0000
-Message-ID: <103138.merged.1611750525@nixpkgs.nixlore.dev>
-In-Reply-To: <103138@nixpkgs.nixlore.dev>
-References: <103138@nixpkgs.nixlore.dev>
+Subject: Re: acme service fails at step NAMESPACE spawning
+Date: Wed, 27 Jan 2021 16:52:17 +0000
+Message-ID: <103121.closed.1611766337@nixpkgs.nixlore.dev>
+In-Reply-To: <103121@nixpkgs.nixlore.dev>
+References: <103121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103121
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab224b550cc1a303b87dd07d29a12fcd10da5489.
+Closed.
