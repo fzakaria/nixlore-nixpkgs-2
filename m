@@ -1,19 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdlog: propagate fmt
-Date: Wed, 27 Jan 2021 11:17:12 +0000
-Message-ID: <110730.r577230933@nixpkgs.nixlore.dev>
-In-Reply-To: <110730@nixpkgs.nixlore.dev>
-References: <110730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vim: add lspsaga-nvim, zephyr-nvim, oceanic-material
+Date: Wed, 27 Jan 2021 11:19:48 +0000
+Message-ID: <110747.c768217785@nixpkgs.nixlore.dev>
+In-Reply-To: <110747@nixpkgs.nixlore.dev>
+References: <110747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110730#pullrequestreview-577230933
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110747#issuecomment-768217785
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I verified that the problem is fixed by creating a custom package that lists spdlog but not fmt in its buildInputs.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+actually that's the issue with `update.py`-generated configs only...
