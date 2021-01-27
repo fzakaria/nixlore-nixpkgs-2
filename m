@@ -1,27 +1,34 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jiten: init at 1.0.0
-Date: Wed, 27 Jan 2021 22:56:50 +0000
-Message-ID: <110900.rc565695547@nixpkgs.nixlore.dev>
-In-Reply-To: <110900.patch.e2066ea46020@nixpkgs.nixlore.dev>
-References: <110900@nixpkgs.nixlore.dev> <110900.patch.e2066ea46020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hatasmota: 0.2.6 -> 0.2.7
+Date: Wed, 27 Jan 2021 22:59:47 +0000
+Message-ID: <110966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110900#discussion_r565695547
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110966
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jiten/default.nix b/pkgs/applications/misc/jiten/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    homepage = "https://github.com/obfusk/jiten";
-> +    license = with licenses; [
-> +      agpl3Plus               # code
-> +      cc-by-sa-30             # jmdict/kanjidic
-> +      unfreeRedistributable   # pitch data from wadoku is non-commercial :(
-> +    ];
-> +    maintainers = [ maintainers.obfusk ];
-> +    platforms = platforms.linux;
+###### Motivation for this change
+Update to latest upstream release 0.2.7
 
-I assume it works on `platforms.unix`, but I've only tested it on linux.
+Change log: https://github.com/emontnemery/hatasmota/releases/tag/0.2.7
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110966
+base-commit: ad5cda7d207c506f053ba44e7bb36f568a791be5
