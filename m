@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elmtooling.elm-ls-vscode: init at 2.0.1
-Date: Wed, 27 Jan 2021 17:02:59 +0000
-Message-ID: <110788.merged.1611766979@nixpkgs.nixlore.dev>
-In-Reply-To: <110788@nixpkgs.nixlore.dev>
-References: <110788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.oci-seccomp-bpf-hook: 1.2.0 -> 1.2.1
+Date: Wed, 27 Jan 2021 17:03:29 +0000
+Message-ID: <110931.merged.1611767009@nixpkgs.nixlore.dev>
+In-Reply-To: <110931@nixpkgs.nixlore.dev>
+References: <110931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110931
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ff904f820186a8897d8a17f7605ad547430ca8e.
+Merged into master as d785468404f94e9d3a5807470d1bf6dd8b4d6daf.
