@@ -1,38 +1,35 @@
-From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
+From: "Even Brenden" <evenbrenden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] spirv-cross: 2020-09-17 -> 2021-01-15
-Date: Wed, 27 Jan 2021 04:02:51 +0000
-Message-ID: <110910.patch.16bfde2e7e7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] jotta-cli: 0.7.35160 -> 0.9.38023
+Date: Wed, 27 Jan 2021 04:02:52 +0000
+Message-ID: <110910.patch.b27bc8378960@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/16bfde2e7e7ecd04e321234475e5b92796dfe59e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/b27bc8378960de5ac887047d17e097be7b915b6d
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/spirv-cross/default.nix | 4 ++--
+ pkgs/applications/misc/jotta-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/spirv-cross/default.nix b/pkgs/tools/graphics/spirv-cross/default.nix
-index 61ea43d3dbd0..cb5a37527bf6 100644
---- a/pkgs/tools/graphics/spirv-cross/default.nix
-+++ b/pkgs/tools/graphics/spirv-cross/default.nix
-@@ -2,13 +2,13 @@
- 
+diff --git a/pkgs/applications/misc/jotta-cli/default.nix b/pkgs/applications/misc/jotta-cli/default.nix
+index 069d98111cc4..a4b2dd6ae6e0 100644
+--- a/pkgs/applications/misc/jotta-cli/default.nix
++++ b/pkgs/applications/misc/jotta-cli/default.nix
+@@ -5,10 +5,10 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "spirv-cross";
--  version = "2020-09-17";
-+  version = "2021-01-15";
+   pname = "jotta-cli";
+-  version = "0.7.35160";
++  version = "0.9.38023";
+   src = fetchzip {
+       url = "https://repo.jotta.us/archives/linux/${arch}/jotta-cli-${version}_linux_${arch}.tar.gz";
+-      sha256 = "00fzycy199l9y738cj71s88qz96ppczb5sqsk3x9w4jj4m6ks239";
++      sha256 = "0whbf7sb4i3g1f6yps3a6l3f0z3dg681ypax4snxw5vchi3h99kc";
+       stripRoot = false;
+     };
  
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Cross";
-     rev = version;
--    sha256 = "03agx9f7klw96isfdz3xsw47308qxmgs24nsz7j9kx3f337fn435";
-+    sha256 = "/9/Owt7XcdOjujWZnaG1Q7FlywvsRo8/l8/CouS48Vk=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 ];
