@@ -1,43 +1,41 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/63] terraform-providers.lxd: 1.3.0 -> 1.4.0
-Date: Wed, 27 Jan 2021 22:42:29 +0000
-Message-ID: <110964.patch.c9a5a012c77d@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/63] terraform-providers.libvirt: 0.6.2 -> 0.6.3
+Date: Wed, 27 Jan 2021 22:42:30 +0000
+Message-ID: <110964.patch.fec7291ce617@nixpkgs.nixlore.dev>
 In-Reply-To: <110964@nixpkgs.nixlore.dev>
 References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/c9a5a012c77de0e9fef6d7cb64623a5c18906d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/fec7291ce61767f32e3fe5c77f95279e5ddc0e0b
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 005461a0a6d948735de009f2cf039bad7d6a968a)
+(cherry picked from commit 198a576820ef3f6b41fdf4f5e5303433b2165005)
 ---
- .../networking/cluster/terraform-providers/lxd/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cluster/terraform-providers/libvirt/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix b/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
-index d64178b1e658..a583bc335142 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
+index 42ed3d21066f..4662a315a8c4 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
+@@ -19,7 +19,7 @@
  
- buildGoModule rec {
-   pname = "terraform-provider-lxd";
--  version = "1.3.0";
-+  version = "1.4.0";
+ buildGoPackage rec {
+   pname = "terraform-provider-libvirt";
+-  version = "0.6.2";
++  version = "0.6.3";
  
-   src = fetchFromGitHub {
-     owner = "sl1pm4t";
-     repo = "terraform-provider-lxd";
+   goPackagePath = "github.com/dmacvicar/terraform-provider-libvirt";
+ 
+@@ -27,7 +27,7 @@ buildGoPackage rec {
+     owner = "dmacvicar";
+     repo = "terraform-provider-libvirt";
      rev = "v${version}";
--    sha256 = "1k54021178zybh9dqly2ly8ji9x5rka8dn9xd6rv7gkcl5w3y6fv";
-+    sha256 = "00gj7zj45wm9sf7a7nybjijdrdr00g2yf8h41c6j679a6nfnx0fd";
+-    sha256 = "1wkpns047ccff0clfb1108wjax1qb5v06hky0i3h2wpzysll7r7b";
++    sha256 = "0ak2lpnv6h0i7lzfcggd90jpfhvsasdr6nflkflk2drlcpalggj9";
    };
  
--  vendorSha256 = "1shdpl1zsbbpc3mfs0l65ykq2h15ggvqylaixcap4j4lfl7m9my0";
-+  vendorSha256 = "0xq8zgx8h47pc88nkdvy5skpr8vk87b4212mm5msfxk8n7nl4fi2";
- 
-   doCheck = false;
- 
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
