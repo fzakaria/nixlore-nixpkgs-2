@@ -1,47 +1,36 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fishnet
-Date: Wed, 27 Jan 2021 18:59:24 +0000
-Message-ID: <110678.c768501985@nixpkgs.nixlore.dev>
-In-Reply-To: <110678@nixpkgs.nixlore.dev>
-References: <110678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] chromium,google-chrome: Mark as insecure
+Date: Wed, 27 Jan 2021 19:05:31 +0000
+Message-ID: <110953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110678#issuecomment-768501985
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110953
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and starts for me on unstable. Though I had to replace your src.sha256 with `1i029dhv3swdyjgrcqp5hjx1jdhh99228qsm304gk1b83ciqz4zh`. Are you sure your downloaded sources were correct?
+Since web browsers are especially security critical we should mark them
+as insecure so that users are aware of the risks.
 
-My working copy: [tu-maurice/nixpkgs@unstable/fishnet-2.2.2](https://github.com/tu-maurice/nixpkgs/tree/unstable/fishnet-2.2.2)
+###### Motivation for this change
 
+Like #88368 but for NixOS 20.09 (a bit delayed this time because the first Chromium update since 20.09 reached its EOL didn't contain any security fixes and then I forgot about it).
 
-If I run it, it prints
-```
-#   _________         .    .
-#  (..       \_    ,  |\  /|
-#   \       O  \  /|  \ \/ /
-#    \______    \/ |   \  /      _____ _     _     _   _      _
-#       vvvv\    \ |   /  |     |  ___(_)___| |__ | \ | | ___| |_
-#       \^^^^  ==   \_/   |     | |_  | / __| '_ \|  \| |/ _ \ __|
-#        `\_   ===    \.  |     |  _| | \__ \ | | | |\  |  __/ |_
-#        / /\_   \ /      |     |_|   |_|___/_| |_|_| \_|\___|\__| 2.2.2
-#        |/   \_  \|      /
-#               \________/      Distributed Stockfish analysis for lichess.org
+###### Things done
 
-### Configuration
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Personal fishnet key (append ! to force, https://lichess.org/get-fishnet):
-```
-
-ldd says:
-```
-	linux-vdso.so.1 (0x00007ffc11baf000)
-	libgcc_s.so.1 => /nix/store/m0xa5bz7vw7p43wi0jppvvi3c9vgqvp7-glibc-2.32-25/lib/libgcc_s.so.1 (0x00007f484bc9f000)
-	libpthread.so.0 => /nix/store/m0xa5bz7vw7p43wi0jppvvi3c9vgqvp7-glibc-2.32-25/lib/libpthread.so.0 (0x00007f484bc7e000)
-	libm.so.6 => /nix/store/m0xa5bz7vw7p43wi0jppvvi3c9vgqvp7-glibc-2.32-25/lib/libm.so.6 (0x00007f484bb3b000)
-	libdl.so.2 => /nix/store/m0xa5bz7vw7p43wi0jppvvi3c9vgqvp7-glibc-2.32-25/lib/libdl.so.2 (0x00007f484bb36000)
-	libc.so.6 => /nix/store/m0xa5bz7vw7p43wi0jppvvi3c9vgqvp7-glibc-2.32-25/lib/libc.so.6 (0x00007f484b975000)
-	/nix/store/m0xa5bz7vw7p43wi0jppvvi3c9vgqvp7-glibc-2.32-25/lib/ld-linux-x86-64.so.2 => /nix/store/33idnvrkvfgd5lsx2pwgwwi955adl6sk-glibc-2.31/lib64/ld-linux-x86-64.so.2 (0x00007f484cfc7000)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110953
+base-commit: 929768261a3ede470eafb58d5b819e1a848aa8bf
