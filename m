@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] chromium,google-chrome: Mark as insecure
-Date: Wed, 27 Jan 2021 19:05:31 +0000
-Message-ID: <110953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium,google-chrome: Mark as insecure
+Date: Wed, 27 Jan 2021 19:05:32 +0000
+Message-ID: <110953.patch.cf4247739468@nixpkgs.nixlore.dev>
+In-Reply-To: <110953@nixpkgs.nixlore.dev>
+References: <110953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110953/commits/cf424773946811740a96d78248a85226dbd7422b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Since web browsers are especially security critical we should mark them
 as insecure so that users are aware of the risks.
-
-###### Motivation for this change
-
-Like #88368 but for NixOS 20.09 (a bit delayed this time because the first Chromium update since 20.09 reached its EOL didn't contain any security fixes and then I forgot about it).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110953
-base-commit: 929768261a3ede470eafb58d5b819e1a848aa8bf
+ nixos/release-combined.nix                             |  1 -
+ .../networking/browsers/chromium/browser.nix           | 10 ++++++++++
+ .../networking/browsers/google-chrome/default.nix      | 10 ++++++++++
+ 3 files changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index a529a0251f2c..d1e9d849f146 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -62,7 +62,6 @@ in rec {
+         (onFullSupported "nixos.tests.boot-stage1")
+         (onSystems ["x86_64-linux"] "nixos.tests.boot.uefiCdrom")
+         (onSystems ["x86_64-linux"] "nixos.tests.boot.uefiUsb")
+-        (onSystems ["x86_64-linux"] "nixos.tests.chromium")
+         (onFullSupported "nixos.tests.containers-imperative")
+         (onFullSupported "nixos.tests.containers-ip")
+         (onSystems ["x86_64-linux"] "nixos.tests.docker")
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index 4b02169f187b..e9a932cfbcbc 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -91,5 +91,15 @@ mkChromiumDerivation (base: rec {
+     hydraPlatforms = if channel == "stable" then ["aarch64-linux" "x86_64-linux"] else [];
+     timeout = 172800; # 48 hours
+     broken = channel == "dev"; # Requires LLVM 11
++    knownVulnerabilities = [
++      ''
++        This version of Chromium is outdated, has known security issues,
++        and will no longer be updated. Please consider switching to the new
++        stable NixOS channel (20.09) or installing Chromium from an active
++        channel. A list of the missing security fixes can be found here:
++        https://chromereleases.googleblog.com/2021/01/stable-channel-update-for-desktop.html
++        https://chromereleases.googleblog.com/2021/01/stable-channel-update-for-desktop_19.html
++      ''
++    ];
+   };
+ })
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index d3b2b516f6a8..d684f86415d7 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -152,5 +152,15 @@ in stdenv.mkDerivation {
+     license = licenses.unfree;
+     maintainers = [ maintainers.msteen ];
+     platforms = [ "x86_64-linux" ];
++    knownVulnerabilities = [
++      ''
++        This version of Google Chrome is outdated, has known security issues,
++        and will no longer be updated. Please consider switching to the new
++        stable NixOS channel (20.09) or installing Google Chrome from an active
++        channel. A list of the missing security fixes can be found here:
++        https://chromereleases.googleblog.com/2021/01/stable-channel-update-for-desktop.html
++        https://chromereleases.googleblog.com/2021/01/stable-channel-update-for-desktop_19.html
++      ''
++    ];
+   };
+ }
