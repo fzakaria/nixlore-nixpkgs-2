@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-20.03] sudo: 1.8.31 -> 1.9.5p2
-Date: Wed, 27 Jan 2021 17:00:13 +0000
-Message-ID: <110943.c768426696@nixpkgs.nixlore.dev>
-In-Reply-To: <110943@nixpkgs.nixlore.dev>
-References: <110943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.elmtooling.elm-ls-vscode: init at 2.0.1
+Date: Wed, 27 Jan 2021 17:02:59 +0000
+Message-ID: <110788.merged.1611766979@nixpkgs.nixlore.dev>
+In-Reply-To: <110788@nixpkgs.nixlore.dev>
+References: <110788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110943#issuecomment-768426696
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110788
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20.03 should be EOL now, I don't think we accept security updates?
+Merged into master as 5ff904f820186a8897d8a17f7605ad547430ca8e.
