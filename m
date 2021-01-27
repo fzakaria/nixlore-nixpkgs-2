@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
-Date: Wed, 27 Jan 2021 16:57:56 +0000
-Message-ID: <110652.rc565474230@nixpkgs.nixlore.dev>
-In-Reply-To: <110652.patch.c841fa4908cb@nixpkgs.nixlore.dev>
-References: <110652@nixpkgs.nixlore.dev> <110652.patch.c841fa4908cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-20.03] sudo: 1.8.31 -> 1.9.5p2
+Date: Wed, 27 Jan 2021 17:00:13 +0000
+Message-ID: <110943.c768426696@nixpkgs.nixlore.dev>
+In-Reply-To: <110943@nixpkgs.nixlore.dev>
+References: <110943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#discussion_r565474230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110943#issuecomment-768426696
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -76,20 +79,23 @@ in stdenv.mkDerivation rec {
-> [...]
->    ];
-> -  buildInputs = [ libsecret xorg.libX11 xorg.libxkbfile ];
-> +  buildInputs = lib.optionals (!stdenv.isDarwin) [ libsecret ]
-> +    ++ (with xorg; [ libX11 libxkbfile ])
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      AppKit Cocoa Security cctools
-> +    ]
-> +    ;
-
-```suggestion
-    ];
-```
+20.03 should be EOL now, I don't think we accept security updates?
