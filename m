@@ -1,36 +1,68 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/63] terraform: withPlugins should inherit meta from wrapped derivation (#103396)
-Date: Wed, 27 Jan 2021 22:42:16 +0000
-Message-ID: <110964.patch.e0fedeb1b028@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/63] terraform-providers.cloudfoundry: init at 0.12.6 (#99960)
+Date: Wed, 27 Jan 2021 22:42:17 +0000
+Message-ID: <110964.patch.8f8d1b55f86f@nixpkgs.nixlore.dev>
 In-Reply-To: <110964@nixpkgs.nixlore.dev>
 References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/e0fedeb1b0281b28eb0044003326d58d243d9625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/8f8d1b55f86fd9b41b7f17334ddedf999447463a
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using `terraform.withPlugins (ps: [])` the returned derivation does
-not expose the meta of the underlying package. This change inherits meta
-from the terraform derivation in the wrapper derivation to expose it.
-
-(cherry picked from commit 380337da106cca58932154e4ea04dc1b64703a04)
+(cherry picked from commit 1b5ee955d3d96ba58a02ca9c8d3e4377bae0ced2)
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../cloudfoundry/default.nix                  | 29 +++++++++++++++++++
+ .../cluster/terraform-providers/default.nix   |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/terraform-providers/cloudfoundry/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index b73f24ed47d9..b478071ead16 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -114,7 +114,7 @@ let
-           (orig: { passthru = orig.passthru // passthru; })
-         else
-           lib.appendToName "with-plugins" (stdenv.mkDerivation {
--            inherit (terraform) name;
-+            inherit (terraform) name meta;
-             buildInputs = [ makeWrapper ];
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/cloudfoundry/default.nix b/pkgs/applications/networking/cluster/terraform-providers/cloudfoundry/default.nix
+new file mode 100644
+index 000000000000..7e807d2ed5ce
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/terraform-providers/cloudfoundry/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "terraform-provider-cloudfoundry";
++  version = "0.12.6";
++
++  src = fetchFromGitHub {
++    owner = "cloudfoundry-community";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0n5ybpzk6zkrnd9vpmbjlkm8fdp7nbfr046wih0jk72pmiyrcygi";
++  };
++
++  vendorSha256 = "01lfsd9aw9w3kr1a2a5b7ac6d8jaij83lhxl4y4qsnjlqk86fbxq";
++
++  # needs a running cloudfoundry
++  doCheck = false;
++
++  postInstall = "mv $out/bin/terraform-provider-cloudfoundry{,_v${version}}";
++
++  passthru = { provider-source-address = "registry.terraform.io/cloudfoundry-community/cloudfoundry"; };
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/cloudfoundry-community/terraform-provider-cloudfoundry";
++    description = "Terraform provider for cloudfoundry";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ ris ];
++  };
++}
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index 24c6dd21cdef..a75500c8eb37 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -161,6 +161,7 @@ let
  
-             buildCommand = pluginDir + ''
+     # Packages that don't fit the default model
+     ansible = callPackage ./ansible {};
++    cloudfoundry = callPackage ./cloudfoundry {};
+     elasticsearch = callPackage ./elasticsearch {};
+     gandi = callPackage ./gandi {};
+     keycloak = callPackage ./keycloak {};
