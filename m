@@ -1,62 +1,47 @@
-From: "Marek Mahut" <marek.mahut@fivebinaries.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/63] terraform-provider-vercel: init at 2.1.0
-Date: Wed, 27 Jan 2021 22:42:54 +0000
-Message-ID: <110964.patch.2385e807ff3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/63] terraform_0_14: 0.14.0 -> 0.14.2
+Date: Wed, 27 Jan 2021 22:42:55 +0000
+Message-ID: <110964.patch.d9a1d657eb7f@nixpkgs.nixlore.dev>
 In-Reply-To: <110964@nixpkgs.nixlore.dev>
 References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/2385e807ff3c05affc3daf54f13d9ef29a9873ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/d9a1d657eb7fc1990480e023cbcc246b18812afb
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d413ba8009a77f5d03bd867d1973cdc43727a0ad)
----
- .../cluster/terraform-providers/default.nix   |  1 +
- .../terraform-providers/vercel/default.nix    | 23 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix
++ https://github.com/hashicorp/terraform/releases/tag/v0.14.1
++ https://github.com/hashicorp/terraform/releases/tag/v0.14.2
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index b7b6c8ad73b3..3570191fd84e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -65,6 +65,7 @@ let
-     lxd = callPackage ./lxd {};
-     shell = callPackage ./shell {};
-     vpsadmin = callPackage ./vpsadmin {};
-+    vercel = callPackage ./vercel {};
-   };
- in
-   automated-providers // special-providers
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix b/pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix
-new file mode 100644
-index 000000000000..b4e17aabb45b
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "terraform-provider-vercel";
-+  version = "2.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ondrejsika";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "06lskp3mmax7g0lchq6jaxavycj7snkhip9madzqkr552qvz5cgw";
-+  };
-+
-+  vendorSha256 = "0s0kf1v2217q9hfmc7r2yybcfk33k566dfvs2jiq63kyjnadhb0k";
-+
-+  postInstall = "mv $out/bin/terraform-provider-vercel{,_v${version}}";
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/ondrejsika/terraform-provider-vercel";
-+    description = "Terraform provider for Vercel";
-+    maintainers = with maintainers; [ mmahut ];
-+  };
-+}
+(cherry picked from commit 9b2804b7b3f1efc99036bd5bda6338a680c2f2f1)
+---
+ pkgs/applications/networking/cluster/terraform/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index d8c17a89e69b..3477c0de1267 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -42,6 +42,7 @@ let
+         description =
+           "Tool for building, changing, and versioning infrastructure";
+         homepage = "https://www.terraform.io/";
++        changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+         license = licenses.mpl20;
+         maintainers = with maintainers; [
+           Chili-Man
+@@ -165,9 +166,9 @@ in rec {
+   });
+ 
+   terraform_0_14 = pluggable (generic {
+-    version = "0.14.0";
+-    sha256 = "0pbglnvb6cx8zrz791lfa67dmjqfsyysbxm2083b1lhlmbybi9ax";
+-    vendorSha256 = "1gxhdj98np482jm76aj6zbbmkn7vfk8b878hzz59iywgbdr1r4m1";
++    version = "0.14.2";
++    sha256 = "0j09bjdl1z836y3zdlgjcdah11wlnvsd5hmsagjsz9am04qlyfya";
++    vendorSha256 = "1iifjrnc79f4liyy4pgjbnarv2fx6vwlaqcv75crmyji40xv0w9s";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
