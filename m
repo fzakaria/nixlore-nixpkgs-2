@@ -1,46 +1,31 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_037/100]_stagit:_0.9.1_=E2=86=92_0.9.4?=
-Date: Wed, 27 Jan 2021 04:02:44 +0000
-Message-ID: <110910.patch.3b8f71d9a222@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] warzone2100: add fgaz to maintainers
+Date: Wed, 27 Jan 2021 04:02:45 +0000
+Message-ID: <110910.patch.7db3b75d2107@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/3b8f71d9a222cefff7b85251ea60877d59f41fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/7db3b75d2107ad28467cfb621ca5dfa37580d6d3
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/stagit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/warzone2100/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/stagit/default.nix b/pkgs/development/tools/stagit/default.nix
-index 1cabcfe044f3..f74698bb11ea 100644
---- a/pkgs/development/tools/stagit/default.nix
-+++ b/pkgs/development/tools/stagit/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stagit";
--  version = "0.9.1";
-+  version = "0.9.4";
- 
-   src = fetchgit {
-     url = "git://git.codemadness.org/stagit";
-     rev = version;
--    sha256 = "0gh28spkry9wbmdj0hmvz3680fvbyzab9cifhj1p76f4fz27rnv9";
-+    sha256 = "1n0f2pf4gmqnkx4kfn2c79zx2vk4xkg03h7wvdigijkkbhs7a3pm";
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+index 1f6e2995a2ae..cd371e210753 100644
+--- a/pkgs/games/warzone2100/default.nix
++++ b/pkgs/games/warzone2100/default.nix
+@@ -62,7 +62,7 @@ mkDerivation rec {
+     '';
+     homepage = "http://wz2100.net";
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.astsmtl ];
++    maintainers = with maintainers; [ astsmtl fgaz ];
+     platforms = platforms.linux;
    };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "git static site generator";
--    homepage = "https://git.codemadness.org/stagit/";
-+    homepage = "https://git.codemadness.org/stagit/file/README.html";
-     license = licenses.mit;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ jb55 ];
+ }
