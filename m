@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.umap-learn: 0.4.5 -> 0.5.0 (fix the build)
-Date: Wed, 27 Jan 2021 09:57:31 +0000
-Message-ID: <110688.merged.1611741451@nixpkgs.nixlore.dev>
-In-Reply-To: <110688@nixpkgs.nixlore.dev>
-References: <110688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] masscan: 1.3.0 -> 1.3.1
+Date: Wed, 27 Jan 2021 10:06:21 +0000
+Message-ID: <110894.c768176894@nixpkgs.nixlore.dev>
+In-Reply-To: <110894@nixpkgs.nixlore.dev>
+References: <110894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110688
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110894#issuecomment-768176894
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1c006f05599b41b798e47baa4d9ba6d1a8c07a5.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110894` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- masscan
