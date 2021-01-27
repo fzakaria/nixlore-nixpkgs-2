@@ -1,76 +1,33 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "Joseph Crail" <jbcrail@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] pythonPackages.testing-postgresql: init at unstable-2017-10-31
-Date: Wed, 27 Jan 2021 04:02:30 +0000
-Message-ID: <110910.patch.e4fb0f324c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] maintainers: add jbcrail
+Date: Wed, 27 Jan 2021 04:02:31 +0000
+Message-ID: <110910.patch.aa2c0b210563@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/e4fb0f324c5f3573dfc1040a20cec423d9acc950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/aa2c0b210563b3d8b61ec81a5cd9b9f02d8d593e
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../testing-postgresql/default.nix            | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/testing-postgresql/default.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/testing-postgresql/default.nix b/pkgs/development/python-modules/testing-postgresql/default.nix
-new file mode 100644
-index 000000000000..7ebff6ccc365
---- /dev/null
-+++ b/pkgs/development/python-modules/testing-postgresql/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, postgresql, testing-common-database
-+, pg8000, pytestCheckHook, psycopg2, sqlalchemy }:
-+
-+buildPythonPackage rec {
-+  pname = "testing.postgresql";
-+  # Version 1.3.0 isn't working so let's use the latest commit from GitHub
-+  version = "unstable-2017-10-31";
-+
-+  src = fetchFromGitHub {
-+    owner = "tk0miya";
-+    repo = pname;
-+    rev = "c81ded434d00ec8424de0f9e1f4063c778c6aaa8";
-+    sha256 = "1asqsi38di768i1sc1qm1k068dj0906ds6lnx7xcbxws0s25m2q3";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ed8ecc6cd277..c2995557485b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10496,4 +10496,10 @@
+     github = "zupo";
+     githubId = 311580;
+   };
++  jbcrail = {
++    name = "Joseph Crail";
++    email = "jbcrail@gmail.com";
++    github = "jbcrail";
++    githubId = 6038;
 +  };
-+
-+  # Add PostgreSQL to search path
-+  prePatch = ''
-+    substituteInPlace src/testing/postgresql.py \
-+      --replace "/usr/local/pgsql" "${postgresql}"
-+  '';
-+
-+  propagatedBuildInputs = [ testing-common-database pg8000 ];
-+
-+  # Fix tests for Darwin build. See:
-+  # https://github.com/NixOS/nixpkgs/pull/74716#issuecomment-598546916
-+  __darwinAllowLocalNetworking = true;
-+
-+  checkInputs = [ pytestCheckHook psycopg2 sqlalchemy ];
-+
-+  meta = with lib; {
-+    description = "Use temporary postgresql instance in testing";
-+    homepage = "https://github.com/tk0miya/testing.postgresql";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2926eb9d8177..cc67b532237a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7122,6 +7122,8 @@ in {
- 
-   testing-common-database = callPackage ../development/python-modules/testing-common-database { };
- 
-+  testing-postgresql = callPackage ../development/python-modules/testing-postgresql { };
-+
-   testpath = callPackage ../development/python-modules/testpath { };
- 
-   testrepository = callPackage ../development/python-modules/testrepository { };
+ }
