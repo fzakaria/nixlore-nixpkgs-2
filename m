@@ -1,24 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nheko: build with VoIP support
-Date: Wed, 27 Jan 2021 08:45:12 +0000
-Message-ID: <110595.rc565123238@nixpkgs.nixlore.dev>
-In-Reply-To: <110595.rc563155096@nixpkgs.nixlore.dev>
-References: <110595@nixpkgs.nixlore.dev> <110595.rc563155096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jiten: init at 1.0.0
+Date: Wed, 27 Jan 2021 08:45:49 +0000
+Message-ID: <110900.rc565123662@nixpkgs.nixlore.dev>
+In-Reply-To: <110900.patch.e2066ea46020@nixpkgs.nixlore.dev>
+References: <110900@nixpkgs.nixlore.dev> <110900.patch.e2066ea46020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595#discussion_r565123238
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110900#discussion_r565123662
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-> @@ -23,8 +23,22 @@
->  , olm
->  , pkg-config
->  , nlohmann_json
-> +, voipSupport ? true
-> +  , gst_all_1
-> +  , libnice
+> diff --git a/pkgs/applications/misc/jiten/default.nix b/pkgs/applications/misc/jiten/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +, python3Packages
+> +, makeWrapper
+> +, pcre
+> +, sqlite
+> +, python3
+> +, rlwrap
+> +}:
+> +python3Packages.buildPythonApplication rec {
 
-Done, more opaque and bots and `sed` love it. Now if we could stop focusing on stylistic changes...
+```suggestion
+}:
+
+python3Packages.buildPythonApplication rec {
+```
