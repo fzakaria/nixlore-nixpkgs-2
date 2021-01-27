@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.jupyter-server-proxy: init at 1.5.4
-Date: Wed, 27 Jan 2021 09:00:05 +0000
-Message-ID: <110907.rc565133128@nixpkgs.nixlore.dev>
-In-Reply-To: <110907.patch.841f0fa1c4ae@nixpkgs.nixlore.dev>
-References: <110907@nixpkgs.nixlore.dev> <110907.patch.841f0fa1c4ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test/dnscrypt-wrapper: fix test
+Date: Wed, 27 Jan 2021 09:01:11 +0000
+Message-ID: <110871.c768139212@nixpkgs.nixlore.dev>
+In-Reply-To: <110871@nixpkgs.nixlore.dev>
+References: <110871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110907#discussion_r565133128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110871#issuecomment-768139212
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simpervisor/default.nix b/pkgs/development/python-modules/simpervisor/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  checkInputs = [
-> +    pytest
-> +    pytest-asyncio
-> +    aiohttp
-> +  ];
-> +
-> +  checkPhase = ''
-
-Please use pytestCheckHook and disabledTests.
+@grahamcOfBorg test dnscrypt-wrapper
