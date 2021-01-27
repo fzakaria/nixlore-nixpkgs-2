@@ -1,37 +1,25 @@
 From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bazel_4: init at 4.0.0
-Date: Wed, 27 Jan 2021 22:23:18 +0000
-Message-ID: <106984.c768618261@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jan 2021 22:52:22 +0000
+Message-ID: <106984.c768631412@nixpkgs.nixlore.dev>
 In-Reply-To: <106984@nixpkgs.nixlore.dev>
 References: <106984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106984#issuecomment-768618261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106984#issuecomment-768631412
 X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for my own sanity, I've confirmed that it is possible to build Bazel 4.0.0 from source on my laptop running macos 10.15.7.
+@divanorama In terms of clang-7 on macos, it doesn't appear to work.
 
-```
-mkdir -p /tmp/bazel_4 && \
-cd /tmp/bazel_4 && \
-wget https://github.com/bazelbuild/bazel/releases/download/4.0.0/bazel-4.0.0-dist.zip && \
-unzip bazel-4.0.0-dist.zip && \
-./compile.sh && \
-/tmp/bazel_4/output/bazel version
+`
+preBuildPhase
+building
+🍃  Building Bazel from scratch....../nix/store/cy4zxw6zrcb60nx4g4k8362i4vvdjjfs-clang-wrapper-7.1.0/bin/clang -frandom-seed=gri47ap213 -Wno-deprecated-declarations -isystem /nix/store/nyrgyvvx7nz6ws6xy39wg8yysvgl0wxq-python3-3.8.7/include -isystem /nix/store/kdbfxp2p2jqjb0ic1yi9s9ppljv0y3r1-cctools-port-949.0.1-dev/include -isystem /nix/store/pmyayxmlajdabghlq3cj5qww7kqkabm7-libc++-7.1.0/include -iframework /nix/store/zjn2c2f5cfa42zz4g35i8s5cpmrgjc0s-apple-framework-CoreFoundation/Library/Frameworks -iframework /nix/store/0jqkrvv6h7n39h67mfrgcq76m5z6iymx-apple-framework-CoreServices/Library/Frameworks -iframework /nix/store/xwm6xiylcczv222n0qfd18ri9w5417ji-apple-framework-CFNetwork/Library/Frameworks -iframework /nix/store/qqp67bzq8ps1gfnpvgwzv3a634323yd0-apple-framework-CoreAudio/Library/Frameworks -iframework /nix/store/5rgj90395mycmbc0bz7mrnwrrg3i5lcj-apple-framework-IOKit/Library/Frameworks -iframework /nix/store/69qzcqx1is3mr96zp3paznfzc1bp8xm9-apple-framework-CoreData/Library/Frameworks -iframework /nix/store/m542v8zijnwvgj6jsrnbafi10f6h8gfj-apple-framework-DiskArbitration/Library/Frameworks -iframework /nix/store/r2ngnfmpg7q3cm0bv0qmyn2q79f8nfw7-apple-framework-NetFS/Library/Frameworks -iframework /nix/store/is50q2iypwyfqa60mpww5vxa4r7532ag-apple-framework-OpenDirectory/Library/Frameworks -iframework /nix/store/bd149c2zv27q6qa69mdkaxin1yr6l1m6-apple-framework-Security/Library/Frameworks -iframework /nix/store/p0x0mfnablf5zjvvg3zdpa47w9bglzdz-apple-framework-ServiceManagement/Library/Frameworks -iframework /nix/store/nxhb9wgcfyaw61iiil1kyk226rmz1fi9-apple-framework-Foundation/Library/Frameworks -iframework /nix/store/glvi60zsgkh6phzi6c1d4yj92xx44sbs-apple-framework-ApplicationServices/Library/Frameworks -iframework /nix/store/wg0chqi9vh13q8ga1n0nmr5rdksnyaxm-apple-framework-CoreGraphics/Library/Frameworks -iframework /nix/store/9c8j65wnk2cdyixrjiq33r71sgi4x1ii-apple-framework-Accelerate/Library/Frameworks -iframework /nix/store/hl1x98491nplrb8ybglkzf91m9mdmhvw-apple-framework-CoreWLAN/Library/Frameworks -iframework /nix/store/y6ai9cay32yfr08pil8jqm563vzxlfxf-apple-framework-SecurityFoundation/Library/Frameworks -iframework /nix/store/y4smd0ix309b1kc37f4g6d38hk16xd7s-apple-framework-IOBluetooth/Library/Frameworks -iframework /nix/store/x1mw9vp769igfkppxx91vm9sx2hddqr0-apple-framework-CoreBluetooth/Library/Frameworks -iframework /nix/store/jn9xah8yaibck12hf1srjk6pw0vfkr0y-apple-framework-IOSurface/Library/Frameworks -isystem /nix/store/j52papq5zz6xcjghxfiffa72wxdgnj06-apple-lib-xpc/include -iframework /nix/store/njnxkn6rb7nq4vrf7l4f4xwl0cz3fz4j-apple-framework-SystemConfiguration/Library/Frameworks -iframework /nix/store/dx2np5rn9844ax8992mgc16kfdncsr79-apple-framework-CoreText/Library/Frameworks -iframework /nix/store/4vn5gv07vx55qwn2rap2hsp10dyyphsz-apple-framework-ImageIO/Library/Frameworks -isystem /nix/store/n86k9z1cfqwbpv1iw5anrchnyncx5afd-objc4-osx-10.12.6/include -isystem /nix/store/wdcm5qprf631k0xd14136bx4nzmwjgcn-libc++abi-7.1.0/include -isystem /nix/store/r4qsc8j2bb0rl7hgpifrv7hvqlnp53kd-compiler-rt-7.1.0-dev/include -isystem /nix/store/xl4iq6714cjwcp52s9rsad09428qwv6g-zulu1.8.0_202-8.36.0.1/include -iframework /nix/store/a72hvn0fwdycxsg2bp4mwqy6gc32044s-swift-corefoundation/Library/Frameworks -isystem /nix/store/nyrgyvvx7nz6ws6xy39wg8yysvgl0wxq-python3-3.8.7/include -isystem /nix/store/kdbfxp2p2jqjb0ic1yi9s9ppljv0y3r1-cctools-port-949.0.1-dev/include -isystem /nix/store/pmyayxmlajdabghlq3cj5qww7kqkabm7-libc++-7.1.0/include -iframework /nix/store/zjn2c2f5cfa42zz4g35i8s5cpmrgjc0s-apple-framework-CoreFoundation/Library/Frameworks -iframework /nix/store/0jqkrvv6h7n39h67mfrgcq76m5z6iymx-apple-framework-CoreServices/Library/Frameworks -iframework /nix/store/xwm6xiylcczv222n0qfd18ri9w5417ji-apple-framework-CFNetwork/Library/Frameworks -iframework /nix/store/qqp67bzq8ps1gfnpvgwzv3a634323yd0-apple-framework-CoreAudio/Library/Frameworks -iframework /nix/store/5rgj90395mycmbc0bz7mrnwrrg3i5lcj-apple-framework-IOKit/Library/Frameworks -iframework /nix/store/69qzcqx1is3mr96zp3paznfzc1bp8xm9-apple-framework-CoreData/Library/Frameworks -iframework /nix/store/m542v8zijnwvgj6jsrnbafi10f6h8gfj-apple-framework-DiskArbitration/Library/Frameworks -iframework /nix/store/r2ngnfmpg7q3cm0bv0qmyn2q79f8nfw7-apple-framework-NetFS/Library/Frameworks -iframework /nix/store/is50q2iypwyfqa60mpww5vxa4r7532ag-apple-framework-OpenDirectory/Library/Frameworks -iframework /nix/store/bd149c2zv27q6qa69mdkaxin1yr6l1m6-apple-framework-Security/Library/Frameworks -iframework /nix/store/p0x0mfnablf5zjvvg3zdpa47w9bglzdz-apple-framework-ServiceManagement/Library/Frameworks -iframework /nix/store/nxhb9wgcfyaw61iiil1kyk226rmz1fi9-apple-framework-Foundation/Library/Frameworks -iframework /nix/store/glvi60zsgkh6phzi6c1d4yj92xx44sbs-apple-framework-ApplicationServices/Library/Frameworks -iframework /nix/store/wg0chqi9vh13q8ga1n0nmr5rdksnyaxm-apple-framework-CoreGraphics/Library/Frameworks -iframework /nix/store/9c8j65wnk2cdyixrjiq33r71sgi4x1ii-apple-framework-Accelerate/Library/Frameworks -iframework /nix/store/hl1x98491nplrb8ybglkzf91m9mdmhvw-apple-framework-CoreWLAN/Library/Frameworks -iframework /nix/store/y6ai9cay32yfr08pil8jqm563vzxlfxf-apple-framework-SecurityFoundation/Library/Frameworks -iframework /nix/store/y4smd0ix309b1kc37f4g6d38hk16xd7s-apple-framework-IOBluetooth/Library/Frameworks -iframework /nix/store/x1mw9vp769igfkppxx91vm9sx2hddqr0-apple-framework-CoreBluetooth/Library/Frameworks -iframework /nix/store/jn9xah8yaibck12hf1srjk6pw0vfkr0y-apple-framework-IOSurface/Library/Frameworks -isystem /nix/store/j52papq5zz6xcjghxfiffa72wxdgnj06-apple-lib-xpc/include -iframework /nix/store/njnxkn6rb7nq4vrf7l4f4xwl0cz3fz4j-apple-framework-SystemConfiguration/Library/Frameworks -iframework /nix/store/dx2np5rn9844ax8992mgc16kfdncsr79-apple-framework-CoreText/Library/Frameworks -iframework /nix/store/4vn5gv07vx55qwn2rap2hsp10dyyphsz-apple-framework-ImageIO/Library/Frameworks -isystem /nix/store/n86k9z1cfqwbpv1iw5anrchnyncx5afd-objc4-osx-10.12.6/include -isystem /nix/store/wdcm5qprf631k0xd14136bx4nzmwjgcn-libc++abi-7.1.0/include -isystem /nix/store/r4qsc8j2bb0rl7hgpifrv7hvqlnp53kd-compiler-rt-7.1.0-dev/include -isystem /nix/store/xl4iq6714cjwcp52s9rsad09428qwv6g-zulu1.8.0_202-8.36.0.1/include -iframework /nix/store/a72hvn0fwdycxsg2bp4mwqy6gc32044s-swift-corefoundation/Library/Frameworks -isystem /nix/store/pmyayxmlajdabghlq3cj5qww7kqkabm7-libc++-7.1.0/include/c++/v1 -Wl,-L/nix/store/nyrgyvvx7nz6ws6xy39wg8yysvgl0wxq-python3-3.8.7/lib -Wl,-L/nix/store/pmyayxmlajdabghlq3cj5qww7kqkabm7-libc++-7.1.0/lib -Wl,-L/nix/store/n86k9z1cfqwbpv1iw5anrchnyncx5afd-objc4-osx-10.12.6/lib -Wl,-L/nix/store/wdcm5qprf631k0xd14136bx4nzmwjgcn-libc++abi-7.1.0/lib -Wl,-L/nix/store/mlw1szrzpggfvsxm7c39m6qkrrhjjkgb-compiler-rt-7.1.0/lib -Wl,-L/nix/store/nyrgyvvx7nz6ws6xy39wg8yysvgl0wxq-python3-3.8.7/lib -Wl,-L/nix/store/pmyayxmlajdabghlq3cj5qww7kqkabm7-libc++-7.1.0/lib -Wl,-L/nix/store/n86k9z1cfqwbpv1iw5anrchnyncx5afd-objc4-osx-10.12.6/lib -Wl,-L/nix/store/wdcm5qprf631k0xd14136bx4nzmwjgcn-libc++abi-7.1.0/lib -Wl,-L/nix/store/mlw1szrzpggfvsxm7c39m6qkrrhjjkgb-compiler-rt-7.1.0/lib -Wl,-F/nix/store/zjn2c2f5cfa42zz4g35i8s5cpmrgjc0s-apple-framework-CoreFoundation/Library/Frameworks -Wl,-F/nix/store/0jqkrvv6h7n39h67mfrgcq76m5z6iymx-apple-framework-CoreServices/Library/Frameworks -Wl,-F/nix/store/nxhb9wgcfyaw61iiil1kyk226rmz1fi9-apple-framework-Foundation/Library/Frameworks -framework CoreFoundation -mmacosx-version-min=10.9 -fobjc-arc -framework CoreServices -framework Foundation -o /private/tmp/nix-build-bazel-4.0.0.drv-0/bazel_1KTk5o9j/archive/xcode-locator tools/osx/xcode_locator.m
+ld: file not found: /nix/store/1pf2sj7rp2wazrzb450kcpiigi8m6z82-clang-7.1.0/lib/arc/libarclite_macosx.a
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+`
 
-...
-
-Build successful! Binary is here: /tmp/bazel_4/output/bazel
-Extracting Bazel installation...
-Starting local Bazel server and connecting to it...
-Build label: 4.0.0- (@non-git)
-Build target: bazel-out/darwin-opt/bin/src/main/java/com/google/devtools/build/lib/bazel/BazelServer_deploy.jar
-Build time: Wed Jan 27 22:25:06 2021 (1611786306)
-Build timestamp: 1611786306
-Build timestamp as int: 1611786306
-```
-
-That at least gives me some comfort that it should be possible to get it building as a nixpkg.
+I'll need to pause my investigations for now.
