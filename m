@@ -1,31 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Wed, 27 Jan 2021 22:14:40 +0000
-Message-ID: <110822.rc565674626@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-mfa: init at 0.0.12
+Date: Wed, 27 Jan 2021 22:15:09 +0000
+Message-ID: <110951.c768614229@nixpkgs.nixlore.dev>
+In-Reply-To: <110951@nixpkgs.nixlore.dev>
+References: <110951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565674626
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110951#issuecomment-768614229
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        LockPersonality = "true";
-> +        RestrictRealtime = "true";
-> +        RestrictSUIDSGID= "true";
-> +        RemoveIPC = "true";
-> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
-> +        SystemCallArchitectures = "native";
-> +        MemoryDenyWriteExecute = "true";
-> +	      DynamicUser = true;
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-> We are happy to maintain a service unit in our documentation.
+Result of `nixpkgs-review pr 110951` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-That is great news. I'm not sure if you're interested, but maintaining a service unit in your git repo is even better from an OS packaging point of view. If you do this we can directly consume your `.service` file saving the copy+paste, automatically staying in sync with upstream.
+1 package built:
 
-Thank you very much for taking an interest!
+- aws-mfa
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+aws-mfa:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
