@@ -1,70 +1,76 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] picom: add withDebug option
-Date: Wed, 27 Jan 2021 04:02:29 +0000
-Message-ID: <110910.patch.e788a4a22ce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pythonPackages.testing-postgresql: init at unstable-2017-10-31
+Date: Wed, 27 Jan 2021 04:02:30 +0000
+Message-ID: <110910.patch.e4fb0f324c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/e788a4a22ce6c7d29c4c9bf3d5595287cdab7e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/e4fb0f324c5f3573dfc1040a20cec423d9acc950
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/picom/default.nix           | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ .../testing-postgresql/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/testing-postgresql/default.nix
 
-diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
-index ce0673aab7f7..32eee9df0d83 100644
---- a/pkgs/applications/window-managers/picom/default.nix
-+++ b/pkgs/applications/window-managers/picom/default.nix
-@@ -27,6 +27,7 @@
- , xcbutilrenderutil
- , xorgproto
- , xwininfo
-+, withDebug ? false
- }:
- 
- stdenv.mkDerivation rec {
-@@ -72,7 +73,10 @@ stdenv.mkDerivation rec {
-     xorgproto
-   ];
- 
--  mesonBuildType = "release";
-+  # Use "debugoptimized" instead of "debug" so perhaps picom works better in
-+  # normal usage too, not just temporary debugging.
-+  mesonBuildType = if withDebug then "debugoptimized" else "release";
-+  dontStrip = withDebug;
- 
-   mesonFlags = [
-     "-Dwith_docs=true"
-@@ -80,9 +84,13 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "PREFIX=$(out)" ];
- 
-+  # In debug mode, also copy src directory to store. If you then run `gdb picom`
-+  # in the bin directory of picom store path, gdb finds the source files.
-   postInstall = ''
-     wrapProgram $out/bin/picom-trans \
-       --prefix PATH : ${lib.makeBinPath [ xwininfo ]}
-+  '' + lib.optionalString withDebug ''
-+    cp -r ../src $out/
-   '';
- 
-   meta = with lib; {
-@@ -93,6 +101,13 @@ stdenv.mkDerivation rec {
-       extensions. It enables basic eye-candy effects. This fork adds
-       additional features, such as additional effects, and a fork at a
-       well-defined and proper place.
+diff --git a/pkgs/development/python-modules/testing-postgresql/default.nix b/pkgs/development/python-modules/testing-postgresql/default.nix
+new file mode 100644
+index 000000000000..7ebff6ccc365
+--- /dev/null
++++ b/pkgs/development/python-modules/testing-postgresql/default.nix
+@@ -0,0 +1,37 @@
++{ lib, buildPythonPackage, fetchFromGitHub, postgresql, testing-common-database
++, pg8000, pytestCheckHook, psycopg2, sqlalchemy }:
 +
-+      The package can be installed in debug mode as:
++buildPythonPackage rec {
++  pname = "testing.postgresql";
++  # Version 1.3.0 isn't working so let's use the latest commit from GitHub
++  version = "unstable-2017-10-31";
 +
-+        picom.override { withDebug = true; }
++  src = fetchFromGitHub {
++    owner = "tk0miya";
++    repo = pname;
++    rev = "c81ded434d00ec8424de0f9e1f4063c778c6aaa8";
++    sha256 = "1asqsi38di768i1sc1qm1k068dj0906ds6lnx7xcbxws0s25m2q3";
++  };
 +
-+      For gdb to find the source files, you need to run gdb in the bin directory
-+      of picom package in the nix store.
-     '';
-     license = licenses.mit;
-     homepage = "https://github.com/yshui/picom";
++  # Add PostgreSQL to search path
++  prePatch = ''
++    substituteInPlace src/testing/postgresql.py \
++      --replace "/usr/local/pgsql" "${postgresql}"
++  '';
++
++  propagatedBuildInputs = [ testing-common-database pg8000 ];
++
++  # Fix tests for Darwin build. See:
++  # https://github.com/NixOS/nixpkgs/pull/74716#issuecomment-598546916
++  __darwinAllowLocalNetworking = true;
++
++  checkInputs = [ pytestCheckHook psycopg2 sqlalchemy ];
++
++  meta = with lib; {
++    description = "Use temporary postgresql instance in testing";
++    homepage = "https://github.com/tk0miya/testing.postgresql";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ jluttine ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2926eb9d8177..cc67b532237a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7122,6 +7122,8 @@ in {
+ 
+   testing-common-database = callPackage ../development/python-modules/testing-common-database { };
+ 
++  testing-postgresql = callPackage ../development/python-modules/testing-postgresql { };
++
+   testpath = callPackage ../development/python-modules/testpath { };
+ 
+   testrepository = callPackage ../development/python-modules/testrepository { };
