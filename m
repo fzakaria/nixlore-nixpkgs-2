@@ -1,36 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jiten: init at 1.0.0
-Date: Wed, 27 Jan 2021 08:50:51 +0000
-Message-ID: <110900.rc565126993@nixpkgs.nixlore.dev>
-In-Reply-To: <110900.patch.e2066ea46020@nixpkgs.nixlore.dev>
-References: <110900@nixpkgs.nixlore.dev> <110900.patch.e2066ea46020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabula-java: Init at 1.04
+Date: Wed, 27 Jan 2021 08:57:36 +0000
+Message-ID: <110905.rc565131437@nixpkgs.nixlore.dev>
+In-Reply-To: <110905.patch.c6aa16f6159e@nixpkgs.nixlore.dev>
+References: <110905@nixpkgs.nixlore.dev> <110905.patch.c6aa16f6159e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110900#discussion_r565126993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110905#discussion_r565131437
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jiten/default.nix b/pkgs/applications/misc/jiten/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/applications/misc/tabula-java/default.nix b/pkgs/applications/misc/tabula-java/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    license = with lib.licenses; [
-> +      agpl3Plus               # code
-> +      cc-by-sa-30             # jmdict/kanjidic
-> +      unfreeRedistributable   # pitch data from wadoku is non-commercial :(
-> +    ];
-> +    maintainers = [ lib.maintainers.obfusk ];
-> +    platforms = lib.platforms.linux;
-> +  };
+> +    longDescription = ''
+> +      tabula-java is the table extraction engine that powers
+> +      Tabula. You can use tabula-java as a command-line tool to
+> +      programmatically extract tables from PDFs.
+> +    '';
+> +    homepage = "https://tabula.technology/";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.jbaum98 ];
 
-```suggestion
-    license = with licenses; [
-      agpl3Plus               # code
-      cc-by-sa-30             # jmdict/kanjidic
-      unfreeRedistributable   # pitch data from wadoku is non-commercial :(
-    ];
-    maintainers = [ maintainers.obfusk ];
-    platforms = platforms.linux;
-  };
-```
+Please put this into a separate commit with the message ``maintainers: add jbaum98``.
