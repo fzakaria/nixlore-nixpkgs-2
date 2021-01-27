@@ -1,17 +1,38 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Wed, 27 Jan 2021 20:04:53 +0000
-Message-ID: <100655.c768543453@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jan 2021 22:10:31 +0000
+Message-ID: <100655.c768612102@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-768543453
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-768612102
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libraries in `/nix` should work, if only because we special-case it already (although that's never really been fully tested). Libraries in random places like `/opt` should in principle work but are quite newly-added.
+> if you prototype this by using the path `/var/cache/ldconfig/ld.so.cache` (borrowed from Clear Linux), then you will not need to patch pressure-vessel or libcapsule, because I already taught them about that path.
 
-How weird is weird? Directories that the FHS reserves for purposes other than libraries (like `/run` and `/var`) are the least likely to work.
+If someone wants to play around with this, (I don't have the free time :( ). Here's some nix to help you out.
+
+```
+  # add to let bindings in steam/fhsenv.nix
+  ldConfPaths = ldPath ++ [ "/run/opengl-driver" "/usr/local" ]; # might be optional, but will include video drivers
+  mkLdConf = paths:
+    lib.concatStringsSep "\n" (map (path: (lib.getLib path) + "/lib") (lib.filter (x: x != null) paths));
+  ldConf = writeText "ld.so.conf" (mkLdConf ldConfPaths);
+...
+
+  # add to run bash script
+  mkdir -p /var/cache/ldconfig/
+  ldconfig -f ${ldConf} -C /var/cache/ldconfig/ld.so.cache
+  ```
+build new steam with changes:
+```
+nix-build -A steam
+```
+test changes
+```
+./result/bin/steam
+```
