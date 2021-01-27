@@ -1,37 +1,54 @@
-From: "tashian" <tashian@users.noreply.github.com>
+From: "ashutoshmjain" <ashutoshmjain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Wed, 27 Jan 2021 21:18:36 +0000
-Message-ID: <110822.rc565640349@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc565627693@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc565627693@nixpkgs.nixlore.dev>
+Subject: Signal-cli java errors on receive
+Date: Wed, 27 Jan 2021 21:24:46 +0000
+Message-ID: <110961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565640349
-X-GitHub-Login: tashian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110961
+X-GitHub-Login: ashutoshmjain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +            --name ${cfg.name} \
-> +            --dns ${cfg.hostname} \
-> +            --address ${cfg.address}:${toString cfg.port} \
-> +            --provisioner ${cfg.provisioner} \
-> +            --password-file ${cfg.passwordFile} \
-> +            ${lib.optionalString (cfg.rootFile != null) " --root=${cfg.rootFile} "} \
-> +            ${lib.optionalString (cfg.keyFile != null) " --key=${cfg.keyFile} "} \
-> +            ${lib.optionalString (cfg.acmeProvisioner != null) "step ca provisioner add ${cfg.acmeProvisioner} --type ACME"}
+## Issue description
+Signal-cli give Java errors when I try to receive . 
 
-One issue here is that the `--password-file` when passed to `step ca init` will be used both for the first (JWK) provisioner password, and the CA private key password.
+```
+[amj@dello:~]$ signal-cli -u xxxxxxxxxxxx receive
+Exception in thread "main" java.lang.NullPointerException
+	at org.whispersystems.signalservice.api.push.SignalServiceAddress.matches(SignalServiceAddress.java:87)
+	at org.asamk.signal.storage.contacts.JsonContactsStore.getContact(JsonContactsStore.java:29)
+	at org.asamk.signal.manager.Manager.handleSignalServiceDataMessage(Manager.java:1290)
+	at org.asamk.signal.manager.Manager.handleMessage(Manager.java:1516)
+	at org.asamk.signal.manager.Manager.retryFailedReceivedMessage(Manager.java:1386)
+	at org.asamk.signal.manager.Manager.retryFailedReceivedMessages(Manager.java:1361)
+	at org.asamk.signal.manager.Manager.receiveMessages(Manager.java:1398)
+	at org.asamk.signal.commands.ReceiveCommand.handleCommand(ReceiveCommand.java:160)
+	at org.asamk.signal.Main.handleCommands(Main.java:181)
+	at org.asamk.signal.Main.handleCommands(Main.java:132)
+	at org.asamk.signal.Main.main(Main.java:64)
+```
 
-Later, when `step-ca` is run with `--password-file`, the file is used to decrypt the intermediate CA private key only. (The JWK provisioner password is supplied by the user when they use that provisioner.)
+I can send messages and all other commands seems to be working fine.  Signal app for the same number is working fine on iOS for me.  I am using Signal-cli as an added device .
 
-To avoid identical passwords here, it is recommended that the user do one of the following:
-* Supply an additional `--provisioner-password-file` to `step ca init`, for the JWK provisioner (this is probably the option that makes the most sense for you here)
-* Change the CA private key password after initializing, using `step certificate change-pass $(step path)/secrets/intermediate_ca_key`
-* Change the JWK provisioner password after initializing your PKI, so that it's not the same as the private key pw.
-* Or, don't create a JWK provisioner at all and use a different provisioner type (eg. ACME) as the first provisioner. The JWK provisioner is easy for humans to use to make one-off certificates as needed, but there are better options for any sort of automation.
 
-[See this discussion for more context](https://github.com/smallstep/certificates/discussions/427)
+### Steps to reproduce
+
+`signal-cli -u USERNAME receive
+
+## Technical details
+
+[amj@dello:~]$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/dwx0d22ifjrkxcbxvv0mp3h1rh24fj62-bash-interactive-4.4-p23-dev
+copying path '/nix/store/dwx0d22ifjrkxcbxvv0mp3h1rh24fj62-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"i686-linux"`
+ - host os: `Linux 5.4.78, NixOS, 20.09.2016.19db3e5ea27 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2016.19db3e5ea27"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/110961
