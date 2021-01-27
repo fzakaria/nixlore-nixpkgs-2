@@ -1,137 +1,38 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] warzone2100: 3.3.0 -> 3.4.1
-Date: Wed, 27 Jan 2021 04:02:46 +0000
-Message-ID: <110910.patch.321f70a6035e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] postsrsd: 1.9 -> 1.10 (#110211)
+Date: Wed, 27 Jan 2021 04:02:47 +0000
+Message-ID: <110910.patch.d8f3ef1c1435@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/321f70a6035ee7fa311bc2a05b2a9f9490da6eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/d8f3ef1c1435ac0bafc5afae6c4ea3ca704ee40d
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/warzone2100/default.nix | 88 +++++++++++++++++++++++-------
- 1 file changed, 69 insertions(+), 19 deletions(-)
+ pkgs/servers/mail/postsrsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-index cd371e210753..ce330536b751 100644
---- a/pkgs/games/warzone2100/default.nix
-+++ b/pkgs/games/warzone2100/default.nix
-@@ -1,6 +1,33 @@
--{ lib, stdenv, mkDerivation, fetchurl, autoconf, automake
--, perl, unzip, zip, which, pkg-config, qtbase, qtscript
--, SDL2, libtheora, openal, glew, physfs, fribidi, libXrandr
-+{ lib
-+, mkDerivation
-+, fetchurl
-+, cmake
-+, ninja
-+, zip, unzip
-+, pkg-config
-+, asciidoctor
-+, gettext
-+
-+, qtbase
-+, qtscript
-+, SDL2
-+, libtheora
-+, libvorbis
-+, openal
-+, openalSoft
-+, glew
-+, physfs
-+, fribidi
-+, libXrandr
-+, miniupnpc
-+, libsodium
-+, curl
-+, libpng
-+, freetype
-+, harfbuzz
-+, sqlite
-+, which
-+
- , withVideos ? false
- }:
+diff --git a/pkgs/servers/mail/postsrsd/default.nix b/pkgs/servers/mail/postsrsd/default.nix
+index 978a3f6216bc..2ba07ee5739e 100644
+--- a/pkgs/servers/mail/postsrsd/default.nix
++++ b/pkgs/servers/mail/postsrsd/default.nix
+@@ -2,13 +2,13 @@
  
-@@ -14,38 +41,61 @@ in
+ stdenv.mkDerivation rec {
+   pname = "postsrsd";
+-  version = "1.9";
++  version = "1.10";
  
- mkDerivation rec {
-   inherit pname;
--  version  = "3.3.0";
-+  version  = "3.4.1";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/${pname}/releases/${version}/${pname}-${version}_src.tar.xz";
--    sha256 = "1s0n67rh32g0bgq72p4qzkcqjlw58gc70r4r6gl9k90pil9chj6c";
-+    url = "mirror://sourceforge/${pname}/releases/${version}/${pname}_src.tar.xz";
-+    sha256 = "0savalmw1kp1sf8vg5aqrl5hc77p4jacxy5y9qj8k2hi2vqdfb7a";
+   src = fetchFromGitHub {
+     owner = "roehling";
+     repo = "postsrsd";
+     rev = version;
+-    sha256 = "0kmdm8nwb40cs4wvxv2kapjbiy4h6924zmx8h1kk7j3j9yjshl1p";
++    sha256 = "sha256-AqOHHOnGqOnIw5hPPiJjUJFiwngTux7gwn8qig0t7hs=";
    };
  
-   buildInputs = [
--    qtbase qtscript SDL2 libtheora openal
--    glew physfs fribidi libXrandr
-+    qtbase
-+    qtscript
-+    SDL2
-+    libtheora
-+    libvorbis
-+    openal
-+    openalSoft
-+    glew
-+    physfs
-+    fribidi
-+    libXrandr
-+    miniupnpc
-+    libsodium
-+    curl
-+    libpng
-+    freetype
-+    harfbuzz
-+    sqlite
-   ];
-+
-   nativeBuildInputs = [
--    perl zip unzip pkg-config autoconf automake
-+    cmake
-+    ninja
-+    zip unzip
-+    asciidoctor
-+    gettext
-   ];
- 
--  preConfigure = "./autogen.sh";
--
-   postPatch = ''
-     substituteInPlace lib/exceptionhandler/dumpinfo.cpp \
--                      --replace "which %s" "${which}/bin/which %s"
-+                      --replace '"which "' '"${which}/bin/which "'
-     substituteInPlace lib/exceptionhandler/exceptionhandler.cpp \
-                       --replace "which %s" "${which}/bin/which %s"
-   '';
- 
--  configureFlags = [ "--with-distributor=NixOS" ];
--
--  hardeningDisable = [ "format" ];
--
--  enableParallelBuilding = true;
-+  cmakeFlags = [
-+    "-DWZ_DISTRIBUTOR=NixOS"
-+    # The cmake builder automatically sets CMAKE_INSTALL_BINDIR to an absolute
-+    # path, but this results in an error.
-+    # By resetting it, we let the CMakeLists set it to an accepted value
-+    # based on prefix.
-+    "-DCMAKE_INSTALL_BINDIR="
-+  ];
- 
--  postInstall = lib.optionalString withVideos
--    "cp ${sequences_src} $out/share/warzone2100/sequences.wz";
-+  postInstall = lib.optionalString withVideos ''
-+    cp ${sequences_src} $out/share/warzone2100/sequences.wz
-+  '';
- 
-   meta = with lib; {
-     description = "A free RTS game, originally developed by Pumpkin Studios";
+   cmakeFlags = [ "-DGENERATE_SRS_SECRET=OFF" "-DINIT_FLAVOR=systemd" ];
