@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fprot: add type
-Date: Wed, 27 Jan 2021 04:10:43 +0000
-Message-ID: <110885.r576967459@nixpkgs.nixlore.dev>
-In-Reply-To: <110885@nixpkgs.nixlore.dev>
-References: <110885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: 0.35.1 -> 0.36.0
+Date: Wed, 27 Jan 2021 04:12:01 +0000
+Message-ID: <110896.c768012329@nixpkgs.nixlore.dev>
+In-Reply-To: <110896@nixpkgs.nixlore.dev>
+References: <110896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110885#pullrequestreview-576967459
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110896#issuecomment-768012329
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Cc @NixOS/crystal-lang
