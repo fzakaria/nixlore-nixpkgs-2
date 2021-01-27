@@ -1,15 +1,19 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawl: 0.25.1 -> 0.26.0
-Date: Wed, 27 Jan 2021 17:11:38 +0000
-Message-ID: <110566.c768434469@nixpkgs.nixlore.dev>
-In-Reply-To: <110566@nixpkgs.nixlore.dev>
-References: <110566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-guest-agent: fix start service
+Date: Wed, 27 Jan 2021 17:13:01 +0000
+Message-ID: <110927.c768435347@nixpkgs.nixlore.dev>
+In-Reply-To: <110927@nixpkgs.nixlore.dev>
+References: <110927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110566#issuecomment-768434469
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110927#issuecomment-768435347
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note https://github.com/crawl/crawl/issues/1225 - upgrading users will have to manually delete ~/.crawl/des
+I'd prefer if we could fix this while building qemu itself, not when invoking the `qemu-guest-agent` binary. Using a path inside the nix store can't ever work.
+
+We also might be able to test this in a VM test, by waiting for the systemd unit to have succeeded in starting up.
+
+The test instrumentation sets `services.qemuGuest.enable`, so the unit should be configured in every test VM.
