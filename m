@@ -1,15 +1,23 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-20.03] sudo: 1.8.31 -> 1.9.5p2
-Date: Wed, 27 Jan 2021 16:38:40 +0000
-Message-ID: <110943.c768412161@nixpkgs.nixlore.dev>
-In-Reply-To: <110943@nixpkgs.nixlore.dev>
-References: <110943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gvpe: add types
+Date: Wed, 27 Jan 2021 16:38:48 +0000
+Message-ID: <110886.rc565459305@nixpkgs.nixlore.dev>
+In-Reply-To: <110886.patch.56300cfabc3d@nixpkgs.nixlore.dev>
+References: <110886@nixpkgs.nixlore.dev> <110886.patch.56300cfabc3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110943#issuecomment-768412161
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110886#discussion_r565459305
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @disassembler as well.
+> diff --git a/nixos/modules/services/networking/gvpe.nix b/nixos/modules/services/networking/gvpe.nix
+> @@ -40,18 +40,20 @@ let
+>  in
+>  
+>  {
+> -  options = {
+> +  options =  {
+
+Did you intend to add this extra space?
