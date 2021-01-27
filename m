@@ -1,34 +1,52 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <mail@saschagrunert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.oci-seccomp-bpf-hook: 1.2.0 -> 1.2.1
-Date: Wed, 27 Jan 2021 12:57:21 +0000
-Message-ID: <110931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.oci-seccomp-bpf-hook: 1.2.0 -> 1.2.1
+Date: Wed, 27 Jan 2021 12:57:22 +0000
+Message-ID: <110931.patch.057a240b0b2f@nixpkgs.nixlore.dev>
+In-Reply-To: <110931@nixpkgs.nixlore.dev>
+References: <110931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110931/commits/057a240b0b2ffa773e9485b1883e1da0e406b26e
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest release.
-
-cc @NixOS/podman
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <mail@saschagrunert.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110931
-base-commit: e686acb1556f28f4ec05a65a1872cfabc3194a10
+ pkgs/os-specific/linux/oci-seccomp-bpf-hook/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/oci-seccomp-bpf-hook/default.nix b/pkgs/os-specific/linux/oci-seccomp-bpf-hook/default.nix
+index f15a5b637790..cb5719c31a2f 100644
+--- a/pkgs/os-specific/linux/oci-seccomp-bpf-hook/default.nix
++++ b/pkgs/os-specific/linux/oci-seccomp-bpf-hook/default.nix
+@@ -10,15 +10,14 @@
+ 
+ buildGoModule rec {
+   pname = "oci-seccomp-bpf-hook";
+-  version = "1.2.0";
++  version = "1.2.1";
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "oci-seccomp-bpf-hook";
+     rev = "v${version}";
+-    sha256 = "143x4daixzhhhpli1l14r7dr7dn3q42w8dddr16jzhhwighsirqw";
++    sha256 = "0zbrpv6j4gd4l36zl2dljazdm85qlqwchf0xvmnaywcj8c8b49xw";
+   };
+   vendorSha256 = null;
+-  doCheck = false;
+ 
+   outputs = [ "out" "man" ];
+   nativeBuildInputs = [
+@@ -31,6 +30,10 @@ buildGoModule rec {
+     libseccomp
+   ];
+ 
++  checkPhase = ''
++    go test -v ./...
++  '';
++
+   buildPhase = ''
+     make
+   '';
