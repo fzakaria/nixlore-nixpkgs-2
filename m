@@ -1,15 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
-Date: Wed, 27 Jan 2021 23:29:42 +0000
-Message-ID: <110762.c768646563@nixpkgs.nixlore.dev>
-In-Reply-To: <110762@nixpkgs.nixlore.dev>
-References: <110762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyfritzhome: 0.4.2 -> 0.6.0
+Date: Wed, 27 Jan 2021 23:30:56 +0000
+Message-ID: <110968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#issuecomment-768646563
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh get it now. Thanks for explaining.
+###### Motivation for this change
+Update to latest upstream release 0.6.0
+
+Use GitHub as source instead of PyPI as new releases are not available on PyPI.
+
+Commit log: https://github.com/hthiery/python-fritzhome/commits/master
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110968
+base-commit: 4ca7b89322533e7eaf64497830386fe8c165a89c
