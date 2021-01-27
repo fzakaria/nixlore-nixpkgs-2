@@ -1,33 +1,75 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tabula-java: Init at 1.04
-Date: Wed, 27 Jan 2021 01:41:48 +0000
-Message-ID: <110905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tabula-java: Init at 1.04
+Date: Wed, 27 Jan 2021 01:41:49 +0000
+Message-ID: <110905.patch.c6aa16f6159e@nixpkgs.nixlore.dev>
+In-Reply-To: <110905@nixpkgs.nixlore.dev>
+References: <110905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110905/commits/c6aa16f6159e51c7016acc031349d15ff5ede62b
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the CLI tool for `tabula`, `tabula-java`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110905
-base-commit: efda7f094f0cf54322d8d6add2adaacd81fc0866
+ .../applications/misc/tabula-java/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/tabula-java/default.nix
+
+diff --git a/pkgs/applications/misc/tabula-java/default.nix b/pkgs/applications/misc/tabula-java/default.nix
+new file mode 100644
+index 000000000000..a88a83bc234e
+--- /dev/null
++++ b/pkgs/applications/misc/tabula-java/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, lib, fetchurl, jre, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "tabula-java";
++  version = "1.0.4";
++
++  src = fetchurl {
++    url = "https://github.com/tabulapdf/tabula-java/releases/download/v${version}/tabula-${version}-jar-with-dependencies.jar";
++    sha256 = "12d0jcc3j0q8jbqv0gzfiif7c8ig37834vb8yq0jnyr0s72k30xw";
++  };
++
++  buildInputs = [ makeWrapper ];
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -pv $out/share/tabula-java
++    cp -v $src $out/share/tabula-java/tabula-java.jar
++
++    makeWrapper ${jre}/bin/java $out/bin/tabula-java --add-flags "-jar $out/share/tabula-java/tabula-java.jar"
++  '';
++
++  meta = with lib; {
++    description = "A library for extracting tables from PDF files.";
++    longDescription = ''
++      tabula-java is the table extraction engine that powers
++      Tabula. You can use tabula-java as a command-line tool to
++      programmatically extract tables from PDFs.
++    '';
++    homepage = "https://tabula.technology/";
++    license = licenses.mit;
++    maintainers = [ maintainers.jakewaksbaum ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c905b2e9fec0..9537f90ce8ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25082,6 +25082,8 @@ in
+ 
+   tabula = callPackage ../applications/misc/tabula { };
+ 
++  tabula-java = callPackage ../applications/misc/tabula-java { };
++
+   tasknc = callPackage ../applications/misc/tasknc { };
+ 
+   taskwarrior = callPackage ../applications/misc/taskwarrior { };
