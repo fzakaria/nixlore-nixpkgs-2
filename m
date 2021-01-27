@@ -1,22 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yams: init at 0.7.3
-Date: Wed, 27 Jan 2021 13:58:22 +0000
-Message-ID: <110887.c768302948@nixpkgs.nixlore.dev>
-In-Reply-To: <110887@nixpkgs.nixlore.dev>
-References: <110887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.isbnlib: 3.10.5 -> 3.10.6
+Date: Wed, 27 Jan 2021 13:58:30 +0000
+Message-ID: <110925.rc565328173@nixpkgs.nixlore.dev>
+In-Reply-To: <110925.patch.5fd514adb5db@nixpkgs.nixlore.dev>
+References: <110925@nixpkgs.nixlore.dev> <110925.patch.5fd514adb5db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110887#issuecomment-768302948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110925#discussion_r565328173
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
+> @@ -41,7 +41,7 @@ buildPythonPackage rec {
+>    '';
+>  
+>    # pytest seems to hang with python3.8
 
-Result of `nixpkgs-review pr 110887` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- yams
+```suggestion
+```
