@@ -1,41 +1,37 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "ilian" <ilian@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] bindfs: 1.14.8 -> 1.14.9
-Date: Wed, 27 Jan 2021 04:02:41 +0000
-Message-ID: <110910.patch.95ab0eda16d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] moreutils: 0.63 -> 0.65
+Date: Wed, 27 Jan 2021 04:02:42 +0000
+Message-ID: <110910.patch.1ddc7304121b@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/95ab0eda16d4774109ccf6fdf9ea481732fdaf0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/1ddc7304121b2ebdc052b55a73bcfec5c1d78a12
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/bindfs/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/moreutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/bindfs/default.nix b/pkgs/tools/filesystems/bindfs/default.nix
-index a8baeaf3ef55..cc6916869b6f 100644
---- a/pkgs/tools/filesystems/bindfs/default.nix
-+++ b/pkgs/tools/filesystems/bindfs/default.nix
-@@ -1,16 +1,14 @@
- { lib, stdenv, fetchurl, fuse, pkg-config }:
- 
+diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
+index 5d39cb00b95a..ad2d0127ab05 100644
+--- a/pkgs/tools/misc/moreutils/default.nix
++++ b/pkgs/tools/misc/moreutils/default.nix
+@@ -3,12 +3,12 @@
+ with lib;
  stdenv.mkDerivation rec {
--  version = "1.14.8";
-+  version = "1.14.9";
-   pname = "bindfs";
+   pname = "moreutils";
+-  version = "0.63";
++  version = "0.65";
  
-   src = fetchurl {
-     url    = "https://bindfs.org/downloads/${pname}-${version}.tar.gz";
--    sha256 = "15y4brlcrqhxl6z73785m0dr1vp2q3wc6xss08x9jjr0apzmmjp5";
-+    sha256 = "0fnij365dn4ihkpfc92x63inxxwpminzffyj55krp1w02canpl5n";
+   src = fetchgit {
+     url = "git://git.joeyh.name/moreutils";
+     rev = "refs/tags/${version}";
+-    sha256 = "17sszmcdck4w01hgcq7vd25p2iw3yzvjwx1yf20jg85gzs1dplrd";
++    sha256 = "17r80xs756c5vv4ghh901c8abraqqfp7ncagv9ys4il3jngfqbrb";
    };
  
--  dontStrip = true;
--
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ fuse ];
-   postFixup = ''
+   preBuild = ''
