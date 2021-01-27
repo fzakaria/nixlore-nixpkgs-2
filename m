@@ -1,22 +1,23 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: 0.4.4 -> 0.5.0
-Date: Wed, 27 Jan 2021 10:35:43 +0000
-Message-ID: <110837.c768193904@nixpkgs.nixlore.dev>
-In-Reply-To: <110837@nixpkgs.nixlore.dev>
-References: <110837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcode-install: init at 2.6.8
+Date: Wed, 27 Jan 2021 10:36:15 +0000
+Message-ID: <110923.rc565200791@nixpkgs.nixlore.dev>
+In-Reply-To: <110923.patch.67f00f7ac9ee@nixpkgs.nixlore.dev>
+References: <110923@nixpkgs.nixlore.dev> <110923.patch.67f00f7ac9ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110837#issuecomment-768193904
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110923#discussion_r565200791
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why duplicate everything instead of an override with just treesitter ?
-> 
-> I am on the fence for this one. I've wanted to provide a neovim nightly in nixpkgs for a long time but was afraid it would be rejected (for valid reasons: if everyone starts packaging a pseudo-nigthly for its software, it can get out of hands). Instead I've added a flake to neovim so that one can install a true nightly via flakes see [nixos.wiki/wiki/Neovim](https://nixos.wiki/wiki/Neovim) for doc.
-> 
-> As a datapoint, I hope we can release 0.5 in Ferbuary and no later than March so there is not long to wait.
+> diff --git a/pkgs/development/tools/xcode-install/default.nix b/pkgs/development/tools/xcode-install/default.nix
+> @@ -0,0 +1,15 @@
+> +{ bundlerApp }:
 
-I agree as well and that is also why I don't want to include a nightly in Nixpkgs.
-I will revert the PR to it's original state (draft simply updating the version to `0.5.0`)
+```suggestion
+{ lib, bundlerApp }:
+```
+
+`lib` is not in scope.
