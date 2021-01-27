@@ -1,36 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2021.01.21 -> 2021.01.25
-Date: Wed, 27 Jan 2021 10:42:01 +0000
-Message-ID: <110926.patch.63bc85029a46@nixpkgs.nixlore.dev>
-In-Reply-To: <110926@nixpkgs.nixlore.dev>
-References: <110926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trousers: 0.3.14 -> 0.3.15
+Date: Wed, 27 Jan 2021 10:45:04 +0000
+Message-ID: <110897.rc565206358@nixpkgs.nixlore.dev>
+In-Reply-To: <110897.rc565053506@nixpkgs.nixlore.dev>
+References: <110897@nixpkgs.nixlore.dev> <110897.rc565053506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110926/commits/63bc85029a46c2b17d45a389c0e41830742850ef
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110897#discussion_r565206358
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/trousers/allow-non-tss-config-file-owner.patch b/pkgs/tools/security/trousers/allow-non-tss-config-file-owner.patch
+> @@ -7,10 +7,10 @@ diff -ur trousers-0.3.11.2.orig/src/tcsd/tcsd_conf.c trousers-0.3.11.2/src/tcsd/
+> [...]
+>  +#ifndef ALLOW_NON_TSS_CONFIG_FILE
+>   	/* make sure user/group TSS owns the conf file */
+> - 	if (pw->pw_uid != stat_buf.st_uid || grp->gr_gid != stat_buf.st_gid) {
+> + 	if (stat_buf.st_uid != 0 || grp->gr_gid != stat_buf.st_gid) {
+>   		LogError("TCSD config file (%s) must be user/group %s/%s", tcsd_config_file,
+>  @@ -775,6 +776,7 @@
+> - 		LogError("TCSD config file (%s) must be mode 0600", tcsd_config_file);
+> + 		LogError("TCSD config file (%s) must be mode 0640", tcsd_config_file);
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index cb856ab72d0f..1478aa8c1e3a 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2021.01.21";
-+  version = "2021.01.25";
- 
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    sha256 = "184d59pc60dax60j3nzcsr5kflaygbjpbrwg6r4bky0q0sg17z5i";
-+    sha256 = "1c2jx03ssm9yyv6rgr5wfv88ivfgdgq3889yaghjyvllm3nv9380";
-   };
- 
-   # There is also a file called "makefile" which seems to be preferred by the standard build phase
+Agreed.
+It looks like it's this way since the introduction of the package in nixpkgs (#2129). Maybe @alexanderkjeldaas knows why the patch has not been upstreamed?
+
+This probably should be not a blocker to pull in the fixes for the security issues though.
