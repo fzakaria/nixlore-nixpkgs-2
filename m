@@ -1,34 +1,49 @@
-From: "anandsuresh" <anandsuresh@users.noreply.github.com>
+From: "Maurice B. Lewis" <dreyer.maltem+dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/63] [20.09] Backport changes to terraform and terraform-providers
-Date: Wed, 27 Jan 2021 22:42:00 +0000
-Message-ID: <110964@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/63] terraform-providers: add version to patchGoModVendor providers (#97590)
+Date: Wed, 27 Jan 2021 22:42:01 +0000
+Message-ID: <110964.patch.dbe55587aab7@nixpkgs.nixlore.dev>
+In-Reply-To: <110964@nixpkgs.nixlore.dev>
+References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/dbe55587aab7d7513d51f2bd5705351417889bae
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Terraform has undergone some major changes which makes it unusable with v20.09; mainly a change that prevents using symlinks to identify plugins. Terraform implemented this change to prevent infinite loops when trying to search for plugins. However, this breaks terraform since the nix-store relies heavily on symlinks.
+Add version to binaries produced via patchGoModVendor to allow run-time provider
+version validation by terraform.
 
-This commit backports the latest changes from master to ensure terraform runs as expected on v20.09.
+This was initially introduced in 4e63119c540 (terraform: add the version component to terraform provider paths (#34497), 2018-02-06)
+but broken in 3e5149a79ad (terraform-providers: fix the google and google-beta providers, 2020-03-24)
+for terraform-providers.google and terraform-providers.google-beta, and in 20f55a9fc07 (terraform-providers.ibm: move to update-all script, 2020-04-26)
+for terraform-providers.ibm.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 94d2aeb559c4427718f6010ba082b7be7ee82f6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110964
-base-commit: b5339fc8d5cb87145e3c33d9850f6a607e6ac0af
+ .../networking/cluster/terraform-providers/default.nix        | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index 686b9ef95007..8b28f8bab543 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -17,7 +17,7 @@ let
+       };
+       # Terraform allow checking the provider versions, but this breaks
+       # if the versions are not provided via file paths.
+-      postBuild = "mv go/bin/${repo}{,_v${version}}";
++      postBuild = "mv $NIX_BUILD_TOP/go/bin/${repo}{,_v${version}}";
+     };
+ 
+   # Google is now using the vendored go modules, which works a bit differently
+@@ -39,6 +39,8 @@ let
+       # just build and install into $GOPATH/bin
+       buildPhase = ''
+         go install -mod=vendor -v -p 16 .
++
++        runHook postBuild
+       '';
+ 
+       # don't run the tests, they are broken in this setup
