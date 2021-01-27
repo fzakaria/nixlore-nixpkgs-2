@@ -1,33 +1,94 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nb: init at 5.7.8
-Date: Wed, 27 Jan 2021 21:35:46 +0000
-Message-ID: <110962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nb: init at 5.7.8
+Date: Wed, 27 Jan 2021 21:35:47 +0000
+Message-ID: <110962.patch.00654236afc5@nixpkgs.nixlore.dev>
+In-Reply-To: <110962@nixpkgs.nixlore.dev>
+References: <110962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962/commits/00654236afc5bfcfc79fbe4055272ec9c97d0bcd
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Seemed like an interesting note-taking application to package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110962
-base-commit: d75e54f70ce2e040c2cd855c0d27af1338c31279
+ pkgs/applications/misc/nb/default.nix | 69 +++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/applications/misc/nb/default.nix
+
+diff --git a/pkgs/applications/misc/nb/default.nix b/pkgs/applications/misc/nb/default.nix
+new file mode 100644
+index 000000000000..f617b1c3ffc7
+--- /dev/null
++++ b/pkgs/applications/misc/nb/default.nix
+@@ -0,0 +1,69 @@
++{ stdenv, lib, fetchFromGitHub, installShellFiles
++, bash, git
++}:
++stdenv.mkDerivation rec {
++  version = "5.7.8";
++  pname = "nb";
++
++  src = fetchFromGitHub {
++    owner = "xwmx";
++    repo = "nb";
++    rev = version;
++    sha256 = "1sw09sgskzsn3dy4ipvl52hwh5k3cwqfhjnm7rmxbzcpfk3jm3sp";
++  };
++
++  buildInputs = [ bash git ];
++  nativeBuildInputs = [ installShellFiles ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/bin/
++    mv nb $out/bin/
++    mv bin/bookmark $out/bin/
++  '';
++
++  postInstall = ''
++    installShellCompletion etc/nb-completion.{bash,zsh}
++  '';
++
++  meta = with lib; {
++    description = "A command line note-taking, bookmarking, archiving, and knowledge base application";
++    longDescription = ''
++      `nb` creates notes in text-based formats like Markdown, Emacs Org mode,
++      and LaTeX, can work with files in any format, can import and export notes
++      to many document formats, and can create private, password-protected
++      encrypted notes and bookmarks. With `nb`, you can write notes using Vim,
++      Emacs, VS Code, Sublime Text, and any other text editor you like. `nb`
++      works in any standard Linux / Unix environment, including macOS and
++      Windows via WSL. Optional dependencies can be installed to enhance
++      functionality, but `nb` works great without them.
++
++      `nb` is also a powerful text-based CLI bookmarking system. Page
++      information is automatically downloaded, compiled, and saved into normal
++      Markdown documents made for humans, so bookmarks are easy to edit just
++      like any other note.
++
++      `nb` uses Git in the background to automatically record changes and sync
++      notebooks with remote repositories. `nb` can also be configured to sync
++      notebooks using a general purpose syncing utility like Dropbox so notes
++      can be edited in other apps on any device.
++
++      `nb` is designed to be portable, future-focused, and vendor independent,
++      providing a full-featured and intuitive experience within a highly
++      composable user-centric text interface. The entire program is a single
++      well-tested shell script that can be installed, copied, or curled almost
++      anywhere and just work, using progressive enhancement for various
++      experience improvements in more capable environments. `nb` works great
++      whether you have one notebook with just a few notes or dozens of
++      notebooks containing thousands of notes, bookmarks, and other items. `nb`
++      makes it easy to incorporate other tools, writing apps, and workflows.
++      `nb` can be used a little, a lot, once in a while, or for just a subset
++      of features. `nb` is flexible.
++    '';
++    homepage = "https://xwmx.github.io/nb/";
++    license = licenses.agpl3Plus;
++    maintainers = [ maintainers.toonn ];
++    platforms = platforms.all;
++  };
++}
