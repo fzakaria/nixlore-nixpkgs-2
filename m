@@ -1,24 +1,25 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 6.12.3 -> 7.0.211
-Date: Wed, 27 Jan 2021 06:12:30 +0000
-Message-ID: <110632.rc565051916@nixpkgs.nixlore.dev>
-In-Reply-To: <110632.rc563202868@nixpkgs.nixlore.dev>
-References: <110632@nixpkgs.nixlore.dev> <110632.rc563202868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2021-01-18 -> 2021-01-25
+Date: Wed, 27 Jan 2021 06:16:04 +0000
+Message-ID: <110906.r577012783@nixpkgs.nixlore.dev>
+In-Reply-To: <110906@nixpkgs.nixlore.dev>
+References: <110906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110632#discussion_r565051916
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110906#pullrequestreview-577012783
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-> @@ -49,6 +49,9 @@ in
->        cp -r bin lib share $out/NX/
->  
->        ln -s $out/NX/bin $out/bin
-> +      cp ${lib.getLib systemd}/lib/libudev.so $out/NX/lib/libudev.so.0
-> +      cp ${lib.getLib boost}/lib/libboost_system.so $out/NX/lib/libboost_system.so.1.53.0
-> +      cp ${lib.getLib boost}/lib/libboost_thread.so $out/NX/lib/libboost_thread.so.1.53.0
+Approved.
 
-Thanks guys, I see that in the script now. PR updated.
+LGTM
+
+Result of nixpkgs-review pr 110906 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.matklad.rust-analyzer
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
