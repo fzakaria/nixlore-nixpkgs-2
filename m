@@ -1,73 +1,71 @@
-From: "Philipp Riegger" <philipp@riegger.name>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] factorio-headless-experimental, factorio-experimental: 1.1.12 -> 1.1.16
-Date: Wed, 27 Jan 2021 04:03:31 +0000
-Message-ID: <110910.patch.51bc6bdf8c34@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos treewide: Fix references to linux-kernel.target
+Date: Wed, 27 Jan 2021 04:03:32 +0000
+Message-ID: <110910.patch.63b02e55dbf9@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/51bc6bdf8c3437c35946cf888643fc44f569c190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/63b02e55dbf929366543d0cd7ebdf5b68e18d794
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Thanks @ajs124 in
+https://github.com/NixOS/nixpkgs/pull/110544#discussion_r563828722 for
+catching this. According to:
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 10a3e55a94fe..24bd47cc423c 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,12 +2,12 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.12.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.16.tar.xz",
-         "needsAuth": true,
--        "sha256": "1b6rccm3vvvgs1sky0nrm001hsrzahrd8hc0pgldgyk0i6g5bmss",
-+        "sha256": "000n19mm7xc1qvc93kakvayjd0j749hv5nrdmsp7vdixcd773vjn",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.12/alpha/linux64",
--        "version": "1.1.12"
-+        "url": "https://factorio.com/get-download/1.1.16/alpha/linux64",
-+        "version": "1.1.16"
-       },
-       "stable": {
-         "name": "factorio_alpha_x64-1.0.0.tar.xz",
-@@ -20,12 +20,12 @@
-     },
-     "demo": {
-       "experimental": {
--        "name": "factorio_demo_x64-1.1.12.tar.xz",
-+        "name": "factorio_demo_x64-1.1.16.tar.xz",
-         "needsAuth": false,
--        "sha256": "037lipqxgfxycjsjffgd6rnx3xv62r40fmkyarcclww3yi596zrw",
-+        "sha256": "11nkpx8f3a30i06q7iqds12fiy1q67h64vh72y8x5l4mjg16j1js",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.12/demo/linux64",
--        "version": "1.1.12"
-+        "url": "https://factorio.com/get-download/1.1.16/demo/linux64",
-+        "version": "1.1.16"
-       },
-       "stable": {
-         "name": "factorio_demo_x64-1.0.0.tar.xz",
-@@ -38,12 +38,12 @@
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.12.tar.xz",
-+        "name": "factorio_headless_x64-1.1.16.tar.xz",
-         "needsAuth": false,
--        "sha256": "0chgv7ymsiz4rrjmp04ckdhk2yzgi4ly7rwl0nv2fswajhl7ngmf",
-+        "sha256": "02w92sgw4i3k1zywdg30mkr7nfylynsdn7sz5jzslyp0mkglrixi",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.12/headless/linux64",
--        "version": "1.1.12"
-+        "url": "https://factorio.com/get-download/1.1.16/headless/linux64",
-+        "version": "1.1.16"
-       },
-       "stable": {
-         "name": "factorio_headless_x64-1.0.0.tar.xz",
+    git grep 'inherit.*Platform.*platform'
+    git grep ' linux-kernel'
+
+We now don't have any remaining problems of this sort, thankfully.
+---
+ .../system/boot/loader/generations-dir/generations-dir.nix   | 5 +----
+ nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix | 4 +---
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
+index fee567a510ba..1437ab387700 100644
+--- a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
++++ b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
+@@ -12,9 +12,6 @@ let
+     inherit (config.boot.loader.generationsDir) copyKernels;
+   };
+ 
+-  # Temporary check, for nixos to cope both with nixpkgs stdenv-updates and trunk
+-  inherit (pkgs.stdenv.hostPlatform) platform;
+-
+ in
+ 
+ {
+@@ -59,7 +56,7 @@ in
+ 
+     system.build.installBootLoader = generationsDirBuilder;
+     system.boot.loader.id = "generationsDir";
+-    system.boot.loader.kernelFile = linux-kernel.target;
++    system.boot.loader.kernelFile = pkgs.stdenv.hostPlatform.linux-kernel.target;
+ 
+   };
+ }
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+index 061f2967350e..1023361f0b1f 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
++++ b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+@@ -5,8 +5,6 @@ with lib;
+ let
+   cfg = config.boot.loader.raspberryPi;
+ 
+-  inherit (pkgs.stdenv.hostPlatform) platform;
+-
+   builderUboot = import ./uboot-builder.nix { inherit pkgs configTxt; inherit (cfg) version; };
+   builderGeneric = import ./raspberrypi-builder.nix { inherit pkgs configTxt; };
+ 
+@@ -102,6 +100,6 @@ in
+ 
+     system.build.installBootLoader = builder;
+     system.boot.loader.id = "raspberrypi";
+-    system.boot.loader.kernelFile = linux-kernel.target;
++    system.boot.loader.kernelFile = pkgs.stdenv.hostPlatform.linux-kernel.target;
+   };
+ }
