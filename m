@@ -1,25 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-01-18 -> 2021-01-25
-Date: Wed, 27 Jan 2021 06:16:04 +0000
-Message-ID: <110906.r577012783@nixpkgs.nixlore.dev>
-In-Reply-To: <110906@nixpkgs.nixlore.dev>
-References: <110906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trousers: 0.3.14 -> 0.3.15
+Date: Wed, 27 Jan 2021 06:17:19 +0000
+Message-ID: <110897.rc565053506@nixpkgs.nixlore.dev>
+In-Reply-To: <110897.patch.82a6b7b258da@nixpkgs.nixlore.dev>
+References: <110897@nixpkgs.nixlore.dev> <110897.patch.82a6b7b258da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110906#pullrequestreview-577012783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110897#discussion_r565053506
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/trousers/allow-non-tss-config-file-owner.patch b/pkgs/tools/security/trousers/allow-non-tss-config-file-owner.patch
+> @@ -7,10 +7,10 @@ diff -ur trousers-0.3.11.2.orig/src/tcsd/tcsd_conf.c trousers-0.3.11.2/src/tcsd/
+> [...]
+>  +#ifndef ALLOW_NON_TSS_CONFIG_FILE
+>   	/* make sure user/group TSS owns the conf file */
+> - 	if (pw->pw_uid != stat_buf.st_uid || grp->gr_gid != stat_buf.st_gid) {
+> + 	if (stat_buf.st_uid != 0 || grp->gr_gid != stat_buf.st_gid) {
+>   		LogError("TCSD config file (%s) must be user/group %s/%s", tcsd_config_file,
+>  @@ -775,6 +776,7 @@
+> - 		LogError("TCSD config file (%s) must be mode 0600", tcsd_config_file);
+> + 		LogError("TCSD config file (%s) must be mode 0640", tcsd_config_file);
 
-LGTM
-
-Result of nixpkgs-review pr 110906 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I feel like this should be upstreamed, there's nothing nixos specific
