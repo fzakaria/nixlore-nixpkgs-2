@@ -1,31 +1,16 @@
-From: "Anand Suresh" <anand.suresh@dfinity.org>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/63] pkgconfig -> pkg-config
-Date: Wed, 27 Jan 2021 22:43:03 +0000
-Message-ID: <110964.patch.e3ca83dcebd4@nixpkgs.nixlore.dev>
-In-Reply-To: <110964@nixpkgs.nixlore.dev>
-References: <110964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
+Date: Wed, 27 Jan 2021 22:43:59 +0000
+Message-ID: <110762.c768627649@nixpkgs.nixlore.dev>
+In-Reply-To: <110762@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/e3ca83dcebd49828355d9601417276c349c769f8
-X-GitHub-Login: anandsuresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#issuecomment-768627649
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/libvirt/default.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-index cec810e03345..961b881b4160 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-@@ -38,7 +38,7 @@ buildGoPackage rec {
-     sha256 = "0ak2lpnv6h0i7lzfcggd90jpfhvsasdr6nflkflk2drlcpalggj9";
-   };
- 
--  nativeBuildInputs = [ pkgconfig makeWrapper ];
-+  nativeBuildInputs = [ pkg-config makeWrapper ];
- 
-   buildInputs = [ libvirt ];
- 
+@aanderse the reason being that most shell plugins contain the script to be `source`d in several non standard locaation and often one need to look at the specific nix file. My approach instead is as easy as environment.systemPackages.
+I've also pushed some changes to packages so that they can use the new framework.
