@@ -1,38 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 2.0.0 -> 3.0.0
-Date: Wed, 27 Jan 2021 00:21:41 +0000
-Message-ID: <110895.c767917820@nixpkgs.nixlore.dev>
-In-Reply-To: <110895@nixpkgs.nixlore.dev>
-References: <110895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: drop obsolete Emacs syntax highlighting fix
+Date: Wed, 27 Jan 2021 00:31:08 +0000
+Message-ID: <110902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110895#issuecomment-767917820
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110902
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 110895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Emacs + nix-mode highlights this file just fine without this comment
+for me, so I assume the problem in nix-mode has been fixed in the five
+years since this comment was added.
 
-  2 packages failed to build and are new build failures:
+###### Things done
 
-- python37Packages.intake: log https://termbin.com/fnu1 <https://termbin.com/fnu1>
-- python38Packages.intake: log https://termbin.com/bxt3 <https://termbin.com/bxt3>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-12 packages built:
-
-- arrow-cpp
-- python37Packages.datasets
-- python37Packages.google-cloud-bigquery
-- python37Packages.ibis-framework
-- python37Packages.pyarrow
-- python37Packages.tokenizers
-- python37Packages.transformers
-- python38Packages.datasets
-- python38Packages.google-cloud-bigquery
-- python38Packages.pyarrow
-- python38Packages.tokenizers
-- python38Packages.transformers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110902
+base-commit: 8b553055c113191d3bc3973be7dcaccf26231129
