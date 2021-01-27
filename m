@@ -1,337 +1,284 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] treewide: stdenvNoCC.lib -> lib
-Date: Wed, 27 Jan 2021 05:59:52 +0000
-Message-ID: <110913.patch.02ee14b9d54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] treewide: stdenv.lib -> lib
+Date: Wed, 27 Jan 2021 05:59:53 +0000
+Message-ID: <110913.patch.36c91cea1dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <110913@nixpkgs.nixlore.dev>
 References: <110913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110913/commits/02ee14b9d54d31351689084c47f9a048a41f27b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110913/commits/36c91cea1dbe396b92b20bdab3d0d7ad2f294eeb
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgit/default.nix                  | 8 ++++----
- pkgs/build-support/fetchhg/default.nix                   | 4 ++--
- pkgs/build-support/fetchmtn/default.nix                  | 4 ++--
- pkgs/build-support/fetchrepoproject/default.nix          | 4 ++--
- pkgs/build-support/fetchs3/default.nix                   | 4 ++--
- pkgs/build-support/fetchsvn/default.nix                  | 8 ++++----
- pkgs/build-support/kernel/make-initrd.nix                | 2 +-
- .../development/compilers/chicken/4/fetchegg/default.nix | 4 ++--
- .../development/compilers/chicken/5/fetchegg/default.nix | 4 ++--
- pkgs/development/compilers/open-watcom-bin/default.nix   | 4 ++--
- pkgs/development/libraries/relibc/default.nix            | 8 ++++----
- pkgs/development/libraries/science/math/mkl/default.nix  | 9 +++++----
- pkgs/development/misc/msp430/gcc-support.nix             | 4 ++--
- 13 files changed, 34 insertions(+), 33 deletions(-)
+ nixos/tests/vault-postgresql.nix                    |  2 +-
+ pkgs/build-support/templaterpm/nix-template-rpm.py  | 10 +++++-----
+ pkgs/development/libraries/gcc/libgcc/default.nix   |  4 ++--
+ pkgs/development/lisp-modules/asdf/2.26.nix         | 10 +++++-----
+ pkgs/development/lisp-modules/asdf/3.1.nix          | 10 +++++-----
+ pkgs/development/lisp-modules/asdf/default.nix      | 10 +++++-----
+ pkgs/development/lisp-modules/clwrapper/default.nix |  4 ++--
+ pkgs/development/lisp-modules/define-package.nix    |  4 ++--
+ pkgs/development/lisp-modules/lisp-packages.nix     |  4 ++--
+ pkgs/development/lisp-modules/quicklisp-to-nix.nix  |  4 ++--
+ pkgs/stdenv/adapters.nix                            |  2 +-
+ pkgs/tools/security/proxmark3/proxmark3-rrg.nix     |  4 ++--
+ pkgs/top-level/all-packages.nix                     |  2 +-
+ 13 files changed, 35 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index 5f5ded128de5..df97ef1492d9 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -1,6 +1,6 @@
--{stdenvNoCC, git, git-lfs, cacert}: let
-+{lib, stdenvNoCC, git, git-lfs, cacert}: let
-   urlToName = url: rev: let
--    inherit (stdenvNoCC.lib) removeSuffix splitString last;
-+    inherit (lib) removeSuffix splitString last;
-     base = last (splitString ":" (baseNameOf (removeSuffix "/" url)));
- 
-     matched = builtins.match "(.*).git" base;
-@@ -56,7 +56,7 @@ stdenvNoCC.mkDerivation {
-   fetcher = ./nix-prefetch-git;  # This must be a string to ensure it's called with bash.
- 
-   nativeBuildInputs = [ git ]
--    ++ stdenvNoCC.lib.optionals fetchLFS [ git-lfs ];
-+    ++ lib.optionals fetchLFS [ git-lfs ];
- 
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
-@@ -66,7 +66,7 @@ stdenvNoCC.mkDerivation {
- 
-   GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
--  impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars ++ [
-+  impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
-     "GIT_PROXY_COMMAND" "SOCKS_SERVER"
-   ];
- 
-diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
-index 41eff1f9c0c5..15309d0a1950 100644
---- a/pkgs/build-support/fetchhg/default.nix
-+++ b/pkgs/build-support/fetchhg/default.nix
-@@ -1,4 +1,4 @@
--{ stdenvNoCC, mercurial }:
-+{ lib, stdenvNoCC, mercurial }:
- { name ? null
- , url
- , rev ? null
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
-   builder = ./builder.sh;
-   nativeBuildInputs = [mercurial];
- 
--  impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars;
-+  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
-   subrepoClause = if fetchSubrepos then "S" else "";
- 
-diff --git a/pkgs/build-support/fetchmtn/default.nix b/pkgs/build-support/fetchmtn/default.nix
-index b5da0f80a31f..4aa134242aa7 100644
---- a/pkgs/build-support/fetchmtn/default.nix
-+++ b/pkgs/build-support/fetchmtn/default.nix
-@@ -1,5 +1,5 @@
- # You can specify some extra mirrors and a cache DB via options
--{stdenvNoCC, monotone, defaultDBMirrors ? [], cacheDB ? "./mtn-checkout.db"}:
-+{lib, stdenvNoCC, monotone, defaultDBMirrors ? [], cacheDB ? "./mtn-checkout.db"}:
- # dbs is a list of strings
- # each is an url for sync
- 
-@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation {
-   dbs = defaultDBMirrors ++ dbs;
-   inherit branch cacheDB name selector;
- 
--  impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars;
-+  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
- }
- 
-diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
-index 8144ed038bd0..69b1bd1aef74 100644
---- a/pkgs/build-support/fetchrepoproject/default.nix
-+++ b/pkgs/build-support/fetchrepoproject/default.nix
-@@ -1,4 +1,4 @@
--{ stdenvNoCC, gitRepo, cacert, copyPathsToStore }:
-+{ lib, stdenvNoCC, gitRepo, cacert, copyPathsToStore }:
- 
- { name, manifest, rev ? "HEAD", sha256
- # Optional parameters:
-@@ -9,7 +9,7 @@
- assert repoRepoRev != "" -> repoRepoURL != "";
- assert createMirror -> !useArchive;
- 
--with stdenvNoCC.lib;
-+with lib;
- 
- let
-   extraRepoInitFlags = [
-diff --git a/pkgs/build-support/fetchs3/default.nix b/pkgs/build-support/fetchs3/default.nix
-index 3dbde203374d..8c551c20aa04 100644
---- a/pkgs/build-support/fetchs3/default.nix
-+++ b/pkgs/build-support/fetchs3/default.nix
-@@ -1,4 +1,4 @@
--{ stdenvNoCC, runCommand, awscli }:
-+{ lib, stdenvNoCC, runCommand, awscli }:
- 
- { s3url
- , name ? builtins.baseNameOf s3url
-@@ -16,7 +16,7 @@ let
-     AWS_SESSION_TOKEN = session_token;
+diff --git a/nixos/tests/vault-postgresql.nix b/nixos/tests/vault-postgresql.nix
+index daa719763388..a563aead22a3 100644
+--- a/nixos/tests/vault-postgresql.nix
++++ b/nixos/tests/vault-postgresql.nix
+@@ -8,7 +8,7 @@
+ import ./make-test-python.nix ({ pkgs, ... }:
+ {
+   name = "vault-postgresql";
+-  meta = with pkgs.stdenv.lib.maintainers; {
++  meta = with pkgs.lib.maintainers; {
+     maintainers = [ lnl7 roberth ];
    };
+   machine = { lib, pkgs, ... }: {
+diff --git a/pkgs/build-support/templaterpm/nix-template-rpm.py b/pkgs/build-support/templaterpm/nix-template-rpm.py
+index f39595f89776..db8c0f2064c2 100755
+--- a/pkgs/build-support/templaterpm/nix-template-rpm.py
++++ b/pkgs/build-support/templaterpm/nix-template-rpm.py
+@@ -229,26 +229,26 @@ class SPECTemplate(object):
  
--  credentialAttrs = stdenvNoCC.lib.optionalAttrs (credentials != null) (mkCredentials credentials);
-+  credentialAttrs = lib.optionalAttrs (credentials != null) (mkCredentials credentials);
- in runCommand name ({
-   nativeBuildInputs = [ awscli ];
+   @property
+   def meta(self):
+-    out = '  meta = {\n'
++    out = '  meta = with lib; {\n'
+     out += '    homepage = ' + self.spec.sourceHeader['url'] + ';\n'
+     out += '    description = "' + self.spec.sourceHeader['summary'] + '";\n'
+-    out += '    license = stdenv.lib.licenses.' + self.spec.sourceHeader['license'] + ';\n'
++    out += '    license = lib.licenses.' + self.spec.sourceHeader['license'] + ';\n'
+     out += '    platforms = [ "i686-linux" "x86_64-linux" ];\n'
+-    out += '    maintainers = with stdenv.lib.maintainers; [ ' + self.maintainer + ' ];\n'
++    out += '    maintainers = with lib.maintainers; [ ' + self.maintainer + ' ];\n'
+     out += '  };\n'
+     out += '}\n'
+     return out
  
-diff --git a/pkgs/build-support/fetchsvn/default.nix b/pkgs/build-support/fetchsvn/default.nix
-index 06f0ea0a3d1f..82dececc124a 100644
---- a/pkgs/build-support/fetchsvn/default.nix
-+++ b/pkgs/build-support/fetchsvn/default.nix
+ 
+   def __str__(self):
+-    head = '{stdenv, fetchurl, ' + ', '.join(self.getBuildInputs("ALL")) + '}:\n\n'
++    head = '{lib, stdenv, fetchurl, ' + ', '.join(self.getBuildInputs("ALL")) + '}:\n\n'
+     head += 'stdenv.mkDerivation {\n'
+     body = [ self.name, self.src, self.patch, self.buildInputs, self.configure, self.build, self.ocamlExtra, self.install, self.meta ]
+     return head + '\n'.join(body)
+ 
+ 
+   def getTemplate(self):
+-    head = '{stdenv, buildRoot, fetchurl, ' + ', '.join(self.getBuildInputs("ALL")) + '}:\n\n'
++    head = '{lib, stdenv, buildRoot, fetchurl, ' + ', '.join(self.getBuildInputs("ALL")) + '}:\n\n'
+     head += 'let\n'
+     head += '  buildRootInput = (import "${buildRoot}/usr/share/buildroot/buildRootInput.nix") { fetchurl=fetchurl; buildRoot=buildRoot; };\n'
+     head += 'in\n\n'
+diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
+index f579da5f1d6c..ab62fdf3fa20 100644
+--- a/pkgs/development/libraries/gcc/libgcc/default.nix
++++ b/pkgs/development/libraries/gcc/libgcc/default.nix
 @@ -1,4 +1,4 @@
--{ stdenvNoCC, buildPackages
-+{ lib, stdenvNoCC, buildPackages
- , subversion, glibcLocales, sshSupport ? true, openssh ? null
+-{ stdenvNoLibs, buildPackages
++{ lib, stdenvNoLibs, buildPackages
+ , gcc, glibc
+ , libiberty
  }:
+@@ -128,7 +128,7 @@ stdenvNoLibs.mkDerivation rec {
+     "--disable-vtable-verify"
  
-@@ -10,7 +10,7 @@
- assert sshSupport -> openssh != null;
+     "--with-system-zlib"
+-  ] ++ stdenvNoLibs.lib.optional (stdenvNoLibs.hostPlatform.libc == "glibc")
++  ] ++ lib.optional (stdenvNoLibs.hostPlatform.libc == "glibc")
+        "--with-glibc-version=${glibc.version}";
  
- let
--  repoName = with stdenvNoCC.lib;
-+  repoName = with lib;
-     let
-       fst = head;
-       snd = l: head (tail l);
-@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation {
-   name = name_;
-   builder = ./builder.sh;
-   nativeBuildInputs = [ subversion glibcLocales ]
--    ++ stdenvNoCC.lib.optional sshSupport openssh;
-+    ++ lib.optional sshSupport openssh;
- 
-   SVN_SSH = if sshSupport then "${buildPackages.openssh}/bin/ssh" else null;
- 
-@@ -49,6 +49,6 @@ stdenvNoCC.mkDerivation {
- 
-   inherit url rev ignoreExternals ignoreKeywords;
- 
--  impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars;
-+  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-   inherit preferLocalBuild;
- }
-diff --git a/pkgs/build-support/kernel/make-initrd.nix b/pkgs/build-support/kernel/make-initrd.nix
-index 9af40d33242d..83d3bb65baec 100644
---- a/pkgs/build-support/kernel/make-initrd.nix
-+++ b/pkgs/build-support/kernel/make-initrd.nix
-@@ -83,7 +83,7 @@ in stdenvNoCC.mkDerivation rec {
-   builder = ./make-initrd.sh;
- 
-   nativeBuildInputs = [ perl cpio ]
--    ++ stdenvNoCC.lib.optional makeUInitrd ubootTools;
-+    ++ lib.optional makeUInitrd ubootTools;
- 
-   compress = "${_compressorExecutable} ${lib.escapeShellArgs _compressorArgsReal}";
- 
-diff --git a/pkgs/development/compilers/chicken/4/fetchegg/default.nix b/pkgs/development/compilers/chicken/4/fetchegg/default.nix
-index d4d33a5593c3..23c5760b4bce 100644
---- a/pkgs/development/compilers/chicken/4/fetchegg/default.nix
-+++ b/pkgs/development/compilers/chicken/4/fetchegg/default.nix
-@@ -1,7 +1,7 @@
- # Fetches a chicken egg from henrietta using `chicken-install -r'
- # See: http://wiki.call-cc.org/chicken-projects/egg-index-4.html
- 
--{ stdenvNoCC, chicken }:
-+{ lib, stdenvNoCC, chicken }:
- { name, version, md5 ? "", sha256 ? "" }:
- 
- if md5 != "" then
-@@ -20,6 +20,6 @@ stdenvNoCC.mkDerivation {
- 
-   eggName = name;
- 
--  impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars;
-+  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- }
- 
-diff --git a/pkgs/development/compilers/chicken/5/fetchegg/default.nix b/pkgs/development/compilers/chicken/5/fetchegg/default.nix
-index 24bfbd7a30f4..08d23cbaa616 100644
---- a/pkgs/development/compilers/chicken/5/fetchegg/default.nix
-+++ b/pkgs/development/compilers/chicken/5/fetchegg/default.nix
-@@ -1,7 +1,7 @@
- # Fetches a chicken egg from henrietta using `chicken-install -r'
- # See: http://wiki.call-cc.org/chicken-projects/egg-index-5.html
- 
--{ stdenvNoCC, chicken }:
-+{ lib, stdenvNoCC, chicken }:
- { name, version, md5 ? "", sha256 ? "" }:
- 
- if md5 != "" then
-@@ -20,6 +20,6 @@ stdenvNoCC.mkDerivation {
- 
-   eggName = name;
- 
--  impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars;
-+  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- }
- 
-diff --git a/pkgs/development/compilers/open-watcom-bin/default.nix b/pkgs/development/compilers/open-watcom-bin/default.nix
-index a9c6b221065c..9a1066dd3c25 100644
---- a/pkgs/development/compilers/open-watcom-bin/default.nix
-+++ b/pkgs/development/compilers/open-watcom-bin/default.nix
+   configurePlatforms = [ "build" "host" ];
+diff --git a/pkgs/development/lisp-modules/asdf/2.26.nix b/pkgs/development/lisp-modules/asdf/2.26.nix
+index 41b971ebae28..e2f655a5b6ea 100644
+--- a/pkgs/development/lisp-modules/asdf/2.26.nix
++++ b/pkgs/development/lisp-modules/asdf/2.26.nix
 @@ -1,4 +1,4 @@
--{ stdenvNoCC, fetchurl, qemu, expect, writeScript, writeScriptBin, ncurses, bash, coreutils }:
-+{ lib, stdenvNoCC, fetchurl, qemu, expect, writeScript, writeScriptBin, ncurses, bash, coreutils }:
- 
+-{stdenv, fetchurl, texinfo, texLive, perl}:
++{lib, stdenv, fetchurl, texinfo, texLive, perl}:
  let
- 
-@@ -112,7 +112,7 @@ stdenvNoCC.mkDerivation rec {
-     done
+   s = # Generated upstream information
+   rec {
+@@ -31,11 +31,11 @@ stdenv.mkDerivation {
+     cp -r doc/* "$out"/share/doc/asdf/
+     ln -s  "$out"/lib/common-lisp/{asdf/uiop,uiop}
    '';
- 
--  meta = with stdenvNoCC.lib; {
+-  meta = {
 +  meta = with lib; {
-     description = "A C/C++ Compiler (binary distribution)";
-     homepage = "http://www.openwatcom.org/";
-     license = licenses.watcom;
-diff --git a/pkgs/development/libraries/relibc/default.nix b/pkgs/development/libraries/relibc/default.nix
-index cedffcaaef9f..5f27f902fa9b 100644
---- a/pkgs/development/libraries/relibc/default.nix
-+++ b/pkgs/development/libraries/relibc/default.nix
-@@ -1,7 +1,7 @@
--{ stdenvNoCC, buildPackages, makeRustPlatform }:
-+{ lib, stdenvNoCC, buildPackages, makeRustPlatform }:
- 
- let
--  rpath = stdenvNoCC.lib.makeLibraryPath [
-+  rpath = lib.makeLibraryPath [
-     buildPackages.stdenv.cc.libc
-     "$out"
-   ];
-@@ -30,7 +30,7 @@ let
-           "{}" \;
-     '';
- 
--    meta.platforms = with stdenvNoCC.lib; platforms.redox ++ platforms.linux;
-+    meta.platforms = with lib; platforms.redox ++ platforms.linux;
+     inherit (s) version;
+     description = "Standard software-system definition library for Common Lisp";
+-    license = stdenv.lib.licenses.mit ;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.mit;
++    maintainers = [maintainers.raskin];
++    platforms = platforms.linux;
    };
- 
-   redoxRustPlatform = buildPackages.makeRustPlatform {
-@@ -68,7 +68,7 @@ redoxRustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1fzz7ba3ga57x1cbdrcfrdwwjr70nh4skrpxp4j2gak2c3scj6rz";
- 
--  meta = with stdenvNoCC.lib; {
-+  meta = with lib; {
-     homepage = "https://gitlab.redox-os.org/redox-os/relibc";
-     description = "C Library in Rust for Redox and Linux";
-     license = licenses.mit;
-diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-index b631def3bb2e..34fea3162a9c 100644
---- a/pkgs/development/libraries/science/math/mkl/default.nix
-+++ b/pkgs/development/libraries/science/math/mkl/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv
-+{ lib
-+, stdenv
- , callPackage
- , stdenvNoCC
- , fetchurl
-@@ -135,7 +136,7 @@ in stdenvNoCC.mkDerivation {
-     ln -s $out/lib/libmkl_rt${shlibExt} $out/lib/libcblas${shlibExt}
-     ln -s $out/lib/libmkl_rt${shlibExt} $out/lib/liblapack${shlibExt}
-     ln -s $out/lib/libmkl_rt${shlibExt} $out/lib/liblapacke${shlibExt}
--  '' + stdenvNoCC.lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
-+  '' + lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
-     ln -s $out/lib/libmkl_rt${shlibExt} $out/lib/libblas${shlibExt}".3"
-     ln -s $out/lib/libmkl_rt${shlibExt} $out/lib/libcblas${shlibExt}".3"
-     ln -s $out/lib/libmkl_rt${shlibExt} $out/lib/liblapack${shlibExt}".3"
-@@ -145,7 +146,7 @@ in stdenvNoCC.mkDerivation {
-   # fixDarwinDylibName fails for libmkl_cdft_core.dylib because the
-   # larger updated load commands do not fit. Use install_name_tool
-   # explicitly and ignore the error.
--  postFixup = stdenvNoCC.lib.optionalString stdenvNoCC.isDarwin ''
-+  postFixup = lib.optionalString stdenvNoCC.isDarwin ''
-     for f in $out/lib/*.dylib; do
-       install_name_tool -id $out/lib/$(basename $f) $f || true
-     done
-@@ -160,7 +161,7 @@ in stdenvNoCC.mkDerivation {
- 
-   passthru.tests.pkg-config = callPackage ./test { };
- 
--  meta = with stdenvNoCC.lib; {
-+  meta = with lib; {
-     description = "Intel Math Kernel Library";
-     longDescription = ''
-       Intel Math Kernel Library (Intel MKL) optimizes code with minimal effort
-diff --git a/pkgs/development/misc/msp430/gcc-support.nix b/pkgs/development/misc/msp430/gcc-support.nix
-index e9ed959c2fd0..fa143173c70c 100644
---- a/pkgs/development/misc/msp430/gcc-support.nix
-+++ b/pkgs/development/misc/msp430/gcc-support.nix
+ }
+diff --git a/pkgs/development/lisp-modules/asdf/3.1.nix b/pkgs/development/lisp-modules/asdf/3.1.nix
+index 9149155fb2f2..7e697d3a6376 100644
+--- a/pkgs/development/lisp-modules/asdf/3.1.nix
++++ b/pkgs/development/lisp-modules/asdf/3.1.nix
 @@ -1,4 +1,4 @@
--{ stdenvNoCC, fetchzip }:
-+{ lib, stdenvNoCC, fetchzip }:
- 
+-{stdenv, fetchurl, texinfo, texLive, perl}:
++{lib, stdenv, fetchurl, texinfo, texLive, perl}:
  let
-   mspgccVersion = "6_1_1_0";
-@@ -19,7 +19,7 @@ in stdenvNoCC.mkDerivation rec {
-     touch $out/lib/lib
+   s = # Generated upstream information
+   rec {
+@@ -30,11 +30,11 @@ stdenv.mkDerivation {
+     cp -r doc/* "$out"/share/doc/asdf/
+     ln -s  "$out"/lib/common-lisp/{asdf/uiop,uiop}
+   '';
+-  meta = {
++  meta = with lib; {
+     inherit (s) version;
+     description = "Standard software-system definition library for Common Lisp";
+-    license = stdenv.lib.licenses.mit ;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.mit ;
++    maintainers = [maintainers.raskin];
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/lisp-modules/asdf/default.nix b/pkgs/development/lisp-modules/asdf/default.nix
+index 579788194473..eecea3f98b63 100644
+--- a/pkgs/development/lisp-modules/asdf/default.nix
++++ b/pkgs/development/lisp-modules/asdf/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, texinfo, texLive, perl}:
++{lib, stdenv, fetchurl, texinfo, texLive, perl}:
+ let
+   s = # Generated upstream information
+   rec {
+@@ -31,11 +31,11 @@ stdenv.mkDerivation {
+     cp -r doc/* "$out"/share/doc/asdf/
+     ln -s  "$out"/lib/common-lisp/{asdf/uiop,uiop}
+   '';
+-  meta = {
++  meta = with lib; {
+     inherit (s) version;
+     description = "Standard software-system definition library for Common Lisp";
+-    license = stdenv.lib.licenses.mit ;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.mit ;
++    maintainers = [maintainers.raskin];
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/lisp-modules/clwrapper/default.nix b/pkgs/development/lisp-modules/clwrapper/default.nix
+index 821fe8920484..69872eb41af6 100644
+--- a/pkgs/development/lisp-modules/clwrapper/default.nix
++++ b/pkgs/development/lisp-modules/clwrapper/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, asdf, which, bash, lisp ? null}:
++{lib, stdenv, asdf, which, bash, lisp ? null}:
+ stdenv.mkDerivation {
+   name = "cl-wrapper-script";
+ 
+@@ -52,6 +52,6 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     description = "Script used to wrap Common Lisp implementations";
+-    maintainers = [stdenv.lib.maintainers.raskin];
++    maintainers = [lib.maintainers.raskin];
+   };
+ }
+diff --git a/pkgs/development/lisp-modules/define-package.nix b/pkgs/development/lisp-modules/define-package.nix
+index 96ceb76f6f22..ca969ab2327d 100644
+--- a/pkgs/development/lisp-modules/define-package.nix
++++ b/pkgs/development/lisp-modules/define-package.nix
+@@ -1,4 +1,4 @@
+-args @ {stdenv, clwrapper, baseName, packageName ? baseName
++args @ {lib, stdenv, clwrapper, baseName, packageName ? baseName
+   , parasites ? []
+   , buildSystems ? ([packageName] ++ parasites)
+   , version ? "latest"
+@@ -89,7 +89,7 @@ basePackage = {
+     env -i \
+     NIX_LISP="$NIX_LISP" \
+     NIX_LISP_PRELAUNCH_HOOK='nix_lisp_run_single_form "(progn
+-          ${stdenv.lib.concatMapStrings (system: ''
++          ${lib.concatMapStrings (system: ''
+             (asdf:compile-system :${system})
+             (asdf:load-system :${system})
+             (asdf:operate (quote asdf::compile-bundle-op) :${system})
+diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
+index 63b9540522ec..831edcaee279 100644
+--- a/pkgs/development/lisp-modules/lisp-packages.nix
++++ b/pkgs/development/lisp-modules/lisp-packages.nix
+@@ -1,6 +1,6 @@
+-{stdenv, clwrapper, pkgs, sbcl, coreutils, nix, asdf}:
++{lib, stdenv, clwrapper, pkgs, sbcl, coreutils, nix, asdf}:
+ let lispPackages = rec {
+-  inherit pkgs clwrapper stdenv;
++  inherit lib pkgs clwrapper stdenv;
+   nixLib = pkgs.lib;
+   callPackage = nixLib.callPackageWith lispPackages;
+ 
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix.nix b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
+index cbaa13af9624..df6d908ba9d0 100644
+--- a/pkgs/development/lisp-modules/quicklisp-to-nix.nix
++++ b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
+@@ -1,6 +1,6 @@
+-{stdenv, fetchurl, pkgs, clwrapper}:
++{lib, stdenv, fetchurl, pkgs, clwrapper}:
+ let quicklisp-to-nix-packages = rec {
+-  inherit stdenv fetchurl clwrapper pkgs quicklisp-to-nix-packages;
++  inherit lib stdenv fetchurl clwrapper pkgs quicklisp-to-nix-packages;
+ 
+   callPackage = pkgs.lib.callPackageWith quicklisp-to-nix-packages;
+   buildLispPackage = callPackage ./define-package.nix;
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 03ae3cb8f0e8..d8f73d5a7e3e 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -110,7 +110,7 @@ rec {
+   */
+   replaceMaintainersField = stdenv: pkgs: maintainers: stdenv //
+     { mkDerivation = args:
+-        stdenv.lib.recursiveUpdate
++        pkgs.lib.recursiveUpdate
+           (stdenv.mkDerivation args)
+           { meta.maintainers = maintainers; };
+     };
+diff --git a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
+index bf1bcd67d11d..04def66d03c9 100644
+--- a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
++++ b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, mkDerivation, fetchFromGitHub, pkg-config, gcc-arm-embedded, bluez5
++{ lib, stdenv, mkDerivation, fetchFromGitHub, pkg-config, gcc-arm-embedded, bluez5
+ , readline
+ 
+ , hardwarePlatform ? "PM3RDV4"
+@@ -29,7 +29,7 @@ mkDerivation rec {
+     install -Dt $out/firmware bootrom/obj/bootrom.elf armsrc/obj/fullimage.elf
    '';
  
--  meta = with stdenvNoCC.lib; {
+-  meta = with stdenv.lib; {
 +  meta = with lib; {
-     description = ''
-       Development headers and linker scripts for TI MSP430 microcontrollers
-     '';
+     description = "Client for proxmark3, powerful general purpose RFID tool";
+     homepage = "https://rfidresearchgroup.com/";
+     license = licenses.gpl2Plus;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0d24da0ca8b..ea0cd7505bf3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25236,7 +25236,7 @@ in
+   }).overrideAttrs (oldAttrs: rec {
+     pname = "vim-darwin";
+     meta = {
+-      platforms = stdenv.lib.platforms.darwin;
++      platforms = lib.platforms.darwin;
+     };
+   });
+ 
