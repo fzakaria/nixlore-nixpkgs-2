@@ -1,22 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kernelPatches.export_kernel_fpu_functions doesn't apply on 5.10.11
-Date: Wed, 27 Jan 2021 19:46:17 +0000
-Message-ID: <110956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/deluge: add type
+Date: Wed, 27 Jan 2021 19:49:17 +0000
+Message-ID: <110882.rc565589173@nixpkgs.nixlore.dev>
+In-Reply-To: <110882.patch.3f04d61e6efc@nixpkgs.nixlore.dev>
+References: <110882@nixpkgs.nixlore.dev> <110882.patch.3f04d61e6efc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110956
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110882#discussion_r565589173
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
+> @@ -41,6 +41,7 @@ in {
+>  
+>          openFilesLimit = mkOption {
+>            default = openFilesLimit;
+> +          type = types.int;
 
-As of https://github.com/gregkh/linux/commit/f5ee8afc19711e1dd7bacae23712e224c1b22ba4, the patch doesn't apply anymore.
+According to https://www.freedesktop.org/software/systemd/man/systemd.exec.html#LimitCPU=, `infinity` and `4G:16G` are valid for the various `Limit*` tunables (which this option is used for), so:
 
-Do we still need it? How can one reproduce (and obvserve) the issue its supposed to fix?
-
-cc @Mic92 @NeQuissimus
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/110956
+```suggestion
+          type = types.either types.int types.str;
+```
