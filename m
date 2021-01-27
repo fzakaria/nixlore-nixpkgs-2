@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
-Date: Mon, 25 Jan 2021 15:45:45 +0000
-Message-ID: <100155.merged.1611589545@nixpkgs.nixlore.dev>
-In-Reply-To: <100155@nixpkgs.nixlore.dev>
-References: <100155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pawn: init at 4.0.5749
+Date: Wed, 27 Jan 2021 23:45:30 +0000
+Message-ID: <100531.c768653112@nixpkgs.nixlore.dev>
+In-Reply-To: <100531@nixpkgs.nixlore.dev>
+References: <100531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100531#issuecomment-768653112
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f3bd4d79398246a5ce1ea7dfc906d092d1def4.
+I have tried it but it does not work.
