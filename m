@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caprine-bin: init at 2.55.2
-Date: Wed, 27 Jan 2021 12:19:09 +0000
-Message-ID: <108400.c768248176@nixpkgs.nixlore.dev>
-In-Reply-To: <108400@nixpkgs.nixlore.dev>
-References: <108400@nixpkgs.nixlore.dev>
+Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
+Date: Wed, 27 Jan 2021 14:32:39 +0000
+Message-ID: <108228.closed.1611757959@nixpkgs.nixlore.dev>
+In-Reply-To: <108228@nixpkgs.nixlore.dev>
+References: <108228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108400#issuecomment-768248176
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply #108938 and use `lib` instead of `stdenv.lib`.
+Closed.
