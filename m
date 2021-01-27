@@ -1,17 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use mpi attribute consistently to provide a default MPI implementation
-Date: Tue, 26 Jan 2021 19:23:16 +0000
-Message-ID: <108983.r576684544@nixpkgs.nixlore.dev>
-In-Reply-To: <108983@nixpkgs.nixlore.dev>
-References: <108983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nextcloud: Add phpExtraExtensions
+Date: Wed, 27 Jan 2021 10:06:13 +0000
+Message-ID: <109035.c768176811@nixpkgs.nixlore.dev>
+In-Reply-To: <109035@nixpkgs.nixlore.dev>
+References: <109035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108983#pullrequestreview-576684544
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109035#issuecomment-768176811
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+Rebased onto https://github.com/NixOS/nixpkgs/pull/110707
