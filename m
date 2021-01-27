@@ -1,55 +1,45 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Shaw Vrana" <shaw@vranix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] icr: 0.8.0 -> unstable-2020-10-05 (#110436)
-Date: Wed, 27 Jan 2021 04:02:59 +0000
-Message-ID: <110910.patch.2e802894ba9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] standardnotes: fix for 3.5.11 (#110531)
+Date: Wed, 27 Jan 2021 04:03:00 +0000
+Message-ID: <110910.patch.37c858e55d96@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/2e802894ba9f7e3090736f33b7b4d2ee7eeb92a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/37c858e55d9615a29fb371f7e29ffd7c10e73252
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/tools/icr/default.nix | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/standardnotes/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/icr/default.nix b/pkgs/development/tools/icr/default.nix
-index 13c4cbe37db8..ca052c0f210a 100644
---- a/pkgs/development/tools/icr/default.nix
-+++ b/pkgs/development/tools/icr/default.nix
-@@ -1,15 +1,26 @@
--{ stdenv, lib, fetchFromGitHub, crystal, shards, makeWrapper, pkg-config, which
--, openssl, readline, libyaml, zlib }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, crystal
-+, shards
-+, makeWrapper
-+, pkg-config
-+, which
-+, openssl
-+, readline
-+, libyaml
-+, zlib
-+}:
+diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
+index e472df44a604..f88d4489504b 100644
+--- a/pkgs/applications/editors/standardnotes/default.nix
++++ b/pkgs/applications/editors/standardnotes/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, appimageTools, autoPatchelfHook, desktop-file-utils
+-  , fetchurl, runtimeShell }:
++, fetchurl, runtimeShell, libsecret, gtk3, gsettings-desktop-schemas }:
  
- crystal.buildCrystalPackage rec {
-   pname = "icr";
--  version = "0.8.0";
-+  version = "unstable-2020-10-06";
+ let
+   version = "3.5.11";
+@@ -30,6 +30,14 @@ let
+ in appimageTools.wrapType2 rec {
+   inherit name src;
  
-   src = fetchFromGitHub {
-     owner = "crystal-community";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "1bz2bhs6csyg2rhrlknlvaiilq3vq8plxjh1hdxmbrfi3n6c7k5a";
-+    repo = "icr";
-+    rev = "8c57cd7c1fdf8088cb05c1587bd6c40d244a8a80";
-+    sha256 = "sha256-b0w6oG2npNgdi2ZowMlJy0iUxQWqb9+DiruQl7Ztb0E=";
-   };
- 
-   shardsFile = ./shards.nix;
++  profile = ''
++    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
++  '';
++
++  extraPkgs = pkgs: with pkgs; [
++    libsecret
++  ];
++
+   extraInstallCommands = ''
+     # directory in /nix/store so readonly
+     cp -r  ${appimageContents}/* $out
