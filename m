@@ -1,15 +1,17 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Short-timed periodic freezes in Firefox
-Date: Tue, 26 Jan 2021 12:11:12 +0000
-Message-ID: <106018.c767502425@nixpkgs.nixlore.dev>
-In-Reply-To: <106018@nixpkgs.nixlore.dev>
-References: <106018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Wed, 27 Jan 2021 06:32:58 +0000
+Message-ID: <105910.c768066941@nixpkgs.nixlore.dev>
+In-Reply-To: <105910@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106018#issuecomment-767502425
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-768066941
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing from Plasma to Gnome, I don't have those freezes anymore.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-to-show-in-list-of-nixos-generations/11216/1
