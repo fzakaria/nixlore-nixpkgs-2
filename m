@@ -1,36 +1,36 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/63] terraform-providers.tls: 2.1.1 -> 3.0.0
-Date: Wed, 27 Jan 2021 22:42:19 +0000
-Message-ID: <110964.patch.fe355e2050c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/63] terraform-providers.local: 1.4.0 -> 2.0.0
+Date: Wed, 27 Jan 2021 22:42:20 +0000
+Message-ID: <110964.patch.7482f6ab23e1@nixpkgs.nixlore.dev>
 In-Reply-To: <110964@nixpkgs.nixlore.dev>
 References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/fe355e2050c62a71cce02871ae31cf2f41434f1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/7482f6ab23e18a48e792713d49efb67d786a62cb
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c02f2fc1148a22b78692bf2ac66d526e0b95e783)
+(cherry picked from commit 19fceb5c48f414f72b19a85d398605d61b29c2ad)
 ---
  .../networking/cluster/terraform-providers/providers.json   | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d779d898fd19..d1107cdfee2c 100644
+index d1107cdfee2c..a27459eb7266 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -939,9 +939,9 @@
+@@ -506,9 +506,9 @@
      "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/tls",
-     "repo": "terraform-provider-tls",
--    "rev": "v2.1.1",
--    "sha256": "1qsx540pjcq4ra034q2dwnw5nmzab5h1c3vm20ppg5dkhhyiizq8",
--    "version": "2.1.1"
-+    "rev": "v3.0.0",
-+    "sha256": "1p9d5wrr4xwf2i930zlcarm1zl8ysj3nyc6rrbhpxk04kr6ap0wz",
-+    "version": "3.0.0"
+     "provider-source-address": "registry.terraform.io/hashicorp/local",
+     "repo": "terraform-provider-local",
+-    "rev": "v1.4.0",
+-    "sha256": "1k1kbdn99ypn1pi6vqbs1l9a8vvf4vs32wl8waa16i26514sz1wk",
+-    "version": "1.4.0"
++    "rev": "v2.0.0",
++    "sha256": "0c1mk63lh3qmj8pl80lyvvsgyg4gg7673abr8cfxrj45635h74z5",
++    "version": "2.0.0"
    },
-   "triton": {
+   "logentries": {
      "owner": "terraform-providers",
