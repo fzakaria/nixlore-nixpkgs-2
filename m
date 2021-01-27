@@ -1,32 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs-15_x: 15.6.0 -> 15.7.0
-Date: Wed, 27 Jan 2021 13:20:09 +0000
-Message-ID: <110934.patch.42cc76b8d096@nixpkgs.nixlore.dev>
-In-Reply-To: <110934@nixpkgs.nixlore.dev>
-References: <110934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] Revert: cryptopp: 8.2.0 -> 8.4.0
+Date: Wed, 27 Jan 2021 13:24:40 +0000
+Message-ID: <110935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110934/commits/42cc76b8d096c1036d518aa978ca5cdbe6089b1b
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110935
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v15.7.0
----
- pkgs/development/web/nodejs/v15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/nodejs/v15.nix b/pkgs/development/web/nodejs/v15.nix
-index 5f69cd59f541..a13fdc1a9e29 100644
---- a/pkgs/development/web/nodejs/v15.nix
-+++ b/pkgs/development/web/nodejs/v15.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "15.6.0";
--    sha256 = "1liqkh1gz1h37fln8xr5krbs2mqjn38n3sws2ydvk84wrpfq3prr";
-+    version = "15.7.0";
-+    sha256 = "1nnv5337p23mhp0s2zgv75yysgfai0px8h1kks2mc8w0xnmwwppg";
-   }
+Revert https://github.com/NixOS/nixpkgs/pull/110795.
+
+Reading the [release notes](https://github.com/weidai11/cryptopp/releases) of cryptopp, it looks like 8.4.0 actually reintroduces CVE-2019-14318.
+
+Only 8.3.0 does have the fix, [but it seems to make things worse](https://github.com/weidai11/cryptopp/issues/994#issuecomment-752389621).
+
+So I guess it'd make sense to revert this PR? It doesn't have a security benefit and it breaks packages: At least `cryfs` and it breaks the tests of `python2Packages.pycryptopp`.
+
+See also my comment on the [original PR](https://github.com/NixOS/nixpkgs/pull/110555#issuecomment-768277887).
+
+@c0bw3b @dotlambda @LeSuisse
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110935
+base-commit: f327293022a6a1186c06f2903c1633373edf4476
