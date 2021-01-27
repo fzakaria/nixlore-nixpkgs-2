@@ -1,22 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 3.6.0 -> 3.8.0
-Date: Wed, 27 Jan 2021 21:42:23 +0000
-Message-ID: <110652.c768596013@nixpkgs.nixlore.dev>
-In-Reply-To: <110652@nixpkgs.nixlore.dev>
-References: <110652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nb: init at 5.7.8
+Date: Wed, 27 Jan 2021 21:46:23 +0000
+Message-ID: <110962.rc565656646@nixpkgs.nixlore.dev>
+In-Reply-To: <110962.rc565654094@nixpkgs.nixlore.dev>
+References: <110962@nixpkgs.nixlore.dev> <110962.rc565654094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110652#issuecomment-768596013
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962#discussion_r565656646
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/misc/nb/default.nix b/pkgs/applications/misc/nb/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin/
+> +    mv nb $out/bin/
+> +    mv bin/bookmark $out/bin/
+> +  '';
+> +
+> +  postInstall = ''
+> +    installShellCompletion etc/nb-completion.{bash,zsh}
 
-Result of `nixpkgs-review pr 110652` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- code-server
+Thank you, missed this completely!
+Do nix-shells inherit completions? Don't seem to be able to test them.
