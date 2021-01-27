@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandelbulber: 2.23 -> 2.24
-Date: Wed, 27 Jan 2021 15:33:21 +0000
-Message-ID: <110497.merged.1611761601@nixpkgs.nixlore.dev>
-In-Reply-To: <110497@nixpkgs.nixlore.dev>
-References: <110497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 6.0.6 -> 6.0.10
+Date: Wed, 27 Jan 2021 16:45:55 +0000
+Message-ID: <110434.merged.1611765955@nixpkgs.nixlore.dev>
+In-Reply-To: <110434@nixpkgs.nixlore.dev>
+References: <110434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110497
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110434
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bb3e042eec2a7f945ae3a5ca6ba975b58158177.
+Merged into master as 5e1eed0c03d4c7edb325c0ff630f259c7ec2fd67.
