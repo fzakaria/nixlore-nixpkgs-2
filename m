@@ -1,35 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-utils: Merge with / replace ec2-utils
-Date: Wed, 27 Jan 2021 15:42:17 +0000
-Message-ID: <110930.c768373754@nixpkgs.nixlore.dev>
-In-Reply-To: <110930@nixpkgs.nixlore.dev>
-References: <110930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-20.03] sudo: 1.8.31 -> 1.9.5p2
+Date: Wed, 27 Jan 2021 15:45:13 +0000
+Message-ID: <110943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110930#issuecomment-768373754
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110943
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Fixes CVE-2021-3156.
 
-Result of `nixpkgs-review pr 110930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@worldofpeace As one of 20.03 release managers, do you have any preferences w.r.t upgrading to 1.9 or applying patches to 1.8.31 for the CVE ?
+I can do either way, I have the patches from Ubuntu for 1.8.31 which seem to apply cleanly.
 
-1 package built:
+###### Motivation for this change
 
-- amazon-ec2-utils
+###### Things done
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-amazon-ec2-utils:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern '/sbin' doesn't match anything in file '/nix/store/5rgi8b04nzd02mf93h5iymivbh0krhkc-amazon-ec2-utils-1.3/etc/udev/rules.d/60-cdrom_id.rules'
-```
-Please check the offending substituteInPlace for typos or changes in source.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110943
+base-commit: 929768261a3ede470eafb58d5b819e1a848aa8bf
