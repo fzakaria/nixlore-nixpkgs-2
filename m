@@ -1,33 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] varnishPackages: general version bumps to fix CVE-2020-11653
-Date: Wed, 27 Jan 2021 17:30:16 +0000
-Message-ID: <110950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] varnish60: 6.0.5 -> 6.0.7
+Date: Wed, 27 Jan 2021 17:30:17 +0000
+Message-ID: <110950.patch.75894360b5fd@nixpkgs.nixlore.dev>
+In-Reply-To: <110950@nixpkgs.nixlore.dev>
+References: <110950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110950/commits/75894360b5fd3b44a89a403debccd4afa1ae3a18
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #110892.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 88afccf4ff2d81d3e1bb7c426a49e5d6d375d26b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110950
-base-commit: 02a184883e423ff2da75581518d3ed2efeb8577d
+ pkgs/servers/varnish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 27e0edfcc2b2..e83e062a2fc3 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -41,8 +41,8 @@ let
+ in
+ {
+   varnish60 = common {
+-    version = "6.0.5";
+-    sha256 = "11aw202s7zdp5qp66hii5nhgm2jk0d86pila7gqrnjgc7x8fs8a0";
++    version = "6.0.7";
++    sha256 = "0njs6xpc30nc4chjdm4d4g63bigbxhi4dc46f4az3qcz51r8zl2a";
+   };
+   varnish62 = common {
+     version = "6.2.2";
