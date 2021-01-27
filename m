@@ -1,70 +1,82 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] staticjinja: 0.4.0 -> 1.0.3
-Date: Wed, 27 Jan 2021 04:03:04 +0000
-Message-ID: <110910.patch.7e33a28b4b34@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] flink_1_5: drop
+Date: Wed, 27 Jan 2021 04:03:05 +0000
+Message-ID: <110910.patch.e912b8e1167b@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/7e33a28b4b34017c96e78199347845b2c9e252d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/e912b8e1167b7aac4d01929a5eafeb4f2401e358
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It suffers from CVE-2020-17518.
 ---
- .../python-modules/staticjinja/default.nix      | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../networking/cluster/flink/default.nix      | 25 ++++---------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 6 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
-index d49bae2eab91..a49f6a4fdfc6 100644
---- a/pkgs/development/python-modules/staticjinja/default.nix
-+++ b/pkgs/development/python-modules/staticjinja/default.nix
-@@ -6,12 +6,16 @@
- , easywatch
- , jinja2
- , pytestCheckHook
-+, pytest-check
-+, fetchPypi
- , markdown
-+, sphinx
-+, sphinx_rtd_theme
- }:
+diff --git a/pkgs/applications/networking/cluster/flink/default.nix b/pkgs/applications/networking/cluster/flink/default.nix
+index d8b156bed88e..2efbfb2f7223 100644
+--- a/pkgs/applications/networking/cluster/flink/default.nix
++++ b/pkgs/applications/networking/cluster/flink/default.nix
+@@ -1,27 +1,12 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jre
+-, version ? "1.6" }:
+-
+-let
+-  versionMap = {
+-    "1.5" = {
+-      flinkVersion = "1.5.5";
+-      sha256 = "18wqcqi3gyqd40nspih99gq7ylfs20b35f4dcrspffagwkfp2l4z";
+-    };
+-    "1.6" = {
+-      flinkVersion = "1.11.1";
+-      sha256 = "0338bg2sb427c1rrf2cmsz63sz0yk6gclpli2lskq0mpx72wxpl0";
+-    };
+-  };
+-in
+-
+-with versionMap.${version};
++{ lib, stdenv, fetchurl, makeWrapper, jre }:
  
- buildPythonPackage rec {
-   pname = "staticjinja";
--  version = "0.4.0";
-+  version = "1.0.3";
+ stdenv.mkDerivation rec {
+-  name = "flink-${flinkVersion}";
++  pname = "flink";
++  version = "1.11.1";
  
-   disabled = isPy27; # 0.4.0 drops python2 support
- 
-@@ -21,7 +25,7 @@ buildPythonPackage rec {
-     owner = "staticjinja";
-     repo = pname;
-     rev = version;
--    sha256 = "0pysk8pzmcg1nfxz8m4i6bvww71w2zg6xp33zgg5vrf8yd2dfx9i";
-+    sha256 = "12rpv5gv64i5j4w98wm1444xnnmarcn3pg783j3fkkzc58lk5wwj";
+   src = fetchurl {
+-    url = "mirror://apache/flink/${name}/${name}-bin-scala_2.11.tgz";
+-    inherit sha256;
++    url = "mirror://apache/flink/${pname}-${version}/${pname}-${version}-bin-scala_2.11.tgz";
++    sha256 = "0338bg2sb427c1rrf2cmsz63sz0yk6gclpli2lskq0mpx72wxpl0";
    };
  
-   propagatedBuildInputs = [
-@@ -32,13 +36,18 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1b37bd3a97c5..2ce4245ba30f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -168,6 +168,7 @@ mapAliases ({
+   firestr = throw "firestr has been removed."; # added 2019-12-08
+   fish-foreign-env = throw "fish-foreign-env has been replaced with fishPlugins.foreign-env"; # added 2020-12-29, modified 2021-01-10
+   flameGraph = flamegraph; # added 2018-04-25
++  flink_1_5 = throw "flink_1_5 was removed, use flink instead"; # added 2021-01-25
+   flvtool2 = throw "flvtool2 has been removed."; # added 2020-11-03
+   foldingathome = fahclient; # added 2020-09-03
+   font-awesome-ttf = font-awesome; # 2018-02-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0d24da0ca8b..6e9a421b86a5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21782,7 +21782,6 @@ in
+   fldigi = callPackage ../applications/radio/fldigi { };
  
-   checkInputs = [
-     pytestCheckHook
-+    pytest-check
-     markdown
-+    sphinx_rtd_theme
-+    sphinx
-   ];
+   flink = callPackage ../applications/networking/cluster/flink { };
+-  flink_1_5 = flink.override { version = "1.5"; };
  
--  # Import paths differ by a "build/lib" subdirectory, but the files are
--  # the same, so we ignore import mismatches.
-   preCheck = ''
-+    # Import paths differ by a "build/lib" subdirectory, but the files are
-+    # the same, so we ignore import mismatches.
-     export PY_IGNORE_IMPORTMISMATCH=1
-+    # The tests need to find and call the installed staticjinja executable
-+    export PATH="$PATH:$out/bin";
-   '';
+   fllog = callPackage ../applications/radio/fllog { };
  
-   meta = with lib; {
