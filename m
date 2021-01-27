@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discrete-scroll: cleanup
-Date: Wed, 27 Jan 2021 17:18:28 +0000
-Message-ID: <110948.r577574966@nixpkgs.nixlore.dev>
-In-Reply-To: <110948@nixpkgs.nixlore.dev>
-References: <110948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-guest-agent: fix start service
+Date: Wed, 27 Jan 2021 17:18:31 +0000
+Message-ID: <110927.c768439750@nixpkgs.nixlore.dev>
+In-Reply-To: <110927@nixpkgs.nixlore.dev>
+References: <110927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110948#pullrequestreview-577574966
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110927#issuecomment-768439750
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Don't know how to fix qemu build.
