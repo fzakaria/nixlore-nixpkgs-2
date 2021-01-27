@@ -1,38 +1,44 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/63] terraform-providers.aws: 3.15.0 -> 3.20.0
-Date: Wed, 27 Jan 2021 22:42:52 +0000
-Message-ID: <110964.patch.3a6ba1461f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/63] terraform-providers.postgresql: 1.7.1 -> 1.8.1
+Date: Wed, 27 Jan 2021 22:42:53 +0000
+Message-ID: <110964.patch.f2bf91cc5fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <110964@nixpkgs.nixlore.dev>
 References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/3a6ba1461f16d2ba93377156446698c03ef91a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964/commits/f2bf91cc5fa34b6b5e4169f48f50ff452f908dfb
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e1c709b87bae7522de9b2e230a32f5b44f97b86e)
+This also changes the origin of the code. Hashicorp decided to stop
+maintaining that provider and passed on the buck to cyrilgdn.
+
+(cherry picked from commit 0dc2e6d06836d2fecbbfd2e4145c86cb9d49acfc)
 ---
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../cluster/terraform-providers/providers.json         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bb2a7ab582b9..e40c9c32b95f 100644
+index e40c9c32b95f..c015afb787df 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -70,10 +70,10 @@
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/aws",
-     "repo": "terraform-provider-aws",
--    "rev": "v3.15.0",
--    "sha256": "0rxpdxg5p478sipbhq2x347gs5wrlwz4ggy9z007cbp34yhb2wka",
--    "vendorSha256": "0vapfnd4c8jb15pdjnnb97vgsvfakjvl1czccbfy0znhdk2ynz02",
--    "version": "3.15.0"
-+    "rev": "v3.20.0",
-+    "sha256": "18zccjkdxzcprhpv3cn3b9fbp0h81pkj0dsygfz2islclljc3x17",
-+    "vendorSha256": "0lalcp3wwjbwhp1rwidpndjmilfsc7cb79diicn02a207y277gji",
-+    "version": "3.20.0"
+@@ -748,11 +748,13 @@
+     "version": "1.2.1"
    },
-   "azuread": {
+   "postgresql": {
+-    "owner": "terraform-providers",
++    "owner": "cyrilgdn",
++    "provider-source-address": "registry.terraform.io/cyrilgdn/postgresql",
+     "repo": "terraform-provider-postgresql",
+-    "rev": "v1.7.1",
+-    "sha256": "0qlz00svvbwxslp8v7bi7mx5mvnjmh2cvg33a006gh4fy5n75shy",
+-    "version": "1.7.1"
++    "rev": "v1.8.1",
++    "sha256": "07qaiy3vmz179am1qrxwvrk7xpraaa8g0hf49bj54pw7nkrmaixq",
++    "vendorSha256": null,
++    "version": "1.8.1"
+   },
+   "powerdns": {
      "owner": "terraform-providers",
