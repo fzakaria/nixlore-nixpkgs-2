@@ -1,38 +1,17 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS legacy mounting not working after recent version update (zfs: 2.0.0 -> 2.0.1)
-Date: Wed, 27 Jan 2021 00:23:34 +0000
-Message-ID: <110376.c767918458@nixpkgs.nixlore.dev>
-In-Reply-To: <110376@nixpkgs.nixlore.dev>
-References: <110376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scenebuilder: init at 15.0.1 + scenic-view: init at 11.0.2
+Date: Wed, 27 Jan 2021 05:29:39 +0000
+Message-ID: <110398.c768041474@nixpkgs.nixlore.dev>
+In-Reply-To: <110398@nixpkgs.nixlore.dev>
+References: <110398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110376#issuecomment-767918458
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398#issuecomment-768041474
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just found time to test this, thanks for the research.
+Thank for the fix. It now works alright.
 
-The patch did indeed fix the issue for me!
-(I've checked the log output for the application of the patch).
-
-For the sake of completeness the overlay I've applied (needed a slightly different sha256 sum for me):
-
-```nix
-{
-  nixpkgs.overlays = [
-    (self: super: {
-      zfs = super.zfs.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [
-          (super.fetchpatch {
-            url =
-              "https://github.com/openzfs/zfs/commit/03f036cbccdd8699f5fe8540ef317595a35bceb8.patch";
-            sha256 = "0b2p8ylhm5dgscjmr650gx1f3lnsvkz4hb9nlx2hllm8v50z3fl2";
-          })
-        ];
-      });
-    })
-  ];
-}
-```
+The build result successfully reads the .fxml file I have written.
