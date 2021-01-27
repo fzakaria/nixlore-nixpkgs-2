@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wrappers: fix applying capabilities
-Date: Wed, 27 Jan 2021 14:32:39 +0000
-Message-ID: <109342.merged.1611757959@nixpkgs.nixlore.dev>
-In-Reply-To: <109342@nixpkgs.nixlore.dev>
-References: <109342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20201205_a5d85d0 -> pre20210219_548437c
+Date: Wed, 27 Jan 2021 14:42:12 +0000
+Message-ID: <109309.c768331750@nixpkgs.nixlore.dev>
+In-Reply-To: <109309@nixpkgs.nixlore.dev>
+References: <109309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109342
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-768331750
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0998756db2ea6535f2f2b3615bba4e85672ebfbf.
+if we can't merge this because of darwin yet, we should at least apply the patch from https://github.com/NixOS/nix/pull/4470.
