@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] varnishPackages: general version bumps to fix CVE-2020-11653
-Date: Wed, 27 Jan 2021 00:14:59 +0000
-Message-ID: <110892.c767915583@nixpkgs.nixlore.dev>
-In-Reply-To: <110892@nixpkgs.nixlore.dev>
-References: <110892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpdump: init at 20210126-d2e0dea
+Date: Wed, 27 Jan 2021 00:15:02 +0000
+Message-ID: <110891.merged.1611706502@nixpkgs.nixlore.dev>
+In-Reply-To: <110891@nixpkgs.nixlore.dev>
+References: <110891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110892#issuecomment-767915583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110891
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 110892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-6 packages built:
-
-- collectd
-- collectd-data
-- prometheus-varnish-exporter
-- varnish (varnish63)
-- varnish60
-- varnish62
+Merged into master as 8b553055c113191d3bc3973be7dcaccf26231129.
