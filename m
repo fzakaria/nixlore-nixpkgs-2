@@ -1,13 +1,13 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] darwin.bootstrap_cmds: update to 121
-Date: Wed, 27 Jan 2021 15:31:21 +0000
-Message-ID: <109052.rc565404308@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jan 2021 15:52:36 +0000
+Message-ID: <109052.rc565422413@nixpkgs.nixlore.dev>
 In-Reply-To: <109052.rc565205742@nixpkgs.nixlore.dev>
 References: <109052@nixpkgs.nixlore.dev> <109052.rc565205742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109052#discussion_r565404308
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109052#discussion_r565422413
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  patchPhase = ''
 >      cd migcom.tproj
 
-I could use `postPatch`. But setting `sourceRoot` it's little complicated, it has a parent dir `bootstrap_cmds-121`, but our version now is `121-macos-11.0.1`, we need to squeeze out `121`, while `cd` will be easy.
+If you really need some bash logic, that needs to go to `setSourceRoot`
