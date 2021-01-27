@@ -1,27 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-compute-config: Reintroduce fetch-ssh-keys
-Date: Wed, 27 Jan 2021 17:29:07 +0000
-Message-ID: <110784.rc565497278@nixpkgs.nixlore.dev>
-In-Reply-To: <110784.patch.95f96de78ed4@nixpkgs.nixlore.dev>
-References: <110784@nixpkgs.nixlore.dev> <110784.patch.95f96de78ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] varnishPackages: general version bumps to fix CVE-2020-11653
+Date: Wed, 27 Jan 2021 17:30:16 +0000
+Message-ID: <110950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#discussion_r565497278
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110950
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
-> @@ -69,6 +69,69 @@ in
-> [...]
-> +      in ''
-> +        # When dealing with cryptographic keys, we want to keep things private.
-> +        umask 077
-> +        mkdir -m 0700 -p /root/.ssh
-> +
-> +        echo "Obtaining SSH keys..."
-> +        AUTH_KEYS=$(${mktemp})
-> +        ${wget} -O $AUTH_KEYS http://metadata.google.internal/computeMetadata/v1/instance/attributes/sshKeys
+###### Motivation for this change
 
-Just to confirm, this is not shown in `http://metadata.google.internal/computeMetadata/v1/oslogin/users?username=root`, but a separate list?
+Backport of #110892.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110950
+base-commit: 02a184883e423ff2da75581518d3ed2efeb8577d
