@@ -1,15 +1,38 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 4.3.1 -> 4.3.3
-Date: Tue, 26 Jan 2021 23:05:30 +0000
-Message-ID: <110296.merged.1611702330@nixpkgs.nixlore.dev>
-In-Reply-To: <110296@nixpkgs.nixlore.dev>
-References: <110296@nixpkgs.nixlore.dev>
+Subject: Re: ZFS legacy mounting not working after recent version update (zfs: 2.0.0 -> 2.0.1)
+Date: Wed, 27 Jan 2021 00:23:34 +0000
+Message-ID: <110376.c767918458@nixpkgs.nixlore.dev>
+In-Reply-To: <110376@nixpkgs.nixlore.dev>
+References: <110376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110296
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110376#issuecomment-767918458
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1913ea8a9762752577c4a92aa89b0ee2326902ef.
+I've just found time to test this, thanks for the research.
+
+The patch did indeed fix the issue for me!
+(I've checked the log output for the application of the patch).
+
+For the sake of completeness the overlay I've applied (needed a slightly different sha256 sum for me):
+
+```nix
+{
+  nixpkgs.overlays = [
+    (self: super: {
+      zfs = super.zfs.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          (super.fetchpatch {
+            url =
+              "https://github.com/openzfs/zfs/commit/03f036cbccdd8699f5fe8540ef317595a35bceb8.patch";
+            sha256 = "0b2p8ylhm5dgscjmr650gx1f3lnsvkz4hb9nlx2hllm8v50z3fl2";
+          })
+        ];
+      });
+    })
+  ];
+}
+```
