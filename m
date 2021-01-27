@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: updates
-Date: Wed, 27 Jan 2021 23:04:31 +0000
-Message-ID: <110940.merged.1611788671@nixpkgs.nixlore.dev>
-In-Reply-To: <110940@nixpkgs.nixlore.dev>
-References: <110940@nixpkgs.nixlore.dev>
+Subject: Re: kernelPatches.export_kernel_fpu_functions doesn't apply on 5.10.11
+Date: Wed, 27 Jan 2021 23:06:02 +0000
+Message-ID: <110956.closed.1611788762@nixpkgs.nixlore.dev>
+In-Reply-To: <110956@nixpkgs.nixlore.dev>
+References: <110956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110940
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110956
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc8f13bc5b82d4685b3f8488dd12960755710504.
+Closed.
