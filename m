@@ -1,22 +1,17 @@
-From: "AndrewGMorgan" <AndrewGMorgan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcap 2.27 -> 2.44: breaks security wrapper for cap_dac_override
-Date: Wed, 27 Jan 2021 16:15:44 +0000
-Message-ID: <108228.c768397067@nixpkgs.nixlore.dev>
-In-Reply-To: <108228@nixpkgs.nixlore.dev>
-References: <108228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest: remove security.rngd setting
+Date: Wed, 27 Jan 2021 17:13:46 +0000
+Message-ID: <108544.c768435838@nixpkgs.nixlore.dev>
+In-Reply-To: <108544@nixpkgs.nixlore.dev>
+References: <108544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108228#issuecomment-768397067
-X-GitHub-Login: AndrewGMorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108544#issuecomment-768435838
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I would have suggested using the iab abstraction in libcap (introduced in libcap-2.33). What you are trying to do would then look like this:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-cap_t working = cap_get_proc();
-cap_iab_t iab = cap_iab_init();
-cap_iab_fill(iab, CAP_IAB_AMB, working, CAP_PERMITTED);
-cap_iab_set_proc(iab);
-cap_free(iab);
-cap_free(working);
+https://discourse.nixos.org/t/prs-ready-for-review/3032/452
