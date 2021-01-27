@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] cryptopp: 8.2.0 -> 8.4.0
-Date: Wed, 27 Jan 2021 12:53:56 +0000
-Message-ID: <110795.merged.1611752036@nixpkgs.nixlore.dev>
-In-Reply-To: <110795@nixpkgs.nixlore.dev>
-References: <110795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: treewide: Improve pure darwin cross
+Date: Wed, 27 Jan 2021 12:54:11 +0000
+Message-ID: <110914.c768265759@nixpkgs.nixlore.dev>
+In-Reply-To: <110914@nixpkgs.nixlore.dev>
+References: <110914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110795
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110914#issuecomment-768265759
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as f327293022a6a1186c06f2903c1633373edf4476.
+What will this change enable?
