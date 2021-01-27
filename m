@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "takagiy" <takagiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03 EOL on November 27th
-Date: Wed, 27 Jan 2021 17:19:42 +0000
-Message-ID: <101975.closed.1611767982@nixpkgs.nixlore.dev>
-In-Reply-To: <101975@nixpkgs.nixlore.dev>
-References: <101975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add package wmderland
+Date: Wed, 27 Jan 2021 18:09:10 +0000
+Message-ID: <101852.c768472229@nixpkgs.nixlore.dev>
+In-Reply-To: <101852@nixpkgs.nixlore.dev>
+References: <101852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101975
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101852#issuecomment-768472229
+X-GitHub-Login: takagiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 Applied. Thank you, again. Would you prefer me to squash them?
