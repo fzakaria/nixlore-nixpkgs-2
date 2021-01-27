@@ -1,43 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] Revert: cryptopp: 8.2.0 -> 8.4.0
-Date: Wed, 27 Jan 2021 13:24:40 +0000
-Message-ID: <110935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "pythonPackages.pycryptopp: do not run tests"
+Date: Wed, 27 Jan 2021 13:24:41 +0000
+Message-ID: <110935.patch.0b682c3227c4@nixpkgs.nixlore.dev>
+In-Reply-To: <110935@nixpkgs.nixlore.dev>
+References: <110935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110935/commits/0b682c3227c4fb8e495f898357693be0a4ff946f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This reverts commit 818f0831c4af11280de04c1e8257b289deab86bd.
 
-Revert https://github.com/NixOS/nixpkgs/pull/110795.
-
-Reading the [release notes](https://github.com/weidai11/cryptopp/releases) of cryptopp, it looks like 8.4.0 actually reintroduces CVE-2019-14318.
-
-Only 8.3.0 does have the fix, [but it seems to make things worse](https://github.com/weidai11/cryptopp/issues/994#issuecomment-752389621).
-
-So I guess it'd make sense to revert this PR? It doesn't have a security benefit and it breaks packages: At least `cryfs` and it breaks the tests of `python2Packages.pycryptopp`.
-
-See also my comment on the [original PR](https://github.com/NixOS/nixpkgs/pull/110555#issuecomment-768277887).
-
-@c0bw3b @dotlambda @LeSuisse
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://github.com/NixOS/nixpkgs/pull/110795#issuecomment-768279317.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110935
-base-commit: f327293022a6a1186c06f2903c1633373edf4476
+ pkgs/development/python-modules/pycryptopp/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycryptopp/default.nix b/pkgs/development/python-modules/pycryptopp/default.nix
+index cf0a30f0e596..25ac99082c0a 100644
+--- a/pkgs/development/python-modules/pycryptopp/default.nix
++++ b/pkgs/development/python-modules/pycryptopp/default.nix
+@@ -34,8 +34,6 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ setuptoolsDarcs darcsver pkgs.cryptopp ];
+ 
+-  doCheck = false;
+-
+   meta = with stdenv.lib; {
+     homepage = "https://tahoe-lafs.org/trac/pycryptopp";
+     description = "Python wrappers for the Crypto++ library";
