@@ -1,31 +1,46 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ejabberd: 20.03 -> 20.12 [fixes build]
-Date: Wed, 27 Jan 2021 09:54:49 +0000
-Message-ID: <110918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ejabberd: 20.03 -> 20.12
+Date: Wed, 27 Jan 2021 09:54:50 +0000
+Message-ID: <110918.patch.c9c0ef0e3580@nixpkgs.nixlore.dev>
+In-Reply-To: <110918@nixpkgs.nixlore.dev>
+References: <110918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110918/commits/c9c0ef0e35809c1438696fcf3fad29d93e536d37
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110918
-base-commit: d2a41be2f3847120a06e5229054592983329d62f
+ pkgs/servers/xmpp/ejabberd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/xmpp/ejabberd/default.nix b/pkgs/servers/xmpp/ejabberd/default.nix
+index 2fa1c913e277..1aca12aec481 100644
+--- a/pkgs/servers/xmpp/ejabberd/default.nix
++++ b/pkgs/servers/xmpp/ejabberd/default.nix
+@@ -24,12 +24,12 @@ let
+   ctlpath = lib.makeBinPath [ bash gnused gnugrep coreutils util-linux procps ];
+ 
+ in stdenv.mkDerivation rec {
+-  version = "20.03";
++  version = "20.12";
+   pname = "ejabberd";
+ 
+   src = fetchurl {
+     url = "https://www.process-one.net/downloads/downloads-action.php?file=/${version}/${pname}-${version}.tgz";
+-    sha256 = "0i013l9cygmgainfid298n6llhs3mblfklry3jw2a6irvhffym0s";
++    sha256 = "sha256-nZxdYXRyv4UejPLHNT/p6CrvW22Koo7rZSi96KRjqFQ=";
+   };
+ 
+   nativeBuildInputs = [ fakegit ];
+@@ -76,7 +76,7 @@ in stdenv.mkDerivation rec {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "0xwgi9hy6y0m8mwznl6px98kdmkcxg98k62zgqbaqd4paks5zwqa";
++    outputHash = "sha256-0/hBgA+9rsDOBcvbROSpc5Xnw4JkYpuLCl2V+lJnieY=";
+   };
+ 
+   configureFlags =
