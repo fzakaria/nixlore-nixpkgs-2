@@ -1,38 +1,29 @@
-From: "Simonas Kazlauskas" <git@kazlauskas.me>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracy: 0.7.4 -> 0.7.5
-Date: Wed, 27 Jan 2021 19:55:05 +0000
-Message-ID: <110957.patch.6df6d457cc41@nixpkgs.nixlore.dev>
-In-Reply-To: <110957@nixpkgs.nixlore.dev>
-References: <110957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gvpe: add types
+Date: Wed, 27 Jan 2021 19:56:56 +0000
+Message-ID: <110886.rc565593570@nixpkgs.nixlore.dev>
+In-Reply-To: <110886.patch.56300cfabc3d@nixpkgs.nixlore.dev>
+References: <110886@nixpkgs.nixlore.dev> <110886.patch.56300cfabc3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110957/commits/6df6d457cc4138eb63b5a0ca18a62631942a4ae6
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110886#discussion_r565593570
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/tracy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/gvpe.nix b/nixos/modules/services/networking/gvpe.nix
+> @@ -40,18 +40,20 @@ let
+> [...]
+> -  options = {
+> +  options =  {
+>      services.gvpe = {
+>        enable = lib.mkEnableOption "gvpe";
+>  
+>        nodename = mkOption {
+>          default = null;
+> +        type = types.str;
 
-diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
-index 2dcc32e7389d..23d7f29dff1c 100644
---- a/pkgs/development/tools/tracy/default.nix
-+++ b/pkgs/development/tools/tracy/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tracy";
--  version = "0.7.4";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "wolfpld";
-     repo = "tracy";
-     rev = "v${version}";
--    sha256 = "0s39kimpc03x48kh7lyhblfs8y4mdzcz3g7f806h90x7zndsmfxj";
-+    sha256 = "0qfb30k6a8vi8vn65vv927wd9nynwwvc9crbmi7a55kp20hzg06r";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+```suggestion
+        type = types.nullOr types.str;
+```
