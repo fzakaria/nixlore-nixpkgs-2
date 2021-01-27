@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] masscan: 1.3.0 -> 1.3.1
-Date: Wed, 27 Jan 2021 07:04:04 +0000
-Message-ID: <110894.rc565071185@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jan 2021 07:25:02 +0000
+Message-ID: <110894.rc565080014@nixpkgs.nixlore.dev>
 In-Reply-To: <110894.rc564880178@nixpkgs.nixlore.dev>
 References: <110894@nixpkgs.nixlore.dev> <110894.rc564880178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110894#discussion_r565071185
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110894#discussion_r565080014
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/robertdavidgraham/masscan/releases/tag/${version}";
 > +    license = licenses.agpl3;
 
-Seems 3 only: https://raw.githubusercontent.com/robertdavidgraham/masscan/master/LICENSE
+Thanks for the feedback, guys.
+
+Updated.
