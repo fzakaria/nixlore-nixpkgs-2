@@ -1,30 +1,114 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] calligra: use openjpeg_2
-Date: Wed, 27 Jan 2021 04:02:27 +0000
-Message-ID: <110910.patch.0948e93ef008@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] picom: apply nixpkgs-fmt
+Date: Wed, 27 Jan 2021 04:02:28 +0000
+Message-ID: <110910.patch.33532c4756b1@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/0948e93ef0089fa4e81b88fdf3f398383e579b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/33532c4756b107438e7c6031ba695d3bacf11c69
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../window-managers/picom/default.nix         | 69 ++++++++++++++-----
+ 1 file changed, 53 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 442a97aa6f3f..3741b957f662 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21168,7 +21168,6 @@ in
-   calibre = calibre-py3;
+diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
+index 4287dd2db020..ce0673aab7f7 100644
+--- a/pkgs/applications/window-managers/picom/default.nix
++++ b/pkgs/applications/window-managers/picom/default.nix
+@@ -1,38 +1,75 @@
+-{ stdenv, lib, fetchFromGitHub, pkg-config, uthash, asciidoc, docbook_xml_dtd_45
+-, docbook_xsl, libxslt, libxml2, makeWrapper, meson, ninja
+-, xorgproto, libxcb ,xcbutilrenderutil, xcbutilimage, pixman, libev
+-, dbus, libconfig, libdrm, libGL, pcre, libX11
+-, libXinerama, libXext, xwininfo, libxdg_basedir }:
++{ asciidoc
++, dbus
++, docbook_xml_dtd_45
++, docbook_xsl
++, fetchFromGitHub
++, lib
++, libconfig
++, libdrm
++, libev
++, libGL
++, libX11
++, libxcb
++, libxdg_basedir
++, libXext
++, libXinerama
++, libxml2
++, libxslt
++, makeWrapper
++, meson
++, ninja
++, pcre
++, pixman
++, pkg-config
++, stdenv
++, uthash
++, xcbutilimage
++, xcbutilrenderutil
++, xorgproto
++, xwininfo
++}:
  
-   calligra = libsForQt5.callPackage ../applications/office/calligra {
--    openjpeg = openjpeg_1;
-     # Must use the same Qt version as Calligra itself:
-     poppler = libsForQt5.poppler_0_61;
+ stdenv.mkDerivation rec {
+   pname = "picom";
+   version = "8.2";
+ 
+   src = fetchFromGitHub {
+-    owner  = "yshui";
+-    repo   = "picom";
+-    rev    = "v${version}";
++    owner = "yshui";
++    repo = "picom";
++    rev = "v${version}";
+     sha256 = "0gjksayz2xpmgglvw17ppsan2imrd1fijs579kbf27xwp503xgfl";
+     fetchSubmodules = true;
    };
+ 
+   nativeBuildInputs = [
+-    meson ninja
+-    pkg-config
+-    uthash
+     asciidoc
+     docbook_xml_dtd_45
+     docbook_xsl
+     makeWrapper
++    meson
++    ninja
++    pkg-config
++    uthash
+   ];
+ 
+   buildInputs = [
+-    dbus libX11 libXext
+-    xorgproto
+-    libXinerama libdrm pcre libxml2 libxslt libconfig libGL
+-    libxcb xcbutilrenderutil xcbutilimage
+-    pixman libev
++    dbus
++    libconfig
++    libdrm
++    libev
++    libGL
++    libX11
++    libxcb
+     libxdg_basedir
++    libXext
++    libXinerama
++    libxml2
++    libxslt
++    pcre
++    pixman
++    xcbutilimage
++    xcbutilrenderutil
++    xorgproto
+   ];
+ 
+   mesonBuildType = "release";
