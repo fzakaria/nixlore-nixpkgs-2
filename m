@@ -1,27 +1,31 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Wed, 27 Jan 2021 15:03:07 +0000
-Message-ID: <110822.rc565380106@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: 0.6.3 -> 0.7.3
+Date: Wed, 27 Jan 2021 15:10:28 +0000
+Message-ID: <110941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565380106
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110941
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        LockPersonality = "true";
-> +        RestrictRealtime = "true";
-> +        RestrictSUIDSGID= "true";
-> +        RemoveIPC = "true";
-> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
-> +        SystemCallArchitectures = "native";
-> +        MemoryDenyWriteExecute = "true";
-> +	      DynamicUser = true;
+###### Motivation for this change
 
-https://github.com/smallstep/docs/blob/master/step-ca/certificate-authority-server-production.mdx#running-step-ca-as-a-daemon seems to contain a more production ready service file. I will try to improve this and if I'm successful I would ask to add this to the official repository / package.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110941
+base-commit: e686acb1556f28f4ec05a65a1872cfabc3194a10
