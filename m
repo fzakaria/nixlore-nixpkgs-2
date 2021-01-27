@@ -1,19 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
-Date: Wed, 27 Jan 2021 17:13:34 +0000
-Message-ID: <107965.c768435706@nixpkgs.nixlore.dev>
-In-Reply-To: <107965@nixpkgs.nixlore.dev>
-References: <107965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calls: 0.1.5 -> 0.2.0 with init of callaudiod and feedbackd
+Date: Wed, 27 Jan 2021 19:22:17 +0000
+Message-ID: <107681.c768518324@nixpkgs.nixlore.dev>
+In-Reply-To: <107681@nixpkgs.nixlore.dev>
+References: <107681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#issuecomment-768435706
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107681#issuecomment-768518324
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 107965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- python3
+Updated feedbackd to 2021-01-25
