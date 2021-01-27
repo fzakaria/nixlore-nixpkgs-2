@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.7.4 -> 0.7.5
-Date: Wed, 27 Jan 2021 23:07:05 +0000
-Message-ID: <110957.merged.1611788825@nixpkgs.nixlore.dev>
-In-Reply-To: <110957@nixpkgs.nixlore.dev>
-References: <110957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsh: 0.7.2 -> 0.8.0
+Date: Wed, 27 Jan 2021 23:07:40 +0000
+Message-ID: <110947.merged.1611788860@nixpkgs.nixlore.dev>
+In-Reply-To: <110947@nixpkgs.nixlore.dev>
+References: <110947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110947
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d1ae9bce4504f16a78a590b50aca05132ec4f9d.
+Merged into master as eaa0f371b489a40782d4ba904f407b692a381778.
