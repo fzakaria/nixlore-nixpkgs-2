@@ -1,34 +1,71 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] pkgs/qemu: add qemu_full package
-Date: Wed, 27 Jan 2021 04:02:12 +0000
-Message-ID: <110910.patch.f2e84260db34@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] apple-music-electron: init at 1.5.2
+Date: Wed, 27 Jan 2021 04:02:13 +0000
+Message-ID: <110910.patch.531bd054eaef@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/f2e84260db34d062f54dfa1a12f5ce1021549928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/531bd054eaef0902dc62f0d88c9b52ce995feb62
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qemu_full enables samba and ceph support because otherwise enabling
-them triggers recompilation of qemu package that takes a long time.
-Similar options can be enabled later on. qemu_full is based on complete
-qemu package, so hostCpuOnly is not enabled.
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../audio/apple-music-electron/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/audio/apple-music-electron/default.nix
 
+diff --git a/pkgs/applications/audio/apple-music-electron/default.nix b/pkgs/applications/audio/apple-music-electron/default.nix
+new file mode 100644
+index 000000000000..1c6180ac2119
+--- /dev/null
++++ b/pkgs/applications/audio/apple-music-electron/default.nix
+@@ -0,0 +1,32 @@
++{ appimageTools, lib, fetchurl }:
++let
++  pname = "apple-music-electron";
++  version = "1.5.2";
++  name = "Apple.Music-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/iiFir3z/Apple-Music-Electron/releases/download/${version}/${name}.AppImage";
++    sha256 = "1jl0wgwy6ajmfkzygwb7cm9m49nkhp3x6vd8kwmh6ccs3jy4ayp5";
++  };
++
++  appimageContents = appimageTools.extract { inherit name src; };
++in appimageTools.wrapType2 {
++  inherit name src;
++
++  extraInstallCommands = ''
++    mv $out/bin/${name} $out/bin/${pname}
++
++    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=$out/bin/apple-music-electron'
++    cp -r ${appimageContents}/usr/share/icons $out/share
++  '';
++
++  meta = with lib; {
++    description = "Unofficial Apple Music application without having to bother with a Web Browser or iTunes";
++    homepage = "https://github.com/iiFir3z/Apple-Music-Electron";
++    license = licenses.mit;
++    maintainers = [ maintainers.ivar ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08c463ba8354..2a7d9fd08394 100644
+index c5a9c02b7346..fdc49775b2f0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18870,6 +18870,7 @@ in
-   prototool = callPackage ../development/tools/prototool { };
+@@ -2710,6 +2710,8 @@ in
  
-   qemu_kvm = lowPrio (qemu.override { hostCpuOnly = true; });
-+  qemu_full = lowPrio (qemu.override { smbdSupport = true; cephSupport = true; });
+   appleseed = callPackage ../tools/graphics/appleseed { };
  
-   # See `xenPackages` source for explanations.
-   # Building with `xen` instead of `xen-slim` is possible, but makes no sense.
++  apple-music-electron = callPackage ../applications/audio/apple-music-electron { };
++
+   arping = callPackage ../tools/networking/arping { };
+ 
+   arpoison = callPackage ../tools/networking/arpoison { };
