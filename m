@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-20.03] sudo: 1.8.31 -> 1.9.5p2
-Date: Wed, 27 Jan 2021 17:20:42 +0000
-Message-ID: <110943.closed.1611768042@nixpkgs.nixlore.dev>
-In-Reply-To: <110943@nixpkgs.nixlore.dev>
-References: <110943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-compute-config: Reintroduce fetch-ssh-keys
+Date: Wed, 27 Jan 2021 17:23:23 +0000
+Message-ID: <110784.rc565493058@nixpkgs.nixlore.dev>
+In-Reply-To: <110784.patch.95f96de78ed4@nixpkgs.nixlore.dev>
+References: <110784@nixpkgs.nixlore.dev> <110784.patch.95f96de78ed4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110943
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#discussion_r565493058
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
+> @@ -69,6 +69,69 @@ in
+> [...]
+> +    before = [ "sshd.service" ];
+> +    after = [ "network-online.target" ];
+> +    wants = [ "network-online.target" ];
+> +
+> +    script =
+> +      let
+> +        wget = "${pkgs.wget}/bin/wget --retry-connrefused -t 15 --waitretry=10 --header='Metadata-Flavor: Google'";
+> +        mktemp = "mktemp --tmpdir=/run";
+
+Can this just run with `PrivateTmp=yes`, instead of manually pointing mktemp to another path?
