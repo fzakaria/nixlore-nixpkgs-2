@@ -1,90 +1,66 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Sam Hofius" <sam@samhofi.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] mindustry,mindustry-server: 122.1 -> 123.1 (#110793)
-Date: Wed, 27 Jan 2021 04:03:41 +0000
-Message-ID: <110910.patch.9ce1caa63c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] keybase,keybase-gui,kbfs: 5.5.2 -> 5.6.1
+Date: Wed, 27 Jan 2021 04:03:42 +0000
+Message-ID: <110910.patch.5cc3d7cf8d76@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/9ce1caa63c9c806e705cd0d282a4aa920dce76fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/5cc3d7cf8d768cae6a508a5e0b9d56764f90ca8e
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/mindustry/default.nix | 27 ++++++---------------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ pkgs/tools/security/keybase/gui.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index b9969b84fb76..fb6b9d70a9cb 100644
---- a/pkgs/games/mindustry/default.nix
-+++ b/pkgs/games/mindustry/default.nix
-@@ -3,7 +3,6 @@
- , makeDesktopItem
- , copyDesktopItems
- , fetchFromGitHub
--, fetchpatch
- , gradleGen
- , jdk
- , perl
-@@ -30,45 +29,31 @@ let
-   # Note: when raising the version, ensure that all SNAPSHOT versions in
-   # build.gradle are replaced by a fixed version
-   # (the current one at the time of release) (see postPatch).
--  version = "122.1";
-+  version = "123.1";
-   buildVersion = makeBuildVersion version;
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 50724d1199ae..f1268717a917 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -6,7 +6,7 @@
  
-   Mindustry = fetchFromGitHub {
-     owner = "Anuken";
-     repo = "Mindustry";
+ buildGoPackage rec {
+   pname = "keybase";
+-  version = "5.5.2";
++  version = "5.6.1";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/kbnm" "go/keybase" ];
+@@ -17,7 +17,7 @@ buildGoPackage rec {
+     owner = "keybase";
+     repo = "client";
      rev = "v${version}";
--    sha256 = "18m4s81cfb2cr2fj61nf6spiln7cbvx25g42w6fypfikflv3qd8y";
-+    sha256 = "0qpgilb0v93zcik12idwzdd5b5lw74431iywq4d55gn5i6gb6bh1";
-   };
-   Arc = fetchFromGitHub {
-     owner = "Anuken";
-     repo = "Arc";
-     rev = "v${version}";
--    sha256 = "0inzyj01442da7794cpxlaab7di9gv1snc97cbffqsdxgin16i7d";
-+    sha256 = "146wvm0dahygnq327pspr62lq29irwrhc8ylgwdwwasrvlsscdp5";
-   };
-   soloud = fetchFromGitHub {
-     owner = "Anuken";
-     repo = "soloud";
-     # this is never pinned in upstream, see https://github.com/Anuken/Arc/issues/39
--    rev = "8553049c6fb0d1eaa7f57c1793b96219c84e8ba5";
--    sha256 = "076vnjs2qxd65qq5i37gbmj5v5i04a1vw0kznq986gv9190jj531";
-+    rev = "73860909189c9c42924eb82e9b4a0eab2a4d5e1c";
-+    sha256 = "1gm3r16a539hm8jbc14mfxn7v88dv40vr7nzwmpifnz54qarkg3m";
+-    sha256 = "01k50mank6cdc7q3yd8m7xi8vmyklsqlmz7hw17a35lqcsjzy9zj";
++    sha256 = "12b0jdwhnvxb51x3pq0g0f23grv9yjbxmpsz36n8ab3j0fvmfg0g";
    };
  
    patches = [
-     ./0001-fix-include-path-for-SDL2-on-linux.patch
--    # upstream fix for https://github.com/Anuken/Arc/issues/40, remove on next release
--    (fetchpatch {
--      url = "https://github.com/Anuken/Arc/commit/b2f3d212c1a88a62f140f5cb04f4c86e61332d1c.patch";
--      sha256 = "1yjp4drv7lk3kinzy47g8jhb2qazr92b85vbc79vsqrs8sycskan";
--      extraPrefix = "Arc/";
--      stripLen = 1;
--    })
--    # add resolveDependencies task, remove when and if it gets added upstream in a future release
--    (fetchpatch {
--      url = "https://github.com/Anuken/Mindustry/pull/4302.patch";
--      sha256 = "0yp42sray4fxkajhpdljal0wss8jh9rvmclysw6cixsa94pw5khq";
--      extraPrefix = "Mindustry/";
--      stripLen = 1;
--    })
-   ];
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 54be692b007b..cfc282c303cd 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -4,17 +4,17 @@
+ , runtimeShell, gsettings-desktop-schemas }:
  
-   unpackPhase = ''
-@@ -129,7 +114,7 @@ let
-     '';
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "09rwyrg2yv8r499b0dk1bzvymsf98d4j5b95bwd9s4xvrz71is3l";
-+    outputHash = "18r2gd1y79cy571f5hvlablfwrlz10cf7ssc9ckkvkk92i0323gk";
+ let
+-  versionSuffix = "20201016183637.d4ebf7d999";
++  versionSuffix = "20210125164223.f3b21527b9";
+ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "5.5.2"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "5.6.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+ 
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "0qwbqnc6dhfnx3gdwl1lyhdsbclaxpkv3zr3dmxfx1242s64v0c1";
++    sha256 = "12ckfd02j0f3p3pdlwc640f61z1wzblf2414h6fkf5vzd289h35p";
    };
  
- in
+   nativeBuildInputs = [
