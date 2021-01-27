@@ -1,17 +1,22 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/consul: add types
-Date: Wed, 27 Jan 2021 09:40:20 +0000
-Message-ID: <110880.c768161904@nixpkgs.nixlore.dev>
-In-Reply-To: <110880@nixpkgs.nixlore.dev>
-References: <110880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Bring back `types.functionTo`
+Date: Wed, 27 Jan 2021 09:49:20 +0000
+Message-ID: <110707.rc565167724@nixpkgs.nixlore.dev>
+In-Reply-To: <110707.patch.e9101d4a3bc9@nixpkgs.nixlore.dev>
+References: <110707@nixpkgs.nixlore.dev> <110707.patch.e9101d4a3bc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110880#issuecomment-768161904
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110707#discussion_r565167724
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like you also added `services.bind` types in here. Mind separating the commits? I'm fine with them both being in this PR, as long as the commits themselves are separate. (Or you can make a separate PR, up to you.)
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -453,6 +453,16 @@ rec {
+>        functor = (defaultFunctor name) // { wrapped = elemType; };
+>      };
+>  
+> +    functionTo = elemType: mkOptionType {
 
-I didnt want to add bind here there is a seperate pr for that thanks for letting me know
+:+1: good name, leaves room for `function` with a typed input, in case that becomes relevant someday.
