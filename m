@@ -1,49 +1,43 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] Revert "webkitgtk: enable WPE_RENDERER"
-Date: Wed, 27 Jan 2021 04:02:32 +0000
-Message-ID: <110910.patch.c0d053ea0ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] nixos/binfmt: add bash to sandboxPaths
+Date: Wed, 27 Jan 2021 04:02:33 +0000
+Message-ID: <110910.patch.35bd8f115355@nixpkgs.nixlore.dev>
 In-Reply-To: <110910@nixpkgs.nixlore.dev>
 References: <110910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/c0d053ea0ee2a1ff35f3251376fbca44e33a37c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110910/commits/35bd8f11535536d14d0dbc9b30c50601370af049
 X-GitHub-Login: polyrtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 132f7e6cfed4eaefe2aac9c867e5549b8e37591c.
----
- pkgs/development/libraries/webkitgtk/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+bash is needed to run the new binfmt shell script.
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 1abfd3a9194c..9bf91da6cd90 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -51,8 +51,6 @@
- , xdg-dbus-proxy
- , substituteAll
- , glib
--, libwpe
--, libwpe-fdo
- }:
+Fixes #110540
+---
+ nixos/modules/system/boot/binfmt.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index 5bcc95be324a..cbdf581d73a7 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -23,7 +23,7 @@ let
+   activationSnippet = name: { interpreter, ... }: ''
+     rm -f /run/binfmt/${name}
+     cat > /run/binfmt/${name} << 'EOF'
+-    #!/usr/bin/env sh
++    #!${pkgs.bash}/bin/sh
+     exec -- ${interpreter} "$@"
+     EOF
+     chmod +x /run/binfmt/${name}
+@@ -266,7 +266,7 @@ in {
+       extra-platforms = ${toString (cfg.emulatedSystems ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 "i686-linux")}
+     '';
+     nix.sandboxPaths = lib.mkIf (cfg.emulatedSystems != [])
+-      ([ "/run/binfmt" ] ++ (map (system: dirOf (dirOf (getEmulator system))) cfg.emulatedSystems));
++      ([ "/run/binfmt" "${pkgs.bash}" ] ++ (map (system: dirOf (dirOf (getEmulator system))) cfg.emulatedSystems));
  
- assert enableGeoLocation -> geoclue2 != null;
-@@ -122,8 +120,6 @@ stdenv.mkDerivation rec {
-     libsecret
-     libtasn1
-     libwebp
--    libwpe
--    libwpe-fdo
-     libxkbcommon
-     libxml2
-     libxslt
-@@ -158,6 +154,7 @@ stdenv.mkDerivation rec {
-     "-DENABLE_INTROSPECTION=ON"
-     "-DPORT=GTK"
-     "-DUSE_LIBHYPHEN=OFF"
-+    "-DUSE_WPE_RENDERER=OFF"
-   ] ++ optionals stdenv.isDarwin [
-     "-DENABLE_GRAPHICS_CONTEXT_3D=OFF"
-     "-DENABLE_GTKDOC=OFF"
+     environment.etc."binfmt.d/nixos.conf".source = builtins.toFile "binfmt_nixos.conf"
+       (lib.concatStringsSep "\n" (lib.mapAttrsToList makeBinfmtLine config.boot.binfmt.registrations));
