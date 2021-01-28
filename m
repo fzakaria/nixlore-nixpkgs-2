@@ -1,41 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "spease" <spease@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.coloredlogs: disable tests on darwin
-Date: Sun, 24 Jan 2021 11:08:37 +0000
-Message-ID: <96037.c766329612@nixpkgs.nixlore.dev>
-In-Reply-To: <96037@nixpkgs.nixlore.dev>
-References: <96037@nixpkgs.nixlore.dev>
+Subject: Re: Support for Apple Silicon (aarch64-darwin)
+Date: Thu, 28 Jan 2021 04:50:33 +0000
+Message-ID: <95903.c768797760@nixpkgs.nixlore.dev>
+In-Reply-To: <95903@nixpkgs.nixlore.dev>
+References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96037#issuecomment-766329612
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-768797760
+X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Only somewhat related, but I get an out of memory error running nix within Docker Preview on an M1 Mac Mini:
 
-Result of `nixpkgs-review pr 96037` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages failed to build and are new build failures:
-
-- python37Packages.coloredlogs: log https://termbin.com/mj6c <https://termbin.com/mj6c>
-- python37Packages.executor: log was empty
-- python37Packages.property-manager: log was empty
-- python37Packages.rotate-backups: log was empty
-- python37Packages.update-dotdee: log was empty
-- python39Packages.coloredlogs: log was empty
-- python39Packages.executor: log was empty
-- python39Packages.property-manager: log was empty
-- python39Packages.rotate-backups: log was empty
-- python39Packages.update-dotdee: log was empty
-
-5 packages built:
-
-- coloredlogs (python38Packages.coloredlogs)
-- executor (python38Packages.executor)
-- python38Packages.property-manager
-- rotate-backups (python38Packages.rotate-backups)
-- update-dotdee (python38Packages.update-dotdee)
-
-I think I needed to kill something in that nixpkgs-review because it hang for hours.
+https://github.com/NixOS/nix/issues/4485
