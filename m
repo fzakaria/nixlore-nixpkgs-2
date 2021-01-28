@@ -1,54 +1,37 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.nvim-compe: init at 2021-01-28
-Date: Thu, 28 Jan 2021 10:32:20 +0000
-Message-ID: <111004.patch.75ef002214e7@nixpkgs.nixlore.dev>
-In-Reply-To: <111004@nixpkgs.nixlore.dev>
-References: <111004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixUnstable: patch #4470 (ETag)
+Date: Thu, 28 Jan 2021 10:49:56 +0000
+Message-ID: <111005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111004/commits/75ef002214e7e4bc840afb99891af1641ceb6885
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111005
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 72bcb8114c4e..7808d346a144 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2842,6 +2842,18 @@ let
-     meta.homepage = "https://github.com/roxma/nvim-cm-racer/";
-   };
- 
-+  nvim-compe = buildVimPluginFrom2Nix {
-+    pname = "nvim-compe";
-+    version = "2021-01-28";
-+    src = fetchFromGitHub {
-+      owner = "hrsh7th";
-+      repo = "nvim-compe";
-+      rev = "c2247bceb2fba741800faaa98c0a7459c00e88da";
-+      sha256 = "0q6f0j36jjgxj5pnvgmkf3mm9yarw5a4cx2fhs4igd8hry8n6hw4";
-+    };
-+    meta.homepage = "https://github.com/hrsh7th/nvim-compe/";
-+  };
-+
-   nvim-completion-manager = buildVimPluginFrom2Nix {
-     pname = "nvim-completion-manager";
-     version = "2018-07-27";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c80c5ba453bf..c6a153ac80ec 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -168,6 +168,7 @@ HerringtonDarkholme/yats.vim
- honza/vim-snippets
- hoob3rt/lualine.nvim
- hotwatermorning/auto-git-diff
-+hrsh7th/nvim-compe
- hrsh7th/vim-vsnip
- hrsh7th/vim-vsnip-integ
- hsanson/vim-android
+Make nixUnstable usable.
+
+https://github.com/NixOS/nix/issues/4469
+
+Proper update seems blocked https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-768331750
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111005
+base-commit: b43756e22b3128f9415fdcd954a5b1e3b865680a
