@@ -1,25 +1,24 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update most generated packages
-Date: Thu, 28 Jan 2021 08:55:53 +0000
-Message-ID: <109487.rc565919115@nixpkgs.nixlore.dev>
-In-Reply-To: <109487.rc558953305@nixpkgs.nixlore.dev>
-References: <109487@nixpkgs.nixlore.dev> <109487.rc558953305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiqvia: 0.3.1 -> 0.3.2
+Date: Thu, 28 Jan 2021 17:28:01 +0000
+Message-ID: <109404.c769247879@nixpkgs.nixlore.dev>
+In-Reply-To: <109404@nixpkgs.nixlore.dev>
+References: <109404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109487#discussion_r565919115
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109404#issuecomment-769247879
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -155,9 +155,9 @@ cassowary = buildLuarocksPackage {
->    propagatedBuildInputs = [ lua penlight ];
->  
->    meta = with lib; {
-> -    homepage = "https://github.com/sile-typesetter/cassowary.lua";
-> -    description = "The cassowary constraint solver";
-> -    maintainers = with maintainers; [ marsam alerque ];
-> +    homepage = "https://github.com/simoncozens/cassowary.lua";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Got it. I was just going to ask where the URL was! The rockspec has been fixed, there just hasn't been a release since because there haven't been code changes. We'll do that eventually, thanks for the pointers.
+Result of `nixpkgs-review pr 109404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pyiqvia
+- python38Packages.pyiqvia
+- python39Packages.pyiqvia
