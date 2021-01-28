@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package php-with-extensions-7.3.25 be without phpize,and no php-dev package
-Date: Thu, 28 Jan 2021 14:32:37 +0000
-Message-ID: <110826.c769102456@nixpkgs.nixlore.dev>
-In-Reply-To: <110826@nixpkgs.nixlore.dev>
-References: <110826@nixpkgs.nixlore.dev>
+Subject: Re: Hydra Maintenance: Complete. Please report issues here.
+Date: Thu, 28 Jan 2021 14:32:39 +0000
+Message-ID: <111017.c769102522@nixpkgs.nixlore.dev>
+In-Reply-To: <111017@nixpkgs.nixlore.dev>
+References: <111017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110826#issuecomment-769102456
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111017#issuecomment-769102522
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm thinking that it should be possible to copy this attribute from that location to also exist in `php73.dev` for instance. Shouldn't be hard to do... What do you think @talyz? Good bad?
+Note the four hours is quite pessimistic. It took 4 hours on a replication of the production dataset on very slow hard drives, while production has NVMe drives.
