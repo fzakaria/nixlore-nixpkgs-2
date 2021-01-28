@@ -1,44 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.CF: fix sandboxed build
-Date: Thu, 28 Jan 2021 21:59:30 +0000
-Message-ID: <111057.patch.684963881b19@nixpkgs.nixlore.dev>
-In-Reply-To: <111057@nixpkgs.nixlore.dev>
-References: <111057@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lagrange:_1.0.3_=E2=86=92_1.1.0?=
+Date: Thu, 28 Jan 2021 22:00:01 +0000
+Message-ID: <111058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111057/commits/684963881b19d2c93adf4423d293357a89b9f253
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111058
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to abandon the use of sourceRoot primarily because it prevents
-stdenv from chmod'ing the ../configure into a writable file.
----
- pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/skyjake/lagrange/releases/tag/v1.1.0)
 
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-index 9f0ee4db118c..560be0c31ab6 100644
---- a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-+++ b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-@@ -23,9 +23,9 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ ninja python3 ];
-   buildInputs = [ curl libxml2 objc4 ICU ];
- 
--  sourceRoot = "source/CoreFoundation";
-+  postPatch = ''
-+    cd CoreFoundation
- 
--  patchPhase = ''
-     cp ${sysdir-free-system-directories} Base.subproj/CFSystemDirectories.c
- 
-     # In order, since I can't comment individual lines:
-@@ -39,6 +39,7 @@ stdenv.mkDerivation {
-     # Fix sandbox impurities.
-     substituteInPlace ../lib/script.py \
-       --replace '/bin/cp' cp
-+    patchShebangs --build ../configure
- 
-     # Includes xpc for some initialization routine that they don't define anyway, so no harm here
-     substituteInPlace PlugIn.subproj/CFBundlePriv.h \
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111058
+base-commit: 8e40bbc4b904b915fe87e1c5b5a69dbc2262873b
