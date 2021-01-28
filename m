@@ -1,23 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-guest-agent: fix start service
-Date: Thu, 28 Jan 2021 07:58:02 +0000
-Message-ID: <110927.rc565884996@nixpkgs.nixlore.dev>
-In-Reply-To: <110927.rc565668245@nixpkgs.nixlore.dev>
-References: <110927@nixpkgs.nixlore.dev> <110927.rc565668245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] qutebrowser: 1.13.1 -> 1.14.1
+Date: Thu, 28 Jan 2021 08:01:45 +0000
+Message-ID: <110997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110927#discussion_r565884996
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110997
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -163,6 +163,8 @@ stdenv.mkDerivation rec {
->                    $out/bin/qemu-kvm \
->                    --add-flags "\$([ -e /dev/kvm ] && echo -enable-kvm)"
->      fi
-> +    # Delete empty directory
-> +    rm -r $out/var
+###### Motivation for this change
+This release includes several fixes for incompatibe changes introduced
+by the Qt 5.15.2 update, which was backported to NixOS 20.09.
 
-Have you still `configureFlags`  pointing to `/var` set? Because I don't see how postInstall would affect meson that runs one phase before.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested compilation of all pkgs that depend on this change (qutebrowser)
+- [x] Tested execution of all binary files
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110997
+base-commit: 40ee35612baa3e9f754142d1e956d3719bdfbb00
