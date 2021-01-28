@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: provide perl LWP for remote_vampire
-Date: Thu, 28 Jan 2021 17:32:28 +0000
-Message-ID: <111003.merged.1611855148@nixpkgs.nixlore.dev>
-In-Reply-To: <111003@nixpkgs.nixlore.dev>
-References: <111003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] [20.09] Staging next
+Date: Thu, 28 Jan 2021 17:32:49 +0000
+Message-ID: <111020.c769251040@nixpkgs.nixlore.dev>
+In-Reply-To: <111020@nixpkgs.nixlore.dev>
+References: <111020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111003
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020#issuecomment-769251040
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e368149fcde759179011d177eaf035ca9c686760.
+@blitz I don't think it's caused by the zfs update commit. Does it also happen on release-20.09?
