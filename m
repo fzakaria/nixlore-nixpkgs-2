@@ -1,37 +1,29 @@
 From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ttyd: 1.6.1 -> 1.6.3
-Date: Thu, 28 Jan 2021 02:34:55 +0000
-Message-ID: <110978.patch.fcbb6602fc41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ttyd: compile frontend instead of using prebuilt binary
+Date: Thu, 28 Jan 2021 02:34:56 +0000
+Message-ID: <110978.patch.9a71251fd2cf@nixpkgs.nixlore.dev>
 In-Reply-To: <110978@nixpkgs.nixlore.dev>
 References: <110978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110978/commits/fcbb6602fc4140e181c313afaf4d1ecb374adf52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110978/commits/9a71251fd2cfc935d6007be54199927fed2621cf
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/ttyd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/ttyd/default.nix |   42 +-
+ pkgs/servers/ttyd/update.sh   |   10 +
+ pkgs/servers/ttyd/yarn.nix    | 9621 +++++++++++++++++++++++++++++++++
+ 3 files changed, 9667 insertions(+), 6 deletions(-)
+ create mode 100755 pkgs/servers/ttyd/update.sh
+ create mode 100644 pkgs/servers/ttyd/yarn.nix
+
+[nixlore: this patch is 368002 bytes, so its hunks are left out. The file headers below are complete.]
 
 diff --git a/pkgs/servers/ttyd/default.nix b/pkgs/servers/ttyd/default.nix
-index 3ef571bc82a4..5a04deefac9e 100644
---- a/pkgs/servers/ttyd/default.nix
-+++ b/pkgs/servers/ttyd/default.nix
-@@ -7,12 +7,12 @@ with builtins;
- 
- stdenv.mkDerivation rec {
-   pname = "ttyd";
--  version = "1.6.1";
-+  version = "1.6.3";
-   src = fetchFromGitHub {
-     owner = "tsl0922";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "1ifgw93g8jaaa6fgfqjnn83n5ccr6l72ynwwwa97hfwjk90r14fg";
-+    sha256 = "0yks0dz0prajvq6aksznih6ggxf337c1amhkj5flkn7cv3vrvd8j";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake xxd ];
+diff --git a/pkgs/servers/ttyd/update.sh b/pkgs/servers/ttyd/update.sh
+diff --git a/pkgs/servers/ttyd/yarn.nix b/pkgs/servers/ttyd/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9a71251fd2cfc935d6007be54199927fed2621cf.patch
