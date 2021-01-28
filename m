@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "The-Compiler" <The-Compiler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.14.1 -> 2.0.1
-Date: Thu, 28 Jan 2021 13:56:43 +0000
-Message-ID: <108272.rc566112393@nixpkgs.nixlore.dev>
-In-Reply-To: <108272.rc566065012@nixpkgs.nixlore.dev>
-References: <108272@nixpkgs.nixlore.dev> <108272.rc566065012@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser tab crashes on certain websites
+Date: Thu, 28 Jan 2021 15:36:20 +0000
+Message-ID: <108227.c769169473@nixpkgs.nixlore.dev>
+In-Reply-To: <108227@nixpkgs.nixlore.dev>
+References: <108227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108272#discussion_r566112393
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108227#issuecomment-769169473
+X-GitHub-Login: The-Compiler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-> @@ -55,13 +67,17 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
-> [...]
->      # scripts and userscripts libs
->      tldextract beautifulsoup4
->      pyreadability pykeepass stem
-> -  ];
-> +    # extensive ad blocking
-> +    adblock
-> +  ]
-> +    ++ lib.optional pythonOlderThan "3.9" importlib-resources
-
-```suggestion
-    ++ lib.optional (pythonOlder "3.9") importlib-resources
-```
+Upstream here - yep, it's that, and essentially a bug in QtWebEngine 5.15.2. There's a workaround in qutebrowser v2.0.0 (which I just released), but (as mentioned over there) you can also add `disable-features=InstalledApp` to `qt.args` as a workaround with older qutebrowser versions.
