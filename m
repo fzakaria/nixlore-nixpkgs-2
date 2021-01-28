@@ -1,25 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-network: 17.0.0 -> 17.1.0
-Date: Thu, 28 Jan 2021 03:52:00 +0000
-Message-ID: <110976.r577966824@nixpkgs.nixlore.dev>
-In-Reply-To: <110976@nixpkgs.nixlore.dev>
-References: <110976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heroku: 7.45.0 -> 7.47.11
+Date: Thu, 28 Jan 2021 03:55:49 +0000
+Message-ID: <110987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110976#pullrequestreview-577966824
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110987
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 110976 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- azure-cli
-- python37Packages.azure-mgmt-network
-- python38Packages.azure-mgmt-network
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110987
+base-commit: 80db33510b27a9e3738775d52f86e402df1d68a5
