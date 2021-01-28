@@ -1,27 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Thu, 28 Jan 2021 08:48:21 +0000
-Message-ID: <110822.rc565914325@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc565627693@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc565627693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] legendary-gl: 0.20.1 -> 0.20.6
+Date: Thu, 28 Jan 2021 08:49:31 +0000
+Message-ID: <110823.rc565915074@nixpkgs.nixlore.dev>
+In-Reply-To: <110823.patch.f66079ba64af@nixpkgs.nixlore.dev>
+References: <110823@nixpkgs.nixlore.dev> <110823.patch.f66079ba64af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565914325
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110823#discussion_r565915074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
+> @@ -7,23 +7,27 @@
 > [...]
-> +            --name ${cfg.name} \
-> +            --dns ${cfg.hostname} \
-> +            --address ${cfg.address}:${toString cfg.port} \
-> +            --provisioner ${cfg.provisioner} \
-> +            --password-file ${cfg.passwordFile} \
-> +            ${lib.optionalString (cfg.rootFile != null) " --root=${cfg.rootFile} "} \
-> +            ${lib.optionalString (cfg.keyFile != null) " --key=${cfg.keyFile} "} \
-> +            ${lib.optionalString (cfg.acmeProvisioner != null) "step ca provisioner add ${cfg.acmeProvisioner} --type ACME"}
+> +    sha256 = "1v6jbnasz2ilcafs6qyl6na4a8cxy2lgwr0hqsja6d846rfqa8ad";
+>    };
+>  
+>    propagatedBuildInputs = [ requests ];
+>  
+>    disabled = pythonOlder "3.8";
+>  
+> +  doCheck = false;
 
-Thanks a lot for the offer @tashian! I may get on Gitter sometime (likely not today as I don't have that much time (I'm studying CS)) but I try to keep most of the relevant and general discussion here and would only discuss the details there so other people could find the information easily later if they want to extend this module or fix a bug etc.
+Please add a comment why you disabled tests.
