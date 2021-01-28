@@ -1,19 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] tdesktop: 2.3.0 -> 2.4.4
-Date: Thu, 28 Jan 2021 15:42:44 +0000
-Message-ID: <111008.r578465868@nixpkgs.nixlore.dev>
-In-Reply-To: <111008@nixpkgs.nixlore.dev>
-References: <111008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 33.0 -> 33.1
+Date: Thu, 28 Jan 2021 15:42:48 +0000
+Message-ID: <111001.c769173956@nixpkgs.nixlore.dev>
+In-Reply-To: <111001@nixpkgs.nixlore.dev>
+References: <111001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111008#pullrequestreview-578465868
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111001#issuecomment-769173956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 111001` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks a lot :)
+  3 packages marked as broken and skipped:
 
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+- python37Packages.pyslurm
+- python38Packages.pyslurm
+- python39Packages.pyslurm
