@@ -1,23 +1,33 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/oci-containers: Remove dependency on system.path
-Date: Thu, 28 Jan 2021 20:10:54 +0000
-Message-ID: <111033.rc566376599@nixpkgs.nixlore.dev>
-In-Reply-To: <111033.rc566373339@nixpkgs.nixlore.dev>
-References: <111033@nixpkgs.nixlore.dev> <111033.rc566373339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcv-rack: add desktop item
+Date: Thu, 28 Jan 2021 20:12:22 +0000
+Message-ID: <111042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111033#discussion_r566376599
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111042
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -233,7 +233,8 @@ let
->        StandardOutput = "null";
->        StandardError = "null";
->        ExecStart = concatStringsSep " \\\n  " ([
-> -        "${config.system.path}/bin/${cfg.backend} run"
-> +        ''${pkgs.bash}/bin/sh -c "''
+###### Motivation for this change
 
-Good call
+VCV Rack is distributed for Linux platforms as a source or binary tarball with no desktop entry. Because it is a desktop application, I have created a desktop item for it here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111042
+base-commit: d226cb45416ed624d48bf96c63d3b01166248d19
