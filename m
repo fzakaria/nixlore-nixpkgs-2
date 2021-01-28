@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.av: 8.0.2 -> 8.0.3
-Date: Thu, 28 Jan 2021 01:59:13 +0000
-Message-ID: <110975.patch.afd12637afd5@nixpkgs.nixlore.dev>
-In-Reply-To: <110975@nixpkgs.nixlore.dev>
-References: <110975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.16.3 -> 1.16.4
+Date: Thu, 28 Jan 2021 02:12:09 +0000
+Message-ID: <110969.merged.1611799929@nixpkgs.nixlore.dev>
+In-Reply-To: <110969@nixpkgs.nixlore.dev>
+References: <110969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110975/commits/afd12637afd5e99721708f66b791d935d08b1868
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110969
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/av/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
-index c2edbdcf6a38..bf21025e8622 100644
---- a/pkgs/development/python-modules/av/default.nix
-+++ b/pkgs/development/python-modules/av/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "av";
--  version = "8.0.2";
-+  version = "8.0.3";
-   disabled = isPy27; # setup.py no longer compatible
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a3bba6bf68766b8a1a057f28869c7078cf0a1ec3207c7788c2ce8fe6f6bd8267";
-+    sha256 = "521814309c91d526b6b5c9517018aef2dd12bc3d86351037db69aa67730692b8";
-   };
- 
-   checkInputs = [ numpy ];
+Merged into master as caa8d624c15240db58b9519a943a9f37ea1392ed.
