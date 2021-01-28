@@ -1,31 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.canopen: add pythonImportsCheck
-Date: Thu, 28 Jan 2021 11:19:32 +0000
-Message-ID: <111007.patch.33e48f6aea3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.canmatrix: 0.9.1 -> 0.9.3
+Date: Thu, 28 Jan 2021 11:33:39 +0000
+Message-ID: <111007.c768992676@nixpkgs.nixlore.dev>
 In-Reply-To: <111007@nixpkgs.nixlore.dev>
 References: <111007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111007/commits/33e48f6aea3cf28081aabb3ab0b2f4320f8b8a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111007#issuecomment-768992676
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/canopen/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 111007` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/canopen/default.nix b/pkgs/development/python-modules/canopen/default.nix
-index 28f3a74a495e..8925c1cc8a41 100644
---- a/pkgs/development/python-modules/canopen/default.nix
-+++ b/pkgs/development/python-modules/canopen/default.nix
-@@ -29,6 +29,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [ "canopen" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/christiansandberg/canopen/";
-     description = "CANopen stack implementation";
+  6 packages built:
+
+- python37Packages.canmatrix
+- python37Packages.canopen
+- python38Packages.canmatrix
+- python38Packages.canopen
+- python39Packages.canmatrix
+- python39Packages.canopen
