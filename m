@@ -1,15 +1,16 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/oci-containers: Remove dependency on system.path
-Date: Thu, 28 Jan 2021 20:52:14 +0000
-Message-ID: <111033.c769383393@nixpkgs.nixlore.dev>
-In-Reply-To: <111033@nixpkgs.nixlore.dev>
-References: <111033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.0.6416 -> 1.0.6448
+Date: Thu, 28 Jan 2021 21:00:30 +0000
+Message-ID: <111045.c769389645@nixpkgs.nixlore.dev>
+In-Reply-To: <111045@nixpkgs.nixlore.dev>
+References: <111045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111033#issuecomment-769383393
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111045#issuecomment-769389645
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil I replaced `ExecStart` and `ExecStop` with `script` and `preStop`. I don't know how to replace `concatStringsSep` with a string literal though. I think the way it's done currently works very well with optionals and empty lists without leaving gaps in the generated script. But if you have a good proposal I'd be happy to do it.
+/marvin opt-in
+/status needs_reviewer
