@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorevision: 1.21 -> 1.22
-Date: Thu, 28 Jan 2021 21:54:49 +0000
-Message-ID: <111056.patch.06ef8e394b82@nixpkgs.nixlore.dev>
-In-Reply-To: <111056@nixpkgs.nixlore.dev>
-References: <111056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.CF: fix sandboxed build
+Date: Thu, 28 Jan 2021 21:59:29 +0000
+Message-ID: <111057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111056/commits/06ef8e394b822ac7347a0ba2b64eedb5b2e21d5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111057
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/autorevision/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Had to abandon the use of sourceRoot primarily because it prevents
+stdenv from chmod'ing the ../configure into a writable file.
 
-diff --git a/pkgs/tools/misc/autorevision/default.nix b/pkgs/tools/misc/autorevision/default.nix
-index 61bd5b5fc652..ab7add1261a9 100644
---- a/pkgs/tools/misc/autorevision/default.nix
-+++ b/pkgs/tools/misc/autorevision/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "autorevision";
--  version = "1.21";
-+  version = "1.22";
- 
-   src = fetchurl {
-     url = "https://github.com/Autorevision/autorevision/releases/download/v%2F${version}/autorevision-${version}.tgz";
--    sha256 = "07ssirjy2mgbqxr792n3rqa408hm7qnhwfjzd73rqfwvjcahy1q8";
-+    sha256 = "sha256-3ktLVC73m2xddq5BhxVKw/FJd6pZ5RVb7fv29dxUoRE=";
-   };
- 
-   buildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111057
+base-commit: 798f7b136cc4f9cd482153fdd2889acd7a6c1a09
