@@ -1,41 +1,37 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ttyd: 1.6.1 -> 1.6.3, generate blob from source
-Date: Thu, 28 Jan 2021 02:34:54 +0000
-Message-ID: <110978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ttyd: 1.6.1 -> 1.6.3
+Date: Thu, 28 Jan 2021 02:34:55 +0000
+Message-ID: <110978.patch.fcbb6602fc41@nixpkgs.nixlore.dev>
+In-Reply-To: <110978@nixpkgs.nixlore.dev>
+References: <110978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110978/commits/fcbb6602fc4140e181c313afaf4d1ecb374adf52
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The first commit in this pull request is a very ordinary version bump (1.6.1 to 1.6.3).
-
-In the second, we fix a long-time issue with our ttyd package: The file `src/html.h` in the ttyd repository is generated from other source files in the `html/` subdirectory. Previously, we just used the pre-built file. With this pull request, we are generating it on our own.
-
-I believe this to be in the Nix spirit, please correct me if I'm wrong. It also has the practical benefit that overriding this package is now easier -- before, any changes to the `html/` subdirectory wouldn't have any effect.
-
-In order to avoid checking in a 300+ KiB `yarn.nix` file into nixpkgs (automatically generated from `yarn.lock`), this pull requests generates it on the fly. Please indicate whether this is weird, if so I'll just check in the generated `yarn.nix` as a static file.
-
-The current maintainer @thoughtpolice shouldn't have to bear the work of maintaining my addition. Hence I'm adding myself as maintainer. :-)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110978
-base-commit: 85e8220aa70ba637853cb31232a4c12c96760839
+ pkgs/servers/ttyd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/ttyd/default.nix b/pkgs/servers/ttyd/default.nix
+index 3ef571bc82a4..5a04deefac9e 100644
+--- a/pkgs/servers/ttyd/default.nix
++++ b/pkgs/servers/ttyd/default.nix
+@@ -7,12 +7,12 @@ with builtins;
+ 
+ stdenv.mkDerivation rec {
+   pname = "ttyd";
+-  version = "1.6.1";
++  version = "1.6.3";
+   src = fetchFromGitHub {
+     owner = "tsl0922";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    sha256 = "1ifgw93g8jaaa6fgfqjnn83n5ccr6l72ynwwwa97hfwjk90r14fg";
++    sha256 = "0yks0dz0prajvq6aksznih6ggxf337c1amhkj5flkn7cv3vrvd8j";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake xxd ];
