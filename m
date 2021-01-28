@@ -1,32 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] azure-cli: 2.17.1 -> 2.18.0, bump python3Packages.azure* packages
-Date: Thu, 28 Jan 2021 04:04:28 +0000
-Message-ID: <110990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.azure-mgmt-botservice: 0.2.0 -> 0.3.0
+Date: Thu, 28 Jan 2021 04:04:29 +0000
+Message-ID: <110990.patch.10941ccbed8a@nixpkgs.nixlore.dev>
+In-Reply-To: <110990@nixpkgs.nixlore.dev>
+References: <110990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110990/commits/10941ccbed8aee4d37a22dcd1e69cb2d901dc41b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-routine bump
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110990
-base-commit: 3eae73d862707b31fc1996ffdad2314cd5771314
+ .../python-modules/azure-mgmt-botservice/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-botservice/default.nix b/pkgs/development/python-modules/azure-mgmt-botservice/default.nix
+index d9375942b4d3..ead8dbd3f015 100644
+--- a/pkgs/development/python-modules/azure-mgmt-botservice/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-botservice/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.2.0";
++  version = "0.3.0";
+   pname = "azure-mgmt-botservice";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "10sxllwvybjlp35h5mjdxhkw2wzpl4b03i08p4jnv8cswrc8h7dj";
++    sha256 = "f8318878a66a0685a01bf27b7d1409c44eb90eb72b0a616c1a2455c72330f2f1";
+     extension = "zip";
+   };
+ 
