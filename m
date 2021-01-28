@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flarum, nixos/flarum: init at 0.1.0-beta.13
-Date: Thu, 28 Jan 2021 03:05:29 +0000
-Message-ID: <96869.c768765486@nixpkgs.nixlore.dev>
-In-Reply-To: <96869@nixpkgs.nixlore.dev>
-References: <96869@nixpkgs.nixlore.dev>
+Subject: Re: GCC in pkgsCross.armhf-embedded does not build
+Date: Thu, 28 Jan 2021 09:05:24 +0000
+Message-ID: <96921.c768908071@nixpkgs.nixlore.dev>
+In-Reply-To: <96921@nixpkgs.nixlore.dev>
+References: <96921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96869#issuecomment-768765486
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96921#issuecomment-768908071
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@astro if you're still interested in working in this and need and help just ping.
+Can the patch be reinserted?
