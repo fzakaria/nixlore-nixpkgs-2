@@ -1,15 +1,33 @@
-From: "ivanbakel" <ivanbakel@users.noreply.github.com>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add notifier configs to grafana provisioning
-Date: Thu, 28 Jan 2021 10:17:07 +0000
-Message-ID: <110942.c768949457@nixpkgs.nixlore.dev>
-In-Reply-To: <110942@nixpkgs.nixlore.dev>
-References: <110942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isabelle: provide perl LWP for remote_vampire
+Date: Thu, 28 Jan 2021 10:19:50 +0000
+Message-ID: <111003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110942#issuecomment-768949457
-X-GitHub-Login: ivanbakel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111003
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I add periods to all the other option descriptions in the file as well?
+###### Motivation for this change
+
+Isabelle's Sledgehammer includes facilities for remotely calling the Vampire theorem prover on the SystemOnTPTP server. This PR sets up a perl dependency to make it work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111003
+base-commit: 750510ee7cf588f317cddb7810ef2f28b8d66fb7
