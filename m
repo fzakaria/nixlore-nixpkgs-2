@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: patch #4470 (ETag)
-Date: Thu, 28 Jan 2021 19:01:53 +0000
-Message-ID: <111005.rc566336720@nixpkgs.nixlore.dev>
-In-Reply-To: <111005.rc566101765@nixpkgs.nixlore.dev>
-References: <111005@nixpkgs.nixlore.dev> <111005.rc566101765@nixpkgs.nixlore.dev>
+Subject: Re: Hydra Maintenance: Complete. Please report issues here.
+Date: Thu, 28 Jan 2021 19:09:16 +0000
+Message-ID: <111017.c769308432@nixpkgs.nixlore.dev>
+In-Reply-To: <111017@nixpkgs.nixlore.dev>
+References: <111017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111005#discussion_r566336720
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111017#issuecomment-769308432
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -226,6 +226,12 @@ in rec {
->          url = "https://github.com/NixOS/nix/commit/d4870462f8f539adeaa6dca476aff6f1f31e1981.patch";
->          sha256 = "mTvLvuxb2QVybRDgntKMq+b6da/s3YgM/ll2rWBeY/Y=";
->        })
-> +      # Fix the ETag bug. PR merged. Remove when updating to >= 20210125
-> +      # https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-768331750
-> +      (fetchpatch {
-> +        url = "https://patch-diff.githubusercontent.com/raw/NixOS/nix/pull/4470.diff";
-
-Not sure, but better safe than sorry.
+Three hours is long enough I suppose :P. If you hit any issues, get in touch on IRC or in the hydra issue tracker.
