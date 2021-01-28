@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-mgmt-network: 17.0.0 -> 17.1.0
-Date: Thu, 28 Jan 2021 02:17:34 +0000
-Message-ID: <110976.patch.fd251f5a8b07@nixpkgs.nixlore.dev>
-In-Reply-To: <110976@nixpkgs.nixlore.dev>
-References: <110976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.2.10 -> 1.4.0
+Date: Thu, 28 Jan 2021 02:20:59 +0000
+Message-ID: <110977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110976/commits/fd251f5a8b073fb765194e3a3d078a1000d2dd01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110977
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-network/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-network/default.nix b/pkgs/development/python-modules/azure-mgmt-network/default.nix
-index 95bcd9dbc406..b15fd3afa097 100644
---- a/pkgs/development/python-modules/azure-mgmt-network/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-network/default.nix
-@@ -10,14 +10,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "17.0.0";
-+  version = "17.1.0";
-   pname = "azure-mgmt-network";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "3694f2675e152afccb1588a6cc7bb4b4795d442a4e5d7082cdf1f4e32a779199";
-+    sha256 = "f47852836a5960447ab534784a9285696969f007744ba030828da2eab92621ab";
-   };
- 
-   propagatedBuildInputs = [
+Note that the systemd service file now has more hardening.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/110977
+base-commit: 8d0f701bf8bad624d5ffab9b634007546e946c03
