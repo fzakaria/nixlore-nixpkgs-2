@@ -1,27 +1,15 @@
-From: "spease" <spease@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cxxopts: init at 2.2.1
-Date: Thu, 28 Jan 2021 09:10:23 +0000
-Message-ID: <110441.rc565928593@nixpkgs.nixlore.dev>
-In-Reply-To: <110441.rc563782083@nixpkgs.nixlore.dev>
-References: <110441@nixpkgs.nixlore.dev> <110441.rc563782083@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.corn:_8.8.1_=E2=86=92_8.12.0?=
+Date: Thu, 28 Jan 2021 09:28:52 +0000
+Message-ID: <110366.merged.1611826132@nixpkgs.nixlore.dev>
+In-Reply-To: <110366@nixpkgs.nixlore.dev>
+References: <110366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110441#discussion_r565928593
-X-GitHub-Login: spease
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110366
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jarro2783";
-> +    repo = name;
-> +    rev = "v${version}";
-> +    sha256 = "0d3y747lsh1wkalc39nxd088rbypxigm991lk3j91zpn56whrpha";
-> +  };
-> +
-> +  buildInputs = lib.optional enableUnicodeHelp [ icu.dev ];
-
-Is there any documentation on this choosing process?
+Merged into master as c174292ec789bb246d2c6e01ade79c7968261c77.
