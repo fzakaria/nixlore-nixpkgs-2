@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhallPackages.Prelude: v20.0.0 -> v20.1.0
-Date: Thu, 28 Jan 2021 14:36:01 +0000
-Message-ID: <111015.rc566141746@nixpkgs.nixlore.dev>
-In-Reply-To: <111015.patch.59cc72abc32a@nixpkgs.nixlore.dev>
-References: <111015@nixpkgs.nixlore.dev> <111015.patch.59cc72abc32a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/63] [20.09] Backport changes to terraform and terraform-providers
+Date: Thu, 28 Jan 2021 15:03:22 +0000
+Message-ID: <110964.c769145561@nixpkgs.nixlore.dev>
+In-Reply-To: <110964@nixpkgs.nixlore.dev>
+References: <110964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111015#discussion_r566141746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964#issuecomment-769145561
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/dhall-modules/Prelude.nix b/pkgs/development/dhall-modules/Prelude.nix
-> @@ -1,11 +1,11 @@
-> -{ buildDhallGitHubPackage }:
-> +{ lib, buildDhallGitHubPackage }:
-
-I think lib is unused.
+@GrahamcOfBorg build terraform terraform_0_12 terraform_0_13 terraform_0_14
