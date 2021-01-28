@@ -1,38 +1,38 @@
 From: "CrystalGamma" <user@talos-nixos.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mtxclient: 0.4.0 -> 0.4.1
-Date: Thu, 28 Jan 2021 21:36:46 +0000
-Message-ID: <111052.patch.10c5cd67b217@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nheko: 0.8.0 -> 0.8.1
+Date: Thu, 28 Jan 2021 21:36:47 +0000
+Message-ID: <111052.patch.3fe45da22a35@nixpkgs.nixlore.dev>
 In-Reply-To: <111052@nixpkgs.nixlore.dev>
 References: <111052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111052/commits/10c5cd67b2173d3e2b05e69b4a98ec914e5f9fe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111052/commits/3fe45da22a351c71934d1a3bd1af142a5fbb120a
 X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mtxclient/default.nix | 4 ++--
+ .../networking/instant-messengers/nheko/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-index d1834de55588..761026440f78 100644
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ b/pkgs/development/libraries/mtxclient/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index 9febaeee93f4..57db6a0750e9 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -27,13 +27,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "mtxclient";
--  version = "0.4.0";
-+  version = "0.4.1";
+ mkDerivation rec {
+   pname = "nheko";
+-  version = "0.8.0";
++  version = "0.8.1";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
-     repo = "mtxclient";
+     repo = "nheko";
      rev = "v${version}";
--    sha256 = "1x820rcfz5r203dc8a0rzavcjjx10fsv1dicqg65m6kxx1w95j5r";
-+    sha256 = "1044zil3izhb3whhfjah7w0kg5mr3hys32cjffky681d3mb3wi5n";
+-    sha256 = "00d6wx3lcgbks74jkdyifqxf8nlravqh88fyljd0sy7kzbah9msf";
++    sha256 = "1v7k3ifzi05fdr06hmws1wkfl1bmhrnam3dbwahp086vkj0r8524";
    };
  
-   cmakeFlags = [
+   nativeBuildInputs = [
