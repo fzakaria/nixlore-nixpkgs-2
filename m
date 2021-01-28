@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] New commander x16 emulator
-Date: Thu, 28 Jan 2021 17:27:54 +0000
-Message-ID: <111000.c769247800@nixpkgs.nixlore.dev>
-In-Reply-To: <111000@nixpkgs.nixlore.dev>
-References: <111000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Thu, 28 Jan 2021 17:28:08 +0000
+Message-ID: <110822.rc566275043@nixpkgs.nixlore.dev>
+In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
+References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111000#issuecomment-769247800
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r566275043
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +        LockPersonality = "true";
+> +        RestrictRealtime = "true";
+> +        RestrictSUIDSGID= "true";
+> +        RemoveIPC = "true";
+> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
+> +        SystemCallArchitectures = "native";
+> +        MemoryDenyWriteExecute = "true";
+> +	      DynamicUser = true;
 
-Result of `nixpkgs-review pr 111000` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build and are new build failures:
-
-- cc65: log https://termbin.com/uzdx <https://termbin.com/uzdx>
-- x16-rom: log was empty
-
-1 package built:
-
-- x16-emulator
+As a general rule of thumb, runtime state and secrets are handled separately from Nix itself. If some parts of the configuration relies on them, they would be stored in a known location (e.g., `/var/lib`, `/run/keys`) and be referred to  by path.
