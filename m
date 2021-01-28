@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scenebuilder: init at 15.0.1 + scenic-view: init at 11.0.2
-Date: Thu, 28 Jan 2021 00:28:25 +0000
-Message-ID: <110398.r577889678@nixpkgs.nixlore.dev>
-In-Reply-To: <110398@nixpkgs.nixlore.dev>
-References: <110398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcrwallet: 1.5.1 -> 1.6.0
+Date: Thu, 28 Jan 2021 02:14:00 +0000
+Message-ID: <110462.merged.1611800040@nixpkgs.nixlore.dev>
+In-Reply-To: <110462@nixpkgs.nixlore.dev>
+References: <110462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398#pullrequestreview-577889678
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110462
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`jdk` should be enough. In addition, `jre` isn't used in both expressions.
-
-(Sorry for not pointing them out in a single comment. It was until you mentioned jdk that I saw the duplication.)
+Merged into master as 8d0f701bf8bad624d5ffab9b634007546e946c03.
