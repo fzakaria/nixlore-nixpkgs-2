@@ -1,56 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enlightenment.terminology: 1.8.1 -> 1.9.0
-Date: Thu, 28 Jan 2021 19:19:44 +0000
-Message-ID: <111036.patch.e4e0981c30aa@nixpkgs.nixlore.dev>
-In-Reply-To: <111036@nixpkgs.nixlore.dev>
-References: <111036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.xapp: 2.0.1 -> 2.0.2
+Date: Thu, 28 Jan 2021 19:31:50 +0000
+Message-ID: <111037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111036/commits/e4e0981c30aa86a2e671956c92aa80b7284db8c3
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111037
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/terminology/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
-index e66415c3e129..36c449ee9de7 100644
---- a/pkgs/desktops/enlightenment/terminology/default.nix
-+++ b/pkgs/desktops/enlightenment/terminology/default.nix
-@@ -1,18 +1,19 @@
--{ lib, stdenv, fetchurl, meson, ninja, pkg-config, efl, pcre, mesa }:
-+{ lib, stdenv, fetchurl, meson, ninja, pkg-config, python3, efl, pcre, mesa }:
- 
- stdenv.mkDerivation rec {
-   pname = "terminology";
--  version = "1.8.1";
-+  version = "1.9.0";
- 
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1fxqjf7g30ix4qxi6366rrax27s3maxq43z2vakwnhz4mp49m9h4";
-+    sha256 = "0v74858yvrrfy0l2pq7yn6izvqhpkb9gw2jpd3a3khjwv8kw6frz";
-   };
- 
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
-+    python3
-   ];
- 
-   buildInputs = [
-@@ -25,6 +26,10 @@ stdenv.mkDerivation rec {
-     "-D edje-cc=${efl}/bin/edje_cc"
-   ];
- 
-+  postPatch = ''
-+    patchShebangs data/colorschemes/*.py
-+  '';
-+
-   meta = {
-     description = "Powerful terminal emulator based on EFL";
-     homepage = "https://www.enlightenment.org/about-terminology";
+As discussed in #110890
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111037
+base-commit: 1d41739764af5e7d280fb8efc1f5eac4e01ef2a2
