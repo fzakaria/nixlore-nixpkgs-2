@@ -1,37 +1,28 @@
-From: "Matthias Treydte" <mt@waldheinz.de>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: fix MemoryDenyWriteExecute not being disabled when needed
-Date: Thu, 28 Jan 2021 12:14:40 +0000
-Message-ID: <111011.patch.7d2829c0a004@nixpkgs.nixlore.dev>
-In-Reply-To: <111011@nixpkgs.nixlore.dev>
-References: <111011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Thu, 28 Jan 2021 12:15:02 +0000
+Message-ID: <110822.rc566047405@nixpkgs.nixlore.dev>
+In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
+References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111011/commits/7d2829c0a004e9ee27115be0bc41c2e7787675cb
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r566047405
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The expression should check if the actually used nginx package
-needes write+execute rights, not the default pkgs.nginx (which
-has no modules unless overridden in an overlay).
+> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +        LockPersonality = "true";
+> +        RestrictRealtime = "true";
+> +        RestrictSUIDSGID= "true";
+> +        RemoveIPC = "true";
+> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
+> +        SystemCallArchitectures = "native";
+> +        MemoryDenyWriteExecute = "true";
+> +	      DynamicUser = true;
 
-Having MemoryDenyWriteExecute always true causes e.g. the Lua
-module to fail (because JIT compilation).
----
- nixos/modules/services/web-servers/nginx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index d6f463be9e81..e6797fecc1a3 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -801,7 +801,7 @@ in
-         ProtectControlGroups = true;
-         RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-         LockPersonality = true;
--        MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) pkgs.nginx.modules);
-+        MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) cfg.package.modules);
-         RestrictRealtime = true;
-         RestrictSUIDSGID = true;
-         PrivateMounts = true;
+The problem with doing it declaratively is that you can't add any provisioners imperatively so if this is a common usage we really shouldn't do that. @tashian I would like to know what you think about this? Are there common uses where you need to add/remove provisioners pretty quickly. In NixOS it's possible to edit the configuration and redeploy quickly too but it's not imperative and more a manual approach. So you *usually* don't write a script to do this. Although general usage patterns on NixOS are likely quite different to other distributions so it may be fine here even if it wouldn't be for other distributions.
+Is there any provisioner that can't really be created declaratively because of some network interactions etc.? (Azure did something strange as the step-ca service failed to started when I added it with wrong configuration)
