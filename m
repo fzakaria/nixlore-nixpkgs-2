@@ -1,16 +1,17 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add services.rsyncd.socketActivated option
-Date: Thu, 28 Jan 2021 03:00:24 +0000
-Message-ID: <110841.c768763773@nixpkgs.nixlore.dev>
-In-Reply-To: <110841@nixpkgs.nixlore.dev>
-References: <110841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] installer: split sd cards -> base for bespoke sd images
+Date: Thu, 28 Jan 2021 03:06:27 +0000
+Message-ID: <110827.c768765763@nixpkgs.nixlore.dev>
+In-Reply-To: <110827@nixpkgs.nixlore.dev>
+References: <110827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110841#issuecomment-768763773
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110827#issuecomment-768765763
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, I've wanted this feature before. Not sure why you thought of me as a reviewer, I don't feel competent here sorry >< Not familiar with systemd shenanigans. Looks good as far as I can see though.
-You'll have to find someone else to review it, I don't have merge rights. Thanks for taking the time to do this :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/sd-images-are-they-really-installation-devices/11190/9
