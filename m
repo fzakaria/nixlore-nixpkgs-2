@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.19.0 -> 2.20.0
-Date: Thu, 28 Jan 2021 03:43:11 +0000
-Message-ID: <110513.merged.1611805391@nixpkgs.nixlore.dev>
-In-Reply-To: <110513@nixpkgs.nixlore.dev>
-References: <110513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkchecker: unstable-2020-08-15 -> 10.0.0
+Date: Thu, 28 Jan 2021 04:06:18 +0000
+Message-ID: <110447.rc565806598@nixpkgs.nixlore.dev>
+In-Reply-To: <110447.rc562524865@nixpkgs.nixlore.dev>
+References: <110447@nixpkgs.nixlore.dev> <110447.rc562524865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110513
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110447#discussion_r565806598
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4a9d2a8f280a08f8b2cc044a17d12e9de1b448b.
+> diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
+> @@ -4,13 +4,13 @@ with python3Packages;
+> [...]
+> +  version = "10.0.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = pname;
+>      repo = pname;
+> -    rev = "0086c28b3a419faa60562f2713346996062c03c2";
+> -    sha256 = "0am5id8vqlqn1gb9jri0vjgiq5ffgrjq8yzdk1zc98gn2n0397wl";
+> +    rev = "v" + version;
+
+I'm not really convinced. The revision is inherently specific to *this* derivation.
