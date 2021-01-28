@@ -1,15 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/postfix: make postfix.enableSmtp work again
-Date: Wed, 27 Jan 2021 09:27:12 +0000
-Message-ID: <104793.c768154402@nixpkgs.nixlore.dev>
-In-Reply-To: <104793@nixpkgs.nixlore.dev>
-References: <104793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Native support for Apple Silicon
+Date: Thu, 28 Jan 2021 09:20:41 +0000
+Message-ID: <105026.c768916938@nixpkgs.nixlore.dev>
+In-Reply-To: <105026@nixpkgs.nixlore.dev>
+References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104793#issuecomment-768154402
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-768916938
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much!
+Note that Hydra isn't even able to [evaluate the jobset](https://hydra.nixos.org/jobset/nixpkgs/aarch64-darwin) since the last rebase.  Unfortunately the error log doesn't reveal the real reason (on a quick look at least).  It's been tried multiple times, so it shouldn't be a transient glitch.
