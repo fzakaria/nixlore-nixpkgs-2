@@ -1,36 +1,40 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/72] linux/hardened/patches/5.10: 5.10.7.a -> 5.10.8.a
-Date: Thu, 28 Jan 2021 15:27:18 +0000
-Message-ID: <111020.patch.90b9a67aea46@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/72] linux: 5.10.5 -> 5.10.6
+Date: Thu, 28 Jan 2021 15:27:19 +0000
+Message-ID: <111020.patch.5e76d2d67a46@nixpkgs.nixlore.dev>
 In-Reply-To: <111020@nixpkgs.nixlore.dev>
 References: <111020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/90b9a67aea4667d847a6f278079c25fa800f4d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/5e76d2d67a463565dafa17c815e017bc6c42e94a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c08ed1556e86a7f114625696d711de7088e8e025)
+(cherry picked from commit 25aed143ea200ce6a0706374f1b5892f6c624623)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index dbcf338d6c63..f0f3695ef194 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -13,9 +13,9 @@
-     },
-     "5.10": {
-         "extra": ".a",
--        "name": "linux-hardened-5.10.7.a.patch",
--        "sha256": "1b5djibfdqs0zhidh87hz9fhnvxyjxnz7lys0ks3a9a7ha5mina4",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.7.a/linux-hardened-5.10.7.a.patch"
-+        "name": "linux-hardened-5.10.8.a.patch",
-+        "sha256": "1nqn50c6g7j7ljdq7y50y6kgmilc5mb266lg6z6kz0cqpn2qaxxx",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.8.a/linux-hardened-5.10.8.a.patch"
-     },
-     "5.4": {
-         "extra": ".a",
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index 28f031431839..2e82728107cb 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.10.5";
++  version = "5.10.6";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1x1fc4cywqnjm514q376d5540zsxmqv95n0lykaphz8qdbhsk49r";
++    sha256 = "02v91afra3pcwfws74wxdsm8pfc57vws659b7j6jmsxm3hnd0rvp";
+   };
+ } // (args.argsOverride or {}))
