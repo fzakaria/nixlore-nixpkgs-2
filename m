@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages: init xenstore, xenstore_transport, vchan, tls-mirage, conduit-mirage and cohttp-mirage
-Date: Thu, 28 Jan 2021 21:58:24 +0000
-Message-ID: <109621.rc566435180@nixpkgs.nixlore.dev>
-In-Reply-To: <109621.rc566392389@nixpkgs.nixlore.dev>
-References: <109621@nixpkgs.nixlore.dev> <109621.rc566392389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass: 2.46 -> 2.47
+Date: Thu, 28 Jan 2021 22:33:30 +0000
+Message-ID: <110021.r578798429@nixpkgs.nixlore.dev>
+In-Reply-To: <110021@nixpkgs.nixlore.dev>
+References: <110021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109621#discussion_r566435180
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110021#pullrequestreview-578798429
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/xenstore_transport/default.nix b/pkgs/development/ocaml-modules/xenstore_transport/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "xapi-project";
-> +    repo = "ocaml-xenstore-clients";
-> +    rev = "v${version}";
-> +    sha256 = "1kxxd9i4qiq98r7sgvl59iq2ni7y6drnv48qj580q5cyiyyc85q3";
-> +  };
-> +
-> +  propagatedBuildInputs = [ xenstore lwt ];
+Approved.
 
-On `master` everything builds fine for me with 4.11 as well, can you reproduce it there?
+Source change LGTM. Won't test the binary, no longer using this package for some time, no longer interested in maintaining (<https://github.com/NixOS/nixpkgs/pull/111063>)
+
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
