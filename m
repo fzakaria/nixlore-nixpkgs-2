@@ -1,36 +1,87 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firejail: 0.9.64 -> 0.9.64.2
-Date: Thu, 28 Jan 2021 19:45:47 +0000
-Message-ID: <111039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firejail: 0.9.64 -> 0.9.64.2
+Date: Thu, 28 Jan 2021 19:45:48 +0000
+Message-ID: <111039.patch.2451c4d1d6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <111039@nixpkgs.nixlore.dev>
+References: <111039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111039/commits/2451c4d1d6b71f321d84e188a039f9d53ce68327
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [0.9.64.2](https://github.com/netblue30/firejail/releases/tag/0.9.64.2).
-- nixfmt/nixpkgs-fmt
-- use fetchFromGitHub
-
-@7c6f434c are you okay with moving this to fetchFromGitHub?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111039
-base-commit: 1d41739764af5e7d280fb8efc1f5eac4e01ef2a2
+ pkgs/os-specific/linux/firejail/default.nix   | 39 +++++++------------
+ .../linux/firejail/default.upstream           |  3 --
+ 2 files changed, 15 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/firejail/default.upstream
+
+diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+index 6c0b5117e9d8..979f55cc3516 100644
+--- a/pkgs/os-specific/linux/firejail/default.nix
++++ b/pkgs/os-specific/linux/firejail/default.nix
+@@ -1,25 +1,18 @@
+-{lib, stdenv, fetchurl, fetchpatch, which, xdg-dbus-proxy, nixosTests}:
+-let
+-  s = # Generated upstream information
+-  rec {
+-    baseName="firejail";
+-    version="0.9.64";
+-    name="${baseName}-${version}";
+-    url="mirror://sourceforge/firejail/firejail/firejail-${version}.tar.xz";
+-    sha256="1zgjwy2k57nx0r63fzr15gijah098ig0bll66jd615vc9q3snfz5";
+-  };
+-  buildInputs = [
+-    which
+-  ];
+-in
+-stdenv.mkDerivation {
+-  inherit (s) name version;
+-  inherit buildInputs;
+-  src = fetchurl {
+-    inherit (s) url sha256;
+-    name = "${s.name}.tar.bz2";
++{ lib, stdenv, fetchFromGitHub, fetchpatch, which, xdg-dbus-proxy, nixosTests }:
++
++stdenv.mkDerivation rec {
++  pname = "firejail";
++  version = "0.9.64.2";
++
++  src = fetchFromGitHub {
++    owner = "netblue30";
++    repo = "firejail";
++    rev = version;
++    sha256 = "1adizsb7pxr101bvvd359hxympnv36rnikp78npdr5dcvwddv3dv";
+   };
+ 
++  buildInputs = [ which ];
++
+   patches = [
+     # Adds the /nix directory when using an overlay.
+     # Required to run any programs under this mode.
+@@ -79,12 +72,10 @@ stdenv.mkDerivation {
+   passthru.tests = nixosTests.firejail;
+ 
+   meta = {
+-    inherit (s) version;
+     description = "Namespace-based sandboxing tool for Linux";
+-    license = lib.licenses.gpl2Plus ;
+-    maintainers = [lib.maintainers.raskin];
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.raskin ];
+     platforms = lib.platforms.linux;
+     homepage = "https://firejail.wordpress.com/";
+-    downloadPage = "https://sourceforge.net/projects/firejail/files/firejail/";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/firejail/default.upstream b/pkgs/os-specific/linux/firejail/default.upstream
+deleted file mode 100644
+index 0e6576c44a80..000000000000
+--- a/pkgs/os-specific/linux/firejail/default.upstream
++++ /dev/null
+@@ -1,3 +0,0 @@
+-url https://sourceforge.net/projects/firejail/files/firejail/
+-version_link '[-][0-9.]+[.]tar[.][a-z0-9]+/download$'
+-SF_redirect
