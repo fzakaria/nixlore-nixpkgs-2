@@ -1,13 +1,13 @@
-From: "The-Compiler" <The-Compiler@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qutebrowser: 1.14.1 -> 2.0.1
-Date: Thu, 28 Jan 2021 21:02:28 +0000
-Message-ID: <108272.rc566404538@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jan 2021 21:09:48 +0000
+Message-ID: <108272.rc566408397@nixpkgs.nixlore.dev>
 In-Reply-To: <108272.rc566401123@nixpkgs.nixlore.dev>
 References: <108272@nixpkgs.nixlore.dev> <108272.rc566401123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108272#discussion_r566404538
-X-GitHub-Login: The-Compiler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108272#discussion_r566408397
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >      pyyaml backendPackage jinja2 pygments
 >      pypeg2 cssutils pyopengl attrs setuptools
 
-PyOpenGL isn't needed either - that dependency got [removed in v1.0.0](https://github.com/qutebrowser/qutebrowser/blob/master/doc/changelog.asciidoc#v100-2017-10-12) back in 2017 :wink:
+Thanks for the hints!
