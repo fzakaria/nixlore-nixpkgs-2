@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procs: 0.10.10 -> 0.11.1
-Date: Thu, 28 Jan 2021 13:11:19 +0000
-Message-ID: <111013.c769042508@nixpkgs.nixlore.dev>
-In-Reply-To: <111013@nixpkgs.nixlore.dev>
-References: <111013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
+Date: Thu, 28 Jan 2021 13:24:27 +0000
+Message-ID: <110787.r578326935@nixpkgs.nixlore.dev>
+In-Reply-To: <110787@nixpkgs.nixlore.dev>
+References: <110787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111013#issuecomment-769042508
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787#pullrequestreview-578326935
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+This came out very nicely!
 
-- procs
+Reviewed-by: blitz <blitz@users.noreply.github.com>
