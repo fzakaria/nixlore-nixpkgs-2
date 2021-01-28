@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Thu, 28 Jan 2021 11:42:28 +0000
-Message-ID: <110822.rc566028340@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.canmatrix: 0.9.1 -> 0.9.3
+Date: Thu, 28 Jan 2021 11:44:54 +0000
+Message-ID: <111007.r578248943@nixpkgs.nixlore.dev>
+In-Reply-To: <111007@nixpkgs.nixlore.dev>
+References: <111007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r566028340
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111007#pullrequestreview-578248943
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        LockPersonality = "true";
-> +        RestrictRealtime = "true";
-> +        RestrictSUIDSGID= "true";
-> +        RemoveIPC = "true";
-> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
-> +        SystemCallArchitectures = "native";
-> +        MemoryDenyWriteExecute = "true";
-> +	      DynamicUser = true;
+Approved.
 
-Unfortunately I'm not familiar with this program so have limited insight. Sorry 😔
+LGTM, Thank you! Consider adding yourself to maintainers :-)
+
+Reviewed-by: sorki <sorki@users.noreply.github.com>
