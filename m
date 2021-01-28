@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cupy: 8.3.0 -> 8.4.0
-Date: Thu, 28 Jan 2021 19:38:20 +0000
-Message-ID: <111038.patch.d0d4a36c170b@nixpkgs.nixlore.dev>
-In-Reply-To: <111038@nixpkgs.nixlore.dev>
-References: <111038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firejail: 0.9.64 -> 0.9.64.2
+Date: Thu, 28 Jan 2021 19:45:47 +0000
+Message-ID: <111039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111038/commits/d0d4a36c170b92c9d8ac4704b3a740c1ebf13d61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111039
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade to [0.9.64.2](https://github.com/netblue30/firejail/releases/tag/0.9.64.2).
+- nixfmt/nixpkgs-fmt
+- use fetchFromGitHub
 
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index 23e6ef45b503..5c4978a388f2 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "cupy";
--  version = "8.3.0";
-+  version = "8.4.0";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "db699fddfde7806445908cf6454c6f4985e7a9563b40405ddf97845d808c5f12";
-+    sha256 = "58d19af6b2e83388d4f0f6ca4226bae4b947920d2ca4951c2eddc8bc78abf66b";
-   };
- 
-   checkInputs = [
+@7c6f434c are you okay with moving this to fetchFromGitHub?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111039
+base-commit: 1d41739764af5e7d280fb8efc1f5eac4e01ef2a2
