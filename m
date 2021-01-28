@@ -1,29 +1,35 @@
-From: "Ingo Blechschmidt" <iblech@web.de>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ttyd: compile frontend instead of using prebuilt binary
-Date: Thu, 28 Jan 2021 02:34:56 +0000
-Message-ID: <110978.patch.9a71251fd2cf@nixpkgs.nixlore.dev>
-In-Reply-To: <110978@nixpkgs.nixlore.dev>
-References: <110978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.2.10 -> 1.4.0
+Date: Thu, 28 Jan 2021 02:43:54 +0000
+Message-ID: <110979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110978/commits/9a71251fd2cfc935d6007be54199927fed2621cf
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110979
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: David Anderson <dave@natulte.net>
+
+###### Motivation for this change
+
+New upstream stable release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/ttyd/default.nix |   42 +-
- pkgs/servers/ttyd/update.sh   |   10 +
- pkgs/servers/ttyd/yarn.nix    | 9621 +++++++++++++++++++++++++++++++++
- 3 files changed, 9667 insertions(+), 6 deletions(-)
- create mode 100755 pkgs/servers/ttyd/update.sh
- create mode 100644 pkgs/servers/ttyd/yarn.nix
-
-[nixlore: this patch is 368002 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/ttyd/default.nix b/pkgs/servers/ttyd/default.nix
-diff --git a/pkgs/servers/ttyd/update.sh b/pkgs/servers/ttyd/update.sh
-diff --git a/pkgs/servers/ttyd/yarn.nix b/pkgs/servers/ttyd/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9a71251fd2cfc935d6007be54199927fed2621cf.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/110979
+base-commit: 8d0f701bf8bad624d5ffab9b634007546e946c03
