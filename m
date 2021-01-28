@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd units don't have an [Install] section
-Date: Wed, 27 Jan 2021 14:27:28 +0000
-Message-ID: <108643.c768321656@nixpkgs.nixlore.dev>
-In-Reply-To: <108643@nixpkgs.nixlore.dev>
-References: <108643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Thu, 28 Jan 2021 02:28:30 +0000
+Message-ID: <108739.c768752143@nixpkgs.nixlore.dev>
+In-Reply-To: <108739@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108643#issuecomment-768321656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-768752143
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+**Reminder: Please review!**
 
-https://discourse.nixos.org/t/syncthing-systemd-user-service/11199/6
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
