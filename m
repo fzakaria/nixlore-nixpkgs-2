@@ -1,27 +1,21 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Thu, 28 Jan 2021 17:28:08 +0000
-Message-ID: <110822.rc566275043@nixpkgs.nixlore.dev>
-In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
-References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 33.0 -> 33.1
+Date: Thu, 28 Jan 2021 17:29:35 +0000
+Message-ID: <111001.c769248910@nixpkgs.nixlore.dev>
+In-Reply-To: <111001@nixpkgs.nixlore.dev>
+References: <111001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r566275043
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111001#issuecomment-769248910
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        LockPersonality = "true";
-> +        RestrictRealtime = "true";
-> +        RestrictSUIDSGID= "true";
-> +        RemoveIPC = "true";
-> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
-> +        SystemCallArchitectures = "native";
-> +        MemoryDenyWriteExecute = "true";
-> +	      DynamicUser = true;
+Result of `nixpkgs-review pr 111001` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-As a general rule of thumb, runtime state and secrets are handled separately from Nix itself. If some parts of the configuration relies on them, they would be stored in a known location (e.g., `/var/lib`, `/run/keys`) and be referred to  by path.
+  3 packages marked as broken and skipped:
+
+- python37Packages.pyslurm
+- python38Packages.pyslurm
+- python39Packages.pyslurm
