@@ -1,32 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcap: 2.46 -> 2.47
-Date: Thu, 28 Jan 2021 14:12:03 +0000
-Message-ID: <111014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcap: 2.46 -> 2.47
+Date: Thu, 28 Jan 2021 14:12:04 +0000
+Message-ID: <111014.patch.61ff596911a9@nixpkgs.nixlore.dev>
+In-Reply-To: <111014@nixpkgs.nixlore.dev>
+References: <111014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111014/commits/61ff596911a9bdb56dc85b8f214efb38755bea67
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `libcap` to version `2.47`
-
-cc @Mic92
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111014
-base-commit: c68f3824d1cd9935170d735ed4c7f3290ed0810e
+ pkgs/os-specific/linux/libcap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index 246f02805f09..24e901187566 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -7,11 +7,11 @@ assert usePam -> pam != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcap";
+-  version = "2.46";
++  version = "2.47";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${pname}-${version}.tar.xz";
+-    sha256 = "1d6q447wf0iagiyzhfdqcj4cv0dmzc49i0czwikrcv7s2cad3lsf";
++    sha256 = "0jx0vjlfg1nzdjdrkrnbdkrqjx4l80vi9isf2qav7s4zbzs5s5mg";
+   };
+ 
+   patches = lib.optional isStatic ./no-shared-lib.patch;
