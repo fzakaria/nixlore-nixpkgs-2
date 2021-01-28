@@ -1,26 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/consul: add types
-Date: Thu, 28 Jan 2021 22:24:52 +0000
-Message-ID: <110880.rc566448866@nixpkgs.nixlore.dev>
-In-Reply-To: <110880.patch.b0d9ce74cd4f@nixpkgs.nixlore.dev>
-References: <110880@nixpkgs.nixlore.dev> <110880.patch.b0d9ce74cd4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.11.1 -> 3.11.2
+Date: Thu, 28 Jan 2021 22:26:06 +0000
+Message-ID: <111051.c769440157@nixpkgs.nixlore.dev>
+In-Reply-To: <111051@nixpkgs.nixlore.dev>
+References: <111051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110880#discussion_r566448866
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111051#issuecomment-769440157
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
-> @@ -99,6 +99,7 @@ in
->  
->        extraConfig = mkOption {
->          default = { };
-> +        type = types.attrsOf types.str;
+Result of `nixpkgs-review pr 111051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I tried running the consul NixOS test locally and it failed cuz not everything is a `types.str`.
+  1 package built:
 
-```suggestion
-        type = types.attrsOf types.anything;
-```
+- amass
