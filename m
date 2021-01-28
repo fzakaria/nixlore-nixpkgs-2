@@ -1,21 +1,19 @@
-From: "ishiy1993" <ishiy1993@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chainer: 6.5.0 -> 7.7.0
-Date: Thu, 28 Jan 2021 15:52:38 +0000
-Message-ID: <111021.c769180859@nixpkgs.nixlore.dev>
-In-Reply-To: <111021@nixpkgs.nixlore.dev>
-References: <111021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procs: 0.10.10 -> 0.11.1
+Date: Thu, 28 Jan 2021 15:59:15 +0000
+Message-ID: <111013.r578483651@nixpkgs.nixlore.dev>
+In-Reply-To: <111013@nixpkgs.nixlore.dev>
+References: <111013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111021#issuecomment-769180859
-X-GitHub-Login: ishiy1993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111013#pullrequestreview-578483651
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2 packages marked as broken and skipped:
-python37Packages.optuna python38Packages.optuna
+Approved.
 
-3 packages built:
-python37Packages.chainer python38Packages.chainer python39Packages.chainer
-```
+LGTM, works as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
