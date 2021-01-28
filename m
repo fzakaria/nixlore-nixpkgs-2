@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Thu, 28 Jan 2021 02:28:30 +0000
-Message-ID: <108739.c768752143@nixpkgs.nixlore.dev>
-In-Reply-To: <108739@nixpkgs.nixlore.dev>
-References: <108739@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 1.22.0 -> 1.22.4, drop non-stable versions
+Date: Thu, 28 Jan 2021 08:27:44 +0000
+Message-ID: <108606.closed.1611822464@nixpkgs.nixlore.dev>
+In-Reply-To: <108606@nixpkgs.nixlore.dev>
+References: <108606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-768752143
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Closed.
