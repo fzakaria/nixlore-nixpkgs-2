@@ -1,15 +1,19 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: firejail-0.9.62: 2 advisories [9.8]
-Date: Thu, 28 Jan 2021 01:37:49 +0000
-Message-ID: <99758.closed.1611797869@nixpkgs.nixlore.dev>
-In-Reply-To: <99758@nixpkgs.nixlore.dev>
-References: <99758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: correct location of cache directory
+Date: Thu, 28 Jan 2021 05:15:50 +0000
+Message-ID: <99579.r577993456@nixpkgs.nixlore.dev>
+In-Reply-To: <99579@nixpkgs.nixlore.dev>
+References: <99579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99758
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99579#pullrequestreview-577993456
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Nightly backups seem to be working just fine; approving.
+
+Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
