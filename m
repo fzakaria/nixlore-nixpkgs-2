@@ -1,38 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/72] zfs: 0.8.6 -> 2.0.1
-Date: Thu, 28 Jan 2021 15:27:53 +0000
-Message-ID: <111020.patch.326d8f4f5ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/72] linux: Remove 5.9
+Date: Thu, 28 Jan 2021 15:27:54 +0000
+Message-ID: <111020.patch.107c895fdb4a@nixpkgs.nixlore.dev>
 In-Reply-To: <111020@nixpkgs.nixlore.dev>
 References: <111020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/326d8f4f5ad5bb159c76bc60a0e4cce03aa642ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/107c895fdb4a5d3494d93d1924e9927c830aebe3
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/zfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 924982eceec1..4b0c71b8660a 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -191,12 +191,12 @@ in {
-   # to be adapted
-   zfsStable = common {
-     # comment/uncomment if breaking kernel versions are known
--    incompatibleKernelVersion = "5.10";
-+    incompatibleKernelVersion = "5.11";
- 
-     # this package should point to the latest release.
--    version = "0.8.6";
-+    version = "2.0.1";
- 
--    sha256 = "1mp27midxfhzzbsd84dcc10wrs3fx6hfmkayyw58s3q2mxbrghn2";
-+    sha256 = "0wmw823ildwm9rcfyk22pvzg100yhps3y9hfjlrpspfd1hhkbp0d";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f9b3a327ea0..cde264fb84f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17692,13 +17692,6 @@ in
+     ];
    };
  
-   zfsUnstable = common {
+-  linux_5_9 = callPackage ../os-specific/linux/kernel/linux-5.9.nix {
+-    kernelPatches = [
+-      kernelPatches.bridge_stp_helper
+-      kernelPatches.request_key_helper
+-    ];
+-  };
+-
+   linux_5_10 = callPackage ../os-specific/linux/kernel/linux-5.10.nix {
+     kernelPatches = [
+       kernelPatches.bridge_stp_helper
