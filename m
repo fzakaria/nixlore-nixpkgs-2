@@ -1,39 +1,37 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/72] linux: 5.10.9 -> 5.10.10
-Date: Thu, 28 Jan 2021 15:27:37 +0000
-Message-ID: <111020.patch.06a09c129f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/72] linux/hardened/patches/5.10: 5.10.9.a -> 5.10.10-hardened1
+Date: Thu, 28 Jan 2021 15:27:38 +0000
+Message-ID: <111020.patch.8593ce317d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <111020@nixpkgs.nixlore.dev>
 References: <111020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/06a09c129f79065b23549eb594619890b0c0e725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/8593ce317d5b29e8c8e212f7c8b50393a8e91e8c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
-index 51ed588a0f0b..c25fce3fd26e 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.10.9";
-+  version = "5.10.10";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0la7dklpy6xd79fkzavpmlfyrc60kmmwz491msd95dmvv06kwwvz";
-+    sha256 = "06fvgkrn9127xw9kly6l4ws3yv80q8xfqdzaam92lljim5pqdvb0";
-   };
- } // (args.argsOverride or {}))
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index ce7ff55f1807..e3fc0b4b27b3 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -12,10 +12,10 @@
+         "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.165.a/linux-hardened-4.19.165.a.patch"
+     },
+     "5.10": {
+-        "extra": ".a",
+-        "name": "linux-hardened-5.10.9.a.patch",
+-        "sha256": "0mkwyknafdbc2hqv4j7jjc6wsrrx6a76d69hxh7x90gi0s3f5rfw",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.9.a/linux-hardened-5.10.9.a.patch"
++        "extra": "-hardened1",
++        "name": "linux-hardened-5.10.10-hardened1.patch",
++        "sha256": "0hm8ng073lzqcj5khgpxvr775z0jns9y00qj8b0n63yq0klm2pqh",
++        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.10-hardened1/linux-hardened-5.10.10-hardened1.patch"
+     },
+     "5.4": {
+         "extra": ".a",
