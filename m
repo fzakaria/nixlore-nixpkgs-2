@@ -1,33 +1,46 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isabelle: provide perl LWP for remote_vampire
-Date: Thu, 28 Jan 2021 10:19:50 +0000
-Message-ID: <111003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isabelle: provide perl LWP for remote_vampire
+Date: Thu, 28 Jan 2021 10:19:51 +0000
+Message-ID: <111003.patch.df410f8de7f1@nixpkgs.nixlore.dev>
+In-Reply-To: <111003@nixpkgs.nixlore.dev>
+References: <111003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111003/commits/df410f8de7f1fa8182a3230ad7ece67f5f3aae5d
 X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Isabelle's Sledgehammer includes facilities for remotely calling the Vampire theorem prover on the SystemOnTPTP server. This PR sets up a perl dependency to make it work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111003
-base-commit: 750510ee7cf588f317cddb7810ef2f28b8d66fb7
+ pkgs/applications/science/logic/isabelle/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
+index 6c22c949483f..a0f81a543f18 100644
+--- a/pkgs/applications/science/logic/isabelle/default.nix
++++ b/pkgs/applications/science/logic/isabelle/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, perl, nettools, java, polyml, z3, rlwrap }:
++{ lib, stdenv, fetchurl, perl, perlPackages, makeWrapper, nettools, java, polyml, z3, rlwrap }:
+ # nettools needed for hostname
+ 
+ stdenv.mkDerivation rec {
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+       sha256 = "1bibabhlsvf6qsjjkgxcpq3cvl1z7r8yfcgqbhbvsiv69n3gyfk3";
+     };
+ 
+-  buildInputs = [ perl polyml z3 ]
++  buildInputs = [ perl polyml z3 makeWrapper ]
+              ++ lib.optionals (!stdenv.isDarwin) [ nettools java ];
+ 
+   sourceRoot = dirname;
+@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
+     mv $TMP/$dirname $out
+     cd $out/$dirname
+     bin/isabelle install $out/bin
++
++    wrapProgram $out/$dirname/src/HOL/Tools/ATP/scripts/remote_atp --set PERL5LIB ${perlPackages.makeFullPerlPath [ perlPackages.LWP ]}
+   '';
+ 
+   meta = with lib; {
