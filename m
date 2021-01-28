@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkchecker: unstable-2020-08-15 -> 10.0.0
-Date: Thu, 28 Jan 2021 04:06:42 +0000
-Message-ID: <110447.merged.1611806802@nixpkgs.nixlore.dev>
-In-Reply-To: <110447@nixpkgs.nixlore.dev>
-References: <110447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cxxopts: init at 2.2.1
+Date: Thu, 28 Jan 2021 08:51:27 +0000
+Message-ID: <110441.rc565916321@nixpkgs.nixlore.dev>
+In-Reply-To: <110441.rc563782083@nixpkgs.nixlore.dev>
+References: <110441@nixpkgs.nixlore.dev> <110441.rc563782083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110447
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110441#discussion_r565916321
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb9503a60e9a79d08d1f63658b5ba7a413367c71.
+> diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jarro2783";
+> +    repo = name;
+> +    rev = "v${version}";
+> +    sha256 = "0d3y747lsh1wkalc39nxd088rbypxigm991lk3j91zpn56whrpha";
+> +  };
+> +
+> +  buildInputs = lib.optional enableUnicodeHelp [ icu.dev ];
+
+buildInputs should choose the correct variant. Not sure what wrong here.
