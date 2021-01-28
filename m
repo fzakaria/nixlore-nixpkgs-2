@@ -1,30 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.canmatrix: 0.9.1 -> 0.9.3
-Date: Thu, 28 Jan 2021 15:23:14 +0000
-Message-ID: <111007.c769160235@nixpkgs.nixlore.dev>
-In-Reply-To: <111007@nixpkgs.nixlore.dev>
-References: <111007@nixpkgs.nixlore.dev>
+Subject: Re: Hydra Maintenance: Complete. Please report issues here.
+Date: Thu, 28 Jan 2021 15:25:27 +0000
+Message-ID: <111017.c769161659@nixpkgs.nixlore.dev>
+In-Reply-To: <111017@nixpkgs.nixlore.dev>
+References: <111017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111007#issuecomment-769160235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111017#issuecomment-769161659
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+I stopped the hydra services `systemctl stop 'hydra-*'` on Ceres, then stopped postgres on Haumea. I took a snapshot after it fully stopped:
 
-Result of `nixpkgs-review pr 111007` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+```
+[root@haumea:~]# zfs snapshot rpool/safe/postgres@pre-deploy
 
-  3 packages failed to build and are new build failures:
+[root@haumea:~]# zfs list -t snapshot rpool/safe/postgres
+NAME                                       USED  AVAIL     REFER  MOUNTPOINT
+[...snip...]
+rpool/safe/postgres@2021-01-28T15:20:00Z  37.2M      -      293G  -
+rpool/safe/postgres@pre-deploy               0B      -      293G  -
 
-- python37Packages.canopen: log was empty
-- python38Packages.canopen: log was empty
-- python39Packages.canopen: log https://termbin.com/tvi1 <https://termbin.com/tvi1>
+```
 
-3 packages built:
+and verified it replicated:
 
-- python37Packages.canmatrix
-- python38Packages.canmatrix
-- python39Packages.canmatrix
+```
+rpool/backups/nixos.org/haumea/safe/postgres@2021-01-28T15:20:00Z  43.1M      -      591G  -
+rpool/backups/nixos.org/haumea/safe/postgres@pre-deploy               0B      -      591G  -
+rpool/backups/nixos.org/haumea/safe/postgres@2021-01-28T15:22:55Z     0B      -      591G  -
+```
