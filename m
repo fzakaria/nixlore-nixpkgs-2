@@ -1,15 +1,32 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xed-editor: Init at 2.8.4
-Date: Thu, 28 Jan 2021 20:01:08 +0000
-Message-ID: <111040.c769343175@nixpkgs.nixlore.dev>
-In-Reply-To: <111040@nixpkgs.nixlore.dev>
-References: <111040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/oci-containers: Remove dependency on system.path
+Date: Thu, 28 Jan 2021 20:04:48 +0000
+Message-ID: <111033.rc566373339@nixpkgs.nixlore.dev>
+In-Reply-To: <111033.patch.ede24160fc86@nixpkgs.nixlore.dev>
+References: <111033@nixpkgs.nixlore.dev> <111033.patch.ede24160fc86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111040#issuecomment-769343175
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111033#discussion_r566373339
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is just called xed upstream, but there's already another package called xed. I called it xed-editor everywhere, not sure if that's the right choice.
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -233,7 +233,8 @@ let
+>        StandardOutput = "null";
+>        StandardError = "null";
+>        ExecStart = concatStringsSep " \\\n  " ([
+> -        "${config.system.path}/bin/${cfg.backend} run"
+> +        ''${pkgs.bash}/bin/sh -c "''
+
+I suggest using
+```nix
+{
+  systemd.serivces.*.script = ''
+    exec ...
+  '';
+}
+```
+
+instead
