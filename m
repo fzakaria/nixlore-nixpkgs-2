@@ -1,24 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] flutter/dart: remove non-stable versions and bump
-Date: Thu, 28 Jan 2021 08:06:16 +0000
-Message-ID: <109477.c768875642@nixpkgs.nixlore.dev>
-In-Reply-To: <109477@nixpkgs.nixlore.dev>
-References: <109477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages: update most generated packages
+Date: Thu, 28 Jan 2021 08:19:54 +0000
+Message-ID: <109487.rc565896919@nixpkgs.nixlore.dev>
+In-Reply-To: <109487.rc558953305@nixpkgs.nixlore.dev>
+References: <109487@nixpkgs.nixlore.dev> <109487.rc558953305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109477#issuecomment-768875642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109487#discussion_r565896919
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -155,9 +155,9 @@ cassowary = buildLuarocksPackage {
+>    propagatedBuildInputs = [ lua penlight ];
+>  
+>    meta = with lib; {
+> -    homepage = "https://github.com/sile-typesetter/cassowary.lua";
+> -    description = "The cassowary constraint solver";
+> -    maintainers = with maintainers; [ marsam alerque ];
+> +    homepage = "https://github.com/simoncozens/cassowary.lua";
 
-Result of `nixpkgs-review pr 109477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- dart
-- flutter (flutterPackages.stable)
-- hover
+I've added you as a maintainer already, the homepage is generated via the rockspec: we can override it but would be best to fix the upstream rockspec.
