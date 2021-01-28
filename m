@@ -1,22 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37Packages.jsonmerge: 1.7.0 -> 1.8.0
-Date: Thu, 28 Jan 2021 11:02:11 +0000
-Message-ID: <110993.c768975344@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jan 2021 11:03:21 +0000
+Message-ID: <110993.r578217602@nixpkgs.nixlore.dev>
 In-Reply-To: <110993@nixpkgs.nixlore.dev>
 References: <110993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110993#issuecomment-768975344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110993#pullrequestreview-578217602
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+No breaking changes mentioned in the change log.
 
-- python37Packages.jsonmerge
-- python38Packages.jsonmerge
-- python39Packages.jsonmerge
-- tinyprog
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
