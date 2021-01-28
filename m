@@ -1,33 +1,39 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "Ashlynn Anderson" <pea@pea.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obs-studio: 26.0.2 -> 26.1.2
-Date: Thu, 28 Jan 2021 18:07:13 +0000
-Message-ID: <111029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] obs-studio: 26.0.2 -> 26.1.2
+Date: Thu, 28 Jan 2021 18:07:14 +0000
+Message-ID: <111029.patch.421006176e04@nixpkgs.nixlore.dev>
+In-Reply-To: <111029@nixpkgs.nixlore.dev>
+References: <111029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111029/commits/421006176e04666b4d325818d4e8125ccd912774
 X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Bump version. Allows using the new Twitch "VOD Audio Channel".
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111029
-base-commit: d0300e77130928eb287e265feacee16250144c3d
+ pkgs/applications/video/obs-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index f0722b525329..61128eef1431 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -40,13 +40,13 @@ let
+ 
+ in mkDerivation rec {
+   pname = "obs-studio";
+-  version = "26.0.2";
++  version = "26.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "obsproject";
+     repo = "obs-studio";
+     rev = "refs/tags/${version}";
+-    sha256 = "1bf56z2yb7gq1knqwcqj369c3wl9jr3wll5vlngmfy2gwqrczjmw";
++    sha256 = "1plr5a7k5scxlibhbknhhk19ipk8las14dzs7v64zx7rhpj00009";
+     fetchSubmodules = true;
+   };
+ 
