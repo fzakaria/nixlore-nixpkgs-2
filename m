@@ -1,33 +1,37 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.ImageExifTool: 12.00 -> 12.16
-Date: Thu, 28 Jan 2021 16:57:36 +0000
-Message-ID: <111024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.ImageExifTool: 12.00 -> 12.16
+Date: Thu, 28 Jan 2021 16:57:37 +0000
+Message-ID: <111024.patch.22c8f04242bf@nixpkgs.nixlore.dev>
+In-Reply-To: <111024@nixpkgs.nixlore.dev>
+References: <111024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111024/commits/22c8f04242bf0d87952302c087d797e02f868dde
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://exiftool.org/history.html#v12.16
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111024
-base-commit: 1d41739764af5e7d280fb8efc1f5eac4e01ef2a2
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ff5fe7b79e93..1d1557c6f074 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10543,11 +10543,11 @@ let
+ 
+   ImageExifTool = buildPerlPackage {
+     pname = "Image-ExifTool";
+-    version = "12.00";
++    version = "12.16";
+ 
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/E/EX/EXIFTOOL/Image-ExifTool-12.00.tar.gz";
+-      sha256 = "0nl5djf6hs6brnp7qnqvj3xwhj1qnjwcv35ih4yqp2mm9b4jqyfh";
++      url = "mirror://cpan/authors/id/E/EX/EXIFTOOL/Image-ExifTool-12.16.tar.gz";
++      sha256 = "0skm22b3gg1bfk0amklrprpva41m6mkrhqp0gi7z1nmcf9ypjh61";
+     };
+ 
+     nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
