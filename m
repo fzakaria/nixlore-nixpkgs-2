@@ -1,12 +1,12 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Thu, 28 Jan 2021 08:38:29 +0000
-Message-ID: <110822.rc565908077@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jan 2021 08:43:16 +0000
+Message-ID: <110822.rc565911069@nixpkgs.nixlore.dev>
 In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
 References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565908077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565911069
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        MemoryDenyWriteExecute = "true";
 > +	      DynamicUser = true;
 
-We could do the same for `step ca init` so just passing the options through but I don't know if that is useful in that case. Also I don't know how types could be done then (probably copy pasting from the manpage (and converting to nix))
+@tashian Also is it possible to pass an existing intermediate certificate to `step ca init` or somehow create a CA from existing root and intermediate certificates (so you don't need to send the root key to the server you deploy the CA on)? Also is it possible to set different root and intermediate passwords?
