@@ -1,20 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] azure-cli: 2.17.1 -> 2.18.0, bump python3Packages.azure* packages
-Date: Thu, 28 Jan 2021 16:11:17 +0000
-Message-ID: <110990.c769193725@nixpkgs.nixlore.dev>
-In-Reply-To: <110990@nixpkgs.nixlore.dev>
-References: <110990@nixpkgs.nixlore.dev>
+Subject: Re: Hydra Maintenance: Complete. Please report issues here.
+Date: Thu, 28 Jan 2021 16:12:45 +0000
+Message-ID: <111017.c769194690@nixpkgs.nixlore.dev>
+In-Reply-To: <111017@nixpkgs.nixlore.dev>
+References: <111017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110990#issuecomment-769193725
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111017#issuecomment-769194690
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-https://github.com/NixOS/nixpkgs/pull/110990
-
-7 packages built:
-azure-cli python37Packages.azure-mgmt-botservice python37Packages.azure-mgmt-cdn python37Packages.azure-mgmt-reservations python38Packages.azure-mgmt-botservice python38Packages.azure-mgmt-cdn python38Packages.azure-mgmt-reservations
+Jan 28 17:11:17 ceres systemd[1]: Starting hydra-init.service...
+Jan 28 17:11:18 ceres hydra-init[8327]: upgrading Hydra schema from version 68 to 69
+Jan 28 17:11:18 ceres hydra-init[8327]: executing SQL statement: create index IndexBuildOutputsPath on BuildOutputs using hash(path)
 ```
