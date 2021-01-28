@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: 1.28.0 -> 1.28.2
-Date: Thu, 28 Jan 2021 00:47:41 +0000
-Message-ID: <110972.patch.0449f1e8f2e4@nixpkgs.nixlore.dev>
-In-Reply-To: <110972@nixpkgs.nixlore.dev>
-References: <110972@nixpkgs.nixlore.dev>
+Subject: Re: undefined variable 'mkOptionType'
+Date: Thu, 28 Jan 2021 00:51:00 +0000
+Message-ID: <110911.c768677506@nixpkgs.nixlore.dev>
+In-Reply-To: <110911@nixpkgs.nixlore.dev>
+References: <110911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110972/commits/0449f1e8f2e48ff2fc0170ea0a468b567153d450
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110911#issuecomment-768677506
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker-compose/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks a lot for the help!
+```
+- system: `"x86_64-darwin"`
+ - host os: `Darwin 19.6.0, macOS 10.15.7`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 3.0pre20200829_f156513`
+ - channels(root): `"nixpkgs-21.03pre246624.cfed29bfcb2"`
+ - channels(raphael): `"darwin, home-manager, nixpkgs-unstable-21.03pre266131.e61999b3f24"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
 
-diff --git a/pkgs/applications/virtualization/docker-compose/default.nix b/pkgs/applications/virtualization/docker-compose/default.nix
-index e4e7a2049348..93f5f56ac55a 100644
---- a/pkgs/applications/virtualization/docker-compose/default.nix
-+++ b/pkgs/applications/virtualization/docker-compose/default.nix
-@@ -8,12 +8,12 @@
- }:
- 
- buildPythonApplication rec {
--  version = "1.28.0";
-+  version = "1.28.2";
-   pname = "docker-compose";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "947888fe9377b48c260d59b6511ba205655c6beb45a4b70fbce28f753aacf75a";
-+    sha256 = "2f148b590414915d029dad7551f4cdf0b03a774dc9baa674480217236d260cc1";
-   };
- 
-   # lots of networking and other fails
+Let me update my system
