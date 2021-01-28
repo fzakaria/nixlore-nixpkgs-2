@@ -1,31 +1,40 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: 1.4.0 -> 1.4.1
-Date: Thu, 28 Jan 2021 22:24:34 +0000
-Message-ID: <111062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: 1.4.0 -> 1.4.1
+Date: Thu, 28 Jan 2021 22:24:35 +0000
+Message-ID: <111062.patch.b9c84bccf7a2@nixpkgs.nixlore.dev>
+In-Reply-To: <111062@nixpkgs.nixlore.dev>
+References: <111062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111062/commits/b9c84bccf7a2f86585bfb4f7b5cb1acac7c7abb4
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111062
-base-commit: 1d22f05d64fff81206189791860ec6f96bc30ab4
+ pkgs/servers/tailscale/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 08d1a8ab5e51..201c08d813f7 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.4.0";
+-  tagHash = "18853ae9019c29c76fae9ee484120e33ff475499"; # from `git rev-parse v1.4.0`
++  version = "1.4.1";
++  tagHash = "6e7df630dec919ce41099ea12ab5f5d05354d303"; # from `git rev-parse v1.4.1`
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "0j5bymqcvsi8s3ybgpavn1b90qq3szrh7g8rirr7b24p63zpi359";
++    sha256 = "1sfvsp9zf45rwfgia1jdymkanyys7x6wlnkq64w98jml8zsnn8yj";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
