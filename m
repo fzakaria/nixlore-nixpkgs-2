@@ -1,48 +1,16 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.2.10 -> 1.4.0
-Date: Thu, 28 Jan 2021 02:21:00 +0000
-Message-ID: <110977.patch.0cdef78c4ed9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.2.10 -> 1.4.0
+Date: Thu, 28 Jan 2021 02:28:22 +0000
+Message-ID: <110977.c768752108@nixpkgs.nixlore.dev>
 In-Reply-To: <110977@nixpkgs.nixlore.dev>
 References: <110977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110977/commits/0cdef78c4ed9a00539e7f291f559a0bbd29c84fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110977#issuecomment-768752108
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 18803636a0db..08d1a8ab5e51 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,21 +2,21 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.2.10";
--  tagHash = "4b3581abed6c2db79b61eb1b53e29645df12a833"; # from `git rev-parse v1.2.10`
-+  version = "1.4.0";
-+  tagHash = "18853ae9019c29c76fae9ee484120e33ff475499"; # from `git rev-parse v1.4.0`
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "09m4xhnjpnkic9jy5dwnmpl40r92xa8fcx4xhpadv6hjpx9k4xx5";
-+    sha256 = "0j5bymqcvsi8s3ybgpavn1b90qq3szrh7g8rirr7b24p63zpi359";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-   CGO_ENABLED = 0;
- 
--  vendorSha256 = "01g3jkgl3jrygd154gmjm3dq13nkppd993iym7assdz8mr3rq31s";
-+  vendorSha256 = "16aa7jc2h59hnnh0mfmnd0k198dijm9j4c44j80wpzlhf4x27yjs";
- 
-   doCheck = false;
- 
+/marvin opt-in
+/status needs_reviewer
