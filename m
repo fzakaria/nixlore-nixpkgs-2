@@ -1,40 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.4.1 -> 2.4.2
-Date: Thu, 28 Jan 2021 23:49:39 +0000
-Message-ID: <111075.patch.40c99513ebb6@nixpkgs.nixlore.dev>
-In-Reply-To: <111075@nixpkgs.nixlore.dev>
-References: <111075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chisel: 1.7.3 -> 1.7.4
+Date: Thu, 28 Jan 2021 23:51:51 +0000
+Message-ID: <111069.c769474995@nixpkgs.nixlore.dev>
+In-Reply-To: <111069@nixpkgs.nixlore.dev>
+References: <111069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111075/commits/40c99513ebb6cecc18a9638c98fcffa4ea61f33f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111069#issuecomment-769474995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 111069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index f3ad1d81e57d..4d7bc7c277b2 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "sha256-UHH+nV62jHvEY6T5UKz5cm9zse9pWHPAjjsGHfpPoPY=";
-+    sha256 = "sha256-hOTxlrS47gS7stfNXuGKkAbCINhPXBVncOdPr1EDU5M=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- chisel
