@@ -1,57 +1,41 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/72] wavpack: 5.3.0 -> 5.4.0
-Date: Thu, 28 Jan 2021 15:27:40 +0000
-Message-ID: <111020.patch.5c481af056b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/72] linux: 5.9-rc3 -> 5.9-rc4
+Date: Thu, 28 Jan 2021 15:27:41 +0000
+Message-ID: <111020.patch.836323032dca@nixpkgs.nixlore.dev>
 In-Reply-To: <111020@nixpkgs.nixlore.dev>
 References: <111020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/5c481af056b11ce45929c23d223ff5b645061cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020/commits/836323032dca5799c8a093fe8e813f098d1bb0f6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dbry/WavPack/releases/tag/5.4.0
-(cherry picked from commit 09e2b9aa82207ec2814be8c44d37bcb94a3408b8)
+(cherry picked from commit ff268eb32530f490baadc5da87353777d8e3e4ce)
 ---
- pkgs/development/libraries/wavpack/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
-index 78794430860c..e723fa48f230 100644
---- a/pkgs/development/libraries/wavpack/default.nix
-+++ b/pkgs/development/libraries/wavpack/default.nix
-@@ -1,21 +1,25 @@
--{ stdenv, fetchurl, libiconv }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, libiconv }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index a78d853bb7ff..57c6b941c8d3 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   pname = "wavpack";
--  version = "5.3.0";
-+  version = "5.4.0";
+ buildLinux (args // rec {
+-  version = "5.9-rc3";
++  version = "5.9-rc4";
+   extraMeta.branch = "5.9";
  
-   enableParallelBuilding = true;
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
  
-+  nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = stdenv.lib.optional stdenv.isDarwin libiconv;
- 
--  src = fetchurl {
--    url = "http://www.wavpack.com/${pname}-${version}.tar.bz2";
--    sha256 = "00baiag7rlkzc6545dqdp4p5sr7xc3n97n7qdkgx58c544x0pw5n";
-+  src = fetchFromGitHub {
-+    owner = "dbry";
-+    repo = "WavPack";
-+    rev = version;
-+    sha256 = "1b6szk2vmnqnv5w7h8yc1iazjlidlraq1lwjbmc3fi0snbn6qj44";
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "1byckdxy0y5i3lgw3f3n7b4r3v1xb4g1z3ffiq3hp4ga4nf5xzw3";
++    sha256 = "080qd0dmxs0zmkpcx62vnf719wgkk64a3012r4vsaiymzhddxy8k";
    };
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Hybrid audio compression format";
--    homepage    = "http://www.wavpack.com/";
-+    homepage    = "https://www.wavpack.com/";
-+    changelog   = "https://github.com/dbry/WavPack/releases/tag/${version}";
-     license     = licenses.bsd3;
-     platforms   = platforms.unix;
-     maintainers = with maintainers; [ codyopel ];
+   # Should the testing kernels ever be built on Hydra?
