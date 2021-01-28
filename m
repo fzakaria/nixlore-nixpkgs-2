@@ -1,32 +1,32 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] electrum: 4.0.4 -> 4.0.5
-Date: Thu, 28 Jan 2021 17:22:13 +0000
-Message-ID: <111026.patch.65b3df4e16fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] electrum: 4.0.5 -> 4.0.6
+Date: Thu, 28 Jan 2021 17:22:14 +0000
+Message-ID: <111026.patch.3a7c8e9a8145@nixpkgs.nixlore.dev>
 In-Reply-To: <111026@nixpkgs.nixlore.dev>
 References: <111026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111026/commits/65b3df4e16fafc17080fdcfd36407efbd2d510b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111026/commits/3a7c8e9a8145084d6632b3248ea2890ca9cc1cdb
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4c6febee706cc66fba28beeab8bdd3b308975cf)
+(cherry picked from commit 739e97c5213bf5d6973d487b9ae612133a189504)
 ---
- pkgs/applications/misc/electrum/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/electrum/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index f2d779c8a650..40ecd61304f1 100644
+index 40ecd61304f1..df6c99768e84 100644
 --- a/pkgs/applications/misc/electrum/default.nix
 +++ b/pkgs/applications/misc/electrum/default.nix
 @@ -19,7 +19,7 @@
  }:
  
  let
--  version = "4.0.4";
-+  version = "4.0.5";
+-  version = "4.0.5";
++  version = "4.0.6";
  
    # electrum is not compatible with dnspython 2.0.0 yet
    # use the latest 1.x release instead
@@ -34,8 +34,8 @@ index f2d779c8a650..40ecd61304f1 100644
      owner = "spesmilo";
      repo = "electrum";
      rev = version;
--    sha256 = "0bzvyfqnd0r0l8syf95hr3nsh8rmmmcs74bvc7v04v0nm5m0fmf1";
-+    sha256 = "0fdsgxzgsxvx6hhjag894nzzdfq989bx1d4anljzcz2ppy4ivpxg";
+-    sha256 = "0fdsgxzgsxvx6hhjag894nzzdfq989bx1d4anljzcz2ppy4ivpxg";
++    sha256 = "0mdbg2sq56nv0hx0rrcbgrv1lv89nqc6cqigivgk665hhjm4v5kq";
  
      extraPostFetch = ''
        mv $out ./all
@@ -43,16 +43,8 @@ index f2d779c8a650..40ecd61304f1 100644
  
    src = fetchurl {
      url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
--    sha256 = "03dc5jwgp18sism5v4lbqfyn2zljchng8j2yi07yf8i01ivy2mmv";
-+    sha256 = "06ml9lwa5k2dp56sm5s7dsl6qirqmgim7rn853cqcq9n45z41437";
+-    sha256 = "06ml9lwa5k2dp56sm5s7dsl6qirqmgim7rn853cqcq9n45z41437";
++    sha256 = "0sp8p720g3rqnh52ddhaw2v4hjgpxcwbackw9qc1g9xac1q0942d";
    };
  
    postUnpack = ''
-@@ -154,6 +154,6 @@ py.pkgs.buildPythonApplication {
-     homepage = "https://electrum.org/";
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ ehmry joachifm np ];
-+    maintainers = with maintainers; [ ehmry joachifm np prusnak ];
-   };
- }
