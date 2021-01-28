@@ -1,31 +1,35 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "Ivan Kovnatsky" <ikovnatsky@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.gitlab: 3.1.0 -> 3.4.0
-Date: Thu, 28 Jan 2021 18:20:32 +0000
-Message-ID: <111032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.gitlab: 3.1.0 -> 3.4.0
+Date: Thu, 28 Jan 2021 18:20:33 +0000
+Message-ID: <111032.patch.34fc426ff16d@nixpkgs.nixlore.dev>
+In-Reply-To: <111032@nixpkgs.nixlore.dev>
+References: <111032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111032/commits/34fc426ff16d2c325f385be40b427da069f24ee6
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111032
-base-commit: 5fb5d024d775128b42fff2a56ef392cc53894718
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index c015afb787df..406f89decb56 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -342,9 +342,9 @@
+     "owner": "gitlabhq",
+     "provider-source-address": "registry.terraform.io/gitlabhq/gitlab",
+     "repo": "terraform-provider-gitlab",
+-    "rev": "v3.1.0",
+-    "sha256": "1an34ckz7lz1k25lkjpbmls55zp9pacr46vjnjjpqx6bx5s95f5g",
+-    "version": "3.1.0"
++    "rev": "v3.4.0",
++    "sha256": "03k3xjhxw70n00dvwd0fkdshff9hnicrah6rm6zqmksb4mb7wji3",
++    "version": "3.4.0"
+   },
+   "google": {
+     "owner": "hashicorp",
