@@ -1,41 +1,85 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-i3-workspaces-plugin: init at 1.4.0
-Date: Thu, 28 Jan 2021 05:38:22 +0000
-Message-ID: <110995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-i3-workspaces-plugin: init at 1.4.0
+Date: Thu, 28 Jan 2021 05:38:23 +0000
+Message-ID: <110995.patch.c1ee2f8d45ac@nixpkgs.nixlore.dev>
+In-Reply-To: <110995@nixpkgs.nixlore.dev>
+References: <110995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110995/commits/c1ee2f8d45acbe988ad4263a1dbaea9a83ebbe4d
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add "a workspace switcher plugin for xfce4-panel which can be used for the i3 window manager".
-
-https://github.com/denesb/xfce4-i3-workspaces-plugin
-
-Tests were done by integrating this plugin in my xfce panel configuration.
-![image](https://user-images.githubusercontent.com/20448408/106095015-09ab1280-6101-11eb-9cc8-83c93da33388.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/marvin opt-in
-/status needs_reviewer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/110995
-base-commit: d0300e77130928eb287e265feacee16250144c3d
+ pkgs/desktops/xfce/default.nix                |  2 +
+ .../xfce4-i3-workspaces-plugin.nix            | 46 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
+
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index 09df8d79dca0..3d88cbd92229 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -126,6 +126,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin.nix { };
+ 
++  xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin.nix { };
++
+   xfce4-namebar-plugin = callPackage ./panel-plugins/xfce4-namebar-plugin.nix { };
+ 
+   xfce4-netload-plugin = callPackage ./panel-plugins/xfce4-netload-plugin { };
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
+new file mode 100644
+index 000000000000..136b91a8a2f8
+--- /dev/null
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
+@@ -0,0 +1,46 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, gtk3
++, libxfce4ui, libxfce4util, xfconf, xfce4-dev-tools, xfce4-panel
++, i3ipc-glib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "xfce4-i3-workspaces-plugin";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "denesb";
++    repo = "xfce4-i3-workspaces-plugin";
++    rev = version;
++    sha256 = "sha256-+tjxMr0UbE3BLdxBwNr2mZqKSQOOtw69FmN4rk4loyA=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++  ];
++
++  buildInputs = [
++    gtk3
++    xfconf
++    libxfce4ui
++    libxfce4util
++    xfce4-dev-tools
++    xfce4-panel
++    i3ipc-glib
++   ];
++
++  preConfigure = ''
++    ./autogen.sh
++    patchShebangs .
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/denesb/xfce4-i3-workspaces-plugin";
++    description = "Workspace switcher plugin for xfce4-panel which can be used for the i3 window manager";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.berbiche ];
++  };
++}
