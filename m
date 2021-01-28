@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ocamlPackages: init xenstore, xenstore_transport, vchan, tls-mirage, conduit-mirage and cohttp-mirage
-Date: Thu, 28 Jan 2021 21:32:53 +0000
-Message-ID: <109621.rc566421286@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jan 2021 21:36:00 +0000
+Message-ID: <109621.rc566422868@nixpkgs.nixlore.dev>
 In-Reply-To: <109621.rc566392389@nixpkgs.nixlore.dev>
 References: <109621@nixpkgs.nixlore.dev> <109621.rc566392389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109621#discussion_r566421286
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109621#discussion_r566422868
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ xenstore lwt ];
 
-I've built all irmin/git-mirage packages which transitively depend on `xenstore` with dune 2, since `xenstore` has `useDune2` set and it suceeded. Really weird. Maybe OCaml 4.11 issue?
+interesting. Yeah I built this on OCaml 4.11
