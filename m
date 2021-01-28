@@ -1,10 +1,12 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doas: 6.8 -> 6.8.1
-Date: Thu, 28 Jan 2021 22:05:08 +0000
-Message-ID: <111059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doas: 6.8 -> 6.8.1
+Date: Thu, 28 Jan 2021 22:05:09 +0000
+Message-ID: <111059.patch.d30e87130bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <111059@nixpkgs.nixlore.dev>
+References: <111059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111059/commits/d30e87130bfc01be1964886aad57568984592312
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,35 @@ Most notably, addresses CVE-2019-25016.
 https://github.com/Duncaen/OpenDoas/releases/tag/v6.8.1
 
 https://github.com/Duncaen/OpenDoas/compare/v6.8...v6.8.1
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111059
-base-commit: d9353519d70454b53c6c302205272ccac81e1b7f
+ pkgs/tools/security/doas/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
+index 6867256ea90c..7da3b8e9f068 100644
+--- a/pkgs/tools/security/doas/default.nix
++++ b/pkgs/tools/security/doas/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , bison
+ , pam
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "doas";
+-  version = "6.8";
++  version = "6.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Duncaen";
+     repo = "OpenDoas";
+     rev = "v${version}";
+-    sha256 = "1dlwnvy8r6slxcy260gfkximp1ms510wdslpfq9y6xvd2qi5izcb";
++    sha256 = "sha256-F0FVVspGDZmzxy4nsb/wsEoCw4eHscymea7tIKrWzD0=";
+   };
+ 
+   # otherwise confuses ./configure
