@@ -2,14 +2,14 @@ From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tailscale: 1.2.10 -> 1.4.0
 Date: Thu, 28 Jan 2021 02:49:12 +0000
-Message-ID: <110979.c768759028@nixpkgs.nixlore.dev>
+Message-ID: <110979.closed.1611802152@nixpkgs.nixlore.dev>
 In-Reply-To: <110979@nixpkgs.nixlore.dev>
 References: <110979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110979#issuecomment-768759028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110979
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abandoned in favor of #110977.
+Closed without merging.
