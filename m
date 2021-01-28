@@ -1,20 +1,33 @@
-From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
-Date: Thu, 28 Jan 2021 20:41:24 +0000
-Message-ID: <110832.c769375066@nixpkgs.nixlore.dev>
-In-Reply-To: <110832@nixpkgs.nixlore.dev>
-References: <110832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libusb1: remove assert that breaks udev = null deep override
+Date: Thu, 28 Jan 2021 20:41:49 +0000
+Message-ID: <111044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#issuecomment-769375066
-X-GitHub-Login: HolgerPeters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111044
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, after having a repo that allowed me to build packages, I have realized two things
+This is another case of #73102
 
-1. it seems that on python 2(mercurial 4) brotli is needed as a dependency https://foss.heptapod.net/mercurial/hg-git/-/issues/326 and I guess it makes sense to have that for both hg 4 and 5.
-2. mercurial 4 works with the updated hg-git so there is no need to maintain the old hg-git version in parallel and I removed that part from the PR.
+###### Motivation for this change
 
-I was able to build mercurial 4 and mercurial 5 this way and could clone git repositories using `hg clone ....` once I enabled hggit in the mercurial configuration.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111044
+base-commit: 11ec29dd70d75274aa2557f3802ba91af9727508
