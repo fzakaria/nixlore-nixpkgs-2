@@ -1,37 +1,20 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uboot: add ubootNanoPCT4 for NanoPC-T4
-Date: Thu, 28 Jan 2021 20:37:18 +0000
-Message-ID: <111034.rc566390936@nixpkgs.nixlore.dev>
-In-Reply-To: <111034.patch.3aec4fad9202@nixpkgs.nixlore.dev>
-References: <111034@nixpkgs.nixlore.dev> <111034.patch.3aec4fad9202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
+Date: Thu, 28 Jan 2021 20:41:24 +0000
+Message-ID: <110832.c769375066@nixpkgs.nixlore.dev>
+In-Reply-To: <110832@nixpkgs.nixlore.dev>
+References: <110832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111034#discussion_r566390936
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#issuecomment-769375066
+X-GitHub-Login: HolgerPeters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -178,6 +179,35 @@ in {
-> [...]
-> +      license = lib.licenses.unfreeRedistributableFirmware;
-> +    };
-> +    filesToInstall = [ "idbloader.bin" "uboot.img" "trust.bin" ];
-> +    postBuild = ''
-> +      ./tools/mkimage -n rk3399 -T rksd -d ${rkbin}/share/rkbin/rk33/rk3399_ddr_800MHz_v1.24.bin idbloader.bin
-> +      cat ${rkbin}/share/rkbin/rk33/rk3399_miniloader_v1.19.bin >> idbloader.bin
-> +      ${rkbin}/bin/trust_merger --replace bl31.elf ${rkbin}/share/rkbin/rk33/rk3399_bl31_v1.30.elf trust.ini
-> +      ${rkbin}/bin/loaderimage --pack --uboot ./u-boot-dtb.bin uboot.img
+So, after having a repo that allowed me to build packages, I have realized two things
 
-See if the approach used for `ubootRock64` works here.
+1. it seems that on python 2(mercurial 4) brotli is needed as a dependency https://foss.heptapod.net/mercurial/hg-git/-/issues/326 and I guess it makes sense to have that for both hg 4 and 5.
+2. mercurial 4 works with the updated hg-git so there is no need to maintain the old hg-git version in parallel and I removed that part from the PR.
 
-Really what *may* be needed is the ram training data, everything else is possibly fine with u-boot. It may be that using u-boot's SPL works.
-
-So basically replace those three lines with:
-
-```
-cat spl/u-boot-spl.bin >> idbloader.img
-```
-
-(If it does, you'll need: `filesToInstall = [ "u-boot.itb" "idbloader.img"];`)
+I was able to build mercurial 4 and mercurial 5 this way and could clone git repositories using `hg clone ....` once I enabled hggit in the mercurial configuration.
