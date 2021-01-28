@@ -1,27 +1,22 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: 1.5.2 -> 1.8.3
-Date: Thu, 28 Jan 2021 12:51:57 +0000
-Message-ID: <111006.rc566070098@nixpkgs.nixlore.dev>
-In-Reply-To: <111006.patch.4630d6f37b5d@nixpkgs.nixlore.dev>
-References: <111006@nixpkgs.nixlore.dev> <111006.patch.4630d6f37b5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] legendary-gl: 0.20.1 -> 0.20.6
+Date: Thu, 28 Jan 2021 12:53:06 +0000
+Message-ID: <110823.c769032454@nixpkgs.nixlore.dev>
+In-Reply-To: <110823@nixpkgs.nixlore.dev>
+References: <110823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111006#discussion_r566070098
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110823#issuecomment-769032454
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
-> @@ -1,26 +1,49 @@
-> [...]
-> -    sha256 = "05sjdlh450hk474a44yr6kz9dzx72jfxpi1krxbd0pdizlmfypsg";
-> +    sha256 = "sha256-ayfcnIZ7MuBsCy1giwmY2D2C6AukwS+fevmXqGa4c1w=";
->    };
->  
->    doCheck = true;
-> +
-> +  checkInputs = [ which xdelta ];
-> +
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-It's more canonical to put `checkInputs` after build inputs (so here after `propagatedBuildInputs`). Yes, `doCheck` is a bit weirdly placed here, and should go after all inputs ;).
+Result of `nixpkgs-review pr 110823` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- legendary-gl
