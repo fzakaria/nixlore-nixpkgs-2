@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/adapters.nix: add isStatic when static stdenv adapter is used
-Date: Wed, 27 Jan 2021 14:49:36 +0000
-Message-ID: <97047.c768336602@nixpkgs.nixlore.dev>
-In-Reply-To: <97047@nixpkgs.nixlore.dev>
-References: <97047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarum, nixos/flarum: init at 0.1.0-beta.13
+Date: Thu, 28 Jan 2021 02:35:57 +0000
+Message-ID: <96869.rc565780131@nixpkgs.nixlore.dev>
+In-Reply-To: <96869.rc480611014@nixpkgs.nixlore.dev>
+References: <96869@nixpkgs.nixlore.dev> <96869.rc480611014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97047#issuecomment-768336602
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96869#discussion_r565780131
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started in #110914.
+> diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    systemd.services.flarum-install = {
+> +      description = "Flarum installation";
+> +      before = [ "nginx.service" "phpfm-flarum.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +      };
+> +      script = with cfg; ''
+
+@astro can this be resolved after doing https://github.com/NixOS/nixpkgs/pull/96869#discussion_r482613392 ?
