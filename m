@@ -1,33 +1,55 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzdoom: 4.4.2 -> 4.5.0
-Date: Thu, 28 Jan 2021 20:16:21 +0000
-Message-ID: <111043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzdoom: 4.4.2 -> 4.5.0
+Date: Thu, 28 Jan 2021 20:16:22 +0000
+Message-ID: <111043.patch.0d2fc6ba9190@nixpkgs.nixlore.dev>
+In-Reply-To: <111043@nixpkgs.nixlore.dev>
+References: <111043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111043/commits/0d2fc6ba9190a4c6b417fc043e95d45531b75db7
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also updates the zmusic dependency to 1.1.3.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111043
-base-commit: 1d41739764af5e7d280fb8efc1f5eac4e01ef2a2
+ pkgs/games/gzdoom/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index 9cf93176b9a6..8ab54468c001 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -6,12 +6,12 @@ let
+   zmusic-src = fetchFromGitHub {
+     owner = "coelckers";
+     repo = "zmusic";
+-    rev = "2d0ea861174f9e2031400ab29f5bcc8425521cc6";
+-    sha256 = "1ac7lhbzwfr0fsyv7n70hvb8imzngxn1qyanmv9j26j0h90hhl8a";
++    rev = "bff02053bea30bd789e45f60b90db3ffc69c8cc8";
++    sha256 = "0vpr79gpdbhslg5qxyd1qxlv5akgli26skm1vb94yd8v69ymdcy2";
+   };
+   zmusic = stdenv.mkDerivation {
+     pname = "zmusic";
+-    version = "1.1.0";
++    version = "1.1.3";
+ 
+     src = zmusic-src;
+ 
+@@ -28,13 +28,13 @@ let
+ 
+   gzdoom = stdenv.mkDerivation rec {
+     pname = "gzdoom";
+-    version = "4.4.2";
++    version = "4.5.0";
+ 
+     src = fetchFromGitHub {
+       owner = "coelckers";
+       repo = "gzdoom";
+       rev = "g${version}";
+-      sha256 = "1xkkmbsdv64wyb9r2fv5mwyqw0bjryk528jghdrh47pndmjs9a38";
++      sha256 = "0kmqnyhdi5psi7zwrx9j3pz0cplypsvhg4cr8w2jbawh6jb71sk9";
+       fetchSubmodules = true;
+     };
+ 
