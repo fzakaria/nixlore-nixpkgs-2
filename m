@@ -1,27 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "francishamel" <francishamel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.av: 8.0.2 -> 8.0.3
-Date: Thu, 28 Jan 2021 04:17:06 +0000
-Message-ID: <110975.r577974345@nixpkgs.nixlore.dev>
-In-Reply-To: <110975@nixpkgs.nixlore.dev>
-References: <110975@nixpkgs.nixlore.dev>
+Subject: fwup is out-of-date
+Date: Thu, 28 Jan 2021 04:18:46 +0000
+Message-ID: <110991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110975#pullrequestreview-577974345
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110991
+X-GitHub-Login: francishamel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-LGTM
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-Result of nixpkgs-review pr 110975 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- python37Packages.av
-- python37Packages.stytra
-- python38Packages.av
-- python38Packages.stytra
-- python39Packages.av
+###### Project name
+`nix search` name: nixpkgs.fwup
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+current version: 1.5.2
+desired version: 1.8.3
+
+###### Notify maintainers
+
+maintainers: @georgewhewell
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/110991
