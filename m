@@ -1,13 +1,13 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Thu, 28 Jan 2021 12:00:47 +0000
-Message-ID: <110822.rc566039001@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jan 2021 12:01:25 +0000
+Message-ID: <110822.rc566039456@nixpkgs.nixlore.dev>
 In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
 References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r566039001
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r566039456
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,32 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +        MemoryDenyWriteExecute = "true";
 > +	      DynamicUser = true;
 
-The probably formally more correct but likely not practical approach would be to generate all the keys etc. manually and reference them in the config file. (example takes parts from https://gist.github.com/mohe2015/9ac9529db54c3f2123cf06e5d424887d) So:
-```nix
-[
-  {
-    name = "acme";
-    type = "ACME";
-   # seems to have no data associated with it?
-  }
-  {
-    name = "jwk";
-    type = "JWK";
-    key = /run/keys/some-jwk-key; # needs to be valid json? probably shouldn't be put into the nix store unencrypted?
-    encryptedKey = /run/keys/the-jwk-key-encrypted; # needs to be valid json?
-    # see https://github.com/smallstep/certificates/discussions/427 for a description of how this works
-    claims = {
-      enableSSHCA = true;
-    };
-  }
-  {
-    name = "Google";
-    type = "OIDC";
-    clientID = "";
-    clientSecret = ""; # probably shouldn't be put into the nix store unencrypted.
-    # We probably would need to encrypt the configuration at build and decrypt it before calling the executable to prevent leaking in the nix store.
-    configurationEndpoint = "";
-  }
-]
-```
-If all referenced files need to be json then the generation itself could probably be automated. The problem is that we should probably provide instruction on how to generate the keys then or reference step-cli commands  for that.
+After reading a brief introduction to this software it seems the intention is to manage configuration of the application through the `step` to.
+
+NixOS, and `systemd` to a certain extent, generally treat configuration as declarative and immutable (the evidence that `systemd` sees things this way is with `ConfigurationDirectory` enforcing `root` ownership of everything in `/etc`).
+
+**Sometimes** there just isn't much room for mixing declarative configuration with application controlled configuration in NixOS. The module author needs to think carefully whether the sysadmin using a module has net benefit from a declarative configuration given the additional knowledge and complexity it could add to working with the application.
+
+If working with the application becomes sufficiently complex from introducing declarative configuration then it seems like treating configuration as application state (as far as NixOS is concerned) is likely a better solution.
+
+While uninformed of this specific software I hope my thoughts provide some value.
