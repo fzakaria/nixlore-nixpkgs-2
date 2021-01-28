@@ -1,32 +1,32 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "Jelle Besseling" <jelle@pingiun.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nq: Make available on macOS
-Date: Thu, 28 Jan 2021 14:19:01 +0000
-Message-ID: <111016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Make nq available on macOS
+Date: Thu, 28 Jan 2021 14:19:02 +0000
+Message-ID: <111016.patch.5cb8c9132f85@nixpkgs.nixlore.dev>
+In-Reply-To: <111016@nixpkgs.nixlore.dev>
+References: <111016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111016/commits/5cb8c9132f85636360a14a1a32322f384ab94815
 X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The is no reason this should be linux only
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Tested on macOS with NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1, builds and runs just fine
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111016
-base-commit: 9b7e9dc61114185be99078de04f93f50727d5ae2
+ pkgs/tools/system/nq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/nq/default.nix b/pkgs/tools/system/nq/default.nix
+index 9e6522b20284..551d18618a7e 100644
+--- a/pkgs/tools/system/nq/default.nix
++++ b/pkgs/tools/system/nq/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     description = "Unix command line queue utility";
+     homepage = "https://github.com/chneukirchen/nq";
+     license = licenses.publicDomain;
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ cstrahan ];
+   };
+ }
