@@ -1,23 +1,32 @@
-From: "ishiy1993" <ishiy1993@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chainer: 6.5.0 -> 7.7.0
-Date: Thu, 28 Jan 2021 16:33:40 +0000
-Message-ID: <111021.rc566235413@nixpkgs.nixlore.dev>
-In-Reply-To: <111021.rc566222631@nixpkgs.nixlore.dev>
-References: <111021@nixpkgs.nixlore.dev> <111021.rc566222631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scala: Replace VM test with installCheckPhase
+Date: Thu, 28 Jan 2021 16:35:41 +0000
+Message-ID: <111023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111021#discussion_r566235413
-X-GitHub-Login: ishiy1993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111023
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
-> @@ -35,7 +30,7 @@ buildPythonPackage rec {
->  
->    # avoid gpu tests
->    checkPhase = ''
-> -    pytest tests/chainer_tests/utils_tests -k 'not gpu and not cupy'
-> +    pytest tests/chainer_tests/utils_tests -k 'not gpu and not cupy and not ideep'
+###### Motivation for this change
+Reduce testing time and solidify checks at build time.
 
-I fix it. https://github.com/NixOS/nixpkgs/pull/111021/commits/c355637b4f182379eb9ffa3d9c492d3fb0b2dd74
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111023
+base-commit: d5f51d0660ca11ed326b168aaadd54849ce2e469
