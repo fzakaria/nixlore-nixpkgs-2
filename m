@@ -1,37 +1,74 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-isns: 0.99 -> 0.100
-Date: Thu, 28 Jan 2021 11:58:37 +0000
-Message-ID: <111009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-isns: 0.99 -> 0.100
+Date: Thu, 28 Jan 2021 11:58:38 +0000
+Message-ID: <111009.patch.1e160f932157@nixpkgs.nixlore.dev>
+In-Reply-To: <111009@nixpkgs.nixlore.dev>
+References: <111009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111009/commits/1e160f9321577cfd6ed7d97b11d1d4dc09dc852f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/open-iscsi/open-isns/blob/v0.100/ChangeLog
-
-###### Things done
-* Update + add upstream patches
-* Update Github repo source and homepage
+* update homepage + git repo source
 * add maintainer
-* Fix attribute to match official name
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change.
- Tested with out of tree test: https://github.com/markuskowa/nix-system/blob/master/tests/isns.nix
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111009
-base-commit: 9b7e9dc61114185be99078de04f93f50727d5ae2
+ pkgs/os-specific/linux/open-isns/default.nix | 30 ++++++++++++++------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/open-isns/default.nix b/pkgs/os-specific/linux/open-isns/default.nix
+index 71cee65602c6..db35804611bd 100644
+--- a/pkgs/os-specific/linux/open-isns/default.nix
++++ b/pkgs/os-specific/linux/open-isns/default.nix
+@@ -1,16 +1,29 @@
+-{ lib, stdenv, openssl, fetchFromGitHub }:
++{ lib, stdenv, openssl, fetchFromGitHub, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "open-isns";
+-  version = "0.99";
++  version = "0.100";
+ 
+   src = fetchFromGitHub {
+-    owner = "gonzoleeman";
++    owner = "open-iscsi";
+     repo = "open-isns";
+     rev = "v${version}";
+-    sha256 = "0m294aiv80rkihacw5094093pc0kd5bkbxqgs6i32jsglxy33hvf";
++    sha256 = "0d0dz965azsisvfl5wpp1b7m0q0fmaz5r7x5dfybkry551sbcydr";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "deprecated-sighold-sigrelease";
++      url = "https://github.com/open-iscsi/open-isns/commit/e7dac76ce61039fefa58985c955afccb60dabe87.patch";
++      sha256 = "15v106xn3ns7z4nlpby7kkm55rm9qncsmy2iqc4ifli0h67g34id";
++    })
++    (fetchpatch {
++      name = "warn_unused_result";
++      url = "https://github.com/open-iscsi/open-isns/commit/4c39cb09735a494099fba0474d25ff26800de952.patch";
++      sha256 = "1jlydrh9rgkky698jv0mp2wbbizn90q5wjbay086l0h6iqp8ibc3";
++    })
++  ];
++
+   propagatedBuildInputs = [ openssl ];
+   outputs = [ "out" "lib" ];
+   outputInclude = "lib";
+@@ -20,10 +33,11 @@ stdenv.mkDerivation rec {
+   installFlags = [ "etcdir=$(out)/etc" "vardir=$(out)/var/lib/isns" ];
+   installTargets = [ "install" "install_hdrs" "install_lib" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "iSNS server and client for Linux";
+-    license = lib.licenses.lgpl21;
+-    homepage = "https://github.com/gonzoleeman/open-isns";
+-    platforms = lib.platforms.linux;
++    license = licenses.lgpl21Only;
++    homepage = "https://github.com/open-iscsi/open-isns";
++    platforms = platforms.linux;
++    maintainers = [ maintainers.markuskowa ];
+   };
+ }
