@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: provide perl LWP for remote_vampire
-Date: Thu, 28 Jan 2021 17:16:13 +0000
-Message-ID: <111003.c769240099@nixpkgs.nixlore.dev>
-In-Reply-To: <111003@nixpkgs.nixlore.dev>
-References: <111003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] qutebrowser: 1.13.1 -> 1.14.1
+Date: Thu, 28 Jan 2021 17:17:11 +0000
+Message-ID: <110997.r578562648@nixpkgs.nixlore.dev>
+In-Reply-To: <110997@nixpkgs.nixlore.dev>
+References: <110997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111003#issuecomment-769240099
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110997#pullrequestreview-578562648
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 111003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We could discuss if this backport is strictly necessary (as we did in https://github.com/NixOS/nixpkgs/pull/107232), but I approve of this since I have been using qutebrowser 1.14.1 as my everyday browser for a long time now (and the change looks okay otherwise).
 
-2 packages built:
-
-- isabelle
-- tlaps
+Reviewed-by: ghost <ghost@users.noreply.github.com>
