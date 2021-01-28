@@ -1,27 +1,17 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "mirdhyn" <mirdhyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/63] [20.09] Backport changes to terraform and terraform-providers
-Date: Thu, 28 Jan 2021 06:46:28 +0000
-Message-ID: <110964.rc565854533@nixpkgs.nixlore.dev>
-In-Reply-To: <110964.patch.e3ca83dcebd4@nixpkgs.nixlore.dev>
-References: <110964@nixpkgs.nixlore.dev> <110964.patch.e3ca83dcebd4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 7.45.0 -> 7.47.11
+Date: Thu, 28 Jan 2021 06:54:22 +0000
+Message-ID: <110987.r578030427@nixpkgs.nixlore.dev>
+In-Reply-To: <110987@nixpkgs.nixlore.dev>
+References: <110987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110964#discussion_r565854533
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110987#pullrequestreview-578030427
+X-GitHub-Login: mirdhyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-> @@ -19,15 +19,23 @@
-> [...]
->    pname = "terraform-provider-libvirt";
-> -  version = "0.6.2";
-> +  version = "0.6.3";
->  
->    goPackagePath = "github.com/dmacvicar/terraform-provider-libvirt";
->  
-> +  patches = [
-> +    (fetchpatch {
+Approved.
 
-To fix the eval error `fetchpatch` has to be brought into scope.
+Reviewed-by: mirdhyn <mirdhyn@users.noreply.github.com>
