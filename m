@@ -1,13 +1,13 @@
-From: "tashian" <tashian@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
-Date: Thu, 28 Jan 2021 01:33:11 +0000
-Message-ID: <110822.rc565759817@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jan 2021 01:58:14 +0000
+Message-ID: <110822.rc565768111@nixpkgs.nixlore.dev>
 In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
 References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565759817
-X-GitHub-Login: tashian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r565768111
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +        MemoryDenyWriteExecute = "true";
 > +	      DynamicUser = true;
 
-Thanks @aanderse, in that case we will host it [here, in the smallstep/certificates repo](https://github.com/smallstep/certificates/blob/82f82d438c50c7a7107f92a3d63b3717d7e219c9/systemd/step-ca.service) (PR is still pending review).
+I'd prefer we don't consume the upstream service unit directly for the following reasons:
 
-We've incorporated a lot of the changes from [@mohe2015's PR on our docs repo](https://github.com/smallstep/docs/pull/30). It would be nice to use a dynamic user, but it's not obvious to me how to migrate to this (see [my comment on the PR](https://github.com/smallstep/docs/pull/30#issuecomment-768660909)).
+- Creating service units through the `systemd` module would allow users to override individual settings. Directly consuming the upstream service unit would disallow this.
+- This PR currently uses `systemd.services.step-ca.script` to generate the step-ca configuration on initial run. As a consequence, we'll have to make intrusive changes to the upstream service unit through patching. 
 
-Let me know if there's anything else I can do to help! 🤓
+Regarding my second point, we could alternatively create a freeform module to directly configure `ca.json` instead. This would be a huge win for NixOS because it would make the step-ca configuration truly declarative and rollback-able. But unfortunately, configuring `ca.json` directly seems to be less documented than creating the configuration interactively with `step ca init` and is likely to cause confusion.
