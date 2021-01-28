@@ -1,46 +1,56 @@
-From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isabelle: provide perl LWP for remote_vampire
-Date: Thu, 28 Jan 2021 10:19:51 +0000
-Message-ID: <111003.patch.df410f8de7f1@nixpkgs.nixlore.dev>
-In-Reply-To: <111003@nixpkgs.nixlore.dev>
-References: <111003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia.x11: 460.32.03 -> 460.39
+Date: Thu, 28 Jan 2021 10:28:50 +0000
+Message-ID: <110954.c768956226@nixpkgs.nixlore.dev>
+In-Reply-To: <110954@nixpkgs.nixlore.dev>
+References: <110954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111003/commits/df410f8de7f1fa8182a3230ad7ece67f5f3aae5d
-X-GitHub-Login: meithecatte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110954#issuecomment-768956226
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/isabelle/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 110954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-index 6c22c949483f..a0f81a543f18 100644
---- a/pkgs/applications/science/logic/isabelle/default.nix
-+++ b/pkgs/applications/science/logic/isabelle/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, perl, nettools, java, polyml, z3, rlwrap }:
-+{ lib, stdenv, fetchurl, perl, perlPackages, makeWrapper, nettools, java, polyml, z3, rlwrap }:
- # nettools needed for hostname
- 
- stdenv.mkDerivation rec {
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-       sha256 = "1bibabhlsvf6qsjjkgxcpq3cvl1z7r8yfcgqbhbvsiv69n3gyfk3";
-     };
- 
--  buildInputs = [ perl polyml z3 ]
-+  buildInputs = [ perl polyml z3 makeWrapper ]
-              ++ lib.optionals (!stdenv.isDarwin) [ nettools java ];
- 
-   sourceRoot = dirname;
-@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
-     mv $TMP/$dirname $out
-     cd $out/$dirname
-     bin/isabelle install $out/bin
-+
-+    wrapProgram $out/$dirname/src/HOL/Tools/ATP/scripts/remote_atp --set PERL5LIB ${perlPackages.makeFullPerlPath [ perlPackages.LWP ]}
-   '';
- 
-   meta = with lib; {
+  2 packages marked as broken and skipped:
+
+- linuxPackages_hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11
+
+  1 package failed to build:
+
+- linuxPackages-libre.nvidia_x11
+
+  29 packages built:
+
+- bumblebee
+- geekbench
+- linuxPackages.nvidia_x11 (linuxPackages_5_4.nvidia_x11)
+- linuxPackages_4_14.nvidia_x11
+- linuxPackages_4_19.nvidia_x11
+- linuxPackages_4_4.nvidia_x11
+- linuxPackages_4_9.nvidia_x11
+- linuxPackages_5_10.nvidia_x11 (linuxPackages_latest.nvidia_x11)
+- linuxPackages_hardened.nvidia_x11
+- linuxPackages_latest-libre.nvidia_x11
+- linuxPackages_latest_hardened.nvidia_x11
+- linuxPackages_latest_xen_dom0.nvidia_x11
+- linuxPackages_latest_xen_dom0_hardened.nvidia_x11
+- linuxPackages_lqx.nvidia_x11
+- linuxPackages_testing_bcachefs.nvidia_x11
+- linuxPackages_xen_dom0.nvidia_x11
+- linuxPackages_xen_dom0_hardened.nvidia_x11
+- linuxPackages_zen.nvidia_x11
+- primus
+- psensor
+- python37Packages.TheanoWithCuda
+- python37Packages.cupy
+- python37Packages.pytorch-bin
+- python38Packages.TheanoWithCuda
+- python38Packages.cupy
+- python38Packages.pytorch-bin
+- python39Packages.TheanoWithCuda
+- python39Packages.cupy
+- python39Packages.pytorch-bin
