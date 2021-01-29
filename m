@@ -1,19 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: libvpx >= 1.8 drops some formats
-Date: Fri, 29 Jan 2021 17:33:19 +0000
-Message-ID: <111172.c769943882@nixpkgs.nixlore.dev>
-In-Reply-To: <111172@nixpkgs.nixlore.dev>
-References: <111172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.npyscreen: init at 4.10.5
+Date: Fri, 29 Jan 2021 17:33:41 +0000
+Message-ID: <111157.c769944097@nixpkgs.nixlore.dev>
+In-Reply-To: <111157@nixpkgs.nixlore.dev>
+References: <111157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111172#issuecomment-769943882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111157#issuecomment-769944097
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111172` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  1 package marked as broken and skipped:
+Result of `nixpkgs-review pr 111157` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- libav_12
+3 packages built:
+
+- python37Packages.npyscreen
+- python38Packages.npyscreen
+- python39Packages.npyscreen
