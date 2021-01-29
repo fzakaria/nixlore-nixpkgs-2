@@ -1,17 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt_1_5: mark as insecure
-Date: Fri, 29 Jan 2021 23:32:48 +0000
-Message-ID: <111215.c770104549@nixpkgs.nixlore.dev>
-In-Reply-To: <111215@nixpkgs.nixlore.dev>
-References: <111215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesurvey: mark as insecure
+Date: Fri, 29 Jan 2021 23:35:36 +0000
+Message-ID: <111218.c770105379@nixpkgs.nixlore.dev>
+In-Reply-To: <111218@nixpkgs.nixlore.dev>
+References: <111218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111215#issuecomment-770104549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111218#issuecomment-770105379
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have a desktop nixos machine to test this on at the moment but the spotify fix should be very straightforward.
+> @dotlambda I'm under the impression this software hasn't really been maintained in nixpkgs for **many** years now... we might simply consider removing this package and the module 
+> 
+> I'm good either way.
 
-Of course it's straightforward, but I won't be testing proprietary spotify either.
+You're right, that's the cleaner solution. Let's wait for @davidak to chime in and tell us whether he plans to finish his work on upgraded limesurvey.
