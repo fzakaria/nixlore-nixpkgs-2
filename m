@@ -1,25 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: Add types for options
-Date: Fri, 29 Jan 2021 10:35:11 +0000
-Message-ID: <110131.rc566727674@nixpkgs.nixlore.dev>
-In-Reply-To: <110131.rc566626877@nixpkgs.nixlore.dev>
-References: <110131@nixpkgs.nixlore.dev> <110131.rc566626877@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Fri, 29 Jan 2021 10:53:14 +0000
+Message-ID: <110184.c769732366@nixpkgs.nixlore.dev>
+In-Reply-To: <110184@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110131#discussion_r566727674
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#issuecomment-769732366
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-> @@ -8,6 +8,35 @@ let
->  
->    bindUser = "named";
->  
-> +  bindZoneOptions = {
-> +    name = mkOption {
-> +      type = types.str;
-> +      description = "Name of the zone.";
+Patching in a reference to repr in the dune file fixes this issue, but there are further incompatibilities with irmin 2.3.0 breaking the build.
 
-Option descriptions are supposed to end in a period. They aren't a short description and can consist of multiple sentences.
+I'm uncertain what to do about this since we can't update `wodan` to current master as it depends on a fork of `mirage-block` which creates additional packaging problems. So even if this gets fixed on master it doesn't really help us.
+
+I'm half-tempted to mark `wodan-irmin` as broken and wait this out?
