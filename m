@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: add desktop item
-Date: Fri, 29 Jan 2021 08:14:17 +0000
-Message-ID: <111042.c769651256@nixpkgs.nixlore.dev>
-In-Reply-To: <111042@nixpkgs.nixlore.dev>
-References: <111042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: 84.0.2 -> 85.0
+Date: Fri, 29 Jan 2021 08:19:46 +0000
+Message-ID: <111047.merged.1611908386@nixpkgs.nixlore.dev>
+In-Reply-To: <111047@nixpkgs.nixlore.dev>
+References: <111047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111042#issuecomment-769651256
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111047
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 111042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- vcv-rack
+Merged into master as ecdb02f7ea3e0783588b51192d71be83f4dad2b8.
