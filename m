@@ -1,34 +1,38 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.MathPlanePath: 127 -> 129
-Date: Fri, 29 Jan 2021 23:03:30 +0000
-Message-ID: <111222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.MathPlanePath: 127 -> 129
+Date: Fri, 29 Jan 2021 23:03:31 +0000
+Message-ID: <111222.patch.81228c93e797@nixpkgs.nixlore.dev>
+In-Reply-To: <111222@nixpkgs.nixlore.dev>
+References: <111222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111222/commits/81228c93e797b960462d67ca3758a3d4775d058e
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This fixes the build failure introduced by c5b0de9c6ba,
 which indirectly broke slic3r.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111222
-base-commit: 969befb51cc7460050ab3f2a8ac0986d2c6fc6a6
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 1d1557c6f074..515069b03c04 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12341,10 +12341,10 @@ let
+ 
+   MathPlanePath = buildPerlPackage {
+     pname = "Math-PlanePath";
+-    version = "127";
++    version = "129";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/K/KR/KRYDE/Math-PlanePath-127.tar.gz";
+-      sha256 = "1dzywpydigwyr38vz9f4yn7xkkk21vi6lyzjlyqv8iny0y0c7w20";
++      url = "mirror://cpan/authors/id/K/KR/KRYDE/Math-PlanePath-129.tar.gz";
++      sha256 = "0zirgq9n422wc1j95pijkr88wwmzhll5nxh3sb2vcxsh9l75v8cd";
+     };
+     propagatedBuildInputs = [ MathLibm constant-defer ];
+     buildInputs = [ DataFloat MathBigIntLite NumberFraction ];
