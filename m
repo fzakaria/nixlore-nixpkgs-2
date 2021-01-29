@@ -1,27 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.14.1 -> 2.0.1
-Date: Fri, 29 Jan 2021 00:06:31 +0000
-Message-ID: <108272.rc566491942@nixpkgs.nixlore.dev>
-In-Reply-To: <108272.rc566483042@nixpkgs.nixlore.dev>
-References: <108272@nixpkgs.nixlore.dev> <108272.rc566483042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_geogebra:_5-0-609-0_=E2=86=92_5-0-620-0,_geogeb?= =?utf-8?q?ra6:_6-0-609-0_=E2=86=92_6-0-620-0?=
+Date: Fri, 29 Jan 2021 00:10:48 +0000
+Message-ID: <108172.c769481664@nixpkgs.nixlore.dev>
+In-Reply-To: <108172@nixpkgs.nixlore.dev>
+References: <108172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108272#discussion_r566491942
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108172#issuecomment-769481664
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-> @@ -55,13 +55,16 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
-> [...]
->      # scripts and userscripts libs
->      tldextract beautifulsoup4
->      pyreadability pykeepass stem
-> -  ];
-> +    # extensive ad blocking
-> +    adblock
-> +  ]
-> +    ++ lib.optional (pythonOlder "3.9") importlib-resources
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Why should I change this?
+Result of `nixpkgs-review pr 108172` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- geogebra
+- geogebra6
