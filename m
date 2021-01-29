@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesurvey: mark as insecure
-Date: Fri, 29 Jan 2021 23:13:01 +0000
-Message-ID: <111218.c770098729@nixpkgs.nixlore.dev>
-In-Reply-To: <111218@nixpkgs.nixlore.dev>
-References: <111218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.hwi: reintroduce dropped dependencies
+Date: Fri, 29 Jan 2021 23:16:57 +0000
+Message-ID: <111183.c770099896@nixpkgs.nixlore.dev>
+In-Reply-To: <111183@nixpkgs.nixlore.dev>
+References: <111183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111218#issuecomment-770098729
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111183#issuecomment-770099896
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I'm under the impression this software hasn't really been maintained in nixpkgs for **many** years now... we might simply consider removing this package and the module :man_shrugging: 
+> Because upstream does not list them in their setup.py
 
-I'm good either way.
+HWI is common interface for accessing hardware wallets by different vendors. These deps need to be included, otherwise HWI is not able to work with these.
