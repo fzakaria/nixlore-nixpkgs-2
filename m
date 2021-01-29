@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deno: 1.6.3 -> 1.8.0 -> 1.8.1
-Date: Fri, 29 Jan 2021 19:04:58 +0000
-Message-ID: <110156.c769990966@nixpkgs.nixlore.dev>
-In-Reply-To: <110156@nixpkgs.nixlore.dev>
-References: <110156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
+Date: Fri, 29 Jan 2021 20:07:51 +0000
+Message-ID: <110405.c770022646@nixpkgs.nixlore.dev>
+In-Reply-To: <110405@nixpkgs.nixlore.dev>
+References: <110405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110156#issuecomment-769990966
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405#issuecomment-770022646
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm probably not going to bump the version to `1.7.1` until rusty_v8 on arm64 is fixed
-
----
-
-edit: `1.7.2` released, still waiting on aarch64 release of rusty_v8
+@SuperSandro2000 you still show as wanting changes. Anything in particular you're looking for from this patch to get it landed?
