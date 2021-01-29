@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix ar command path in GHC
-Date: Fri, 29 Jan 2021 20:48:18 +0000
-Message-ID: <110695.c770041749@nixpkgs.nixlore.dev>
-In-Reply-To: <110695@nixpkgs.nixlore.dev>
-References: <110695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oraclejdk8: 8u271 -> 8u281
+Date: Fri, 29 Jan 2021 21:11:25 +0000
+Message-ID: <110798.merged.1611954685@nixpkgs.nixlore.dev>
+In-Reply-To: <110798@nixpkgs.nixlore.dev>
+References: <110798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110695#issuecomment-770041749
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110798
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed 8fae904eb6ac3e5cb863f9679d2190652686e3b5 to `haskell-updates`. Let's hope that the test builds succeed on Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+Merged into master as 526738a799e2654366d1c5a1d7f5249ecb7ab1ed.
