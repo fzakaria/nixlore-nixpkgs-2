@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: 3.25.0 -> 3.26.0
-Date: Fri, 29 Jan 2021 05:16:36 +0000
-Message-ID: <111117.patch.fe1239c794be@nixpkgs.nixlore.dev>
-In-Reply-To: <111117@nixpkgs.nixlore.dev>
-References: <111117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.postgis: 3.1.0 -> 3.1.1
+Date: Fri, 29 Jan 2021 05:18:32 +0000
+Message-ID: <111118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111117/commits/fe1239c794bee7872d69160659099d7668ee61c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111118
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lean/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index 1f3f7afa9d1b..7749f4fd72dd 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lean";
--  version = "3.25.0";
-+  version = "3.26.0";
- 
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-     repo   = "lean";
-     rev    = "v${version}";
--    sha256 = "sha256-/TlVoqgTGhRfC8d70kXc+VsEkURUksKNGRjYcww+F8g=";
-+    sha256 = "sha256-xCULu6ljfyrA/Idr/BJ+3rLVmQqJZPoo+a7s++u50zU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Motivation for this change
+
+https://postgis.net/2021/01/28/postgis-3.1.1/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111118
+base-commit: 27c60f4959e445498c14eb8901031923f28b4fe0
