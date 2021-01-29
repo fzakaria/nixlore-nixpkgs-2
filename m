@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test/dnscrypt-wrapper: fix test
-Date: Fri, 29 Jan 2021 19:34:56 +0000
-Message-ID: <110871.merged.1611948896@nixpkgs.nixlore.dev>
-In-Reply-To: <110871@nixpkgs.nixlore.dev>
-References: <110871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
+Date: Fri, 29 Jan 2021 19:35:37 +0000
+Message-ID: <110615.c770006404@nixpkgs.nixlore.dev>
+In-Reply-To: <110615@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110871
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-770006404
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 454da6cd6bb1938791d30bf72f6b9c93d674c458.
+That should work. We do something similar in fwupd (copy the data to `passthu` and then check consistency in `passthru.tests`): https://github.com/NixOS/nixpkgs/blob/aa48e205a2e0516ff4b96c79eeb666aaaccd418c/pkgs/os-specific/linux/firmware/fwupd/default.nix#L275-L330
