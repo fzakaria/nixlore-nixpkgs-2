@@ -1,38 +1,32 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libxslt: use python3 on darwin
-Date: Fri, 29 Jan 2021 22:08:50 +0000
-Message-ID: <111212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libxslt: use python3 on darwin
+Date: Fri, 29 Jan 2021 22:08:51 +0000
+Message-ID: <111212.patch.b5e6d5606e93@nixpkgs.nixlore.dev>
+In-Reply-To: <111212@nixpkgs.nixlore.dev>
+References: <111212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111212/commits/b5e6d5606e93ef47bbdde7fe61c99a42fcac2b20
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-See #63174 where the condition was first introduced. In #77610 it was dropped for libxml2
-
-Not having python2 helps with #105026.
-
-cc @NixOS/darwin-maintainers
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See #63174 where the condition was first introduced.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111212
-base-commit: 2c6ca9ac8acc3fdc99fb22d7152da09c6e321cc0
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bec49463f9d0..bc814a00e448 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15555,7 +15555,7 @@ in
+   libxmp = callPackage ../development/libraries/libxmp { };
+ 
+   libxslt = callPackage ../development/libraries/libxslt {
+-    python = if stdenv.isDarwin then python2 else python3;
++    python = python3;
+   };
+ 
+   libxsmm = callPackage ../development/libraries/libxsmm { };
