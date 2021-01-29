@@ -1,37 +1,214 @@
-From: "Greizgh" <greizgh@ephax.org>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 11.0.3 -> 12.0.2
-Date: Fri, 29 Jan 2021 08:21:57 +0000
-Message-ID: <111132.patch.3a6548807b03@nixpkgs.nixlore.dev>
-In-Reply-To: <111132@nixpkgs.nixlore.dev>
-References: <111132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.ICU: update to 66108 and restruct
+Date: Fri, 29 Jan 2021 08:22:42 +0000
+Message-ID: <111129.c769655043@nixpkgs.nixlore.dev>
+In-Reply-To: <111129@nixpkgs.nixlore.dev>
+References: <111129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111132/commits/3a6548807b0360086497ff9ecdfd510d3364a3f5
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111129#issuecomment-769655043
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/keycloak/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm not too familiar with the darwin bootstrap, how was this determined?
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index 91234cdb4100..468904b3f0d0 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname   = "keycloak";
--  version = "11.0.3";
-+  version = "12.0.2";
- 
-   src = fetchzip {
--    url    = "https://downloads.jboss.org/keycloak/${version}/keycloak-${version}.zip";
--    sha256 = "15fw49rhnjky108hh71dkdlafd0ajr1n13vhivqcw6c18zvyan35";
-+    url    = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
-+    sha256 = "006k6ac00iz61s6hi3wzj6w71mhhv7n00vh82ak4yhwr97jffqbz";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+a stupid way, we count.
+```
+these derivations will be built:
+  /nix/store/1drajmhknsnwpmny2andi77j82qf1rvq-dyld-433.5-osx-10.12.6.drv
+  /nix/store/6h23dgkwbpbiaxixp7dd9bs6sv8866mx-CarbonHeaders-18.1-osx-10.6.2.drv
+  /nix/store/76yggijliwrk7m0vj46ilxv86pxfxvqd-CommonCrypto-60092.50.5-osx-10.12.6.drv
+  /nix/store/8awm80mcfjx6a7yccgmbvn8g4sk9qy9p-libutil-47.30.1-osx-10.12.6.drv
+  /nix/store/9f11wn3s1rq6jahk7x9n4ds55j8daa6r-libclosure-65-osx-10.11.6.drv
+  /nix/store/aa6mhln3i9p8ryzxk86aql33p9nqyy0j-hfs-366.70.1-osx-10.12.6.drv
+  /nix/store/aggkb4calnp2liy3afvbpvpskrg26hj2-Libm-2026-osx-10.7.4.drv
+  /nix/store/disp24wck6669q83am7v5xink0i3kvl2-launchd-842.92.1-osx-10.9.5.drv
+  /nix/store/dpp3xb8yl2z7p3a87r6b27d50vay3p9s-ppp-838.50.1-osx-10.12.6.drv
+  /nix/store/9gs28p8z6wn47a936zj89g529yifrxaj-libiconv-50-osx-10.12.6.drv
+  /nix/store/x13p1v9lb0isq2li8zxfykh9n76jcg3s-gettext-0.21.drv
+  /nix/store/vyixrmh7nf22608wbcfa8m9ch6vnwlq9-perl5.32.0-gettext-1.07.drv
+  /nix/store/nmwsfi6219nvlvq92pvrkg4ll6y1pyik-help2man-1.47.16.drv
+  /nix/store/01qs62bzrrigwx9nggj8zqjb44mpac5v-libtool-2.4.6.drv
+  /nix/store/a34pbgkna6kqx49685pi9gmkjlwz6ggg-hook.drv
+  /nix/store/p6lsp203ljz1pn6c29lc99wmc3w2fzdq-flex-2.6.4.drv
+  /nix/store/hnva07i2961lmy5lgff41k93lsi4pvyr-bootstrap_cmds-93-dev-tools-7.0.drv
+  /nix/store/n9an32czriw29l8rzsk5ziv3idngp01c-Security-55471.14.18-osx-10.9.5.drv
+  /nix/store/ar4ic83j23mpq29bc429v9rrldadh6f8-texinfo-6.7.drv
+  /nix/store/38xqh41zs64mbnhwcy9blw0smin2k93q-binutils-2.35.1.drv
+  /nix/store/ldmdghw82zwk0g3kgv2dghbanksvsg9a-gnugrep-3.6.drv
+  /nix/store/qa3xpzvpjrkkiwrh0k3lng7jb0ymgblw-binutils-wrapper-2.35.1.drv
+  /nix/store/9b3iqr1kpamkwlx5q0hmr6g80y9gba0f-bash-4.4-p23.drv
+  /nix/store/ap0s1wlf3a5dixl79fbnh37vy10qnnzh-bzip2-1.0.6.0.1.drv
+  /nix/store/81fja6xxzh1xv0ya23f402qkmv5s0c18-python3-minimal-3.8.7.drv
+  /nix/store/syv0ixmzqjiwxv22jf75xk6cq95mn65p-xnu-3789.70.16-osx-10.12.6.drv
+  /nix/store/qc9q85bp1a7pyjcvp9rgnfqwpd04wc1q-IOKit--osx-10.11.6.drv
+  /nix/store/w8zbgnakznppmyzqvf2yvylasw1vgdv6-eap8021x-222.40.1-osx-10.11.6.drv
+  /nix/store/dza1g7lmq16mdcvzzvw2l05p6wi3byk8-configd-453.19-osx-10.8.5.drv
+  /nix/store/hymrcaliqmy3r7nnzmig6gfwdyijirlz-Libinfo-477.50.4-osx-10.11.6.drv
+  /nix/store/zpblcrxasgkzajppfl0ll9ia3qzzg8k4-mDNSResponder-765.50.9-osx-10.12.6.drv
+  /nix/store/dxcxip3kw10m9gmq4n5kb4615az514ds-libresolv-64-osx-10.12.6.drv
+  /nix/store/ycjxgbg7nlbrycfk6cf4qiad4indyf8x-libdispatch-442.1.4-osx-10.10.5.drv
+  /nix/store/f3mlrcc1l6wjvjv31811404hcnc3rqpv-libpthread-218.60.3-osx-10.12.6.drv
+  /nix/store/g2hhgxw8kf8l7s01njp2wn5nn1wjjgzr-architecture-268-osx-10.11.6.drv
+  /nix/store/wq7p9l98shhpbbz9561gdvclp8hvllsy-lzip-1.22.drv
+  /nix/store/3yxx96dfnjixv499ad1ayhibsp20y811-ed-1.17.drv
+  /nix/store/fzv3y22sb0nk7jaipa42li220v8g7mbc-Libc-825.40.1-osx-10.8.5.drv
+  /nix/store/h2r5q1iw7nv9p76p5ih7wz800mj5sbf5-Libc-1158.50.2-osx-10.12.6.drv
+  /nix/store/jvlwqi1ncsgfwnqb0bg0832l8in8gii2-copyfile-138-osx-10.12.6.drv
+  /nix/store/bxvsx8wgs717wybirrfs209rqlcqjkcs-hook.drv
+  /nix/store/91pb1kmlx7l44f1071a0vnap5fqzflb8-bsdmake-24-dev-tools-3.2.6.drv
+  /nix/store/wv1dnsyxnbq7s10jf23030v26bjgqk9j-adv_cmds-119-osx-10.5.8.drv
+  /nix/store/7ac835z5zp4p11j5g9jljx7vfz80q827-ps-1003.1-2008.drv
+  /nix/store/qg3dgn4kbc94aaxh5zx8759wy2vhiky8-pkg-config-0.29.2.drv
+  /nix/store/wk9jz02izgngrcfl4l2z0rfpcv3235aq-pkg-config-wrapper-0.29.2.drv
+  /nix/store/pzdj23c73hjxswgx0jyh6ilnaylhx44b-cmake-boot-3.19.3.drv
+  /nix/store/zvg00v80anr73c3pw3cwa9vykcxxdpz5-ncurses-6.2.drv
+  /nix/store/51kac24y1df6ax7myggivfr67mm46q08-libtapi-1100.0.11.drv
+  /nix/store/wz97s66l61q8lm6mhscg6w78ckrc5bbl-objc4-709.1-osx-10.12.6.drv
+  /nix/store/n1j63c6ya8lzzp0viichrkhrgk6sbhxa-cctools-port-949.0.1.drv
+  /nix/store/vvf9sd1rfi38ywlk6wasiq9ahi14lj1l-Libnotify-165.20.1-osx-10.12.6.drv
+  /nix/store/wf3hgxmpn1mnv633mxc43bir2hmzg4dy-Csu-85-osx-10.11.6.drv
+  /nix/store/xgcxk7pbdhmfhir5jla75g6b23zjk2dq-libplatform-126.50.8-osx-10.12.6.drv
+  /nix/store/y6cbpyjc8rbq85hpl18mlfawqa8rg24p-removefile-45-osx-10.12.6.drv
+  /nix/store/s9n7b9xpc4qmh21p895q8qxd1p155xfx-Libsystem-1238.60.2-osx-10.12.6.drv
+  /nix/store/ihhv2v158dmd4yw277kw2mfb6zf9plah-bootstrap-stage0-binutils-wrapper-.drv
+  /nix/store/f5jvphn6q1nnnpb553kk9kpy4zd9pspn-bootstrap-stage0-clang-wrapper-7.1.0.drv
+  /nix/store/fq8n08w4x75042zkq7vgdkdsgack6gyi-ICU-66108-macos-11.0.1.drv
+  /nix/store/yimlwwphv1mvim0v2x4yxi0gpffnqcs9-re2c-1.3.drv
+  /nix/store/gz37s2v4kwbifainvpc6164a0d5487ah-ninja-1.10.2.drv
+  /nix/store/rlbnsb890rb8pjhy4ap4jn9kchsvl4by-nghttp2-1.41.0.drv
+  /nix/store/y76z24a1i9n08xdfkgdxfrjg86ikfrc4-libkrb5-1.18.drv
+  /nix/store/ny2mpp8rr81ql84asix2gsczij262diz-curl-7.74.0.drv
+  /nix/store/xfblvvnzmzf9nahdzcyz23k23v7f96j3-libxml2-2.9.10.drv
+  /nix/store/c7b2y2hc74qj92vymhaazdgy5zw0yxk5-swift-corefoundation.drv
+  /nix/store/2py7hnawv2frym5yn2rykw630bi4i42q-bootstrap-stage2-stdenv-darwin.drv
+  /nix/store/yjq460fiblal79is02ypwvlxx2sk03da-bootstrap-stage2-stdenv-darwin.drv
+  /nix/store/8plpcdmc106cz73x3va38myc2rjz8g2s-libiconv-50-osx-10.12.6.drv
+  /nix/store/w842ynwp1iwm0bsbwf365yxqiv7gn2y9-pcre-8.44.drv
+  /nix/store/7yrbyia7w88lcx5ia4ml3y2sqd5890gh-gnugrep-3.6.drv
+  /nix/store/1n51yqd2crmyza19vqnpr1aydpn6izr3-texinfo-6.7.drv
+  /nix/store/dim9515kbny0l407mby0dvfnygqrk7x3-binutils-2.35.1.drv
+  /nix/store/q9d5yh5zsilwb7sv2yamg7x9i7xb3m9r-expand-response-params.drv
+  /nix/store/rsw05flfz4zcdks2zcpb79prndjr6amr-binutils-wrapper-2.35.1.drv
+  /nix/store/40h6a9zfgydxhkac6sfp09w861glpbfi-bash-4.4-p23.drv
+  /nix/store/5x7rgskm2j1s41bjffzklaf9inikaf1p-bootstrap-stage0-clang-wrapper-7.1.0.drv
+  /nix/store/vxwwf7d03895r0i2x7rcwdjnzbsz5l5c-bootstrap-stage2-stdenv-darwin.drv
+  /nix/store/3sm2vprkzin09nyzlsjqxzh00i68gla4-libc++abi-7.1.0.drv
+  /nix/store/d9iikprcaw7ki9k6yw8h2p5889kk8j6g-hook.drv
+  /nix/store/rx9jlxl8dv3hcacch0mpds5drb1zxfgd-libc++-7.1.0.drv
+  /nix/store/8r9dzfbx5ml45vhidipgjh99najmx47s-bootstrap-stage0-clang-wrapper-7.1.0.drv
+  /nix/store/dxr4nrjkvy49symfpvqajxzbm8m85jkf-hook.drv
+  /nix/store/h5c7xygalwpirn0ahsxb3w4ay92n4sjn-hook.drv
+  /nix/store/lfz4zbd8059jg9l0fm1al1v04dbfczy2-bsdmake-24-dev-tools-3.2.6.drv
+  /nix/store/s1zcbxymddahh72jjfihs3lr74iqa2c0-adv_cmds-119-osx-10.5.8.drv
+  /nix/store/pljc0dlhkir4rdcn6vygm991gfm0v95d-bootstrap-stage3-stdenv-darwin.drv
+  /nix/store/dw77kh8z2f0sihg9wnjm7sqx8g3zv9il-bootstrap-stage3-stdenv-darwin.drv
+  /nix/store/xvwc6slr02k5c4xvx0xzj4ly88vdpid7-hook.drv
+  /nix/store/035sy8g4b8lw3d4zxncl3mlv9h0s8wq3-bzip2-1.0.6.0.1.drv
+  /nix/store/37l923jiswxqqjzagmbl82apxrpxqv5b-gmp-6.2.1.drv
+  /nix/store/9hcixrb2a0sgkx2c7fdnsbnbl7brhzap-xz-5.2.5.drv
+  /nix/store/d51smh7y7iq1gl4arzsgj83066195b4i-coreutils-8.32.drv
+  /nix/store/3xhdlvs5c9pqfcp5k0np0xv2vjxl8wyb-pcre-8.44.drv
+  /nix/store/mrs12ygwlwksbizk9giyj7f6r34sfllc-gnugrep-3.6.drv
+  /nix/store/4d1n1iaf3vb09g9b63lk63i3yc7qdk1f-objc4-709.1-osx-10.12.6.drv
+  /nix/store/fm87fx0haw4r2f59cidhdhfb71fsrg8w-ncurses-6.2.drv
+  /nix/store/a09sh7n8303yf10wjn8ay1bzdi5lg9w4-libtapi-1100.0.11.drv
+  /nix/store/xvshmhv8a0y3x1s8wzm79z4kg5hbq53d-install-shell-files.drv
+  /nix/store/3pr660kx0xlmb3z2iv7ifmnpg1xlp7af-cctools-port-949.0.1.drv
+  /nix/store/ki563n330nj6qgijvsv7ybp3ca1ws7zd-libffi-3.3.drv
+  /nix/store/jhivgs1g3ayfikmcwkxvwjmx62rrm580-hook.drv
+  /nix/store/yls64hx3dxhfw7c038hx413ylgknj3iw-zlib-1.2.11.drv
+  /nix/store/s4irsiys6bpb5f17g8mkqlviz8ibvks8-libxml2-2.9.10.drv
+  /nix/store/8f89k2yd7q0g06jfiz8rh1qmg4wsp4sr-llvm-7.1.0.drv
+  /nix/store/szdra7mc349l81l67l60rdpnzwa7qfbh-texinfo-6.7.drv
+  /nix/store/8hzrh01888vm1imrb8glvnsvva5sh0an-binutils-2.35.1.drv
+  /nix/store/n98rfgbjwhvvwzv8ni4rakmasjabb9a7-cctools-binutils-darwin-949.0.1.drv
+  /nix/store/wdigfxsq0fxj2g2q32pfblip18k89ysp-expand-response-params.drv
+  /nix/store/4xv1agyfibwwhls7ysbca2kasx41byx3-cctools-binutils-darwin-wrapper-949.0.1.drv
+  /nix/store/l0vksk4hflb2xjjvwvxdpcbpcyb5rzxl-hook.drv
+  /nix/store/v98fp107nblw9x3qx32bkw4s6dazsbs0-lld-7.1.0.drv
+  /nix/store/kcxkbq6gfw2qlgdg3fl0f5favs8glpdb-clang-7.1.0.drv
+  /nix/store/vf5cdbj0sj8b4kiz5pzq9w774fhsxwb3-compiler-rt-7.1.0.drv
+  /nix/store/kbxjna4gwkkk38qhpizqy56f5ncdw7ss-clang-wrapper-7.1.0.drv
+  /nix/store/r8nffv050mhbdwgv3rxl6ig9yrlb85ba-ICU-66108-macos-11.0.1.drv
+  /nix/store/5rm3ibf7kk2ng6zg21vx7gljw9s53yla-swift-corefoundation.drv
+  /nix/store/kwiy36wanj43jcv3ahsi23fz40p0jrhj-bootstrap-stage4-stdenv-darwin.drv
+  /nix/store/0ihn79c02pivfhvmqbrlviagcigkalia-perl-5.32.0.drv
+  /nix/store/brlb9r2gpqs98rny8s77d05zcmnxhpxn-gettext-0.21.drv
+  /nix/store/a1yg75wax8wxv05r4gggs0cvv6v7qi13-texinfo-6.7.drv
+  /nix/store/5w357skwiyqi51lzly3lidrjkw0rbmnv-gnum4-1.4.18.drv
+  /nix/store/nn279g9l7391aprw3p90sbxhha7iif3g-bison-3.7.4.drv
+  /nix/store/1jbyygaz9k26xp7c8yasggvl4b846wzf-binutils-2.35.1.drv
+  /nix/store/fpgf1kn0r1ymgrzpaj0w3183w9bpj695-perl5.32.0-gettext-1.07.drv
+  /nix/store/d78jffbq57xnkyixjnf1vxdnhqdjdb05-help2man-1.47.16.drv
+  /nix/store/9i1pc3nw52r2diwqqcfl4fk0wwlvhcmb-libtool-2.4.6.drv
+  /nix/store/hd50b3s9p5lpl7y4w2gakq752b26qqd9-autoconf-2.70.drv
+  /nix/store/b82pavyz56cddp4rkr0lzcaiqj8bfarb-automake-1.16.3.drv
+  /nix/store/fqpj4qkskkmr9csnk6kbhdlxrnc9z481-bootstrap-stage4-stdenv-darwin.drv
+  /nix/store/58vcvvzipskzqm7dzg6vzw0hc4wzklxc-hook.drv
+  /nix/store/7qi1h44rlqhql21gmmfyhf36fxvp4ffm-install-shell-files.drv
+  /nix/store/7wasiddk59c4vqnljw64v6vf65rkbxpv-libtapi-1100.0.11.drv
+  /nix/store/pc73c4njr7xl6svj4j0q7cagcsf1wvhl-objc4-709.1-osx-10.12.6.drv
+  /nix/store/9i60nmxyjdq8ma71xmql3hcspgdsf6k4-cctools-port-949.0.1.drv
+  /nix/store/4rni4j214vvv6dp7wzxcv0sjq1ff4ws0-cctools-binutils-darwin-949.0.1.drv
+  /nix/store/65wvna3gf3lny378cpxz4wm6yz2knc76-ICU-66108-macos-11.0.1.drv
+  /nix/store/sks8l2ykw8rp7aik6fnw2qk4bh5va6rj-openssl-1.1.1i.drv
+  /nix/store/dfgkad5hkby73jgal80jw4wj5qcpl1xs-libssh2-1.9.0.drv
+  /nix/store/1v9qkp8r5wy1ml84n1phd1x90sdkqv7f-pkg-config-0.29.2.drv
+  /nix/store/dipfcqmfvinb6l65clr5dp51n48h54ag-pkg-config-wrapper-0.29.2.drv
+  /nix/store/syn3k63nnhpwpscn7yibfd3yjsszrcld-flex-2.6.4.drv
+  /nix/store/vpl9yrq281n9zg8byhi34h9vs8gzzjr9-bootstrap_cmds-93-dev-tools-7.0.drv
+  /nix/store/fnfmwq3jbwzidnywsflgp5p0vywiisb2-libkrb5-1.18.drv
+  /nix/store/v8crpsf22jz5bz2mn796mk93wqp698ap-c-ares-1.17.1.drv
+  /nix/store/vr2hswyy6mws9pwzlmy5lsnijqdcxp4p-libev-4.33.drv
+  /nix/store/ly4shcp8sa80b2v9456f0m1sj7vhn61d-nghttp2-1.41.0.drv
+  /nix/store/wjn5n3qldmh8xcd3v4nixas0p3aa6zyf-curl-7.74.0.drv
+  /nix/store/64r7l25mfl3akv4wq5anfk4j0ladmj49-swift-corefoundation.drv
+  /nix/store/k19gpp58cg4jny1lv48hirm7glpfp3nx-setup-hook.drv
+  /nix/store/8czi2v2r5z0w2f67ry0ycxxjmjb4h25a-gzip-1.10.drv
+  /nix/store/kfnix98qw2kcm64d8i794hsgncwir2h3-lzip-1.22.drv
+  /nix/store/z25xwi629d4hjn5ld71nxki7ni3h720d-ed-1.17.drv
+  /nix/store/8q2355bc3r7da4if5y6jrk01pf69wk08-patch-2.7.6.drv
+  /nix/store/a18hjrf5z2j8gqypfzv99y8b4997i4xc-gawk-5.1.0.drv
+  /nix/store/c8pp0vh7h8f9zvc3nvhw8gzpqm8xzqim-findutils-4.7.0.drv
+  /nix/store/vk4b0kzkw0gmq8za7s3y4nra6xnhpj24-expand-response-params.drv
+  /nix/store/f30228in45i11vdrzyjy6qx59dyf73pj-cctools-binutils-darwin-wrapper-949.0.1.drv
+  /nix/store/n5h9smq23wlgd2mf9w8qiz1400rpn40g-gnutar-1.32.drv
+  /nix/store/scjwgi6my2v6jmjg0f0vfvqklyvdkq93-clang-wrapper-7.1.0.drv
+  /nix/store/v0kjsd2b2w2qicbmxnjxcs0wy3w3hqzg-gnused-4.8.drv
+  /nix/store/x7rkh5dm7qf20jssiqf7fq1554badg58-diffutils-3.7.drv
+  /nix/store/xf244d92psvvwlrzsgx425df4xkq1w6k-gnumake-4.3.drv
+  /nix/store/q77adx54x17vrnlrmzddhmd3hkjscns7-stdenv-darwin.drv
+  /nix/store/017ir36flf5px24kmr6vg1ahxwid9dpb-gnum4-1.4.18.drv
+  /nix/store/4ghflshak5619bq13xwdqi6viksrzn5z-gettext-0.21.drv
+  /nix/store/l6wx39g0lx8azqjh6w24nxl79dn3yfyr-perl-5.32.0.drv
+  /nix/store/4gvmhfxdnizm4yidgsmwvlg2aycdml3b-perl5.32.0-gettext-1.07.drv
+  /nix/store/3r0cffadns592lrwljy5malshvv8bp80-help2man-1.47.16.drv
+  /nix/store/4jr1nmfmr44s3s1m27g7ilclmy7y4jdw-gdbm-1.19.drv
+  /nix/store/4kli7isinjqhnfbf40fgzhahzya5wyzp-readline-6.3p08.drv
+  /nix/store/63b902syaanjx17q2pwsaa1rmz8476vx-bison-3.7.4.drv
+  /nix/store/fy6rsx6f7mnsgm2xfprwpx1rq9wdlhds-autoconf-2.70.drv
+  /nix/store/fg8kl9i24dxm6nagyqsz67z2pbzhhazn-automake-1.16.3.drv
+  /nix/store/p2j0ga52y1cki8rlir2hw0s6s317a1j5-libtool-2.4.6.drv
+  /nix/store/v7lzj3n7lf2a25iz5rza19yi1riazzrx-stdenv-darwin.drv
+  /nix/store/k95pd10447j7g0qn8skv5cg92510yhqw-hook.drv
+  /nix/store/gsgfjv0gb3xk9vmxfdz45z5bncfbaysz-flex-2.6.4.drv
+  /nix/store/jivyhz5m5zr359jb3bnkz4xckbji48qd-unifdef-2.6.drv
+  /nix/store/nvkh25xi7rjxdnl6a014sb7gjhfqhgzi-bootstrap_cmds-93-dev-tools-7.0.drv
+  /nix/store/grm78a97m6nm706hmlqfsnk2yd2i6vgr-xnu-3789.70.16-osx-10.12.6.drv
+  /nix/store/4kzmf7lf8gvsng7h5fc7igawm9sf9kr2-IOKit--osx-10.11.6.drv
+  /nix/store/71mra8dh8x4z4zg5ff53p2qcsq7x5siq-sqlite-3.34.1.drv
+  /nix/store/9mjphmi7bd01hh3anp90lqvxq3xk8c01-eap8021x-222.40.1-osx-10.11.6.drv
+  /nix/store/cd4r90dkyqznzbvqnjvlfmkpl9skzyk1-nuke-references.drv
+  /nix/store/d16lnrvpkj82cl5pm90s0ih45nzj3faj-Security-55471.14.18-osx-10.9.5.drv
+  /nix/store/hl6yx2n7285hfbvr1xg375kj95g0b7kw-python-setup-hook.sh.drv
+  /nix/store/pdx3a6abipw22wz8bdxprlharlv1796j-launchd-842.92.1-osx-10.9.5.drv
+  /nix/store/pq64fa7fna02ycqzy6xgycskrxsklcx4-ppp-838.50.1-osx-10.12.6.drv
+  /nix/store/mzn8ajvli4b35jg4fpadfbcwqi9bwyq0-configd-453.19-osx-10.8.5.drv
+  /nix/store/ra0qlnkqzj60zmx84sidgq0im8p1lyaj-openssl-1.1.1i.drv
+  /nix/store/xja5mj5fjlghlaf2p1w14k5ymkpnviaw-expat-2.2.10.drv
+  /nix/store/rdakwj75ad4qcmpdzpbwk7sq57xbwqqr-python3-3.8.7.drv
+  /nix/store/wcdpaxprx74dp7kdka85rj6iq5h2ngbr-ICU-66108-macos-11.0.1.drv
+```
