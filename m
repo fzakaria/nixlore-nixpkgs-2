@@ -1,19 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.19.86 -> 1.19.88
-Date: Fri, 29 Jan 2021 08:04:41 +0000
-Message-ID: <111064.r579018092@nixpkgs.nixlore.dev>
-In-Reply-To: <111064@nixpkgs.nixlore.dev>
-References: <111064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipscan: 3.7.3 -> 3.7.4
+Date: Fri, 29 Jan 2021 08:05:06 +0000
+Message-ID: <111112.c769647136@nixpkgs.nixlore.dev>
+In-Reply-To: <111112@nixpkgs.nixlore.dev>
+References: <111112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111064#pullrequestreview-579018092
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111112#issuecomment-769647136
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 111112` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, works.
+  1 package built:
 
-Reviewed-by: danieldk <danieldk@users.noreply.github.com>
+- ipscan
