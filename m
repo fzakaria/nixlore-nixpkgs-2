@@ -1,38 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chisel: add release
-Date: Fri, 29 Jan 2021 20:20:46 +0000
-Message-ID: <111201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chisel: add release
+Date: Fri, 29 Jan 2021 20:20:47 +0000
+Message-ID: <111201.patch.68f9d0ee2725@nixpkgs.nixlore.dev>
+In-Reply-To: <111201@nixpkgs.nixlore.dev>
+References: <111201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111201/commits/68f9d0ee27257194fad91a2e094f50344da40804
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The builds didn't include the release details so far.
-```bash
-$ ./result/bin/chisel -h
-
-  Usage: chisel [command] [--help]
-
-  Version: 0.0.0-src (go1.15.7)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111201
-base-commit: 89220945cb84f697155a3fd807f74e39dab2fc9b
+ pkgs/tools/networking/chisel/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/chisel/default.nix b/pkgs/tools/networking/chisel/default.nix
+index d9f232132b91..975ba87027fd 100644
+--- a/pkgs/tools/networking/chisel/default.nix
++++ b/pkgs/tools/networking/chisel/default.nix
+@@ -17,6 +17,8 @@ buildGoModule rec {
+ 
+   vendorSha256 = "01wh8fn76jn8hnf7gj759k8dwqrr0p36xmsxfc8dayzinpl10fqv";
+ 
++  buildFlagsArray = [ "-ldflags=-s -w -X github.com/jpillora/chisel/share.BuildVersion=${version}" ];
++
+   # tests require access to the network
+   doCheck = false;
+ 
