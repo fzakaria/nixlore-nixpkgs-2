@@ -1,60 +1,33 @@
-From: "Mikhail Klementev" <blame@dumpstack.io>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.npyscreen: init at 4.10.5
-Date: Fri, 29 Jan 2021 12:14:16 +0000
-Message-ID: <111157.patch.5a6f18aa8e00@nixpkgs.nixlore.dev>
-In-Reply-To: <111157@nixpkgs.nixlore.dev>
-References: <111157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pylink-square: init at 0.8.1
+Date: Fri, 29 Jan 2021 12:17:10 +0000
+Message-ID: <111158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111157/commits/5a6f18aa8e00266e1d32a58d868f9d05ee647227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111158
 X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/npyscreen/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/npyscreen/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/npyscreen/default.nix b/pkgs/development/python-modules/npyscreen/default.nix
-new file mode 100644
-index 000000000000..1e93d54b3a29
---- /dev/null
-+++ b/pkgs/development/python-modules/npyscreen/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "npyscreen";
-+  version = "4.10.5";
-+
-+  src = fetchPypi {
-+   inherit pname version;
-+   sha256 = "0vhjwn0dan3zmffvh80dxb4x67jysvvf1imp6pk4dsfslpwy0bk2";
-+  };
-+
-+  # Tests are outdated
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Framework for developing console applications using Python and curses";
-+    homepage = "http://www.npcole.com/npyscreen/";
-+    maintainers = with maintainers; [ dump_stack ];
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 31451222e22e..b1a5aeb75c1c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4425,6 +4425,8 @@ in {
- 
-   nplusone = callPackage ../development/python-modules/nplusone { };
- 
-+  npyscreen = callPackage ../development/python-modules/npyscreen { };
-+
-   ntc-templates = callPackage ../development/python-modules/ntc-templates { };
- 
-   ntlm-auth = callPackage ../development/python-modules/ntlm-auth { };
+Adds pylink-square: python interface for the SEGGER J-Link.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111158
+base-commit: 552d7182874ef1b8fcf25c55d3777719a5ec7bfb
