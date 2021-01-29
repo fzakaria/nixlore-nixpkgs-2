@@ -1,19 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bpytop: 1.0.59 -> 1.0.61
-Date: Fri, 29 Jan 2021 16:02:25 +0000
-Message-ID: <111143.c769892525@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jan 2021 16:03:35 +0000
+Message-ID: <111143.r579395248@nixpkgs.nixlore.dev>
 In-Reply-To: <111143@nixpkgs.nixlore.dev>
 References: <111143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111143#issuecomment-769892525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111143#pullrequestreview-579395248
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/111143#issuecomment-769892525)
+- [ ] all depending packages build
+- [x] executables tested on x86_64
 
-- bpytop
+```bash
+...ew/pr-111143]$ ./results/bpytop/bin/bpytop -v
+bpytop version: 1.0.61
+psutil version: 5.8.0
+[...]
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
