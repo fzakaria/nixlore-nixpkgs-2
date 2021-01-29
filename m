@@ -1,33 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libschrift: 0.9.1 -> 0.10.0
-Date: Fri, 29 Jan 2021 11:40:24 +0000
-Message-ID: <111152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libschrift: 0.9.1 -> 0.10.0
+Date: Fri, 29 Jan 2021 11:40:25 +0000
+Message-ID: <111152.patch.ba01739945e5@nixpkgs.nixlore.dev>
+In-Reply-To: <111152@nixpkgs.nixlore.dev>
+References: <111152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111152/commits/ba01739945e59f1db1ad1e2a0cf8bd2908f8c432
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/tomolt/libschrift/blob/master/CHANGELOG.md#v0100>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111152
-base-commit: 5a10613362b0c0fca109b63f223c5bb59cc57ce3
+ pkgs/development/libraries/libschrift/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libschrift/default.nix b/pkgs/development/libraries/libschrift/default.nix
+index 3781d9346125..2601cc120a7e 100644
+--- a/pkgs/development/libraries/libschrift/default.nix
++++ b/pkgs/development/libraries/libschrift/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libschrift";
+-  version = "0.9.1";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tomolt";
+     repo = pname;
+-    rev = "c6d20460d6e602e8829d3a227fd7be4c4c3cda86";
+-    hash = "sha256-BuTmWaWFZ0DXujlbhbmK3Woit8fR9F4DWmKszHX6gOI=";
++    rev = "c207585486b3e78ec5506f55f5d56178f421a53c";
++    sha256 = "13qrplsi2a53s84giwnzqmn0zbslyaagvjn89wsn9fd90m2v2bs1";
+   };
+ 
+   postPatch = ''
