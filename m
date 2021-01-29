@@ -1,44 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosec: 2.5.0 -> 2.6.1
-Date: Fri, 29 Jan 2021 03:36:50 +0000
-Message-ID: <111105.patch.037250bf1c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <111105@nixpkgs.nixlore.dev>
-References: <111105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-cross: add ppc64le, ppc64le-musl
+Date: Fri, 29 Jan 2021 03:37:12 +0000
+Message-ID: <111106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111105/commits/037250bf1c0a68f726178b772bac9dc5064465ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111106
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gosec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Our support for ppc64le is pretty good now.
+Let's add these so it's easier to spot and rectify breakage.
 
-diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
-index 1ebb6e71713c..bbc19894661b 100644
---- a/pkgs/development/tools/gosec/default.nix
-+++ b/pkgs/development/tools/gosec/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.5.0";
-+  version = "2.6.1";
- 
-   subPackages = [ "cmd/gosec" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "securego";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0hwa4sxw9sqzivg80nqsi9g1hz8apnnck73x5dvnn1zbwvycx3g9";
-+    sha256 = "sha256-KMXRYudnJab/X6FBG0lnG9hHVmbKwnrN1oqkSn6q3DU=";
-   };
- 
--  vendorSha256 = "1lldi56kah689xf8n1hfpk9qy0gbci62xnjs5jrh54kbgka23gvw";
-+  vendorSha256 = "sha256-0yxGEUOame9yfeIErLESWY8kZtt7Q4vD3TU6Wl9Xa54=";
- 
-   doCheck = false;
- 
+The toolchains are already built for their bootstrap tools,
+so this shouldn't put much build strain on hydra.
+
+Tested `hydra-eval-jobs pkgs/top-level/release-cross.nix -I nixpkgs=.` locally.
+
+cc @NixOS/exotic-platform-maintainers
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111106
+base-commit: 30c2fb65feaf1068b1c413a0b75470afd351c291
