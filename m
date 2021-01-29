@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Fri, 29 Jan 2021 12:06:58 +0000
-Message-ID: <110615.c769766724@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Fri, 29 Jan 2021 12:49:46 +0000
+Message-ID: <110569.merged.1611924586@nixpkgs.nixlore.dev>
+In-Reply-To: <110569@nixpkgs.nixlore.dev>
+References: <110569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-769766724
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110569
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been busy with work and other stuff, planning to get back to this PR in the evening.
+Merged into master as b45d645405bebc2e87db68787a457ab26fe3bfd1.
