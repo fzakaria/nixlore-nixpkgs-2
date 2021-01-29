@@ -1,35 +1,28 @@
-From: "Andrew Fontaine" <andrew@afontaine.ca>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] common-config: Enable RX 6000 Series AMDGPU
-Date: Fri, 29 Jan 2021 17:03:58 +0000
-Message-ID: <111177.patch.6ebf1a17afe1@nixpkgs.nixlore.dev>
-In-Reply-To: <111177@nixpkgs.nixlore.dev>
-References: <111177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: init at 0.1.4
+Date: Fri, 29 Jan 2021 17:04:16 +0000
+Message-ID: <111151.rc566964503@nixpkgs.nixlore.dev>
+In-Reply-To: <111151.rc566954489@nixpkgs.nixlore.dev>
+References: <111151@nixpkgs.nixlore.dev> <111151.rc566954489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177/commits/6ebf1a17afe1ea5bc8ca73b90853a6450b557f64
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111151#discussion_r566964503
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The kernel config parameter `DRM_AMD_DC_DCN3_0` is required to enable
-the RX 6000 series GPUs, and is supported on kernels at least `5.9.12`.
+> diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+> @@ -0,0 +1,49 @@
+> +{ stdenv, lib, fetchurl, unzip }:
+> +let
 
-Source: https://wiki.gentoo.org/wiki/AMDGPU#Installation
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
+What do you mean by "resolve this let in"?
+This is how plenty of pre-built packages fetch dependencies.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index b8bb91b3b72c..bb429e0c999d 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -250,6 +250,8 @@ let
-       DRM_AMDGPU_SI = whenAtLeast "4.9" yes;
-       # (stable) amdgpu support for bonaire and newer chipsets
-       DRM_AMDGPU_CIK = whenAtLeast "4.9" yes;
-+      # amdgpu support for RX6000 series
-+      DRM_AMD_DC_DCN3_0 = whenAtLeast "5.9.12" yes;
-       # Allow device firmware updates
-       DRM_DP_AUX_CHARDEV = whenAtLeast "4.6" yes;
-     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux") {
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/virtualization/firecracker/default.nix#L3-L27
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/vscodium.nix#L3-L28
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/office/p3x-onenote/default.nix#L3-L31
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/broadcom-sta/default.nix#L3-L13
+
+If there's a better way I'm all ears
