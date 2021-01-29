@@ -1,27 +1,30 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keystone-engine: init at 0.9.2
-Date: Fri, 29 Jan 2021 17:27:03 +0000
-Message-ID: <111160.rc566978137@nixpkgs.nixlore.dev>
-In-Reply-To: <111160.rc566955280@nixpkgs.nixlore.dev>
-References: <111160@nixpkgs.nixlore.dev> <111160.rc566955280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] firefox: 84.0.2 -> 85.0; firefox-esr: 78.6.1esr -> 78.7.0esr
+Date: Fri, 29 Jan 2021 17:32:57 +0000
+Message-ID: <111180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111160#discussion_r566978137
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111180
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keystone-engine/default.nix b/pkgs/development/python-modules/keystone-engine/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +   inherit pname version;
-> +   sha256 = "1xahdr6bh3dw5swrc2r8kqa8ljhqlb7k2kxv5mrw5rhcmcnzcyig";
-> +  };
-> +
-> +  preConfigure = ''
-> +    sed -i "s;libkeystone.so;${keystone}/lib/libkeystone.so;" setup.py
+###### Motivation for this change
 
-Fixed.
+https://www.mozilla.org/en-US/firefox/85.0/releasenotes/
+
+Backport #110984 
+
+###### Things done
+
+- [x] Ran the nixos test for stable and esr
+- [x] Tested on x86_64-linux Wayland with Pipewire
+- [x] Tested on x86_64-linux X11
+- [ ] Tested on aarch64
+
+cc @ajs124 @taku0 @vcunat @lovesegfault
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111180
+base-commit: 22a2b332378b99461edeaf9754dc2d6b4a210148
