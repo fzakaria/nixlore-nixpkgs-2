@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gparted: 1.1.0 -> 1.2.0
-Date: Fri, 29 Jan 2021 23:22:04 +0000
-Message-ID: <111225.patch.5a6290d4361b@nixpkgs.nixlore.dev>
-In-Reply-To: <111225@nixpkgs.nixlore.dev>
-References: <111225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt_1_5: mark as insecure
+Date: Fri, 29 Jan 2021 23:32:48 +0000
+Message-ID: <111215.c770104549@nixpkgs.nixlore.dev>
+In-Reply-To: <111215@nixpkgs.nixlore.dev>
+References: <111215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111225/commits/5a6290d4361b579ac03a9e79219dd639f94d4180
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111215#issuecomment-770104549
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gparted/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I don't have a desktop nixos machine to test this on at the moment but the spotify fix should be very straightforward.
 
-diff --git a/pkgs/tools/misc/gparted/default.nix b/pkgs/tools/misc/gparted/default.nix
-index b1884da55535..3b63d7c02039 100644
---- a/pkgs/tools/misc/gparted/default.nix
-+++ b/pkgs/tools/misc/gparted/default.nix
-@@ -4,11 +4,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "gparted-1.1.0";
-+  name = "gparted-1.2.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gparted/${name}.tar.gz";
--    sha256 = "092rgwjh1825fal6v3yafq2wr0i61hh0a2n0j4296zn0zdx7pzp2";
-+    sha256 = "sha256-bJBxXSVNen7AIIspAHtkFg3Z+330xKp/jsLJ0jEUxxk=";
-   };
- 
-   # Tries to run `pkexec --version` to get version.
+Of course it's straightforward, but I won't be testing proprietary spotify either.
