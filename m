@@ -1,32 +1,22 @@
-From: "Varris" <varris@posteo.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: Enable CONFIG_UNICODE to support casefold
-Date: Fri, 29 Jan 2021 13:33:48 +0000
-Message-ID: <111163.patch.35b0fd41705a@nixpkgs.nixlore.dev>
-In-Reply-To: <111163@nixpkgs.nixlore.dev>
-References: <111163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scheme-manpages: 2020-08-14 -> 2021-01-17
+Date: Fri, 29 Jan 2021 13:39:29 +0000
+Message-ID: <111116.c769810561@nixpkgs.nixlore.dev>
+In-Reply-To: <111116@nixpkgs.nixlore.dev>
+References: <111116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111163/commits/35b0fd41705a88e80d7b46d07cbb645970d02c20
-X-GitHub-Login: varris1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111116#issuecomment-769810561
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required to mount filesystems with casefold enabled. Fixes #109432
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index b8bb91b3b72c..65c5c3d992ca 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -404,6 +404,8 @@ let
-       NLS_ISO8859_1    = module; # VFAT default for the iocharset= mount option
- 
-       DEVTMPFS = yes;
-+
-+      UNICODE = whenAtLeast "5.2" yes; # Casefolding support for filesystems
-     };
- 
-     security = {
+Result of `nixpkgs-review pr 111116` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- scheme-manpages
