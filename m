@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users: use proper name for per-user packages
-Date: Fri, 29 Jan 2021 20:31:08 +0000
-Message-ID: <110627.c770033654@nixpkgs.nixlore.dev>
-In-Reply-To: <110627@nixpkgs.nixlore.dev>
-References: <110627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix ar command path in GHC
+Date: Fri, 29 Jan 2021 20:48:18 +0000
+Message-ID: <110695.c770041749@nixpkgs.nixlore.dev>
+In-Reply-To: <110695@nixpkgs.nixlore.dev>
+References: <110695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110627#issuecomment-770033654
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110695#issuecomment-770041749
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/per-user-packages-fail-to-install-with-altered-user-name/11146/2
+I've pushed 8fae904eb6ac3e5cb863f9679d2190652686e3b5 to `haskell-updates`. Let's hope that the test builds succeed on Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
