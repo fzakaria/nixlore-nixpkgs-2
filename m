@@ -1,30 +1,17 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hostapd: add interface type
-Date: Fri, 29 Jan 2021 12:05:25 +0000
-Message-ID: <111155.patch.679e369ba26e@nixpkgs.nixlore.dev>
-In-Reply-To: <111155@nixpkgs.nixlore.dev>
-References: <111155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Update Haskell package set to Stackage Nightly 2021-01-29 (plus other fixes)
+Date: Fri, 29 Jan 2021 12:05:38 +0000
+Message-ID: <111156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111155/commits/679e369ba26ea24659f5594e358688874c4f46da
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111156
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/hostapd.nix | 1 +
- 1 file changed, 1 insertion(+)
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2021-01-29 20:00 +01:00. You can watch this live on Twitch at https://www.twitch.tv/peti343.
 
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index e9569b2ba6b9..f719ff59cc7f 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
-@@ -68,6 +68,7 @@ in
-       interface = mkOption {
-         default = "";
-         example = "wlp2s0";
-+        type = types.str;
-         description = ''
-           The interfaces <command>hostapd</command> will use.
-         '';
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111156
+base-commit: 454da6cd6bb1938791d30bf72f6b9c93d674c458
