@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gobgp: init at 2.23.0
-Date: Fri, 29 Jan 2021 08:47:07 +0000
-Message-ID: <111083.merged.1611910027@nixpkgs.nixlore.dev>
-In-Reply-To: <111083@nixpkgs.nixlore.dev>
-References: <111083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.somajo: 2.1.1 -> 2.1.2
+Date: Fri, 29 Jan 2021 08:50:24 +0000
+Message-ID: <111128.c769668352@nixpkgs.nixlore.dev>
+In-Reply-To: <111128@nixpkgs.nixlore.dev>
+References: <111128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111083
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111128#issuecomment-769668352
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94cafab3ad33fcf457966330b4b5ba57899ede50.
+> Could you please update the license details? `gpl3` is a legacy alias. The license seems to be [`gpl3Plus` ](https://github.com/tsproisl/SoMaJo/blob/master/setup.py#L59). Thanks
+
+Good catch. Tacked on another commit with the license update.
