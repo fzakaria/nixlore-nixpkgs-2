@@ -1,22 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.minimap-vim: init at 2021-01-04
-Date: Fri, 29 Jan 2021 20:46:52 +0000
-Message-ID: <111150.c770041046@nixpkgs.nixlore.dev>
-In-Reply-To: <111150@nixpkgs.nixlore.dev>
-References: <111150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.npyscreen: init at 4.10.5
+Date: Fri, 29 Jan 2021 20:48:04 +0000
+Message-ID: <111157.rc567085247@nixpkgs.nixlore.dev>
+In-Reply-To: <111157.patch.5a6f18aa8e00@nixpkgs.nixlore.dev>
+References: <111157@nixpkgs.nixlore.dev> <111157.patch.5a6f18aa8e00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111150#issuecomment-770041046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111157#discussion_r567085247
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/npyscreen/default.nix b/pkgs/development/python-modules/npyscreen/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, stdenv, buildPythonPackage, fetchPypi }:
 
-Result of `nixpkgs-review pr 111150` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+```suggestion
+{ lib, buildPythonPackage, fetchPypi }:
+```
 
-1 package built:
-
-- spacevim
+stdenv is not used.
