@@ -1,17 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.npyscreen: init at 4.10.5
-Date: Fri, 29 Jan 2021 16:08:55 +0000
-Message-ID: <111157.c769896454@nixpkgs.nixlore.dev>
-In-Reply-To: <111157@nixpkgs.nixlore.dev>
-References: <111157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_rocm: 4.0.0 -> 4.0.1
+Date: Fri, 29 Jan 2021 16:10:14 +0000
+Message-ID: <111171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111157#issuecomment-769896454
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111171
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One issue here is that the last release of `npyscreen` was made over 5 years ago.
+###### Motivation for this change
 
-If it's a dependency of something else then the upstream of the consumers should be poked to migrate to `urwid` or `Python Prompt Toolkit` which are both active projects.
+ROCm 4.0.1 has been released:
+
+https://rocmdocs.amd.com/en/latest/Current_Release_Notes/Current-Release-Notes.html#amd-rocm-release-notes-v4-0-1
+
+According to the notes, this release adds support for RHEL 8.3. The only changed package is in their LLVM fork, but it seems that the changes are not related to RHEL 8.3, so they might be useful to have.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111171
+base-commit: 0a9982fb3ee5547b0220f1af95f880c2e8c114e3
