@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt default network is broken
-Date: Fri, 29 Jan 2021 09:29:41 +0000
-Message-ID: <110142.c769689516@nixpkgs.nixlore.dev>
-In-Reply-To: <110142@nixpkgs.nixlore.dev>
-References: <110142@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Fri, 29 Jan 2021 09:40:39 +0000
+Message-ID: <110184.c769695463@nixpkgs.nixlore.dev>
+In-Reply-To: <110184@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110142#issuecomment-769689516
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#issuecomment-769695463
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfmoraes have you updated to the latest nixos-unstable version? This issue itself should be fixed and you should probably create a new issue if your problem persists.
+@sternenseemann, don't know, unfortunately I don't know much of OCaml.
