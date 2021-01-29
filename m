@@ -1,26 +1,36 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] universal-ctags: bump to p5.9.20210124.0 from git tags
-Date: Fri, 29 Jan 2021 22:43:20 +0000
-Message-ID: <111216.rc567133714@nixpkgs.nixlore.dev>
-In-Reply-To: <111216.patch.507b96eb3090@nixpkgs.nixlore.dev>
-References: <111216@nixpkgs.nixlore.dev> <111216.patch.507b96eb3090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limesurvey: mark as insecure
+Date: Fri, 29 Jan 2021 22:44:01 +0000
+Message-ID: <111218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111216#discussion_r567133714
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111218
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/universal-ctags/default.nix b/pkgs/development/tools/misc/universal-ctags/default.nix
-> @@ -1,17 +1,17 @@
-> -{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, perl, pythonPackages, libiconv, jansson }:
-> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, perl, python3Packages, libiconv, jansson }:
->  
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation rec {
->    pname = "universal-ctags";
-> -  version = "unstable-2019-07-30";
-> +  version = "p5.9.20210124.0";
+###### Motivation for this change
+closes https://github.com/NixOS/nixpkgs/issues/101163
 
-`p` here is a bit confusing, since I cannot do uninstall of `universal-ctags`. Not sure what's the right way to address this.
+https://github.com/LimeSurvey/LimeSurvey/blob/3.x-LTS/docs/release_notes.txt lists many security fixes that our version is lacking.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @offlinehacker @davidak @aanderse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111218
+base-commit: 2726b2f79b68f5c89fa99d75976d69bff9f977b5
