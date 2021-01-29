@@ -1,36 +1,77 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.7.0 -> 1.9.0
-Date: Fri, 29 Jan 2021 05:47:23 +0000
-Message-ID: <100210.c769591094@nixpkgs.nixlore.dev>
-In-Reply-To: <100210@nixpkgs.nixlore.dev>
-References: <100210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
+Date: Fri, 29 Jan 2021 12:09:52 +0000
+Message-ID: <100519.c769768148@nixpkgs.nixlore.dev>
+In-Reply-To: <100519@nixpkgs.nixlore.dev>
+References: <100519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100210#issuecomment-769591094
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#issuecomment-769768148
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This move to 1.9 (technically the move to 1.8) broke libav_12
+Firstly, thank you @Baughn for putting this together. I'm using this PR to get NVIDIA PRIME working on my HP Pavilion Gaming 15-ec1047ax.
+
+I have an AMD Renoir-based iGPU and an NVIDIA GeForce GTX 1650 dGPU. The internal display is connected to the iGPU and the HDMI port is connected to the dGPU. Here's my annotated configuration:
 
 ```
-nix build nixpkgs.libav_12
-```
-```
-...
-  libavcodec/libvpx.c:66:42: error: 'VPX_IMG_FMT_RGB555_LE' undeclared (first use in this function); did you mean 'AV_PIX_FMT_RGB555LE'?
-     66 |     case AV_PIX_FMT_RGB555LE:     return VPX_IMG_FMT_RGB555_LE;
-        |                                          ^~~~~~~~~~~~~~~~~~~~~
-        |                                          AV_PIX_FMT_RGB555LE
-  libavcodec/libvpx.c:70:42: error: 'VPX_IMG_FMT_444A' undeclared (first use in this function); did you mean 'VPX_IMG_FMT_I440'?
-     70 |     case AV_PIX_FMT_YUVA444P:     return VPX_IMG_FMT_444A;
-        |                                          ^~~~~~~~~~~~~~~~
-        |                                          VPX_IMG_FMT_I440
-  make: *** [Makefile:48: libavcodec/libvpx.o] Error 1
-  make: *** Waiting for unfinished jobs....
+{ config, pkgs, lib, ... }:
+
+{
+ 
+  boot = {
+    # Support for the iGPU was added in Linux 5.10
+    kernelPackages = pkgs.linuxPackages_latest;
+    # The nouveau driver causes xorg to crash.
+    blacklistedKernelModules = [ "nouveau" "nvidiafb" ];
+    
+  environment.systemPackages = with pkgs; [
+    # A script to utilize offloading rendering to the dGPU.
+    (pkgs.writeShellScriptBin "nvidia-offload" ''
+      export __NV_PRIME_RENDER_OFFLOAD=1
+      export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+      export __GLX_VENDOR_LIBRARY_NAME=nvidia
+      export __VK_LAYER_NV_optimus=NVIDIA_only
+      exec -a "$0" "$@"
+    '')  
+  ];
+
+  # Enable sound via ALSA. PulseAudio doesn't work well on this system.
+  # Set the default audio device to the integrated interface, rather than NVIDIA's HDMI.
+  sound = {
+    enable = true;
+    extraConfig = ''
+      defaults.pcm.card 1
+      defaults.ctl.card 1
+    '';
+  };
+
+  environment.variables = {
+    # VAAPI and VDPAU config for accelerated video.
+    # Using the iGPU (AMD) because I can't get it to work with the dGPU.
+    "VDPAU_DRIVER" = "radeonsi";
+    "LIBVA_DRIVER_NAME" = "radeonsi";
+  };
+ 
+  hardware.nvidia.prime = {
+    offload.enable = true;
+    nvidiaBusId = "1@0:0:0";
+    amdgpuBusId = "5@0:0:0";
+  };
+
+  services.xserver = {
+    enable = true;
+    # Note: Adding the amdgpu driver here will cause xorg to crash.
+    videoDrivers = [ "nvidia" ];
+  };
+}
 ```
 
-googling these symbols finds references that say [there were removed in libvpx 1.8](https://www.mail-archive.com/bug-guix@gnu.org/msg11674.html).
+- I've used the `nvidia-offload` script with the Brave and qutebrowser while rending WebGL content. I confirmed the dGPU was being used with `nvidia-smi`.
+- I've used the `nvidia-offload` script with VLC to get hardware-accelerated rending (via OpenGL). I don't think hardware-accelerated video decoding is working.
+- I've used hardware-accelerated video encoding with openshot, using nvencode.
+- Running `xrandr --setprovideroutputsource [NVIDIA dGPU] [AMD iGPU]` enables the HDMI port on the dGPU. But I have yet to successfully use an HDMI display.
 
-There isn't a newer version of libav released yet, so I would guess the solution may be to still provide libvpx 1.7 (with this patch on 1.8 and 1.9 are made available)?
+I'm summary, I'd like for this to be merged ;)
