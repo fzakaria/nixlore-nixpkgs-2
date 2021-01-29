@@ -1,39 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubecfg: 0.16.0 -> 0.17.0
-Date: Fri, 29 Jan 2021 05:03:05 +0000
-Message-ID: <111115.patch.3d8a27d0ef44@nixpkgs.nixlore.dev>
-In-Reply-To: <111115@nixpkgs.nixlore.dev>
-References: <111115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scheme-manpages: 2020-08-14 -> 2021-01-17
+Date: Fri, 29 Jan 2021 05:06:50 +0000
+Message-ID: <111116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111115/commits/3d8a27d0ef44c41549f946abe5936cbff8311df6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111116
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubecfg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
-index b8bef9ecc052..561bcbf7ad3b 100644
---- a/pkgs/applications/networking/cluster/kubecfg/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecfg/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildGoPackage, fetchFromGitHub, ... }:
- 
--let version = "0.16.0"; in
-+let version = "0.17.0"; in
- 
- buildGoPackage {
-   pname = "kubecfg";
-@@ -10,7 +10,7 @@ buildGoPackage {
-     owner = "bitnami";
-     repo = "kubecfg";
-     rev = "v${version}";
--    sha256 = "1ipw7r9fyqbh1bjvk7ifmj3skh799ly90y4ph37r8mqk1wb92rz4";
-+    sha256 = "sha256-/91im204vBS3NjrMOvwTVO6tEBgdpirqJFqCnbIB+iQ=";
-   };
- 
-   goPackagePath = "github.com/bitnami/kubecfg";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111116
+base-commit: 27c60f4959e445498c14eb8901031923f28b4fe0
