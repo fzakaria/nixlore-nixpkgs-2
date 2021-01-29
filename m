@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hostapd: add interface type
-Date: Fri, 29 Jan 2021 12:05:24 +0000
-Message-ID: <111155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hostapd: add interface type
+Date: Fri, 29 Jan 2021 12:05:25 +0000
+Message-ID: <111155.patch.679e369ba26e@nixpkgs.nixlore.dev>
+In-Reply-To: <111155@nixpkgs.nixlore.dev>
+References: <111155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111155/commits/679e369ba26ea24659f5594e358688874c4f46da
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111155
-base-commit: e32327fde72619f1364a3e0423cc8285a83df0d0
+ nixos/modules/services/networking/hostapd.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+index e9569b2ba6b9..f719ff59cc7f 100644
+--- a/nixos/modules/services/networking/hostapd.nix
++++ b/nixos/modules/services/networking/hostapd.nix
+@@ -68,6 +68,7 @@ in
+       interface = mkOption {
+         default = "";
+         example = "wlp2s0";
++        type = types.str;
+         description = ''
+           The interfaces <command>hostapd</command> will use.
+         '';
