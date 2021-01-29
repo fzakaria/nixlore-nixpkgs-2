@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chainer: 6.5.0 -> 7.7.0
-Date: Fri, 29 Jan 2021 00:31:55 +0000
-Message-ID: <111021.c769489926@nixpkgs.nixlore.dev>
-In-Reply-To: <111021@nixpkgs.nixlore.dev>
-References: <111021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ijq: init at 0.2.3
+Date: Fri, 29 Jan 2021 01:07:51 +0000
+Message-ID: <110809.rc566512907@nixpkgs.nixlore.dev>
+In-Reply-To: <110809.rc565722435@nixpkgs.nixlore.dev>
+References: <110809@nixpkgs.nixlore.dev> <110809.rc565722435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111021#issuecomment-769489926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110809#discussion_r566512907
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/tools/ijq/default.nix b/pkgs/development/tools/ijq/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    wrapProgram "$out/bin/ijq" \
+> +      --prefix PATH : "${lib.makeBinPath [ jq ]}"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Interactive wrapper for jq";
+> +    homepage = "https://git.sr.ht/~gpanders/ijq";
+> +    license = licenses.gpl3;
 
-Result of `nixpkgs-review pr 111021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages marked as broken and skipped:
-
-- python37Packages.optuna
-- python38Packages.optuna
-
-3 packages built:
-
-- python37Packages.chainer
-- python38Packages.chainer
-- python39Packages.chainer
+According to the [file header](https://git.sr.ht/~gpanders/ijq/tree/master/item/main.go#L6) it's `gpl3Plus`.
