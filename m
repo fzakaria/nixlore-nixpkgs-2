@@ -1,37 +1,40 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_rocm: 4.0.0 -> 4.0.1
-Date: Fri, 29 Jan 2021 16:10:14 +0000
-Message-ID: <111171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_rocm: 4.0.0 -> 4.0.1
+Date: Fri, 29 Jan 2021 16:10:15 +0000
+Message-ID: <111171.patch.fa846bef8a5e@nixpkgs.nixlore.dev>
+In-Reply-To: <111171@nixpkgs.nixlore.dev>
+References: <111171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111171/commits/fa846bef8a5e8d3806480e3a5a29614b75e5eb3f
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ROCm 4.0.1 has been released:
+Release notes:
 
 https://rocmdocs.amd.com/en/latest/Current_Release_Notes/Current-Release-Notes.html#amd-rocm-release-notes-v4-0-1
-
-According to the notes, this release adds support for RHEL 8.3. The only changed package is in their LLVM fork, but it seems that the changes are not related to RHEL 8.3, so they might be useful to have.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111171
-base-commit: 0a9982fb3ee5547b0220f1af95f880c2e8c114e3
+ pkgs/development/compilers/llvm/rocm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
+index 94b6ee71032a..54a7733f4bae 100644
+--- a/pkgs/development/compilers/llvm/rocm/default.nix
++++ b/pkgs/development/compilers/llvm/rocm/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, callPackage, wrapCCWith }:
+ 
+ let
+-  version = "4.0.0";
++  version = "4.0.1";
+   src = fetchFromGitHub {
+     owner = "RadeonOpenCompute";
+     repo = "llvm-project";
+     rev = "rocm-${version}";
+-    hash = "sha256-nIvqEk18NLtY8Hec2Iq6ufWMblzYJ8SOIXgqomtqa0s=";
++    hash = "sha256-5mQ8tN7A045JCF7tHKgAZAbyVmXOd6Wf0CVUiPA80YM=";
+   };
+ in rec {
+   clang = wrapCCWith rec {
