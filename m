@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-slack: 1.4.0 -> 1.6.1
-Date: Wed, 20 Jan 2021 19:29:50 +0000
-Message-ID: <97598.closed.1611170990@nixpkgs.nixlore.dev>
-In-Reply-To: <97598@nixpkgs.nixlore.dev>
-References: <97598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: fix overwriting of tls settings in config
+Date: Fri, 29 Jan 2021 14:43:20 +0000
+Message-ID: <97618.c769845831@nixpkgs.nixlore.dev>
+In-Reply-To: <97618@nixpkgs.nixlore.dev>
+References: <97618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97598
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97618#issuecomment-769845831
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test caddy
