@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mednaffe: 0.8.8 -> 0.9.0
-Date: Fri, 29 Jan 2021 15:43:54 +0000
-Message-ID: <111124.merged.1611935034@nixpkgs.nixlore.dev>
-In-Reply-To: <111124@nixpkgs.nixlore.dev>
-References: <111124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpytop: 1.0.59 -> 1.0.61
+Date: Fri, 29 Jan 2021 16:02:25 +0000
+Message-ID: <111143.c769892525@nixpkgs.nixlore.dev>
+In-Reply-To: <111143@nixpkgs.nixlore.dev>
+References: <111143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111124
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111143#issuecomment-769892525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6507da440f1e47d1497e8cc3c039a5e8f9a16cf.
+Result of `nixpkgs-review pr 111143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bpytop
