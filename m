@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: add currently compiling package dirs to load-path
-Date: Fri, 29 Jan 2021 14:45:15 +0000
-Message-ID: <107777.c769846902@nixpkgs.nixlore.dev>
-In-Reply-To: <107777@nixpkgs.nixlore.dev>
-References: <107777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
+Date: Fri, 29 Jan 2021 19:56:50 +0000
+Message-ID: <108019.c770016987@nixpkgs.nixlore.dev>
+In-Reply-To: <108019@nixpkgs.nixlore.dev>
+References: <108019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107777#issuecomment-769846902
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108019#issuecomment-770016987
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were some merge conflicts, but I've now rebased my commit. @adisbladis, sorry for pinging you again :)
+Could rebase this to solve the conflict?
