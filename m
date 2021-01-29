@@ -1,33 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [20.09] brave: 1.18.75 -> 1.19.88
-Date: Fri, 29 Jan 2021 08:14:13 +0000
-Message-ID: <111130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] brave: 1.18.75 -> 1.18.77
+Date: Fri, 29 Jan 2021 08:14:14 +0000
+Message-ID: <111130.patch.4848ad305de2@nixpkgs.nixlore.dev>
+In-Reply-To: <111130@nixpkgs.nixlore.dev>
+References: <111130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111130/commits/4848ad305de27f66395dc3e602b1d5641c5123e2
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some Brave versions update Chromium and thus have Chromium security updates. Sync again with master.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog:
+https://community.brave.com/t/release-channel-1-18-77/191009
+(cherry picked from commit e2a9d90153ccb34d292bca9304335fc9668dbc54)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111130
-base-commit: 46f46a0fa84d8b0c69eb404b4c6831b476c2673b
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index fe8609b63a11..da205150a52a 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -88,11 +88,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.18.75";
++  version = "1.18.77";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "1njgdw7ml30xs517brc7z7piy6lcylrfjhz6wn1dp7gywsxfgx1h";
++    sha256 = "AV3bqtWaoy6AVnt8K/Qo+7hguAIsPJPZhgLSeOvJ7JY=";
+   };
+ 
+   dontConfigure = true;
