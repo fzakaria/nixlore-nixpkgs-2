@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] [20.09] Staging next
-Date: Fri, 29 Jan 2021 19:09:28 +0000
-Message-ID: <111020.c769993146@nixpkgs.nixlore.dev>
-In-Reply-To: <111020@nixpkgs.nixlore.dev>
-References: <111020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/attrsets: add cartesianProductOfSets function
+Date: Fri, 29 Jan 2021 19:22:13 +0000
+Message-ID: <110787.merged.1611948133@nixpkgs.nixlore.dev>
+In-Reply-To: <110787@nixpkgs.nixlore.dev>
+References: <110787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020#issuecomment-769993146
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110787
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt I am just picking the necessary ZFS changes onto `staging-20.09` and building them. Give me an hour
+Merged into master as aa48e205a2e0516ff4b96c79eeb666aaaccd418c.
