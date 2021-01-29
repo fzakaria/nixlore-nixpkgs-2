@@ -1,31 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyqtwebengine: 5.15.0 -> 5.15.2
-Date: Fri, 29 Jan 2021 08:17:35 +0000
-Message-ID: <111131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyqtwebengine: 5.15.0 -> 5.15.2
+Date: Fri, 29 Jan 2021 08:17:36 +0000
+Message-ID: <111131.patch.245718c35102@nixpkgs.nixlore.dev>
+In-Reply-To: <111131@nixpkgs.nixlore.dev>
+References: <111131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111131/commits/245718c351029ff902dd90f3d444ff95252a50f5
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This package should be in sync with QtWebEngine, which is at 5.15.2.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111131
-base-commit: 414fa0c190e641d0309ca924e258265fe559b50c
+ pkgs/development/python-modules/pyqtwebengine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
+index 262c5a17504a..42019e5a0022 100644
+--- a/pkgs/development/python-modules/pyqtwebengine/default.nix
++++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
+@@ -14,12 +14,12 @@ let
+ 
+ in buildPythonPackage rec {
+   pname = "PyQtWebEngine";
+-  version = "5.15.0";
++  version = "5.15.2";
+   format = "other";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0xdzhl07x3mzfnr5cf4d640168vxi7fyl0fz1pvpbgs0irl14237";
++    sha256 = "0d56ak71r14w4f9r96vaj34qcn2rbln3s6ildvvyc707fjkzwwjd";
+   };
+ 
+   inherit patches;
