@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geos: 3.8.1 -> 3.9.0
-Date: Fri, 29 Jan 2021 19:57:31 +0000
-Message-ID: <111198.patch.72cd1b530ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <111198@nixpkgs.nixlore.dev>
-References: <111198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libav: libvpx >= 1.8 drops some formats
+Date: Fri, 29 Jan 2021 20:04:34 +0000
+Message-ID: <111172.c770020978@nixpkgs.nixlore.dev>
+In-Reply-To: <111172@nixpkgs.nixlore.dev>
+References: <111172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111198/commits/72cd1b530ecd0e8afaebba327c28685d1bbcab5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111172#issuecomment-770020978
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/geos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
-index 63806b31e251..f96707b549f7 100644
---- a/pkgs/development/libraries/geos/default.nix
-+++ b/pkgs/development/libraries/geos/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, python }:
- 
- stdenv.mkDerivation rec {
--  name = "geos-3.8.1";
-+  name = "geos-3.9.0";
- 
-   src = fetchurl {
-     url = "https://download.osgeo.org/geos/${name}.tar.bz2";
--    sha256 = "1xqpmr10xi0n9sj47fbwc89qb0yr9imh4ybk0jsxpffy111syn22";
-+    sha256 = "sha256-vYCCzxL0XydjAZPHi9taPLqEe4HnKyAmg1bCpPwGUmk=";
-   };
- 
-   enableParallelBuilding = true;
+Result of `nixpkgs-review pr 111172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- libav_12
+- untrunc
