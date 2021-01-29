@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libschrift: 0.9.1 -> 0.10.0
-Date: Fri, 29 Jan 2021 20:46:37 +0000
-Message-ID: <111152.c770040942@nixpkgs.nixlore.dev>
-In-Reply-To: <111152@nixpkgs.nixlore.dev>
-References: <111152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.minimap-vim: init at 2021-01-04
+Date: Fri, 29 Jan 2021 20:46:52 +0000
+Message-ID: <111150.c770041046@nixpkgs.nixlore.dev>
+In-Reply-To: <111150@nixpkgs.nixlore.dev>
+References: <111150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111152#issuecomment-770040942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111150#issuecomment-770041046
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,8 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 111152` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 111150` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build and are new build failure:
+1 package built:
 
-- libschrift: log https://termbin.com/dono <https://termbin.com/dono>
+- spacevim
