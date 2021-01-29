@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixUnstable: patch #4470 (ETag) (#111005)
-Date: Fri, 29 Jan 2021 08:45:50 +0000
-Message-ID: <111035.merged.1611909950@nixpkgs.nixlore.dev>
-In-Reply-To: <111035@nixpkgs.nixlore.dev>
-References: <111035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] _1password-gui: 0.9.7 -> 0.9.9
+Date: Fri, 29 Jan 2021 08:54:19 +0000
+Message-ID: <110619.merged.1611910459@nixpkgs.nixlore.dev>
+In-Reply-To: <110619@nixpkgs.nixlore.dev>
+References: <110619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111035
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110619
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 683c55328d3f550d143884b245e43cb564865a3f.
+Merged into release-20.09 as 6e7f25001fe6874f7ae271891f709bbf50a22c45.
