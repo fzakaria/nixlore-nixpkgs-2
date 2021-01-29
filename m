@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution-data-server: 3.38.2 -> 3.38.3
-Date: Fri, 29 Jan 2021 17:36:03 +0000
-Message-ID: <111181.patch.098aaf4aea03@nixpkgs.nixlore.dev>
-In-Reply-To: <111181@nixpkgs.nixlore.dev>
-References: <111181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mkgmap:_4565_=E2=86=92_4600?=
+Date: Fri, 29 Jan 2021 17:41:30 +0000
+Message-ID: <111182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111181/commits/098aaf4aea0317a66ea147b0dde688bc82ac1b6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111182
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/evolution-data-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+* [Changelog](http://www.mkgmap.org.uk/svn/commits)
+* replace `fetchsvn` to `fetchurl`
+* add `passthru.updateScript`
 
-diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-index def25f62f3c1..5a8334b4006f 100644
---- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution-data-server";
--  version = "3.38.2";
-+  version = "3.38.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0mflr8a3f2q55rirvqhizji0zinic75jk8mksflszqzgcdcph85z";
-+    sha256 = "lzL2kLJSqnwJMsdhdAtQmKGXBdG25KXeL606FuV+PKc=";
-   };
- 
-   patches = [
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111182
+base-commit: 606135bfd85c9d52b25188f7c6c7875ebd677eb4
