@@ -1,71 +1,135 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firefox: 84.0.2 -> 85.0
-Date: Fri, 29 Jan 2021 17:32:58 +0000
-Message-ID: <111180.patch.e826142e9fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rust: add 1.49
+Date: Fri, 29 Jan 2021 17:32:59 +0000
+Message-ID: <111180.patch.f8f910ace581@nixpkgs.nixlore.dev>
 In-Reply-To: <111180@nixpkgs.nixlore.dev>
 References: <111180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111180/commits/e826142e9fe753dcf89e6782196e40760d562ded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111180/commits/f8f910ace58176aab53566c9afd41d41c5b9cdc2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63e8aa549c11e0572fc7bc61fa38ed373fa0bb27)
----
- .../networking/browsers/firefox/common.nix      | 17 +----------------
- .../networking/browsers/firefox/packages.nix    |  4 ++--
- 2 files changed, 3 insertions(+), 18 deletions(-)
+This is just a minimalist approach to make newer Firefox build.
+I looked at diff to master and picked differences that seemed required.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 6ead0735ea70..40f89aa13fbb 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -109,28 +109,13 @@ stdenv.mkDerivation ({
-   lib.optional (lib.versionOlder ffversion "83") ./no-buildconfig-ffx76.patch ++
-   lib.optional (lib.versionAtLeast ffversion "84") ./no-buildconfig-ffx84.patch ++
+In particular, some of llvm parts weren't picked, as I expected they
+would make it harder for me to be sure I haven't broken anything else,
+and they only appeared useful on Clang platforms (no Firefox there).
+---
+ pkgs/development/compilers/rust/1_49.nix   | 47 ++++++++++++++++++++++
+ pkgs/development/compilers/rust/binary.nix | 12 ++++--
+ pkgs/top-level/all-packages.nix            |  4 ++
+ 3 files changed, 60 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/compilers/rust/1_49.nix
+
+diff --git a/pkgs/development/compilers/rust/1_49.nix b/pkgs/development/compilers/rust/1_49.nix
+new file mode 100644
+index 000000000000..288abbaab004
+--- /dev/null
++++ b/pkgs/development/compilers/rust/1_49.nix
+@@ -0,0 +1,47 @@
++# New rust versions should first go to staging.
++# Things to check after updating:
++# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
++#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
++#    This testing can be also done by other volunteers as part of the pull
++#    request review, in case platforms cannot be covered.
++# 2. The LLVM version used for building should match with rust upstream.
++#    Check the version number in the src/llvm-project git submodule in:
++#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
++# 3. Firefox and Thunderbird should still build on x86_64-linux.
++
++{ stdenv, lib
++, buildPackages
++, newScope, callPackage
++, CoreFoundation, Security
++, llvmPackages_5
++, pkgsBuildTarget, pkgsBuildBuild
++} @ args:
++
++import ./default.nix {
++  rustcVersion = "1.49.0";
++  rustcSha256 = "0yf7kll517398dgqsr7m3gldzj0iwsp3ggzxrayckpqzvylfy2mm";
++
++  # Note: the version MUST be one version prior to the version we're
++  # building
++  bootstrapVersion = "1.48.0";
++
++  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
++  bootstrapHashes = {
++    i686-unknown-linux-gnu = "7fdb8836a1f0427d5b47e6a2d496f67ebff04350407411f57cf20c9b3544e26f";
++    x86_64-unknown-linux-gnu = "950420a35b2dd9091f1b93a9ccd5abc026ca7112e667f246b1deb79204e2038b";
++    x86_64-unknown-linux-musl = "4ed9627f57b4e0b9807fc5e7513d9731f4791668b7f875b9e44e65e21072c56f";
++    arm-unknown-linux-gnueabihf = "e68a81eebd4570343a0fc35cb8ee24cad911d6cee2e374f284b76546ca6636d5";
++    armv7-unknown-linux-gnueabihf = "3aed4a63ebdd57690a31d11afbe95e6407edc224a6769be5694a1ed43bf899cb";
++    aarch64-unknown-linux-gnu = "c4769418d8d89f432e4a3a21ad60f99629e4b13bbfc29aef7d9d51c4e8ee8a8a";
++    aarch64-unknown-linux-musl = "ac4de580a28e45a9773b389b296d13bfeeb08263cb1f8343859577a54940dae9";
++    x86_64-apple-darwin = "20e727cad10f43e3abcedb2a80979ae26923038e0e8a855e8a783da255054113";
++    powerpc64le-unknown-linux-gnu = "e6457a0214f3b1b04bd5b2618bba7e3826e254216420dede2971b571a1c13bb1";
++  };
++
++  selectRustPackage = pkgs: pkgs.rust_1_49;
++
++  rustcPatches = [
++  ];
++}
++
++(builtins.removeAttrs args [ "fetchpatch" ])
+diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+index 9ae7e51e5fef..1c650bea8dbd 100644
+--- a/pkgs/development/compilers/rust/binary.nix
++++ b/pkgs/development/compilers/rust/binary.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, makeWrapper, bash, curl, darwin
++{ lib, stdenv, makeWrapper, bash, curl, darwin, zlib
+ , version
+ , src
+ , platform
+@@ -42,17 +42,23 @@ rec {
+       ./install.sh --prefix=$out \
+         --components=${installComponents}
  
--  # there are two flavors of pipewire support
--  # The patches for the ESR release and the patches for the current stable
--  # release.
--  # Until firefox upstream stabilizes pipewire support we will have to continue
--  # tracking multiple versions here.
-+  # This patch adds pipewire support for the ESR release
-   lib.optional (pipewireSupport && lib.versionOlder ffversion "83")
-     (fetchpatch {
-       # https://src.fedoraproject.org/rpms/firefox/blob/master/f/firefox-pipewire-0-3.patch
-       url = "https://src.fedoraproject.org/rpms/firefox/raw/e99b683a352cf5b2c9ff198756859bae408b5d9d/f/firefox-pipewire-0-3.patch";
-       sha256 = "0qc62di5823r7ly2lxkclzj9rhg2z7ms81igz44nv0fzv3dszdab";
-     })
--    ++
--    # This picks pipewire patches from fedora that are part of https://bugzilla.mozilla.org/show_bug.cgi?id=1672944
--    lib.optionals (pipewireSupport && lib.versionAtLeast ffversion "83") (let
--      fedora_revision = "d6756537dd8cf4d9816dc63ada66ea026e0fd128";
--      mkPWPatch = spec: fetchpatch {
--        inherit (spec) name sha256;
--        url = "https://src.fedoraproject.org/rpms/firefox/raw/${fedora_revision}/f/${spec.name}";
--      };
--    in map mkPWPatch [
--        { name = "pw6.patch"; sha256 = "12lhx9wjpw0ahbfmw07wsx76bb223mr453q9cg8cq951vyskch3s"; }
--    ])
+-      ${optionalString (stdenv.isLinux && bootstrapping) ''
++      ${optionalString (stdenv.isLinux && bootstrapping) (''
+         patchelf \
+           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+           "$out/bin/rustc"
++        '' + optionalString (lib.versionAtLeast version "1.46")
++        # rustc bootstrap needs libz starting from 1.46
++        ''
++          ln -s ${zlib}/lib/libz.so.1 $out/lib/libz.so.1
++          ln -s ${zlib}/lib/libz.so $out/lib/libz.so
++        '' + ''
+         patchelf \
+           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+           "$out/bin/rustdoc"
+         patchelf \
+           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+           "$out/bin/cargo"
+-      ''}
++      '')}
  
-   ++ patches;
+       # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
+       # (or similar) here. It causes strange effects where rustc loads
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b0ffc5f58298..1a50a1310ed6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9577,10 +9577,14 @@ in
+   rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
++  rust_1_49 = callPackage ../development/compilers/rust/1_49.nix {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
++  };
+   rust = rust_1_45;
  
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 98effc6ca621..2d3f539189f3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "84.0.2";
-+    ffversion = "85.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "2cxybnrcr0n75hnw18rrymw1jsd5crqfgnpk10hywbmnkdc72fx5sk51cg890pzwfiagicxfxsacnm3f6g8135k0wsz4294xjjwkm1z";
-+      sha512 = "17bx4782ix3nrjnc6y29bz86lkpc2fzapqraa67xi65m46qrn0cs9hwdjyl48rdc44j5972gilpmd217kfxf4wxrfc2vcxadgk75158";
-     };
+   rustPackages_1_44 = rust_1_44.packages.stable;
+   rustPackages_1_45 = rust_1_45.packages.stable;
++  rustPackages_1_49 = rust_1_49.packages.stable;
+   rustPackages = rustPackages_1_45;
  
-     meta = {
+   inherit (rustPackages) cargo clippy rustc rustPlatform;
