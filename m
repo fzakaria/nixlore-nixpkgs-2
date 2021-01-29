@@ -1,42 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-pages: 1.30.0 -> 1.34.0
-Date: Fri, 29 Jan 2021 20:34:07 +0000
-Message-ID: <111203.patch.d41e69082aa9@nixpkgs.nixlore.dev>
-In-Reply-To: <111203@nixpkgs.nixlore.dev>
-References: <111203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_rocm: 4.0.0 -> 4.0.1
+Date: Fri, 29 Jan 2021 20:40:45 +0000
+Message-ID: <111171.c770038194@nixpkgs.nixlore.dev>
+In-Reply-To: <111171@nixpkgs.nixlore.dev>
+References: <111171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111203/commits/d41e69082aa9a70545e60eac0a15b8312812a242
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111171#issuecomment-770038194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/gitlab-pages/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/servers/http/gitlab-pages/default.nix b/pkgs/servers/http/gitlab-pages/default.nix
-index 0174f8af43f5..c5ca1bf20a74 100644
---- a/pkgs/servers/http/gitlab-pages/default.nix
-+++ b/pkgs/servers/http/gitlab-pages/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "1.30.0";
-+  version = "1.34.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    sha256 = "0gn5lwn1lk1ghv6lw0fvax0m829w09mmq8flbmcxvszfyv7x0rix";
-+    sha256 = "sha256-bJ9BQbAe35z5cIw0HhFjM6arWf1Tdy4gRipAHywxZZk=";
-   };
- 
--  vendorSha256 = "08zma4b58b9132h41m6frbdi502yima9lkpab87fi0q5r6qwhf1z";
-+  vendorSha256 = "sha256-amPL0gzvqsacj7+UNJeZOQbeiBESUttbtPHxLpDykRI=";
-   subPackages = [ "." ];
-   doCheck = false; # Broken
- 
+Result of `nixpkgs-review pr 111171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+7 packages built:
+
+- luxcorerender
+- rocclr
+- rocm-comgr
+- rocm-device-libs
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- rocm-runtime
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+rocclr:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'set(ROCCLR_EXPORTS_FILE "${CMAKE_CURRENT_BINARY_DIR}/amdrocclr_staticTargets.cmake")' doesn't match anything in file 'CMakeLists.txt'
+substituteStream(): WARNING: pattern 'find_library( OpenCL REQUIRED' doesn't match anything in file 'CMakeLists.txt'
+```
+Please check the offending substituteInPlace for typos or changes in source.
