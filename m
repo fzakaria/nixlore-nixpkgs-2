@@ -1,33 +1,43 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] doas: add patch for CVE-2019-25016
-Date: Fri, 29 Jan 2021 00:57:48 +0000
-Message-ID: <111084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doas: add patch for CVE-2019-25016
+Date: Fri, 29 Jan 2021 00:57:49 +0000
+Message-ID: <111084.patch.6431e12f386a@nixpkgs.nixlore.dev>
+In-Reply-To: <111084@nixpkgs.nixlore.dev>
+References: <111084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111084/commits/6431e12f386a6817314d6320cbd9bbabbaf94091
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of patch that fixes a CVE. Unstable already fixed at https://github.com/NixOS/nixpkgs/pull/111059.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111084
-base-commit: c43ef1fa8b93615e9fb340b3c055649db3ddb022
+ pkgs/tools/security/doas/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
+index baa2fc301a89..792e2d96e7bc 100644
+--- a/pkgs/tools/security/doas/default.nix
++++ b/pkgs/tools/security/doas/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , bison
+ , pam
+ 
+@@ -30,6 +31,12 @@ stdenv.mkDerivation rec {
+     # Allow doas to discover binaries in /run/current-system/sw/{s,}bin and
+     # /run/wrappers/bin
+     ./0001-add-NixOS-specific-dirs-to-safe-PATH.patch
++
++    (fetchpatch {
++      name = "CVE-2019-25016.patch";
++      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/9e259950190c924b4a17825aad2d7cee87fbd75b/main/doas/reset-path.patch";
++      sha256 = "sha256-Nx+i2+HOtCQ65AC6aJGAq12Pxr2BLDrKlt1PTUstDug=";
++    })
+   ];
+ 
+   postPatch = ''
