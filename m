@@ -1,36 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] limesurvey: mark as insecure
-Date: Fri, 29 Jan 2021 22:44:01 +0000
-Message-ID: <111218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesurvey: mark as insecure
+Date: Fri, 29 Jan 2021 22:44:02 +0000
+Message-ID: <111218.patch.a03847e69695@nixpkgs.nixlore.dev>
+In-Reply-To: <111218@nixpkgs.nixlore.dev>
+References: <111218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111218/commits/a03847e69695607b15956e09b3ab2f9c2425383b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes https://github.com/NixOS/nixpkgs/issues/101163
-
-https://github.com/LimeSurvey/LimeSurvey/blob/3.x-LTS/docs/release_notes.txt lists many security fixes that our version is lacking.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @offlinehacker @davidak @aanderse
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111218
-base-commit: 2726b2f79b68f5c89fa99d75976d69bff9f977b5
+ pkgs/servers/limesurvey/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
+index 261285341c42..e71ff33e2f9d 100644
+--- a/pkgs/servers/limesurvey/default.nix
++++ b/pkgs/servers/limesurvey/default.nix
+@@ -37,5 +37,10 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.limesurvey.org";
+     maintainers = with maintainers; [offline];
+     platforms = with platforms; unix;
++    knownVulnerabilities = [
++      # https://github.com/LimeSurvey/LimeSurvey/blob/3.x-LTS/docs/release_notes.txt
++      "Unauthorized access to statistics of a survey with certain permission configurations"
++      "Persistent XSS in browse response"
++    ];
+   };
+ }
