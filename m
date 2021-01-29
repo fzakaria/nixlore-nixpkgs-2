@@ -1,37 +1,17 @@
-From: "Sage Raflik" <neonfuz@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koreader: 2021.01 -> 2021.01.1
-Date: Fri, 29 Jan 2021 22:44:35 +0000
-Message-ID: <111219.patch.69afb4fd087c@nixpkgs.nixlore.dev>
-In-Reply-To: <111219@nixpkgs.nixlore.dev>
-References: <111219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.ICU: update to 66108 and restruct
+Date: Fri, 29 Jan 2021 22:48:36 +0000
+Message-ID: <111129.r579670526@nixpkgs.nixlore.dev>
+In-Reply-To: <111129@nixpkgs.nixlore.dev>
+References: <111129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111219/commits/69afb4fd087c7cf2296f95c0f712320d179302e5
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111129#pullrequestreview-579670526
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/koreader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
-index fd00cefdf394..a903600b46d2 100644
---- a/pkgs/applications/misc/koreader/default.nix
-+++ b/pkgs/applications/misc/koreader/default.nix
-@@ -11,12 +11,12 @@
- let font-droid = nerdfonts.override { fonts = [ "DroidSansMono" ]; };
- in stdenv.mkDerivation rec {
-   pname = "koreader";
--  version = "2021.01";
-+  version = "2021.01.1";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
--    sha256 = "0cc7pk27wlvziihggzlrb3wsjmndafa13cy1snqr5x71bb81fv6r";
-+    sha256 = "0kignyia2xrg84bqzsp8rid4c79zg11lhw52z1854jw9v9324pja";
-   };
- 
-   sourceRoot = ".";
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
