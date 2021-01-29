@@ -1,39 +1,52 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] brave: 1.18.75 -> 1.18.77
-Date: Fri, 29 Jan 2021 08:14:14 +0000
-Message-ID: <111130.patch.4848ad305de2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] brave: add update script
+Date: Fri, 29 Jan 2021 08:14:15 +0000
+Message-ID: <111130.patch.e6e7f38d2880@nixpkgs.nixlore.dev>
 In-Reply-To: <111130@nixpkgs.nixlore.dev>
 References: <111130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111130/commits/4848ad305de27f66395dc3e602b1d5641c5123e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111130/commits/e6e7f38d2880a8db1a49056018f724af9d9464e2
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://community.brave.com/t/release-channel-1-18-77/191009
-(cherry picked from commit e2a9d90153ccb34d292bca9304335fc9668dbc54)
+The Brave package often seems to get very outdated. This is bad for a
+browser, where vulnerabilities are high impact.
+
+This change adds an update script, so that r-ryantm will suggest
+updates. We find the latest version using their Debian package
+database (since we are using the Debian package anyway).
+
+(cherry picked from commit 4d9d82632fa10daf7bdead9e368a3550470e1846)
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/brave/default.nix | 2 ++
+ pkgs/applications/networking/browsers/brave/update.sh   | 5 +++++
+ 2 files changed, 7 insertions(+)
+ create mode 100755 pkgs/applications/networking/browsers/brave/update.sh
 
 diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index fe8609b63a11..da205150a52a 100644
+index da205150a52a..67059347b7dd 100644
 --- a/pkgs/applications/networking/browsers/brave/default.nix
 +++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -88,11 +88,11 @@ in
+@@ -147,6 +147,8 @@ stdenv.mkDerivation rec {
+       ln -sf ${xdg_utils}/bin/xdg-mime $out/opt/brave.com/brave/xdg-mime
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.18.75";
-+  version = "1.18.77";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "1njgdw7ml30xs517brc7z7piy6lcylrfjhz6wn1dp7gywsxfgx1h";
-+    sha256 = "AV3bqtWaoy6AVnt8K/Qo+7hguAIsPJPZhgLSeOvJ7JY=";
-   };
- 
-   dontConfigure = true;
++  passthru.updateScript = ./update.sh;
++
+   meta = with stdenv.lib; {
+     homepage = "https://brave.com/";
+     description = "Privacy-oriented browser for Desktop and Laptop computers";
+diff --git a/pkgs/applications/networking/browsers/brave/update.sh b/pkgs/applications/networking/browsers/brave/update.sh
+new file mode 100755
+index 000000000000..b7d974ad259d
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/brave/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused common-updater-scripts
++
++version="$(curl -sL https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-amd64/Packages | sed -r -n 's/^Version: (.*)/\1/p' | head -n1)"
++update-source-version brave "$version"
