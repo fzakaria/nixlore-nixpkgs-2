@@ -1,41 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dijo: 0.2.3 -> 0.2.5
-Date: Fri, 29 Jan 2021 00:21:34 +0000
-Message-ID: <111078.patch.f990e712dab4@nixpkgs.nixlore.dev>
-In-Reply-To: <111078@nixpkgs.nixlore.dev>
-References: <111078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.starlette: fix build
+Date: Fri, 29 Jan 2021 00:26:44 +0000
+Message-ID: <111079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111078/commits/f990e712dab416a6b5c7cad860b2262998923e49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dijo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Fix build failure caused by failing test (https://github.com/encode/starlette/issues/1131).
 
-diff --git a/pkgs/tools/misc/dijo/default.nix b/pkgs/tools/misc/dijo/default.nix
-index 2a3fa2426993..b8dc950773ba 100644
---- a/pkgs/tools/misc/dijo/default.nix
-+++ b/pkgs/tools/misc/dijo/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, rustPlatform, fetchFromGitHub, ncurses, CoreServices }:
--let version = "0.2.3"; in
-+let version = "0.2.5"; in
- rustPlatform.buildRustPackage {
-   pname = "dijo";
-   inherit version;
-@@ -8,9 +8,9 @@ rustPlatform.buildRustPackage {
-     owner = "NerdyPepper";
-     repo = "dijo";
-     rev = "v${version}";
--    sha256 = "1lcvj0pri5v64zygkf2p24vr72y39agrq1r3kb8dfgz8yy3vcz0a";
-+    sha256 = "sha256-DdK9qdF+rFtAhemPwMpiZrtUdgD0iFqjgiZ3Yp/vLAI=";
-   };
--  cargoSha256 = "0pm048xf8hkva8q8fjmhrdnk7h2im28ix7xy784xwkkdnilm4j7f";
-+  cargoSha256 = "sha256-bdSXyxiHwGtdyce2YyPKq+3RfZIL425RvwRfKi59RVI=";
- 
-   meta = with lib; {
-     description = "Scriptable, curses-based, digital habit tracker";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111079
+base-commit: 0db00f506060303276422e560a48f3cb2156eae6
