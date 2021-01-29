@@ -1,63 +1,34 @@
-From: "573" <573@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: autogen build possibly broken
-Date: Fri, 29 Jan 2021 22:53:36 +0000
-Message-ID: <111221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.MathPlanePath: 127 -> 129
+Date: Fri, 29 Jan 2021 23:03:30 +0000
+Message-ID: <111222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111221
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111222
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Building configuration fails with
+###### Motivation for this change
 
->RPATH of binary /nix/store/w01la776lpvg0r16bcbwi7l343y4ss0g-autogen-5.18.16-bin/bin/autogen contains a forbidden reference to /tmp/nix-build-autogen-5.18.16.drv-0/
-builder for '/nix/store/dryipwqnp3igvk9qb3wnk3y77blg9fpy-autogen-5.18.16.drv' failed with exit code
+This fixes the build failure introduced by c5b0de9c6ba,
+which indirectly broke slic3r.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. use a home.nix expression with home-manager (release-20.09) tracking release-20.09 (done here via commit sha256 NIX_PATH)
-2. Set nix.useSandbox = false; in config.nix
-3. Use non-Nixos, i. e. WSL+Archlinux
+###### Things done
 
-**Expected behavior**
-home-manager 20.09 should according to home.nix update my configuration based on branch release-20.09 here.
-
-**Additional context**
-
-I have an additional home-sources.nix expression that just fetches the given branches home-manager.
-
-with home-manager `release-20.09` and (["green"](https://hydra.nixos.org/build/135805452#tabs-buildinputs) commit on [release-20.09](https://github.com/NixOS/nixpkgs/tree/release-20.09))
-
-I am running this:
-```
-NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/85abeab48b5feda4b163e5bb32f50aad1164e415.tar.gz nix-shell --show-trace -E 'with import <nixpkgs> {}; mkShell { buildInputs = [ (callPackage ~/.config/nixpkgs/home-sources.nix {}).home-manager ]; }' --run "home-manager -b backup -f ~/.config/nixpkgs/home.nix switch"
-```
-Failing:
-
->RPATH of binary /nix/store/w01la776lpvg0r16bcbwi7l343y4ss0g-autogen-5.18.16-bin/bin/autogen contains a forbidden reference to /tmp/nix-build-autogen-5.18.16.drv-0/
-builder for '/nix/store/dryipwqnp3igvk9qb3wnk3y77blg9fpy-autogen-5.18.16.drv' failed with exit code
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.4.0-19041-Microsoft, Arch Linux, noversion`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.8`
- - channels(dkahlenberg): `"nixpkgs-21.03pre266581.e5ce05cc1ee"`
- - nixpkgs: `/nix/store/jdaqpcp3zy963dqb22land7s2mwd4d2q-85abeab48b5feda4b163e5bb32f50aad1164e415.tar.gz`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/111221
+GitHub: https://github.com/NixOS/nixpkgs/pull/111222
+base-commit: 969befb51cc7460050ab3f2a8ac0986d2c6fc6a6
