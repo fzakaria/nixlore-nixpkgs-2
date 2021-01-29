@@ -1,39 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoclue2: 2.5.6 -> 2.5.7
-Date: Fri, 29 Jan 2021 21:50:56 +0000
-Message-ID: <111208.patch.d3c970ee7d98@nixpkgs.nixlore.dev>
-In-Reply-To: <111208@nixpkgs.nixlore.dev>
-References: <111208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] curl: update CVE patch hashes for extra digits added to index line
+Date: Fri, 29 Jan 2021 21:56:12 +0000
+Message-ID: <111206.c770071551@nixpkgs.nixlore.dev>
+In-Reply-To: <111206@nixpkgs.nixlore.dev>
+References: <111206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111208/commits/d3c970ee7d989cbe14d5d52f83243ca08fdc3c1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111206#issuecomment-770071551
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/geoclue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ok. I've updated the pull request to actually include the patch. Unfortunately it seems this still results in a rebuild of curl as, at least, the ultimate store path for a file is different if you fetch it vs you directly reference it as a file path.
 
-diff --git a/pkgs/development/libraries/geoclue/default.nix b/pkgs/development/libraries/geoclue/default.nix
-index 711f1a444b38..38e1068c7b82 100644
---- a/pkgs/development/libraries/geoclue/default.nix
-+++ b/pkgs/development/libraries/geoclue/default.nix
-@@ -7,14 +7,14 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "geoclue";
--  version = "2.5.6";
-+  version = "2.5.7";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "13fk6n4j74lvcsrg3kwbw1mkxgcr3iy9dnysmy0pclfsym8z5m5m";
-+    sha256 = "sha256-8oYY63/Mu6OOyMP75vlnM4weuGZyFDlfnXiRhIneYdc=";
-   };
- 
-   patches = [
+CCing @edolstra as this last bit seems a bit strange. I would have thought including a patch vs fetching it should not cause a rebuild as both would be the same fixed output. Fetching it vs referencing it ultimately gives two different paths, respectively
+```
+/nix/store/4psjdyqqf4wb4cv8ijds35cpqnmyjd5p-CVE-2020-8169.patch
+/nix/store/f1wi4gqnkjxf0sfnc8k4fvgwrc4yir6g-CVE-2020-8169.patch
+```
+that are yet clearly the same file
+```
+diff -U2 \
+  /nix/store/4psjdyqqf4wb4cv8ijds35cpqnmyjd5p-CVE-2020-8169.patch \
+  /nix/store/f1wi4gqnkjxf0sfnc8k4fvgwrc4yir6g-CVE-2020-8169.patch \
+&& echo the same
+```
+```
+the same
+```
