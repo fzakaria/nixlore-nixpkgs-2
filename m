@@ -1,40 +1,34 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] haskell-language-server: update overrides to the latest version of lsp-test
-Date: Fri, 29 Jan 2021 12:05:42 +0000
-Message-ID: <111156.patch.5abc9ec3a079@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] Drop obsolete override for pandoc; the test suite has been fixed.
+Date: Fri, 29 Jan 2021 12:05:43 +0000
+Message-ID: <111156.patch.51dd1502bbc5@nixpkgs.nixlore.dev>
 In-Reply-To: <111156@nixpkgs.nixlore.dev>
 References: <111156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111156/commits/5abc9ec3a0796bd5f291488e5b6583015cf9a417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111156/commits/51dd1502bbc5458add684a4d8b613d8f9a52cd76
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4c161c453c5b..8d8adb181a51 100644
+index 8d8adb181a51..8cc58b9a27f3 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1417,7 +1417,7 @@ self: super: {
-   # https://github.com/haskell/haskell-language-server/issues/610
-   # https://github.com/haskell/haskell-language-server/issues/611
-   haskell-language-server = dontCheck (super.haskell-language-server.override {
--    lsp-test = dontCheck self.lsp-test_0_11_0_7;
-+    lsp-test = dontCheck self.lsp-test_0_12_0_0;
-     fourmolu = self.fourmolu_0_3_0_0;
-   });
-   # 2021-01-20
-@@ -1430,7 +1430,7 @@ self: super: {
-   # 2. dependency shake-bench hasn't been published yet so we also need unmarkBroken and doDistribute
-   ghcide = doDistribute (unmarkBroken (dontCheck
-   (super.ghcide_0_7_0_0.override {
--    lsp-test = dontCheck self.lsp-test_0_11_0_7;
-+    lsp-test = dontCheck self.lsp-test_0_12_0_0;
-   })));
-   refinery = doDistribute super.refinery_0_3_0_0;
-   data-tree-print = doJailbreak super.data-tree-print;
+@@ -1377,11 +1377,6 @@ self: super: {
+   # jailbreaking pandoc-citeproc because it has not bumped upper bound on pandoc
+   pandoc-citeproc = doJailbreak super.pandoc-citeproc;
+ 
+-  # 2021-01-17: Tests are broken because of a version mismatch.
+-  # See here: https://github.com/jgm/pandoc/issues/7035
+-  # This problem is fixed on master. Remove override when this assert fails.
+-  pandoc = assert super.pandoc.version == "2.11.3.2"; dontCheck super.pandoc;
+-
+   # The test suite attempts to read `/etc/resolv.conf`, which doesn't work in the sandbox.
+   domain-auth = dontCheck super.domain-auth;
+ 
