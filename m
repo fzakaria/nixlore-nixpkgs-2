@@ -1,21 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keystone-engine: init at 0.9.2
-Date: Fri, 29 Jan 2021 16:45:57 +0000
-Message-ID: <111160.rc566952778@nixpkgs.nixlore.dev>
-In-Reply-To: <111160.patch.6e1880584770@nixpkgs.nixlore.dev>
-References: <111160@nixpkgs.nixlore.dev> <111160.patch.6e1880584770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.8.7 -> 1.9.1
+Date: Fri, 29 Jan 2021 16:46:06 +0000
+Message-ID: <111168.r579433190@nixpkgs.nixlore.dev>
+In-Reply-To: <111168@nixpkgs.nixlore.dev>
+References: <111168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111160#discussion_r566952778
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111168#pullrequestreview-579433190
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keystone-engine/default.nix b/pkgs/development/python-modules/keystone-engine/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, stdenv, buildPythonPackage, fetchPypi, keystone }:
+Approved.
 
-```suggestion
-{ lib, buildPythonPackage, fetchPypi, keystone }:
-```
+`/nix/store/izr55c1kqckhc21drc7iha1nlngivdaf-libgcrypt-1.9.1` x64_64-linux
+`/nix/store/kmnl9c66yg208hlnpcgv4glq09dmvvgb-libgcrypt-1.9.1` aarch64-linux
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
