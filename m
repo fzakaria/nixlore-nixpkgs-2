@@ -1,15 +1,15 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "Alderaeney" <Alderaeney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: scenebuilder
-Date: Sat, 23 Jan 2021 17:05:21 +0000
-Message-ID: <90243.c766141957@nixpkgs.nixlore.dev>
-In-Reply-To: <90243@nixpkgs.nixlore.dev>
-References: <90243@nixpkgs.nixlore.dev>
+Subject: Re: nvidia prime offload does not seem to work with wayland
+Date: Fri, 29 Jan 2021 14:28:17 +0000
+Message-ID: <90152.c769837168@nixpkgs.nixlore.dev>
+In-Reply-To: <90152@nixpkgs.nixlore.dev>
+References: <90152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90243#issuecomment-766141957
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90152#issuecomment-769837168
+X-GitHub-Login: Alderaeney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee If you're still interested, you could build scenebuilder from my PR linked above, test if it works for you or if I missed anything and report your results there.
+Yeah, lightdm and SDDM work perfectly, the only one broken (for me) is GDM, I've tested a lot of ways it could be resolved and I've only got it working one time and I don't know how since I rebooted without doing anything and it didn't work again.
