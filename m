@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geonkick: 2.6.1 -> 2.7.0
-Date: Fri, 29 Jan 2021 17:45:44 +0000
-Message-ID: <111184.patch.f91c9b90fbd6@nixpkgs.nixlore.dev>
-In-Reply-To: <111184@nixpkgs.nixlore.dev>
-References: <111184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] batman-adv: 2020.4 -> 2021.0
+Date: Fri, 29 Jan 2021 17:46:50 +0000
+Message-ID: <111185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111184/commits/f91c9b90fbd63795f062125e13843b21727c7c08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111185
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/geonkick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/geonkick/default.nix b/pkgs/applications/audio/geonkick/default.nix
-index 6812cb4ef0fb..06f22c2e152a 100644
---- a/pkgs/applications/audio/geonkick/default.nix
-+++ b/pkgs/applications/audio/geonkick/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "geonkick";
--  version = "2.6.1";
-+  version = "2.7.0";
- 
-   src = fetchFromGitLab {
-     owner = "iurie-sw";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1l647j11pb9lkknnh4q99mmfcvr644b02lfcdjh98z60vqm1s54c";
-+    sha256 = "sha256-MSTEMhY7Amk3n6dkVk/fnMTIp1dbB0RZo7xhQyreNXA=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+New upstream release.
+
+https://git.open-mesh.org/batman-adv.git/commit/fbb853ec870380fe76283d9fbe8ba106739fa260
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111185
+base-commit: d25c7c1450201c4c78d43f4153fe6b1eccf4383d
