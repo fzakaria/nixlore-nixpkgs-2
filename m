@@ -1,37 +1,41 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-cross: add ppc64le, ppc64le-musl
-Date: Fri, 29 Jan 2021 03:37:13 +0000
-Message-ID: <111106.patch.0ef31a870d31@nixpkgs.nixlore.dev>
-In-Reply-To: <111106@nixpkgs.nixlore.dev>
-References: <111106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gobby5: unstable-2018-04-03 -> unstable-2020-12-29
+Date: Fri, 29 Jan 2021 03:46:30 +0000
+Message-ID: <111107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111106/commits/0ef31a870d319a80dc2af92c07761a2c3cef16a7
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111107
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our support for ppc64le is pretty good now.
-Let's add these so it's easier to spot and rectify breakage.
+###### Motivation for this change
 
-The toolchains are already built for their bootstrap tools,
-so this shouldn't put much build strain on hydra.
+The gobby project recently addressed a denial of service vector in their application.
+
+I've kindly asked them to do another release tag: https://github.com/gobby/gobby/issues/188
+The issue was reported here: https://github.com/gobby/gobby/issues/183
+The issue was fixed here: https://github.com/gobby/gobby/pull/184
+
+Fixes: CVE-2020-35450
+
+@jtojnar Any idea why you named this package gobby**5** and not just gobby?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/release-cross.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index df476db0a7a0..639c54a8a1e0 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -150,6 +150,9 @@ in
- 
-   x86_64-musl = mapTestOnCross lib.systems.examples.musl64 linuxCommon;
- 
-+  ppc64le = mapTestOnCross lib.systems.examples.powernv linuxCommon;
-+  ppc64le-musl = mapTestOnCross lib.systems.examples.musl-power linuxCommon;
-+
-   android64 = mapTestOnCross lib.systems.examples.aarch64-android-prebuilt linuxCommon;
-   android32 = mapTestOnCross lib.systems.examples.armv7a-android-prebuilt linuxCommon;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/111107
+base-commit: 30c2fb65feaf1068b1c413a0b75470afd351c291
