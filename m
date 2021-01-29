@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] pythonPackages.pyyaml: 5.3.1 -> 5.4.1
-Date: Fri, 29 Jan 2021 15:42:35 +0000
-Message-ID: <110525.merged.1611934955@nixpkgs.nixlore.dev>
-In-Reply-To: <110525@nixpkgs.nixlore.dev>
-References: <110525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google-cloud-secret-manager: 2.1.0 -> 2.2.0
+Date: Fri, 29 Jan 2021 15:43:14 +0000
+Message-ID: <110311.c769881186@nixpkgs.nixlore.dev>
+In-Reply-To: <110311@nixpkgs.nixlore.dev>
+References: <110311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110525
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110311#issuecomment-769881186
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7e02052fb79c0a8129bcfed0240edcf0160335b9.
+tested in prod, LGTM
