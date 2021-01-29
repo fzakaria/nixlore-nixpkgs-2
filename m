@@ -1,17 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hwi: reintroduce dropped dependencies
-Date: Fri, 29 Jan 2021 20:58:39 +0000
-Message-ID: <111183.c770046553@nixpkgs.nixlore.dev>
-In-Reply-To: <111183@nixpkgs.nixlore.dev>
-References: <111183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: 1.22.5 -> 1.22.4
+Date: Fri, 29 Jan 2021 21:00:28 +0000
+Message-ID: <111187.c770047379@nixpkgs.nixlore.dev>
+In-Reply-To: <111187@nixpkgs.nixlore.dev>
+References: <111187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111183#issuecomment-770046553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111187#issuecomment-770047379
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 : Any particular reason why you removed these deps earlier?
+> Because every version of flutter from sdk depends on sky_engine any from sdk which is forbidden, flutter from sdk is forbidden.
+> So, because project_test depends on flutter any from sdk, version solving failed.
 
-Because upstream does not list them in their setup.py https://github.com/bitcoin-core/HWI/blob/1.2.1/setup.py or any extra_requires.
+What is this error message. I read it 5 times and still don't understand it.
