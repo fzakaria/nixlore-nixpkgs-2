@@ -1,35 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] facter: 3.14.14 -> 3.14.15
-Date: Fri, 29 Jan 2021 17:21:42 +0000
-Message-ID: <111179.patch.402b1e326762@nixpkgs.nixlore.dev>
-In-Reply-To: <111179@nixpkgs.nixlore.dev>
-References: <111179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keystone-engine: init at 0.9.2
+Date: Fri, 29 Jan 2021 17:27:03 +0000
+Message-ID: <111160.rc566978137@nixpkgs.nixlore.dev>
+In-Reply-To: <111160.rc566955280@nixpkgs.nixlore.dev>
+References: <111160@nixpkgs.nixlore.dev> <111160.rc566955280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111179/commits/402b1e3267621ef7fd0397ac69ebb5ba61c9e936
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111160#discussion_r566978137
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/facter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/keystone-engine/default.nix b/pkgs/development/python-modules/keystone-engine/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +   inherit pname version;
+> +   sha256 = "1xahdr6bh3dw5swrc2r8kqa8ljhqlb7k2kxv5mrw5rhcmcnzcyig";
+> +  };
+> +
+> +  preConfigure = ''
+> +    sed -i "s;libkeystone.so;${keystone}/lib/libkeystone.so;" setup.py
 
-diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
-index 2f2d35ef1e7a..1ece53203b10 100644
---- a/pkgs/tools/system/facter/default.nix
-+++ b/pkgs/tools/system/facter/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "facter";
--  version = "3.14.14";
-+  version = "3.14.15";
- 
-   src = fetchFromGitHub {
--    sha256 = "07pfa11i3nn2dk5g3c1qj3g7d2s8gd2fr0lmfijndaqxm7gjrn1a";
-+    sha256 = "sha256-vRtDctiulR5YmcwNCZtSU/tsRjs1+DP07NFVSL1TSuI=";
-     rev = version;
-     repo = pname;
-     owner = "puppetlabs";
+Fixed.
