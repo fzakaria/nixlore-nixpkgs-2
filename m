@@ -1,35 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.116 -> 0.0.118
-Date: Fri, 29 Jan 2021 17:13:08 +0000
-Message-ID: <111178.patch.e24036c9a02f@nixpkgs.nixlore.dev>
-In-Reply-To: <111178@nixpkgs.nixlore.dev>
-References: <111178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylink-square: init at 0.8.1
+Date: Fri, 29 Jan 2021 17:19:57 +0000
+Message-ID: <111158.rc566973903@nixpkgs.nixlore.dev>
+In-Reply-To: <111158.rc566931534@nixpkgs.nixlore.dev>
+References: <111158@nixpkgs.nixlore.dev> <111158.rc566931534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111178/commits/e24036c9a02f9ed138655e3a269b97eb8942fad5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111158#discussion_r566973903
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pylink-square/default.nix b/pkgs/development/python-modules/pylink-square/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "0.8.1";
+> +
+> +  src = fetchPypi {
+> +   inherit pname version;
+> +   sha256 = "1r062scm1dk58ji2329h2yf3iz18br0scn29d48w58icbzipr6wq";
+> +  };
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 570fe463c5ae..874a764a8c70 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -27,10 +27,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.116";
-+    version = "0.0.118";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "14kg85gz91f9mvvnl5p1lwz40rm47bca3a8dwv4618zv6vncgmkp";
-+      sha256 = "1ar4d6mgn248h6pqcw5ra787padsxyzfkgf9yf62ypn1zrxa9sxq";
-     };
-   };
- }.${branch}
+Fixed.
