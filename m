@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.48.0 -> 0.49.0
-Date: Sat, 30 Jan 2021 19:59:43 +0000
-Message-ID: <111243.merged.1612036783@nixpkgs.nixlore.dev>
-In-Reply-To: <111243@nixpkgs.nixlore.dev>
-References: <111243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP Adding Yugabyte DB.
+Date: Sat, 30 Jan 2021 20:03:44 +0000
+Message-ID: <111337.c770272923@nixpkgs.nixlore.dev>
+In-Reply-To: <111337@nixpkgs.nixlore.dev>
+References: <111337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111243
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111337#issuecomment-770272923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3758874e0f675fe499885c7f0f448a7dcd9f5a2.
+Please do not create branches in the repo. It is not manageable with so many commiters.
