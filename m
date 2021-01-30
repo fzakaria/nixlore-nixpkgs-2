@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeseal: 0.13.1 -> 0.14.1
-Date: Sat, 30 Jan 2021 11:14:46 +0000
-Message-ID: <111290.patch.cea59fd3a9c9@nixpkgs.nixlore.dev>
-In-Reply-To: <111290@nixpkgs.nixlore.dev>
-References: <111290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] limesurvey: mark as insecure
+Date: Sat, 30 Jan 2021 11:17:18 +0000
+Message-ID: <111291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111290/commits/cea59fd3a9c9bd2ab0f9bc33695f3d6c25833574
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111291
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeseal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit a03847e69695607b15956e09b3ab2f9c2425383b)
 
-diff --git a/pkgs/applications/networking/cluster/kubeseal/default.nix b/pkgs/applications/networking/cluster/kubeseal/default.nix
-index 51ae1202a378..f2071494f168 100644
---- a/pkgs/applications/networking/cluster/kubeseal/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeseal/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kubeseal";
--  version = "0.13.1";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "bitnami-labs";
-     repo = "sealed-secrets";
-     rev = "v${version}";
--    sha256 = "1hlj7i7pjyvrf9cpx6s41sdn7wjwfk7c0akx45kw662vrxcqcgf2";
-+    sha256 = "sha256-sUeXzmgSOkpqzqrX9+wNGj2X7gcf5QSpavXK4MJe8qE=";
-   };
- 
-   vendorSha256 = null;
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/102802
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111291
+base-commit: a5f9e304d4a804b0855c9a805c5ee43b8399bff7
