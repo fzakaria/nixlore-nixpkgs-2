@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
-Date: Sat, 30 Jan 2021 02:30:29 +0000
-Message-ID: <110843.rc567183572@nixpkgs.nixlore.dev>
-In-Reply-To: <110843.rc566685784@nixpkgs.nixlore.dev>
-References: <110843@nixpkgs.nixlore.dev> <110843.rc566685784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uboot: add ubootNanoPCT4 for NanoPC-T4
+Date: Sat, 30 Jan 2021 02:31:39 +0000
+Message-ID: <111034.c770141383@nixpkgs.nixlore.dev>
+In-Reply-To: <111034@nixpkgs.nixlore.dev>
+References: <111034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#discussion_r567183572
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111034#issuecomment-770141383
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/rebase-staging.yml b/.github/workflows/rebase-staging.yml
-> @@ -3,13 +3,13 @@ on:
-> [...]
-> +# This action allows people with write access to the repo to rebase a PRs base branch
-> +# by commenting `/rebase ${branch}` on the PR while avoiding CODEOWNER notifications.
->  
->  jobs:
->    rebase:
->      runs-on: ubuntu-latest
-> -    if: github.repository_owner == 'NixOS' && github.event.issue.pull_request != '' && contains(github.event.comment.body, '/rebase-staging')
-> +    if: github.repository_owner == 'NixOS' && github.event.issue.pull_request != '' && contains(github.event.comment.body, '/rebase')
+I have marked the previous discussion resolved. Here are the conclusions:
 
-It's not. We're expecting `/rebase <branch>` with this (see the `awk '{ print $2 }'`), while previously we accepted `/rebase-staging`.
+ - Booting strictly with mainline u-boot SPL seems to not work
+ - Booting with u-boot SPL and only rockchip's DDR training (as with Rock64) seems to not work
+ - Booting with proprietary DDR training and trustzone appears to work
