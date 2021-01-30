@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mark: init at version 3.5
-Date: Sat, 30 Jan 2021 01:10:49 +0000
-Message-ID: <110996.c770128243@nixpkgs.nixlore.dev>
-In-Reply-To: <110996@nixpkgs.nixlore.dev>
-References: <110996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.gitlab: 3.1.0 -> 3.4.0
+Date: Sat, 30 Jan 2021 01:23:02 +0000
+Message-ID: <111032.merged.1611969782@nixpkgs.nixlore.dev>
+In-Reply-To: <111032@nixpkgs.nixlore.dev>
+References: <111032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110996#issuecomment-770128243
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111032
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rguevara84 can you squash the init with the pr feedback. At the end you should have two commit, one for adding you as a maintainer and the other for mark init.
+Merged into master as 2adfe776b1ab3c2d4a47d2ac91bf72f6c8feea99.
