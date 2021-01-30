@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.19.2 -> 1.19.3
-Date: Sat, 30 Jan 2021 01:41:15 +0000
-Message-ID: <111231.rc567176992@nixpkgs.nixlore.dev>
-In-Reply-To: <111231.rc567176215@nixpkgs.nixlore.dev>
-References: <111231@nixpkgs.nixlore.dev> <111231.rc567176215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] universal-ctags: bump to p5.9.20210124.0 from git tags
+Date: Sat, 30 Jan 2021 01:41:37 +0000
+Message-ID: <111216.rc567177030@nixpkgs.nixlore.dev>
+In-Reply-To: <111216.rc567175074@nixpkgs.nixlore.dev>
+References: <111216@nixpkgs.nixlore.dev> <111216.rc567175074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111231#discussion_r567176992
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111216#discussion_r567177030
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-> @@ -14,13 +14,13 @@
+> diff --git a/pkgs/development/tools/misc/universal-ctags/default.nix b/pkgs/development/tools/misc/universal-ctags/default.nix
+> @@ -1,17 +1,17 @@
 > [...]
->      owner = "containers";
->      repo = "buildah";
->      rev = "v${version}";
-> -    sha256 = "1gak5m4n4bfji1hcv8y5lj1m8a39rars8igqxdr89d2i45dkpbx0";
-> +    sha256 = "sha256-mHr+FuDMxLA5Y7BNbDN75mdHVP6Ah1/S5vXg6cC/dcE=";
->    };
+> +  version = "p5.9.20210124.0";
 >  
->    outputs = [ "out" "man" ];
+>    src = fetchFromGitHub {
+>      owner = "universal-ctags";
+>      repo = "ctags";
+> -    rev = "920e7910146915e5cae367bc9f135ffd8b042042";
+> +    rev = version;
+>      sha256 = "14n3ix77rkhq6vq6kspmgjrmm0kg0f8cxikyqdq281sbnfq8bajn";
 
-`installManPage` doesn't handle the compression, IIRC it's done automatically by `stdenv`.
+I looked at https://discourse.nixos.org/t/troubleshooting-fetch-commands-like-fetchfromgithub/6159 and it's expected.
