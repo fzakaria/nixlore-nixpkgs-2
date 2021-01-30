@@ -1,36 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncmpcpp: 0.9.1 -> 0.9.2
-Date: Sat, 30 Jan 2021 17:49:54 +0000
-Message-ID: <111333.patch.b0c35b2a9bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <111333@nixpkgs.nixlore.dev>
-References: <111333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keystone-engine: init at 0.9.2
+Date: Sat, 30 Jan 2021 17:51:46 +0000
+Message-ID: <111160.c770251013@nixpkgs.nixlore.dev>
+In-Reply-To: <111160@nixpkgs.nixlore.dev>
+References: <111160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111333/commits/b0c35b2a9bc9eeed076ec4e370633cbdd47dd7d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111160#issuecomment-770251013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ncmpcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/audio/ncmpcpp/default.nix b/pkgs/applications/audio/ncmpcpp/default.nix
-index 64ca6823b912..f6560a7abcfb 100644
---- a/pkgs/applications/audio/ncmpcpp/default.nix
-+++ b/pkgs/applications/audio/ncmpcpp/default.nix
-@@ -12,11 +12,11 @@ assert taglibSupport -> (taglib != null);
- with lib;
- stdenv.mkDerivation rec {
-   pname = "ncmpcpp";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchurl {
-     url = "https://rybczak.net/ncmpcpp/stable/${pname}-${version}.tar.bz2";
--    sha256 = "0x35nd4v31sma8fliqdbn1nxpjyi8hv472318sfb3xbmr4wlm0fb";
-+    sha256 = "sha256-+qv2FXyMsbJKBZryduFi+p+aO5zTgQxDuRKIYMk4Ohs=";
-   };
- 
-   configureFlags = [ "BOOST_LIB_SUFFIX=" ]
+Result of `nixpkgs-review pr 111160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.keystone-engine
+- python38Packages.keystone-engine
+- python39Packages.keystone-engine
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python37Packages.keystone-engine:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+
+python38Packages.keystone-engine:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+
+python39Packages.keystone-engine:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
