@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hatari: 2.3.0 -> 2.3.1
-Date: Sat, 30 Jan 2021 05:16:04 +0000
-Message-ID: <111261.patch.91762a89764b@nixpkgs.nixlore.dev>
-In-Reply-To: <111261@nixpkgs.nixlore.dev>
-References: <111261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perkeep: unstable-2020-03-23 -> 0.11
+Date: Sat, 30 Jan 2021 05:17:39 +0000
+Message-ID: <111262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111261/commits/91762a89764bc32bfe9b6f6749a3975825334e04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111262
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/hatari/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Signed-off-by: David Anderson <dave@natulte.net>
 
-diff --git a/pkgs/misc/emulators/hatari/default.nix b/pkgs/misc/emulators/hatari/default.nix
-index be80b9bc351a..de98278b8325 100644
---- a/pkgs/misc/emulators/hatari/default.nix
-+++ b/pkgs/misc/emulators/hatari/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hatari";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/hatari/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "19dqadi32hgi78hyxxcm8v2vh28vyn9w5nd1xiq683wk0ccicj5z";
-+    sha256 = "sha256-RKL2LKmV442eCHSAaVbwucPMhOqJ4BaaY4SbY807ZL0=";
-   };
- 
-   # For pthread_cancel
+###### Motivation for this change
+
+New upstream release.
+
+###### Things done
+
+Note I trimmed the produced binaries down a little, to just the client and server tools rather than also include the demo and development binaries.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111262
+base-commit: 58d07b171118bafbee2d1984c66eddbbc7cab63a
