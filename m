@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpsprune: 20 -> 20.1
-Date: Sat, 30 Jan 2021 01:37:23 +0000
-Message-ID: <111235.patch.0edf912f498d@nixpkgs.nixlore.dev>
-In-Reply-To: <111235@nixpkgs.nixlore.dev>
-References: <111235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.npyscreen: init at 4.10.5
+Date: Sat, 30 Jan 2021 01:39:58 +0000
+Message-ID: <111157.rc567176796@nixpkgs.nixlore.dev>
+In-Reply-To: <111157.patch.5a6f18aa8e00@nixpkgs.nixlore.dev>
+References: <111157@nixpkgs.nixlore.dev> <111157.patch.5a6f18aa8e00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111235/commits/0edf912f498dc8cb845ae821c60957b5f877793f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111157#discussion_r567176796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpsprune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/npyscreen/default.nix b/pkgs/development/python-modules/npyscreen/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  version = "4.10.5";
+> +
+> +  src = fetchPypi {
+> +   inherit pname version;
+> +   sha256 = "0vhjwn0dan3zmffvh80dxb4x67jysvvf1imp6pk4dsfslpwy0bk2";
+> +  };
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/misc/gpsprune/default.nix b/pkgs/applications/misc/gpsprune/default.nix
-index 2348384abd0f..f413f5267745 100644
---- a/pkgs/applications/misc/gpsprune/default.nix
-+++ b/pkgs/applications/misc/gpsprune/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gpsprune";
--  version = "20";
-+  version = "20.1";
- 
-   src = fetchurl {
-     url = "https://activityworkshop.net/software/gpsprune/gpsprune_${version}.jar";
--    sha256 = "1i9p6h98azgradrrkcwx18zwz4c6zkxp4bfykpa2imi1z3ry5q2b";
-+    sha256 = "sha256-NU2AhqMVxjPyCocjZg5dzwHpTgAIBluMqdKqn4lnknM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Please add a comment why you disabled tests.
