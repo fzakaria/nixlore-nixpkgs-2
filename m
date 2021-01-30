@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastJson: 0.99.8 -> 0.99.9
-Date: Sat, 30 Jan 2021 11:40:56 +0000
-Message-ID: <111297.patch.03ab4596f84e@nixpkgs.nixlore.dev>
-In-Reply-To: <111297@nixpkgs.nixlore.dev>
-References: <111297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snowmachine: move to applications/misc/
+Date: Sat, 30 Jan 2021 11:47:10 +0000
+Message-ID: <111298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111297/commits/03ab4596f84ecd0151013ae1cac0788b9c96363a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111298
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fastjson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fastjson/default.nix b/pkgs/development/libraries/fastjson/default.nix
-index c56e05e07532..9c7f4893cbe4 100644
---- a/pkgs/development/libraries/fastjson/default.nix
-+++ b/pkgs/development/libraries/fastjson/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, libtool, autoconf, automake }:
- 
- stdenv.mkDerivation rec {
--  version = "0.99.8";
-+  version = "0.99.9";
-   pname = "fastjson";
-   src = fetchFromGitHub {
-     repo = "libfastjson";
-     owner = "rsyslog";
-     rev = "v${version}";
--    sha256 = "0qhs0g9slj3p0v2z4s3cnsx44msrlb4k78ljg7714qiziqbrbwyl";
-+    sha256 = "sha256-2LyBdJR0dV1CElcGfrlmNwX52lVtx9X/Z4h/1XFjOIs=";
-   };
- 
-   buildInputs = [ autoconf automake libtool ];
+###### Motivation for this change
+
+The snowmachine package sits in pkgs/applications/ among folders that represent
+categories. This commit moves it to a more appropriate place in pkgs/applications/misc/
+
+@djanatyn Your opinion?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111298
+base-commit: 1d8c7f5499d922b3f6574cf3214ca81d94e2c637
