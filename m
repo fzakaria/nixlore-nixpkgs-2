@@ -1,10 +1,10 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tailscale doesn't work when cross-compiled (for armv6/raspi0)
-Date: Sat, 30 Jan 2021 03:53:13 +0000
-Message-ID: <111251@nixpkgs.nixlore.dev>
+Subject: iwd: declarative wireless networks
+Date: Sat, 30 Jan 2021 03:56:16 +0000
+Message-ID: <111252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111252
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,43 +12,27 @@ Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
 
-I am building a raspberry pi zero sd card and cross compiling the system.
+We should support declarative networks for `iwd`.
 
-tailscale 1.4.0 fails to start-up with `Exec format error`:
-```
--- Boot 9835287340dc40e69c000353db1670ff --
-Jan 01 00:00:27 rpizero1 systemd[580]: tailscaled.service: Failed to execute /nix/store/z13kx5i55z15jr4l71hmrrp2h3nrsayz-tailscale-1.4.0-armv6l-unknown-linux-gnueabihf/bin/tailscaled: Exec format error
-Jan 01 00:00:27 rpizero1 systemd[580]: tailscaled.service: Failed at step EXEC spawning /nix/store/z13kx5i55z15jr4l71hmrrp2h3nrsayz-tailscale-1.4.0-armv6l-unknown-linux-gnueabihf/bin/tailscaled: Exec format error
-Jan 01 00:00:27 rpizero1 systemd[1]: tailscaled.service: Control process exited, code=exited, status=203/EXEC
-Jan 01 00:00:27 rpizero1 systemd[1]: tailscaled.service: Failed with result 'exit-code'.
-Jan 01 00:00:27 rpizero1 systemd[1]: Failed to start Tailscale node agent.
-```
+Copying and pasting this from Discourse: https://discourse.nixos.org/t/iwd-declarative-wifi-configs-networks-credentials/11267
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-    nixpkgs.crossSystem = lib.systems.examples.raspberryPi;
-    services.tailscale.enable = true;
-```
+The only things I see in nixpkgs right now are very wpa_supplicant centric.
 
-Build, boot the system.
+To declare networks for iwd, it looks like one must calculate a PreSharedKey and provide it with the Passphrase in a ini file in /var/lib/iwd/[ssid].psk:
 
-Maybe this is because of how the wrapper is built?
+> sudo cat /var/lib/iwd/chimera-wifi.psk
+[Security]
+PreSharedKey=[hex str]
+Passphrase=[my wifi password in plaintext]
 
-**Notify maintainers**
-cc: @danderson @martinbaillie (tailscale module/pkg maintainers)
+Unfortunately:
 
+* I don’t see anything about it reading from `/etc/iwd/*.psk`
+* I’m not finding any sort of `PassphraseFile=` line that would tell `iwd` to read the password from a file, such as one placed by sops-nix. Maybe I’ll file a feature request on `iwd` after looking more.
 
-**Metadata**
-This is on `nixos-unstable-small`: b43756e22b3128f9415fdcd954a5b1e3b865680a
+Thoughts? Others interested? Would we just write a systemd oneshot service that symlinks the configs in `/var/lib/iwd` at boot? Patch iwd to look in /etc/iwd for networks?
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: tailscale
-# a list of nixos modules affected by the problem
-module: tailscale
-```
+Is it important that the PSK be re-used for a given device, or can the one-shot just generate the PSK from the passphrase on each boot?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/111251
+GitHub: https://github.com/NixOS/nixpkgs/issues/111252
