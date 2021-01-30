@@ -1,27 +1,19 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sat, 30 Jan 2021 20:03:20 +0000
-Message-ID: <110615.rc567308195@nixpkgs.nixlore.dev>
-In-Reply-To: <110615.rc567220054@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev> <110615.rc567220054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] [20.09] Staging next
+Date: Sat, 30 Jan 2021 20:11:43 +0000
+Message-ID: <111020.c770273994@nixpkgs.nixlore.dev>
+In-Reply-To: <111020@nixpkgs.nixlore.dev>
+References: <111020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r567308195
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020#issuecomment-770273994
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -46,32 +98,112 @@ in {
-> [...]
-> +        default = "${cfg.package}/bin/pipewire-media-session";
-> +        example = literalExample ''"\$\{pipewire\}/bin/pipewire-media-session"'';
->          description = ''
->            Path to the pipewire session manager executable.
->          '';
->        };
-> 
-> -      sessionManagerArguments = mkOption {
+@NeQuissimus @jonringer I think this is the zfs legacy mount issue you're talking about https://github.com/NixOS/nixpkgs/issues/110376.
 
-maybe `settings` as per https://github.com/NixOS/rfcs/pull/42?
+@NeQuissimus What's the reason to remove Linux 5.9? Seems wrong to do so on the stable branch.
+
+I'd like to merge `staging-20.09` asap, before it gets delayed any further due to scope creep.
