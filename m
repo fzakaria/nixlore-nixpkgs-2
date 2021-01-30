@@ -1,41 +1,73 @@
-From: "higebu" <higebu@users.noreply.github.com>
+From: "Yuya Kusakabe" <yuya.kusakabe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gobgpd: init at 2.26.0
-Date: Sat, 30 Jan 2021 15:17:05 +0000
-Message-ID: <111316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gobpgd: init at 2.26.0
+Date: Sat, 30 Jan 2021 15:17:06 +0000
+Message-ID: <111316.patch.9a2af3baf2a2@nixpkgs.nixlore.dev>
+In-Reply-To: <111316@nixpkgs.nixlore.dev>
+References: <111316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316/commits/9a2af3baf2a27c80e415e868ae9e30d78c883261
 X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-GoBGP is an open source BGP implementation. https://github.com/osrg/gobgp
-Related to: https://github.com/NixOS/nixpkgs/pull/111083
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-    ```console
-    $ nix path-info -S /nix/store/by6m9mkjfphj7q6cq5vx58jwj904dp8a-gobgpd-2.26.0
-    /nix/store/by6m9mkjfphj7q6cq5vx58jwj904dp8a-gobgpd-2.26.0          15990496
-    ```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/111316)
+ pkgs/servers/misc/gobgpd/default.nix | 34 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/misc/gobgpd/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/111316
-base-commit: 7ab382b585788fc588dcabbde590f4b4fe04f154
+diff --git a/pkgs/servers/misc/gobgpd/default.nix b/pkgs/servers/misc/gobgpd/default.nix
+new file mode 100644
+index 000000000000..71f370a1a97c
+--- /dev/null
++++ b/pkgs/servers/misc/gobgpd/default.nix
+@@ -0,0 +1,34 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "gobgpd";
++  version = "2.26.0";
++
++  src = fetchFromGitHub {
++    owner = "osrg";
++    repo = "gobgp";
++    rev = "v${version}";
++    sha256 = "10fq74hv3vmcq58i3w67ic370925vl9wl6khcmy3f2vg60i962di";
++  };
++
++  vendorSha256 = "0dmd4r6x76jn8pyvp47x4llzc2wij5m9lchgyaagcb5sfdgbns9x";
++
++  postConfigure = ''
++    export CGO_ENABLED=0
++  '';
++
++  buildFlagsArray = ''
++    -ldflags=
++    -s -w -extldflags '-static'
++  '';
++
++  subPackages = [ "cmd/gobgpd" ];
++
++  meta = with lib; {
++    description = "BGP implemented in Go";
++    homepage = "https://osrg.github.io/gobgp/";
++    changelog = "https://github.com/osrg/gobgp/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ higebu ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d53d3750606e..3d20603f9b1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18221,6 +18221,8 @@ in
+ 
+   gobetween = callPackage ../servers/gobetween { };
+ 
++  gobgpd = callPackage ../servers/misc/gobgpd { };
++
+   graph-cli = callPackage ../tools/graphics/graph-cli { };
+ 
+   h2o = callPackage ../servers/http/h2o { };
