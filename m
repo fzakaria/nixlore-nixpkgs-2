@@ -1,24 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arm-embedded: make gcc multi-lib (arm32 + thumb)
-Date: Sat, 30 Jan 2021 16:31:22 +0000
-Message-ID: <111321.rc567272982@nixpkgs.nixlore.dev>
-In-Reply-To: <111321.patch.f053612885d5@nixpkgs.nixlore.dev>
-References: <111321@nixpkgs.nixlore.dev> <111321.patch.f053612885d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gobgpd: init at 2.26.0
+Date: Sat, 30 Jan 2021 16:32:02 +0000
+Message-ID: <111316.rc567273031@nixpkgs.nixlore.dev>
+In-Reply-To: <111316.patch.45cffe798503@nixpkgs.nixlore.dev>
+References: <111316@nixpkgs.nixlore.dev> <111316.patch.45cffe798503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111321#discussion_r567272982
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316#discussion_r567273031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -139,8 +139,8 @@ let
->        }"
->      ]
->  
-> -    ++ (if (enableMultilib || targetPlatform.isAvr)
-> -      then ["--enable-multilib" "--disable-libquadmath"]
-> +    ++ (if (enableMultilib || targetPlatform.isAvr || (targetPlatform.gcc.enableMultilib or false))
+> diff --git a/nixos/modules/services/networking/gobgpd.nix b/nixos/modules/services/networking/gobgpd.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf (cfg.enable) {
+> +    environment.systemPackages = [ cfg.package ];
+> +    environment.etc."gobgpd.conf".source =
+> +      format.generate "gobgpd.conf" cfg.settings;
 
-Can we instead default `enableMultilib` based on this? (I know that would have to be per ghc in some caller leading to this file, but I think it's still better to be consistent.)
+```suggestion
+    environment.etc."gobgpd.conf".source = format.generate "gobgpd.conf" cfg.settings;
+```
