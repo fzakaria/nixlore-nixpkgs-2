@@ -1,23 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: 1.22.5 -> 1.22.4
-Date: Sat, 30 Jan 2021 00:03:47 +0000
-Message-ID: <111187.c770112997@nixpkgs.nixlore.dev>
-In-Reply-To: <111187@nixpkgs.nixlore.dev>
-References: <111187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxslt: use python3 on darwin
+Date: Sat, 30 Jan 2021 00:03:52 +0000
+Message-ID: <111212.rc567157643@nixpkgs.nixlore.dev>
+In-Reply-To: <111212.rc567133438@nixpkgs.nixlore.dev>
+References: <111212@nixpkgs.nixlore.dev> <111212.rc567133438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111187#issuecomment-770112997
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111212#discussion_r567157643
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15555,7 +15555,7 @@ in
+>    libxmp = callPackage ../development/libraries/libxmp { };
+>  
+>    libxslt = callPackage ../development/libraries/libxslt {
+> -    python = if stdenv.isDarwin then python2 else python3;
+> +    python = python3;
 
-Result of `nixpkgs-review pr 111187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- flutter (flutterPackages.stable)
-- hover
+Hmm, `libxml2` has `python?isPy2` checks, and `libxslt` depends on python bits in `libxml2`. I don't think I can properly untangle this without breaking something along the way. Even renaming `python` to `python3` in inputs can break somebody's overlay.
