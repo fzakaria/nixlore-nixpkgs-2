@@ -1,31 +1,38 @@
-From: "rguevara84" <rguevara84@users.noreply.github.com>
+From: "Ricardo G" <fuzztkd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-provider-kafka: init at v0.2.12
-Date: Sat, 30 Jan 2021 11:59:37 +0000
-Message-ID: <111301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-provider-kafka: init at v0.2.12
+Date: Sat, 30 Jan 2021 11:59:38 +0000
+Message-ID: <111301.patch.85654b00abbd@nixpkgs.nixlore.dev>
+In-Reply-To: <111301@nixpkgs.nixlore.dev>
+References: <111301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111301/commits/85654b00abbd2e594e93817241f34918b0bf5529
 X-GitHub-Login: rguevara84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111301
-base-commit: 837b4d86baf835f561f8b6ae29e7436b3e214f08
+ .../cluster/terraform-providers/providers.json           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 406f89decb56..76d36255c717 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -475,6 +475,15 @@
+     "sha256": "04vz0m3z9rfw2hp0h3jhn625r2v37b319krznvhqylqzksv39dzf",
+     "version": "1.1.0"
+   },
++  "kafka": {
++    "owner": "Mongey",
++    "provider-source-address": "registry.terraform.io/Mongey/kafka",
++    "repo": "terraform-provider-kafka",
++    "rev": "v0.2.12",
++    "sha256": "0jm592chliiph5643rymzpwnlcq7q6bpwg2h86x5qmbzbiyqsi83",
++    "vendorSha256": "08wg16g4mvn6kl8xwn89195a826cb132ijvrgf32c6p7zp4lgmjd",
++    "version": "0.2.12"
++  },
+   "ksyun": {
+     "owner": "terraform-providers",
+     "repo": "terraform-provider-ksyun",
