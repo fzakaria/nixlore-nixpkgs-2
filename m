@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphicsmagick: 1.3.35 -> 1.3.36
-Date: Sat, 30 Jan 2021 18:51:37 +0000
-Message-ID: <110207.c770263127@nixpkgs.nixlore.dev>
-In-Reply-To: <110207@nixpkgs.nixlore.dev>
-References: <110207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duply: 2.2 -> 2.3
+Date: Sat, 30 Jan 2021 19:43:03 +0000
+Message-ID: <110409.merged.1612035783@nixpkgs.nixlore.dev>
+In-Reply-To: <110409@nixpkgs.nixlore.dev>
+References: <110409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110207#issuecomment-770263127
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110409
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse Will you do the backport?
+Merged into master as 142a7ede612c9d0faca5b12c97b4525435b5b4f0.
