@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] last: 1170 -> 1178
-Date: Sat, 30 Jan 2021 07:52:35 +0000
-Message-ID: <111278.patch.ad28c0fb42f0@nixpkgs.nixlore.dev>
-In-Reply-To: <111278@nixpkgs.nixlore.dev>
-References: <111278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.19.2 -> 1.19.3
+Date: Sat, 30 Jan 2021 07:57:48 +0000
+Message-ID: <111231.merged.1611993468@nixpkgs.nixlore.dev>
+In-Reply-To: <111231@nixpkgs.nixlore.dev>
+References: <111231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111278/commits/ad28c0fb42f04e75efd7d918d3fbaadbbc92a707
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111231
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/last/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
-index 3a36a2194a13..e0790b8b1a32 100644
---- a/pkgs/applications/science/biology/last/default.nix
-+++ b/pkgs/applications/science/biology/last/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "last";
--  version = "1170";
-+  version = "1178";
- 
-   src = fetchurl {
-     url = "http://last.cbrc.jp/last-${version}.zip";
--    sha256 = "sha256-hBuG6QGXtBrvNrtaZU+i8gxu2ZQw+srFRkbuWoL5JHc=";
-+    sha256 = "sha256-LihTYXiYCHAFZaWDb2MqN+RvHayGSyZd3vJf4TVCu3A=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Merged into master as 8026cf173606daec2d5f63f3aef96c1bf9db1d60.
