@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nikto: init at 2.2.0
-Date: Sat, 30 Jan 2021 16:41:57 +0000
-Message-ID: <111299.c770241499@nixpkgs.nixlore.dev>
-In-Reply-To: <111299@nixpkgs.nixlore.dev>
-References: <111299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt_5_9_0: mark as insecure
+Date: Sat, 30 Jan 2021 16:42:16 +0000
+Message-ID: <111322.c770241547@nixpkgs.nixlore.dev>
+In-Reply-To: <111322@nixpkgs.nixlore.dev>
+References: <111322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111299#issuecomment-770241499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111322#issuecomment-770241547
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> It should already be unbuiltable in nixpkgs because cryptography is marked as insecure.
 
-  1 package built:
-
-- nikto
+`python2.pkgs.cryptography` builds just fine since cbe4b091b862a581fff6ce9797c1a8a7ef8b32e3
