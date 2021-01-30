@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 94: libproxy-0.4.15: 1 advisory [9.8]
-Date: Sat, 30 Jan 2021 11:27:51 +0000
-Message-ID: <100305.closed.1612006071@nixpkgs.nixlore.dev>
-In-Reply-To: <100305@nixpkgs.nixlore.dev>
-References: <100305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
+Date: Sat, 30 Jan 2021 17:26:34 +0000
+Message-ID: <100057.c770247520@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100305
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-770247520
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+And finally the wayland session works!
