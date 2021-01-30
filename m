@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] QMK tools update
-Date: Fri, 29 Jan 2021 20:36:32 +0000
-Message-ID: <109639.c770036083@nixpkgs.nixlore.dev>
-In-Reply-To: <109639@nixpkgs.nixlore.dev>
-References: <109639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlx-cli: init at 0.2.0
+Date: Sat, 30 Jan 2021 01:20:16 +0000
+Message-ID: <109917.merged.1611969616@nixpkgs.nixlore.dev>
+In-Reply-To: <109917@nixpkgs.nixlore.dev>
+References: <109917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#issuecomment-770036083
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the closing of #96921 I will take it back!
+Merged into master as fb6564959f4d112919a038e0f8fbffedcc126b71.
