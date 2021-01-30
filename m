@@ -1,34 +1,52 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dia: fix CVE-2019-19451
-Date: Sat, 30 Jan 2021 17:04:46 +0000
-Message-ID: <111327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dia: fix CVE-2019-19451
+Date: Sat, 30 Jan 2021 17:04:47 +0000
+Message-ID: <111327.patch.cd463399ff94@nixpkgs.nixlore.dev>
+In-Reply-To: <111327@nixpkgs.nixlore.dev>
+References: <111327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111327/commits/cd463399ff9462c90e271e8fd853c2da7051235f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes: #90783
-A version bump is not possible due to cairo rendering issue on OSX (#84555)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111327
-base-commit: 4d69730375349474d0e09574cae09daaf0009c85
+ pkgs/applications/graphics/dia/CVE-2019-19451.patch | 11 +++++++++++
+ pkgs/applications/graphics/dia/default.nix          |  4 ++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/applications/graphics/dia/CVE-2019-19451.patch
+
+diff --git a/pkgs/applications/graphics/dia/CVE-2019-19451.patch b/pkgs/applications/graphics/dia/CVE-2019-19451.patch
+new file mode 100644
+index 000000000000..28d6598330a3
+--- /dev/null
++++ b/pkgs/applications/graphics/dia/CVE-2019-19451.patch
+@@ -0,0 +1,11 @@
++diff -ru a/app/app_procs.c b/app/app_procs.c
++--- a/app/app_procs.c	2021-01-30 11:09:52.000000000 -0500
+++++ b/app/app_procs.c	2021-01-30 11:11:05.000000000 -0500
++@@ -785,6 +785,7 @@
++ 
++ 	if (!filename) {
++ 	  g_print (_("Filename conversion failed: %s\n"), filenames[i]);
+++	  ++i;
++ 	  continue;
++ 	}
++ 
+diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
+index 6fe8aed8f674..d9de3eb7fc12 100644
+--- a/pkgs/applications/graphics/dia/default.nix
++++ b/pkgs/applications/graphics/dia/default.nix
+@@ -13,6 +13,10 @@ stdenv.mkDerivation {
+     sha256 = "1fyxfrzdcs6blxhkw3bcgkksaf3byrsj4cbyrqgb4869k3ynap96";
+   };
+ 
++  patches = [
++    ./CVE-2019-19451.patch
++  ];
++
+   buildInputs =
+     [ gtk2 libxml2 gettext python libxml2Python docbook5
+       libxslt docbook_xsl libart_lgpl ]
