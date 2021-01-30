@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: 2.16.3 -> 2.16.9
-Date: Sat, 30 Jan 2021 20:47:22 +0000
-Message-ID: <111307.r579806522@nixpkgs.nixlore.dev>
-In-Reply-To: <111307@nixpkgs.nixlore.dev>
-References: <111307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] nomachine-client: 6.12.3 -> 7.0.211
+Date: Sat, 30 Jan 2021 20:49:07 +0000
+Message-ID: <111296.r579806629@nixpkgs.nixlore.dev>
+In-Reply-To: <111296@nixpkgs.nixlore.dev>
+References: <111296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111307#pullrequestreview-579806522
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111296#pullrequestreview-579806629
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nixpkgs-review` happy for me macos 10.14, linux x86_64. Only failures already existing.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
