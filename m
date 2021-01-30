@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cached-property: 1.5.1 -> 1.5.2
-Date: Sat, 30 Jan 2021 15:49:30 +0000
-Message-ID: <110835.merged.1612021770@nixpkgs.nixlore.dev>
-In-Reply-To: <110835@nixpkgs.nixlore.dev>
-References: <110835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.weechat-matrix: fix PYTHONPATH
+Date: Sat, 30 Jan 2021 16:03:20 +0000
+Message-ID: <110866.r579767644@nixpkgs.nixlore.dev>
+In-Reply-To: <110866@nixpkgs.nixlore.dev>
+References: <110866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110835
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110866#pullrequestreview-579767644
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3465a43303444e8fc6ebd1454c21a68ccda44e09.
+Approved.
+
+Reviewed-by: tilpner <tilpner@users.noreply.github.com>
