@@ -1,18 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] glibc: 2.31 -> 2.31-74 (CVE-2019-25013 CVE-2020-29562 CVE-2021-3326)
-Date: Sat, 30 Jan 2021 19:46:30 +0000
-Message-ID: <109123.c770270645@nixpkgs.nixlore.dev>
-In-Reply-To: <109123@nixpkgs.nixlore.dev>
-References: <109123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] modules-closure.sh: rewrite to use modinfo + small rust program
+Date: Sat, 30 Jan 2021 20:00:15 +0000
+Message-ID: <109094.c770272414@nixpkgs.nixlore.dev>
+In-Reply-To: <109094@nixpkgs.nixlore.dev>
+References: <109094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109123#issuecomment-770270645
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109094#issuecomment-770272414
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this should go along with #111020.
+```
+$ nix-build copy-modules-closure
+...
 
-The staging build has completed, so I'd prefer to merge #111020 and add this to the next batch. `staging-20.09` should cycle quickly because it is not as "experimental" as `master`'s `staging`.
-If we can't merge #111020, we can't deliver this PR either. Next cycle will be short afaic.
+hash mismatch in fixed-output derivation '/nix/store/0vg9677q2zybiwhmhp7n6aazvy1ay2lp-copy-modules-closure-0.1.0-vendor.tar.gz':
+  wanted: sha256:09kfhrsi98d0353zq4xqh9ckvfzg3k7bpn6a1rpyj74qakw2z3m1
+  got:    sha256:090ay39k7mapcm78a7dijaprry2h79rpl25pmf79sgi8j7ih748h
+
+```
+
+With the hash fixed, cross-compiling also works (untested binary). So what you had to do is likely fine. Weird about the hash, I guess one of your earlier hacking session didn't end up with a proper hash change?
