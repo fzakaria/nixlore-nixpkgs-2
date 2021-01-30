@@ -1,15 +1,15 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: 1.20.5 -> 1.20.7.1
-Date: Sat, 30 Jan 2021 14:50:24 +0000
-Message-ID: <109960.c770223222@nixpkgs.nixlore.dev>
-In-Reply-To: <109960@nixpkgs.nixlore.dev>
-References: <109960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: 1.0.1 -> 1.0.2
+Date: Sat, 30 Jan 2021 16:32:47 +0000
+Message-ID: <109977.c770240267@nixpkgs.nixlore.dev>
+In-Reply-To: <109977@nixpkgs.nixlore.dev>
+References: <109977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109960#issuecomment-770223222
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109977#issuecomment-770240267
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on Darwin; LGTM
+Seems to work fine.
