@@ -1,38 +1,37 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] stdenv: warn about use of inherited lib
-Date: Sat, 30 Jan 2021 10:25:27 +0000
-Message-ID: <111284.patch.32e8cec5d9be@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] release-notes/rl-2103: mention deprecation of stdenv.lib
+Date: Sat, 30 Jan 2021 10:25:28 +0000
+Message-ID: <111284.patch.0fa48587917c@nixpkgs.nixlore.dev>
 In-Reply-To: <111284@nixpkgs.nixlore.dev>
 References: <111284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284/commits/32e8cec5d9be7963c3cc23541c2679a4a5989348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284/commits/0fa48587917c6ed7be02aba4d76ca126c69407a9
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2103.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index c7c3bb9f3f3f..125eff9aec57 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -152,9 +152,12 @@ let
-         inherit lib config stdenv;
-       }) mkDerivation;
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+index 24a0281310c6..235b9ba1ed90 100644
+--- a/nixos/doc/manual/release-notes/rl-2103.xml
++++ b/nixos/doc/manual/release-notes/rl-2103.xml
+@@ -477,6 +477,14 @@ self: super:
+   <title>Other Notable Changes</title>
  
--      # For convenience, bring in the library functions in lib/ so
--      # packages don't have to do that themselves.
--      inherit lib;
-+      # Slated for deprecation in 21.11
-+      lib = builtins.trace ( "Warning: `stdenv.lib` is deprecated "
-+                           + "and will be removed in the next release. "
-+                           + "Please use `pkgs.lib` instead. "
-+                           + "For more information see https://github.com/NixOS/nixpkgs/issues/108938")
-+                           lib;
- 
-       inherit fetchurlBoot;
- 
+   <itemizedlist>
++   <listitem>
++    <para>
++     <literal>stdenv.lib</literal> has been deprecated and will break
++     eval in 21.11.  Please use <literal>pkgs.lib</literal> instead.
++     See <link xlink:href="https://github.com/NixOS/nixpkgs/issues/108938">#108938</link>
++     for details.
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      The Mailman NixOS module (<literal>services.mailman</literal>) has a new
