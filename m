@@ -1,15 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 0.9.19 -> 0.9.20
-Date: Sat, 30 Jan 2021 16:48:30 +0000
-Message-ID: <110492.merged.1612025310@nixpkgs.nixlore.dev>
-In-Reply-To: <110492@nixpkgs.nixlore.dev>
-References: <110492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/libinput: change mouse device defaults
+Date: Sat, 30 Jan 2021 17:18:45 +0000
+Message-ID: <110350.c770246481@nixpkgs.nixlore.dev>
+In-Reply-To: <110350@nixpkgs.nixlore.dev>
+References: <110350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110492
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350#issuecomment-770246481
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a8c5d4d8fb2e3bb21854c5e00a91540bcb9d2b1.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
