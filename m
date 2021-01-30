@@ -1,27 +1,35 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boundary: init at 0.1.4
-Date: Sat, 30 Jan 2021 11:55:49 +0000
-Message-ID: <111151.rc567236892@nixpkgs.nixlore.dev>
-In-Reply-To: <111151.rc566954919@nixpkgs.nixlore.dev>
-References: <111151@nixpkgs.nixlore.dev> <111151.rc566954919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] firefox-bin: 84.0.2 -> 85.0
+Date: Sat, 30 Jan 2021 11:58:26 +0000
+Message-ID: <111300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111151#discussion_r567236892
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111300
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    aarch64-linux = "1blzn42birpq2pbqz63ffzd0p2xcgrgmg2q6jmmabfjzmp0z7ax2";
-> +    x86_64-darwin = "03w1c3p45nz1h3cf705d3n15c4rxsf1r448lcqkxaarsicxs32gw";
-> +  };
-> +
-> +  phases = [ "unpackPhase" "installPhase" ];
-> +  nativeBuildInputs = [ unzip ];
-> +  unpackPhase = "unzip $src";
-> +  installPhase = "install -D boundary $out/bin/boundary";
+(cherry picked from commit 6229722f9f307f6b9321ceb627c8ea854b052b70)
 
-Ok fixed
+###### Motivation for this change
+
+#111047 for 20.09.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111300
+base-commit: a5f9e304d4a804b0855c9a805c5ee43b8399bff7
