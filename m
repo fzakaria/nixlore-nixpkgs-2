@@ -1,33 +1,27 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php.extensions.xmlreader: Add internal dependency on `dom`
-Date: Sat, 30 Jan 2021 15:25:29 +0000
-Message-ID: <111317.patch.6c32f248d098@nixpkgs.nixlore.dev>
-In-Reply-To: <111317@nixpkgs.nixlore.dev>
-References: <111317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-timeout: update patch URL
+Date: Sat, 30 Jan 2021 15:26:12 +0000
+Message-ID: <111268.rc567260897@nixpkgs.nixlore.dev>
+In-Reply-To: <111268.patch.326d6d7e45ad@nixpkgs.nixlore.dev>
+References: <111268@nixpkgs.nixlore.dev> <111268.patch.326d6d7e45ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111317/commits/6c32f248d098fbf89cb2e458982a2d5c01d70665
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111268#discussion_r567260897
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
+> @@ -15,10 +15,9 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+> -  patches = fetchpatch {
+> -    url = "https://bitbucket.org/pytest-dev/pytest-timeout/commits/36998c891573d8ec1db1acd4f9438cb3cf2aee2e/raw";
+> -    sha256 = "05zc2w7mjgv8rm8i1cbxp7k09vlscmay5iy78jlzgjqkrx3wkf46";
+> -  };
+> +  patches = [
+> +    ./36998c891573d8ec1db1acd4f9438cb3cf2aee2e.patch
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 19feb36aa271..932c2a867f02 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -501,7 +501,9 @@ lib.makeScope pkgs.newScope (self: with self; {
-         doCheck = false; }
-       { name = "xmlreader";
-         buildInputs = [ libxml2 ];
--        configureFlags = [ "--enable-xmlreader CFLAGS=-I../.." ]
-+        internalDeps = [ php.extensions.dom ];
-+        NIX_CFLAGS_COMPILE = [ "-I../.." "-DHAVE_DOM" ];
-+        configureFlags = [ "--enable-xmlreader" ]
-           # Required to build on darwin.
-           ++ lib.optional (lib.versionOlder php.version "7.4") [ "--with-libxml-dir=${libxml2.dev}" ]; }
-       { name = "xmlrpc";
+Please name the patch properly.
