@@ -1,17 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] libav: mark as insecure
-Date: Sat, 30 Jan 2021 19:17:40 +0000
-Message-ID: <111330.c770266794@nixpkgs.nixlore.dev>
-In-Reply-To: <111330@nixpkgs.nixlore.dev>
-References: <111330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/networkd: add missing IPv6 options
+Date: Sat, 30 Jan 2021 19:18:41 +0000
+Message-ID: <111342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-770266794
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111342
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thats a lot of packages to break.
+###### Motivation for this change
 
-We brought the number down from 74 to 7.
+Adds various missing/renamed configuration sections/options for systemd-networkd related to IPv6.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111342
+base-commit: 5b0e5424d4b4b0c58b680b18ce9bc2d838ee1cdc
