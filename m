@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kmymoney: 5.1.0 -> 5.1.1
-Date: Sat, 30 Jan 2021 08:07:30 +0000
-Message-ID: <111280.patch.5697f5d4a214@nixpkgs.nixlore.dev>
-In-Reply-To: <111280@nixpkgs.nixlore.dev>
-References: <111280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gparted: 1.1.0 -> 1.2.0
+Date: Sat, 30 Jan 2021 08:11:19 +0000
+Message-ID: <111225.c770175760@nixpkgs.nixlore.dev>
+In-Reply-To: <111225@nixpkgs.nixlore.dev>
+References: <111225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111280/commits/5697f5d4a2144b0c1b73d2453960e0982aaf1a0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111225#issuecomment-770175760
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/kmymoney/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 111225` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
-index 093d20906a4d..1d8a214c8183 100644
---- a/pkgs/applications/office/kmymoney/default.nix
-+++ b/pkgs/applications/office/kmymoney/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kmymoney";
--  version = "5.1.0";
-+  version = "5.1.1";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kmymoney/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "0l8kywq77yaf1bqgdqswrai9ws6a2l11drg0wgyi7f8js7qnif9d";
-+    sha256 = "sha256-33ufeOhZb5nSgpXKc4cI8GVe4Fd4nf2SHHsbq5ZXgpg=";
-   };
- 
-   # Hidden dependency that wasn't included in CMakeLists.txt:
+  1 package built:
+
+- gparted
