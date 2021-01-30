@@ -1,39 +1,46 @@
-From: "Louis Blin" <45168934+lbpdt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.spnego-http-auth-nginx-module: init at 16.04.2020
-Date: Sat, 30 Jan 2021 22:54:30 +0000
-Message-ID: <111357.patch.e7d7c51df3e3@nixpkgs.nixlore.dev>
-In-Reply-To: <111357@nixpkgs.nixlore.dev>
-References: <111357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.httpcore: 0.12.0 -> 0.12.3
+Date: Sat, 30 Jan 2021 22:56:59 +0000
+Message-ID: <111348.c770293319@nixpkgs.nixlore.dev>
+In-Reply-To: <111348@nixpkgs.nixlore.dev>
+References: <111348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111357/commits/e7d7c51df3e300685257c595ba9246ff3fedb1b2
-X-GitHub-Login: lbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111348#issuecomment-770293319
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Darwin evaluation failure:
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 71bc969bbea6..732f8e47c508 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -370,6 +370,16 @@ in
-     };
-   };
- 
-+  spnego-http-auth = {
-+    src = fetchFromGitHub {
-+      name = "spnego-http-auth";
-+      owner = "stnoonan";
-+      repo = "spnego-http-auth-nginx-module";
-+      rev = "72c8ee04c81f929ec84d5a6d126f789b77781a8c";
-+      sha256 = "05rw3a7cv651951li995r5l1yzz6kwkm2xpbd59jsfzd74bw941i";
-+    };
-+  };
-+
-   statsd = {
-     src = fetchFromGitHub {
-       name = "statsd";
+```
+error: while evaluating the attribute 'coq' at nixpkgs/pkgs/top-level/coq-packages.nix:124:3:
+while evaluating 'recurseIntoAttrs' at nixpkgs/lib/attrsets.nix:502:5, called from nixpkgs/pkgs/top-level/coq-packages.nix:121:17:
+while evaluating 'mapDerivationAttrset' at nixpkgs/lib/meta.nix:46:29, called from nixpkgs/pkgs/top-level/coq-packages.nix:121:35:
+while evaluating 'mkCoqPackages' at nixpkgs/pkgs/top-level/coq-packages.nix:98:19, called from nixpkgs/pkgs/top-level/coq-packages.nix:118:22:
+while evaluating 'filterPackages' at nixpkgs/pkgs/top-level/coq-packages.nix:72:24, called from nixpkgs/pkgs/top-level/coq-packages.nix:100:5:
+while evaluating 'filterCoqPackages' at nixpkgs/pkgs/top-level/coq-packages.nix:75:23, called from nixpkgs/pkgs/top-level/coq-packages.nix:72:55:
+while evaluating anonymous function at nixpkgs/pkgs/top-level/coq-packages.nix:77:22, called from nixpkgs/pkgs/top-level/coq-packages.nix:77:7:
+while evaluating 'optional' at nixpkgs/lib/lists.nix:254:20, called from nixpkgs/pkgs/top-level/coq-packages.nix:78:11:
+while evaluating the attribute 'meta.coqFilter' at nixpkgs/pkgs/stdenv/generic/make-derivation.nix:372:19:
+while evaluating the attribute 'meta' at nixpkgs/pkgs/build-support/coq/default.nix:68:3:
+while evaluating 'optionalAttrs' at nixpkgs/lib/attrsets.nix:349:25, called from nixpkgs/pkgs/build-support/coq/default.nix:73:5:
+while evaluating anonymous function at nixpkgs/pkgs/build-support/coq/meta-fetch/default.nix:36:1, called from nixpkgs/pkgs/build-support/coq/default.nix:42:13:
+while evaluating 'switch' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:139:26, called from nixpkgs/pkgs/build-support/coq/meta-fetch/default.nix:37:1:
+while evaluating 'switch-if' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:111:18, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:144:5:
+while evaluating 'findFirst' at nixpkgs/lib/lists.nix:199:5, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:111:22:
+while evaluating 'combine' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:141:21, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:144:34:
+while evaluating 'opTruncate' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:7:28, called from nixpkgs/pkgs/development/coq-modules/Cheerios/default.nix:7:23:
+while evaluating 'versionAtLeast' at nixpkgs/lib/strings.nix:503:24, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:8:10:
+while evaluating 'versionOlder' at nixpkgs/lib/strings.nix:491:22, called from nixpkgs/lib/strings.nix:503:29:
+while evaluating 'truncate' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:6:21, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:8:14:
+while evaluating 'sublist' at nixpkgs/lib/lists.nix:589:5, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:6:46:
+while evaluating the attribute 'coq-version' at nixpkgs/pkgs/applications/science/logic/coq/default.nix:75:12:
+while evaluating anonymous function at nixpkgs/pkgs/build-support/coq/meta-fetch/default.nix:36:1, called from nixpkgs/pkgs/applications/science/logic/coq/default.nix:47:13:
+while evaluating 'switch' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:139:26, called from nixpkgs/pkgs/build-support/coq/meta-fetch/default.nix:37:1:
+while evaluating 'switch-if' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:111:18, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:144:5:
+while evaluating 'findFirst' at nixpkgs/lib/lists.nix:199:5, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:111:22:
+while evaluating 'combine' at nixpkgs/pkgs/build-support/coq/extra-lib.nix:141:21, called from nixpkgs/pkgs/build-support/coq/extra-lib.nix:144:34:
+undefined variable 'isPath' at nixpkgs/pkgs/build-support/coq/meta-fetch/default.nix:63:12
+```
