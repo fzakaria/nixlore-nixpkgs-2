@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 4.2 -> 4.4
-Date: Sat, 30 Jan 2021 17:09:55 +0000
-Message-ID: <111236.c770245372@nixpkgs.nixlore.dev>
-In-Reply-To: <111236@nixpkgs.nixlore.dev>
-References: <111236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.36.0 -> 0.36.2
+Date: Sat, 30 Jan 2021 17:11:29 +0000
+Message-ID: <111165.merged.1612026689@nixpkgs.nixlore.dev>
+In-Reply-To: <111165@nixpkgs.nixlore.dev>
+References: <111165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111236#issuecomment-770245372
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111165
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111236` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gnucash
+Merged into master as 435a6fb2f0d746f7524c4bf81ec6bdb7d7d70ac3.
