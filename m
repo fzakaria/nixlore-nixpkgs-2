@@ -1,25 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv: warn about use of inherited lib
-Date: Sat, 30 Jan 2021 11:09:36 +0000
-Message-ID: <111284.rc567232531@nixpkgs.nixlore.dev>
-In-Reply-To: <111284.rc567232257@nixpkgs.nixlore.dev>
-References: <111284@nixpkgs.nixlore.dev> <111284.rc567232257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pebble: init at 4.6.0
+Date: Sat, 30 Jan 2021 11:10:24 +0000
+Message-ID: <111276.c770195705@nixpkgs.nixlore.dev>
+In-Reply-To: <111276@nixpkgs.nixlore.dev>
+References: <111276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284#discussion_r567232531
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111276#issuecomment-770195705
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -152,10 +152,6 @@ let
->          inherit lib config stdenv;
->        }) mkDerivation;
->  
-> -      # For convenience, bring in the library functions in lib/ so
-> -      # packages don't have to do that themselves.
-> -      inherit lib;
-> -
+> You can just create a single pull request with cvise and all dependencies.
 
-I performed the removal to check if ofborg would error at all, and it seems like evaluation succeeded, so I'll revert it. Should we add a `trace` instead?
+Yes, but cvise has another dependency that is better split (for staging) and will not reach master for a while: #111275
+Splitting this dependency too reduces the amount of changes to review when cvise will be ready for PR.
+
+> The commit message should start with pythonPackages.pebble.
+
+I though of that, but this package does not build since pebble 4.6.0 supports only python3. I'm going to change the title to python3Packages.pebble.
