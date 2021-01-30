@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 8.2 -> 8.3
-Date: Sat, 30 Jan 2021 05:24:15 +0000
-Message-ID: <111263.patch.f465f7283153@nixpkgs.nixlore.dev>
-In-Reply-To: <111263@nixpkgs.nixlore.dev>
-References: <111263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-prezto: install to right place
+Date: Sat, 30 Jan 2021 05:25:37 +0000
+Message-ID: <111264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111263/commits/f465f72831536cdca80ad1fb80f06a9f469701be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111264
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index ed1b31559f53..c79c2886fd47 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "gpxsee";
--  version = "8.2";
-+  version = "8.3";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "05wn4kmvsswwd2q2pffxbplb38capwv7iddsghix3r5zds13142z";
-+    sha256 = "sha256-D58Q9qZ7x2j//pOQa+oIgVK/9F0du2FUoZprSFEKViU=";
-   };
- 
-   patches = (substituteAll {
+zsh-prezto was installing files directly in $out, we move it to $out/share like other zsh configuration framework.
+And drop no-longer-needed buildPhase.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111264
+base-commit: 58d07b171118bafbee2d1984c66eddbbc7cab63a
