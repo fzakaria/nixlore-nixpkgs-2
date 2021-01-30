@@ -1,12 +1,12 @@
 From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add beardhatcode
-Date: Sat, 30 Jan 2021 19:52:33 +0000
-Message-ID: <111346.patch.045e01aae6ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] matrix-appservice-slack: Add beardhatcode as maintainer
+Date: Sat, 30 Jan 2021 19:52:34 +0000
+Message-ID: <111346.patch.8e4131e592c1@nixpkgs.nixlore.dev>
 In-Reply-To: <111346@nixpkgs.nixlore.dev>
 References: <111346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111346/commits/045e01aae6adaf512b370bd046c5f1ae7ba8909a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111346/commits/8e4131e592c1c25905d3f0babb3c456f2ca68dac
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Robbert Gurdeep Singh <git@beardhatcode.be>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8875791c29db..7da527bd325c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1066,6 +1066,12 @@
-     githubId = 14111;
-     name = "Brandon Dimcheff";
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
+index 808fbb76105c..62a732461546 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
+@@ -24,7 +24,7 @@ nodePackages.package.override {
+ 
+   meta = with lib; {
+     description = "A Matrix <--> Slack bridge";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ beardhatcode ];
+     license = licenses.asl20;
    };
-+  beardhatcode = {
-+    name = "Robbert Gurdeep Singh";
-+    email = "nixpkgs@beardhatcode.be";
-+    github = "beardhatcode";
-+    githubId = 662538;
-+  };
-   bendlas = {
-     email = "herwig@bendlas.net";
-     github = "bendlas";
+ }
