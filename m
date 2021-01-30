@@ -1,54 +1,89 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/networkd: add missing dhcpV6Config options
-Date: Sat, 30 Jan 2021 19:18:42 +0000
-Message-ID: <111342.patch.53033aaf5a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/networkd: add dhcpV6PrefixDelegationConfig option
+Date: Sat, 30 Jan 2021 19:18:43 +0000
+Message-ID: <111342.patch.38f19af76935@nixpkgs.nixlore.dev>
 In-Reply-To: <111342@nixpkgs.nixlore.dev>
 References: <111342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111342/commits/53033aaf5a2620c8adaf6e66ef9afc1d567132c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111342/commits/38f19af76935a5c86ee17daa41cc835fe8f10ac9
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+networkd gained a new section [DHCPv6PrefixDelegation] which
+controls delegated prefixes assigned by DHCPv6 client. Added in systemd
+246.
 ---
- nixos/modules/system/boot/networkd.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/networkd.nix | 29 ++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 3b01bc00bafa..2a679ffa81af 100644
+index 2a679ffa81af..382e4abe620b 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -643,18 +643,29 @@ let
- 
-       sectionDHCPv6 = checkUnitConfig "DHCPv6" [
-         (assertOnlyFields [
-+          "UseAddress"
-           "UseDNS"
-           "UseNTP"
-+          "RouteMetric"
-           "RapidCommit"
-+          "MUDURL"
-+          "RequestOptions"
-+          "SendVendorOption"
-           "ForceDHCPv6PDOtherInformation"
-           "PrefixDelegationHint"
--          "RouteMetric"
-+          "WithoutRA"
-+          "SendOption"
-+          "UserClass"
-+          "VendorClass"
-         ])
-+        (assertValueOneOf "UseAddress" boolValues)
-         (assertValueOneOf "UseDNS" boolValues)
-         (assertValueOneOf "UseNTP" boolValues)
-+        (assertInt "RouteMetric")
-         (assertValueOneOf "RapidCommit" boolValues)
-         (assertValueOneOf "ForceDHCPv6PDOtherInformation" boolValues)
--        (assertInt "RouteMetric")
-+        (assertValueOneOf "WithoutRA" ["solicit" "information-request"])
-+        (assertRange "SendOption" 1 65536)
+@@ -437,6 +437,7 @@ let
+           "IPv6ProxyNDP"
+           "IPv6ProxyNDPAddress"
+           "IPv6PrefixDelegation"
++          "DHCPv6PrefixDelegation"
+           "IPv6MTUBytes"
+           "Bridge"
+           "Bond"
+@@ -478,6 +479,7 @@ let
+         (assertValueOneOf "IPv4ProxyARP" boolValues)
+         (assertValueOneOf "IPv6ProxyNDP" boolValues)
+         (assertValueOneOf "IPv6PrefixDelegation" ["static" "dhcpv6" "yes" "false"])
++        (assertValueOneOf "DHCPv6PrefixDelegation" boolValues)
+         (assertByteFormat "IPv6MTUBytes")
+         (assertValueOneOf "ActiveSlave" boolValues)
+         (assertValueOneOf "PrimarySlave" boolValues)
+@@ -668,6 +670,17 @@ let
+         (assertRange "SendOption" 1 65536)
        ];
  
++      sectionDHCPv6PrefixDelegation = checkUnitConfig "DHCPv6PrefixDelegation" [
++        (assertOnlyFields [
++          "SubnetId"
++          "Announce"
++          "Assign"
++          "Token"
++        ])
++        (assertValueOneOf "Announce" boolValues)
++        (assertValueOneOf "Assign" boolValues)
++      ];
++
        sectionDHCPServer = checkUnitConfig "DHCPServer" [
+         (assertOnlyFields [
+           "PoolOffset"
+@@ -1101,6 +1114,18 @@ let
+       '';
+     };
+ 
++    dhcpV6PrefixDelegationConfig = mkOption {
++      default = {};
++      example = { SubnetId = "auto"; Announce = true; };
++      type = types.addCheck (types.attrsOf unitOption) check.network.sectionDHCPv6PrefixDelegation;
++      description = ''
++        Each attribute in this set specifies an option in the
++        <literal>[DHCPv6PrefixDelegation]</literal> section of the unit. See
++        <citerefentry><refentrytitle>systemd.network</refentrytitle>
++        <manvolnum>5</manvolnum></citerefentry> for details.
++      '';
++    };
++
+     dhcpServerConfig = mkOption {
+       default = {};
+       example = { PoolOffset = 50; EmitDNS = false; };
+@@ -1468,6 +1493,10 @@ let
+           [DHCPv6]
+           ${attrsToSection def.dhcpV6Config}
+         ''
++        + optionalString (def.dhcpV6PrefixDelegationConfig != { }) ''
++          [DHCPv6PrefixDelegation]
++          ${attrsToSection def.dhcpV6PrefixDelegationConfig}
++        ''
+         + optionalString (def.dhcpServerConfig != { }) ''
+           [DHCPServer]
+           ${attrsToSection def.dhcpServerConfig}
