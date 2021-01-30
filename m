@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.14.1 -> 2.0.1
-Date: Fri, 29 Jan 2021 20:32:25 +0000
-Message-ID: <108272.c770034236@nixpkgs.nixlore.dev>
-In-Reply-To: <108272@nixpkgs.nixlore.dev>
-References: <108272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/firejail: wrappedPackages
+Date: Sat, 30 Jan 2021 14:55:57 +0000
+Message-ID: <108204.c770224095@nixpkgs.nixlore.dev>
+In-Reply-To: <108204@nixpkgs.nixlore.dev>
+References: <108204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108272#issuecomment-770034236
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108204#issuecomment-770224095
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much @The-Compiler for even having an eye on what distributions are doing w.r.t. qutebrowser. That's so much more than what the average upstream maintainer does!
+> Fortunately you seem to be mistaken.
+
+Oh I had only tested with zoom, for which it does not work. It looks like it is due to the fact that the executable is called zoom-us and the profile zoom.
