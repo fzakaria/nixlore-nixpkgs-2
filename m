@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] QMK tools update
-Date: Sat, 30 Jan 2021 01:41:57 +0000
-Message-ID: <109639.rc567177064@nixpkgs.nixlore.dev>
-In-Reply-To: <109639.patch.85c87befd24f@nixpkgs.nixlore.dev>
-References: <109639@nixpkgs.nixlore.dev> <109639.patch.85c87befd24f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notcurses: 2.1.0 -> 2.1.5
+Date: Sat, 30 Jan 2021 09:03:10 +0000
+Message-ID: <109929.r579742380@nixpkgs.nixlore.dev>
+In-Reply-To: <109929@nixpkgs.nixlore.dev>
+References: <109929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#discussion_r567177064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109929#pullrequestreview-579742380
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29682,7 +29682,8 @@ in
->  
->    pentablet-driver = libsForQt5.callPackage ../misc/drivers/pentablet-driver { };
->  
-> -  qmk_firmware = callPackage ../development/misc/qmk_firmware {
-> +  qmk_cli = python3Packages.callPackage ../development/misc/qmk/cli.nix { };
-> +  qmk_firmware = callPackage ../development/misc/qmk/firmware.nix {
+Approved.
 
-```suggestion
-  qmk-cli = python3Packages.callPackage ../development/misc/qmk/cli.nix { };
-
-  qmk-firmware = callPackage ../development/misc/qmk/firmware.nix {
-```
-
-The pnames should be changed, too.
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
