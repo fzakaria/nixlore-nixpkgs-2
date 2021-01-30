@@ -1,21 +1,22 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/libinput: change mouse device defaults
-Date: Sat, 30 Jan 2021 17:18:45 +0000
-Message-ID: <110350.c770246481@nixpkgs.nixlore.dev>
-In-Reply-To: <110350@nixpkgs.nixlore.dev>
-References: <110350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcsc-safenet: init at 10.0.37-0
+Date: Sat, 30 Jan 2021 17:47:31 +0000
+Message-ID: <110193.c770250367@nixpkgs.nixlore.dev>
+In-Reply-To: <110193@nixpkgs.nixlore.dev>
+References: <110193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350#issuecomment-770246481
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110193#issuecomment-770250367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Result of `nixpkgs-review pr 110193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
+1 package built:
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+- pcsc-safenet
