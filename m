@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libwebsockets: enable 4.1.x series
-Date: Sat, 30 Jan 2021 22:37:27 +0000
-Message-ID: <111355.c770291371@nixpkgs.nixlore.dev>
-In-Reply-To: <111355@nixpkgs.nixlore.dev>
-References: <111355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dufte: 0.2.9 -> 0.2.12
+Date: Sat, 30 Jan 2021 22:42:46 +0000
+Message-ID: <111354.rc567329901@nixpkgs.nixlore.dev>
+In-Reply-To: <111354.rc567325528@nixpkgs.nixlore.dev>
+References: <111354@nixpkgs.nixlore.dev> <111354.rc567325528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111355#issuecomment-770291371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111354#discussion_r567329901
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111355` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/dufte/default.nix b/pkgs/development/python-modules/dufte/default.nix
+> @@ -34,6 +34,10 @@ buildPythonPackage rec {
+>    '';
+>    checkInputs = [ pytestCheckHook ];
+>    pythonImportsCheck = [ "dufte" ];
+> +  pytestFlagsArray = [
+> +    # we don't have the "exdown" package (yet)
 
-  2 packages built:
-
-- libwebsockets_4_0
-- libwebsockets_4_1
+Even so, I think this test just renders the readme and isn't useful enough to warrant the extra build-time dependency.
