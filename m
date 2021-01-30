@@ -1,17 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.09] keepassxc: 2.6.2 -> 2.6.3
-Date: Sat, 30 Jan 2021 12:39:56 +0000
-Message-ID: <110921.c770206536@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jan 2021 14:34:09 +0000
+Message-ID: <110921.c770221223@nixpkgs.nixlore.dev>
 In-Reply-To: <110921@nixpkgs.nixlore.dev>
 References: <110921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110921#issuecomment-770206536
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110921#issuecomment-770221223
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.6.2 fails with the same error.
+> 2.6.2 fails with the same error.
 
-Linux version works fine.
+Then this should be reported as a separate issue. Thanks for pointing out!
