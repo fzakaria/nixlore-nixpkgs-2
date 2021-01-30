@@ -1,27 +1,31 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] newsflash: 1.1.1 -> 1.2.2
-Date: Sat, 30 Jan 2021 23:31:47 +0000
-Message-ID: <111336.rc567336177@nixpkgs.nixlore.dev>
-In-Reply-To: <111336.rc567334248@nixpkgs.nixlore.dev>
-References: <111336@nixpkgs.nixlore.dev> <111336.rc567334248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegraf: 1.17.0 -> 1.17.2
+Date: Sat, 30 Jan 2021 23:36:56 +0000
+Message-ID: <111361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111336#discussion_r567336177
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111361
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-> @@ -19,23 +19,22 @@
-> [...]
->  
->    patches = [
->      ./no-post-install.patch
->    ];
->  
->    postPatch = ''
-> -    chmod +x build-aux/cargo.sh
->      patchShebangs .
+###### Motivation for this change
 
-Yep, I tried removing `patchShebangs`, and the build failed. It seems like meson's `find_program` doesn't find the interpreter when using `/usr/bin/env bash`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111361
+base-commit: d0dc21f53973c6c4a8be14a81b6ef6adce68af2b
