@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gretl: 2020e -> 2021a
-Date: Sat, 30 Jan 2021 01:31:16 +0000
-Message-ID: <111234.patch.af91d0259373@nixpkgs.nixlore.dev>
-In-Reply-To: <111234@nixpkgs.nixlore.dev>
-References: <111234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: init at 0.1.4
+Date: Sat, 30 Jan 2021 01:32:26 +0000
+Message-ID: <111151.rc567175584@nixpkgs.nixlore.dev>
+In-Reply-To: <111151.rc566954919@nixpkgs.nixlore.dev>
+References: <111151@nixpkgs.nixlore.dev> <111151.rc566954919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111234/commits/af91d0259373fbfb58c829cf5bdc77117ef46698
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111151#discussion_r567175584
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/gretl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    aarch64-linux = "1blzn42birpq2pbqz63ffzd0p2xcgrgmg2q6jmmabfjzmp0z7ax2";
+> +    x86_64-darwin = "03w1c3p45nz1h3cf705d3n15c4rxsf1r448lcqkxaarsicxs32gw";
+> +  };
+> +
+> +  phases = [ "unpackPhase" "installPhase" ];
+> +  nativeBuildInputs = [ unzip ];
+> +  unpackPhase = "unzip $src";
+> +  installPhase = "install -D boundary $out/bin/boundary";
 
-diff --git a/pkgs/applications/science/math/gretl/default.nix b/pkgs/applications/science/math/gretl/default.nix
-index b68a02e9ebbd..cc9fe7c4d2ce 100644
---- a/pkgs/applications/science/math/gretl/default.nix
-+++ b/pkgs/applications/science/math/gretl/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gretl";
--  version = "2020e";
-+  version = "2021a";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gretl/${pname}-${version}.tar.xz";
--    sha256 = "105y5hkzgyvad6wc3y7nn327bvrsch6jp03ckkn0w0hpnhiywzx7";
-+    sha256 = "sha256-BDaTv6PORiBnsEaU7uXJIKuxTqIgpY44vUmSViyME0A=";
-   };
- 
-   buildInputs = [
+It makes it easier to add commands, spot that it is a command and not some setting or env and adds a final new line incase wrapper or hooks did not handle that quite right. Also treewide changes are always easier if there are not multiple variants of essentially the same.
