@@ -1,73 +1,102 @@
 From: "Yuya Kusakabe" <yuya.kusakabe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gobpgd: init at 2.26.0
-Date: Sat, 30 Jan 2021 15:17:06 +0000
-Message-ID: <111316.patch.9a2af3baf2a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/gobpgd: init
+Date: Sat, 30 Jan 2021 15:17:07 +0000
+Message-ID: <111316.patch.45cffe798503@nixpkgs.nixlore.dev>
 In-Reply-To: <111316@nixpkgs.nixlore.dev>
 References: <111316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316/commits/9a2af3baf2a27c80e415e868ae9e30d78c883261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111316/commits/45cffe79850355b3b3d0d8dd96545067514d13d7
 X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/misc/gobgpd/default.nix | 34 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/servers/misc/gobgpd/default.nix
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/services/networking/gobgpd.nix | 64 ++++++++++++++++++++
+ 2 files changed, 65 insertions(+)
+ create mode 100644 nixos/modules/services/networking/gobgpd.nix
 
-diff --git a/pkgs/servers/misc/gobgpd/default.nix b/pkgs/servers/misc/gobgpd/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4a63a09ab846..09dda2ada6dd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -671,6 +671,7 @@
+   ./services/networking/gnunet.nix
+   ./services/networking/go-neb.nix
+   ./services/networking/go-shadowsocks2.nix
++  ./services/networking/gobgpd.nix
+   ./services/networking/gogoclient.nix
+   ./services/networking/gvpe.nix
+   ./services/networking/hans.nix
+diff --git a/nixos/modules/services/networking/gobgpd.nix b/nixos/modules/services/networking/gobgpd.nix
 new file mode 100644
-index 000000000000..71f370a1a97c
+index 000000000000..d3b03471f4eb
 --- /dev/null
-+++ b/pkgs/servers/misc/gobgpd/default.nix
-@@ -0,0 +1,34 @@
-+{ buildGoModule, fetchFromGitHub, lib }:
++++ b/nixos/modules/services/networking/gobgpd.nix
+@@ -0,0 +1,64 @@
++{ config, pkgs, lib, ... }:
 +
-+buildGoModule rec {
-+  pname = "gobgpd";
-+  version = "2.26.0";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "osrg";
-+    repo = "gobgp";
-+    rev = "v${version}";
-+    sha256 = "10fq74hv3vmcq58i3w67ic370925vl9wl6khcmy3f2vg60i962di";
++let
++  cfg = config.services.gobgpd;
++  format = pkgs.formats.toml { };
++  confFile = format.generate "gobgpd.conf" cfg.settings;
++in {
++  options.services.gobgpd = {
++    enable = mkEnableOption "GoBGP Routing Daemon";
++
++    settings = mkOption {
++      type = format.type;
++      default = { };
++      description = ''
++        GoBGP configuration. Refer to
++        <link xlink:href="https://github.com/osrg/gobgp#documentation"/>
++        for details on supported values.
++      '';
++      example = literalExample ''
++        {
++          global = {
++            config = {
++              as = 64512;
++              router-id = "192.168.255.1";
++            };
++          };
++          neighbors = [
++            {
++              config = {
++                neighbor-address = "10.0.255.1";
++                peer-as = 65001;
++              };
++            }
++            {
++              config = {
++                neighbor-address = "10.0.255.2";
++                peer-as = 65002;
++              };
++            }
++          ];
++        }
++      '';
++    };
 +  };
 +
-+  vendorSha256 = "0dmd4r6x76jn8pyvp47x4llzc2wij5m9lchgyaagcb5sfdgbns9x";
-+
-+  postConfigure = ''
-+    export CGO_ENABLED=0
-+  '';
-+
-+  buildFlagsArray = ''
-+    -ldflags=
-+    -s -w -extldflags '-static'
-+  '';
-+
-+  subPackages = [ "cmd/gobgpd" ];
-+
-+  meta = with lib; {
-+    description = "BGP implemented in Go";
-+    homepage = "https://osrg.github.io/gobgp/";
-+    changelog = "https://github.com/osrg/gobgp/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ higebu ];
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.gobgpd ];
++    systemd.services.gobgpd = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      description = "GoBGP Routing Daemon";
++      serviceConfig = {
++        Type = "notify";
++        ExecStartPre = "${pkgs.gobgpd}/bin/gobgpd -f ${confFile} -d";
++        ExecStart = "${pkgs.gobgpd}/bin/gobgpd -f ${confFile} --sdnotify";
++        ExecReload = "${pkgs.gobgpd}/bin/gobgpd -r";
++        DynamicUser = true;
++        AmbientCapabilities = "cap_net_bind_service";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d53d3750606e..3d20603f9b1c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18221,6 +18221,8 @@ in
- 
-   gobetween = callPackage ../servers/gobetween { };
- 
-+  gobgpd = callPackage ../servers/misc/gobgpd { };
-+
-   graph-cli = callPackage ../tools/graphics/graph-cli { };
- 
-   h2o = callPackage ../servers/http/h2o { };
