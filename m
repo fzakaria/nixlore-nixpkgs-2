@@ -1,33 +1,29 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php.extensions.pdo_sqlsrv: 5.8.1 -> 5.9.0
-Date: Sat, 30 Jan 2021 23:10:03 +0000
-Message-ID: <111358.patch.36070bb192e7@nixpkgs.nixlore.dev>
-In-Reply-To: <111358@nixpkgs.nixlore.dev>
-References: <111358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] newsflash: 1.1.1 -> 1.2.2
+Date: Sat, 30 Jan 2021 23:10:25 +0000
+Message-ID: <111336.rc567334248@nixpkgs.nixlore.dev>
+In-Reply-To: <111336.patch.1196443fb231@nixpkgs.nixlore.dev>
+References: <111336@nixpkgs.nixlore.dev> <111336.patch.1196443fb231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111358/commits/36070bb192e7e507e752a5110f7a731818e4a20e
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111336#discussion_r567334248
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/pdo_sqlsrv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
+> @@ -19,23 +19,22 @@
+> [...]
+>  
+>    patches = [
+>      ./no-post-install.patch
+>    ];
+>  
+>    postPatch = ''
+> -    chmod +x build-aux/cargo.sh
+>      patchShebangs .
 
-diff --git a/pkgs/development/php-packages/pdo_sqlsrv/default.nix b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-index 46da30248097..ae0159444430 100644
---- a/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-+++ b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-@@ -3,8 +3,8 @@
- buildPecl {
-   pname = "pdo_sqlsrv";
- 
--  version = "5.8.1";
--  sha256 = "06ba4x34fgs092qq9w62y2afsm1nyasqiprirk4951ax9v5vcir0";
-+  version = "5.9.0";
-+  sha256 = "0n4cnkldvyp1lrpj18ky2ii2dcaa51dsmh8cspixm7w76dxl3khg";
- 
-   internalDeps = [ php.extensions.pdo ];
- 
+it is correct, that the `chmod` is no longer needed
+have you tested if removing the `patchShebangs` does work?
+consider: https://gitlab.com/news-flash/news_flash_gtk/-/merge_requests/40
