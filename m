@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] [20.09] Staging next
-Date: Sat, 30 Jan 2021 05:43:36 +0000
-Message-ID: <111020.c770162215@nixpkgs.nixlore.dev>
-In-Reply-To: <111020@nixpkgs.nixlore.dev>
-References: <111020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
+Date: Sat, 30 Jan 2021 08:56:32 +0000
+Message-ID: <110615.rc567220054@nixpkgs.nixlore.dev>
+In-Reply-To: <110615.patch.0fd29f6ce02e@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev> <110615.patch.0fd29f6ce02e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020#issuecomment-770162215
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r567220054
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe there's also a patch that should be included as there was a regression with people using legacy mounts
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -46,32 +98,112 @@ in {
+> [...]
+> +        default = "${cfg.package}/bin/pipewire-media-session";
+> +        example = literalExample ''"\$\{pipewire\}/bin/pipewire-media-session"'';
+>          description = ''
+>            Path to the pipewire session manager executable.
+>          '';
+>        };
+> 
+> -      sessionManagerArguments = mkOption {
+
+where did sessionManagerArguments go? is there a new way to pass arguments to the session manager invocation?
