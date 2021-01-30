@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.httpcore: 0.12.0 -> 0.12.3
-Date: Sat, 30 Jan 2021 22:03:03 +0000
-Message-ID: <111348.c770287493@nixpkgs.nixlore.dev>
-In-Reply-To: <111348@nixpkgs.nixlore.dev>
-References: <111348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.xviewer: init at 2.8.3
+Date: Sat, 30 Jan 2021 22:04:30 +0000
+Message-ID: <111292.rc567325744@nixpkgs.nixlore.dev>
+In-Reply-To: <111292.rc567311170@nixpkgs.nixlore.dev>
+References: <111292@nixpkgs.nixlore.dev> <111292.rc567311170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111348#issuecomment-770287493
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111292#discussion_r567325744
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not done a full rebuild on macos as full evaluations are failing on master right now.
+> diff --git a/pkgs/desktops/cinnamon/xviewer/default.nix b/pkgs/desktops/cinnamon/xviewer/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    libxml2
+> +    shared-mime-info
+> +    xapps
+> +    lcms2
+> +  ];
+> +
+> +  postAutoreconf = ''
+> +    substituteInPlace configure --replace /usr/bin/file "${file}/bin/file"
 
-That must have happened recently. Do you have a log then I'll try to fix it when my darwin machine is free.
-
-> Reverse dependency python38Packages.fastapi already failing for me.
-
-Don't think I tested that on darwin when I updated it.
+It is indeed not necessary. I just saw configure tried to use file and precautiously patched it. If that happens in other builds too maybe this is something to be patched in autoconf/automake?
