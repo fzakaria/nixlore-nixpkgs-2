@@ -1,21 +1,16 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imagemagick: 6.9.11-29 -> 6.9.11-60
-Date: Sat, 30 Jan 2021 16:22:04 +0000
-Message-ID: <111287.c770237970@nixpkgs.nixlore.dev>
-In-Reply-To: <111287@nixpkgs.nixlore.dev>
-References: <111287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt_5_9_0: mark as insecure
+Date: Sat, 30 Jan 2021 16:24:58 +0000
+Message-ID: <111322.c770238372@nixpkgs.nixlore.dev>
+In-Reply-To: <111322@nixpkgs.nixlore.dev>
+References: <111322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111287#issuecomment-770237970
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111322#issuecomment-770238372
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- imagemagick
-
-Only tested imagemagick binaries, not further dependencies.
+This affects nixops because it is still using Python 2.
+cc @NixOS/nixops-committers
