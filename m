@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyx: 2.3.6 -> 2.3.6.1
-Date: Sat, 30 Jan 2021 20:02:52 +0000
-Message-ID: <110077.c770272810@nixpkgs.nixlore.dev>
-In-Reply-To: <110077@nixpkgs.nixlore.dev>
-References: <110077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-big-picture: 1.0.0 -> 1.1.1
+Date: Sat, 30 Jan 2021 23:32:32 +0000
+Message-ID: <110201.c770297122@nixpkgs.nixlore.dev>
+In-Reply-To: <110201@nixpkgs.nixlore.dev>
+References: <110201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110077#issuecomment-770272810
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110201#issuecomment-770297122
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some runtime requirements like `.cls` files or `kpsewhich` (from texlive) are needed for full function.
+@SuperSandro2000 is anything important left to fix before a merge?
