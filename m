@@ -1,17 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "lxea" <lxea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akvcam: 1.1.1 -> 1.2.0
-Date: Sat, 30 Jan 2021 21:52:08 +0000
-Message-ID: <110741.c770286046@nixpkgs.nixlore.dev>
-In-Reply-To: <110741@nixpkgs.nixlore.dev>
-References: <110741@nixpkgs.nixlore.dev>
+Subject: Re: Fishnet
+Date: Sat, 30 Jan 2021 22:15:32 +0000
+Message-ID: <110678.c770288871@nixpkgs.nixlore.dev>
+In-Reply-To: <110678@nixpkgs.nixlore.dev>
+References: <110678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110741#issuecomment-770286046
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110678#issuecomment-770288871
+X-GitHub-Login: lxea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, no. The answer must be somewhere in [the changes from 1.1.1 to 1.2.0](https://github.com/webcamoid/akvcam/compare/1.1.1...1.2.0), but I am not knowledgeable with kernel things.
-
-I don't know how to actually make `nix-build` build the libre kernel with the akvcam module enabled, do you happen to know?
+No worries! I appreciate you taking the time to look into it! Thanks!
