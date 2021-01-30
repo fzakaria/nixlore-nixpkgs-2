@@ -1,29 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nikto: init at 2.2.0
-Date: Sat, 30 Jan 2021 16:12:29 +0000
-Message-ID: <111299.rc567265874@nixpkgs.nixlore.dev>
-In-Reply-To: <111299.patch.cfd0e90f31bd@nixpkgs.nixlore.dev>
-References: <111299@nixpkgs.nixlore.dev> <111299.patch.cfd0e90f31bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt_5_9_0: mark as insecure
+Date: Sat, 30 Jan 2021 16:14:15 +0000
+Message-ID: <111322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111299#discussion_r567265874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111322
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nikto/default.nix b/pkgs/tools/networking/nikto/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/nikto \
-> +      --prefix PERL5LIB : $PERL5LIB
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+###### Motivation for this change
+closes https://github.com/NixOS/nixpkgs/issues/90862
 
-```suggestion
-  meta = with lib; {
-```
+Actually, we might prefer to remove `libvirt_5_9_0` and `python2Packages.libvirt` entirely.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111322
+base-commit: 882c9488fa79ecb42685a24825c72247f294863d
