@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shfmt: 3.2.1 -> 3.2.2
-Date: Sat, 30 Jan 2021 02:40:35 +0000
-Message-ID: <111233.merged.1611974435@nixpkgs.nixlore.dev>
-In-Reply-To: <111233@nixpkgs.nixlore.dev>
-References: <111233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 7.3.1 -> 7.5.2
+Date: Sat, 30 Jan 2021 02:41:18 +0000
+Message-ID: <111214.merged.1611974478@nixpkgs.nixlore.dev>
+In-Reply-To: <111214@nixpkgs.nixlore.dev>
+References: <111214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111214
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eee24419ad22f5d5f32055102afbcf65e4ae3810.
+Merged into master as e377fa388a014a7e71b08aaf98999e1876b4f4d9.
