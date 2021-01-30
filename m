@@ -1,33 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] solr: 8.6.1 -> 8.6.3
-Date: Sat, 30 Jan 2021 11:13:19 +0000
-Message-ID: <111289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] solr: clean up aliases
+Date: Sat, 30 Jan 2021 11:13:20 +0000
+Message-ID: <111289.patch.9ff3bd475a88@nixpkgs.nixlore.dev>
+In-Reply-To: <111289@nixpkgs.nixlore.dev>
+References: <111289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111289/commits/9ff3bd475a883df0c6ec3e2a2982b55b26e58dae
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/101169
-Also see https://lucene.apache.org/solr/news.html#cve-2020-13957-the-checks-added-to-unauthenticated-configset-uploads-in-apache-solr-can-be-circumvented.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since solr_7 actually refers to version 8, it is removed.
+The alias solr_8 is moved to aliases.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111289
-base-commit: d6d4228b39b7bd71ea64f597359612ff9557f4f8
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 22ceedfe4e10..0d37e1235545 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -609,6 +609,7 @@ mapAliases ({
+   smugline = throw "smugline has been removed from nixpkgs, as it's unmaintained and depends on deprecated libraries."; # added 2020-11-04
+   slim = throw "slim has been removed. Please use a different display-manager"; # added 2019-11-11
+   slimThemes = throw "slimThemes has been removed because slim has been also"; # added 2019-11-11
++  solr_8 = solr; # added 2021-01-30
+   spectral = neochat; # added 2020-12-27
+   sundials_3 = throw "sundials_3 was removed in 2020-02. outdated and no longer needed";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 172406ec7104..f7c74d2f01ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7911,8 +7911,6 @@ in
+   sonar-scanner-cli = callPackage ../tools/security/sonar-scanner-cli { };
+ 
+   solr = callPackage ../servers/search/solr { };
+-  solr_7 = solr;
+-  solr_8 = solr;
+ 
+   solvespace = callPackage ../applications/graphics/solvespace { };
+ 
