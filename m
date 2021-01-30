@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gretl: 2020e -> 2021a
-Date: Sat, 30 Jan 2021 20:23:52 +0000
-Message-ID: <111234.merged.1612038232@nixpkgs.nixlore.dev>
-In-Reply-To: <111234@nixpkgs.nixlore.dev>
-References: <111234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptfdisk: 1.0.5 -> 1.0.6
+Date: Sat, 30 Jan 2021 20:25:24 +0000
+Message-ID: <111253.merged.1612038324@nixpkgs.nixlore.dev>
+In-Reply-To: <111253@nixpkgs.nixlore.dev>
+References: <111253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111253
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b695eadb47a5ac9e1a1ca22063b760843d6f9fb6.
+Merged into staging as bf9ae23c07c2cbfca9d80d057877840b8f6a3c72.
