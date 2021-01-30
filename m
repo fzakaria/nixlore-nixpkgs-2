@@ -1,52 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dia: fix CVE-2019-19451
-Date: Sat, 30 Jan 2021 17:04:47 +0000
-Message-ID: <111327.patch.cd463399ff94@nixpkgs.nixlore.dev>
-In-Reply-To: <111327@nixpkgs.nixlore.dev>
-References: <111327@nixpkgs.nixlore.dev>
+Subject: Raspberry Pi 3 B+ PoE module fan not working
+Date: Sat, 30 Jan 2021 17:06:46 +0000
+Message-ID: <111328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111327/commits/cd463399ff9462c90e271e8fd853c2da7051235f
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111328
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/dia/CVE-2019-19451.patch | 11 +++++++++++
- pkgs/applications/graphics/dia/default.nix          |  4 ++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/applications/graphics/dia/CVE-2019-19451.patch
+I have a Raspberry Pi 3 B+ with the PoE module. I'm setting up the kernel and device tree with:
+```
+  boot.kernelPackages = pkgs.linuxPackages_rpi3;
+  hardware.deviceTree.enable = true;
+  hardware.deviceTree.base = pkgs.device-tree_rpi;
+  hardware.deviceTree.overlays = [ "${pkgs.device-tree_rpi.overlays}/rpi-poe.dtbo" ];
+```
 
-diff --git a/pkgs/applications/graphics/dia/CVE-2019-19451.patch b/pkgs/applications/graphics/dia/CVE-2019-19451.patch
-new file mode 100644
-index 000000000000..28d6598330a3
---- /dev/null
-+++ b/pkgs/applications/graphics/dia/CVE-2019-19451.patch
-@@ -0,0 +1,11 @@
-+diff -ru a/app/app_procs.c b/app/app_procs.c
-+--- a/app/app_procs.c	2021-01-30 11:09:52.000000000 -0500
-++++ b/app/app_procs.c	2021-01-30 11:11:05.000000000 -0500
-+@@ -785,6 +785,7 @@
-+ 
-+ 	if (!filename) {
-+ 	  g_print (_("Filename conversion failed: %s\n"), filenames[i]);
-++	  ++i;
-+ 	  continue;
-+ 	}
-+ 
-diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
-index 6fe8aed8f674..d9de3eb7fc12 100644
---- a/pkgs/applications/graphics/dia/default.nix
-+++ b/pkgs/applications/graphics/dia/default.nix
-@@ -13,6 +13,10 @@ stdenv.mkDerivation {
-     sha256 = "1fyxfrzdcs6blxhkw3bcgkksaf3byrsj4cbyrqgb4869k3ynap96";
-   };
- 
-+  patches = [
-+    ./CVE-2019-19451.patch
-+  ];
-+
-   buildInputs =
-     [ gtk2 libxml2 gettext python libxml2Python docbook5
-       libxslt docbook_xsl libart_lgpl ]
+The fan on the PoE module fails to spin and there are the following messages in dmesg:
+```
+[    8.638458] raspberrypi-firmware soc:firmware: Request 0x00030049 returned status 0x80000001
+[    8.642211] rpi-poe-fan rpi-poe-fan@0: Failed to get default PWM value: -22
+[    8.681752] rpi-poe-fan: probe of rpi-poe-fan@0 failed with error -22
+```
+
+(Note: The same configuration.nix entries - but with pkgs.linuxPackages_rpi4 - make the fan work correctly on Raspberry Pi 4)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/111328
