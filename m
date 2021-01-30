@@ -1,34 +1,57 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-prezto: install to right place
-Date: Sat, 30 Jan 2021 05:25:37 +0000
-Message-ID: <111264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-prezto: install to right place
+Date: Sat, 30 Jan 2021 05:25:38 +0000
+Message-ID: <111264.patch.d5b4c4fdac64@nixpkgs.nixlore.dev>
+In-Reply-To: <111264@nixpkgs.nixlore.dev>
+References: <111264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111264/commits/d5b4c4fdac647c7bcddc9fdecd10d8e5fc6f8db3
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-zsh-prezto was installing files directly in $out, we move it to $out/share like other zsh configuration framework.
-And drop no-longer-needed buildPhase.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111264
-base-commit: 58d07b171118bafbee2d1984c66eddbbc7cab63a
+ pkgs/shells/zsh/zsh-prezto/default.nix | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-prezto/default.nix b/pkgs/shells/zsh/zsh-prezto/default.nix
+index 9ff78975b75e..98cbf2c80f0f 100644
+--- a/pkgs/shells/zsh/zsh-prezto/default.nix
++++ b/pkgs/shells/zsh/zsh-prezto/default.nix
+@@ -12,26 +12,20 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  buildPhase = ''
+-    sed -i '/\''${ZDOTDIR:\-\$HOME}\/.zpreztorc" ]]/i\
+-    if [[ -s "/etc/zpreztorc" ]]; then\
+-      source "/etc/zpreztorc"\
+-    fi' init.zsh
+-    sed -i -e "s|\''${ZDOTDIR:\-\$HOME}/.zprezto/|$out/|g" init.zsh
+-    for i in runcoms/*; do
+-      sed -i -e "s|\''${ZDOTDIR:\-\$HOME}/.zprezto/|$out/|g" $i
+-    done
+-  '';
+-
+   installPhase = ''
+-    mkdir -p $out
+-    cp ./* $out/ -R
++    mkdir -p $out/share/zsh-prezto
++    cp -R ./ $out/share/zsh-prezto
+   '';
+ 
+   passthru.updateScript = unstableGitUpdater {};
+ 
+   meta = with lib; {
+-    description = "Prezto is the configuration framework for Zsh; it enriches the command line interface environment with sane defaults, aliases, functions, auto completion, and prompt themes";
++    description = "The configuration framework for Zsh";
++    longDescription = ''
++      Prezto is the configuration framework for Zsh; it enriches
++      the command line interface environment with sane defaults,
++      aliases, functions, auto completion, and prompt themes.
++    '';
+     homepage = "https://github.com/sorin-ionescu/prezto";
+     license = licenses.mit;
+     maintainers = with maintainers; [ holymonson ];
