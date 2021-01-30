@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblockfile: 1.16 -> 1.17
-Date: Sat, 30 Jan 2021 14:21:12 +0000
-Message-ID: <111314.patch.3a857c37541e@nixpkgs.nixlore.dev>
-In-Reply-To: <111314@nixpkgs.nixlore.dev>
-References: <111314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libimagequant: 2.13.1 -> 2.14.0
+Date: Sat, 30 Jan 2021 14:24:17 +0000
+Message-ID: <111294.merged.1612016657@nixpkgs.nixlore.dev>
+In-Reply-To: <111294@nixpkgs.nixlore.dev>
+References: <111294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111314/commits/3a857c37541ed317f5bad2123e07601c3366abfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111294
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liblockfile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/liblockfile/default.nix b/pkgs/development/libraries/liblockfile/default.nix
-index a2587702bb3f..003991c80dde 100644
---- a/pkgs/development/libraries/liblockfile/default.nix
-+++ b/pkgs/development/libraries/liblockfile/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   _name   = "liblockfile";
--  version = "1.16";
-+  version = "1.17";
-   name    = "${_name}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/libl/${_name}/${_name}_${version}.orig.tar.gz";
--    sha256 = "0s8wj3y6mf1g47nvinkkm5avmqz0z6yxmdrnxpjwgz6krql3hvng";
-+    sha256 = "sha256-bpN/NlCvq0qsGY80i4mxykLtzrF/trsJGPZCFDzP0V4=";
-   };
- 
-   preConfigure = ''
+Merged into staging as e3699320e312d6f1f73a4aab92de795d540c3337.
