@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run `getcap` in steam-run (symbol lookup error: getcap: undefined symbol: cap_get_nsowner)
-Date: Wed, 27 Jan 2021 07:01:27 +0000
-Message-ID: <92795.c768079466@nixpkgs.nixlore.dev>
-In-Reply-To: <92795@nixpkgs.nixlore.dev>
-References: <92795@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 88: openjpeg-1.5.2: 1 advisory [8.8]
+Date: Sat, 30 Jan 2021 12:43:34 +0000
+Message-ID: <92862.closed.1612010614@nixpkgs.nixlore.dev>
+In-Reply-To: <92862@nixpkgs.nixlore.dev>
+References: <92862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92795#issuecomment-768079466
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92862
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me, @stalebot
+Closed.
