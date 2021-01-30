@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filezilla: 3.51.0 -> 3.52.2
-Date: Sat, 30 Jan 2021 17:38:11 +0000
-Message-ID: <111213.c770249103@nixpkgs.nixlore.dev>
-In-Reply-To: <111213@nixpkgs.nixlore.dev>
-References: <111213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Sat, 30 Jan 2021 17:40:49 +0000
+Message-ID: <111330.c770249429@nixpkgs.nixlore.dev>
+In-Reply-To: <111330@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111213#issuecomment-770249103
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-770249429
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- filezilla
+Thats a lot of packages to break. Why don't we patch for the vulnerabilities?
