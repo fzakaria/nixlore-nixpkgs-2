@@ -1,21 +1,35 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale doesn't work when cross-compiled (for armv6/raspi0)
-Date: Sat, 30 Jan 2021 04:32:45 +0000
-Message-ID: <111251.c770155652@nixpkgs.nixlore.dev>
-In-Reply-To: <111251@nixpkgs.nixlore.dev>
-References: <111251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] release-cross: remove android
+Date: Sat, 30 Jan 2021 04:36:42 +0000
+Message-ID: <111255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111251#issuecomment-770155652
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111255
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a discussion on IRC, it looks like there's no tailscale issue.
+AFAIK these have never succeeded, because the ndk-bundle is too large
+for hydra to store. Perhaps it is best to disable this - even if we
+bumped the size limit, it would take up a lot of space.
 
-See a simple reproducer for the issue:
+###### Motivation for this change
 
-https://gist.github.com/samueldr/f23c6b7b31e253113a1b7d5303640312
+###### Things done
 
-Tested against 891f607d5301d6730cb1f9dcf3618bcb1ab7f10e
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111255
+base-commit: 58d07b171118bafbee2d1984c66eddbbc7cab63a
