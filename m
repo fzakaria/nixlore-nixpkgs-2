@@ -1,43 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kcompletion: backport upstream patch
-Date: Sat, 30 Jan 2021 16:40:07 +0000
-Message-ID: <111325.patch.137243869552@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] kguiaddons: add wayland
+Date: Sat, 30 Jan 2021 16:40:08 +0000
+Message-ID: <111325.patch.33168bf33052@nixpkgs.nixlore.dev>
 In-Reply-To: <111325@nixpkgs.nixlore.dev>
 References: <111325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111325/commits/137243869552c6f1d450398bb914021d8a7c93ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111325/commits/33168bf33052e7bc92ddf2919500b43d81e74248
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/kde-frameworks/kcompletion.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/kde-frameworks/kguiaddons.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kcompletion.nix b/pkgs/development/libraries/kde-frameworks/kcompletion.nix
-index fdfe28db6c04..26e5a83dc21b 100644
---- a/pkgs/development/libraries/kde-frameworks/kcompletion.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kcompletion.nix
-@@ -1,5 +1,5 @@
+diff --git a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
+index 66cd8ddf64f6..a9b3c416624d 100644
+--- a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
+@@ -1,7 +1,7 @@
  {
--  mkDerivation, lib,
-+  mkDerivation, lib, fetchpatch,
+   mkDerivation, lib,
    extra-cmake-modules,
-   kconfig, kwidgetsaddons, qtbase, qttools
+-  qtbase, qtx11extras,
++  qtbase, qtx11extras, wayland,
  }:
-@@ -7,6 +7,13 @@
+ 
  mkDerivation {
-   name = "kcompletion";
-   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
-+  patches = [
-+    # https://mail.kde.org/pipermail/distributions/2021-January/000928.html
-+    (fetchpatch {
-+      url = "https://invent.kde.org/frameworks/kcompletion/commit/7acda936f06193e9fc85ae5cf9ccc8d65971f657.patch";
-+      sha256 = "150ff506rhr5pin5363ks222vhv8qd77y5s5nyylcbdjry3ljd3n";
-+    })
-+  ];
+@@ -11,7 +11,7 @@ mkDerivation {
+     broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
+   };
    nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ kconfig kwidgetsaddons qttools ];
+-  buildInputs = [ qtx11extras ];
++  buildInputs = [ qtx11extras wayland ];
    propagatedBuildInputs = [ qtbase ];
+   outputs = [ "out" "dev" ];
+ }
