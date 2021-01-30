@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcmtk: 3.6.5 -> 3.6.6
-Date: Sat, 30 Jan 2021 16:56:43 +0000
-Message-ID: <111174.merged.1612025803@nixpkgs.nixlore.dev>
-In-Reply-To: <111174@nixpkgs.nixlore.dev>
-References: <111174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] gdal_2: add patch for CVE-2019-17546
+Date: Sat, 30 Jan 2021 16:56:54 +0000
+Message-ID: <111315.c770243553@nixpkgs.nixlore.dev>
+In-Reply-To: <111315@nixpkgs.nixlore.dev>
+References: <111315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111174
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111315#issuecomment-770243553
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9883330b45bd2880edc2cf3d34fc1fc18d901fd.
+Thanks. This is on my radar - I'm currently working on the gdal 2.4.4 situation and we generally try to get `master` fixed before stable...
