@@ -1,24 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] limesurvey: mark as insecure
-Date: Sat, 30 Jan 2021 09:55:44 +0000
-Message-ID: <111218.rc567225469@nixpkgs.nixlore.dev>
-In-Reply-To: <111218.rc567224853@nixpkgs.nixlore.dev>
-References: <111218@nixpkgs.nixlore.dev> <111218.rc567224853@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jan 2021 09:57:19 +0000
+Message-ID: <111218.c770186635@nixpkgs.nixlore.dev>
+In-Reply-To: <111218@nixpkgs.nixlore.dev>
+References: <111218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111218#discussion_r567225469
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111218#issuecomment-770186635
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
-> @@ -37,5 +37,9 @@ stdenv.mkDerivation rec {
->      homepage = "https://www.limesurvey.org";
->      maintainers = with maintainers; [offline];
->      platforms = with platforms; unix;
-> +    knownVulnerabilities = [
-> +      "CVE-2020-11455"
-> +      "CVE-2020-11456"
+> In general, i don't like when we remove packages. Someone has put work into it. We should always try to find a new maintainer first. I think there aren't formal rules for that yet.
 
-I think it was a topic in the last update issue that it is not really visible if it is vulnerable and we would have to ask the projects maintainers.
+By keeping around packages that are unmaintained, we set the the wrong expectations and expose unknowing users to known vulnerabilities (which is at least solved by marking the package insecure).
