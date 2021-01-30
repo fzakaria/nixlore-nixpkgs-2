@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "q3k" <q3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: python3.pkgs.jax: init
-Date: Mon, 25 Jan 2021 01:47:19 +0000
-Message-ID: <91286.c766488055@nixpkgs.nixlore.dev>
-In-Reply-To: <91286@nixpkgs.nixlore.dev>
-References: <91286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lattice-diamond: 3.10 -> 3.11sp2
+Date: Sat, 30 Jan 2021 13:44:57 +0000
+Message-ID: <91249.c770214836@nixpkgs.nixlore.dev>
+In-Reply-To: <91249@nixpkgs.nixlore.dev>
+References: <91249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91286#issuecomment-766488055
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91249#issuecomment-770214836
+X-GitHub-Login: q3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wish that I understood bazel builds better or I would help with this. What work would be needed to get this using the latest 0.1.49?
+Hey @yrashk this totally slipped my radar. If you still want this in, would you kindly rebase on top of current master? I'll take a look then.
