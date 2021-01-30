@@ -1,23 +1,25 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipset: 7.9 -> 7.10
-Date: Sat, 30 Jan 2021 16:27:36 +0000
-Message-ID: <111269.c770239512@nixpkgs.nixlore.dev>
-In-Reply-To: <111269@nixpkgs.nixlore.dev>
-References: <111269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arm-embedded: make gcc multi-lib (arm32 + thumb)
+Date: Sat, 30 Jan 2021 16:29:40 +0000
+Message-ID: <111321.rc567272801@nixpkgs.nixlore.dev>
+In-Reply-To: <111321.patch.f053612885d5@nixpkgs.nixlore.dev>
+References: <111321@nixpkgs.nixlore.dev> <111321.patch.f053612885d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111269#issuecomment-770239512
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111321#discussion_r567272801
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/gcc/common/platform-flags.nix b/pkgs/development/compilers/gcc/common/platform-flags.nix
+> @@ -8,7 +8,7 @@ in lib.concatLists [
+>    (lib.optional (p ? cpu) "--with-cpu=${p.cpu}")
+>    (lib.optional (p ? abi) "--with-abi=${p.abi}")
+>    (lib.optional (p ? fpu) "--with-fpu=${p.fpu}")
+> -  (lib.optional (p ? float) "--with-float=${p.float}")
+> +  (lib.optional (((targetPlatform.gcc.enableMultilib or false) == false) && (p ? float)) "--with-float=${p.float}")
 
-  5 packages built:
-
-- ferm
-- firehol
-- ipset
-- k3s
-- shorewall
+```suggestion
+  (lib.optional (!enableMultilib && (p ? float)) "--with-float=${p.float}")
+```
