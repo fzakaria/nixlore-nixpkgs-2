@@ -1,28 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "guserav" <guserav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filezilla: 3.51.0 -> 3.52.2
-Date: Sat, 30 Jan 2021 17:42:56 +0000
-Message-ID: <111213.r579786473@nixpkgs.nixlore.dev>
-In-Reply-To: <111213@nixpkgs.nixlore.dev>
-References: <111213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] horizon-eda: 1.3.0 -> 1.4.0
+Date: Sat, 30 Jan 2021 17:45:34 +0000
+Message-ID: <111332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111213#pullrequestreview-579786473
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111332
+X-GitHub-Login: guserav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update horizon-eda to 1.4.0
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/111213#issuecomment-770249103)
-- [ ] all depending packages build
-- [x] executables tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-111213]$ ./results/filezilla/bin/filezilla -v
-Reading locale option from /home/fab/.config/filezilla/filezilla.xml
-FileZilla 3.52.2, compiled on 2021-01-18
-[...]
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111332
+base-commit: 2a07b6eb73af29990df035096d33b01b3edd8176
