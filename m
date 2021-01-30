@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.npyscreen: init at 4.10.5
-Date: Sat, 30 Jan 2021 01:39:58 +0000
-Message-ID: <111157.rc567176796@nixpkgs.nixlore.dev>
-In-Reply-To: <111157.patch.5a6f18aa8e00@nixpkgs.nixlore.dev>
-References: <111157@nixpkgs.nixlore.dev> <111157.patch.5a6f18aa8e00@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mkgmap:_4565_=E2=86=92_4600?=
+Date: Sat, 30 Jan 2021 01:40:43 +0000
+Message-ID: <111182.rc567176928@nixpkgs.nixlore.dev>
+In-Reply-To: <111182.rc567088320@nixpkgs.nixlore.dev>
+References: <111182@nixpkgs.nixlore.dev> <111182.rc567088320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111157#discussion_r567176796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111182#discussion_r567176928
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/npyscreen/default.nix b/pkgs/development/python-modules/npyscreen/default.nix
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
+> @@ -9,34 +9,27 @@
 > [...]
-> +  version = "4.10.5";
-> +
-> +  src = fetchPypi {
-> +   inherit pname version;
-> +   sha256 = "0vhjwn0dan3zmffvh80dxb4x67jysvvf1imp6pk4dsfslpwy0bk2";
-> +  };
-> +
-> +  doCheck = false;
+> -  inherit version;
+> +  version = "4600";
+>  
+> -  src = fetchsvn {
+> -    inherit sha256;
+> -    url = "https://svn.mkgmap.org.uk/mkgmap/mkgmap/trunk";
+> -    rev = version;
+> +  src = fetchurl {
 
-Please add a comment why you disabled tests.
+with fetchzip you do not need to manually uncrompress the files.
