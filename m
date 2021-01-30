@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM background no longer can be set to a simple color, conflicting with the documentation
-Date: Sat, 30 Jan 2021 03:18:40 +0000
-Message-ID: <90558.c770147299@nixpkgs.nixlore.dev>
-In-Reply-To: <90558@nixpkgs.nixlore.dev>
-References: <90558@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: gnupg-1.4.23: 4 advisories [7.5]
+Date: Sat, 30 Jan 2021 15:08:37 +0000
+Message-ID: <90815.c770225854@nixpkgs.nixlore.dev>
+In-Reply-To: <90815@nixpkgs.nixlore.dev>
+References: <90815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90558#issuecomment-770147299
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90815#issuecomment-770225854
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+CVE-2018-12020 was resolved in 1.4.23: https://dev.gnupg.org/T4012
