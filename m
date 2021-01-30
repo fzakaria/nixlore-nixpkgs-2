@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gpaste: 3.38.3 -> 3.38.4
-Date: Sat, 30 Jan 2021 02:30:13 +0000
-Message-ID: <111242.patch.92c86eade79c@nixpkgs.nixlore.dev>
-In-Reply-To: <111242@nixpkgs.nixlore.dev>
-References: <111242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.48.0 -> 0.49.0
+Date: Sat, 30 Jan 2021 02:36:19 +0000
+Message-ID: <111243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111242/commits/92c86eade79c45600cb4c298e7195e5dba5c736b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111243
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/gpaste/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-index 440c70c861fb..89d01c166b7a 100644
---- a/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-@@ -17,14 +17,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "3.38.3";
-+  version = "3.38.4";
-   pname = "gpaste";
- 
-   src = fetchFromGitHub {
-     owner = "Keruspe";
-     repo = "GPaste";
-     rev = "v${version}";
--    sha256 = "10ag0mrr4r40414nyarghpgjawvf331asxgq47dqjfxr5w7bz6wc";
-+    sha256 = "sha256-CvrwVyx5QP9CeEraJsUInV2pG5puSJebpXQiLwnrFSs=";
-   };
- 
-   patches = [
+###### Motivation for this change
+
+https://github.com/starship/starship/releases/tag/v0.49.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111243
+base-commit: 340b6780b851bfb93892c8c1819a59d7f1c7ca1a
