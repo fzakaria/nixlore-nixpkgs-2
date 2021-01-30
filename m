@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.lxml: 4.5.2 -> 4.6.2
-Date: Fri, 29 Jan 2021 22:22:19 +0000
-Message-ID: <107408.c770081955@nixpkgs.nixlore.dev>
-In-Reply-To: <107408@nixpkgs.nixlore.dev>
-References: <107408@nixpkgs.nixlore.dev>
+Subject: Re: unused 0.1.0
+Date: Sat, 30 Jan 2021 08:39:29 +0000
+Message-ID: <107074.c770178494@nixpkgs.nixlore.dev>
+In-Reply-To: <107074@nixpkgs.nixlore.dev>
+References: <107074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107408#issuecomment-770081955
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107074#issuecomment-770178494
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pandas python3Packages.pandas
+Please revisit this again. This should be fixed already by https://github.com/NixOS/nixpkgs/pull/107077.
