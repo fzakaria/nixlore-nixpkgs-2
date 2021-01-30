@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armagetronad: 0.2.8.3.5 -> 0.2.9.1.0
-Date: Sat, 30 Jan 2021 15:30:03 +0000
-Message-ID: <111273.r579765338@nixpkgs.nixlore.dev>
-In-Reply-To: <111273@nixpkgs.nixlore.dev>
-References: <111273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifdef: 2.6 -> 2.12
+Date: Sat, 30 Jan 2021 15:32:20 +0000
+Message-ID: <111275.rc567261543@nixpkgs.nixlore.dev>
+In-Reply-To: <111275.patch.a2b25fed550d@nixpkgs.nixlore.dev>
+References: <111275@nixpkgs.nixlore.dev> <111275.patch.a2b25fed550d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111273#pullrequestreview-579765338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111275#discussion_r567261543
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
+> @@ -1,31 +1,23 @@
+> -{ fetchurl, lib, stdenv }:
+> +{ lib, stdenv, fetchurl }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "unifdef-2.6";
+> +  name = "unifdef-2.12";
+
+```suggestion
+  pname = "unifdef";
+  version = "2.12";
+```
