@@ -1,33 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal_2: add patch for CVE-2019-17546
-Date: Sat, 30 Jan 2021 12:55:21 +0000
-Message-ID: <111308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal_2: add patch for CVE-2019-17546
+Date: Sat, 30 Jan 2021 12:55:22 +0000
+Message-ID: <111308.patch.eeb7deebfa9c@nixpkgs.nixlore.dev>
+In-Reply-To: <111308@nixpkgs.nixlore.dev>
+References: <111308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111308/commits/eeb7deebfa9cd8e0b29f17fdcb5da19a39c6a909
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/90807
-https://nvd.nist.gov/vuln/detail/CVE-2019-17546
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111308
-base-commit: 062391fed9e9adb76ae84828d89d5d5654f31939
+ pkgs/development/libraries/gdal/2.4.0.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/gdal/2.4.0.nix b/pkgs/development/libraries/gdal/2.4.0.nix
+index 9cb9c448c1d2..b309ac6e6cc5 100644
+--- a/pkgs/development/libraries/gdal/2.4.0.nix
++++ b/pkgs/development/libraries/gdal/2.4.0.nix
+@@ -23,6 +23,12 @@ stdenv.mkDerivation rec {
+       stripLen = 1;
+       sha256 = "06h88a659jcqf6ps1m91qy78s6s9krbkwnz28f5qh7032vlp6qpw";
+     })
++    (fetchpatch {
++      name = "CVE-2019-17546.patch";
++      url = "https://github.com/OSGeo/gdal/commit/21674033ee246f698887604c7af7ba1962a40ddf.patch";
++      stripLen = 1;
++      sha256 = "095888k0cyxh120jsr319pm23hgv977b8i9kc1zxwz37ci3nis3g";
++    })
+   ];
+ 
+   buildInputs = [ unzip libjpeg libtiff libgeotiff libpng proj openssl sqlite
