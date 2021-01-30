@@ -1,37 +1,40 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] release-notes/rl-2103: mention deprecation of stdenv.lib
-Date: Sat, 30 Jan 2021 10:25:28 +0000
-Message-ID: <111284.patch.0fa48587917c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] Update pkgs/stdenv/generic/default.nix
+Date: Sat, 30 Jan 2021 10:25:29 +0000
+Message-ID: <111284.patch.227693ed69a0@nixpkgs.nixlore.dev>
 In-Reply-To: <111284@nixpkgs.nixlore.dev>
 References: <111284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284/commits/0fa48587917c6ed7be02aba4d76ca126c69407a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284/commits/227693ed69a03605d7b9d5e051f2158aaf8cbe3c
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: John Ericson <git@JohnEricson.me>
 ---
- nixos/doc/manual/release-notes/rl-2103.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/stdenv/generic/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-index 24a0281310c6..235b9ba1ed90 100644
---- a/nixos/doc/manual/release-notes/rl-2103.xml
-+++ b/nixos/doc/manual/release-notes/rl-2103.xml
-@@ -477,6 +477,14 @@ self: super:
-   <title>Other Notable Changes</title>
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index 125eff9aec57..52d57a6decee 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -153,11 +153,11 @@ let
+       }) mkDerivation;
  
-   <itemizedlist>
-+   <listitem>
-+    <para>
-+     <literal>stdenv.lib</literal> has been deprecated and will break
-+     eval in 21.11.  Please use <literal>pkgs.lib</literal> instead.
-+     See <link xlink:href="https://github.com/NixOS/nixpkgs/issues/108938">#108938</link>
-+     for details.
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-      The Mailman NixOS module (<literal>services.mailman</literal>) has a new
+       # Slated for deprecation in 21.11
+-      lib = builtins.trace ( "Warning: `stdenv.lib` is deprecated "
+-                           + "and will be removed in the next release. "
+-                           + "Please use `pkgs.lib` instead. "
+-                           + "For more information see https://github.com/NixOS/nixpkgs/issues/108938")
+-                           lib;
++      lib = builtins.trace
++        ( "Warning: `stdenv.lib` is deprecated and will be removed in the next release."
++         + " Please use `pkgs.lib` instead."
++         + " For more information see https://github.com/NixOS/nixpkgs/issues/108938")
++        lib;
+ 
+       inherit fetchurlBoot;
+ 
