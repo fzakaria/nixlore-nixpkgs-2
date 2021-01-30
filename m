@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqb: 0.17.2 -> 2.0.2
-Date: Sat, 30 Jan 2021 10:32:15 +0000
-Message-ID: <110952.merged.1612002735@nixpkgs.nixlore.dev>
-In-Reply-To: <110952@nixpkgs.nixlore.dev>
-References: <110952@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry PI 3: pitft35-resistive device-tree overlay help needed
+Date: Sat, 30 Jan 2021 10:32:54 +0000
+Message-ID: <111012.c770190799@nixpkgs.nixlore.dev>
+In-Reply-To: <111012@nixpkgs.nixlore.dev>
+References: <111012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110952
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111012#issuecomment-770190799
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44c8df7e2a8dd9edb3304de5f54a0c7fdec7c331.
+May have something to do with hardware too, rpios now seems to have lost the lcd (power issues? other boot problems?). Though still would be nice to know what's the correct way to apply the device tree overlay in NixOS.
