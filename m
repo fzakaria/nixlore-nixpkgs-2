@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: 1.20.5 -> 1.20.7.1
-Date: Sat, 30 Jan 2021 17:08:19 +0000
-Message-ID: <109960.merged.1612026499@nixpkgs.nixlore.dev>
-In-Reply-To: <109960@nixpkgs.nixlore.dev>
-References: <109960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libnftnl: 1.1.8 -> 1.1.9, nftables: 0.9.7 -> 0.9.8, iptables: 1.8.6 -> 1.8.7
+Date: Sat, 30 Jan 2021 17:12:47 +0000
+Message-ID: <109644.c770245723@nixpkgs.nixlore.dev>
+In-Reply-To: <109644@nixpkgs.nixlore.dev>
+References: <109644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109960
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109644#issuecomment-770245723
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cfe29553f184fe3e66210fdfa6b741d1b4c48822.
+cc @Mic92
