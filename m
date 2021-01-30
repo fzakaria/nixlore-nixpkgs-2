@@ -1,15 +1,34 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-provider-kafka: init at v0.2.12
-Date: Sat, 30 Jan 2021 23:21:58 +0000
-Message-ID: <111301.c770296005@nixpkgs.nixlore.dev>
-In-Reply-To: <111301@nixpkgs.nixlore.dev>
-References: <111301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unixODBCDrivers.msodbcsql: 17-17.5.1.1-1 -> 17.7.1.1-1
+Date: Sat, 30 Jan 2021 23:22:36 +0000
+Message-ID: <111359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111301#issuecomment-770296005
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111359
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build terraform.full
+###### Motivation for this change
+Version bump: https://docs.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver15
+
+Tested with https://github.com/NixOS/nixpkgs/pull/111358.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111359
+base-commit: b85a0ba2c2cd467c32e5cea3e8b02f0ed8d62a27
