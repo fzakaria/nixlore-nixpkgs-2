@@ -1,27 +1,35 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.npyscreen: init at 4.10.5
-Date: Sat, 30 Jan 2021 07:11:07 +0000
-Message-ID: <111157.rc567210205@nixpkgs.nixlore.dev>
-In-Reply-To: <111157.rc567176796@nixpkgs.nixlore.dev>
-References: <111157@nixpkgs.nixlore.dev> <111157.rc567176796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifdef: 2.6 -> 2.12
+Date: Sat, 30 Jan 2021 07:16:33 +0000
+Message-ID: <111275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111157#discussion_r567210205
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111275
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/npyscreen/default.nix b/pkgs/development/python-modules/npyscreen/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  version = "4.10.5";
-> +
-> +  src = fetchPypi {
-> +   inherit pname version;
-> +   sha256 = "0vhjwn0dan3zmffvh80dxb4x67jysvvf1imp6pk4dsfslpwy0bk2";
-> +  };
-> +
-> +  doCheck = false;
+###### Motivation for this change
 
-Fixed
+Needed to package cvise (its tests fail with 2.6).
+
+###### Things done
+
+Checked that it does not fail on the old xnu like 2.11 did in https://github.com/NixOS/nixpkgs/pull/16507#issuecomment-229085065
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111275
+base-commit: 03b81d1befa696f03d68d1d7a59f800e6ab3516e
