@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unifdef: 2.6 -> 2.12
-Date: Sat, 30 Jan 2021 15:32:20 +0000
-Message-ID: <111275.rc567261543@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jan 2021 15:32:34 +0000
+Message-ID: <111275.rc567261566@nixpkgs.nixlore.dev>
 In-Reply-To: <111275.patch.a2b25fed550d@nixpkgs.nixlore.dev>
 References: <111275@nixpkgs.nixlore.dev> <111275.patch.a2b25fed550d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111275#discussion_r567261543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111275#discussion_r567261566
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
 > @@ -1,31 +1,23 @@
-> -{ fetchurl, lib, stdenv }:
-> +{ lib, stdenv, fetchurl }:
->  
+> [...]
 >  stdenv.mkDerivation rec {
 > -  name = "unifdef-2.6";
 > +  name = "unifdef-2.12";
+>  
+>    src = fetchurl {
+> -    url    = "https://github.com/fanf2/unifdef/archive/${name}.tar.gz";
+> -    sha256 = "1p5wr5ms9w8kijy9h7qs1mz36dlavdj6ngz2bks588w7a20kcqxj";
+> +    url = "https://dotat.at/prog/unifdef/${name}.tar.xz";
 
 ```suggestion
-  pname = "unifdef";
-  version = "2.12";
+    url = "https://dotat.at/prog/unifdef/${pname}-${version}.tar.xz";
 ```
