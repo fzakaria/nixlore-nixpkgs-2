@@ -1,15 +1,15 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: libvpx >= 1.8 drops some formats
-Date: Sat, 30 Jan 2021 04:46:44 +0000
-Message-ID: <111172.c770156845@nixpkgs.nixlore.dev>
-In-Reply-To: <111172@nixpkgs.nixlore.dev>
-References: <111172@nixpkgs.nixlore.dev>
+Subject: Re: iwd: declarative wireless networks
+Date: Sat, 30 Jan 2021 04:47:52 +0000
+Message-ID: <111252.c770156933@nixpkgs.nixlore.dev>
+In-Reply-To: <111252@nixpkgs.nixlore.dev>
+References: <111252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111172#issuecomment-770156845
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111252#issuecomment-770156933
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank @SuperSandro2000. Sorry for having thought you were a bot. :grinning:
+Once upon a #75800
