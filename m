@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifdef: 2.6 -> 2.12
-Date: Sat, 30 Jan 2021 15:32:34 +0000
-Message-ID: <111275.rc567261566@nixpkgs.nixlore.dev>
-In-Reply-To: <111275.patch.a2b25fed550d@nixpkgs.nixlore.dev>
-References: <111275@nixpkgs.nixlore.dev> <111275.patch.a2b25fed550d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gvfs: 1.46.1 -> 1.46.2
+Date: Sat, 30 Jan 2021 15:32:41 +0000
+Message-ID: <111265.r579765585@nixpkgs.nixlore.dev>
+In-Reply-To: <111265@nixpkgs.nixlore.dev>
+References: <111265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111275#discussion_r567261566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111265#pullrequestreview-579765585
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
-> @@ -1,31 +1,23 @@
-> [...]
->  stdenv.mkDerivation rec {
-> -  name = "unifdef-2.6";
-> +  name = "unifdef-2.12";
->  
->    src = fetchurl {
-> -    url    = "https://github.com/fanf2/unifdef/archive/${name}.tar.gz";
-> -    sha256 = "1p5wr5ms9w8kijy9h7qs1mz36dlavdj6ngz2bks588w7a20kcqxj";
-> +    url = "https://dotat.at/prog/unifdef/${name}.tar.xz";
+Approved.
 
-```suggestion
-    url = "https://dotat.at/prog/unifdef/${pname}-${version}.tar.xz";
-```
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gvfs/1.46/gvfs-1.46.2.news) look okay:
+
+> Major changes in 1.46.2
+> =======================
+> * ftp: Prevent source file removal in case of transfer failure
+> * trash: Explicitly cancel file monitor to prevent deadlock
+> * smb: Set fast content type independently of other attributes
+> * smb: Report progress when move operation is done
+> * google: Set the display name for the root folder also
+> * Translation updates
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
