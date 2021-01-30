@@ -1,34 +1,70 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starship: 0.48.0 -> 0.49.0
-Date: Sat, 30 Jan 2021 02:36:19 +0000
-Message-ID: <111243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: 0.48.0 -> 0.49.0
+Date: Sat, 30 Jan 2021 02:36:20 +0000
+Message-ID: <111243.patch.ecc2482dfe7e@nixpkgs.nixlore.dev>
+In-Reply-To: <111243@nixpkgs.nixlore.dev>
+References: <111243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111243/commits/ecc2482dfe7ee9fe4efac034afa4a7e300abd411
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/starship/starship/releases/tag/v0.49.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111243
-base-commit: 340b6780b851bfb93892c8c1819a59d7f1c7ca1a
+ pkgs/tools/misc/starship/default.nix | 24 +++++++++---------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+index 0089a551f0fe..7f58e357091b 100644
+--- a/pkgs/tools/misc/starship/default.nix
++++ b/pkgs/tools/misc/starship/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , rustPlatform
+ , pkg-config
+@@ -10,13 +11,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "starship";
+-  version = "0.48.0";
++  version = "0.49.0";
+ 
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1p37cfkcpqv74gp7g099alkqxanfc002kaq1cim6zkinx50gxjxw";
++    sha256 = "0mchjxlhrw73846acj99s6pig93infkbdgrmym6yzk8dg0ynx5gw";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
+@@ -31,18 +32,11 @@ rustPlatform.buildRustPackage rec {
+     done
+   '';
+ 
+-  cargoSha256 = "02djpwvwrrp7f0ifiypx1cr1v4bkqxrhqfhy0abfjszza95fjasv";
+-
+-  checkFlags = [
+-    "--skip=directory_in_home"
+-    "--skip=home_directory"
+-    "--skip=directory_in_root"
+-    "--skip=truncation_symbol_not_truncated_home"
+-    "--skip=truncation_symbol_truncated_home"
+-    "--skip=folder_with_glide_yaml"
+-    "--skip=shows_multiple_tfms"
+-    "--skip=shows_pinned_in_project_below_root_with_global_json"
+-  ];
++  cargoSha256 = "0w17nv3zgczaznf1pkpj26ppxzv1arlva8zdg6b3l7m8qkkz8jn2";
++
++  preCheck = ''
++    HOME=$TMPDIR
++  '';
+ 
+   meta = with lib; {
+     description = "A minimal, blazing fast, and extremely customizable prompt for any shell";
