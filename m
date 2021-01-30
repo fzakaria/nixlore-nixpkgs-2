@@ -1,20 +1,15 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden: 1.23.1 -> 1.24.6
-Date: Sat, 30 Jan 2021 19:47:00 +0000
-Message-ID: <111060.c770270698@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jan 2021 19:50:05 +0000
+Message-ID: <111060.c770271084@nixpkgs.nixlore.dev>
 In-Reply-To: <111060@nixpkgs.nixlore.dev>
 References: <111060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111060#issuecomment-770270698
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111060#issuecomment-770271084
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It won't
-
-https://github.com/NixOS/nixpkgs/blob/4e4d872b0b05c413d2c4d5c4add7fa0b4c474520/pkgs/tools/security/bitwarden/default.nix#L86-L88
-
-
-it's on a very long todo list ;(
+shouldn't that check goto meta.platforms instead ?!
