@@ -1,38 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] imagemagick: 6.9.11-57 -> 6.9.11-60
-Date: Sat, 30 Jan 2021 10:58:48 +0000
-Message-ID: <111287.patch.fd892478a11c@nixpkgs.nixlore.dev>
-In-Reply-To: <111287@nixpkgs.nixlore.dev>
-References: <111287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv: warn about use of inherited lib
+Date: Sat, 30 Jan 2021 11:07:18 +0000
+Message-ID: <111284.rc567232257@nixpkgs.nixlore.dev>
+In-Reply-To: <111284.patch.227693ed69a0@nixpkgs.nixlore.dev>
+References: <111284@nixpkgs.nixlore.dev> <111284.patch.227693ed69a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111287/commits/fd892478a11c86b80ec516885b9572c253b75b60
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284#discussion_r567232257
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -152,10 +152,6 @@ let
+>          inherit lib config stdenv;
+>        }) mkDerivation;
+>  
+> -      # For convenience, bring in the library functions in lib/ so
+> -      # packages don't have to do that themselves.
+> -      inherit lib;
+> -
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 3a884c1d0aa4..66ad424253eb 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -16,13 +16,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "6.9.11-57";
-+  version = "6.9.11-60";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick6";
-     rev = version;
--    sha256 = "006l6cl90s4wgwv8r9mfc39sfz798j8pjjc94qi7pssp56mrvf9j";
-+    sha256 = "12810882a0kf4zlgyi290z9bjs921m05njbljkjfw6s1hf0mncl0";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+external expressions galore will probably break by doing this. It will surely need a release note.
+It would also be nice if we could have some sort of message to the user about it's removal, maybe a `throw`?
