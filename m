@@ -1,15 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libnftnl: 1.1.8 -> 1.1.9, nftables: 0.9.7 -> 0.9.8, iptables: 1.8.6 -> 1.8.7
-Date: Sat, 30 Jan 2021 17:12:47 +0000
-Message-ID: <109644.c770245723@nixpkgs.nixlore.dev>
-In-Reply-To: <109644@nixpkgs.nixlore.dev>
-References: <109644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] QMK tools update
+Date: Sat, 30 Jan 2021 17:53:04 +0000
+Message-ID: <109639.c770251280@nixpkgs.nixlore.dev>
+In-Reply-To: <109639@nixpkgs.nixlore.dev>
+References: <109639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109644#issuecomment-770245723
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#issuecomment-770251280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Mic92
+Result of `nixpkgs-review pr 109639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- qmk_cli
+- qmk_firmware
