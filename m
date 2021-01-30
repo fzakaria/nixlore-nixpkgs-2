@@ -1,33 +1,54 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/networkd: add missing IPv6 options
-Date: Sat, 30 Jan 2021 19:18:41 +0000
-Message-ID: <111342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/networkd: add missing dhcpV6Config options
+Date: Sat, 30 Jan 2021 19:18:42 +0000
+Message-ID: <111342.patch.53033aaf5a26@nixpkgs.nixlore.dev>
+In-Reply-To: <111342@nixpkgs.nixlore.dev>
+References: <111342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111342/commits/53033aaf5a2620c8adaf6e66ef9afc1d567132c2
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds various missing/renamed configuration sections/options for systemd-networkd related to IPv6.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111342
-base-commit: 5b0e5424d4b4b0c58b680b18ce9bc2d838ee1cdc
+ nixos/modules/system/boot/networkd.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 3b01bc00bafa..2a679ffa81af 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -643,18 +643,29 @@ let
+ 
+       sectionDHCPv6 = checkUnitConfig "DHCPv6" [
+         (assertOnlyFields [
++          "UseAddress"
+           "UseDNS"
+           "UseNTP"
++          "RouteMetric"
+           "RapidCommit"
++          "MUDURL"
++          "RequestOptions"
++          "SendVendorOption"
+           "ForceDHCPv6PDOtherInformation"
+           "PrefixDelegationHint"
+-          "RouteMetric"
++          "WithoutRA"
++          "SendOption"
++          "UserClass"
++          "VendorClass"
+         ])
++        (assertValueOneOf "UseAddress" boolValues)
+         (assertValueOneOf "UseDNS" boolValues)
+         (assertValueOneOf "UseNTP" boolValues)
++        (assertInt "RouteMetric")
+         (assertValueOneOf "RapidCommit" boolValues)
+         (assertValueOneOf "ForceDHCPv6PDOtherInformation" boolValues)
+-        (assertInt "RouteMetric")
++        (assertValueOneOf "WithoutRA" ["solicit" "information-request"])
++        (assertRange "SendOption" 1 65536)
+       ];
+ 
+       sectionDHCPServer = checkUnitConfig "DHCPServer" [
