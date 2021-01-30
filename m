@@ -1,23 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] universal-ctags: bump to p5.9.20210124.0 from git tags
-Date: Sat, 30 Jan 2021 01:12:33 +0000
-Message-ID: <111216.c770128674@nixpkgs.nixlore.dev>
-In-Reply-To: <111216@nixpkgs.nixlore.dev>
-References: <111216@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jan 2021 01:13:13 +0000
+Message-ID: <111216.rc567172285@nixpkgs.nixlore.dev>
+In-Reply-To: <111216.rc567133714@nixpkgs.nixlore.dev>
+References: <111216@nixpkgs.nixlore.dev> <111216.rc567133714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111216#issuecomment-770128674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111216#discussion_r567172285
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/tools/misc/universal-ctags/default.nix b/pkgs/development/tools/misc/universal-ctags/default.nix
+> @@ -1,17 +1,17 @@
+> -{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, perl, pythonPackages, libiconv, jansson }:
+> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, perl, python3Packages, libiconv, jansson }:
+>  
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation rec {
+>    pname = "universal-ctags";
+> -  version = "unstable-2019-07-30";
+> +  version = "p5.9.20210124.0";
 
-Result of `nixpkgs-review pr 111216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- global
-- universal-ctags
+The version number is probably just `5.9.20210124.0` and the p can be added when fetching.
