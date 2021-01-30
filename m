@@ -1,21 +1,16 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
-Date: Sat, 30 Jan 2021 11:18:38 +0000
-Message-ID: <107424.c770196600@nixpkgs.nixlore.dev>
-In-Reply-To: <107424@nixpkgs.nixlore.dev>
-References: <107424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minecraft-server: add ops (operators) option
+Date: Sat, 30 Jan 2021 13:21:53 +0000
+Message-ID: <107308.c770211797@nixpkgs.nixlore.dev>
+In-Reply-To: <107308@nixpkgs.nixlore.dev>
+References: <107308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-770196600
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107308#issuecomment-770211797
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+There is a competing pull request for this feature over here: #92711
+It contains a lot of discussion on the matter.
