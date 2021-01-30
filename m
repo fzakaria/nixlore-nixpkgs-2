@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytest_xdist: 2.1.0 -> 2.2.0
-Date: Sat, 30 Jan 2021 01:38:40 +0000
-Message-ID: <110601.c770133082@nixpkgs.nixlore.dev>
-In-Reply-To: <110601@nixpkgs.nixlore.dev>
-References: <110601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
+Date: Sat, 30 Jan 2021 02:29:37 +0000
+Message-ID: <110843.r579719796@nixpkgs.nixlore.dev>
+In-Reply-To: <110843@nixpkgs.nixlore.dev>
+References: <110843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110601#issuecomment-770133082
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#pullrequestreview-579719796
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Can you take a look at this? I think it should be good to merge.
+Approved.
+
+Looks pretty good IMO. I don't have much experience with GHA though.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
