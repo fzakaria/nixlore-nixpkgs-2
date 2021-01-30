@@ -1,17 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv: warn about use of inherited lib
-Date: Sat, 30 Jan 2021 11:34:50 +0000
-Message-ID: <111284.c770198505@nixpkgs.nixlore.dev>
-In-Reply-To: <111284@nixpkgs.nixlore.dev>
-References: <111284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: 2.3 -> 3.7
+Date: Sat, 30 Jan 2021 11:37:07 +0000
+Message-ID: <111295.rc567235136@nixpkgs.nixlore.dev>
+In-Reply-To: <111295.patch.a98090337f7c@nixpkgs.nixlore.dev>
+References: <111295@nixpkgs.nixlore.dev> <111295.patch.a98090337f7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284#issuecomment-770198505
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111295#discussion_r567235136
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All good but I think we need a release note to document that we're phasing out `stdenv.lib`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9184,7 +9184,7 @@ in
+>  
+>    zplug = callPackage ../shells/zsh/zplug { };
+>  
+> -  zplugin = callPackage ../shells/zsh/zplugin {} ;
+> +  zinit = callPackage ../shells/zsh/zinit {} ;
 
-Which files would I need to do this in?
+You did a typo when renaming the file `../shells/zsh/ziinit` instead of `../shells/zsh/zinit`
