@@ -1,13 +1,13 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/quassel: add types
-Date: Sun, 31 Jan 2021 14:07:40 +0000
-Message-ID: <111429.rc567431663@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2021 14:08:01 +0000
+Message-ID: <111429.rc567431749@nixpkgs.nixlore.dev>
 In-Reply-To: <111429.rc567431459@nixpkgs.nixlore.dev>
 References: <111429@nixpkgs.nixlore.dev> <111429.rc567431459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111429#discussion_r567431663
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111429#discussion_r567431749
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          default = "/home/${user}/.config/quassel-irc.org";
 > +        type = types.str;
 
-Im not sure what is containted in the .config file, there could be secrets in there
+No, since this location does not necessarily exist at eval-time.
