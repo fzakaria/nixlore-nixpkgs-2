@@ -1,30 +1,26 @@
-From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/radvd: add type
-Date: Sun, 31 Jan 2021 11:07:32 +0000
-Message-ID: <111430.patch.4423257a8cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <111430@nixpkgs.nixlore.dev>
-References: <111430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [staging] autoconf: 2.70 -> 2.71
+Date: Sun, 31 Jan 2021 11:08:32 +0000
+Message-ID: <111431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111430/commits/4423257a8cbcea224cf757adbdef17108a95dadf
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111431
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/radvd.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/radvd.nix b/nixos/modules/services/networking/radvd.nix
-index f4b00c9b356e..53fac4b7b72d 100644
---- a/nixos/modules/services/networking/radvd.nix
-+++ b/nixos/modules/services/networking/radvd.nix
-@@ -33,6 +33,7 @@ in
-     };
- 
-     services.radvd.config = mkOption {
-+      type = types.lines;
-       example =
-         ''
-           interface eth0 {
+This updates autoconf to 2.71. This version appears to be mostly a stable release handling some of the breakage of 2.70 and/or fixing compat with newer clang version (on e.g. the Apple M1 machines).
+
+I kept the addition and the switch of the version separate so that we can just revert the switch in case this causes trouble without closing the door on packages (or platforms) requiring the newer version in the future.
+
+###### Things done
+
+- [x] I did run a few NixOS VM tests with with this
+- [ ] Built the entire NixOS release set with this (still in process, waiting on my hydra)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111431
+base-commit: 309163aed75722119c869bcaa24b3f14e4b11cfc
