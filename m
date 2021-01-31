@@ -1,17 +1,17 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fishnet
-Date: Sun, 31 Jan 2021 00:09:51 +0000
-Message-ID: <110678.c770301495@nixpkgs.nixlore.dev>
-In-Reply-To: <110678@nixpkgs.nixlore.dev>
-References: <110678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/teams: add beam team
+Date: Sun, 31 Jan 2021 01:21:33 +0000
+Message-ID: <110623.c770308917@nixpkgs.nixlore.dev>
+In-Reply-To: <110623@nixpkgs.nixlore.dev>
+References: <110623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110678#issuecomment-770301495
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623#issuecomment-770308917
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleaned it up a little and am using v2.2.3 now: [tu-maurice/nixpkgs@unstable/fishnet-2.2.3](https://github.com/tu-maurice/nixpkgs/tree/unstable/fishnet-2.2.3)
-
-I'll make a PR. Maybe the Gurus of NixOS have some more ideas for improvements.
+@yurrriq @SuperSandro2000 
+it looks like @ericbmerritt is busy. How about we merge this for now, we can always make a new PR later?
+Let me know if you think this is premature.
