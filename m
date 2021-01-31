@@ -1,43 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] gomplate: 3.8.0 -> 3.9.0
-Date: Sun, 31 Jan 2021 16:31:30 +0000
-Message-ID: <111480.patch.ed9370fae636@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] solr: clean up aliases
+Date: Sun, 31 Jan 2021 16:31:31 +0000
+Message-ID: <111480.patch.92bd9e10e99e@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/ed9370fae636521b93f1b8ee4f5ec2fddfbddeca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/92bd9e10e99e86bb295567101f2216d84159e1e6
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since solr_7 actually refers to version 8, it is removed.
+The alias solr_8 is moved to aliases.nix.
 ---
- pkgs/development/tools/gomplate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
-index 0f2c95581743..45602a053522 100644
---- a/pkgs/development/tools/gomplate/default.nix
-+++ b/pkgs/development/tools/gomplate/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 22ceedfe4e10..0d37e1235545 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -609,6 +609,7 @@ mapAliases ({
+   smugline = throw "smugline has been removed from nixpkgs, as it's unmaintained and depends on deprecated libraries."; # added 2020-11-04
+   slim = throw "slim has been removed. Please use a different display-manager"; # added 2019-11-11
+   slimThemes = throw "slimThemes has been removed because slim has been also"; # added 2019-11-11
++  solr_8 = solr; # added 2021-01-30
+   spectral = neochat; # added 2020-12-27
+   sundials_3 = throw "sundials_3 was removed in 2020-02. outdated and no longer needed";
  
- buildGoModule rec {
-   pname = "gomplate";
--  version = "3.8.0";
-+  version = "3.9.0";
-   owner = "hairyhenderson";
-   rev = "v${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 172406ec7104..f7c74d2f01ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7911,8 +7911,6 @@ in
+   sonar-scanner-cli = callPackage ../tools/security/sonar-scanner-cli { };
  
-   src = fetchFromGitHub {
-     inherit owner rev;
-     repo = pname;
--    sha256 = "058shbrhpd8ghdj5qa6n7mf1bh8qvpmiv3yjj39jys359zhin06n";
-+    sha256 = "sha256-liy8cqn+hWoTOHchCY1LLu23tNvz7eGA+AN0d0APjC4=";
-   };
+   solr = callPackage ../servers/search/solr { };
+-  solr_7 = solr;
+-  solr_8 = solr;
  
--  vendorSha256 = "0wqz3anxlzb0ds6xmpnaxq5rjgcmzkzrdqhnkfkjq32b7mj9mks3";
-+  vendorSha256 = "sha256-Ph9z/Tom7O7V7yZ/On+etty+Bl653HiY/J3d3yfweeQ=";
+   solvespace = callPackage ../applications/graphics/solvespace { };
  
-   # some tests require network access
-   postPatch = ''
