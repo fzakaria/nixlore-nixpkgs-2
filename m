@@ -1,30 +1,27 @@
-From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/openafs: add types
-Date: Sun, 31 Jan 2021 10:57:55 +0000
-Message-ID: <111425.patch.b0113ee26817@nixpkgs.nixlore.dev>
-In-Reply-To: <111425@nixpkgs.nixlore.dev>
-References: <111425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: init at 2.2.3
+Date: Sun, 31 Jan 2021 10:57:58 +0000
+Message-ID: <111366.rc567407749@nixpkgs.nixlore.dev>
+In-Reply-To: <111366.rc567359624@nixpkgs.nixlore.dev>
+References: <111366@nixpkgs.nixlore.dev> <111366.rc567359624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111425/commits/b0113ee2681734d5e7e229c0346c8d47c344a9e7
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111366#discussion_r567407749
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/openafs/server.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/servers/fishnet/assets.nix b/pkgs/servers/fishnet/assets.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  buildPhase = ''
+> +    # Delete packed .exe files and all non .xz files (documentation and readme)
+> +    rm -f *.exe.xz
+> +    find \! -name "*.xz" -delete
+> +    # Extract .xz files, except *.nnue.xz
+> +    # We don't have to unpack the latter and it takes ages to repack
+> +    find -name "*.xz" \! -name "*.nnue.xz" | xargs unxz -v
+> +  '';
 
-diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
-index d782f7821656..4fce650b0133 100644
---- a/nixos/modules/services/network-filesystems/openafs/server.nix
-+++ b/nixos/modules/services/network-filesystems/openafs/server.nix
-@@ -61,6 +61,7 @@ in {
-       };
- 
-       advertisedAddresses = mkOption {
-+        type = types.listOf types.str;
-         default = [];
-         description = "List of IP addresses this server is advertised under. See NetInfo(5)";
-       };
+Isn't the postUnpack hook run before the postPatch hook? Thereby reversing the order of these two steps?
