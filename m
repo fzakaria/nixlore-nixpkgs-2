@@ -1,12 +1,12 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpich: 3.2.2 -> 3.4.1
-Date: Sun, 31 Jan 2021 14:46:43 +0000
-Message-ID: <111453.rc567436483@nixpkgs.nixlore.dev>
-In-Reply-To: <111453.rc567433474@nixpkgs.nixlore.dev>
-References: <111453@nixpkgs.nixlore.dev> <111453.rc567433474@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2021 14:47:20 +0000
+Message-ID: <111453.rc567436565@nixpkgs.nixlore.dev>
+In-Reply-To: <111453.rc567433529@nixpkgs.nixlore.dev>
+References: <111453@nixpkgs.nixlore.dev> <111453.rc567433529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111453#discussion_r567436483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111453#discussion_r567436565
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 > -,  openssh, hwloc
 > +{ stdenv, lib, fetchurl, perl, gfortran
 > +,  openssh, hwloc, autoconf, automake, libtool
+> +# device options are ch3 or ch4
+> +, device ? "ch4"
+> +# backend option are libfabric or ucx
 
-fixed
+done
