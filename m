@@ -1,35 +1,33 @@
-From: "Rien Maertens" <rien.maertens@posteo.be>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rage: skip check if not x86
-Date: Sun, 31 Jan 2021 20:43:39 +0000
-Message-ID: <111494.patch.aa86e0a7ae80@nixpkgs.nixlore.dev>
-In-Reply-To: <111494@nixpkgs.nixlore.dev>
-References: <111494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.installer: Increase memory allocated to the VM
+Date: Sun, 31 Jan 2021 20:46:51 +0000
+Message-ID: <111495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111494/commits/aa86e0a7ae8079e7ba269f4556b0a5e3e843ff7c
-X-GitHub-Login: rien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111495
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rage has a dev-dependency which uses x86-only assembly and thus fails
-when performing the check phase. This sets `doCheck = false` for systems
-which are not x86.
----
- pkgs/tools/security/rage/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/rage/default.nix b/pkgs/tools/security/rage/default.nix
-index 69ea8c0f9c2c..54ceb59a9c7e 100644
---- a/pkgs/tools/security/rage/default.nix
-+++ b/pkgs/tools/security/rage/default.nix
-@@ -21,6 +21,9 @@ rustPlatform.buildRustPackage rec {
-     Security
-   ];
- 
-+  # cargo test has an x86-only dependency
-+  doCheck = stdenv.hostPlatform.isx86;
-+
-   postBuild = ''
-     cargo run --example generate-docs
-     cargo run --example generate-completions
+Fixes #111223.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111495
+base-commit: 44ad80ab1036c5cc83ada4bfa451dac9939f2a10
