@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/radvd: add type
-Date: Sun, 31 Jan 2021 12:54:32 +0000
-Message-ID: <111430.merged.1612097672@nixpkgs.nixlore.dev>
-In-Reply-To: <111430@nixpkgs.nixlore.dev>
-References: <111430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccid: 1.4.33 -> 1.4.34
+Date: Sun, 31 Jan 2021 12:55:15 +0000
+Message-ID: <111162.r579891606@nixpkgs.nixlore.dev>
+In-Reply-To: <111162@nixpkgs.nixlore.dev>
+References: <111162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111430
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111162#pullrequestreview-579891606
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e7528009441d5cbbf3d49600c60a32b37484cb.
+Approved.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
