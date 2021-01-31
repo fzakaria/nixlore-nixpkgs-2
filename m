@@ -1,19 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] mbedtls: 2.16.3 -> 2.16.9
-Date: Sun, 31 Jan 2021 14:13:22 +0000
-Message-ID: <111401.r579898644@nixpkgs.nixlore.dev>
-In-Reply-To: <111401@nixpkgs.nixlore.dev>
-References: <111401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sabnzbd: add types
+Date: Sun, 31 Jan 2021 14:13:24 +0000
+Message-ID: <111435.rc567432348@nixpkgs.nixlore.dev>
+In-Reply-To: <111435.patch.14a8446dc1ce@nixpkgs.nixlore.dev>
+References: <111435@nixpkgs.nixlore.dev> <111435.patch.14a8446dc1ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111401#pullrequestreview-579898644
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111435#discussion_r567432348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/sabnzbd.nix b/nixos/modules/services/networking/sabnzbd.nix
+> @@ -18,16 +18,19 @@ in
+>        enable = mkEnableOption "the sabnzbd server";
+>  
+>        configFile = mkOption {
+> +        type = types.path;
 
-`nixpkgs-review` happy for me macos 10.14
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+This is a file not a path. I think str should be used here.
