@@ -1,42 +1,35 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] gitlab-pages: 1.30.0 -> 1.34.0
-Date: Sun, 31 Jan 2021 16:32:37 +0000
-Message-ID: <111480.patch.e801d130052c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] facter: 3.14.14 -> 3.14.15
+Date: Sun, 31 Jan 2021 16:32:38 +0000
+Message-ID: <111480.patch.e9283984bbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/e801d130052ca88b168962c81cb048316cbbfd2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/e9283984bbcbe5092ab06614c41c1b763cfe7d31
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/gitlab-pages/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/system/facter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/gitlab-pages/default.nix b/pkgs/servers/http/gitlab-pages/default.nix
-index 0174f8af43f5..c5ca1bf20a74 100644
---- a/pkgs/servers/http/gitlab-pages/default.nix
-+++ b/pkgs/servers/http/gitlab-pages/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
+index 2f2d35ef1e7a..1ece53203b10 100644
+--- a/pkgs/tools/system/facter/default.nix
++++ b/pkgs/tools/system/facter/default.nix
+@@ -2,10 +2,10 @@
  
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "1.30.0";
-+  version = "1.34.0";
+ stdenv.mkDerivation rec {
+   pname = "facter";
+-  version = "3.14.14";
++  version = "3.14.15";
  
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    sha256 = "0gn5lwn1lk1ghv6lw0fvax0m829w09mmq8flbmcxvszfyv7x0rix";
-+    sha256 = "sha256-bJ9BQbAe35z5cIw0HhFjM6arWf1Tdy4gRipAHywxZZk=";
-   };
- 
--  vendorSha256 = "08zma4b58b9132h41m6frbdi502yima9lkpab87fi0q5r6qwhf1z";
-+  vendorSha256 = "sha256-amPL0gzvqsacj7+UNJeZOQbeiBESUttbtPHxLpDykRI=";
-   subPackages = [ "." ];
-   doCheck = false; # Broken
- 
+   src = fetchFromGitHub {
+-    sha256 = "07pfa11i3nn2dk5g3c1qj3g7d2s8gd2fr0lmfijndaqxm7gjrn1a";
++    sha256 = "sha256-vRtDctiulR5YmcwNCZtSU/tsRjs1+DP07NFVSL1TSuI=";
+     rev = version;
+     repo = pname;
+     owner = "puppetlabs";
