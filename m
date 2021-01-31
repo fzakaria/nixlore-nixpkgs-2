@@ -1,25 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_10: cross-compilation support
-Date: Sun, 31 Jan 2021 15:42:55 +0000
-Message-ID: <100574.rc567443881@nixpkgs.nixlore.dev>
-In-Reply-To: <100574.rc538906702@nixpkgs.nixlore.dev>
-References: <100574@nixpkgs.nixlore.dev> <100574.rc538906702@nixpkgs.nixlore.dev>
+Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
+Date: Sun, 31 Jan 2021 17:10:31 +0000
+Message-ID: <100655.c770415035@nixpkgs.nixlore.dev>
+In-Reply-To: <100655@nixpkgs.nixlore.dev>
+References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100574#discussion_r567443881
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-770415035
+X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/llvm.nix b/pkgs/development/compilers/llvm/10/llvm.nix
-> @@ -121,6 +122,19 @@ in stdenv.mkDerivation (rec {
->    ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
->      "-DCMAKE_CROSSCOMPILING=True"
->      "-DLLVM_TABLEGEN=${buildPackages.llvm_10}/bin/llvm-tblgen"
-> +    (
-> +      let
-> +        nativeCC = pkgsBuildBuild.stdenv.cc;
-> +        nativeBintools = nativeCC.bintools.bintools;
+I modified the expression a bit more, to add GL and Vulkan drivers, and I can now run 64-bit games. For 32-bit games, I tried an old trick of manually adding a Vulkan ICD pointing to the 32bit library, but it isn't working anymore. Apparently, pressure-vessel calls x86_64 capsule-capture-libs instead of i386, which results in an ABI mismatch. So, I'll question @smcv once more: What's the intended flow for 32bit games? Specifically, how do you get 32bit Vulkan drivers? As a reference, I tried looking at [this package](https://archlinux.org/packages/multilib/x86_64/lib32-nvidia-utils/)'s files, but it doesn't have an ICD file, just the library. How is the differentiation made?
 
-Ah I see. While the wrapped one has a propagated build input, that is no use for the explicit paths below. Sorry!
+Update:
+Doing yet more research, this seems to be an nvidia issue, as the 32 bit Arch packages for AMD do have ICDs.
