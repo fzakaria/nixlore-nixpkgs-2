@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.35.1 -> 0.36.0
-Date: Sun, 31 Jan 2021 13:04:42 +0000
-Message-ID: <110896.merged.1612098282@nixpkgs.nixlore.dev>
-In-Reply-To: <110896@nixpkgs.nixlore.dev>
-References: <110896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uboot: add ubootNanoPCT4 for NanoPC-T4
+Date: Sun, 31 Jan 2021 13:34:10 +0000
+Message-ID: <111034.c770383426@nixpkgs.nixlore.dev>
+In-Reply-To: <111034@nixpkgs.nixlore.dev>
+References: <111034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110896
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111034#issuecomment-770383426
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef84ed93dd80de182fd33e7a112b6611b5c1360e.
+Just wanted to say thank you very much @tmountain for this. I was [doing some research](https://github.com/jakubgs/nixos-nanopc-t4) into running NixOS on my NanoPC T4 but as these kind of devices with uboot are not my area I was mostly just flailing around. Much appreciated, especially with the [wiki page instructions](https://nixos.wiki/wiki/NixOS_on_ARM/NanoPC-T4). Thanks!
