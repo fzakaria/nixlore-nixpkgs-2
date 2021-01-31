@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpich: 3.2.2 -> 3.4.1
-Date: Sun, 31 Jan 2021 14:40:29 +0000
-Message-ID: <111453.rc567435758@nixpkgs.nixlore.dev>
-In-Reply-To: <111453.rc567433585@nixpkgs.nixlore.dev>
-References: <111453@nixpkgs.nixlore.dev> <111453.rc567433585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] llvmPackages_11.libclc: 2019-06-09 -> 11.0.1
+Date: Sun, 31 Jan 2021 14:42:51 +0000
+Message-ID: <111065.c770392838@nixpkgs.nixlore.dev>
+In-Reply-To: <111065@nixpkgs.nixlore.dev>
+References: <111065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111453#discussion_r567435758
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111065#issuecomment-770392838
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-> @@ -1,24 +1,50 @@
-> [...]
-> +,  openssh, hwloc, autoconf, automake, libtool
-> +# device options are ch3 or ch4
-> +, device ? "ch4"
-> +# backend option are libfabric or ucx
-> +, ch4backend ? "libfabric"
-> +, ucx, libfabric
-> +# Process manager to build
-> +, withPm ? "hydra:gforker"
-
-It has more options but this setting is a good default.
+[libclc_fix_includepath](https://github.com/TilCreator/nixpkgs/tree/libclc_fix_includepath) and [libclc_fix_includepath](https://github.com/TilCreator/nixpkgs/tree/libclc_fix_includepath) depend on this pr
