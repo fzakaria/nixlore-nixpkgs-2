@@ -1,23 +1,22 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/generators: fix toPretty throwing on (partially applied) builtins
-Date: Sun, 31 Jan 2021 14:26:52 +0000
-Message-ID: <111469.rc567433988@nixpkgs.nixlore.dev>
-In-Reply-To: <111469.patch.d9a7d03da8c5@nixpkgs.nixlore.dev>
-References: <111469@nixpkgs.nixlore.dev> <111469.patch.d9a7d03da8c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: fix zfs legacy mount
+Date: Sun, 31 Jan 2021 14:27:16 +0000
+Message-ID: <111375.r579899819@nixpkgs.nixlore.dev>
+In-Reply-To: <111375@nixpkgs.nixlore.dev>
+References: <111375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111469#discussion_r567433988
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111375#pullrequestreview-579899819
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -236,12 +236,14 @@ rec {
->          + libStr.concatMapStringsSep introSpace (go (indent + "  ")) v
->          + outroSpace + "]"
->      else if isFunction v then
-> -      let fna = lib.functionArgs v;
-> +      # builtins.functionArgs throws in case of curried functions
+Changes requested.
 
-s/curried functions/partially applied builtins/
+I just tried to build this but something is going wrong.
+```
+hash mismatch in fixed-output derivation '/nix/store/qg2803fwr0fvg6k2cdvb58vm4ggkh2f6-03f036cbccdd8699f5fe8540ef317595a35bceb8.patch.drv':
+  specified: sha256-grrxQdmoUgpFpzYtSP7c2tLhQn+gmFwl06+VCqlHVyw=                                                 
+     got:    sha256-wVe7tlUaTnIMP6ugBeG3LkaS0wTG/14OaFaRvUcZfco=
+```
