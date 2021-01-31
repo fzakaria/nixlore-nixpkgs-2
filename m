@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8821ce: 5.5.2_34066.20200325 -> unstable-2020-12-16
-Date: Thu, 28 Jan 2021 20:57:18 +0000
-Message-ID: <106661.c769387355@nixpkgs.nixlore.dev>
-In-Reply-To: <106661@nixpkgs.nixlore.dev>
-References: <106661@nixpkgs.nixlore.dev>
+Subject: Re: ACME Combination of rate limit and "account not registered"
+Date: Sun, 31 Jan 2021 01:21:42 +0000
+Message-ID: <106565.c770308927@nixpkgs.nixlore.dev>
+In-Reply-To: <106565@nixpkgs.nixlore.dev>
+References: <106565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106661#issuecomment-769387355
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106565#issuecomment-770308927
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 rebased, should not have any merge conflicts anymore :)
+I kept getting “Account acme@xxx is not registered. Use 'run' to register a new account.” on `nixos-rebuild switch` even on e5ce05c, which includes #106857. I managed to fix it by removing `/var/lib/acme/.lego/accounts`.
