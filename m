@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awesomeversion: 21.1.3 -> 21.1.8
-Date: Sun, 31 Jan 2021 12:21:23 +0000
-Message-ID: <111349.merged.1612095683@nixpkgs.nixlore.dev>
-In-Reply-To: <111349@nixpkgs.nixlore.dev>
-References: <111349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rippled: add extraConfig type
+Date: Sun, 31 Jan 2021 12:21:50 +0000
+Message-ID: <111433.r579888651@nixpkgs.nixlore.dev>
+In-Reply-To: <111433@nixpkgs.nixlore.dev>
+References: <111433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111349
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111433#pullrequestreview-579888651
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 717511bb8b5c3accbaaa5d2f76b1b68dff47e2a6.
+Approved.
+
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
