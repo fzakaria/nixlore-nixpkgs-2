@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/artifactory: init at 1.9.0
-Date: Sun, 31 Jan 2021 13:41:37 +0000
-Message-ID: <111364.c770384371@nixpkgs.nixlore.dev>
-In-Reply-To: <111364@nixpkgs.nixlore.dev>
-References: <111364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 87.0.4280.141 -> 88.0.4324.104
+Date: Sun, 31 Jan 2021 13:41:55 +0000
+Message-ID: <111340.c770384406@nixpkgs.nixlore.dev>
+In-Reply-To: <111340@nixpkgs.nixlore.dev>
+References: <111340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111364#issuecomment-770384371
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111340#issuecomment-770384406
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 111364` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- prometheus-artifactory-exporter: log was empty
+Didn't test the DRM part, but `nix-build nixos/tests/chromium.nix -A ungoogled` succeeds.
