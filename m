@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] batman-adv: 2020.4 -> 2021.0
-Date: Sun, 31 Jan 2021 12:42:28 +0000
-Message-ID: <111185.merged.1612096948@nixpkgs.nixlore.dev>
-In-Reply-To: <111185@nixpkgs.nixlore.dev>
-References: <111185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Miscellaneous XFCE plugin updates
+Date: Sun, 31 Jan 2021 12:43:29 +0000
+Message-ID: <111394.merged.1612097009@nixpkgs.nixlore.dev>
+In-Reply-To: <111394@nixpkgs.nixlore.dev>
+References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111185
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e17f2139685e2ef1646bed598cc1792ed78e3eb.
+Merged into master as 9b2b1cd0ff889697ea68470d2f1ba0e9915f35a6.
