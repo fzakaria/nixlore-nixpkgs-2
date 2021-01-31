@@ -1,19 +1,19 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tageditor: init at 3.3.10, tagparser: init at 9.4.0
-Date: Sun, 31 Jan 2021 09:15:48 +0000
-Message-ID: <107167.r579872303@nixpkgs.nixlore.dev>
-In-Reply-To: <107167@nixpkgs.nixlore.dev>
-References: <107167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] beam-packages: move wxSupport arg up to package set, add beam_nox
+Date: Sun, 31 Jan 2021 11:26:42 +0000
+Message-ID: <107394.r579884341@nixpkgs.nixlore.dev>
+In-Reply-To: <107394@nixpkgs.nixlore.dev>
+References: <107394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107167#pullrequestreview-579872303
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107394#pullrequestreview-579884341
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Please squash.
+🥇
 
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>
