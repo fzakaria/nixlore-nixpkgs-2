@@ -1,19 +1,19 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imagemagick: 6.9.11-29 -> 6.9.11-60
-Date: Sun, 31 Jan 2021 07:13:09 +0000
-Message-ID: <111287.r579861010@nixpkgs.nixlore.dev>
-In-Reply-To: <111287@nixpkgs.nixlore.dev>
-References: <111287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-timeout: update patch URL
+Date: Sun, 31 Jan 2021 07:13:47 +0000
+Message-ID: <111268.r579861044@nixpkgs.nixlore.dev>
+In-Reply-To: <111268@nixpkgs.nixlore.dev>
+References: <111268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111287#pullrequestreview-579861010
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111268#pullrequestreview-579861044
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-`convert` works fine on Linux and macOS.
+You need to change the commit message.
 
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+Also, we apparently need to add `name = "raw"` in order to make this not cause any rebuilds. Maybe you can add a comment with the reason for adding the line.
