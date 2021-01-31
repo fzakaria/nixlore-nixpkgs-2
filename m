@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] xfce4-genmon-plugin: reorder
-Date: Sun, 31 Jan 2021 05:50:38 +0000
-Message-ID: <111394.patch.94c5d879ae18@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] xfce4-hardware-monitor-plugin: reorder
+Date: Sun, 31 Jan 2021 05:50:39 +0000
+Message-ID: <111394.patch.525975e2a18b@nixpkgs.nixlore.dev>
 In-Reply-To: <111394@nixpkgs.nixlore.dev>
 References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/94c5d879ae1898d3a8f3308bd235f08fa16ea8ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/525975e2a18b72bef25628349835cab472fa2392
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,116 +14,114 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/xfce/default.nix                |  2 +-
- .../panel-plugins/xfce4-genmon-plugin.nix     | 41 -------------------
- .../xfce4-genmon-plugin/default.nix           | 41 +++++++++++++++++++
- 3 files changed, 42 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin.nix
- create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+ .../xfce4-hardware-monitor-plugin.nix         | 40 -------------------
+ .../xfce4-hardware-monitor-plugin/default.nix | 40 +++++++++++++++++++
+ 3 files changed, 41 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
 
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 172329cbe4fc..5a6019609379 100644
+index 5a6019609379..4b8bf4db2e17 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -122,7 +122,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -124,7 +124,7 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   xfce4-fsguard-plugin = callPackage ./panel-plugins/xfce4-fsguard-plugin { };
+   xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin { };
  
--  xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin.nix { };
-+  xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin { };
+-  xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin.nix { };
++  xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin { };
  
-   xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin.nix { };
+   xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin.nix { };
  
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
 deleted file mode 100644
-index 59796ad55b14..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin.nix
+index 8afff65696d3..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, libxfce4util, xfce4-panel, libxfce4ui, gtk3, xfce }:
--
--let
--  category = "panel-plugins";
--in
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool, autoreconfHook, gnome2, gtkmm2,
+-  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm_sensors, xfce
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname  = "xfce4-genmon-plugin";
--  version = "4.0.2";
+-  pname  = "xfce4-hardware-monitor-plugin";
+-  version = "1.6.0";
 -
 -  src = fetchurl {
--    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "1ai3pwgv61nv7i2dyrvncnc63r8kdjbkp40vp51vzak1dx924v15";
+-    url = "https://git.xfce.org/archive/${pname}/snapshot/${pname}-${version}.tar.gz";
+-    sha256 = "11k7m41jxkaqmpp5njkixw60q517xnw923mz34dnm1llx9ilvfk8";
 -  };
 -
 -  nativeBuildInputs = [
+-    autoreconfHook
 -    pkg-config
 -    intltool
 -  ];
 -
 -  buildInputs = [
--    libxfce4util
+-    gtkmm2
+-    gnome2.libgnomecanvas
+-    gnome2.libgnomecanvasmm
+-    libgtop
 -    libxfce4ui
+-    libxfce4util
 -    xfce4-panel
--    gtk3
--  ];
+-    lm_sensors
+-   ];
 -
--  passthru.updateScript = xfce.updateScript {
--    inherit pname version;
--    attrPath = "xfce.${pname}";
--    versionLister = xfce.archiveLister category pname;
--  };
+-  enableParallelBuilding = true;
 -
 -  meta = with lib; {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-genmon-plugin";
--    description = "Generic monitor plugin for the Xfce panel";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.AndersonTorres ];
+-    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin";
+-    description = "Hardware monitor plugin for the XFCE4 panel";
+-    license = licenses.gpl3;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.romildo ];
 -  };
 -}
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
 new file mode 100644
-index 000000000000..59796ad55b14
+index 000000000000..8afff65696d3
 --- /dev/null
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
-@@ -0,0 +1,41 @@
-+{ lib, stdenv, fetchurl, pkg-config, intltool, libxfce4util, xfce4-panel, libxfce4ui, gtk3, xfce }:
-+
-+let
-+  category = "panel-plugins";
-+in
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchurl, pkg-config, intltool, autoreconfHook, gnome2, gtkmm2,
++  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm_sensors, xfce
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname  = "xfce4-genmon-plugin";
-+  version = "4.0.2";
++  pname  = "xfce4-hardware-monitor-plugin";
++  version = "1.6.0";
 +
 +  src = fetchurl {
-+    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
-+    sha256 = "1ai3pwgv61nv7i2dyrvncnc63r8kdjbkp40vp51vzak1dx924v15";
++    url = "https://git.xfce.org/archive/${pname}/snapshot/${pname}-${version}.tar.gz";
++    sha256 = "11k7m41jxkaqmpp5njkixw60q517xnw923mz34dnm1llx9ilvfk8";
 +  };
 +
 +  nativeBuildInputs = [
++    autoreconfHook
 +    pkg-config
 +    intltool
 +  ];
 +
 +  buildInputs = [
-+    libxfce4util
++    gtkmm2
++    gnome2.libgnomecanvas
++    gnome2.libgnomecanvasmm
++    libgtop
 +    libxfce4ui
++    libxfce4util
 +    xfce4-panel
-+    gtk3
-+  ];
++    lm_sensors
++   ];
 +
-+  passthru.updateScript = xfce.updateScript {
-+    inherit pname version;
-+    attrPath = "xfce.${pname}";
-+    versionLister = xfce.archiveLister category pname;
-+  };
++  enableParallelBuilding = true;
 +
 +  meta = with lib; {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-genmon-plugin";
-+    description = "Generic monitor plugin for the Xfce panel";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.AndersonTorres ];
++    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin";
++    description = "Hardware monitor plugin for the XFCE4 panel";
++    license = licenses.gpl3;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.romildo ];
 +  };
 +}
