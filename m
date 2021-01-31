@@ -1,15 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Sun, 31 Jan 2021 15:02:29 +0000
-Message-ID: <100057.c770395839@nixpkgs.nixlore.dev>
-In-Reply-To: <100057@nixpkgs.nixlore.dev>
-References: <100057@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 94: imagemagick-6.9.11-29: 48 advisories [9.8]
+Date: Sun, 31 Jan 2021 18:15:18 +0000
+Message-ID: <100302.closed.1612116918@nixpkgs.nixlore.dev>
+In-Reply-To: <100302@nixpkgs.nixlore.dev>
+References: <100302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-770395839
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100302
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this works when rebased onto nixos-unstable (see 0835411ea6ee199fb13fa0e68b60323430706459, I had to resolve a merge conflict).
+Closed.
