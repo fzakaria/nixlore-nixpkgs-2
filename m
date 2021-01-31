@@ -1,37 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] dcmtk: 3.6.5 -> 3.6.6
-Date: Sun, 31 Jan 2021 16:31:53 +0000
-Message-ID: <111480.patch.201309510cb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] gpxsee: 8.2 -> 8.3
+Date: Sun, 31 Jan 2021 16:31:54 +0000
+Message-ID: <111480.patch.5f16d0871ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/201309510cb49b3781cde92181a04a356f70804b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/5f16d0871ac704d9532a61731d7de1120863bd2d
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/medicine/dcmtk/default.nix | 4 ++--
+ pkgs/applications/misc/gpxsee/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
-index 0312043306a0..8a06260ebc71 100644
---- a/pkgs/applications/science/medicine/dcmtk/default.nix
-+++ b/pkgs/applications/science/medicine/dcmtk/default.nix
-@@ -3,12 +3,12 @@
- with lib;
- stdenv.mkDerivation rec {
-   pname = "dcmtk";
--  version = "3.6.5";
-+  version = "3.6.6";
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index ed1b31559f53..c79c2886fd47 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "gpxsee";
+-  version = "8.2";
++  version = "8.3";
+ 
    src = fetchFromGitHub {
-     owner = "DCMTK";
-     repo = pname;
-     rev = "DCMTK-${version}";
--    sha256 = "0i38k1s0wdpbxxpiwsx490mszhxi45wp0z67iksvh60wfkaw54na";
-+    sha256 = "sha256-bpvf2JJXikV/CqmXZb3w4Ua3VBEQcQk7PXw9ie0t8xo=";
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = version;
+-    sha256 = "05wn4kmvsswwd2q2pffxbplb38capwv7iddsghix3r5zds13142z";
++    sha256 = "sha256-D58Q9qZ7x2j//pOQa+oIgVK/9F0du2FUoZprSFEKViU=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   patches = (substituteAll {
