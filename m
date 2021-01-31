@@ -1,39 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] git-remote-gcrypt: 1.3 -> 1.4
-Date: Sun, 31 Jan 2021 16:32:40 +0000
-Message-ID: <111480.patch.5a6d66132a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nixos/acme: Suggest directory used security.acme.certs.<name>.webroot
+Date: Sun, 31 Jan 2021 16:32:41 +0000
+Message-ID: <111480.patch.449afe8d0ec9@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/5a6d66132a6cffd45ddc8554062285c7b76e7ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/449afe8d0ec9652060b0661790680d683507c78d
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-remote-gcrypt/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/security/acme.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
-index d6a35a28d66e..93dc314fa3d8 100644
---- a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
-@@ -5,14 +5,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-remote-gcrypt";
--  version = "1.3";
-+  version = "1.4";
-   rev = version;
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "spwhitton";
-     repo = "git-remote-gcrypt";
--    sha256 = "0n8fzvr6y0pxrbvkywlky2bd8jvi0ayp4n9hwi84l1ldmv4a40dh";
-+    sha256 = "sha256-uHgz8Aj5w8UOo/XbptCRKON1RAdDfFsLL9ZDEF1QrPQ=";
-   };
- 
-   outputs = [ "out" "man" ];
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 6b62e5043caf..c33a92580d4c 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -346,7 +346,7 @@ let
+       webroot = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+-        example = "/var/lib/acme/acme-challenges";
++        example = "/var/lib/acme/acme-challenge";
+         description = ''
+           Where the webroot of the HTTP vhost is located.
+           <filename>.well-known/acme-challenge/</filename> directory
+@@ -579,12 +579,12 @@ in {
+         example = literalExample ''
+           {
+             "example.com" = {
+-              webroot = "/var/www/challenges/";
++              webroot = "/var/lib/acme/acme-challenge/";
+               email = "foo@example.com";
+               extraDomainNames = [ "www.example.com" "foo.example.com" ];
+             };
+             "bar.example.com" = {
+-              webroot = "/var/www/challenges/";
++              webroot = "/var/lib/acme/acme-challenge/";
+               email = "bar@example.com";
+             };
+           }
