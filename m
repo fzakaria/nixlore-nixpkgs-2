@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Sun, 31 Jan 2021 02:04:29 +0000
-Message-ID: <109393.r579846620@nixpkgs.nixlore.dev>
-In-Reply-To: <109393@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq: 8.13+beta1 -> 8.13.0
+Date: Sun, 31 Jan 2021 08:55:09 +0000
+Message-ID: <109479.c770349011@nixpkgs.nixlore.dev>
+In-Reply-To: <109479@nixpkgs.nixlore.dev>
+References: <109479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#pullrequestreview-579846620
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109479#issuecomment-770349011
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope I adequately answered your questions. Feel free to ping if further clarification is required.
+Jarl, can you please fix the hash?
