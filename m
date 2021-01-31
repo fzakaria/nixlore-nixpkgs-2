@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.7.0 -> 1.9.0
-Date: Sun, 31 Jan 2021 12:22:05 +0000
-Message-ID: <111306.merged.1612095725@nixpkgs.nixlore.dev>
-In-Reply-To: <111306@nixpkgs.nixlore.dev>
-References: <111306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sabnzbd: add types
+Date: Sun, 31 Jan 2021 12:22:15 +0000
+Message-ID: <111435.r579888687@nixpkgs.nixlore.dev>
+In-Reply-To: <111435@nixpkgs.nixlore.dev>
+References: <111435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111306
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111435#pullrequestreview-579888687
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6e16737a220788adaf840a3dfef59149ab00540.
+Approved.
+
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
