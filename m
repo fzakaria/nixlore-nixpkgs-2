@@ -1,33 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] mbedtls: 2.16.3 -> 2.16.9
-Date: Sun, 31 Jan 2021 07:03:42 +0000
-Message-ID: <111401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbedtls: 2.16.3 -> 2.16.9
+Date: Sun, 31 Jan 2021 07:03:43 +0000
+Message-ID: <111401.patch.ec7537b61f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <111401@nixpkgs.nixlore.dev>
+References: <111401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111401/commits/ec7537b61f7ba525098cd5a9fce05ef0dde0cb8c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-fixes #99809
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 54be5b6963e5bbf49c83c8212deb5a4bd9adf053)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111401
-base-commit: f18fbc33930d7569cfedb8acd75177d0ff7c8678
+ pkgs/development/libraries/mbedtls/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
+index f24232ac7aec..ef101f2b009e 100644
+--- a/pkgs/development/libraries/mbedtls/default.nix
++++ b/pkgs/development/libraries/mbedtls/default.nix
+@@ -11,14 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mbedtls";
+-  name = "mbedtls-${version}";
+-  version = "2.16.3"; # nixpkgs-update: no auto update
++  version = "2.16.9"; # nixpkgs-update: no auto update
+ 
+   src = fetchFromGitHub {
+     owner = "ARMmbed";
+     repo = "mbedtls";
+     rev = "${pname}-${version}";
+-    sha256 = "1mzh92yyz93099a1gb2wvwc76jv12d1k1wg9k3dimbgczxgrkirc";
++    sha256 = "0mz7n373b8d287crwi6kq2hb8ryyi228j38h25744lqai23qj5cf";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja perl python ];
