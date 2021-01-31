@@ -1,76 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: overrideAttrs on kernel derivation loses passthru values
-Date: Sun, 31 Jan 2021 23:00:04 +0000
-Message-ID: <111504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/buildbot: fix type for pythonPackages
+Date: Sun, 31 Jan 2021 23:05:14 +0000
+Message-ID: <111505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111504
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111505
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-There is an oddity with how the kernel derivations react when `overrideAttrs` is used with them. Some `passthru` values are lost, namely `features` and `commonStructuredConfig`.
+#110682 broke the module by specifying the wrong type for the `pythonPackages` option.
 
-In turn, this makes customizing them harder than expected. These values are used in the NixOS modules.
+I also added myself as a maintainer for the module.
 
-**To Reproduce**
+cc @nand0p @Mic92 @Scriptkiddi @SuperSandro2000
 
-Using `overrideAttrs`, the `passthru` value given to the function does not hold all values found on the derivation's own passthru.
+###### Things done
 
-Details:
-
- - https://gist.github.com/samueldr/5cb327043a2f451edb5b38175eb07c73
-``` nix
-let
-  kernel = pkgs.linux_latest;
-  overriddenKernel = kernel.overrideAttrs({ passthru ? {}, ... }: {
-    passthru = passthru // {
-      world = "y'all";
-    };
-  });
-in
-  /* ok   */ assert kernel ? features;
-  /* ok   */ assert kernel ? commonStructuredConfig;
-  /* fail */ assert overriddenKernel ? features;
-  /* fail */ assert overriddenKernel ? commonStructuredConfig;
-```
-**Expected behavior**
-
-Values in `passthru` on the derivation should all be present in the `overrideAttrs` call.
-
-**Workaround**
-``` nix
-let
-  kernel = pkgs.linux_latest;
-  overriddenKernel = kernel.overrideAttrs({ passthru ? {}, ... }: {
-    passthru = kernel.passthru // { # <- use the derivation rather than the param
-      world = "y'all";
-    };
-  });
-in
-```
-**Additional context**
-
- - https://gist.github.com/samueldr/5cb327043a2f451edb5b38175eb07c73
-
-And where I suspect this is coming from:
-
- - https://github.com/NixOS/nixpkgs/blob/21a2aebf314c385ac44c09492c76c31f846ae3e3/pkgs/os-specific/linux/kernel/generic.nix#L179-L187
-
-This is can be observed against 891f607d5301d6730cb1f9dcf3618bcb1ab7f10e, and is an evaluation issue. No builds happened.
-
-The linked gist contains a full reproduction.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/111504
+GitHub: https://github.com/NixOS/nixpkgs/pull/111505
+base-commit: ac6ac61e3f4255ec7ebd9fad36f410dddb0fde7a
