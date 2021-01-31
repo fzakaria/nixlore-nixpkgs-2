@@ -1,38 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.GitPython: 3.1.11 -> 3.1.12
-Date: Sun, 31 Jan 2021 19:34:49 +0000
-Message-ID: <111491.patch.c87f48b70aa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.GitPython: add pythonImportsCheck
+Date: Sun, 31 Jan 2021 19:34:50 +0000
+Message-ID: <111491.patch.ee0f592bb09a@nixpkgs.nixlore.dev>
 In-Reply-To: <111491@nixpkgs.nixlore.dev>
 References: <111491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111491/commits/c87f48b70aa1b4049dfd9d385641869dd8693718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111491/commits/ee0f592bb09af5f3d0e8e1e1f190c7a1782196c4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/GitPython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/GitPython/default.nix      | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
-index 2edb8c51e3a0..18f16d839397 100644
+index 18f16d839397..dad4a3de383d 100644
 --- a/pkgs/development/python-modules/GitPython/default.nix
 +++ b/pkgs/development/python-modules/GitPython/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildPythonPackage, fetchPypi, isPy27, substituteAll, git, gitdb, mock, nose, ddt }:
+@@ -1,8 +1,16 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27, substituteAll, git, gitdb, mock, nose, ddt }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy27
++, substituteAll
++, git
++, gitdb
++, ddt
++}:
  
  buildPythonPackage rec {
--  version = "3.1.11";
-+  version = "3.1.12";
+-  version = "3.1.12";
    pname = "GitPython";
++  version = "3.1.12";
    disabled = isPy27; # no longer supported
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "befa4d101f91bad1b632df4308ec64555db684c360bd7d2130b4807d49ce86b8";
-+    sha256 = "sha256-Qtvv2NniV2xJbtAFnzED3O9xJbnOFvnV+cg0rtRKHaw=";
-   };
+@@ -17,16 +25,16 @@ buildPythonPackage rec {
+     })
+   ];
  
-   patches = [
+-  checkInputs = [ nose ] ++ lib.optional isPy27 mock;
+   propagatedBuildInputs = [ gitdb ddt ];
+ 
+   # Tests require a git repo
+   doCheck = false;
++  pythonImportsCheck = [ "git" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Python Git Library";
+-    maintainers = [ ];
+     homepage = "https://github.com/gitpython-developers/GitPython";
+-    license = lib.licenses.bsd3;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fab ];
+   };
+ }
