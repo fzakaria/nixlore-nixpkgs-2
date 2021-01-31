@@ -1,16 +1,32 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vsftpd: add userlist type
-Date: Sun, 31 Jan 2021 11:54:59 +0000
-Message-ID: <111441.c770370535@nixpkgs.nixlore.dev>
-In-Reply-To: <111441@nixpkgs.nixlore.dev>
-References: <111441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/exwm: add loadScript type
+Date: Sun, 31 Jan 2021 11:56:37 +0000
+Message-ID: <111450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111441#issuecomment-770370535
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111450
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This individual change is fine, but userlistFile should be filled in from this option as something stronger than a default, to prevent careless overriding. Something like 
-`services.vsftpd.userlistFile = lib.mkIf (cfg.userlist != []) (pkgs.writeText "userlist" (concatMapStrings (x: "${x}\n") cfg.userlist);`?
+###### Motivation for this change
+#76184
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111450
+base-commit: 969e43e394f260b63bbf8bc8bd4454a35fabeb0c
