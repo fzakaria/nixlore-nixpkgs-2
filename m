@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
-Date: Sun, 31 Jan 2021 17:43:14 +0000
-Message-ID: <110405.c770420030@nixpkgs.nixlore.dev>
-In-Reply-To: <110405@nixpkgs.nixlore.dev>
-References: <110405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cxxopts: init at 2.2.1
+Date: Sun, 31 Jan 2021 17:46:00 +0000
+Message-ID: <110441.merged.1612115160@nixpkgs.nixlore.dev>
+In-Reply-To: <110441@nixpkgs.nixlore.dev>
+References: <110441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405#issuecomment-770420030
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Failed to rebase on `staging`](https://github.com/NixOS/nixpkgs/actions/runs/525686077)
+Merged into master as 27df874f0744d9552207c911d7a10b6140a8ca08.
