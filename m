@@ -1,32 +1,32 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prayer: Add port type
-Date: Sun, 31 Jan 2021 11:02:23 +0000
-Message-ID: <111428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prayer: Add port type
+Date: Sun, 31 Jan 2021 11:02:24 +0000
+Message-ID: <111428.patch.f0932a6c412e@nixpkgs.nixlore.dev>
+In-Reply-To: <111428@nixpkgs.nixlore.dev>
+References: <111428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111428/commits/f0932a6c412e92557113dfc0f4d1471a4f837bb9
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111428
-base-commit: db73e7a177b8736388e5270c629399a3c89c9b53
+ nixos/modules/services/networking/prayer.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/prayer.nix b/nixos/modules/services/networking/prayer.nix
+index f04dac01d9b8..ae9258b27122 100644
+--- a/nixos/modules/services/networking/prayer.nix
++++ b/nixos/modules/services/networking/prayer.nix
+@@ -44,7 +44,8 @@ in
+       enable = mkEnableOption "the prayer webmail http server";
+ 
+       port = mkOption {
+-        default = "2080";
++        default = 2080;
++        type = types.port;
+         description = ''
+           Port the prayer http server is listening to.
+         '';
