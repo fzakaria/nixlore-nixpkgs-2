@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imagemagick: 6.9.11-29 -> 6.9.11-60
-Date: Sun, 31 Jan 2021 18:15:18 +0000
-Message-ID: <111287.merged.1612116918@nixpkgs.nixlore.dev>
-In-Reply-To: <111287@nixpkgs.nixlore.dev>
-References: <111287@nixpkgs.nixlore.dev>
+Subject: Re: installer.luksroot test failing on master (sometimes)
+Date: Sun, 31 Jan 2021 18:15:21 +0000
+Message-ID: <111223.c770425239@nixpkgs.nixlore.dev>
+In-Reply-To: <111223@nixpkgs.nixlore.dev>
+References: <111223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111287
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111223#issuecomment-770425239
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ef8a645f978220c7f788ba85ba050e19f3fa37a.
+Well that's unfortunate. Though looking at `installer.nix` it looks like it shouldn't be a problem to move those variables into the function itself as they don't seem to be used by any other functions.
