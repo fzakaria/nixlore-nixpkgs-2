@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.emoji: 0.6.0 -> 1.2.0
-Date: Sun, 31 Jan 2021 06:47:32 +0000
-Message-ID: <111398.patch.3294bf935734@nixpkgs.nixlore.dev>
-In-Reply-To: <111398@nixpkgs.nixlore.dev>
-References: <111398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: haskellPackages.tensorflow: 2020-05-22 -> 2020-11-14
+Date: Sun, 31 Jan 2021 06:50:22 +0000
+Message-ID: <111399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111398/commits/3294bf935734fdcd5c942eede0d04239fa6f60bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111399
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/emoji/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes build, adds support for TF 2.3
 
-diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
-index d15185e14479..ddcdff3280bc 100644
---- a/pkgs/development/python-modules/emoji/default.nix
-+++ b/pkgs/development/python-modules/emoji/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "emoji";
--  version = "0.6.0";
-+  version = "1.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e42da4f8d648f8ef10691bc246f682a1ec6b18373abfd9be10ec0b398823bd11";
-+    sha256 = "496f432058567985838c13d67dde84ca081614a8286c0b9cdc7d63dfa89d51a3";
-   };
- 
-   checkInputs = [ nose ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111399
+base-commit: 27abb2ef12d5db4b4520573d726e7e8e4d725a78
