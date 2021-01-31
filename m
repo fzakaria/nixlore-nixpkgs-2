@@ -1,19 +1,24 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Sun, 31 Jan 2021 07:45:16 +0000
-Message-ID: <105026.c770341696@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
+Date: Sun, 31 Jan 2021 13:12:34 +0000
+Message-ID: <104580.c770380612@nixpkgs.nixlore.dev>
+In-Reply-To: <104580@nixpkgs.nixlore.dev>
+References: <104580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-770341696
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-770380612
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed my issue with python by turning `-macosx_version_min` to `11.0`:
+Maybe related: https://github.com/NixOS/nixpkgs/pull/104150#pullrequestreview-579892668.
 
-* https://github.com/bobrik/nixpkgs/commit/d253a0ce7447d82605f2347d1ba82ad921986d2d
+`nix-build -I nixpkgs=. -A pkgs.pypy` on `staging` fails with `Cannot find C library, ctypes.util.find_library('c') returned None`.
 
-https://github.com/thefloweringash/nixpkgs/commit/93b8881ae646956eeb9d06d7123ae69cdc321625 is definitely a better way to address this, except I'm not sure that `10.16` is the right default for `aarch64-darwin`, as opposed to `11.0`.
+It also shows following errors:
+
+```
+[platform:WARNING] ld: warning: directory not found for option '-L/nix/store/0gm1wsc6q4sii8py1kf83isx8aaq03mj-xlibs-wrapper/lib'
+[platform:WARNING] ld: warning: directory not found for option '-L/nix/store/pslgzws8yag8fp0srcfk83ky1zxf62mz-apple-framework-Security/lib'
+```
