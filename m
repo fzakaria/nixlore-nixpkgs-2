@@ -1,32 +1,54 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/quassel: add types
-Date: Sun, 31 Jan 2021 11:04:59 +0000
-Message-ID: <111429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/quassel: add types
+Date: Sun, 31 Jan 2021 11:05:00 +0000
+Message-ID: <111429.patch.550aaa7e84fb@nixpkgs.nixlore.dev>
+In-Reply-To: <111429@nixpkgs.nixlore.dev>
+References: <111429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111429/commits/550aaa7e84fb1cf0df57cc46df4c2e7c0de9986f
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111429
-base-commit: db73e7a177b8736388e5270c629399a3c89c9b53
+ nixos/modules/services/networking/quassel.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/networking/quassel.nix b/nixos/modules/services/networking/quassel.nix
+index 2958fb9a8b33..bfbd3b46ab4d 100644
+--- a/nixos/modules/services/networking/quassel.nix
++++ b/nixos/modules/services/networking/quassel.nix
+@@ -45,6 +45,7 @@ in
+       };
+ 
+       interfaces = mkOption {
++        type = types.listOf types.str;
+         default = [ "127.0.0.1" ];
+         description = ''
+           The interfaces the Quassel daemon will be listening to.  If `[ 127.0.0.1 ]',
+@@ -54,6 +55,7 @@ in
+       };
+ 
+       portNumber = mkOption {
++        type = types.port;
+         default = 4242;
+         description = ''
+           The port number the Quassel daemon will be listening to.
+@@ -62,6 +64,7 @@ in
+ 
+       dataDir = mkOption {
+         default = "/home/${user}/.config/quassel-irc.org";
++        type = types.str;
+         description = ''
+           The directory holding configuration files, the SQlite database and the SSL Cert.
+         '';
+@@ -69,6 +72,7 @@ in
+ 
+       user = mkOption {
+         default = null;
++        type = types.nullOr types.str;
+         description = ''
+           The existing user the Quassel daemon should run as. If left empty, a default "quassel" user will be created.
+         '';
