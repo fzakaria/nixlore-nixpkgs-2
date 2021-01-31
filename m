@@ -1,30 +1,16 @@
-From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xserver: add serverFlagsSection type
-Date: Sun, 31 Jan 2021 11:54:49 +0000
-Message-ID: <111449.patch.8f261f1552ec@nixpkgs.nixlore.dev>
-In-Reply-To: <111449@nixpkgs.nixlore.dev>
-References: <111449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vsftpd: add userlist type
+Date: Sun, 31 Jan 2021 11:54:59 +0000
+Message-ID: <111441.c770370535@nixpkgs.nixlore.dev>
+In-Reply-To: <111441@nixpkgs.nixlore.dev>
+References: <111441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111449/commits/8f261f1552ecafbe39a6cf26246aa362cc8860a5
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111441#issuecomment-770370535
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xserver.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index eb8c4c17e987..e89ad9a57962 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -441,6 +441,7 @@ in
- 
-       serverFlagsSection = mkOption {
-         default = "";
-+        type = types.lines;
-         example =
-           ''
-           Option "BlankTime" "0"
+This individual change is fine, but userlistFile should be filled in from this option as something stronger than a default, to prevent careless overriding. Something like 
+`services.vsftpd.userlistFile = lib.mkIf (cfg.userlist != []) (pkgs.writeText "userlist" (concatMapStrings (x: "${x}\n") cfg.userlist);`?
