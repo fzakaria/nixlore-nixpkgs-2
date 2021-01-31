@@ -1,15 +1,21 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] beam-packages: move wxSupport arg up to package set, add beam_nox
-Date: Sun, 31 Jan 2021 11:42:13 +0000
-Message-ID: <107394.c770368964@nixpkgs.nixlore.dev>
-In-Reply-To: <107394@nixpkgs.nixlore.dev>
-References: <107394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
+Date: Sun, 31 Jan 2021 18:19:49 +0000
+Message-ID: <107440.rc567463848@nixpkgs.nixlore.dev>
+In-Reply-To: <107440.patch.f38079ff9581@nixpkgs.nixlore.dev>
+References: <107440@nixpkgs.nixlore.dev> <107440.patch.f38079ff9581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107394#issuecomment-770368964
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#discussion_r567463848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bootstrapping arguments are the second set of arguments in erlang's generic-builder.nix, confusing everyone. However, I think it's done now.
+> diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenvNoCC, elixir, hex, rebar, rebar3, cacert, git }:
+> +
+> +{ name, version, sha256, src, mixEnv ? "prod", debug ? false, meta ? { } }:
+
+This confuses me: Are there to inputs?
