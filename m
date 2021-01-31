@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/yandex-disk: add types
-Date: Sun, 31 Jan 2021 14:25:11 +0000
-Message-ID: <111455.merged.1612103111@nixpkgs.nixlore.dev>
-In-Reply-To: <111455@nixpkgs.nixlore.dev>
-References: <111455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/generators: fix toPretty throwing on (partially applied) builtins
+Date: Sun, 31 Jan 2021 14:26:52 +0000
+Message-ID: <111469.rc567433988@nixpkgs.nixlore.dev>
+In-Reply-To: <111469.patch.d9a7d03da8c5@nixpkgs.nixlore.dev>
+References: <111469@nixpkgs.nixlore.dev> <111469.patch.d9a7d03da8c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111469#discussion_r567433988
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0829b1df88e6f4bedff3e3d44c0fa4835c1a4ec.
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -236,12 +236,14 @@ rec {
+>          + libStr.concatMapStringsSep introSpace (go (indent + "  ")) v
+>          + outroSpace + "]"
+>      else if isFunction v then
+> -      let fna = lib.functionArgs v;
+> +      # builtins.functionArgs throws in case of curried functions
+
+s/curried functions/partially applied builtins/
