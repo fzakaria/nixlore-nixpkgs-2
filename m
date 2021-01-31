@@ -1,15 +1,17 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud fresh install - Error: Command "upgrade" is not defined.
-Date: Sun, 31 Jan 2021 16:09:59 +0000
-Message-ID: <111175.c770405738@nixpkgs.nixlore.dev>
-In-Reply-To: <111175@nixpkgs.nixlore.dev>
-References: <111175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: fix zfs legacy mount
+Date: Sun, 31 Jan 2021 16:14:18 +0000
+Message-ID: <111375.c770406344@nixpkgs.nixlore.dev>
+In-Reply-To: <111375@nixpkgs.nixlore.dev>
+References: <111375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111175#issuecomment-770405738
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111375#issuecomment-770406344
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I've first set up Nextcloud i encountered the same issues @DieracDelta is describing, but since then everything has run smoothly for me.
+there was an attempt to make the fixed-output-derivations a little more ergonomic in https://github.com/NixOS/rfcs/pull/84 . However, once you make a content addressed derivation more than just it's content.... then you have issues when you want to have alternate sources, and a few other issues.
+
+For now, the rule of thumb is just to make the sha invalid, and take what nix says it wanted. As there's also other issues like if the content is packed or unpack (fetchFromGithub will unpack the source) which will also not align with `nix-prefetch-url`.
