@@ -1,19 +1,17 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Sun, 31 Jan 2021 18:08:46 +0000
-Message-ID: <100655.c770424048@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
+Date: Sun, 31 Jan 2021 18:15:04 +0000
+Message-ID: <100989.c770425187@nixpkgs.nixlore.dev>
+In-Reply-To: <100989@nixpkgs.nixlore.dev>
+References: <100989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-770424048
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#issuecomment-770425187
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem is I'm not sure how to get it to pick up the DRI stack
+> It isn't if you follow the contributing guide.
 
-pressure-vessel assumes that if the Mesa GLX library is `${libdir}/libGLX_mesa.so.0`, then the DRI drivers will be found in `${libdir}/dri`, for an identical value of `${libdir}`. We don't have a better way to do this: there's no real introspection mechanism.
-
-If this is not the case in your setup then you can override it with the same environment variable that Mesa uses - I think it's `LIBGL_DRIVERS_PATH` or something? See `steam-runtime-tools/graphics.c` for the implementation.
+@SuperSandro2000 What exactly is the contributing guide? https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md is the only thing I know in that direction, and it doesn't give me enough information to submit PRs that can just be merged as-is. I'd like to learn more.
