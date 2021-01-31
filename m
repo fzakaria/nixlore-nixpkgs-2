@@ -1,35 +1,19 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml-migrate-parsetree: use Dune 2
-Date: Sun, 31 Jan 2021 19:26:26 +0000
-Message-ID: <111490.patch.c1de9695b26c@nixpkgs.nixlore.dev>
-In-Reply-To: <111490@nixpkgs.nixlore.dev>
-References: <111490@nixpkgs.nixlore.dev>
+Subject: Re: installer.luksroot test failing on master (sometimes)
+Date: Sun, 31 Jan 2021 19:30:49 +0000
+Message-ID: <111223.c770436870@nixpkgs.nixlore.dev>
+In-Reply-To: <111223@nixpkgs.nixlore.dev>
+References: <111223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111490/commits/c1de9695b26c3d9ff01f5bc91b4eaeda439e7b8f
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111223#issuecomment-770436870
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix           | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+With #111486, and doing `cd /tmp` before starting `nixos-test-driver` (to work around another bug where the test assumes that `vm-state-machine` is in the current directory), I was able to observe the real error:
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
-index faadaf214f51..5d8d967bf4fd 100644
---- a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
-@@ -1,9 +1,11 @@
--{ lib, fetchFromGitHub, buildDunePackage, result, ppx_derivers }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml, result, ppx_derivers }:
- 
- buildDunePackage rec {
-    pname = "ocaml-migrate-parsetree";
-    version = "1.8.0";
- 
-+   useDune2 = lib.versionAtLeast ocaml.version "4.08";
-+
-    src = fetchFromGitHub {
-      owner = "ocaml-ppx";
-      repo = pname;
+![Screenshot from 2021-01-31 11-27-05](https://user-images.githubusercontent.com/26471/106395479-5750a500-63b7-11eb-8932-84680137a403.png)
+
+“Not enough available memory to open a keyslot.”
