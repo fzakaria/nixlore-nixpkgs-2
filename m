@@ -1,32 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nginx module: fix typo in proxyWebsockets description
-Date: Sun, 31 Jan 2021 20:36:21 +0000
-Message-ID: <111493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx module: fix typo in proxyWebsockets description
+Date: Sun, 31 Jan 2021 20:36:22 +0000
+Message-ID: <111493.patch.516db5254c64@nixpkgs.nixlore.dev>
+In-Reply-To: <111493@nixpkgs.nixlore.dev>
+References: <111493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111493/commits/516db5254c642d7cacecd07a0270b03d9e6af3e5
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #111485.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e31dc1c5f6ae3b8b5a90276f80ff6d0bd8fef7d0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111493
-base-commit: 4544234bb9a7b09e63a472b6c892eb19b38c9b10
+ nixos/modules/services/web-servers/nginx/location-options.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
+index 3d9e391ecf20..479ef707e89c 100644
+--- a/nixos/modules/services/web-servers/nginx/location-options.nix
++++ b/nixos/modules/services/web-servers/nginx/location-options.nix
+@@ -24,7 +24,7 @@ with lib;
+       default = false;
+       example = true;
+       description = ''
+-        Whether to supporty proxying websocket connections with HTTP/1.1.
++        Whether to support proxying websocket connections with HTTP/1.1.
+       '';
+     };
+ 
