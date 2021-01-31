@@ -1,36 +1,38 @@
-From: "Nathan Hawkins" <utsl@utsl.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] stdenv: Fix hardening default for pkgsMusl to reenable -pie
-Date: Sun, 31 Jan 2021 16:31:40 +0000
-Message-ID: <111480.patch.78fe4dc71624@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] kubeseal: 0.13.1 -> 0.14.1
+Date: Sun, 31 Jan 2021 16:31:41 +0000
+Message-ID: <111480.patch.25f9f8c67131@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/78fe4dc7162418778d527ac3f5a1ee0d157e32be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/25f9f8c6713151443ec96aefb66ff57928c7345c
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-defaultHardeningFlags is set to enable pie for Musl, but is not
-actually used because the default is never put into
-NIX_HARDENING_ENABLE. That still works for cases other than Musl
-only because NIX_HARDENING_ENABLE is defaulted in the binutils and
-cc-wrapper setup-hook.sh scripts.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/kubeseal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 28d22a4bb476..13a7a03d6a8b 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -276,7 +276,7 @@ in rec {
-           in [ "--cross-file=${crossFile}" ] ++ mesonFlags;
-         } // lib.optionalAttrs (attrs.enableParallelBuilding or false) {
-           enableParallelChecking = attrs.enableParallelChecking or true;
--        } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != []) {
-+        } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
-           NIX_HARDENING_ENABLE = enabledHardeningOptions;
-         } // lib.optionalAttrs (stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform ? gcc.arch) {
-           requiredSystemFeatures = attrs.requiredSystemFeatures or [] ++ [ "gccarch-${stdenv.hostPlatform.gcc.arch}" ];
+diff --git a/pkgs/applications/networking/cluster/kubeseal/default.nix b/pkgs/applications/networking/cluster/kubeseal/default.nix
+index 51ae1202a378..f2071494f168 100644
+--- a/pkgs/applications/networking/cluster/kubeseal/default.nix
++++ b/pkgs/applications/networking/cluster/kubeseal/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kubeseal";
+-  version = "0.13.1";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bitnami-labs";
+     repo = "sealed-secrets";
+     rev = "v${version}";
+-    sha256 = "1hlj7i7pjyvrf9cpx6s41sdn7wjwfk7c0akx45kw662vrxcqcgf2";
++    sha256 = "sha256-sUeXzmgSOkpqzqrX9+wNGj2X7gcf5QSpavXK4MJe8qE=";
+   };
+ 
+   vendorSha256 = null;
