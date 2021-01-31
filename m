@@ -1,60 +1,31 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/vsftpd: Adding better userListFile handling to prevent unintended overrides
-Date: Sun, 31 Jan 2021 11:29:05 +0000
-Message-ID: <111441.patch.74e1ba300468@nixpkgs.nixlore.dev>
-In-Reply-To: <111441@nixpkgs.nixlore.dev>
-References: <111441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hddtemp: add support for HDD/SSD temperature montoring
+Date: Sun, 31 Jan 2021 11:32:08 +0000
+Message-ID: <111383.rc567411886@nixpkgs.nixlore.dev>
+In-Reply-To: <111383.patch.0630cc02cda1@nixpkgs.nixlore.dev>
+References: <111383@nixpkgs.nixlore.dev> <111383.patch.0630cc02cda1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111441/commits/74e1ba30046851a6164531000e562fea6fceb8a0
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111383#discussion_r567411886
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/vsftpd.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/hardware/sensor/hddtemp.nix b/nixos/modules/hardware/sensor/hddtemp.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    file=/var/lib/hddtemp/hddtemp.db
+> +
+> +    drives=(${toString (map (e: ''$(realpath "${e}") '') cfg.drives)})
+> +
+> +    cp ${pkgs.hddtemp}/share/hddtemp/hddtemp.db $file
+> +    ${lib.concatMapStringsSep "\n" (e: "echo '${e}' >> $file") cfg.dbEntries}
+> +
+> +    exec ${pkgs.hddtemp}/bin/hddtemp ${lib.concatStringsSep " " cfg.extraArgs} \
 
-diff --git a/nixos/modules/services/networking/vsftpd.nix b/nixos/modules/services/networking/vsftpd.nix
-index 5bb900870087..e17f29825cae 100644
---- a/nixos/modules/services/networking/vsftpd.nix
-+++ b/nixos/modules/services/networking/vsftpd.nix
-@@ -158,9 +158,8 @@ in
-       };
- 
-       userlistFile = mkOption {
--        type = types.path;
--        default = pkgs.writeText "userlist" (concatMapStrings (x: "${x}\n") cfg.userlist);
--        defaultText = literalExpression ''pkgs.writeText "userlist" (concatMapStrings (x: "''${x}\n") cfg.userlist)'';
-+        type = types.nullOr types.path;
-+        default = null;
-         description = ''
-           Newline separated list of names to be allowed/denied if <option>userlistEnable</option>
-           is <literal>true</literal>. Meaning see <option>userlistDeny</option>.
-@@ -279,7 +278,12 @@ in
-         assertion = (cfg.enableVirtualUsers -> cfg.userDbPath != null)
-                  && (cfg.enableVirtualUsers -> cfg.localUsers != null);
-         message = "vsftpd: If enableVirtualUsers is true, you need to setup both the userDbPath and localUsers options.";
--      }];
-+      }
-+      {
-+        assertion = (cfg.userListFile != null ) &&  (cfg.userlist != []);
-+        message = "vsftpd: You can only use userListFile or userlist not both";
-+      }
-+    ];
- 
-     users.users = {
-       "vsftpd" = {
-@@ -304,7 +308,10 @@ in
- 
-     # If you really have to access root via FTP use mkOverride or userlistDeny
-     # = false and whitelist root
--    services.vsftpd.userlist = if cfg.userlistDeny then ["root"] else [];
-+    services.vsftpd = {
-+      userlist = if cfg.userlistDeny then ["root"] else [];
-+      userlistFile = lib.mkIf (cfg.userlist != []) (pkgs.writeText "userlist" (concatMapStrings (x: "${x}\n") cfg.userlist));
-+    };
- 
-     systemd = {
-       tmpfiles.rules = optional cfg.anonymousUser
+Consider using `lib.escapeShellArgs` which would prevent users from accidentally messing up the command line. Idk if there may be a genuine use for variables or something here though.
+
+```suggestion
+    exec ${pkgs.hddtemp}/bin/hddtemp ${lib.escapeShellArgs cfg.extraArgs} \
+```
