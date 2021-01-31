@@ -1,27 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: add virtualisation.msize option
-Date: Sun, 31 Jan 2021 16:51:42 +0000
-Message-ID: <111462.rc567453067@nixpkgs.nixlore.dev>
-In-Reply-To: <111462.rc567441265@nixpkgs.nixlore.dev>
-References: <111462@nixpkgs.nixlore.dev> <111462.rc567441265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imap-tools: init at 0.37.0
+Date: Sun, 31 Jan 2021 16:53:22 +0000
+Message-ID: <111464.merged.1612112002@nixpkgs.nixlore.dev>
+In-Reply-To: <111464@nixpkgs.nixlore.dev>
+References: <111464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111462#discussion_r567453067
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111464
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -275,6 +275,16 @@ in
-> [...]
->  
-> +    virtualisation.msize =
-> +      mkOption {
-> +        default = null;
-> +        type = types.nullOr types.ints.unsigned;
-> +        description =
-> +          ''
-> +            msize used for mounting 9p file systems, in bytes.
-
-Is this better?
+Merged into master as 8953657b2aa16fef7a262643f3af6202d2117436.
