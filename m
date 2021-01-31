@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal_2: 2.4.0 -> 2.4.4, fixing CVE-2019-17546
-Date: Sun, 31 Jan 2021 14:33:48 +0000
-Message-ID: <111339.merged.1612103628@nixpkgs.nixlore.dev>
-In-Reply-To: <111339@nixpkgs.nixlore.dev>
-References: <111339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmonad: add haskellPackages type
+Date: Sun, 31 Jan 2021 14:34:36 +0000
+Message-ID: <111451.rc567434993@nixpkgs.nixlore.dev>
+In-Reply-To: <111451.patch.37f575cd7ea2@nixpkgs.nixlore.dev>
+References: <111451@nixpkgs.nixlore.dev> <111451.patch.37f575cd7ea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111339
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111451#discussion_r567434993
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3c61c6f684ca77f25f51093dd082392f74b6dc2.
+> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+> @@ -43,6 +43,7 @@ in {
+>        haskellPackages = mkOption {
+>          default = pkgs.haskellPackages;
+>          defaultText = "pkgs.haskellPackages";
+> +        type = types.package;
+
+This does not look correct, it is supposed to be scope of haskell packages, not a single package:
+
+```prompt
+nix-repl> lib.types.package.check pkgs.haskellPackages
+false
+```
