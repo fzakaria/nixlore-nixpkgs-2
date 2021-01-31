@@ -1,22 +1,26 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system/boot: add includeDefaultModules option
-Date: Sun, 31 Jan 2021 13:54:32 +0000
-Message-ID: <111452.c770386102@nixpkgs.nixlore.dev>
-In-Reply-To: <111452@nixpkgs.nixlore.dev>
-References: <111452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sql-nvim: Set a default libsqlite3.so
+Date: Sun, 31 Jan 2021 13:56:33 +0000
+Message-ID: <111414.rc567430194@nixpkgs.nixlore.dev>
+In-Reply-To: <111414.patch.9ea9b2694799@nixpkgs.nixlore.dev>
+References: <111414@nixpkgs.nixlore.dev> <111414.patch.9ea9b2694799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111452#issuecomment-770386102
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111414#discussion_r567430194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The change looks good to me.
-> By the way, this note is from NixOS prehistory (at least 12 years old):
-> ...
-> It's probably a good time to remove them.
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -287,8 +287,11 @@ self: super: {
+>    });
+>  
+>    sql-nvim = super.sql-nvim.overrideAttrs(old: {
+> -    buildInputs = [ sqlite ];
+> -  });
+> +    preFixup = ''
 
-Hah, that's an impressive age. If this list of modules survived 12+ years, it's probably here to stay. :sweat_smile: 
-
-I removed the comment now.
+```suggestion
+    postPatch = ''
+```
