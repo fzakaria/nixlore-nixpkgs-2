@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomacro: init at 2.7
-Date: Sun, 31 Jan 2021 17:08:30 +0000
-Message-ID: <111405.rc567455053@nixpkgs.nixlore.dev>
-In-Reply-To: <111405.rc567452043@nixpkgs.nixlore.dev>
-References: <111405@nixpkgs.nixlore.dev> <111405.rc567452043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Sun, 31 Jan 2021 17:09:08 +0000
+Message-ID: <111330.r579914234@nixpkgs.nixlore.dev>
+In-Reply-To: <111330@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111405#discussion_r567455053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#pullrequestreview-579914234
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gomacro/default.nix b/pkgs/development/tools/gomacro/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "gomacro";
+Approved.
 
-@fabaff suggested to use the release tag so this wouldn't apply then anymore. Also this goes before the version if only one variant exists.
+That's a huge list of CVEs with no hope of being fixed upstream. With ffmpeg being pretty much a drop in replacement,  makes sense to start the process of phasing out its usage.
+
+Reviewed-by: twhitehead <twhitehead@users.noreply.github.com>
