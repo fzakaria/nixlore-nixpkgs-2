@@ -1,27 +1,26 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: add randomizedDelaySec and persistent options
-Date: Sun, 31 Jan 2021 13:46:58 +0000
-Message-ID: <111458.rc567428837@nixpkgs.nixlore.dev>
-In-Reply-To: <111458.patch.e762478e9c3a@nixpkgs.nixlore.dev>
-References: <111458@nixpkgs.nixlore.dev> <111458.patch.e762478e9c3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dufte: 0.2.9 -> 0.2.12
+Date: Sun, 31 Jan 2021 13:47:02 +0000
+Message-ID: <111354.c770385098@nixpkgs.nixlore.dev>
+In-Reply-To: <111354@nixpkgs.nixlore.dev>
+References: <111354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111458#discussion_r567428837
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111354#issuecomment-770385098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -292,6 +300,35 @@ in {
-> [...]
->            };
->  
-> +          randomizedDelaySec = mkOption {
-> +              default = "0";
-> +              type = types.str;
-> +              example = "45min";
-> +              description = ''
-> +                  Add a randomized delay before each automatic upgrade.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-"automatic upgrade" -> "backup run"?
+Result of `nixpkgs-review pr 111354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- python37Packages.dufte
+- python37Packages.perfplot
+- python38Packages.dufte
+- python38Packages.perfplot
+- python39Packages.dufte
