@@ -1,59 +1,63 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] chromiumBeta: Backport a patch to fix the build
-Date: Sun, 31 Jan 2021 16:31:28 +0000
-Message-ID: <111480.patch.86008b023a9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.pebble: init at 4.6.0 (#111276)
+Date: Sun, 31 Jan 2021 16:31:29 +0000
+Message-ID: <111480.patch.70fffe144863@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/86008b023a9ab690766a546c863e886061783761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/70fffe1448637c7463709dc229f5cf129628df9f
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build was failing with:
-In file included from ../../third_party/blink/renderer/modules/webcodecs/audio_encoder.cc:7:
-In file included from ../../media/audio/audio_opus_encoder.h:16:
-gen/shim_headers/opus_shim/third_party/opus/src/include/opus.h:5:10: error: 'opus.h' file not found with <angled> include; use "quotes" instead
-#include <opus.h>
-         ^~~~~~~~
-         "opus.h"
-[...]
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
-[42272/44233] CXX obj/third_party/blink/renderer/modules/webcodecs/webcodecs/decoder_template.oo[K
-
-Note: This also fixes the ungoogled-chromium channel name in versionRange.
 ---
- .../networking/browsers/chromium/common.nix            | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/pebble/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pebble/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index acf1e6a7ee67..7d54db22fa8a 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -106,7 +106,7 @@ let
-   versionRange = min-version: upto-version:
-     let inherit (upstream-info) version;
-         result = versionAtLeast version min-version && versionOlder version upto-version;
--        ungoogled-version = (importJSON ./upstream-info.json).ungoogled.version;
-+        ungoogled-version = (importJSON ./upstream-info.json).ungoogled-chromium.version;
-     in if versionAtLeast ungoogled-version upto-version
-        then warn "chromium: ungoogled version ${ungoogled-version} is newer than a patchset bounded at ${upto-version}. You can safely delete it."
-             result
-@@ -152,8 +152,12 @@ let
-     patches = [
-       ./patches/no-build-timestamps.patch # Optional patch to use SOURCE_DATE_EPOCH in compute_build_timestamp.py (should be upstreamed)
-       ./patches/widevine-79.patch # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags
--      # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
--    ];
-+      # ++ optional (versionRange "68" "72") (githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000")
-+    ] ++ optional (versionRange "89" "90") (githubPatch
-+      # To fix the build of chromiumBeta:
-+      "b5b80df7dafba8cafa4c6c0ba2153dfda467dfc9" # add dependency on opus in webcodecs
-+      "1r4wmwaxz5xbffmj5wspv2xj8s32j9p6jnwimjmalqg3al2ba64x"
-+    );
+diff --git a/pkgs/development/python-modules/pebble/default.nix b/pkgs/development/python-modules/pebble/default.nix
+new file mode 100644
+index 000000000000..68aa1ba97075
+--- /dev/null
++++ b/pkgs/development/python-modules/pebble/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, isPy27, fetchPypi, pytestCheckHook }:
++
++buildPythonPackage rec {
++  pname = "pebble";
++  version = "4.6.0";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    pname = "Pebble";
++    inherit version;
++    sha256 = "0a595f7mrf89xlck9b2x83bqybc9zd9jxkl0sa5cf19vax18rg8h";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "API to manage threads and processes within an application";
++    homepage = "https://github.com/noxdafox/pebble";
++    license = licenses.lgpl3Plus;
++    maintainers = with maintainers; [ orivej ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e2bf63d4764d..0e91c6972f02 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4749,6 +4749,8 @@ in {
  
-     postPatch = ''
-       # remove unused third-party
+   pdoc3 = callPackage ../development/python-modules/pdoc3 { };
+ 
++  pebble = callPackage ../development/python-modules/pebble { };
++
+   pecan = callPackage ../development/python-modules/pecan { };
+ 
+   peewee = callPackage ../development/python-modules/peewee { };
