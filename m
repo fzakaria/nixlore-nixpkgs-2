@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/29] xfce4-cpugraph-plugin: reorder
-Date: Sun, 31 Jan 2021 05:50:33 +0000
-Message-ID: <111394.patch.85d7cbb4854f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/29] xfce4-dockbarx-plugin: reorder
+Date: Sun, 31 Jan 2021 05:50:34 +0000
+Message-ID: <111394.patch.ab06afe57ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <111394@nixpkgs.nixlore.dev>
 References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/85d7cbb4854f51ba83e72f7b9b173e9b8758daf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/ab06afe57ac751e554798ee156f3baf83d64ac6f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,128 +14,116 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/xfce/default.nix                |  2 +-
- .../panel-plugins/xfce4-cpugraph-plugin.nix   | 47 -------------------
- .../xfce4-cpugraph-plugin/default.nix         | 47 +++++++++++++++++++
- 3 files changed, 48 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin.nix
- create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
+ .../panel-plugins/xfce4-dockbarx-plugin.nix   | 41 -------------------
+ .../xfce4-dockbarx-plugin/default.nix         | 41 +++++++++++++++++++
+ 3 files changed, 42 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin.nix
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
 
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 183807d68b77..cba9718675b5 100644
+index cba9718675b5..b98fe8adc8e3 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -110,7 +110,7 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   xfce4-cpufreq-plugin = callPackage ./panel-plugins/xfce4-cpufreq-plugin { };
- 
--  xfce4-cpugraph-plugin = callPackage ./panel-plugins/xfce4-cpugraph-plugin.nix { };
-+  xfce4-cpugraph-plugin = callPackage ./panel-plugins/xfce4-cpugraph-plugin { };
+@@ -114,7 +114,7 @@ lib.makeScope pkgs.newScope (self: with self; {
  
    xfce4-datetime-plugin = callPackage ./panel-plugins/xfce4-datetime-plugin { };
  
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin.nix
+-  xfce4-dockbarx-plugin = callPackage ./panel-plugins/xfce4-dockbarx-plugin.nix { };
++  xfce4-dockbarx-plugin = callPackage ./panel-plugins/xfce4-dockbarx-plugin { };
+ 
+   xfce4-embed-plugin = callPackage ./panel-plugins/xfce4-embed-plugin.nix { };
+ 
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin.nix
 deleted file mode 100644
-index aed655eb2bd2..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin.nix
+index e64d6fbae511..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, glib, exo, libXtst, xorgproto, libxfce4util, xfce4-panel, libxfce4ui, xfconf, gtk3, hicolor-icon-theme, xfce }:
--
--let
--  category = "panel-plugins";
--in
+@@ -1,41 +0,0 @@
+-{ lib, stdenv, pkg-config, fetchFromGitHub, python2, bash, vala_0_46
+-, dockbarx, gtk2, xfce, pythonPackages, wafHook }:
 -
 -stdenv.mkDerivation rec {
--  pname  = "xfce4-cpugraph-plugin";
--  version = "1.1.0";
+-  pname = "xfce4-dockbarx-plugin";
+-  version = "${ver}-${rev}";
+-  ver = "0.5";
+-  rev = "a2dcb66";
 -
--  src = fetchurl {
--    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "193bj1p54l4zrvgdjj0pvjn161d6dn82jh9invcy09sqwlj0mkiy";
+-  src = fetchFromGitHub {
+-    owner = "TiZ-EX1";
+-    repo = "xfce4-dockbarx-plugin";
+-    rev = rev;
+-    sha256 = "1f75iwlshnif60x0qqdqw5ffng2m4f4zp0ijkrbjz83wm73nsxfx";
 -  };
 -
--  nativeBuildInputs = [
--    pkg-config
--    intltool
--  ];
+-  pythonPath = [ dockbarx ];
 -
--  buildInputs = [
--    glib
--    exo
--    libXtst
--    xorgproto
--    libxfce4util
--    libxfce4ui
--    xfce4-panel
--    xfconf
--    gtk3
--    hicolor-icon-theme
--  ];
+-  nativeBuildInputs = [ pkg-config wafHook ];
+-  buildInputs = [ python2 vala_0_46 gtk2 pythonPackages.wrapPython ]
+-    ++ (with xfce; [ libxfce4util xfce4-panel xfconf xfce4-dev-tools ])
+-    ++ pythonPath;
 -
--  passthru.updateScript = xfce.updateScript {
--    inherit pname version;
--    attrPath = "xfce.${pname}";
--    versionLister = xfce.archiveLister category pname;
--  };
+-  postPatch = ''
+-    substituteInPlace wscript           --replace /usr/share/            "\''${PREFIX}/share/"
+-    substituteInPlace src/dockbarx.vala --replace /usr/share/            $out/share/
+-    substituteInPlace src/dockbarx.vala --replace '/usr/bin/env python2' ${bash}/bin/bash
+-  '';
+-
+-  postFixup = ''
+-    wrapPythonProgramsIn "$out/share/xfce4/panel/plugins" "$out $pythonPath"
+-  '';
 -
 -  meta = with lib; {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-cpugraph-plugin";
--    description = "CPU graph show for Xfce panel";
--    license = licenses.gpl2Plus;
+-    homepage = "https://github.com/TiZ-EX1/xfce4-dockbarx-plugin";
+-    description = "A plugins to embed DockbarX into xfce4-panel";
+-    license = licenses.mit;
 -    platforms = platforms.linux;
--    maintainers = [ maintainers.AndersonTorres ];
+-    maintainers = [ maintainers.volth ];
 -  };
 -}
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
 new file mode 100644
-index 000000000000..aed655eb2bd2
+index 000000000000..e64d6fbae511
 --- /dev/null
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, fetchurl, pkg-config, intltool, glib, exo, libXtst, xorgproto, libxfce4util, xfce4-panel, libxfce4ui, xfconf, gtk3, hicolor-icon-theme, xfce }:
-+
-+let
-+  category = "panel-plugins";
-+in
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, pkg-config, fetchFromGitHub, python2, bash, vala_0_46
++, dockbarx, gtk2, xfce, pythonPackages, wafHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname  = "xfce4-cpugraph-plugin";
-+  version = "1.1.0";
++  pname = "xfce4-dockbarx-plugin";
++  version = "${ver}-${rev}";
++  ver = "0.5";
++  rev = "a2dcb66";
 +
-+  src = fetchurl {
-+    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
-+    sha256 = "193bj1p54l4zrvgdjj0pvjn161d6dn82jh9invcy09sqwlj0mkiy";
++  src = fetchFromGitHub {
++    owner = "TiZ-EX1";
++    repo = "xfce4-dockbarx-plugin";
++    rev = rev;
++    sha256 = "1f75iwlshnif60x0qqdqw5ffng2m4f4zp0ijkrbjz83wm73nsxfx";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    intltool
-+  ];
++  pythonPath = [ dockbarx ];
 +
-+  buildInputs = [
-+    glib
-+    exo
-+    libXtst
-+    xorgproto
-+    libxfce4util
-+    libxfce4ui
-+    xfce4-panel
-+    xfconf
-+    gtk3
-+    hicolor-icon-theme
-+  ];
++  nativeBuildInputs = [ pkg-config wafHook ];
++  buildInputs = [ python2 vala_0_46 gtk2 pythonPackages.wrapPython ]
++    ++ (with xfce; [ libxfce4util xfce4-panel xfconf xfce4-dev-tools ])
++    ++ pythonPath;
 +
-+  passthru.updateScript = xfce.updateScript {
-+    inherit pname version;
-+    attrPath = "xfce.${pname}";
-+    versionLister = xfce.archiveLister category pname;
-+  };
++  postPatch = ''
++    substituteInPlace wscript           --replace /usr/share/            "\''${PREFIX}/share/"
++    substituteInPlace src/dockbarx.vala --replace /usr/share/            $out/share/
++    substituteInPlace src/dockbarx.vala --replace '/usr/bin/env python2' ${bash}/bin/bash
++  '';
++
++  postFixup = ''
++    wrapPythonProgramsIn "$out/share/xfce4/panel/plugins" "$out $pythonPath"
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-cpugraph-plugin";
-+    description = "CPU graph show for Xfce panel";
-+    license = licenses.gpl2Plus;
++    homepage = "https://github.com/TiZ-EX1/xfce4-dockbarx-plugin";
++    description = "A plugins to embed DockbarX into xfce4-panel";
++    license = licenses.mit;
 +    platforms = platforms.linux;
-+    maintainers = [ maintainers.AndersonTorres ];
++    maintainers = [ maintainers.volth ];
 +  };
 +}
