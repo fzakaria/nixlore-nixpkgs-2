@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] privoxy: 3.0.29 -> 3.0.30
-Date: Sun, 31 Jan 2021 00:40:19 +0000
-Message-ID: <111370.patch.bedc38c4c688@nixpkgs.nixlore.dev>
-In-Reply-To: <111370@nixpkgs.nixlore.dev>
-References: <111370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libjpeg: update sha256
+Date: Sun, 31 Jan 2021 00:46:42 +0000
+Message-ID: <111371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111370/commits/bedc38c4c6882b27ae5cb893715af662ac66843a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111371
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/privoxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/privoxy/default.nix b/pkgs/tools/networking/privoxy/default.nix
-index 2963f2aff523..0b5a0d96ae5b 100644
---- a/pkgs/tools/networking/privoxy/default.nix
-+++ b/pkgs/tools/networking/privoxy/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
- 
-   pname = "privoxy";
--  version = "3.0.29";
-+  version = "3.0.30";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/ijbswa/Sources/${version}%20%28stable%29/${pname}-${version}-stable-src.tar.gz";
--    sha256 = "17a8fbdyb0ixc0wwq68fg7xn7l6n7jq67njpq93psmxgzng0dii5";
-+    sha256 = "sha256-pP4kHF2nAQsoS/ienp4xoyHx8+scx5ZVnT+6ublBXuE=";
-   };
- 
-   hardeningEnable = [ "pie" ];
+Per https://github.com/conan-io/conan-center-index/issues/4151 it seems the archive was silently updated without the version changing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111371
+base-commit: 5b0e5424d4b4b0c58b680b18ce9bc2d838ee1cdc
