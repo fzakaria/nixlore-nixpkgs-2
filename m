@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: init at 4.0.2
-Date: Sun, 31 Jan 2021 22:15:12 +0000
-Message-ID: <107405.c770460372@nixpkgs.nixlore.dev>
-In-Reply-To: <107405@nixpkgs.nixlore.dev>
-References: <107405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsteg: init at 0.2.2
+Date: Sun, 31 Jan 2021 22:25:17 +0000
+Message-ID: <107190.c770461977@nixpkgs.nixlore.dev>
+In-Reply-To: <107190@nixpkgs.nixlore.dev>
+References: <107190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107405#issuecomment-770460372
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107190#issuecomment-770461977
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Woohoo! Thanks for merging and working on this. I totally didn't except that to happen this quickly :-)
+If it were me, I would insert it alphabetically into the `APPLICATIONS` section.
