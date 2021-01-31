@@ -1,36 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] groonga: 10.0.9 -> 10.1.1
-Date: Sun, 31 Jan 2021 16:31:36 +0000
-Message-ID: <111480.patch.c6eb9e2bc6ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] docker-slim: 1.33.0 -> 1.34.0
+Date: Sun, 31 Jan 2021 16:31:37 +0000
+Message-ID: <111480.patch.9ce7e02e34ae@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/c6eb9e2bc6ca7685cc6ed235505e1bf9300b170c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/9ce7e02e34aea9ccaf29a62972ea7d7f0c50c4b0
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/docker-slim/docker-slim/releases/tag/1.34.0
 ---
- pkgs/servers/search/groonga/default.nix | 4 ++--
+ pkgs/applications/virtualization/docker-slim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
-index b3a14f5f2c7e..b5c553b116e2 100644
---- a/pkgs/servers/search/groonga/default.nix
-+++ b/pkgs/servers/search/groonga/default.nix
-@@ -7,11 +7,11 @@
- stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/virtualization/docker-slim/default.nix b/pkgs/applications/virtualization/docker-slim/default.nix
+index 59c594268302..889752b27034 100644
+--- a/pkgs/applications/virtualization/docker-slim/default.nix
++++ b/pkgs/applications/virtualization/docker-slim/default.nix
+@@ -6,7 +6,7 @@
  
-   pname = "groonga";
--  version = "10.0.9";
-+  version = "10.1.1";
+ buildGoPackage rec {
+   pname = "docker-slim";
+-  version = "1.33.0";
++  version = "1.34.0";
  
-   src = fetchurl {
-     url    = "https://packages.groonga.org/source/groonga/${pname}-${version}.tar.gz";
--    sha256 = "191saqanv8k6ijl96mw4jdhh9pkpdn651f1bg4kfb34p7vy8ld9k";
-+    sha256 = "sha256-9NKyY+oliGIJQaNHdHOs+1GAfdZ0sy+mbQFrRNXpjLM=";
+   goPackagePath = "github.com/docker-slim/docker-slim";
+ 
+@@ -14,7 +14,7 @@ buildGoPackage rec {
+     owner = "docker-slim";
+     repo = "docker-slim";
+     rev = version;
+-    sha256 = "0fk1r9id3fjcqdg4nls2k5ik3822njz4xx9fpbvmx0fycvjmbr4v";
++    sha256 = "1ynpd6yb1xc18y528sshd5k9nkz48h1zifj2w4sjh5n0864lna7b";
    };
  
-   buildInputs = with lib;
+   subPackages = [ "cmd/docker-slim" "cmd/docker-slim-sensor" ];
