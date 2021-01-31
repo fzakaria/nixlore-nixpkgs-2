@@ -1,27 +1,27 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: init at 2.2.3
-Date: Sun, 31 Jan 2021 10:58:41 +0000
-Message-ID: <111366.rc567407842@nixpkgs.nixlore.dev>
-In-Reply-To: <111366.rc567359712@nixpkgs.nixlore.dev>
-References: <111366@nixpkgs.nixlore.dev> <111366.rc567359712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifdef: 2.6 -> 2.12
+Date: Sun, 31 Jan 2021 10:59:20 +0000
+Message-ID: <111275.rc567407912@nixpkgs.nixlore.dev>
+In-Reply-To: <111275.rc567261566@nixpkgs.nixlore.dev>
+References: <111275@nixpkgs.nixlore.dev> <111275.rc567261566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111366#discussion_r567407842
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111275#discussion_r567407912
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/fishnet/default.nix b/pkgs/servers/fishnet/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
+> @@ -1,31 +1,23 @@
 > [...]
-> +    rmdir ./assets
-> +    ln -snf ${assets}/${assets.relAssetsPath} ./assets
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Distributed Stockfish analysis for lichess.org";
-> +    homepage = "https://github.com/niklasf/fishnet";
-> +    license = licenses.gpl3;
+>  stdenv.mkDerivation rec {
+> -  name = "unifdef-2.6";
+> +  name = "unifdef-2.12";
+>  
+>    src = fetchurl {
+> -    url    = "https://github.com/fanf2/unifdef/archive/${name}.tar.gz";
+> -    sha256 = "1p5wr5ms9w8kijy9h7qs1mz36dlavdj6ngz2bks588w7a20kcqxj";
+> +    url = "https://dotat.at/prog/unifdef/${name}.tar.xz";
 
-Will do. It is a draft after all.
+I can do that. However, was there ever written a rationale for changing name to pname+version (when version is not actually needed separately from pname)? If so, you could have linked to it instead of suggesting specific changes. Especially if it was in Nixpkgs manual. (Currently it says to split name for convenience, but it is not convenient in case of unifdef.) I could argue both for and against using name: the argument for would be about the elegance of Eelco's original design when it perfectly fits unifdef and most projects on sourceforge, the argument against would be about consistency with many cases that do not fit with the name, especially most git projects.
