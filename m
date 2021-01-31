@@ -1,38 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] gpxsee: 8.2 -> 8.3
-Date: Sun, 31 Jan 2021 16:31:54 +0000
-Message-ID: <111480.patch.5f16d0871ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] eksctl: 0.36.0 -> 0.36.2
+Date: Sun, 31 Jan 2021 16:31:55 +0000
+Message-ID: <111480.patch.a1e5a2f028c6@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/5f16d0871ac704d9532a61731d7de1120863bd2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/a1e5a2f028c662ad24c1c4ad2c10c056e1542e5b
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
+ pkgs/tools/admin/eksctl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index ed1b31559f53..c79c2886fd47 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
+diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
+index 2c5dca4a2fac..d148c337e828 100644
+--- a/pkgs/tools/admin/eksctl/default.nix
++++ b/pkgs/tools/admin/eksctl/default.nix
 @@ -2,13 +2,13 @@
  
- mkDerivation rec {
-   pname = "gpxsee";
--  version = "8.2";
-+  version = "8.3";
+ buildGoModule rec {
+   pname = "eksctl";
+-  version = "0.36.0";
++  version = "0.36.2";
  
    src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
+     owner = "weaveworks";
+     repo = pname;
      rev = version;
--    sha256 = "05wn4kmvsswwd2q2pffxbplb38capwv7iddsghix3r5zds13142z";
-+    sha256 = "sha256-D58Q9qZ7x2j//pOQa+oIgVK/9F0du2FUoZprSFEKViU=";
+-    sha256 = "sha256-wjYO/tu+QrztGPvtz3YBZJ7/e+9TDEwJ542xIBuNaQo=";
++    sha256 = "sha256-qAUJgQzC9dGeVePsLpZHt+Ogz5ty5+N8hKBtGozhRZM=";
    };
  
-   patches = (substituteAll {
+   vendorSha256 = "sha256-woEa/h6TKQD32BslmPBuILvBAObhWjT8XqnQmuweUx0=";
