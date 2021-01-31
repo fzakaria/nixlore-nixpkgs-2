@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudfoundry-cli: 7.0.1 -> 7.2.0, switch to buildGoModule, relocate
-Date: Sun, 31 Jan 2021 17:14:32 +0000
-Message-ID: <111482.rc567455765@nixpkgs.nixlore.dev>
-In-Reply-To: <111482.rc567453791@nixpkgs.nixlore.dev>
-References: <111482@nixpkgs.nixlore.dev> <111482.rc567453791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcsh: workaround source moving to old subdirectory after new release
+Date: Sun, 31 Jan 2021 17:15:04 +0000
+Message-ID: <111479.c770415723@nixpkgs.nixlore.dev>
+In-Reply-To: <111479@nixpkgs.nixlore.dev>
+References: <111479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111482#discussion_r567455765
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111479#issuecomment-770415723
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
-> @@ -24,24 +25,16 @@ buildGoPackage rec {
-> [...]
-> +    "-X code.cloudfoundry.org/cli/version.binaryBuildDate=1970-01-01"
-> +    "-X code.cloudfoundry.org/cli/version.binaryVersion=${version}"
-> +  ];
->  
-> -  installPhase = ''
-> -    install -Dm555 out/cf "$out/bin/cf"
-> +  postInstall = ''
-> +    mv "$out/bin/cli" "$out/bin/cf"
-
-Jesus you are just exhausting
+Ha. I wondered briefly about that when I did. Done now. :+1:
