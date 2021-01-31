@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Nathan Hawkins" <utsl@utsl.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] hepmc3: 3.2.2 -> 3.2.3
-Date: Sun, 31 Jan 2021 16:31:39 +0000
-Message-ID: <111480.patch.f7d7ee6d884f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] stdenv: Fix hardening default for pkgsMusl to reenable -pie
+Date: Sun, 31 Jan 2021 16:31:40 +0000
+Message-ID: <111480.patch.78fe4dc71624@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/f7d7ee6d884fcaeabcfd14f442ef66ccc79b162a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/78fe4dc7162418778d527ac3f5a1ee0d157e32be
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+defaultHardeningFlags is set to enable pie for Musl, but is not
+actually used because the default is never put into
+NIX_HARDENING_ENABLE. That still works for cases other than Musl
+only because NIX_HARDENING_ENABLE is defaulted in the binutils and
+cc-wrapper setup-hook.sh scripts.
 ---
- pkgs/development/libraries/physics/hepmc3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/physics/hepmc3/default.nix b/pkgs/development/libraries/physics/hepmc3/default.nix
-index 0b1b1f8fa578..d4b98d57e110 100644
---- a/pkgs/development/libraries/physics/hepmc3/default.nix
-+++ b/pkgs/development/libraries/physics/hepmc3/default.nix
-@@ -9,11 +9,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "hepmc3";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchurl {
-     url = "http://hepmc.web.cern.ch/hepmc/releases/HepMC3-${version}.tar.gz";
--    sha256 = "0h9dbsbbf3y7iia27ms9cy4pfk2yyrkdnxcqsbvkhkl0izvv930f";
-+    sha256 = "sha256-jKrazCyWmIPNH5lLYieV/IhftLFdrYyK5kvL2/DL1H0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 28d22a4bb476..13a7a03d6a8b 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -276,7 +276,7 @@ in rec {
+           in [ "--cross-file=${crossFile}" ] ++ mesonFlags;
+         } // lib.optionalAttrs (attrs.enableParallelBuilding or false) {
+           enableParallelChecking = attrs.enableParallelChecking or true;
+-        } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != []) {
++        } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
+           NIX_HARDENING_ENABLE = enabledHardeningOptions;
+         } // lib.optionalAttrs (stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform ? gcc.arch) {
+           requiredSystemFeatures = attrs.requiredSystemFeatures or [] ++ [ "gccarch-${stdenv.hostPlatform.gcc.arch}" ];
