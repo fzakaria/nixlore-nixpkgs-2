@@ -1,31 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hddtemp: add support for HDD/SSD temperature montoring
-Date: Sun, 31 Jan 2021 11:27:59 +0000
-Message-ID: <111383.rc567411394@nixpkgs.nixlore.dev>
-In-Reply-To: <111383.patch.848f860942be@nixpkgs.nixlore.dev>
-References: <111383@nixpkgs.nixlore.dev> <111383.patch.848f860942be@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/vsftpd: add userlist type
+Date: Sun, 31 Jan 2021 11:29:03 +0000
+Message-ID: <111441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111383#discussion_r567411394
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111441
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hddtemp/default.nix b/pkgs/tools/misc/hddtemp/default.nix
-> @@ -1,13 +1,15 @@
-> [...]
->  
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "hddtemp";
-> +  version = "0.3_beta15";
-> +
->    src = fetchurl {
->      url = "mirror://savannah/hddtemp/hddtemp-0.3-beta15.tar.bz2";
+###### Motivation for this change
+#76184
 
-Minor thing: You could also tie this to `version`.
+###### Things done
 
-```suggestion
-    url = "mirror://savannah/hddtemp/hddtemp-${builtins.replaceStrings [ "_" ] [ "-" ] version}.tar.bz2";
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111441
+base-commit: 329f38c54f59aa9fb065e8dfa40231432fb2e660
