@@ -1,42 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.nose2: run tests
-Date: Sun, 31 Jan 2021 08:09:56 +0000
-Message-ID: <111406.patch.f9deaf73c2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <111406@nixpkgs.nixlore.dev>
-References: <111406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomacro: init at 2.7
+Date: Sun, 31 Jan 2021 08:10:23 +0000
+Message-ID: <111405.rc567385904@nixpkgs.nixlore.dev>
+In-Reply-To: <111405.patch.96b59c6030a6@nixpkgs.nixlore.dev>
+References: <111405@nixpkgs.nixlore.dev> <111405.patch.96b59c6030a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111406/commits/f9deaf73c2a1bdf277da7d98f5b6be3781627e4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111405#discussion_r567385904
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nose2/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8417,6 +8417,12 @@
+>      githubId = 997855;
+>      name = "Narazaki Shuji";
+>    };
+> +  shofius = {
 
-diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
-index 74ef884a9575..004991e1ce9d 100644
---- a/pkgs/development/python-modules/nose2/default.nix
-+++ b/pkgs/development/python-modules/nose2/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, python
- , six
- , pythonOlder
- , coverage
-@@ -20,8 +21,9 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ six coverage ];
- 
--  # AttributeError: 'module' object has no attribute 'collector'
--  doCheck = false;
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest
-+  '';
- 
-   meta = with lib; {
-     description = "nose2 is the next generation of nicer testing for Python";
+Could you please do the adding to `maintainer-list.nix ` in a separate commit?
