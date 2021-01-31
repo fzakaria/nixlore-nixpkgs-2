@@ -1,56 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpa_supplicant: backport support for OWE
+Subject: [PATCH 0/1] parallel: 20200922 -> 20210122
 Date: Sun, 31 Jan 2021 21:53:06 +0000
-Message-ID: <111498.patch.28f8b5f5f3f0@nixpkgs.nixlore.dev>
-In-Reply-To: <111498@nixpkgs.nixlore.dev>
-References: <111498@nixpkgs.nixlore.dev>
+Message-ID: <111499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111498/commits/28f8b5f5f3f0a678d73f1cd7d2015ca4c8203b13
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111499
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wpa_supplicant upstream is slow to push out new releases and has
-been asked several times to do so. Support for Opportunistic Wireless
-Encryption has been on master since late 2019 and still hasn't made it
-into a release yet.
+###### Motivation for this change
 
-This backports a rather simple patchset to enable OWE key management
-and exposes it also via DBus, so it can be used from Network-Manager.
+Updating GNU parallel to the latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested that the patch is no longer necessary, as `parallel -X -j2 --tagstring '{#}' echo ::: $(seq 1 100000)` correctly splits the argument list into several jobs as needed to satisfy the maximum command line length.
+
 ---
- pkgs/os-specific/linux/wpa_supplicant/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-index 32b61b02beec..c90407ec6e6f 100644
---- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
-+++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, openssl, pkg-config, libnl
-+{ lib, stdenv, fetchurl, fetchpatch, openssl, pkg-config, libnl
- , dbus, readline ? null, pcsclite ? null
- }:
- 
-@@ -19,6 +19,12 @@ stdenv.mkDerivation rec {
-       url = "https://w1.fi/security/2019-7/0001-AP-Silently-ignore-management-frame-from-unexpected-.patch";
-       sha256 = "15xjyy7crb557wxpx898b5lnyblxghlij0xby5lmj9hpwwss34dz";
-     })
-+    (fetchpatch {
-+      # Expose OWE key management capability over DBus, remove >= 2.10
-+      name = "dbus-Export-OWE-capability-and-OWE-BSS-key_mgmt.patch";
-+      url = "https://w1.fi/cgit/hostap/patch/?id=7800725afb27397f7d6033d4969e2aeb61af4737";
-+      sha256 = "0c1la7inf4m5y9gzdjjdnhpkx32pm8vi6m5knih8p77q4mbrdgg8";
-+    })
-   ];
- 
-   # TODO: Patch epoll so that the dbus actually responds
-@@ -32,6 +38,7 @@ stdenv.mkDerivation rec {
-     CONFIG_EAP_SAKE=y
-     CONFIG_EAP_GPSK=y
-     CONFIG_EAP_GPSK_SHA256=y
-+    CONFIG_OWE=y
-     CONFIG_WPS=y
-     CONFIG_WPS_ER=y
-     CONFIG_WPS_NFS=y
+GitHub: https://github.com/NixOS/nixpkgs/pull/111499
+base-commit: ad4db3f4d8ae54482c63c31c14921cb73953548d
