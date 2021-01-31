@@ -1,28 +1,19 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bazel_4: init at 4.0.0
-Date: Sun, 31 Jan 2021 10:48:14 +0000
-Message-ID: <106984.c770362216@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2021 11:12:15 +0000
+Message-ID: <106984.c770365152@nixpkgs.nixlore.dev>
 In-Reply-To: <106984@nixpkgs.nixlore.dev>
 References: <106984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106984#issuecomment-770362216
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106984#issuecomment-770365152
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that `re2` started to appear as a dependency in the Bazel repo with this commit:
-https://github.com/bazelbuild/bazel/commit/a74096f4523edd8bf600b74e51996bc22981df0b on 10 October 2020.
+re2 had some fixes to disable thread local https://github.com/google/re2/commit/f2a896b2705ae56af32f95aa214e03b18a6a3469 and https://github.com/google/re2/commit/d8d0c66b9c076b24aa9d622096b7debfb4a541fa
+both should be included in the version used in bazel.
 
-I believe the dependencies are as follows:
-```
-Bazel 4.0.0 -> grpc 1.32.0 -> re2 aecba11114cf1fac5497aeb844b6966106de3eb6
-```
-
-It appears that Bazel 3.3.1 (release on 1 July 2020) had no directly listed dependency on `re2`. So it appears the thread_local compilation error was not present in this version.
-
-From what I can gather:
-```
-Bazel 3.3.1 -> grpc 1.20.0 (no re2 dependency)
-```
+Not clear whether clang on darwin in nix should have thread local support or not though.
+Also found this https://stackoverflow.com/questions/28094794/why-does-apple-clang-disallow-c11-thread-local-when-official-clang-supports/29929949#29929949
