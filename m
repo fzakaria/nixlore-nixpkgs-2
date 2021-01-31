@@ -1,17 +1,17 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Sat, 30 Jan 2021 02:17:59 +0000
-Message-ID: <98030.c770139592@nixpkgs.nixlore.dev>
-In-Reply-To: <98030@nixpkgs.nixlore.dev>
-References: <98030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skk-dicts-unstable: 2017-10-26 -> 2020-03-24
+Date: Sun, 31 Jan 2021 09:03:47 +0000
+Message-ID: <97556.r579871431@nixpkgs.nixlore.dev>
+In-Reply-To: <97556@nixpkgs.nixlore.dev>
+References: <97556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-770139592
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97556#pullrequestreview-579871431
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Updated to Raylib 3.5.0.
-* Removed CMake patch to fix building as it was merged upstream.
-* Remove the "hardeningDisable" as this is fixed upstream.
+Approved.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
