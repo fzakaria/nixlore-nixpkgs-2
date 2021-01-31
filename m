@@ -1,39 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] kubecfg: 0.16.0 -> 0.17.0 (#111115)
-Date: Sun, 31 Jan 2021 16:31:14 +0000
-Message-ID: <111480.patch.37434f55cd54@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] .github/workflows/pending-set.yml: failed -> pending
+Date: Sun, 31 Jan 2021 16:31:15 +0000
+Message-ID: <111480.patch.e2d44d79aaf9@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/37434f55cd5475739100cf1e6e7c25b0f1fd9a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/e2d44d79aaf9533861e328498c522d528f631320
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubecfg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/workflows/pending-set.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
-index b8bef9ecc052..561bcbf7ad3b 100644
---- a/pkgs/applications/networking/cluster/kubecfg/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecfg/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildGoPackage, fetchFromGitHub, ... }:
- 
--let version = "0.16.0"; in
-+let version = "0.17.0"; in
- 
- buildGoPackage {
-   pname = "kubecfg";
-@@ -10,7 +10,7 @@ buildGoPackage {
-     owner = "bitnami";
-     repo = "kubecfg";
-     rev = "v${version}";
--    sha256 = "1ipw7r9fyqbh1bjvk7ifmj3skh799ly90y4ph37r8mqk1wb92rz4";
-+    sha256 = "sha256-/91im204vBS3NjrMOvwTVO6tEBgdpirqJFqCnbIB+iQ=";
-   };
- 
-   goPackagePath = "github.com/bitnami/kubecfg";
+diff --git a/.github/workflows/pending-set.yml b/.github/workflows/pending-set.yml
+index f59ac9439eac..944d1deefb9f 100644
+--- a/.github/workflows/pending-set.yml
++++ b/.github/workflows/pending-set.yml
+@@ -16,5 +16,5 @@ jobs:
+           -X POST \
+           -H "Accept: application/vnd.github.v3+json" \
+           -H "Authorization: token $GITHUB_TOKEN" \
+-          -d '{"state": "failure", "target_url": " ", "description": "This failed status will be cleared when ofborg finishes eval.", "context": "Wait for ofborg"}' \
++          -d '{"state": "pending", "target_url": " ", "description": "This pending status will be cleared when ofborg starts eval.", "context": "Wait for ofborg"}' \
+           "https://api.github.com/repos/NixOS/nixpkgs/statuses/${{ github.event.pull_request.head.sha }}"
