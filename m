@@ -1,15 +1,17 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-20.09] openblas: 0.3.10 -> 0.3.12
-Date: Sun, 31 Jan 2021 16:39:44 +0000
-Message-ID: <108709.c770410268@nixpkgs.nixlore.dev>
-In-Reply-To: <108709@nixpkgs.nixlore.dev>
-References: <108709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segger-ozone: init at 3.22a
+Date: Sun, 31 Jan 2021 17:29:03 +0000
+Message-ID: <108868.c770417913@nixpkgs.nixlore.dev>
+In-Reply-To: <108868@nixpkgs.nixlore.dev>
+References: <108868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108709#issuecomment-770410268
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108868#issuecomment-770417913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you wanting 01378600776 squashed into this as well, or a separate pull request for it?
+> how can we make it pass?
+
+libudev is an alias which ofborg ignores. I think udev should be the right package.
