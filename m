@@ -1,27 +1,26 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] newsflash: 1.1.1 -> 1.2.2
-Date: Sun, 31 Jan 2021 00:02:50 +0000
-Message-ID: <111336.rc567341454@nixpkgs.nixlore.dev>
-In-Reply-To: <111336.rc567334248@nixpkgs.nixlore.dev>
-References: <111336@nixpkgs.nixlore.dev> <111336.rc567334248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rich: 9.1.0 -> 9.10.0
+Date: Sun, 31 Jan 2021 00:04:24 +0000
+Message-ID: <111362.c770300931@nixpkgs.nixlore.dev>
+In-Reply-To: <111362@nixpkgs.nixlore.dev>
+References: <111362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111336#discussion_r567341454
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111362#issuecomment-770300931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-> @@ -19,23 +19,22 @@
-> [...]
->  
->    patches = [
->      ./no-post-install.patch
->    ];
->  
->    postPatch = ''
-> -    chmod +x build-aux/cargo.sh
->      patchShebangs .
+Result of `nixpkgs-review pr 111362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks. something i did not know :+1:
+  8 packages built:
+
+- ansible-lint (python38Packages.ansible-lint)
+- python37Packages.ansible-lint
+- python37Packages.myfitnesspal
+- python37Packages.perfplot
+- python37Packages.rich
+- python38Packages.myfitnesspal
+- python38Packages.perfplot
+- python38Packages.rich
