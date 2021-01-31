@@ -1,26 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dufte: 0.2.9 -> 0.2.12
-Date: Sun, 31 Jan 2021 13:47:02 +0000
-Message-ID: <111354.c770385098@nixpkgs.nixlore.dev>
-In-Reply-To: <111354@nixpkgs.nixlore.dev>
-References: <111354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.5.6 -> 0.5.7
+Date: Sun, 31 Jan 2021 13:48:43 +0000
+Message-ID: <111386.rc567429155@nixpkgs.nixlore.dev>
+In-Reply-To: <111386.patch.4cdfe50ce09d@nixpkgs.nixlore.dev>
+References: <111386@nixpkgs.nixlore.dev> <111386.patch.4cdfe50ce09d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111354#issuecomment-770385098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111386#discussion_r567429155
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+> @@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    buildInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
 
-Result of `nixpkgs-review pr 111354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-5 packages built:
-
-- python37Packages.dufte
-- python37Packages.perfplot
-- python38Packages.dufte
-- python38Packages.perfplot
-- python39Packages.dufte
+darwin should not be used as an input. Instead IOKit should be inputed and inherited in top-level.
