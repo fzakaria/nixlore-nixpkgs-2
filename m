@@ -1,19 +1,19 @@
-From: "jbalme" <jbalme@users.noreply.github.com>
+From: "smcv" <smcv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Sun, 31 Jan 2021 18:05:54 +0000
-Message-ID: <100655.c770423569@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2021 18:08:46 +0000
+Message-ID: <100655.c770424048@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-770423569
-X-GitHub-Login: jbalme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-770424048
+X-GitHub-Login: smcv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my current attempt, you'll notice it doesn't even try to use a full blown FHS env, since using a ld.so.cache is making that redundant.
+> The problem is I'm not sure how to get it to pick up the DRI stack
 
-The problem is I'm not sure how to get it to pick up the DRI stack. Do I need to put all the DRI libs in the cache too?
+pressure-vessel assumes that if the Mesa GLX library is `${libdir}/libGLX_mesa.so.0`, then the DRI drivers will be found in `${libdir}/dri`, for an identical value of `${libdir}`. We don't have a better way to do this: there's no real introspection mechanism.
 
-[nix-steamrt.tar.gz](https://github.com/NixOS/nixpkgs/files/5900360/nix-steamrt.tar.gz)
+If this is not the case in your setup then you can override it with the same environment variable that Mesa uses - I think it's `LIBGL_DRIVERS_PATH` or something? See `steam-runtime-tools/graphics.c` for the implementation.
