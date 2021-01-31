@@ -1,19 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rage: skip check if not x86
-Date: Sun, 31 Jan 2021 21:46:21 +0000
-Message-ID: <111494.c770456320@nixpkgs.nixlore.dev>
-In-Reply-To: <111494@nixpkgs.nixlore.dev>
-References: <111494@nixpkgs.nixlore.dev>
+Subject: Package request: telega.el
+Date: Sun, 31 Jan 2021 21:49:39 +0000
+Message-ID: <111497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111494#issuecomment-770456320
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111497
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I fix the stdenv.lib warnings? And if so: how?
+**Project description**
 
-Already fixed it 
+ *telega* is full featured _unofficial_ client for Telegram platform for GNU Emacs. 
 
-@ofborg eval
+**Metadata**
+
+* homepage URL: https://zevlg.github.io/telega.el/
+* source URL: https://github.com/zevlg/telega.el
+* license: gpl3
+* platforms: linux
+
+**Extra** 
+There is a package definition for Guix https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/emacs-xyz.scm#n24396, which probably can be easily ported.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/111497
