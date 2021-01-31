@@ -1,17 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Toolbox
-Date: Fri, 22 Jan 2021 13:36:37 +0000
-Message-ID: <96115.c765400536@nixpkgs.nixlore.dev>
-In-Reply-To: <96115@nixpkgs.nixlore.dev>
-References: <96115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlsxgrep: init at 0.0.23
+Date: Sun, 31 Jan 2021 06:42:05 +0000
+Message-ID: <96352.r579859385@nixpkgs.nixlore.dev>
+In-Reply-To: <96352@nixpkgs.nixlore.dev>
+References: <96352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96115#issuecomment-765400536
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96352#pullrequestreview-579859385
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed! Please test the PR if you have time :) Thanks for your work!
-
-https://github.com/NixOS/nixpkgs/pull/110473
+Works fine on Linux and macOS. Please rebase on `master`.
