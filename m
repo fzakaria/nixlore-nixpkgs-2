@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mediawiki: add name type
-Date: Sun, 31 Jan 2021 10:28:40 +0000
-Message-ID: <111421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mediawiki: add name type
+Date: Sun, 31 Jan 2021 10:28:41 +0000
+Message-ID: <111421.patch.e67b6193aaf9@nixpkgs.nixlore.dev>
+In-Reply-To: <111421@nixpkgs.nixlore.dev>
+References: <111421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111421/commits/e67b6193aaf9d635499bcc9d8d041086229009d5
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111421
-base-commit: 3ef37eb8fb8828291fb8533443df46d8ef9a27d8
+ nixos/modules/services/web-apps/mediawiki.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index 0a5b6047bb58..1db1652022a3 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -180,6 +180,7 @@ in
+       };
+ 
+       name = mkOption {
++        type = types.str;
+         default = "MediaWiki";
+         example = "Foobar Wiki";
+         description = "Name of the wiki.";
