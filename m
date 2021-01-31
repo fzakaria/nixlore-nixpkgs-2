@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rippled: add extraConfig type
-Date: Sun, 31 Jan 2021 11:11:03 +0000
-Message-ID: <111433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rippled: add extraConfig type
+Date: Sun, 31 Jan 2021 11:11:04 +0000
+Message-ID: <111433.patch.c3edcddb5e14@nixpkgs.nixlore.dev>
+In-Reply-To: <111433@nixpkgs.nixlore.dev>
+References: <111433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111433/commits/c3edcddb5e14a4dff4874ccdba336021e8c26240
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111433
-base-commit: db73e7a177b8736388e5270c629399a3c89c9b53
+ nixos/modules/services/misc/rippled.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/rippled.nix b/nixos/modules/services/misc/rippled.nix
+index ef34e3a779f0..2fce3b9dc94c 100644
+--- a/nixos/modules/services/misc/rippled.nix
++++ b/nixos/modules/services/misc/rippled.nix
+@@ -389,6 +389,7 @@ in
+ 
+       extraConfig = mkOption {
+         default = "";
++        type = types.lines;
+         description = ''
+           Extra lines to be added verbatim to the rippled.cfg configuration file.
+         '';
