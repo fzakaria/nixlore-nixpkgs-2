@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmonad: add haskellPackages type
-Date: Sun, 31 Jan 2021 14:34:36 +0000
-Message-ID: <111451.rc567434993@nixpkgs.nixlore.dev>
-In-Reply-To: <111451.patch.37f575cd7ea2@nixpkgs.nixlore.dev>
-References: <111451@nixpkgs.nixlore.dev> <111451.patch.37f575cd7ea2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpich: 3.2.2 -> 3.4.1
+Date: Sun, 31 Jan 2021 14:35:59 +0000
+Message-ID: <111453.rc567435172@nixpkgs.nixlore.dev>
+In-Reply-To: <111453.rc567433513@nixpkgs.nixlore.dev>
+References: <111453@nixpkgs.nixlore.dev> <111453.rc567433513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111451#discussion_r567434993
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111453#discussion_r567435172
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-> @@ -43,6 +43,7 @@ in {
->        haskellPackages = mkOption {
->          default = pkgs.haskellPackages;
->          defaultText = "pkgs.haskellPackages";
-> +        type = types.package;
+> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+> @@ -1,24 +1,50 @@
+> -{ lib, stdenv, fetchurl, perl, gfortran
+> -,  openssh, hwloc
+> +{ stdenv, lib, fetchurl, perl, gfortran
+> +,  openssh, hwloc, autoconf, automake, libtool
+> +# device options are ch3 or ch4
 
-This does not look correct, it is supposed to be scope of haskell packages, not a single package:
-
-```prompt
-nix-repl> lib.types.package.check pkgs.haskellPackages
-false
-```
+Isn't the assert here a bit redundant? If you pick the wrong option configure will simply fail. With an assert I need to keep that in line with all upstream options increasing the maintenance burden.
