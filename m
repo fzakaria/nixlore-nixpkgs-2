@@ -1,15 +1,23 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovito: init at 3.4.0
-Date: Sun, 31 Jan 2021 17:27:05 +0000
-Message-ID: <111396.c770417642@nixpkgs.nixlore.dev>
-In-Reply-To: <111396@nixpkgs.nixlore.dev>
-References: <111396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxslt: use python3 on darwin
+Date: Sun, 31 Jan 2021 17:32:12 +0000
+Message-ID: <111212.rc567458005@nixpkgs.nixlore.dev>
+In-Reply-To: <111212.rc567212508@nixpkgs.nixlore.dev>
+References: <111212@nixpkgs.nixlore.dev> <111212.rc567212508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111396#issuecomment-770417642
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111212#discussion_r567458005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews all. It all looks good to me. I've squashed it into the init commit and  re-pushed.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3710,7 +3710,7 @@ in {
+>  
+>    libxslt = (toPythonModule (pkgs.libxslt.override {
+>      pythonSupport = true;
+> -    inherit python;
+> +    python3 = python;
+
+A more elegant way would be to remove this line and add disabled to the package. You need to input python and not python3 here because otherwise it would break the package for different python versions.
