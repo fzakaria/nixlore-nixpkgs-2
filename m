@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.gym: Remove stale substituteInPlace, pythonPackages.*: Disable tests, treewide: update permanent url redirects
-Date: Sat, 30 Jan 2021 23:35:56 +0000
-Message-ID: <110824.merged.1612049756@nixpkgs.nixlore.dev>
-In-Reply-To: <110824@nixpkgs.nixlore.dev>
-References: <110824@nixpkgs.nixlore.dev>
+Subject: Re: Fishnet
+Date: Sun, 31 Jan 2021 00:09:51 +0000
+Message-ID: <110678.c770301495@nixpkgs.nixlore.dev>
+In-Reply-To: <110678@nixpkgs.nixlore.dev>
+References: <110678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110678#issuecomment-770301495
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0dc21f53973c6c4a8be14a81b6ef6adce68af2b.
+Cleaned it up a little and am using v2.2.3 now: [tu-maurice/nixpkgs@unstable/fishnet-2.2.3](https://github.com/tu-maurice/nixpkgs/tree/unstable/fishnet-2.2.3)
+
+I'll make a PR. Maybe the Gurus of NixOS have some more ideas for improvements.
