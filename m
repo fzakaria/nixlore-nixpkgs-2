@@ -1,19 +1,21 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] test-driver: Run ptpython REPL at global scope
-Date: Sun, 31 Jan 2021 18:23:20 +0000
-Message-ID: <111486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] test-driver: Run ptpython REPL at global scope
+Date: Sun, 31 Jan 2021 18:23:21 +0000
+Message-ID: <111486.patch.37ebe76eeca5@nixpkgs.nixlore.dev>
+In-Reply-To: <111486@nixpkgs.nixlore.dev>
+References: <111486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111486/commits/37ebe76eeca52e6bf1fe2291daa41be984734078
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This is a workaround for
+https://github.com/prompt-toolkit/ptpython/issues/279, which was making
+it impossible to run the installer test interactively:
 
-This is a workaround for prompt-toolkit/ptpython#279, which was making it impossible to run the installer test interactively:
-```pytb
 >>> start_all()
 …
 >>> test_script()
@@ -30,23 +32,34 @@ Traceback (most recent call last):
 NameError: name 'default_flags' is not defined
 
 name 'default_flags' is not defined
-```
-There’s no reason to expose the local variables of the `run_tests` function, anyway.
 
-###### Things done
+There’s no reason to expose the local variables of the run_tests
+function, anyway.
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111486
-base-commit: 4f93b4c80dd256c02f452f03dc73a3fdd83ae7b4
+ nixos/lib/test-driver/test-driver.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 96b75a49928f..2b21944830e6 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -885,7 +885,7 @@ def join_all() -> None:
+ 
+ 
+ def test_script() -> None:
+-    exec(os.environ["testScript"])
++    exec(os.environ["testScript"], globals())
+ 
+ 
+ def run_tests() -> None:
+@@ -900,7 +900,7 @@ def run_tests() -> None:
+                 traceback.print_exc()
+                 sys.exit(1)
+     else:
+-        ptpython.repl.embed(locals(), globals())
++        ptpython.repl.embed(globals())
+ 
+     # TODO: Collect coverage data
+ 
