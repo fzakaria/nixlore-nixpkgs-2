@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages.cstruct: 5.0.0 -> 6.0.0
-Date: Sun, 31 Jan 2021 16:54:21 +0000
-Message-ID: <108492.rc567453335@nixpkgs.nixlore.dev>
-In-Reply-To: <108492.patch.8622a791ae4f@nixpkgs.nixlore.dev>
-References: <108492@nixpkgs.nixlore.dev> <108492.patch.8622a791ae4f@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2021 17:11:44 +0000
+Message-ID: <108492.rc567455457@nixpkgs.nixlore.dev>
+In-Reply-To: <108492.rc567453335@nixpkgs.nixlore.dev>
+References: <108492@nixpkgs.nixlore.dev> <108492.rc567453335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108492#discussion_r567453335
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108492#discussion_r567455457
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildPhase = "${topkg.run} build --with-js_of_ocaml true";
 > +  buildPhase = "${topkg.run} build --with-js_of_ocaml ${stdenv.lib.boolToString jsooSupport}";
 
-```suggestion
-  buildPhase = "${topkg.run} build --with-js_of_ocaml ${lib.boolToString jsooSupport}";
-```
+Thanks!
