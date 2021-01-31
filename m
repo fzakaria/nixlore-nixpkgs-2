@@ -1,33 +1,27 @@
-From: "wchresta" <34962284+wchresta@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legendary-gl: Remove wchresta from maintainers
-Date: Sun, 31 Jan 2021 19:14:42 +0000
-Message-ID: <111488.patch.b682b0fc1681@nixpkgs.nixlore.dev>
-In-Reply-To: <111488@nixpkgs.nixlore.dev>
-References: <111488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libschrift: 0.9.1 -> 0.10.0
+Date: Sun, 31 Jan 2021 19:14:54 +0000
+Message-ID: <111152.rc567470381@nixpkgs.nixlore.dev>
+In-Reply-To: <111152.patch.9102e70bb8a8@nixpkgs.nixlore.dev>
+References: <111152@nixpkgs.nixlore.dev> <111152.patch.9102e70bb8a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111488/commits/b682b0fc16816a686836c609336acb2eddcd15e3
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111152#discussion_r567470381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created this derivation due to because it was requested in #88963. I
-do not use legendary-gl myself. Now that we have another maintainer,
-there is no good reason for me to stay maintainer of this.
----
- pkgs/games/legendary-gl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libschrift/default.nix b/pkgs/development/libraries/libschrift/default.nix
+> @@ -2,18 +2,22 @@
+> [...]
+>    };
+> 
+>    postPatch = ''
+>      substituteInPlace config.mk \
+>        --replace "PREFIX = /usr/local" "PREFIX = $out"
+> +  '' + lib.optionalString stdenv.isDarwin ''
+> +    # on darwin unsigned long int != uint_fast32_t
+> +    sed -i 's/typedef unsigned long\s\+SFT_Glyph;/#include <stdint.h>\
 
-diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
-index 10fab4915aa1..eb2f3f38cea4 100644
---- a/pkgs/games/legendary-gl/default.nix
-+++ b/pkgs/games/legendary-gl/default.nix
-@@ -29,6 +29,6 @@ buildPythonApplication rec {
-     description = "A free and open-source Epic Games Launcher alternative";
-     homepage = "https://github.com/derrod/legendary";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ wchresta equirosa ];
-+    maintainers = with maintainers; [ equirosa ];
-   };
- }
+Should we use a patch for this? This could easily bit rot.
