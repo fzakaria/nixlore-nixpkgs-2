@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] xfce4-windowck-plugin: reorder
-Date: Sun, 31 Jan 2021 05:50:45 +0000
-Message-ID: <111394.patch.7f49ba11d8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] xfce4-weather-plugin: reorder
+Date: Sun, 31 Jan 2021 05:50:46 +0000
+Message-ID: <111394.patch.a75a5c403fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <111394@nixpkgs.nixlore.dev>
 References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/7f49ba11d8dcdd52896f28bea65367b9dfe0f79b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/a75a5c403fc1a1a349bdd45afce4583ceca7fa51
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/xfce/default.nix                |  2 +-
- .../panel-plugins/xfce4-windowck-plugin.nix   | 54 -------------------
- .../xfce4-windowck-plugin/default.nix         | 54 +++++++++++++++++++
- 3 files changed, 55 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin.nix
- create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
+ .../panel-plugins/xfce4-weather-plugin.nix    | 48 -------------------
+ .../xfce4-weather-plugin/default.nix          | 48 +++++++++++++++++++
+ 3 files changed, 49 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin.nix
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
 
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 3e28163a55d4..ffa4f6310412 100644
+index ffa4f6310412..fcb965303eb1 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -152,7 +152,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -148,7 +148,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   xfce4-xkb-plugin = callPackage ./panel-plugins/xfce4-xkb-plugin { };
+ 
+-  xfce4-weather-plugin = callPackage ./panel-plugins/xfce4-weather-plugin.nix { };
++  xfce4-weather-plugin = callPackage ./panel-plugins/xfce4-weather-plugin { };
  
    xfce4-whiskermenu-plugin = callPackage ./panel-plugins/xfce4-whiskermenu-plugin { };
  
--  xfce4-windowck-plugin = callPackage ./panel-plugins/xfce4-windowck-plugin.nix { };
-+  xfce4-windowck-plugin = callPackage ./panel-plugins/xfce4-windowck-plugin { };
- 
-   xfce4-pulseaudio-plugin = callPackage ./panel-plugins/xfce4-pulseaudio-plugin { };
- 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin.nix
 deleted file mode 100644
-index ec6ef0e7b62c..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin.nix
+index 18639946ce8b..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, python3, imagemagick, libwnck, gtk2
--, exo, libxfce4ui, libxfce4util, xfce4-panel, xfconf, xfce4-dev-tools, xfce }:
+@@ -1,48 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxml2, libsoup, upower,
+-  libxfce4ui, libxfce4util, xfce4-panel, hicolor-icon-theme, xfce }:
+-
+-let
+-  category = "panel-plugins";
+-in
 -
 -stdenv.mkDerivation rec {
--  pname  = "xfce4-windowck-plugin";
--  version = "0.4.6";
+-  pname  = "xfce4-weather-plugin";
+-  version = "0.10.1";
 -
--  src = fetchFromGitHub {
--    owner = "cedl38";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "1gwrbjfv4cnlsqh05h42w41z3xs15yjj6j8y9gxvvvvlgzzp4p3g";
+-  src = fetchurl {
+-    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "12bs2rfmmy021087i10vxibdbbvd5vld0vk3h5hymhpz7rgszcmg";
 -  };
 -
 -  nativeBuildInputs = [
@@ -59,58 +61,52 @@ index ec6ef0e7b62c..000000000000
 -  ];
 -
 -  buildInputs = [
--    python3
--    imagemagick
--    libwnck
--    gtk2
--    exo
+-    gtk3
+-    libxml2
+-    libsoup
+-    upower
 -    libxfce4ui
 -    libxfce4util
 -    xfce4-panel
--    xfconf
--    xfce4-dev-tools
+-    hicolor-icon-theme
 -  ];
--
--  preConfigure = ''
--    ./autogen.sh
--    patchShebangs .
--  '';
 -
 -  enableParallelBuilding = true;
 -
 -  passthru.updateScript = xfce.updateScript {
 -    inherit pname version;
 -    attrPath = "xfce.${pname}";
--    versionLister = xfce.gitLister src.meta.homepage;
--    rev-prefix = "v";
+-    versionLister = xfce.archiveLister category pname;
 -  };
 -
 -  meta = with lib; {
--    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-windowck-plugin";
--    description = "Xfce plugins which allows to put the maximized window title and buttons on the panel";
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-weather-plugin";
+-    description = "Weather plugin for the Xfce desktop environment";
 -    license = licenses.gpl2Plus;
 -    platforms = platforms.unix;
--    maintainers = [ maintainers.volth ];
+-    maintainers = [ maintainers.romildo ];
 -  };
 -}
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
 new file mode 100644
-index 000000000000..ec6ef0e7b62c
+index 000000000000..18639946ce8b
 --- /dev/null
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, python3, imagemagick, libwnck, gtk2
-+, exo, libxfce4ui, libxfce4util, xfce4-panel, xfconf, xfce4-dev-tools, xfce }:
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
+@@ -0,0 +1,48 @@
++{ lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxml2, libsoup, upower,
++  libxfce4ui, libxfce4util, xfce4-panel, hicolor-icon-theme, xfce }:
++
++let
++  category = "panel-plugins";
++in
 +
 +stdenv.mkDerivation rec {
-+  pname  = "xfce4-windowck-plugin";
-+  version = "0.4.6";
++  pname  = "xfce4-weather-plugin";
++  version = "0.10.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "cedl38";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1gwrbjfv4cnlsqh05h42w41z3xs15yjj6j8y9gxvvvvlgzzp4p3g";
++  src = fetchurl {
++    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
++    sha256 = "12bs2rfmmy021087i10vxibdbbvd5vld0vk3h5hymhpz7rgszcmg";
 +  };
 +
 +  nativeBuildInputs = [
@@ -119,37 +115,29 @@ index 000000000000..ec6ef0e7b62c
 +  ];
 +
 +  buildInputs = [
-+    python3
-+    imagemagick
-+    libwnck
-+    gtk2
-+    exo
++    gtk3
++    libxml2
++    libsoup
++    upower
 +    libxfce4ui
 +    libxfce4util
 +    xfce4-panel
-+    xfconf
-+    xfce4-dev-tools
++    hicolor-icon-theme
 +  ];
-+
-+  preConfigure = ''
-+    ./autogen.sh
-+    patchShebangs .
-+  '';
 +
 +  enableParallelBuilding = true;
 +
 +  passthru.updateScript = xfce.updateScript {
 +    inherit pname version;
 +    attrPath = "xfce.${pname}";
-+    versionLister = xfce.gitLister src.meta.homepage;
-+    rev-prefix = "v";
++    versionLister = xfce.archiveLister category pname;
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-windowck-plugin";
-+    description = "Xfce plugins which allows to put the maximized window title and buttons on the panel";
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-weather-plugin";
++    description = "Weather plugin for the Xfce desktop environment";
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.unix;
-+    maintainers = [ maintainers.volth ];
++    maintainers = [ maintainers.romildo ];
 +  };
 +}
