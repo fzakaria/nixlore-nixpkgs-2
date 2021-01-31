@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: add randomizedDelaySec and persistent options
-Date: Sun, 31 Jan 2021 14:38:27 +0000
-Message-ID: <111458.rc567435506@nixpkgs.nixlore.dev>
-In-Reply-To: <111458.patch.e762478e9c3a@nixpkgs.nixlore.dev>
-References: <111458@nixpkgs.nixlore.dev> <111458.patch.e762478e9c3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpich: 3.2.2 -> 3.4.1
+Date: Sun, 31 Jan 2021 14:40:29 +0000
+Message-ID: <111453.rc567435758@nixpkgs.nixlore.dev>
+In-Reply-To: <111453.rc567433585@nixpkgs.nixlore.dev>
+References: <111453@nixpkgs.nixlore.dev> <111453.rc567433585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111458#discussion_r567435506
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111453#discussion_r567435758
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -292,6 +300,35 @@ in {
+> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+> @@ -1,24 +1,50 @@
 > [...]
-> +                  activated, the service unit is triggered immediately if it
-> +                  would have been triggered at least once during the time when
-> +                  the timer was inactive. Such triggering is nonetheless
-> +                  subject to the delay imposed by RandomizedDelaySec=. This is
-> +                  useful to catch up on missed runs of the service when the
-> +                  system was powered down.
-> +                  '';
-> +          };
+> +,  openssh, hwloc, autoconf, automake, libtool
+> +# device options are ch3 or ch4
+> +, device ? "ch4"
+> +# backend option are libfabric or ucx
+> +, ch4backend ? "libfabric"
+> +, ucx, libfabric
+> +# Process manager to build
+> +, withPm ? "hydra:gforker"
 
-Please follow the formatting of the rest of file (indentation with 2 spaces, close `''` indented at the same level as where it was opened).
+It has more options but this setting is a good default.
