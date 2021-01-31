@@ -1,38 +1,38 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] chiaki: 2.0.1 -> 2.1.0
-Date: Sun, 31 Jan 2021 16:32:11 +0000
-Message-ID: <111480.patch.f200eb13d2f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] fastJson: 0.99.8 -> 0.99.9
+Date: Sun, 31 Jan 2021 16:32:12 +0000
+Message-ID: <111480.patch.f5c6231b28d5@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/f200eb13d2f86eecfb57aaefa0bbeac2f77d64a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/f5c6231b28d59706c76c3734b4091fd6a68631b0
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/chiaki/default.nix | 4 ++--
+ pkgs/development/libraries/fastjson/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
-index 6868c8a9e036..ef454e500064 100644
---- a/pkgs/games/chiaki/default.nix
-+++ b/pkgs/games/chiaki/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/libraries/fastjson/default.nix b/pkgs/development/libraries/fastjson/default.nix
+index c56e05e07532..9c7f4893cbe4 100644
+--- a/pkgs/development/libraries/fastjson/default.nix
++++ b/pkgs/development/libraries/fastjson/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, libtool, autoconf, automake }:
  
- mkDerivation rec {
-   pname = "chiaki";
--  version = "2.0.1";
-+  version = "2.1.0";
- 
-   src = fetchgit {
-     url = "https://git.sr.ht/~thestr4ng3r/chiaki";
+ stdenv.mkDerivation rec {
+-  version = "0.99.8";
++  version = "0.99.9";
+   pname = "fastjson";
+   src = fetchFromGitHub {
+     repo = "libfastjson";
+     owner = "rsyslog";
      rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "0l532i9j6wmzbxqx7fg69kgfd1zy1r1wlw6f756vpxpgswivi892";
-+    sha256 = "1hgh2j71rch53cnpm3f195gpfgrb4hd0yqa810k3ikar8zl4h7sd";
+-    sha256 = "0qhs0g9slj3p0v2z4s3cnsx44msrlb4k78ljg7714qiziqbrbwyl";
++    sha256 = "sha256-2LyBdJR0dV1CElcGfrlmNwX52lVtx9X/Z4h/1XFjOIs=";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [ autoconf automake libtool ];
