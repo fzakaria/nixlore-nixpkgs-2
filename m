@@ -1,98 +1,37 @@
-From: "tu-maurice" <valentin.gehrke@zom.bi>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] snowmachine: move to applications/misc/
-Date: Sun, 31 Jan 2021 16:31:49 +0000
-Message-ID: <111480.patch.cf21988b57fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] jbang: 0.62.0 -> 0.63.0
+Date: Sun, 31 Jan 2021 16:31:50 +0000
+Message-ID: <111480.patch.73b9bb0e74e6@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/cf21988b57fc13ec177abfe2509976929d8ac27d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/73b9bb0e74e6ebab80ceef44b4fed6280ec89f6a
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The snowmachine sits in pkgs/applications/ among folders that represent
-categories. This commit moves it to a more appropriate place in
-pkgs/applications/misc/
 ---
- .../applications/misc/snowmachine/default.nix | 24 +++++++++++++++++++
- pkgs/applications/snowmachine/default.nix     | 24 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 25 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/applications/misc/snowmachine/default.nix
- delete mode 100644 pkgs/applications/snowmachine/default.nix
+ pkgs/development/tools/jbang/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/snowmachine/default.nix b/pkgs/applications/misc/snowmachine/default.nix
-new file mode 100644
-index 000000000000..2e05fe0c6439
---- /dev/null
-+++ b/pkgs/applications/misc/snowmachine/default.nix
-@@ -0,0 +1,24 @@
-+{ buildPythonPackage, lib, click, colorama, fetchPypi, setuptools-git }:
-+
-+buildPythonPackage rec {
-+  pname = "snowmachine";
-+  version = "1.0.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1v385hhxy2a8vx5p0fhn0di8l4qfpb0a86j6nwsg0aw6ngb09qf1";
-+  };
-+
-+  buildInputs = [ setuptools-git ];
-+  propagatedBuildInputs = [ click colorama ];
-+
-+  doCheck = false;
-+  pythonImportsCheck = [ "snowmachine" ];
-+
-+  meta = with lib; {
-+    description = "A python script that will make your terminal snow";
-+    homepage = "http://github.com/sontek/snowmachine";
-+    license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ djanatyn ];
-+  };
-+}
-diff --git a/pkgs/applications/snowmachine/default.nix b/pkgs/applications/snowmachine/default.nix
-deleted file mode 100644
-index 2e05fe0c6439..000000000000
---- a/pkgs/applications/snowmachine/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ buildPythonPackage, lib, click, colorama, fetchPypi, setuptools-git }:
--
--buildPythonPackage rec {
--  pname = "snowmachine";
--  version = "1.0.1";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1v385hhxy2a8vx5p0fhn0di8l4qfpb0a86j6nwsg0aw6ngb09qf1";
--  };
--
--  buildInputs = [ setuptools-git ];
--  propagatedBuildInputs = [ click colorama ];
--
--  doCheck = false;
--  pythonImportsCheck = [ "snowmachine" ];
--
--  meta = with lib; {
--    description = "A python script that will make your terminal snow";
--    homepage = "http://github.com/sontek/snowmachine";
--    license = with licenses; [ bsd3 ];
--    maintainers = with maintainers; [ djanatyn ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7c74d2f01ca..99778e67c85f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29554,7 +29554,7 @@ in
+diff --git a/pkgs/development/tools/jbang/default.nix b/pkgs/development/tools/jbang/default.nix
+index b161b1d137c3..6bbf086749c8 100644
+--- a/pkgs/development/tools/jbang/default.nix
++++ b/pkgs/development/tools/jbang/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, lib, fetchzip, jdk, makeWrapper, coreutils, curl }:
  
-   snowsql = callPackage ../applications/misc/snowsql {};
+ stdenv.mkDerivation rec {
+-  version = "0.62.0";
++  version = "0.63.0";
+   pname = "jbang";
  
--  snowmachine = python3Packages.callPackage ../applications/snowmachine {};
-+  snowmachine = python3Packages.callPackage ../applications/misc/snowmachine {};
+   src = fetchzip {
+     url = "https://github.com/jbangdev/jbang/releases/download/v${version}/${pname}-${version}.tar";
+-    sha256 = "sha256-Ffh08477Wc4yEUo2YBM2yxC288Kq05ZkKXf/XSW2iXc=";
++    sha256 = "sha256-g3ARa69FvCfs8a3vbQuse8JvRlPXT6ysfmvZAUYnnA4=";
+   };
  
-   sidequest = callPackage ../applications/misc/sidequest {};
- 
+   nativeBuildInputs = [ makeWrapper ];
