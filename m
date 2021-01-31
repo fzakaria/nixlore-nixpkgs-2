@@ -1,32 +1,17 @@
-From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prayer: Add port type
-Date: Sun, 31 Jan 2021 11:02:24 +0000
-Message-ID: <111428.patch.f0932a6c412e@nixpkgs.nixlore.dev>
-In-Reply-To: <111428@nixpkgs.nixlore.dev>
-References: <111428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.10.8 -> 0.10.11
+Date: Sun, 31 Jan 2021 11:04:39 +0000
+Message-ID: <111352.r579882607@nixpkgs.nixlore.dev>
+In-Reply-To: <111352@nixpkgs.nixlore.dev>
+References: <111352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111428/commits/f0932a6c412e92557113dfc0f4d1471a4f837bb9
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111352#pullrequestreview-579882607
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/prayer.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/prayer.nix b/nixos/modules/services/networking/prayer.nix
-index f04dac01d9b8..ae9258b27122 100644
---- a/nixos/modules/services/networking/prayer.nix
-+++ b/nixos/modules/services/networking/prayer.nix
-@@ -44,7 +44,8 @@ in
-       enable = mkEnableOption "the prayer webmail http server";
- 
-       port = mkOption {
--        default = "2080";
-+        default = 2080;
-+        type = types.port;
-         description = ''
-           Port the prayer http server is listening to.
-         '';
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
