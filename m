@@ -1,33 +1,33 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "sdier" <sdier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/buildbot: fix type for pythonPackages
-Date: Sun, 31 Jan 2021 23:05:16 +0000
-Message-ID: <111505.patch.945a461ac217@nixpkgs.nixlore.dev>
-In-Reply-To: <111505@nixpkgs.nixlore.dev>
-References: <111505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] nixos/igmpproxy: Add igmpproxy module to nixos.
+Date: Sun, 31 Jan 2021 23:06:51 +0000
+Message-ID: <111506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111505/commits/945a461ac217bff5e679aa14620358034796f7b4
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111506
+X-GitHub-Login: sdier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pythonPackages option is a function that returns a list of packages, but the
-type was specified as just a list of packages.
----
- .../modules/services/continuous-integration/buildbot/master.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-index af3f5f0ea1e1..a49f5f8100dc 100644
---- a/nixos/modules/services/continuous-integration/buildbot/master.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/master.nix
-@@ -223,7 +223,7 @@ in {
-       };
- 
-       pythonPackages = mkOption {
--        type = types.listOf types.package;
-+        type = types.functionTo (types.listOf types.package);
-         default = pythonPackages: with pythonPackages; [ ];
-         defaultText = "pythonPackages: with pythonPackages; [ ]";
-         description = "Packages to add the to the PYTHONPATH of the buildbot process.";
+Add a module for igmpproxy to nixos.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111506
+base-commit: 76f08922ac5b37868704881358bbf7aacbf8f3a8
