@@ -1,37 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] liblockfile: 1.16 -> 1.17
-Date: Sun, 31 Jan 2021 16:32:34 +0000
-Message-ID: <111480.patch.9586fabbbcbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] hatari: 2.3.0 -> 2.3.1
+Date: Sun, 31 Jan 2021 16:32:35 +0000
+Message-ID: <111480.patch.ebc28af8fd8c@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/9586fabbbcbc195cabafe2c311b2ba941d514a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/ebc28af8fd8cff594522356fc196079ecf413b6f
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/liblockfile/default.nix | 4 ++--
+ pkgs/misc/emulators/hatari/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/liblockfile/default.nix b/pkgs/development/libraries/liblockfile/default.nix
-index a2587702bb3f..003991c80dde 100644
---- a/pkgs/development/libraries/liblockfile/default.nix
-+++ b/pkgs/development/libraries/liblockfile/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/misc/emulators/hatari/default.nix b/pkgs/misc/emulators/hatari/default.nix
+index be80b9bc351a..de98278b8325 100644
+--- a/pkgs/misc/emulators/hatari/default.nix
++++ b/pkgs/misc/emulators/hatari/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   _name   = "liblockfile";
--  version = "1.16";
-+  version = "1.17";
-   name    = "${_name}-${version}";
+   pname = "hatari";
+-  version = "2.3.0";
++  version = "2.3.1";
  
    src = fetchurl {
-     url = "mirror://debian/pool/main/libl/${_name}/${_name}_${version}.orig.tar.gz";
--    sha256 = "0s8wj3y6mf1g47nvinkkm5avmqz0z6yxmdrnxpjwgz6krql3hvng";
-+    sha256 = "sha256-bpN/NlCvq0qsGY80i4mxykLtzrF/trsJGPZCFDzP0V4=";
+     url = "https://download.tuxfamily.org/hatari/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "19dqadi32hgi78hyxxcm8v2vh28vyn9w5nd1xiq683wk0ccicj5z";
++    sha256 = "sha256-RKL2LKmV442eCHSAaVbwucPMhOqJ4BaaY4SbY807ZL0=";
    };
  
-   preConfigure = ''
+   # For pthread_cancel
