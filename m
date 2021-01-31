@@ -1,31 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/artifactory: init at 1.9.0
-Date: Sun, 31 Jan 2021 03:38:39 +0000
-Message-ID: <111364.rc567359380@nixpkgs.nixlore.dev>
-In-Reply-To: <111364.patch.458fafa8fc9c@nixpkgs.nixlore.dev>
-References: <111364@nixpkgs.nixlore.dev> <111364.patch.458fafa8fc9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: init at 2.2.3
+Date: Sun, 31 Jan 2021 03:39:54 +0000
+Message-ID: <111366.rc567359497@nixpkgs.nixlore.dev>
+In-Reply-To: <111366.patch.b7d912894c1d@nixpkgs.nixlore.dev>
+References: <111366@nixpkgs.nixlore.dev> <111366.patch.b7d912894c1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111364#discussion_r567359380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111366#discussion_r567359497
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix b/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/servers/fishnet/assets.nix b/pkgs/servers/fishnet/assets.nix
+> @@ -0,0 +1,54 @@
 > [...]
 > +
-> +  vendorSha256 = "18piysgiw62qhbv4zlr4lyl872h7xmpz2cxskchvfh73rpcz9izj";
+> +  relAssetsPath = "share/${pname}";
 > +
-> +  subPackages = [ "." ];
+> +  nativeBuildInputs = [ xz autoPatchelfHook ];
 > +
-> +  buildFlagsArray = ''
-> +     -ldflags=
-> +      -X github.com/prometheus/common/version.Version=${version}
+> +  buildPhase = ''
+> +    # Delete packed .exe files and all non .xz files (documentation and readme)
+> +    rm -f *.exe.xz
 
 ```suggestion
-     -ldflags=
-      -s -w
-      -X github.com/prometheus/common/version.Version=${version}
+    rm *.exe.xz
 ```
