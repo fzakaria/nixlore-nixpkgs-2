@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.mautrix: 0.8.9 -> 0.8.11
-Date: Sun, 31 Jan 2021 08:46:44 +0000
-Message-ID: <111409.patch.4e7cdceeb87f@nixpkgs.nixlore.dev>
-In-Reply-To: <111409@nixpkgs.nixlore.dev>
-References: <111409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetty: 9.4.35.v20201120 -> 9.4.36.v20210114
+Date: Sun, 31 Jan 2021 08:49:47 +0000
+Message-ID: <111410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111409/commits/4e7cdceeb87f1cbb53d9baba002a5d31473a8aa5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111410
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/102797
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 2d890115a51d..8c77cffc4d00 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.8.9";
-+  version = "0.8.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "13669a0150370c96cabcff859fb4d17f4a539dc7c707ff0c99c00612e24f5447";
-+    sha256 = "d1958b9bd8c2631ccd6ebd4a54e35e5190dae2c0daeb786aec02f263b2c2e0b1";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111410
+base-commit: 09feb4b90a55b2a401a88df4d6ea0a15ff116335
