@@ -1,21 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Sun, 31 Jan 2021 04:08:21 +0000
-Message-ID: <108739.c770322141@nixpkgs.nixlore.dev>
-In-Reply-To: <108739@nixpkgs.nixlore.dev>
-References: <108739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] openblas: 0.3.10 -> 0.3.12
+Date: Sun, 31 Jan 2021 04:10:46 +0000
+Message-ID: <108709.c770322326@nixpkgs.nixlore.dev>
+In-Reply-To: <108709@nixpkgs.nixlore.dev>
+References: <108709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-770322141
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108709#issuecomment-770322326
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+@r-burns suggested just bumping the version and hash to make the changes as minimal  as possible, which seems reasonable to me (not that my opinion matters).
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+What is you thoughts on this @jonringer? Is this good as is now, or are you thinking it would be best to just bump the version and change the hash?
