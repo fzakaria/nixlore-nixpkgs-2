@@ -1,27 +1,27 @@
-From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hg-git: 0.8.12 -> 0.9.0
-Date: Sun, 31 Jan 2021 18:21:42 +0000
-Message-ID: <110832.rc567464105@nixpkgs.nixlore.dev>
-In-Reply-To: <110832.rc566485380@nixpkgs.nixlore.dev>
-References: <110832@nixpkgs.nixlore.dev> <110832.rc566485380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] legendary-gl: 0.20.1 -> 0.20.6
+Date: Sun, 31 Jan 2021 18:34:23 +0000
+Message-ID: <110823.rc567465588@nixpkgs.nixlore.dev>
+In-Reply-To: <110823.rc567309458@nixpkgs.nixlore.dev>
+References: <110823@nixpkgs.nixlore.dev> <110823.rc567309458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110832#discussion_r567464105
-X-GitHub-Login: HolgerPeters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110823#discussion_r567465588
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hg-git/default.nix b/pkgs/development/python-modules/hg-git/default.nix
-> @@ -3,34 +3,28 @@
+> diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
+> @@ -7,23 +7,27 @@
 > [...]
-> -  # Needs patch to work with Mercurial 4.8
-> -  # https://bitbucket.org/durin42/hg-git/issues/264/unexpected-keyword-argument-createopts-hg
-> -  patches =
-> -    fetchpatch {
-> -      url = "https://bitbucket.org/rsalmaso/hg-git/commits/a778506fd4be0bf1afa75755f6ee9260fa234a0f/raw";
-> -      sha256 = "12r4qzbc5xcqwv0kvf8g4wjji7n45421zkbf6i75vyi4nl6n4j15";
-> -    };
+> +    sha256 = "1v6jbnasz2ilcafs6qyl6na4a8cxy2lgwr0hqsja6d846rfqa8ad";
+>    };
+>  
+>    propagatedBuildInputs = [ requests ];
+>  
+>    disabled = pythonOlder "3.8";
+>  
 > +  doCheck = false;
 
-If it isn't I would maybe prefer to defer it to another PR and get that change "in" for now.
+This should be set so that tests are no unexpectedly executed on an update. I actively check logs for zero tests run and advice people to turn them off.
