@@ -1,27 +1,27 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] xfce4-fsguard-plugin: 1.1.1 -> 1.1.2
-Date: Sun, 31 Jan 2021 05:50:52 +0000
-Message-ID: <111394.patch.e1adcd80d584@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] xfce4-genmon-plugin: 4.0.2 -> 4.1.1
+Date: Sun, 31 Jan 2021 05:50:53 +0000
+Message-ID: <111394.patch.aaa6db17307e@nixpkgs.nixlore.dev>
 In-Reply-To: <111394@nixpkgs.nixlore.dev>
 References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/e1adcd80d58474125dff2de00f3b12447467bfc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/aaa6db17307e690891397e9ede8a70136b0f6b58
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce4-fsguard-plugin/default.nix          | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ .../xfce4-genmon-plugin/default.nix           | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-index 95f93148a912..36cca7b73954 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-@@ -1,16 +1,25 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, libxfce4util, xfce4-panel, libxfce4ui, xfconf, gtk3, xfce }:
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+index 59796ad55b14..8289be333100 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+@@ -1,16 +1,24 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool, libxfce4util, xfce4-panel, libxfce4ui, gtk3, xfce }:
 +{ lib
 +, stdenv
 +, fetchurl
@@ -30,7 +30,6 @@ index 95f93148a912..36cca7b73954 100644
 +, libxfce4util
 +, xfce4-panel
 +, libxfce4ui
-+, xfconf
 +, gtk3
 +, xfce
 +}:
@@ -41,20 +40,20 @@ index 95f93148a912..36cca7b73954 100644
 -
 -stdenv.mkDerivation rec {
 +in stdenv.mkDerivation rec {
-   pname  = "xfce4-fsguard-plugin";
--  version = "1.1.1";
-+  version = "1.1.2";
+   pname  = "xfce4-genmon-plugin";
+-  version = "4.0.2";
++  version = "4.1.1";
  
    src = fetchurl {
      url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "05nmfkrmifm76bsywqmbjd1qdvzagv5cbvnwbkb57156j055vl6n";
-+    sha256 = "Z9jmohmnEXxZaTrbxZw5puujHj8YpUmRie9O8otVQQU=";
+-    sha256 = "1ai3pwgv61nv7i2dyrvncnc63r8kdjbkp40vp51vzak1dx924v15";
++    sha256 = "shGf0P8Z+ik7l+yXsN6OJBeZ4IuGIYUVFnxWi9m1ATU=";
    };
  
    nativeBuildInputs = [
-@@ -37,6 +46,6 @@ stdenv.mkDerivation rec {
-     description = "Filesystem usage monitor plugin for the Xfce panel";
-     license = licenses.bsd2;
+@@ -36,6 +44,6 @@ stdenv.mkDerivation rec {
+     description = "Generic monitor plugin for the Xfce panel";
+     license = licenses.gpl2Plus;
      platforms = platforms.linux;
 -    maintainers = [ maintainers.AndersonTorres ];
 +    maintainers = [ ];
