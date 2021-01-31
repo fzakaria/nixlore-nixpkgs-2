@@ -1,17 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: 1.10.6 -> 1.10.7
-Date: Sun, 31 Jan 2021 08:53:47 +0000
-Message-ID: <111313.c770348862@nixpkgs.nixlore.dev>
-In-Reply-To: <111313@nixpkgs.nixlore.dev>
-References: <111313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: set NIX_COREFOUNDATION_RPATH via hook
+Date: Sun, 31 Jan 2021 09:07:37 +0000
+Message-ID: <111385.rc567393428@nixpkgs.nixlore.dev>
+In-Reply-To: <111385.patch.cb5cb29a7cd6@nixpkgs.nixlore.dev>
+References: <111385@nixpkgs.nixlore.dev> <111385.patch.cb5cb29a7cd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111313#issuecomment-770348862
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111385#discussion_r567393428
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does not fix. https://repology.org/project/hdf5/cves?version=1.12.0
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -503,7 +506,6 @@ in rec {
+>      targetPlatform = localSystem;
+>  
+>      preHook = commonPreHook + ''
+> -      export NIX_COREFOUNDATION_RPATH=${pkgs.darwin.CF}/Library/Frameworks
 
-Maybe the maintainers can update to a version > 1.12.0 after this is merged.
+The main reason this is set directly in the stdenv is to ensure that any usage of frameworks takes priority. The goal here is to link against the pure version as much as possible, but system frameworks also link against the CoreFoundation framework in which case also linking against the pure build causes problems.
