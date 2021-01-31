@@ -1,63 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django-cors-headers: enable tests
-Date: Sun, 31 Jan 2021 05:52:32 +0000
-Message-ID: <111395.patch.601c31d4f257@nixpkgs.nixlore.dev>
-In-Reply-To: <111395@nixpkgs.nixlore.dev>
-References: <111395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ovito: init at 3.4.0
+Date: Sun, 31 Jan 2021 06:02:48 +0000
+Message-ID: <111396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111395/commits/601c31d4f2574a1ad3c8d638526fb2906d89e37a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111396
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-cors-headers/default.nix           | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/django-cors-headers/default.nix b/pkgs/development/python-modules/django-cors-headers/default.nix
-index ae13d50f252a..1bc9153d0063 100644
---- a/pkgs/development/python-modules/django-cors-headers/default.nix
-+++ b/pkgs/development/python-modules/django-cors-headers/default.nix
-@@ -1,22 +1,30 @@
--{ lib,
--  fetchPypi,
--  django,
--  buildPythonPackage
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, django
-+, pytest-django
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "django-cors-headers";
-   version = "3.7.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "96069c4aaacace786a34ee7894ff680780ec2644e4268b31181044410fecd12e";
-+  src = fetchFromGitHub {
-+    owner = "adamchainz";
-+    repo = "django-cors-headers";
-+    rev = version;
-+    sha256 = "1wc8cs1gpg9v98bq5qwnd4pcv043za50wd63gwkm86lbvjxyxynz";
-   };
- 
--  propagatedBuildInputs = [ django ];
-+  propagatedBuildInputs = [
-+    django
-+  ];
- 
--  # pypi release does not include tests
--  doCheck = false;
-+  checkInputs = [
-+    pytest-django
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description = "Django app for handling server Cross-Origin Resource Sharing (CORS) headers";
+Making  NixOS even better with one more package... :wink: 
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111396
+base-commit: 6775c29ef965ca1be155959ac4b2a7e9137058f6
