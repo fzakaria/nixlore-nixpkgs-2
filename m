@@ -1,33 +1,33 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.MathBigIntLite: fix for perl530
-Date: Sun, 31 Jan 2021 01:57:31 +0000
-Message-ID: <111380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.MathBigIntLite: fix for perl530
+Date: Sun, 31 Jan 2021 01:57:32 +0000
+Message-ID: <111380.patch.d03a9d2f2a48@nixpkgs.nixlore.dev>
+In-Reply-To: <111380@nixpkgs.nixlore.dev>
+References: <111380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111380/commits/d03a9d2f2a4891486c0122911f59977f6eb4fed5
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tests fail with Math::BigInt 1.999816 in Perl 5.30.3 core, so we include `perlPackages.MathBigInt` which is 1.999818 so test pass. Encountered in #111222
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Tests fail with Math::BigInt 1.999816 in Perl 5.30.3 core, so we include
+`perlPackages.MathBigInt` which is 1.999818 so test pass.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111380
-base-commit: 3682b2d9affc30f1fa02028ed8e8cfae88ef5cc2
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 515069b03c04..3a10ac7bb513 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12221,7 +12221,7 @@ let
+        url = "mirror://cpan/authors/id/P/PJ/PJACKLAM/Math-BigInt-Lite-0.19.tar.gz";
+        sha256 = "06hm4vgihxr7m4jrq558phnnxy4am6ifba447j0h4p6jym5h7xih";
+      };
+-
++     propagatedBuildInputs = [ MathBigInt ];
+      meta = {
+        license = with lib.licenses; [ artistic1 gpl1Plus ];
+      };
