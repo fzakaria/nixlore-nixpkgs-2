@@ -1,30 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomacro: init at 2.7
-Date: Sun, 31 Jan 2021 13:52:27 +0000
-Message-ID: <111405.rc567429693@nixpkgs.nixlore.dev>
-In-Reply-To: <111405.patch.be212428d381@nixpkgs.nixlore.dev>
-References: <111405@nixpkgs.nixlore.dev> <111405.patch.be212428d381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 9.4.35.v20201120 -> 9.4.36.v20210114
+Date: Sun, 31 Jan 2021 13:53:40 +0000
+Message-ID: <111410.rc567429826@nixpkgs.nixlore.dev>
+In-Reply-To: <111410.patch.4368be48510a@nixpkgs.nixlore.dev>
+References: <111410@nixpkgs.nixlore.dev> <111410.patch.4368be48510a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111405#discussion_r567429693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111410#discussion_r567429826
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gomacro/default.nix b/pkgs/development/tools/gomacro/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
+> @@ -2,11 +2,10 @@
 > [...]
-> +  subPackages = [ "." ];
-> +
-> +  meta = with lib; {
-> +    description = "Interactive Go interpreter and debugger with generics and macros";
-> +    homepage = "https://github.com/cosmos72/gomacro";
-> +    license = licenses.mpl20;
-> +    maintainers = with maintainers; [ shofius ];
-> +    platforms = platforms.linux;
+>    src = fetchurl {
+>      url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
+> -    name = "jetty-distribution-${version}.tar.gz";
+> -    sha256 = "1cpdrqz6wi7fd228lh4ijs82jq51qr5aym6vff464w3y2sd0jbav";
+> +    sha256 = "1bsqxzjcdgdg2qdgc64pvrimkn9j2di2s3prlgdpbwi566744q54";
+>    };
+>  
+>    phases = [ "unpackPhase" "installPhase" ];
 
-```suggestion
-```
-
-Should work on darwin, too.
+phases should not be overwritten because it breaks many hooks. Phases which should not run should be disabled.
