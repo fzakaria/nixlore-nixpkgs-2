@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] gdal_2: add patch for CVE-2019-17546
-Date: Sun, 31 Jan 2021 18:17:46 +0000
-Message-ID: <111315.merged.1612117066@nixpkgs.nixlore.dev>
-In-Reply-To: <111315@nixpkgs.nixlore.dev>
-References: <111315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxslt: use python3 on darwin
+Date: Sun, 31 Jan 2021 18:18:57 +0000
+Message-ID: <111212.rc567463734@nixpkgs.nixlore.dev>
+In-Reply-To: <111212.rc567212508@nixpkgs.nixlore.dev>
+References: <111212@nixpkgs.nixlore.dev> <111212.rc567212508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111315
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111212#discussion_r567463734
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 30c56ddebb6541faf68b0c1aa3580b3f4e407363.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3710,7 +3710,7 @@ in {
+>  
+>    libxslt = (toPythonModule (pkgs.libxslt.override {
+>      pythonSupport = true;
+> -    inherit python;
+> +    python3 = python;
+
+What is here is fine.
