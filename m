@@ -1,44 +1,31 @@
-From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/venus: add feed types
-Date: Sun, 31 Jan 2021 11:26:59 +0000
-Message-ID: <111440.patch.a714e6d59fbf@nixpkgs.nixlore.dev>
-In-Reply-To: <111440@nixpkgs.nixlore.dev>
-References: <111440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hddtemp: add support for HDD/SSD temperature montoring
+Date: Sun, 31 Jan 2021 11:27:59 +0000
+Message-ID: <111383.rc567411394@nixpkgs.nixlore.dev>
+In-Reply-To: <111383.patch.848f860942be@nixpkgs.nixlore.dev>
+References: <111383@nixpkgs.nixlore.dev> <111383.patch.848f860942be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111440/commits/a714e6d59fbf2189d407615a755acff7f6e18662
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111383#discussion_r567411394
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/venus.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+> diff --git a/pkgs/tools/misc/hddtemp/default.nix b/pkgs/tools/misc/hddtemp/default.nix
+> @@ -1,13 +1,15 @@
+> [...]
+>  
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "hddtemp";
+> +  version = "0.3_beta15";
+> +
+>    src = fetchurl {
+>      url = "mirror://savannah/hddtemp/hddtemp-0.3-beta15.tar.bz2";
 
-diff --git a/nixos/modules/programs/venus.nix b/nixos/modules/programs/venus.nix
-index 58faf38777d0..bcf401f54b82 100644
---- a/nixos/modules/programs/venus.nix
-+++ b/nixos/modules/programs/venus.nix
-@@ -133,6 +133,21 @@ in
- 
-       feeds = mkOption {
-         default = [];
-+        type = types.listOf (types.submodule { options = {
-+            feedUrl = mkOption {
-+              type = types.str;
-+              description = "Url for feed.";
-+            };
-+            name = mkOption {
-+              type = types.str;
-+              description = "Name of feed.";
-+            };
-+            homepageUrl = mkOption {
-+              type = types.str;
-+              description = "Feed Homepage url.";
-+            };
-+          };
-+        });
-         example = [
-           {
-             name = "Rok Garbas";
+Minor thing: You could also tie this to `version`.
+
+```suggestion
+    url = "mirror://savannah/hddtemp/hddtemp-${builtins.replaceStrings [ "_" ] [ "-" ] version}.tar.bz2";
+```
