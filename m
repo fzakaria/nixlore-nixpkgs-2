@@ -1,32 +1,30 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/openafs: add types
-Date: Sun, 31 Jan 2021 10:57:54 +0000
-Message-ID: <111425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/openafs: add types
+Date: Sun, 31 Jan 2021 10:57:55 +0000
+Message-ID: <111425.patch.b0113ee26817@nixpkgs.nixlore.dev>
+In-Reply-To: <111425@nixpkgs.nixlore.dev>
+References: <111425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111425/commits/b0113ee2681734d5e7e229c0346c8d47c344a9e7
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111425
-base-commit: 3ef37eb8fb8828291fb8533443df46d8ef9a27d8
+ nixos/modules/services/network-filesystems/openafs/server.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
+index d782f7821656..4fce650b0133 100644
+--- a/nixos/modules/services/network-filesystems/openafs/server.nix
++++ b/nixos/modules/services/network-filesystems/openafs/server.nix
+@@ -61,6 +61,7 @@ in {
+       };
+ 
+       advertisedAddresses = mkOption {
++        type = types.listOf types.str;
+         default = [];
+         description = "List of IP addresses this server is advertised under. See NetInfo(5)";
+       };
