@@ -1,15 +1,27 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installer.luksroot test failing on master (sometimes)
-Date: Sun, 31 Jan 2021 17:23:56 +0000
-Message-ID: <111223.c770417157@nixpkgs.nixlore.dev>
-In-Reply-To: <111223@nixpkgs.nixlore.dev>
-References: <111223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: init at 0.1.4
+Date: Sun, 31 Jan 2021 17:24:41 +0000
+Message-ID: <111151.rc567457056@nixpkgs.nixlore.dev>
+In-Reply-To: <111151.rc566954839@nixpkgs.nixlore.dev>
+References: <111151@nixpkgs.nixlore.dev> <111151.rc566954839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111223#issuecomment-770417157
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111151#discussion_r567457056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk Could you try adding `machine.sleep(1)` before `machine.send_chars("supersecret\n")` and see if that helps?
+> diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  src = fetchsrc {
+> +    x86_64-linux = "14f4mc5l04ammszvcq7dv8a6pvdz13k5y6r226lqs72lfyxi5kc7";
+> +    aarch64-linux = "1blzn42birpq2pbqz63ffzd0p2xcgrgmg2q6jmmabfjzmp0z7ax2";
+> +    x86_64-darwin = "03w1c3p45nz1h3cf705d3n15c4rxsf1r448lcqkxaarsicxs32gw";
+> +  };
+> +
+> +  phases = [ "unpackPhase" "installPhase" ];
+
+It is ``dontStrip = true;``. I always mix them up.
