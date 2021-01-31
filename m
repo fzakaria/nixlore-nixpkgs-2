@@ -1,82 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installer.luksroot test failing on master (sometimes)
-Date: Sun, 31 Jan 2021 17:33:56 +0000
-Message-ID: <111223.c770418629@nixpkgs.nixlore.dev>
-In-Reply-To: <111223@nixpkgs.nixlore.dev>
-References: <111223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 9.4.35.v20201120 -> 9.4.36.v20210114
+Date: Sun, 31 Jan 2021 17:40:11 +0000
+Message-ID: <111410.rc567459018@nixpkgs.nixlore.dev>
+In-Reply-To: <111410.rc567429826@nixpkgs.nixlore.dev>
+References: <111410@nixpkgs.nixlore.dev> <111410.rc567429826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111223#issuecomment-770418629
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111410#discussion_r567459018
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@szlend No, that did not help:
-```diff
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -373,6 +373,7 @@ let
-       preBootCommands = ''
-         machine.start()
-         machine.wait_for_text("Passphrase for")
-+        machine.sleep(1)
-         machine.send_chars("supersecret\n")
-       '';
-     };
-```
-```
-boot-after-install # [    0.924911] cdrom: Uniform CD-ROM driver Revision: 3.20
-(2.39 seconds)
-boot-after-install: performing optical character recognition
-boot-after-install: sending monitor command: screendump /build/tmp7s_m5i7m
-(3.57 seconds)
-(12.50 seconds)
-boot-after-install: must succeed: sleep 1
-boot-after-install: waiting for the VM to finish booting
-```
-(hangs forever)
+> diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
+> @@ -2,11 +2,10 @@
+> [...]
+>    src = fetchurl {
+>      url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
+> -    name = "jetty-distribution-${version}.tar.gz";
+> -    sha256 = "1cpdrqz6wi7fd228lh4ijs82jq51qr5aym6vff464w3y2sd0jbav";
+> +    sha256 = "1bsqxzjcdgdg2qdgc64pvrimkn9j2di2s3prlgdpbwi566744q54";
+>    };
+>  
+>    phases = [ "unpackPhase" "installPhase" ];
 
-Edit: Of course that doesn’t work, since `machine.sleep` needs a shell first. But `time.sleep` doesn’t work either:
-```diff
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -371,8 +371,11 @@ let
-       '';
-       enableOCR = true;
-       preBootCommands = ''
-+        import time
-+
-         machine.start()
-         machine.wait_for_text("Passphrase for")
-+        time.sleep(1)
-         machine.send_chars("supersecret\n")
-       '';
-     };
-```
-```
-boot-after-install # [    0.938536] cdrom: Uniform CD-ROM driver Revision: 3.20
-(2.44 seconds)
-boot-after-install: performing optical character recognition
-boot-after-install: sending monitor command: screendump /build/tmpoiqwhv4p
-(3.80 seconds)
-(12.77 seconds)
-boot-after-install: sending keys ‘supersecret
-‘
-boot-after-install: sending monitor command: sendkey s
-boot-after-install: sending monitor command: sendkey u
-boot-after-install: sending monitor command: sendkey p
-boot-after-install: sending monitor command: sendkey e
-boot-after-install: sending monitor command: sendkey r
-boot-after-install: sending monitor command: sendkey s
-boot-after-install: sending monitor command: sendkey e
-boot-after-install: sending monitor command: sendkey c
-boot-after-install: sending monitor command: sendkey r
-boot-after-install: sending monitor command: sendkey e
-boot-after-install: sending monitor command: sendkey t
-boot-after-install: sending monitor command: sendkey ret
-(0.00 seconds)
-Assert that /boot get mounted
-boot-after-install: waiting for the VM to finish booting
-```
-(hangs forever)
+done
