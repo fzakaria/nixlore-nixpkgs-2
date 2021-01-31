@@ -1,27 +1,39 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sun, 31 Jan 2021 01:42:19 +0000
-Message-ID: <110615.rc567349535@nixpkgs.nixlore.dev>
-In-Reply-To: <110615.rc567220054@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev> <110615.rc567220054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] legendary-gl: 0.20.1 -> 0.20.6
+Date: Sun, 31 Jan 2021 02:00:32 +0000
+Message-ID: <110823.c770312298@nixpkgs.nixlore.dev>
+In-Reply-To: <110823@nixpkgs.nixlore.dev>
+References: <110823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r567349535
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110823#issuecomment-770312298
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -46,32 +98,112 @@ in {
-> [...]
-> +        default = "${cfg.package}/bin/pipewire-media-session";
-> +        example = literalExample ''"\$\{pipewire\}/bin/pipewire-media-session"'';
->          description = ''
->            Path to the pipewire session manager executable.
->          '';
->        };
-> 
-> -      sessionManagerArguments = mkOption {
+On January 30, 2021 8:17:16 PM UTC, Wanja Chresta <notifications@github.com> wrote:
+>@wchresta requested changes on this pull request.
+>
+>
+>
+>>    };
+>
+>   propagatedBuildInputs = [ requests ];
+>
+>   disabled = pythonOlder "3.8";
+>
+>+  doCheck = false;
+>
+>Even though legendary-gl does not define any tests, I would still prefer to leave doCheck as-is. For now, it doesn't make a difference, and if they ever add tests in the future, we're already in the right place.
+>
+>Otherwise LGTM!
+>
+>>
+>+  doCheck = false;
+>
+>```suggestion
+>```
+>
 
-The problem is that depending on the session manager there can be an arbitrary number of config files and their names (nor syntax) aren't known ahead of time. The current solution allows specifying arbitrary files and if the `toSPAJSON` function is made public (just looking for the right place for it) it would allow specifying settings for `pipewire-media-session` mostly in this way, just like is done with pipewire.conf (except for having to manually call the fn). But a fancy config generation setup can be done separately too.
+Very well! I'll change it in a bit. 😊
