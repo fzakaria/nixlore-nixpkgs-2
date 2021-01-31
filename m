@@ -1,12 +1,12 @@
 From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ocamlPackages: init xenstore, xenstore_transport, vchan, tls-mirage, conduit-mirage and cohttp-mirage
-Date: Sun, 31 Jan 2021 16:42:58 +0000
-Message-ID: <109621.rc567451958@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2021 16:45:23 +0000
+Message-ID: <109621.rc567452207@nixpkgs.nixlore.dev>
 In-Reply-To: <109621.rc566392389@nixpkgs.nixlore.dev>
 References: <109621@nixpkgs.nixlore.dev> <109621.rc566392389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109621#discussion_r567451958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109621#discussion_r567452207
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ xenstore lwt ];
 
-aha! should we add that as a dependency to xenstore then?
+still a little weird to me that it isn't present upstream, but `dune-package` seems to require it.
