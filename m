@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] flyway: 7.3.1 -> 7.5.2
-Date: Sun, 31 Jan 2021 16:31:12 +0000
-Message-ID: <111480.patch.0bef23a2a12e@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] release-cross: add ppc64le, ppc64le-musl
+Date: Sun, 31 Jan 2021 16:31:13 +0000
+Message-ID: <111480.patch.cecb815cd171@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/0bef23a2a12e4e92a1eac3659cf52c787debe2ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/cecb815cd17189ce0dc8cc862cf69df3044e1dfa
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Our support for ppc64le is pretty good now.
+Let's add these so it's easier to spot and rectify breakage.
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index bcad4ffb4e94..4f2bd805260c 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
-   let
--    version = "7.3.1";
-+    version = "7.5.2";
-   in
-     stdenv.mkDerivation {
-       pname = "flyway";
-       inherit version;
-       src = fetchurl {
-         url = "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--        sha256 = "1qridl42jldwv6wka7l54g354aj9f3vbgzhyz5gdz5vdzs9x93w8";
-+        sha256 = "sha256-oO7k6JOKUm11OYNN+tH/zqF9ucgrsnF4PcphT8+xnS8=";
-       };
-       nativeBuildInputs = [ makeWrapper ];
-       dontBuild = true;
+The toolchains are already built for their bootstrap tools,
+so this shouldn't put much build strain on hydra.
+---
+ pkgs/top-level/release-cross.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index df476db0a7a0..639c54a8a1e0 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -150,6 +150,9 @@ in
+ 
+   x86_64-musl = mapTestOnCross lib.systems.examples.musl64 linuxCommon;
+ 
++  ppc64le = mapTestOnCross lib.systems.examples.powernv linuxCommon;
++  ppc64le-musl = mapTestOnCross lib.systems.examples.musl-power linuxCommon;
++
+   android64 = mapTestOnCross lib.systems.examples.aarch64-android-prebuilt linuxCommon;
+   android32 = mapTestOnCross lib.systems.examples.armv7a-android-prebuilt linuxCommon;
+ 
