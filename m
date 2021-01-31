@@ -1,24 +1,35 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
-Date: Sun, 31 Jan 2021 13:12:34 +0000
-Message-ID: <104580.c770380612@nixpkgs.nixlore.dev>
-In-Reply-To: <104580@nixpkgs.nixlore.dev>
-References: <104580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.14.0
+Date: Sun, 31 Jan 2021 19:23:54 +0000
+Message-ID: <104782.c770435832@nixpkgs.nixlore.dev>
+In-Reply-To: <104782@nixpkgs.nixlore.dev>
+References: <104782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-770380612
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#issuecomment-770435832
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe related: https://github.com/NixOS/nixpkgs/pull/104150#pullrequestreview-579892668.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-`nix-build -I nixpkgs=. -A pkgs.pypy` on `staging` fails with `Cannot find C library, ctypes.util.find_library('c') returned None`.
+Result of `nixpkgs-review pr 104782` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It also shows following errors:
+1 package built:
 
+- aws-sam-cli
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+aws-sam-cli:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
 ```
-[platform:WARNING] ld: warning: directory not found for option '-L/nix/store/0gm1wsc6q4sii8py1kf83isx8aaq03mj-xlibs-wrapper/lib'
-[platform:WARNING] ld: warning: directory not found for option '-L/nix/store/pslgzws8yag8fp0srcfk83ky1zxf62mz-apple-framework-Security/lib'
+substituteStream(): WARNING: pattern 'serverlessrepo==0.1.9' doesn't match anything in file 'requirements/base.txt'
 ```
+Please check the offending substituteInPlace for typos or changes in source.
