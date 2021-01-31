@@ -1,33 +1,31 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjpeg: update sha256
-Date: Sun, 31 Jan 2021 00:46:42 +0000
-Message-ID: <111371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjpeg: update sha256
+Date: Sun, 31 Jan 2021 00:46:43 +0000
+Message-ID: <111371.patch.d4276b67cd98@nixpkgs.nixlore.dev>
+In-Reply-To: <111371@nixpkgs.nixlore.dev>
+References: <111371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111371/commits/d4276b67cd98d5fab898afbf2b1ab60848d87d84
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Per https://github.com/conan-io/conan-center-index/issues/4151 it seems the archive was silently updated without the version changing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111371
-base-commit: 5b0e5424d4b4b0c58b680b18ce9bc2d838ee1cdc
+ pkgs/development/libraries/libjpeg/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libjpeg/default.nix b/pkgs/development/libraries/libjpeg/default.nix
+index f462d9824a42..65482e8e9c60 100644
+--- a/pkgs/development/libraries/libjpeg/default.nix
++++ b/pkgs/development/libraries/libjpeg/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://www.ijg.org/files/jpegsrc.v9d.tar.gz";
+-    sha256 = "0clwys9lcqlxqgcw8s1gwfm5ix2zjlqpklmd3mbvqmj5ibj51jwr";
++    sha256 = "1vkip9rz4hz8f31a2kl7wl7f772wg1z0fg1fbd1653wzwlxllhvc";
+   };
+ 
+   configureFlags = optional static "--enable-static --disable-shared";
