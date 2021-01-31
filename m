@@ -1,27 +1,22 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: add virtualisation.msize option
-Date: Sun, 31 Jan 2021 18:10:38 +0000
-Message-ID: <111462.rc567462719@nixpkgs.nixlore.dev>
-In-Reply-To: <111462.rc567441265@nixpkgs.nixlore.dev>
-References: <111462@nixpkgs.nixlore.dev> <111462.rc567441265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armagetronad: 0.2.8.3.5 -> 0.2.9.1.0
+Date: Sun, 31 Jan 2021 18:11:06 +0000
+Message-ID: <111273.rc567462776@nixpkgs.nixlore.dev>
+In-Reply-To: <111273.rc567261316@nixpkgs.nixlore.dev>
+References: <111273@nixpkgs.nixlore.dev> <111273.rc567261316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111462#discussion_r567462719
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111273#discussion_r567462776
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -275,6 +275,16 @@ in
-> [...]
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26248,6 +26248,8 @@ in
 >  
-> +    virtualisation.msize =
-> +      mkOption {
-> +        default = null;
-> +        type = types.nullOr types.ints.unsigned;
-> +        description =
-> +          ''
-> +            msize used for mounting 9p file systems, in bytes.
+>    armagetronad = callPackage ../games/armagetronad { };
+>  
+> +  armagetronad-dedicated = callPackage ../games/armagetronad { dedicatedServer = true; };
 
-LGTM, thanks
+Then it makes sense to keep the name.
