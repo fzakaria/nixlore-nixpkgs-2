@@ -1,32 +1,31 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx module: fix typo in proxyWebsockets description
-Date: Sun, 31 Jan 2021 20:36:22 +0000
-Message-ID: <111493.patch.516db5254c64@nixpkgs.nixlore.dev>
-In-Reply-To: <111493@nixpkgs.nixlore.dev>
-References: <111493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifdef: 2.6 -> 2.12
+Date: Sun, 31 Jan 2021 20:40:29 +0000
+Message-ID: <111275.rc567481156@nixpkgs.nixlore.dev>
+In-Reply-To: <111275.rc567261566@nixpkgs.nixlore.dev>
+References: <111275@nixpkgs.nixlore.dev> <111275.rc567261566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111493/commits/516db5254c642d7cacecd07a0270b03d9e6af3e5
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111275#discussion_r567481156
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e31dc1c5f6ae3b8b5a90276f80ff6d0bd8fef7d0)
----
- nixos/modules/services/web-servers/nginx/location-options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/misc/unifdef/default.nix b/pkgs/development/tools/misc/unifdef/default.nix
+> @@ -1,31 +1,23 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "unifdef-2.6";
+> +  name = "unifdef-2.12";
+>  
+>    src = fetchurl {
+> -    url    = "https://github.com/fanf2/unifdef/archive/${name}.tar.gz";
+> -    sha256 = "1p5wr5ms9w8kijy9h7qs1mz36dlavdj6ngz2bks588w7a20kcqxj";
+> +    url = "https://dotat.at/prog/unifdef/${name}.tar.xz";
 
-diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-index 3d9e391ecf20..479ef707e89c 100644
---- a/nixos/modules/services/web-servers/nginx/location-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/location-options.nix
-@@ -24,7 +24,7 @@ with lib;
-       default = false;
-       example = true;
-       description = ''
--        Whether to supporty proxying websocket connections with HTTP/1.1.
-+        Whether to support proxying websocket connections with HTTP/1.1.
-       '';
-     };
- 
+OK, I have replaced name by pname and version. (I have not used pname in url because it is not useful, and fewer substitutions in url seem better.)
+
+No, I have not seen this explained before. Now at least we can link to your comment.
+
+You have convinced me, and I would ask the same of new contributors if I were to return to reviewing PRs (I am too busy with other stuff; thank you for doing it!), but until this is better codified (has an approved RFC, enters the manual) I can not think of this as actually necessary rather than as the best practice.
