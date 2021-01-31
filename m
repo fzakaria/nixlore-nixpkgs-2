@@ -1,36 +1,62 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] gjs: 1.66.1 -> 1.66.2
-Date: Sun, 31 Jan 2021 16:31:47 +0000
-Message-ID: <111480.patch.f74947dc73aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] pythonPackages.cached-property: 1.5.1 -> 1.5.2 (#110835)
+Date: Sun, 31 Jan 2021 16:31:48 +0000
+Message-ID: <111480.patch.d26f0e833033@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/f74947dc73aacd5a4b264d2c15e249a0f27ff14c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/d26f0e833033e8ccf5946ea23363aaf548445665
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gjs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../cached-property/default.nix               | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index a6b37c5efcc2..52b53a15b410 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -29,11 +29,11 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "gjs";
--  version = "1.66.1";
-+  version = "1.66.2";
+diff --git a/pkgs/development/python-modules/cached-property/default.nix b/pkgs/development/python-modules/cached-property/default.nix
+index d25e2e963dc3..72bf870c37b5 100644
+--- a/pkgs/development/python-modules/cached-property/default.nix
++++ b/pkgs/development/python-modules/cached-property/default.nix
+@@ -1,28 +1,25 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+-, pytest
++, fetchPypi
++, pytestCheckHook
+ , freezegun
+ }:
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0k1ld2bc4c3zbyjpfgx15v5n02iywdvm106rys5jqr7zbr2l0hld";
-+    sha256 = "vX9fixcSd8wLue4XVLAkC2Lwana4sYyWjPRxs0qzTlk=";
+ buildPythonPackage rec {
+   pname = "cached-property";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+-  # conftest.py is missing in PyPI tarball
+-  src = fetchFromGitHub {
+-    owner = "pydanny";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0xh0pwmiikx0il9nnfyf034ydmlw6992s0d209agd9j5d3s2k5q6";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "9fa5755838eecbb2d234c3aa390bd80fbd3ac6b6869109bfc1b499f7bd89a130";
    };
  
-   outputs = [ "out" "dev" "installedTests" ];
+-  checkInputs = [ pytest freezegun ];
++  checkInputs = [ pytestCheckHook freezegun ];
+ 
+-  # https://github.com/pydanny/cached-property/issues/131
+-  checkPhase = ''
+-    py.test -k "not test_threads_ttl_expiry"
+-  '';
++  disabledTests = [
++    # https://github.com/pydanny/cached-property/issues/131
++    "test_threads_ttl_expiry"
++  ];
+ 
+   meta = {
+     description = "A decorator for caching properties in classes";
