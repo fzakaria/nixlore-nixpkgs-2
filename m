@@ -1,34 +1,32 @@
-From: "Neustradamus" <Neustradamus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: radvd to 2.19
-Date: Sun, 31 Jan 2021 08:40:47 +0000
-Message-ID: <111408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovito: init at 3.4.0
+Date: Sun, 31 Jan 2021 08:43:58 +0000
+Message-ID: <111396.rc567389867@nixpkgs.nixlore.dev>
+In-Reply-To: <111396.patch.6873dc234128@nixpkgs.nixlore.dev>
+References: <111396@nixpkgs.nixlore.dev> <111396.patch.6873dc234128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111408
-X-GitHub-Login: Neustradamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111396#discussion_r567389867
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/pkgs/applications/graphics/ovito/default.nix b/pkgs/applications/graphics/ovito/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    qtbase qtsvg qttools qscintilla
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Scientific visualization and analysis software for atomistic and particle simulation data";
+> +    homepage = https://ovito.org;
+> +    license = licenses.gpl3;
+> +  };
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+It's a [requirement](maintainers) that a maintainer is set.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: radvd
-
-current version: 2.18
-desired version: 2.19
-
-###### Notify maintainers
-
-maintainers: @wkennington, @fpletz, @globin, @edolstra, @dtzWill, @volth, @OmnipotentEntity, @Profpatsch, @Mic92, @siraben, @abbradar
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/111408
+```suggestion
+    maintainers = with maintainers; [ twhitehead ];
+  };
+```
