@@ -1,22 +1,20 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Agda packages are incompatible with -Werror
-Date: Sun, 31 Jan 2021 22:44:43 +0000
-Message-ID: <111460.c770464765@nixpkgs.nixlore.dev>
-In-Reply-To: <111460@nixpkgs.nixlore.dev>
-References: <111460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: init at 0.1.4
+Date: Sun, 31 Jan 2021 22:53:23 +0000
+Message-ID: <111151.rc567497530@nixpkgs.nixlore.dev>
+In-Reply-To: <111151.rc566954489@nixpkgs.nixlore.dev>
+References: <111151@nixpkgs.nixlore.dev> <111151.rc566954489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111460#issuecomment-770464765
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111151#discussion_r567497530
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> That would be better, yes. How are the chances for that happening?
+> diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+> @@ -0,0 +1,49 @@
+> +{ stdenv, lib, fetchurl, unzip }:
+> +let
 
-I have no idea.
-
-> Actually if you rebuild a Haskell package with cabal with different compiler flags, it will rebuild the package. That's sort of the same what's happening here, isn't it?
-
-Does this propagate into packages though? The problem here is that if I have a file not in the package that depends on the package and I try to compile my file with -Werror, then the Werror propagates to the package and causes a rebuild of the package
+I think [`5a0375b` (#111151)](https://github.com/NixOS/nixpkgs/pull/111151/commits/5a0375bb66ad4ebfcd99f775df7e5071770a99a6) is the cleanest way but I thought it could be resolved more cleanly. Do what you want. The difference is marginally-
