@@ -1,15 +1,37 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 9.4.35.v20201120 -> 9.4.36.v20210114
-Date: Sun, 31 Jan 2021 13:53:43 +0000
-Message-ID: <111410.r579896899@nixpkgs.nixlore.dev>
-In-Reply-To: <111410@nixpkgs.nixlore.dev>
-References: <111410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal_2: 2.4.0 -> 2.4.4, fixing CVE-2019-17546
+Date: Sun, 31 Jan 2021 13:54:08 +0000
+Message-ID: <111339.c770386032@nixpkgs.nixlore.dev>
+In-Reply-To: <111339@nixpkgs.nixlore.dev>
+References: <111339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111410#pullrequestreview-579896899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111339#issuecomment-770386032
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 111339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+16 packages built:
+
+- gdal_2
+- python37Packages.cartopy
+- python37Packages.fiona
+- python37Packages.geopandas
+- python37Packages.labelbox
+- python37Packages.osmnx
+- python37Packages.rasterio
+- python38Packages.cartopy
+- python38Packages.fiona
+- python38Packages.geopandas
+- python38Packages.labelbox
+- python38Packages.osmnx
+- python38Packages.rasterio
+- python39Packages.cartopy
+- python39Packages.fiona
+- python39Packages.rasterio
