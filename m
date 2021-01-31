@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.cstruct: 5.0.0 -> 6.0.0
-Date: Sun, 31 Jan 2021 17:11:44 +0000
-Message-ID: <108492.rc567455457@nixpkgs.nixlore.dev>
-In-Reply-To: <108492.rc567453335@nixpkgs.nixlore.dev>
-References: <108492@nixpkgs.nixlore.dev> <108492.rc567453335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Sun, 31 Jan 2021 17:34:27 +0000
+Message-ID: <108063.c770418697@nixpkgs.nixlore.dev>
+In-Reply-To: <108063@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108492#discussion_r567455457
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-770418697
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ptime/default.nix b/pkgs/development/ocaml-modules/ptime/default.nix
-> @@ -10,11 +12,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ findlib topkg js_of_ocaml ];
-> +  buildInputs = [ findlib topkg ]
-> +    ++ stdenv.lib.optional jsooSupport js_of_ocaml;
->  
->    propagatedBuildInputs = [ result ];
->  
-> -  buildPhase = "${topkg.run} build --with-js_of_ocaml true";
-> +  buildPhase = "${topkg.run} build --with-js_of_ocaml ${stdenv.lib.boolToString jsooSupport}";
-
-Thanks!
+The C implementation is at or beyond feature parity with the bash implementation now. It now outputs both single and multipage formats (instead of letting you choose which one). Searching works for the multipage one. I updated the top post again to reflect these changes.
