@@ -1,18 +1,27 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Sun, 31 Jan 2021 17:10:31 +0000
-Message-ID: <100655.c770415035@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
+Date: Sun, 31 Jan 2021 17:58:20 +0000
+Message-ID: <100989.c770422297@nixpkgs.nixlore.dev>
+In-Reply-To: <100989@nixpkgs.nixlore.dev>
+References: <100989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-770415035
-X-GitHub-Login: LuigiPiucco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#issuecomment-770422297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I modified the expression a bit more, to add GL and Vulkan drivers, and I can now run 64-bit games. For 32-bit games, I tried an old trick of manually adding a Vulkan ICD pointing to the 32bit library, but it isn't working anymore. Apparently, pressure-vessel calls x86_64 capsule-capture-libs instead of i386, which results in an ABI mismatch. So, I'll question @smcv once more: What's the intended flow for 32bit games? Specifically, how do you get 32bit Vulkan drivers? As a reference, I tried looking at [this package](https://archlinux.org/packages/multilib/x86_64/lib32-nvidia-utils/)'s files, but it doesn't have an ICD file, just the library. How is the differentiation made?
+> My point is that being overly picky about stylistic things really just puts off contributors.
 
-Update:
-Doing yet more research, this seems to be an nvidia issue, as the 32 bit Arch packages for AMD do have ICDs.
+I am not overly picky. Most of the requests are to have a somewhat uniform style to make treewide changes in the future way easier by not having to many variants of essentially the same thing.
+
+I did not order your inputs or sort your phases. Run nixpkgs-hammer on your package and you should see what overly picky looks like.
+
+> Getting a PR into nixpkgs is so much work already
+
+It isn't if you follow the contributing guide. Take a look at fabaff PRs since December and a lot of them got merged without any review comments or only very small changes.
+
+> Formatting issues should be addressed by an automatic formatter.
+
+There is no formatter that is one stop and does everything. nixpkgs-hammering and nix-fmt should be a good option but they do not cover everything. I am not familiar with programming formatters so I can't improve the situation in a meaningful amount of time.
