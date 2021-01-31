@@ -1,17 +1,19 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/svnserve: add svnBaseDir type
-Date: Sun, 31 Jan 2021 12:22:43 +0000
-Message-ID: <111437.r579888731@nixpkgs.nixlore.dev>
-In-Reply-To: <111437@nixpkgs.nixlore.dev>
-References: <111437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.17.0 -> 1.17.2
+Date: Sun, 31 Jan 2021 12:23:19 +0000
+Message-ID: <111361.c770374071@nixpkgs.nixlore.dev>
+In-Reply-To: <111361@nixpkgs.nixlore.dev>
+References: <111361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111437#pullrequestreview-579888731
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111361#issuecomment-770374071
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 111361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+  1 package built:
+
+- telegraf
