@@ -1,155 +1,109 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/29] xfce4-sensors-plugin: reorder
-Date: Sun, 31 Jan 2021 05:50:48 +0000
-Message-ID: <111394.patch.95c9001cadb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/29] xfce4-namebar-plugin: reorder
+Date: Sun, 31 Jan 2021 05:50:49 +0000
+Message-ID: <111394.patch.54269736bea3@nixpkgs.nixlore.dev>
 In-Reply-To: <111394@nixpkgs.nixlore.dev>
 References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/95c9001cadb0fa124fe131f7caf680b8ade61715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/54269736bea3033d3c4afd795d2825d89ab7cf8d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/default.nix                |  2 +-
- .../panel-plugins/xfce4-sensors-plugin.nix    | 54 -------------------
- .../xfce4-sensors-plugin/default.nix          | 54 +++++++++++++++++++
- 3 files changed, 55 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix
- create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+ .../panel-plugins/xfce4-namebar-plugin.nix    | 38 -------------------
+ .../xfce4-namebar-plugin/default.nix          | 38 +++++++++++++++++++
+ 2 files changed, 38 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
 
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index c5309db26010..215e5ed7bc49 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -138,7 +138,7 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   xfce4-mpc-plugin = callPackage ./panel-plugins/xfce4-mpc-plugin { };
- 
--  xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin.nix { };
-+  xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin { };
- 
-   xfce4-systemload-plugin = callPackage ./panel-plugins/xfce4-systemload-plugin { };
- 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix
 deleted file mode 100644
-index 845f1b22e33a..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix
+index 407f349d9bfc..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxfce4ui,
--  libxfce4util, xfce4-panel, libnotify, lm_sensors, hddtemp, netcat-gnu, xfce
--}:
--
--let
--  category = "panel-plugins";
--in
+@@ -1,38 +0,0 @@
+-{ lib, stdenv, pkg-config, fetchFromGitHub, python3, vala_0_46
+-, gtk3, libwnck3, libxfce4util, xfce4-panel, wafHook, xfce }:
 -
 -stdenv.mkDerivation rec {
--  pname  = "xfce4-sensors-plugin";
--  version = "1.3.92";
+-  pname = "xfce4-namebar-plugin";
+-  version = "1.0.0";
 -
--  src = fetchurl {
--    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "04jibw23ibi61f19gc9xy400yhcdiya4px6zp8c7fjq65hyn9iix";
+-  src = fetchFromGitHub {
+-    owner = "HugLifeTiZ";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0l70f6mzkscsj4wr43wp5c0l2qnf85vj24cv02bjrh3bzz6wkak8";
 -  };
 -
--  nativeBuildInputs = [
--    pkg-config
--    intltool
--  ];
+-  nativeBuildInputs = [ pkg-config vala_0_46 wafHook python3 ];
+-  buildInputs = [ gtk3 libwnck3 libxfce4util xfce4-panel ];
 -
--  buildInputs = [
--    gtk3
--    libxfce4ui
--    libxfce4util
--    xfce4-panel
--    libnotify
--    lm_sensors
--    hddtemp
--    netcat-gnu
--   ];
--
--  enableParallelBuilding = true;
--
--  configureFlags = [
--    "--with-pathhddtemp=${hddtemp}/bin/hddtemp"
--    "--with-pathnetcat=${netcat-gnu}/bin/netcat"
--  ];
+-  postPatch = ''
+-    for f in src/preferences.vala src/namebar.vala; do
+-      substituteInPlace $f --replace 'var dirs = Environment.get_system_data_dirs()' "string[] dirs = { \"$out/share\" }"
+-    done
+-  '';
 -
 -  passthru.updateScript = xfce.updateScript {
 -    inherit pname version;
 -    attrPath = "xfce.${pname}";
--    versionLister = xfce.archiveLister category pname;
+-    versionLister = xfce.gitLister src.meta.homepage;
+-    rev-prefix = "v";
 -  };
 -
 -  meta = with lib; {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
--    description = "A panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
--    license = licenses.gpl2;
--    platforms = platforms.unix;
--    maintainers = [ maintainers.romildo ];
+-    homepage = "https://github.com/HugLifeTiZ/xfce4-namebar-plugin";
+-    description = "Plugin which integrates titlebar and window controls into the xfce4-panel";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.volth ];
 -  };
 -}
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
 new file mode 100644
-index 000000000000..845f1b22e33a
+index 000000000000..407f349d9bfc
 --- /dev/null
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxfce4ui,
-+  libxfce4util, xfce4-panel, libnotify, lm_sensors, hddtemp, netcat-gnu, xfce
-+}:
-+
-+let
-+  category = "panel-plugins";
-+in
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, pkg-config, fetchFromGitHub, python3, vala_0_46
++, gtk3, libwnck3, libxfce4util, xfce4-panel, wafHook, xfce }:
 +
 +stdenv.mkDerivation rec {
-+  pname  = "xfce4-sensors-plugin";
-+  version = "1.3.92";
++  pname = "xfce4-namebar-plugin";
++  version = "1.0.0";
 +
-+  src = fetchurl {
-+    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
-+    sha256 = "04jibw23ibi61f19gc9xy400yhcdiya4px6zp8c7fjq65hyn9iix";
++  src = fetchFromGitHub {
++    owner = "HugLifeTiZ";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0l70f6mzkscsj4wr43wp5c0l2qnf85vj24cv02bjrh3bzz6wkak8";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    intltool
-+  ];
++  nativeBuildInputs = [ pkg-config vala_0_46 wafHook python3 ];
++  buildInputs = [ gtk3 libwnck3 libxfce4util xfce4-panel ];
 +
-+  buildInputs = [
-+    gtk3
-+    libxfce4ui
-+    libxfce4util
-+    xfce4-panel
-+    libnotify
-+    lm_sensors
-+    hddtemp
-+    netcat-gnu
-+   ];
-+
-+  enableParallelBuilding = true;
-+
-+  configureFlags = [
-+    "--with-pathhddtemp=${hddtemp}/bin/hddtemp"
-+    "--with-pathnetcat=${netcat-gnu}/bin/netcat"
-+  ];
++  postPatch = ''
++    for f in src/preferences.vala src/namebar.vala; do
++      substituteInPlace $f --replace 'var dirs = Environment.get_system_data_dirs()' "string[] dirs = { \"$out/share\" }"
++    done
++  '';
 +
 +  passthru.updateScript = xfce.updateScript {
 +    inherit pname version;
 +    attrPath = "xfce.${pname}";
-+    versionLister = xfce.archiveLister category pname;
++    versionLister = xfce.gitLister src.meta.homepage;
++    rev-prefix = "v";
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
-+    description = "A panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
-+    license = licenses.gpl2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
++    homepage = "https://github.com/HugLifeTiZ/xfce4-namebar-plugin";
++    description = "Plugin which integrates titlebar and window controls into the xfce4-panel";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.volth ];
 +  };
 +}
