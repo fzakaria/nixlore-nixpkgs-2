@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] xfce4-timer-plugin: reorder
-Date: Sun, 31 Jan 2021 05:50:47 +0000
-Message-ID: <111394.patch.9fc7c3391a03@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] xfce4-sensors-plugin: reorder
+Date: Sun, 31 Jan 2021 05:50:48 +0000
+Message-ID: <111394.patch.95c9001cadb0@nixpkgs.nixlore.dev>
 In-Reply-To: <111394@nixpkgs.nixlore.dev>
 References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/9fc7c3391a039c17e53f950d8b637d0cd5e04704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/95c9001cadb0fa124fe131f7caf680b8ade61715
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/xfce/default.nix                |  2 +-
- .../xfce/panel-plugins/xfce4-timer-plugin.nix | 44 -------------------
- .../xfce4-timer-plugin/default.nix            | 44 +++++++++++++++++++
- 3 files changed, 45 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix
- create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
+ .../panel-plugins/xfce4-sensors-plugin.nix    | 54 -------------------
+ .../xfce4-sensors-plugin/default.nix          | 54 +++++++++++++++++++
+ 3 files changed, 55 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index fcb965303eb1..c5309db26010 100644
+index c5309db26010..215e5ed7bc49 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -142,7 +142,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -138,7 +138,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   xfce4-mpc-plugin = callPackage ./panel-plugins/xfce4-mpc-plugin { };
+ 
+-  xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin.nix { };
++  xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin { };
  
    xfce4-systemload-plugin = callPackage ./panel-plugins/xfce4-systemload-plugin { };
  
--  xfce4-timer-plugin = callPackage ./panel-plugins/xfce4-timer-plugin.nix { };
-+  xfce4-timer-plugin = callPackage ./panel-plugins/xfce4-timer-plugin { };
- 
-   xfce4-verve-plugin = callPackage ./panel-plugins/xfce4-verve-plugin { };
- 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix
 deleted file mode 100644
-index 7c2fb69dc5c4..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix
+index 845f1b22e33a..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin.nix
 +++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, libxfce4util, xfce4-panel, libxfce4ui, gtk3, hicolor-icon-theme, xfce }:
+@@ -1,54 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxfce4ui,
+-  libxfce4util, xfce4-panel, libnotify, lm_sensors, hddtemp, netcat-gnu, xfce
+-}:
 -
 -let
 -  category = "panel-plugins";
 -in
 -
 -stdenv.mkDerivation rec {
--  pname  = "xfce4-timer-plugin";
--  version = "1.7.1";
+-  pname  = "xfce4-sensors-plugin";
+-  version = "1.3.92";
 -
 -  src = fetchurl {
 -    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "1qr4m3n2l3rvsizsr3h7fyfajszfalqm7rhvjx2yjj8r3f8x4ljb";
+-    sha256 = "04jibw23ibi61f19gc9xy400yhcdiya4px6zp8c7fjq65hyn9iix";
 -  };
 -
 -  nativeBuildInputs = [
@@ -60,14 +62,22 @@ index 7c2fb69dc5c4..000000000000
 -  ];
 -
 -  buildInputs = [
--    libxfce4util
--    libxfce4ui
--    xfce4-panel
 -    gtk3
--    hicolor-icon-theme
--  ];
+-    libxfce4ui
+-    libxfce4util
+-    xfce4-panel
+-    libnotify
+-    lm_sensors
+-    hddtemp
+-    netcat-gnu
+-   ];
 -
--  hardeningDisable = [ "format" ];
+-  enableParallelBuilding = true;
+-
+-  configureFlags = [
+-    "--with-pathhddtemp=${hddtemp}/bin/hddtemp"
+-    "--with-pathnetcat=${netcat-gnu}/bin/netcat"
+-  ];
 -
 -  passthru.updateScript = xfce.updateScript {
 -    inherit pname version;
@@ -76,32 +86,34 @@ index 7c2fb69dc5c4..000000000000
 -  };
 -
 -  meta = with lib; {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-timer-plugin";
--    description = "Simple countdown and alarm plugin for the Xfce panel";
--    platforms = platforms.linux;
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
+-    description = "A panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
 -    license = licenses.gpl2;
--    maintainers = [ ];
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.romildo ];
 -  };
 -}
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 new file mode 100644
-index 000000000000..7c2fb69dc5c4
+index 000000000000..845f1b22e33a
 --- /dev/null
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
-@@ -0,0 +1,44 @@
-+{ lib, stdenv, fetchurl, pkg-config, intltool, libxfce4util, xfce4-panel, libxfce4ui, gtk3, hicolor-icon-theme, xfce }:
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+@@ -0,0 +1,54 @@
++{ lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxfce4ui,
++  libxfce4util, xfce4-panel, libnotify, lm_sensors, hddtemp, netcat-gnu, xfce
++}:
 +
 +let
 +  category = "panel-plugins";
 +in
 +
 +stdenv.mkDerivation rec {
-+  pname  = "xfce4-timer-plugin";
-+  version = "1.7.1";
++  pname  = "xfce4-sensors-plugin";
++  version = "1.3.92";
 +
 +  src = fetchurl {
 +    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
-+    sha256 = "1qr4m3n2l3rvsizsr3h7fyfajszfalqm7rhvjx2yjj8r3f8x4ljb";
++    sha256 = "04jibw23ibi61f19gc9xy400yhcdiya4px6zp8c7fjq65hyn9iix";
 +  };
 +
 +  nativeBuildInputs = [
@@ -110,14 +122,22 @@ index 000000000000..7c2fb69dc5c4
 +  ];
 +
 +  buildInputs = [
-+    libxfce4util
-+    libxfce4ui
-+    xfce4-panel
 +    gtk3
-+    hicolor-icon-theme
-+  ];
++    libxfce4ui
++    libxfce4util
++    xfce4-panel
++    libnotify
++    lm_sensors
++    hddtemp
++    netcat-gnu
++   ];
 +
-+  hardeningDisable = [ "format" ];
++  enableParallelBuilding = true;
++
++  configureFlags = [
++    "--with-pathhddtemp=${hddtemp}/bin/hddtemp"
++    "--with-pathnetcat=${netcat-gnu}/bin/netcat"
++  ];
 +
 +  passthru.updateScript = xfce.updateScript {
 +    inherit pname version;
@@ -126,10 +146,10 @@ index 000000000000..7c2fb69dc5c4
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-timer-plugin";
-+    description = "Simple countdown and alarm plugin for the Xfce panel";
-+    platforms = platforms.linux;
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
++    description = "A panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
 +    license = licenses.gpl2;
-+    maintainers = [ ];
++    platforms = platforms.unix;
++    maintainers = [ maintainers.romildo ];
 +  };
 +}
