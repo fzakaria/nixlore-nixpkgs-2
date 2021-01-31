@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.utilmacros: 1.19.2 -> 1.19.3
-Date: Sun, 31 Jan 2021 14:31:53 +0000
-Message-ID: <111404.c770391366@nixpkgs.nixlore.dev>
-In-Reply-To: <111404@nixpkgs.nixlore.dev>
-References: <111404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] autoconf: 2.70 -> 2.71
+Date: Sun, 31 Jan 2021 14:31:57 +0000
+Message-ID: <111431.c770391391@nixpkgs.nixlore.dev>
+In-Reply-To: <111431@nixpkgs.nixlore.dev>
+References: <111431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111404#issuecomment-770391366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111431#issuecomment-770391391
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
