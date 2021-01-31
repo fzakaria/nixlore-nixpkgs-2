@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django_silk: 4.0.1 -> 4.1.0
-Date: Sun, 31 Jan 2021 03:47:08 +0000
-Message-ID: <111356.rc567360011@nixpkgs.nixlore.dev>
-In-Reply-To: <111356.patch.9bf2f4b89754@nixpkgs.nixlore.dev>
-References: <111356@nixpkgs.nixlore.dev> <111356.patch.9bf2f4b89754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libav: libvpx >= 1.8 drops some formats
+Date: Sun, 31 Jan 2021 03:52:14 +0000
+Message-ID: <111172.c770320891@nixpkgs.nixlore.dev>
+In-Reply-To: <111172@nixpkgs.nixlore.dev>
+References: <111172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111356#discussion_r567360011
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111172#issuecomment-770320891
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django_silk/default.nix b/pkgs/development/python-modules/django_silk/default.nix
-> @@ -23,15 +25,23 @@
-> [...]
->      owner = "jazzband";
->      repo = "django-silk";
->      rev = version;
-> -    sha256 = "0yy9rzxvwlp2xvnw76r9hnqajlp417snam92xpb6ay0hxwslwqyb";
-> +    sha256 = "1km3hmx1sir0c5gqr2p1h2938slhxp2hzf10cb80q98mas8spjkn";
->    };
-> +
-> +  patches = lib.optional (pythonAtLeast "3.9") (fetchpatch {
-
-Second thought: Can we apply this patch on all versions?
+Thanks. I was using it because it was listed as a requirement of [ovito](https://www.ovito.org/) a couple of years ago when I first packaged it (I filed this bug in order to submit the ovito package). After your message, I looked into it, and I see it was [switched to ffmpeg last year](https://gitlab.com/stuko/ovito/-/commit/8ab8e07b3a124bf47d80a3278662c5a91cedae8f). I'll update and switch it over. :+1:
