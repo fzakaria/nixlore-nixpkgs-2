@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lispdocs-nvim: init at 2021-01-26
-Date: Sun, 31 Jan 2021 14:59:08 +0000
-Message-ID: <111434.c770395343@nixpkgs.nixlore.dev>
-In-Reply-To: <111434@nixpkgs.nixlore.dev>
-References: <111434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.0.23 -> 2.0.27
+Date: Sun, 31 Jan 2021 14:59:10 +0000
+Message-ID: <111465.c770395352@nixpkgs.nixlore.dev>
+In-Reply-To: <111465@nixpkgs.nixlore.dev>
+References: <111465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111434#issuecomment-770395343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111465#issuecomment-770395352
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +15,8 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 111434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 111465` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-2 packages built:
+1 package built:
 
-- spacevim
-- vimPlugins.lispdocs-nvim
+- miniflux
