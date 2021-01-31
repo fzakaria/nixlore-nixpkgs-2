@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.fire: 0.3.1 -> 0.4.0
-Date: Sun, 31 Jan 2021 05:43:28 +0000
-Message-ID: <111393.patch.35b892b55551@nixpkgs.nixlore.dev>
-In-Reply-To: <111393@nixpkgs.nixlore.dev>
-References: <111393@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/29] Miscellaneous XFCE plugin updates
+Date: Sun, 31 Jan 2021 05:50:30 +0000
+Message-ID: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111393/commits/35b892b55551becf9987a853ab18051c9dc85bd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/fire/default.nix b/pkgs/development/python-modules/fire/default.nix
-index 54f22032c6a4..bf3be8a69072 100644
---- a/pkgs/development/python-modules/fire/default.nix
-+++ b/pkgs/development/python-modules/fire/default.nix
-@@ -3,13 +3,13 @@
- 
- buildPythonPackage rec {
-   pname = "fire";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "python-fire";
-     rev = "v${version}";
--    sha256 = "0s5r6l39ck2scks54hmwwdf4lcihqqnqzjfx9lz2b67vxkajpwmc";
-+    sha256 = "1caz6j2kdhj0kccrnqri6b4g2d6wzkkx8y9vxyvm7axvrwkv2vyn";
-   };
- 
-   propagatedBuildInputs = [ six termcolor ] ++ lib.optional isPy27 enum34;
+I am using Wayland now, and I am willing to test Arcan+Durden; I am not using XFCE anymore.
+Because of it, I will no longer maintain these packages.
+
+I updated the plugins according to the info available on Repology, and reordered the files in order to produce a more orthogonal organization. Instead of various `xfce-<name>-plugin.nix` we now have various `xfce-<name>-plugin/default.nix`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111394
+base-commit: b76d44b9612b0f2117cbce00a9e9508f068c752e
