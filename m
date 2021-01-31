@@ -1,31 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libschrift: 0.9.1 -> 0.10.0
-Date: Sun, 31 Jan 2021 23:19:45 +0000
-Message-ID: <111152.rc567501103@nixpkgs.nixlore.dev>
-In-Reply-To: <111152.patch.9102e70bb8a8@nixpkgs.nixlore.dev>
-References: <111152@nixpkgs.nixlore.dev> <111152.patch.9102e70bb8a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.prometheus-flask-exporter: init at 0.18.1
+Date: Sun, 31 Jan 2021 23:20:28 +0000
+Message-ID: <111474.rc567501189@nixpkgs.nixlore.dev>
+In-Reply-To: <111474.rc567468160@nixpkgs.nixlore.dev>
+References: <111474@nixpkgs.nixlore.dev> <111474.rc567468160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111152#discussion_r567501103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111474#discussion_r567501189
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libschrift/default.nix b/pkgs/development/libraries/libschrift/default.nix
-> @@ -1,16 +1,22 @@
-> [...]
-> -    rev = "c6d20460d6e602e8829d3a227fd7be4c4c3cda86";
-> -    hash = "sha256-BuTmWaWFZ0DXujlbhbmK3Woit8fR9F4DWmKszHX6gOI=";
-> +    rev = "c207585486b3e78ec5506f55f5d56178f421a53c";
-> +    sha256 = "13qrplsi2a53s84giwnzqmn0zbslyaagvjn89wsn9fd90m2v2bs1";
->    };
->  
-> +  # fix a compilation failure related to darwin integers, remove at next release
-> +  patches = lib.optional stdenv.isDarwin (fetchpatch {
+> diff --git a/pkgs/development/python-modules/prometheus-flask-exporter/default.nix b/pkgs/development/python-modules/prometheus-flask-exporter/default.nix
+> @@ -0,0 +1,21 @@
+> +{ buildPythonPackage, fetchPypi, flask, lib, prometheus_client }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "prometheus-flask-exporter";
+> +  version = "0.18.1";
+> +
+> +  src = fetchPypi {
+> +    pname = "prometheus_flask_exporter";
 
-Sorry for another roundtrip but could we apply this patch to all platforms? Otherwise you or someone else might miss removing it.
-
-```suggestion
-  patches = (fetchpatch {
-```
+Thats totally fine.
