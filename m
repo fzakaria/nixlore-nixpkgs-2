@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] xfce4-hardware-monitor-plugin: reorder
-Date: Sun, 31 Jan 2021 05:50:39 +0000
-Message-ID: <111394.patch.525975e2a18b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] xfce4-i3-workspaces-plugin.nix: reorder
+Date: Sun, 31 Jan 2021 05:50:40 +0000
+Message-ID: <111394.patch.e6396dc23012@nixpkgs.nixlore.dev>
 In-Reply-To: <111394@nixpkgs.nixlore.dev>
 References: <111394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/525975e2a18b72bef25628349835cab472fa2392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111394/commits/e6396dc230127c266f21c17bae1203644119824f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,114 +14,126 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/xfce/default.nix                |  2 +-
- .../xfce4-hardware-monitor-plugin.nix         | 40 -------------------
- .../xfce4-hardware-monitor-plugin/default.nix | 40 +++++++++++++++++++
- 3 files changed, 41 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
- create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+ .../xfce4-i3-workspaces-plugin.nix            | 46 -------------------
+ .../xfce4-i3-workspaces-plugin/default.nix    | 46 +++++++++++++++++++
+ 3 files changed, 47 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
+ create mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
 
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 5a6019609379..4b8bf4db2e17 100644
+index 4b8bf4db2e17..a9f45d9fcb6f 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -124,7 +124,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -126,7 +126,7 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin { };
+   xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin { };
  
--  xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin.nix { };
-+  xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin { };
+-  xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin.nix { };
++  xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin { };
  
-   xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin.nix { };
+   xfce4-namebar-plugin = callPackage ./panel-plugins/xfce4-namebar-plugin.nix { };
  
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
 deleted file mode 100644
-index 8afff65696d3..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
+index 136b91a8a2f8..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, autoreconfHook, gnome2, gtkmm2,
--  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm_sensors, xfce
+@@ -1,46 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, gtk3
+-, libxfce4ui, libxfce4util, xfconf, xfce4-dev-tools, xfce4-panel
+-, i3ipc-glib
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname  = "xfce4-hardware-monitor-plugin";
--  version = "1.6.0";
+-  pname = "xfce4-i3-workspaces-plugin";
+-  version = "1.4.0";
 -
--  src = fetchurl {
--    url = "https://git.xfce.org/archive/${pname}/snapshot/${pname}-${version}.tar.gz";
--    sha256 = "11k7m41jxkaqmpp5njkixw60q517xnw923mz34dnm1llx9ilvfk8";
+-  src = fetchFromGitHub {
+-    owner = "denesb";
+-    repo = "xfce4-i3-workspaces-plugin";
+-    rev = version;
+-    sha256 = "sha256-+tjxMr0UbE3BLdxBwNr2mZqKSQOOtw69FmN4rk4loyA=";
 -  };
 -
 -  nativeBuildInputs = [
--    autoreconfHook
 -    pkg-config
 -    intltool
 -  ];
 -
 -  buildInputs = [
--    gtkmm2
--    gnome2.libgnomecanvas
--    gnome2.libgnomecanvasmm
--    libgtop
+-    gtk3
+-    xfconf
 -    libxfce4ui
 -    libxfce4util
+-    xfce4-dev-tools
 -    xfce4-panel
--    lm_sensors
+-    i3ipc-glib
 -   ];
+-
+-  preConfigure = ''
+-    ./autogen.sh
+-    patchShebangs .
+-  '';
 -
 -  enableParallelBuilding = true;
 -
 -  meta = with lib; {
--    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin";
--    description = "Hardware monitor plugin for the XFCE4 panel";
--    license = licenses.gpl3;
+-    homepage = "https://github.com/denesb/xfce4-i3-workspaces-plugin";
+-    description = "Workspace switcher plugin for xfce4-panel which can be used for the i3 window manager";
+-    license = licenses.gpl3Plus;
 -    platforms = platforms.unix;
--    maintainers = [ maintainers.romildo ];
+-    maintainers = [ maintainers.berbiche ];
 -  };
 -}
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
 new file mode 100644
-index 000000000000..8afff65696d3
+index 000000000000..136b91a8a2f8
 --- /dev/null
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
-@@ -0,0 +1,40 @@
-+{ lib, stdenv, fetchurl, pkg-config, intltool, autoreconfHook, gnome2, gtkmm2,
-+  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm_sensors, xfce
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
+@@ -0,0 +1,46 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, intltool, gtk3
++, libxfce4ui, libxfce4util, xfconf, xfce4-dev-tools, xfce4-panel
++, i3ipc-glib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname  = "xfce4-hardware-monitor-plugin";
-+  version = "1.6.0";
++  pname = "xfce4-i3-workspaces-plugin";
++  version = "1.4.0";
 +
-+  src = fetchurl {
-+    url = "https://git.xfce.org/archive/${pname}/snapshot/${pname}-${version}.tar.gz";
-+    sha256 = "11k7m41jxkaqmpp5njkixw60q517xnw923mz34dnm1llx9ilvfk8";
++  src = fetchFromGitHub {
++    owner = "denesb";
++    repo = "xfce4-i3-workspaces-plugin";
++    rev = version;
++    sha256 = "sha256-+tjxMr0UbE3BLdxBwNr2mZqKSQOOtw69FmN4rk4loyA=";
 +  };
 +
 +  nativeBuildInputs = [
-+    autoreconfHook
 +    pkg-config
 +    intltool
 +  ];
 +
 +  buildInputs = [
-+    gtkmm2
-+    gnome2.libgnomecanvas
-+    gnome2.libgnomecanvasmm
-+    libgtop
++    gtk3
++    xfconf
 +    libxfce4ui
 +    libxfce4util
++    xfce4-dev-tools
 +    xfce4-panel
-+    lm_sensors
++    i3ipc-glib
 +   ];
++
++  preConfigure = ''
++    ./autogen.sh
++    patchShebangs .
++  '';
 +
 +  enableParallelBuilding = true;
 +
 +  meta = with lib; {
-+    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin";
-+    description = "Hardware monitor plugin for the XFCE4 panel";
-+    license = licenses.gpl3;
++    homepage = "https://github.com/denesb/xfce4-i3-workspaces-plugin";
++    description = "Workspace switcher plugin for xfce4-panel which can be used for the i3 window manager";
++    license = licenses.gpl3Plus;
 +    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
++    maintainers = [ maintainers.berbiche ];
 +  };
 +}
