@@ -1,22 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst-plugins-good: Add optional qt5Support
-Date: Sun, 31 Jan 2021 15:30:39 +0000
-Message-ID: <110608.rc567442290@nixpkgs.nixlore.dev>
-In-Reply-To: <110608.rc563176622@nixpkgs.nixlore.dev>
-References: <110608@nixpkgs.nixlore.dev> <110608.rc563176622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] [20.09] Staging next
+Date: Sun, 31 Jan 2021 16:06:31 +0000
+Message-ID: <111020.c770405177@nixpkgs.nixlore.dev>
+In-Reply-To: <111020@nixpkgs.nixlore.dev>
+References: <111020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110608#discussion_r567442290
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111020#issuecomment-770405177
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-> @@ -102,6 +104,13 @@ stdenv.mkDerivation rec {
->    ] ++ optionals gtkSupport [
->      # for gtksink
->      gtk3
-> +  ] ++ optionals qt5Support (with qt5; [
+> Oh, which patch is this?
 
-relevant documentation https://nixos.org/manual/nixpkgs/stable/#sec-language-qt
+this one https://github.com/NixOS/nixpkgs/pull/111375
