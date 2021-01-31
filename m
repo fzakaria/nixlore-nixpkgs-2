@@ -1,15 +1,22 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uboot: add ubootNanoPCT4 for NanoPC-T4
-Date: Sun, 31 Jan 2021 13:34:10 +0000
-Message-ID: <111034.c770383426@nixpkgs.nixlore.dev>
-In-Reply-To: <111034@nixpkgs.nixlore.dev>
-References: <111034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst-plugins-good: Add optional qt5Support
+Date: Sun, 31 Jan 2021 15:30:39 +0000
+Message-ID: <110608.rc567442290@nixpkgs.nixlore.dev>
+In-Reply-To: <110608.rc563176622@nixpkgs.nixlore.dev>
+References: <110608@nixpkgs.nixlore.dev> <110608.rc563176622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111034#issuecomment-770383426
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110608#discussion_r567442290
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to say thank you very much @tmountain for this. I was [doing some research](https://github.com/jakubgs/nixos-nanopc-t4) into running NixOS on my NanoPC T4 but as these kind of devices with uboot are not my area I was mostly just flailing around. Much appreciated, especially with the [wiki page instructions](https://nixos.wiki/wiki/NixOS_on_ARM/NanoPC-T4). Thanks!
+> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+> @@ -102,6 +104,13 @@ stdenv.mkDerivation rec {
+>    ] ++ optionals gtkSupport [
+>      # for gtksink
+>      gtk3
+> +  ] ++ optionals qt5Support (with qt5; [
+
+relevant documentation https://nixos.org/manual/nixpkgs/stable/#sec-language-qt
