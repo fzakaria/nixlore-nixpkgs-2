@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libschrift: 0.9.1 -> 0.10.0
-Date: Sun, 31 Jan 2021 19:14:54 +0000
-Message-ID: <111152.rc567470381@nixpkgs.nixlore.dev>
-In-Reply-To: <111152.patch.9102e70bb8a8@nixpkgs.nixlore.dev>
-References: <111152@nixpkgs.nixlore.dev> <111152.patch.9102e70bb8a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/artifactory: init at 1.9.0
+Date: Sun, 31 Jan 2021 19:15:09 +0000
+Message-ID: <111364.c770434120@nixpkgs.nixlore.dev>
+In-Reply-To: <111364@nixpkgs.nixlore.dev>
+References: <111364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111152#discussion_r567470381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111364#issuecomment-770434120
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libschrift/default.nix b/pkgs/development/libraries/libschrift/default.nix
-> @@ -2,18 +2,22 @@
-> [...]
->    };
-> 
->    postPatch = ''
->      substituteInPlace config.mk \
->        --replace "PREFIX = /usr/local" "PREFIX = $out"
-> +  '' + lib.optionalString stdenv.isDarwin ''
-> +    # on darwin unsigned long int != uint_fast32_t
-> +    sed -i 's/typedef unsigned long\s\+SFT_Glyph;/#include <stdint.h>\
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Should we use a patch for this? This could easily bit rot.
+Result of `nixpkgs-review pr 111364` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- prometheus-artifactory-exporter
