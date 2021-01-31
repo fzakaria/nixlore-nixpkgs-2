@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
-Date: Sun, 31 Jan 2021 18:58:48 +0000
-Message-ID: <100989.c770431508@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jan 2021 20:17:04 +0000
+Message-ID: <100989.c770443720@nixpkgs.nixlore.dev>
 In-Reply-To: <100989@nixpkgs.nixlore.dev>
 References: <100989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#issuecomment-770431508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#issuecomment-770443720
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also https://github.com/NixOS/nixpkgs/tree/master/doc/contributing and the language specific doc.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 100989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+9 packages built:
+
+- python37Packages.cassandra-driver
+- python37Packages.geomet
+- python37Packages.gremlinpython
+- python38Packages.cassandra-driver
+- python38Packages.geomet
+- python38Packages.gremlinpython
+- python39Packages.cassandra-driver
+- python39Packages.geomet
+- python39Packages.gremlinpython
