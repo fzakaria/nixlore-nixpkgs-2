@@ -1,35 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 6.7 -> 6.8.1
-Date: Sun, 31 Jan 2021 03:05:32 +0000
-Message-ID: <111311.c770317423@nixpkgs.nixlore.dev>
-In-Reply-To: <111311@nixpkgs.nixlore.dev>
-References: <111311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql11Packages.plpgsql_check: 1.15.1 -> 1.15.2
+Date: Sun, 31 Jan 2021 03:06:06 +0000
+Message-ID: <111377.merged.1612062366@nixpkgs.nixlore.dev>
+In-Reply-To: <111377@nixpkgs.nixlore.dev>
+References: <111377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111311#issuecomment-770317423
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111377
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 111311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package marked as broken and skipped:
-
-- gscan2pdf
-
-10 packages built:
-
-- frostwire
-- gradle (gradle_6)
-- impressive
-- jadx
-- mindustry
-- mindustry-server
-- mindustry-wayland
-- mucommander
-- mxisd
-- pdftk
+Merged into master as 2ed9e1e4adbb7363fd81f44818bdede7cc97bec2.
