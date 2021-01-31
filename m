@@ -1,30 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnused: add mic92 as maintainer
-Date: Sun, 31 Jan 2021 19:19:46 +0000
-Message-ID: <111489.patch.c31ba322dcfa@nixpkgs.nixlore.dev>
-In-Reply-To: <111489@nixpkgs.nixlore.dev>
-References: <111489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocaml-migrate-parsetree: use Dune 2
+Date: Sun, 31 Jan 2021 19:26:25 +0000
+Message-ID: <111490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111489/commits/c31ba322dcfafb15d4f66d5241d369c61309f8c8
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111490
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/gnused/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
-index 9115efa22dd3..23b2794bf13f 100644
---- a/pkgs/tools/text/gnused/default.nix
-+++ b/pkgs/tools/text/gnused/default.nix
-@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl3Plus;
- 
-     platforms = lib.platforms.unix;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ mic92 ];
-   };
- }
+Prepare for OCaml 4.12
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111490
+base-commit: 241780287ec5d2e44e7ac4608a7665b7961ac3ce
