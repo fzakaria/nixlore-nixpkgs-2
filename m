@@ -1,30 +1,25 @@
-From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lightdm-greeters/gtk: add type
-Date: Sun, 31 Jan 2021 11:43:06 +0000
-Message-ID: <111448.patch.c44f508e3e85@nixpkgs.nixlore.dev>
-In-Reply-To: <111448@nixpkgs.nixlore.dev>
-References: <111448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: fix zfs legacy mount
+Date: Sun, 31 Jan 2021 11:45:12 +0000
+Message-ID: <111375.rc567413482@nixpkgs.nixlore.dev>
+In-Reply-To: <111375.rc567356177@nixpkgs.nixlore.dev>
+References: <111375@nixpkgs.nixlore.dev> <111375.rc567356177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111448/commits/c44f508e3e85e8c5fd61510b3665f31a54470a92
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111375#discussion_r567413482
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/display-managers/lightdm-greeters/gtk.nix       | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -21,6 +21,13 @@ let
+>    buildKernel = any (n: n == configFile) [ "kernel" "all" ];
+>    buildUser = any (n: n == configFile) [ "user" "all" ];
+>  
+> +  # remove this patch at the next ZFS release
+> +  reapplyPathSanitizerPatch = fetchpatch {
+> +    url =
+> +      "https://github.com/openzfs/zfs/commit/03f036cbccdd8699f5fe8540ef317595a35bceb8.patch";
 
-diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
-index de932e6e840a..9c1dc1d1c12d 100644
---- a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
-@@ -88,6 +88,7 @@ in
-       cursorTheme = {
- 
-         package = mkOption {
-+          type = types.package;
-           default = pkgs.gnome3.adwaita-icon-theme;
-           defaultText = "pkgs.gnome3.adwaita-icon-theme";
-           description = ''
+Is there any code-formatting styleguide I can follow? I used https://github.com/nix-community/nixpkgs-fmt to format, as I thought this is used in the code base, but it completely reformatted the document (in particular the arguments in the top level function).
