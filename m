@@ -1,63 +1,33 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] luigi: remove dependency override on tornado_5
-Date: Sun, 31 Jan 2021 16:32:09 +0000
-Message-ID: <111480.patch.c0f250c99d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] chiaki: fix license information (GPLv3+ -> AGPLv3)
+Date: Sun, 31 Jan 2021 16:32:10 +0000
+Message-ID: <111480.patch.f6ed520cde62@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/c0f250c99d52a22ae50b01494fc19fbf852f8fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/f6ed520cde6245120f1e24472c0ae3338b5d34e7
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building luigi on python3, upstream supports the latest tornado
+This was changed by upstream in the 2.0 release and missed when we
+update the nixpkgs package.
 ---
- .../networking/cluster/luigi/default.nix            | 13 +++----------
- pkgs/top-level/python-packages.nix                  |  2 +-
- 2 files changed, 4 insertions(+), 11 deletions(-)
+ pkgs/games/chiaki/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/luigi/default.nix b/pkgs/applications/networking/cluster/luigi/default.nix
-index e0a6cd48d6ea..ef85494bd140 100644
---- a/pkgs/applications/networking/cluster/luigi/default.nix
-+++ b/pkgs/applications/networking/cluster/luigi/default.nix
-@@ -1,22 +1,15 @@
- { lib, python3 }:
- 
--let
--  python = python3.override {
--    self = python;
--    packageOverrides = self: super: {
--      tornado = super.tornado_5;
--    };
--  };
--in with python.pkgs; buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "luigi";
-   version = "3.0.2";
- 
--  src = fetchPypi {
-+  src = python3.pkgs.fetchPypi {
-     inherit pname version;
-     sha256 = "b4b1ccf086586d041d7e91e68515d495c550f30e4d179d63863fea9ccdbb78eb";
+diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+index 33abfe644651..6868c8a9e036 100644
+--- a/pkgs/games/chiaki/default.nix
++++ b/pkgs/games/chiaki/default.nix
+@@ -57,7 +57,7 @@ mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://git.sr.ht/~thestr4ng3r/chiaki";
+     description = "Free and Open Source PlayStation Remote Play Client";
+-    license = licenses.gpl3Plus;
++    license = licenses.agpl3Only;
+     maintainers = with maintainers; [ delroth ];
+     platforms = platforms.all;
    };
- 
--  propagatedBuildInputs = [ dateutil tornado_5 python-daemon boto3 ];
-+  propagatedBuildInputs = with python3.pkgs; [ dateutil tornado python-daemon boto3 ];
- 
-   # Requires tox, hadoop, and google cloud
-   doCheck = false;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc05cd506896..23efec76c1f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7780,7 +7780,7 @@ in {
-   # Used by circus and grab-site, 2020-08-29
-   tornado_4 = callPackage ../development/python-modules/tornado/4.nix { };
- 
--  # Used by luigi, 2020-08-29
-+  # Used by streamlit, graphite_beacon, 2021-01-29
-   tornado_5 = callPackage ../development/python-modules/tornado/5.nix { };
- 
-   towncrier = callPackage ../development/python-modules/towncrier { inherit (pkgs) git; };
