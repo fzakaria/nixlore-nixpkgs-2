@@ -1,22 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/darwin: set NIX_COREFOUNDATION_RPATH via hook
-Date: Sun, 31 Jan 2021 13:31:29 +0000
-Message-ID: <111385.rc567426957@nixpkgs.nixlore.dev>
-In-Reply-To: <111385.rc567393428@nixpkgs.nixlore.dev>
-References: <111385@nixpkgs.nixlore.dev> <111385.rc567393428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system/boot: add includeDefaultModules option
+Date: Sun, 31 Jan 2021 13:31:33 +0000
+Message-ID: <111452.c770383106@nixpkgs.nixlore.dev>
+In-Reply-To: <111452@nixpkgs.nixlore.dev>
+References: <111452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111385#discussion_r567426957
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111452#issuecomment-770383106
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -503,7 +506,6 @@ in rec {
->      targetPlatform = localSystem;
->  
->      preHook = commonPreHook + ''
-> -      export NIX_COREFOUNDATION_RPATH=${pkgs.darwin.CF}/Library/Frameworks
-
-I think that the ordering might be enforced by `extraBuildInputs`, but just in case there is a simple bash logic in corefoundation-setup-hook.sh to avoid overriding `NIX_COREFOUNDATION_RPATH`.
+The change looks good to me.
+By the way, this note is from NixOS prehistory (at least 12 years old):
+```
+# Note: most of these (especially the SATA/PATA modules)
+# shouldn't be included by default since nixos-generate-config
+# detects them, but I'm keeping them for now for backwards
+# compatibility.
+```
+It's probably a good time to remove them.
