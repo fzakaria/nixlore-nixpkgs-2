@@ -1,32 +1,31 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bind: update zone file type
-Date: Sun, 31 Jan 2021 14:00:29 +0000
-Message-ID: <111470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bind: update zone file type
+Date: Sun, 31 Jan 2021 14:00:30 +0000
+Message-ID: <111470.patch.58ab3a324955@nixpkgs.nixlore.dev>
+In-Reply-To: <111470@nixpkgs.nixlore.dev>
+References: <111470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111470/commits/58ab3a3249555ce115b5c9d7eb25cd378719a89a
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#110131
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111470
-base-commit: 96a2e56d2b32e99fc6ba164bd0fb5bcedcf2c678
+ nixos/modules/services/networking/bind.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index e1b997b6a868..e507e8ce9eeb 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -18,7 +18,7 @@ let
+       type = types.bool;
+     };
+     file = mkOption {
+-      type = types.str;
++      type = types.either types.str types.path;
+       description = "Zone file resource records contain columns of data, separated by whitespace, that define the record.";
+     };
+     masters = mkOption {
