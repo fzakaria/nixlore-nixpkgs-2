@@ -1,46 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] solr: clean up aliases
-Date: Sun, 31 Jan 2021 16:31:31 +0000
-Message-ID: <111480.patch.92bd9e10e99e@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] solr: 8.6.1 -> 8.6.3
+Date: Sun, 31 Jan 2021 16:31:32 +0000
+Message-ID: <111480.patch.6f6ff90f61d4@nixpkgs.nixlore.dev>
 In-Reply-To: <111480@nixpkgs.nixlore.dev>
 References: <111480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/92bd9e10e99e86bb295567101f2216d84159e1e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480/commits/6f6ff90f61d470f3e87d99b35da6b3e1a619a770
 X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since solr_7 actually refers to version 8, it is removed.
-The alias solr_8 is moved to aliases.nix.
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ pkgs/servers/search/solr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 22ceedfe4e10..0d37e1235545 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -609,6 +609,7 @@ mapAliases ({
-   smugline = throw "smugline has been removed from nixpkgs, as it's unmaintained and depends on deprecated libraries."; # added 2020-11-04
-   slim = throw "slim has been removed. Please use a different display-manager"; # added 2019-11-11
-   slimThemes = throw "slimThemes has been removed because slim has been also"; # added 2019-11-11
-+  solr_8 = solr; # added 2021-01-30
-   spectral = neochat; # added 2020-12-27
-   sundials_3 = throw "sundials_3 was removed in 2020-02. outdated and no longer needed";
+diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
+index 52bb37a81863..2b22c38143c7 100644
+--- a/pkgs/servers/search/solr/default.nix
++++ b/pkgs/servers/search/solr/default.nix
+@@ -2,11 +2,11 @@
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 172406ec7104..f7c74d2f01ca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7911,8 +7911,6 @@ in
-   sonar-scanner-cli = callPackage ../tools/security/sonar-scanner-cli { };
+ stdenv.mkDerivation rec {
+   pname = "solr";
+-  version = "8.6.1";
++  version = "8.6.3";
  
-   solr = callPackage ../servers/search/solr { };
--  solr_7 = solr;
--  solr_8 = solr;
+   src = fetchurl {
+     url = "mirror://apache/lucene/${pname}/${version}/${pname}-${version}.tgz";
+-    sha256 = "0ds6zjsnwgpcmivzi7d6yqdmyn2mhf3k8g7xp26yfpm7f12gpq4g";
++    sha256 = "0mbbmamajamxzcvdlrzx9wmv26kg9nhg9bzazk176dhhx3rjajf2";
+   };
  
-   solvespace = callPackage ../applications/graphics/solvespace { };
- 
+   nativeBuildInputs = [ makeWrapper ];
