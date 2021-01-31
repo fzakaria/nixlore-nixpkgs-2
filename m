@@ -1,15 +1,31 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Agda packages are incompatible with -Werror
-Date: Sun, 31 Jan 2021 13:08:42 +0000
-Message-ID: <111460.c770380160@nixpkgs.nixlore.dev>
-In-Reply-To: <111460@nixpkgs.nixlore.dev>
-References: <111460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imap-tools: init at 0.37.0
+Date: Sun, 31 Jan 2021 13:09:06 +0000
+Message-ID: <111464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111460#issuecomment-770380160
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111464
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this approach, one could also offer a wrapped agda executable that applies the options given in nix. Then the user only needs to remember to add all such options in the nix expression, and not on the command line.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111464
+base-commit: cb06a8a558258ac627769f0f1f66e9b5c35baedc
