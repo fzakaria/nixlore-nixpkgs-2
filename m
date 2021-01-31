@@ -1,27 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Second attempt at adding PeerTube package
-Date: Sun, 31 Jan 2021 08:39:51 +0000
-Message-ID: <106492.rc567389421@nixpkgs.nixlore.dev>
-In-Reply-To: <106492.patch.616453e6df26@nixpkgs.nixlore.dev>
-References: <106492@nixpkgs.nixlore.dev> <106492.patch.616453e6df26@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 97: subversion-1.9.12: 1 advisory [6.5]
+Date: Sun, 31 Jan 2021 08:40:25 +0000
+Message-ID: <106244.closed.1612082425@nixpkgs.nixlore.dev>
+In-Reply-To: <106244@nixpkgs.nixlore.dev>
+References: <106244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r567389421
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106244
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8767,6 +8767,12 @@
-> [...]
->      name = "Stefan Junker";
->    };
-> +  stevenroose = {
-> +    email = "github@stevenroose.org";
-> +    github = "stevenroose";
-> +    githubId = 853468;
-> +    name = "Steven Roose";
-> +  };
-
-Can you split this into a seperate commit?
+Closed.
