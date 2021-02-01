@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenstore: propagate stdlib-shims
-Date: Mon, 01 Feb 2021 23:38:41 +0000
-Message-ID: <111507.closed.1612222721@nixpkgs.nixlore.dev>
-In-Reply-To: <111507@nixpkgs.nixlore.dev>
-References: <111507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovito: init at 3.4.0
+Date: Mon, 01 Feb 2021 23:38:44 +0000
+Message-ID: <111396.merged.1612222724@nixpkgs.nixlore.dev>
+In-Reply-To: <111396@nixpkgs.nixlore.dev>
+References: <111396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111507
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111396
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d21b1b26a174249e9d3277b5af33a075aaadb1ab.
