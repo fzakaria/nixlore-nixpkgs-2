@@ -1,37 +1,33 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oraclejdk11: 11.0.8 -> 11.0.10
-Date: Mon, 01 Feb 2021 09:10:39 +0000
-Message-ID: <111532.patch.036dc53af03a@nixpkgs.nixlore.dev>
-In-Reply-To: <111532@nixpkgs.nixlore.dev>
-References: <111532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2020.Q4.6 -> 2021.Q1.2
+Date: Mon, 01 Feb 2021 09:10:44 +0000
+Message-ID: <111533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111532/commits/036dc53af03ae2da0d650753ad7332b1848f784d
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111533
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/oraclejdk/jdk11-linux.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+2021.Q1.2 was released: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q1.2
 
-diff --git a/pkgs/development/compilers/oraclejdk/jdk11-linux.nix b/pkgs/development/compilers/oraclejdk/jdk11-linux.nix
-index 7e0e5cae7ca5..eafe23c8e76d 100644
---- a/pkgs/development/compilers/oraclejdk/jdk11-linux.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk11-linux.nix
-@@ -9,12 +9,12 @@
- 
- let result = stdenv.mkDerivation rec {
-   pname = "oraclejdk";
--  version = "11.0.8";
-+  version = "11.0.10";
- 
-   src = requireFile {
-     name = "jdk-${version}_linux-x64_bin.tar.gz";
-     url = "https://www.oracle.com/java/technologies/javase-jdk11-downloads.html";
--    sha256 = "6390878c91e29bad7b2483eb0b470620bd145269600f3b6a9d65724e6f83b6fd";
-+    sha256 = "94bd34f85ee38d3ef59e5289ec7450b9443b924c55625661fffe66b03f2c8de2";
-   };
- 
-   installPhase = ''
+###### Things done
+
+- [x] Tested vkcube and Dota 2
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111533
+base-commit: 4695a7ca51250d52aba5857fb0748c81fbdce526
