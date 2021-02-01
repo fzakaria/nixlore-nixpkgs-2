@@ -1,35 +1,66 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firewall: support multicast
-Date: Mon, 01 Feb 2021 08:59:06 +0000
-Message-ID: <111531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firewall: support multicast
+Date: Mon, 01 Feb 2021 08:59:07 +0000
+Message-ID: <111531.patch.737253f9d884@nixpkgs.nixlore.dev>
+In-Reply-To: <111531@nixpkgs.nixlore.dev>
+References: <111531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111531/commits/737253f9d884e1339ade8b1ce1ae4a03a6d6f9a1
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Instead of having multicast support commented out, make it configurable (and defaulting to off).
-
-Been using this for *years* - just didn't get around to upstreaming it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111531
-base-commit: 4695a7ca51250d52aba5857fb0748c81fbdce526
+ .../modules/services/networking/firewall.nix  | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index cdc3a172ea70..fa37b43f77cc 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -179,9 +179,15 @@ let
+       ) cfg.allowedUDPPortRanges
+     ) allInterfaces)}
+ 
+-    # Accept IPv4 multicast.  Not a big security risk since
+-    # probably nobody is listening anyway.
+-    #iptables -A nixos-fw -d 224.0.0.0/4 -j nixos-fw-accept
++    ${optionalString cfg.allowBroadcast ''
++      # Accept broadcast.
++      ip46tables -A nixos-fw -m pkttype --pkt-type broadcast -j nixos-fw-accept
++    ''}
++
++    ${optionalString cfg.allowMulticast ''
++      # Accept multicast.
++      ip46tables -A nixos-fw -m pkttype --pkt-type multicast -j nixos-fw-accept
++    ''}
+ 
+     # Optionally respond to ICMPv4 pings.
+     ${optionalString cfg.allowPing ''
+@@ -402,6 +408,24 @@ in
+           '';
+       };
+ 
++      allowBroadcast = mkOption {
++        type = types.bool;
++        default = false;
++        description =
++          ''
++            Whether to allow broadcast traffic.
++          '';
++      };
++
++      allowMulticast = mkOption {
++        type = types.bool;
++        default = false;
++        description =
++          ''
++            Whether to allow multicast traffic.
++          '';
++      };
++
+       pingLimit = mkOption {
+         type = types.nullOr (types.separatedString " ");
+         default = null;
