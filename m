@@ -1,32 +1,31 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hoogle: fix type for haskellPackages
-Date: Mon, 01 Feb 2021 09:21:29 +0000
-Message-ID: <111536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hoogle: fix type for haskellPackages
+Date: Mon, 01 Feb 2021 09:21:30 +0000
+Message-ID: <111536.patch.5546dcf162bb@nixpkgs.nixlore.dev>
+In-Reply-To: <111536@nixpkgs.nixlore.dev>
+References: <111536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111536/commits/5546dcf162bba0f00070a285177e362f6d551893
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I broke the hoogle types with my last pr...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111536
-base-commit: f5daa8ab31fb910712b3e1e71ae46818bc9e33b3
+ nixos/modules/services/development/hoogle.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
+index bd55483f46d8..502e9792326e 100644
+--- a/nixos/modules/services/development/hoogle.nix
++++ b/nixos/modules/services/development/hoogle.nix
+@@ -41,7 +41,7 @@ in {
+     haskellPackages = mkOption {
+       description = "Which haskell package set to use.";
+       default = pkgs.haskellPackages;
+-      type = types.package;
++      type = types.functionTo (types.listOf types.package);
+       defaultText = "pkgs.haskellPackages";
+     };
+ 
