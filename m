@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-01-25 -> 2021-02-01
-Date: Mon, 01 Feb 2021 17:21:53 +0000
-Message-ID: <111582.merged.1612200113@nixpkgs.nixlore.dev>
-In-Reply-To: <111582@nixpkgs.nixlore.dev>
-References: <111582@nixpkgs.nixlore.dev>
+Subject: Re: `services.phpfpm` creates a master process for every pool
+Date: Mon, 01 Feb 2021 17:38:16 +0000
+Message-ID: <111570.c771029058@nixpkgs.nixlore.dev>
+In-Reply-To: <111570@nixpkgs.nixlore.dev>
+References: <111570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111570#issuecomment-771029058
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ec02913279188964b7d9e16e8773996353117d0.
+https://github.com/NorfairKing/nixpkgs/tree/phpfpm-hack I hacked together a solution for our issue here.
+It's definitely a bit hacky because it doesn't allow a per-pool php process anymore, for example.
+@aanderse I'd still like to see your module :D
