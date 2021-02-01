@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm-luks: add license
-Date: Mon, 01 Feb 2021 18:21:01 +0000
-Message-ID: <111589.merged.1612203661@nixpkgs.nixlore.dev>
-In-Reply-To: <111589@nixpkgs.nixlore.dev>
-References: <111589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: fix startup by setting systemd as cgroup driver
+Date: Mon, 01 Feb 2021 18:22:16 +0000
+Message-ID: <111590.r580639899@nixpkgs.nixlore.dev>
+In-Reply-To: <111590@nixpkgs.nixlore.dev>
+References: <111590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111590#pullrequestreview-580639899
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b6a9dc85ce0531f1b464899766bb00053a0e209.
+Changes requested.
+
+Seems like the right fix because it also improves stability according to the docs, but does require instructions in the release notes, because of the following:
+
+> Changing the cgroup driver of a Node that has joined a cluster is strongly not recommended.
+If the kubelet has created Pods using the semantics of one cgroup driver, changing the container runtime to another cgroup driver can cause errors when trying to re-create the Pod sandbox for such existing Pods. Restarting the kubelet may not solve such errors.
+
+> If you have automation that makes it feasible, replace the node with another using the updated configuration, or reinstall it using automation.
+
+  -- https://kubernetes.io/docs/setup/production-environment/container-runtimes/#cgroup-drivers
