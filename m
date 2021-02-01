@@ -1,47 +1,45 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] fakeroot: fix build w/glibc-2.33
-Date: Mon, 01 Feb 2021 23:15:41 +0000
-Message-ID: <111616.patch.6e50ffe704be@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] zig: add upstream patch to allow glibc 2.33 builds
+Date: Mon, 01 Feb 2021 23:15:42 +0000
+Message-ID: <111616.patch.c1d014a975d5@nixpkgs.nixlore.dev>
 In-Reply-To: <111616@nixpkgs.nixlore.dev>
 References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616/commits/6e50ffe704be17b6c1497e96ea65c59e9ed10ffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616/commits/c1d014a975d58112ca678745eb3af5e1206fe1ea
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/fakeroot/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/zig/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/system/fakeroot/default.nix b/pkgs/tools/system/fakeroot/default.nix
-index 0e4f51c7ea6c..bf42e987c4d3 100644
---- a/pkgs/tools/system/fakeroot/default.nix
-+++ b/pkgs/tools/system/fakeroot/default.nix
-@@ -9,7 +9,23 @@ stdenv.mkDerivation rec {
-     sha256 = "1xpl0s2yjyjwlf832b6kbkaa5921liybaar13k7n45ckd9lxd700";
+diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
+index 60ca574f1ccb..9a01373cf2b2 100644
+--- a/pkgs/development/compilers/zig/default.nix
++++ b/pkgs/development/compilers/zig/default.nix
+@@ -4,6 +4,7 @@
+ , llvmPackages
+ , libxml2
+ , zlib
++, fetchpatch
+ }:
+ 
+ let
+@@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-bILjcKX8jPl2n1HRYvYRb7jJkobwqmSJ+hHXSn9n2ag=";
    };
  
--  patches = lib.optional stdenv.isLinux ./einval.patch
-+  patches = lib.optionals stdenv.isLinux [
-+    ./einval.patch
++  patches = [
++    # glibc 2.33 support
++    (fetchpatch {
++      url = "https://github.com/ziglang/zig/commit/0fee4b55a8c58791238efe6bf2da5ce3435a5cc1.patch";
++      sha256 = "sha256-waVtolUlmGrfiRk4tWsSOij5MfUc+g57DatC6GtSx6c=";
++    })
++  ];
 +
-+    # glibc 2.33 patches from ArchLinux
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/packages/fakeroot/trunk/fakeroot-1.25.3-glibc-2.33-fix-1.patch";
-+      sha256 = "sha256-F6BcxYInSLu7Fxg6OmMZDhTWoLqsc//yYPlTZqQQl68=";
-+    })
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/packages/fakeroot/trunk/fakeroot-1.25.3-glibc-2.33-fix-2.patch";
-+      sha256 = "sha256-ifpJxhk6MyQpFolC1hIAAUjcHmOHVU1D25tRwpu2S/k=";
-+    })
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/packages/fakeroot/trunk/fakeroot-1.25.3-glibc-2.33-fix-3.patch";
-+      sha256 = "sha256-o2Xm4C64Ny9TL8fjsZltjO1CdJ4VGwqZ+LnufVL5Sq8=";
-+    })
-+  ]
-   # patchset from brew
-   ++ lib.optionals stdenv.isDarwin [
-     (fetchpatch {
+   nativeBuildInputs = [
+     cmake
+     llvmPackages.llvm.dev
