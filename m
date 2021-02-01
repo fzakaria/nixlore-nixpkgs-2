@@ -1,30 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Mon, 01 Feb 2021 14:00:05 +0000
-Message-ID: <111551.rc567845550@nixpkgs.nixlore.dev>
-In-Reply-To: <111551.patch.e3d705e60162@nixpkgs.nixlore.dev>
-References: <111551@nixpkgs.nixlore.dev> <111551.patch.e3d705e60162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmonad: fix type error for haskellPackages
+Date: Mon, 01 Feb 2021 14:02:36 +0000
+Message-ID: <111534.rc567847211@nixpkgs.nixlore.dev>
+In-Reply-To: <111534.patch.07e947ce00b0@nixpkgs.nixlore.dev>
+References: <111534@nixpkgs.nixlore.dev> <111534.patch.07e947ce00b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111551#discussion_r567845550
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111534#discussion_r567847211
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-> @@ -251,11 +251,10 @@ in
->  
->        videoDrivers = mkOption {
->          type = types.listOf types.str;
-> -        # !!! We'd like "nv" here, but it segfaults the X server.
-> -        default = [ "radeon" "cirrus" "vesa" "modesetting" ];
-> +        default = [ "amdgpu" "radeon" "nouveau" "modesetting" "fbdev" ];
+> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+> @@ -43,7 +43,7 @@ in {
+>        haskellPackages = mkOption {
+>          default = pkgs.haskellPackages;
+>          defaultText = "pkgs.haskellPackages";
+> -        type = types.package;
+> +        type = types.functionTo (types.listOf types.package);
 
-Just to summary the discussion of the other PR #100402:
-- `amdgpu` and `radeon` works for both new and old AMD GPUs
-- `nouveau` for NVIDIA GPUs
-- `modesetting` for almost everything else
-- `fbdev` is fallback if `modesetting` fails
+It isn't a function.
 
-`fbdev` seems a better fallback than `vesa` because VESA is only required for old BIOS systems (most GPUs should still support it though), while `fbdev` works almost every time there is a working framebuffer (i.e.: kernel TTY). It also seems compatible with EFI's framebuffer.
+I don't think we can do better than this without compromising performance.
+
+```suggestion
+        # unspecified: Avoid the cost of evaluating _every package_ in the `haskellPackages` attrset.
+        type = types.attrsOf types.unspecified;
+```
+
+This is lazy enough, because:
+
+```
+nix-repl> (lib.types.attrsOf lib.types.unspecified).check { a = builtins.throw "too strict"; } 
+true
+```
+
+I suppose we could set a `_type = "haskellPackages";` attribute in those package sets so we can catch the mistake without the cost, but let's fix this first.
