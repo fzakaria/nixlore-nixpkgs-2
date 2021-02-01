@@ -1,15 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.panflute: init at 2.0.5
-Date: Mon, 01 Feb 2021 12:14:05 +0000
-Message-ID: <111463.c770812925@nixpkgs.nixlore.dev>
-In-Reply-To: <111463@nixpkgs.nixlore.dev>
-References: <111463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2020.Q4.6 -> 2021.Q1.2
+Date: Mon, 01 Feb 2021 12:15:57 +0000
+Message-ID: <111533.r580293971@nixpkgs.nixlore.dev>
+In-Reply-To: <111533@nixpkgs.nixlore.dev>
+References: <111533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111463#issuecomment-770812925
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111533#pullrequestreview-580293971
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Synthetica9 can I push fixes for the nitpicks to your branch?
+Approved.
+
+LGTM
+
+Result of `nixpkgs-review pr 111533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- amdvlk
+- driversi686Linux.amdvlk
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
