@@ -1,46 +1,33 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mediawiki: 1.35.0 -> 1.35.1
-Date: Mon, 01 Feb 2021 11:25:22 +0000
-Message-ID: <111550.patch.9425cf253562@nixpkgs.nixlore.dev>
-In-Reply-To: <111550@nixpkgs.nixlore.dev>
-References: <111550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xserver: use modern video drivers
+Date: Mon, 01 Feb 2021 11:28:44 +0000
+Message-ID: <111551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111550/commits/9425cf253562905d38e35b2a9861923919a7d60f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111551
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/1.35.1/RELEASE-NOTES-1.35
+This is a rebase of https://github.com/NixOS/nixpkgs/pull/100402
 
-Main motivation is to pull the security fixes for:
- * CVE-2020-35474
- * CVE-2020-35478
- * CVE-2020-35479
- * CVE-2020-35477
- * CVE-2020-35480
+###### Things done
 
-(cherry picked from commit 41abb0383c2a3facfdb8772f78aaef5d3fd75bb3)
+I tested the changes to the manual (in particular it builds).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
-index 78f01f19faaf..07494fb2c872 100644
---- a/pkgs/servers/web-apps/mediawiki/default.nix
-+++ b/pkgs/servers/web-apps/mediawiki/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.35.0";
-+  version = "1.35.1";
- 
-   src = with stdenv.lib; fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
--    sha256 = "1m1f7yaabmfpp3ma394j9nqhx9xv47vpbc48qrbknlq3xhfvqzrs";
-+    sha256 = "05g3mgyi789drhzk3wclkyw4f06mz21q90m2c0z6zshn98fscrcf";
-   };
- 
-   prePatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/111551
+base-commit: 6aa26c8623b5f91c5a7e9fd9c82ed08c3066b905
