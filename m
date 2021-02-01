@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlsxgrep: init at 0.0.23
-Date: Sun, 31 Jan 2021 06:42:05 +0000
-Message-ID: <96352.r579859385@nixpkgs.nixlore.dev>
-In-Reply-To: <96352@nixpkgs.nixlore.dev>
-References: <96352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_netsurf:_3.9_=E2=86=92_3.10?=
+Date: Mon, 01 Feb 2021 16:21:50 +0000
+Message-ID: <96177.c770977681@nixpkgs.nixlore.dev>
+In-Reply-To: <96177@nixpkgs.nixlore.dev>
+References: <96177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96352#pullrequestreview-579859385
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96177#issuecomment-770977681
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine on Linux and macOS. Please rebase on `master`.
+superseded by https://github.com/NixOS/nixpkgs/pull/98991
