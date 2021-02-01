@@ -1,37 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python37Packages.databricks-connect: 7.3.6 -> 7.3.7
-Date: Mon, 01 Feb 2021 15:15:40 +0000
-Message-ID: <111575.patch.9b1b5a217605@nixpkgs.nixlore.dev>
-In-Reply-To: <111575@nixpkgs.nixlore.dev>
-References: <111575@nixpkgs.nixlore.dev>
+Subject: Re: `services.phpfpm` creates a master process for every pool
+Date: Mon, 01 Feb 2021 15:17:20 +0000
+Message-ID: <111570.c770932090@nixpkgs.nixlore.dev>
+In-Reply-To: <111570@nixpkgs.nixlore.dev>
+References: <111570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111575/commits/9b1b5a217605280448e8c8336a2ab2147cd8616f
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111570#issuecomment-770932090
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dea5338c45b987417c6fb67058bb55ca3ceee6eb)
----
- .../development/python-modules/databricks-connect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@karantan 
+I'm against creating only one master pool **by default** because the isolation of the master process is not good in phpfpm. https://git.php.net/?p=php-src.git;a=blobdiff;f=ext/opcache/README;h=d5513c51cea1559ae6016d825c58e31178517fea;hp=693a7b4e3cc0a2a58e74130d0c0a8f37f6fdbbe2;hb=ecba563f2fa1e027ea91b9ee0d50611273852995;hpb=e922d89f667a228e440ef089ba4a81a7eb817816
+```diff
+--- a/ext/opcache/README
++++ b/ext/opcache/README
+@@ -102,6 +102,16 @@ opcache.validate_timestamps (default "1")
+        The frequency of the check is controlled by the directive
+        "opcache.revalidate_freq".
+ 
++opcache.validate_permission (default "0")
++       Leads OPcache to check file readability on each access to cached file.
++       This directive should be enabled in shared hosting environment, when few
++       users (PHP-FPM pools) reuse the common OPcache shared memory.
++
++opcache.validate_root (default "0")
++       This directive prevents file name collisions in different "chroot"
++       environments. It should be enabled for sites that may serve requests in
++       different "chroot" environments.
++
+ opcache.revalidate_freq (default "2")
+        How often (in seconds) to check file timestamps for changes to the shared
+        memory storage allocation. ("1" means validate once per second, but only
+```
+https://ma.ttias.be/mitigating-phps-long-standing-issue-opcache-leaking-sensitive-data/
+shows that they don't pay lots of attention. The APCu cache is also in the master process afaik. Also restarts would affect every service.
 
-diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-index 14c1dd30d137..299fa8240340 100644
---- a/pkgs/development/python-modules/databricks-connect/default.nix
-+++ b/pkgs/development/python-modules/databricks-connect/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "databricks-connect";
--  version = "7.3.6";
-+  version = "7.3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e3f72ba94c8da6b5aae44ca6133a46206e378609ec0aefadfbdc9a3722afd8d1";
-+    sha256 = "35ead50a0550e65a7d6fd78e2c8e54095b53514fba85180768a2dbcdd3f2cf0b";
-   };
- 
-   sourceRoot = ".";
+Maybe these values should be set by default on NixOS?
