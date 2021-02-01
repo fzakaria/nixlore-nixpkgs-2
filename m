@@ -1,21 +1,20 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.09] pythonPackages.databricks-connect: 7.1.0 -> 7.3.7
-Date: Mon, 01 Feb 2021 15:23:10 +0000
-Message-ID: <111575.c770936466@nixpkgs.nixlore.dev>
-In-Reply-To: <111575@nixpkgs.nixlore.dev>
-References: <111575@nixpkgs.nixlore.dev>
+Subject: Re: `services.phpfpm` creates a master process for every pool
+Date: Mon, 01 Feb 2021 15:24:01 +0000
+Message-ID: <111570.c770937108@nixpkgs.nixlore.dev>
+In-Reply-To: <111570@nixpkgs.nixlore.dev>
+References: <111570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111575#issuecomment-770936466
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111570#issuecomment-770937108
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@mohe2015 Perhaps there should be one more level in the config:
 
-  3 packages built:
+`services.phpfpm.pools.${app}` -> `services.phpfpm.masters.${masterName}.pools.${app}`.
+I'm happy to do the work that's necessary to make this happen.
 
-- python27Packages.databricks-connect
-- python37Packages.databricks-connect
-- python38Packages.databricks-connect
+CC @aanderse
