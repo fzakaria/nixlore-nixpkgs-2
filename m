@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: gogs-0.11.91: 3 advisories [8.8]
-Date: Mon, 01 Feb 2021 11:30:13 +0000
-Message-ID: <90819.closed.1612179013@nixpkgs.nixlore.dev>
-In-Reply-To: <90819@nixpkgs.nixlore.dev>
-References: <90819@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: libsixel-1.8.6: 1 advisory [6.5]
+Date: Mon, 01 Feb 2021 16:10:17 +0000
+Message-ID: <90869.closed.1612195817@nixpkgs.nixlore.dev>
+In-Reply-To: <90869@nixpkgs.nixlore.dev>
+References: <90869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90819
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90869
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
