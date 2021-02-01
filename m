@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] libav: mark as insecure
-Date: Mon, 01 Feb 2021 12:41:05 +0000
-Message-ID: <111330.c770827816@nixpkgs.nixlore.dev>
-In-Reply-To: <111330@nixpkgs.nixlore.dev>
-References: <111330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: xdg_utils -> xdg-utils
+Date: Mon, 01 Feb 2021 12:45:51 +0000
+Message-ID: <111519.c770830611@nixpkgs.nixlore.dev>
+In-Reply-To: <111519@nixpkgs.nixlore.dev>
+References: <111519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-770827816
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111519#issuecomment-770830611
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @erikarvstedt @peti @romildo Can we make `untrunc` an alias of `untrunc-anthwlock`?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It is ok for me. [`untrunc-anthwlock`](https://github.com/anthwlock/untrunc) has more features than [`untrunc`](https://github.com/ponchio/untrunc).
+https://discourse.nixos.org/t/flaw-in-nix-integration-of-stack/11288/11
