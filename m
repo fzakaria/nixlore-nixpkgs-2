@@ -1,37 +1,38 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] beets: unstable-2020-12-22 -> unstable-2021-01-29
-Date: Mon, 01 Feb 2021 02:34:04 +0000
-Message-ID: <111516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beets: use unstableGitUpdater
+Date: Mon, 01 Feb 2021 02:34:05 +0000
+Message-ID: <111516.patch.8094392757e2@nixpkgs.nixlore.dev>
+In-Reply-To: <111516@nixpkgs.nixlore.dev>
+References: <111516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111516/commits/8094392757e2ba0b73d7eea14a8dc4e61924c1ff
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Maintenance.
-```
-- beets: use unstableGitUpdater
-- beets: unstable-2020-12-22 -> unstable-2021-01-29
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111516
-base-commit: 86d5d9650d39128b028d0de33c5354cc20bb4608
+ pkgs/tools/audio/beets/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
+index f72692c845c7..c4a8930f58e3 100644
+--- a/pkgs/tools/audio/beets/default.nix
++++ b/pkgs/tools/audio/beets/default.nix
+@@ -2,6 +2,7 @@
+ , pythonPackages, imagemagick, gobject-introspection, gst_all_1
+ , runtimeShell
+ , fetchpatch
++, unstableGitUpdater
+ 
+ # Attributes needed for tests of the external plugins
+ , callPackage, beets
+@@ -290,6 +291,7 @@ in pythonPackages.buildPythonApplication rec {
+ 
+   passthru = {
+     externalPlugins = plugins;
++    updateScript = unstableGitUpdater { url = "https://github.com/beetbox/beets"; };
+   };
+ 
+   meta = {
