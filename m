@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/shell: added environment.shellFiles option
-Date: Sat, 30 Jan 2021 23:14:34 +0000
-Message-ID: <89943.closed.1612048474@nixpkgs.nixlore.dev>
-In-Reply-To: <89943@nixpkgs.nixlore.dev>
-References: <89943@nixpkgs.nixlore.dev>
+Subject: Re: php --ini has unexpected output when built with xml extension
+Date: Mon, 01 Feb 2021 04:05:17 +0000
+Message-ID: <89913.c770548970@nixpkgs.nixlore.dev>
+In-Reply-To: <89913@nixpkgs.nixlore.dev>
+References: <89913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89943
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89913#issuecomment-770548970
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm still interested in coming back to this at some point so I'll mention now to remove the stale marker.
