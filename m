@@ -1,21 +1,34 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yuzu-mainline: 482 -> 517 && yuzu-ea: init at 1377
-Date: Mon, 01 Feb 2021 04:09:02 +0000
-Message-ID: <110810.c770549911@nixpkgs.nixlore.dev>
-In-Reply-To: <110810@nixpkgs.nixlore.dev>
-References: <110810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.gradient: build fix
+Date: Mon, 01 Feb 2021 07:37:37 +0000
+Message-ID: <110565.c770640729@nixpkgs.nixlore.dev>
+In-Reply-To: <110565@nixpkgs.nixlore.dev>
+References: <110565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110810#issuecomment-770549911
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110565#issuecomment-770640729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Result of `nixpkgs-review pr 110565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
+13 packages built:
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+- python37Packages.gradient
+- python37Packages.gradient-utils
+- python37Packages.halo
+- python37Packages.log-symbols
+- python37Packages.spinners
+- python38Packages.gradient
+- python38Packages.gradient-utils
+- python38Packages.halo
+- python38Packages.log-symbols
+- python38Packages.spinners
+- python39Packages.halo
+- python39Packages.log-symbols
+- python39Packages.spinners
