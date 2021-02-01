@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lout: add patch for CVE-2019-19917 and CVE-2019-19918
-Date: Mon, 01 Feb 2021 16:50:22 +0000
-Message-ID: <111563.merged.1612198222@nixpkgs.nixlore.dev>
-In-Reply-To: <111563@nixpkgs.nixlore.dev>
-References: <111563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 5.1.0 -> 5.1.2
+Date: Mon, 01 Feb 2021 16:50:37 +0000
+Message-ID: <111571.c770997226@nixpkgs.nixlore.dev>
+In-Reply-To: <111571@nixpkgs.nixlore.dev>
+References: <111571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111571#issuecomment-770997226
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21b5924f246bce763cf57a606bd601876eecda11.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 111571` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- teleport
