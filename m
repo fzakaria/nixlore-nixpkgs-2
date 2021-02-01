@@ -1,28 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-fonts: 2019-07-14 -> unstable-2021-01-19
-Date: Mon, 01 Feb 2021 11:55:35 +0000
-Message-ID: <110027.c770802148@nixpkgs.nixlore.dev>
-In-Reply-To: <110027@nixpkgs.nixlore.dev>
-References: <110027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
+Date: Mon, 01 Feb 2021 12:18:18 +0000
+Message-ID: <109711.c770815175@nixpkgs.nixlore.dev>
+In-Reply-To: <109711@nixpkgs.nixlore.dev>
+References: <109711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110027#issuecomment-770802148
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#issuecomment-770815175
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the `inconsolata` package:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-[pbb@regolith:~/proj/nixpkgs]$ l old/share/fonts/truetype/inconsolata/
-Permissions Size User Date Modified Name
-.r--r--r--  108k root  1 Jan  1970  Inconsolata-Bold.ttf
-.r--r--r--   95k root  1 Jan  1970  Inconsolata-Regular.ttf
-
-[pbb@regolith:~/proj/nixpkgs]$ l new/share/fonts/truetype/inconsolata/
-Permissions Size User Date Modified Name
-.r--r--r--  347k root  1 Jan  1970  Inconsolata[wdth,wght].ttf
-
-[pbb@regolith:~/proj/nixpkgs]$
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/454
