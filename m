@@ -1,35 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gdk-pixbuf: add patch for CVE-2020-29385
-Date: Mon, 01 Feb 2021 22:02:48 +0000
-Message-ID: <111612.patch.a80b6ca83fff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Merge pull request #109123 from TredwellGit/20.09-glibc
+Date: Mon, 01 Feb 2021 22:02:49 +0000
+Message-ID: <111612.patch.23622bcbc895@nixpkgs.nixlore.dev>
 In-Reply-To: <111612@nixpkgs.nixlore.dev>
 References: <111612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111612/commits/a80b6ca83fffaf2ff5eff32a4460541dd523a7dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111612/commits/23622bcbc8955eae52f36373af952e357c04bb14
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gdk-pixbuf/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 08b8f70b2d9a..ff2bae13f563 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -44,6 +44,12 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/merge_requests/59.diff";
-       sha256 = "0kaflac3mrh6031hwxk7j9fhli775hc503818h8zfl6b28zyn93f";
-     })
-+
-+    (fetchpatch {
-+      name = "CVE-2020-29385.patch";
-+      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/bdd3acbd48a575d418ba6bf1b32d7bda2fae1c81.patch";
-+      sha256 = "0cbf9sigdk49323wdhi46lxap8agjl72wjscvsg5mxq1dfc9f98k";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+[nixlore: commit 23622bcbc8955eae52f36373af952e357c04bb14 is a merge and has no patch of its own.]
