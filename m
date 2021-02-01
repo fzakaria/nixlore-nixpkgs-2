@@ -1,34 +1,63 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmux-mem-cpu-load: init at 3.4.0
-Date: Mon, 01 Feb 2021 20:48:15 +0000
-Message-ID: <111609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmux-mem-cpu-load: init at 3.4.0
+Date: Mon, 01 Feb 2021 20:48:16 +0000
+Message-ID: <111609.patch.2d546080a954@nixpkgs.nixlore.dev>
+In-Reply-To: <111609@nixpkgs.nixlore.dev>
+References: <111609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111609/commits/2d546080a954b602d8211d74d1b0111d747bd223
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Init `tmux-mem-cpu-load`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions (Ubuntu 20.04)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [N/A] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111609
-base-commit: 67bdaf0655f598f37523b6676a286a6453be6f6a
+ pkgs/tools/misc/tmux-mem-cpu-load/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/tmux-mem-cpu-load/default.nix
+
+diff --git a/pkgs/tools/misc/tmux-mem-cpu-load/default.nix b/pkgs/tools/misc/tmux-mem-cpu-load/default.nix
+new file mode 100644
+index 000000000000..072c2bb99206
+--- /dev/null
++++ b/pkgs/tools/misc/tmux-mem-cpu-load/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchgit, cmake }:
++
++stdenv.mkDerivation {
++  pname = "tmux-mem-cpu-load";
++  version = "v3.4.0";
++
++  src = fetchgit {
++    url = https://github.com/thewtex/tmux-mem-cpu-load.git;
++    rev = "54fdf3c68c13f7a5fd1a1e998d801d0a24dd910a";
++    sha256 = "1ybj513l4953jhayrzb47dlh4yv9bkvs0q1lfvky17v9fdkxgn2j";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [];
++
++  meta = with stdenv.lib; {
++    description = "CPU, RAM, and load monitor for use with tmux";
++    homepage = https://github.com/thewtex/tmux-mem-cpu-load;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ thomasjm ];
++    platforms = with platforms; linux ++ darwin ++ freebsd ++ openbsd ++ netbsd;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b92a34f5f7b1..e2e1bd788f25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8327,6 +8327,8 @@ in
+ 
+   tmuxinator = callPackage ../tools/misc/tmuxinator { };
+ 
++  tmux-mem-cpu-load = callPackage ../tools/misc/tmux-mem-cpu-load { };
++
+   tmux-xpanes = callPackage ../tools/misc/tmux-xpanes { };
+ 
+   tmuxPlugins = recurseIntoAttrs (callPackage ../misc/tmux-plugins { });
