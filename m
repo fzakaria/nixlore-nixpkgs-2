@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwanalyzer: init at 1.4.3
-Date: Mon, 01 Feb 2021 13:35:39 +0000
-Message-ID: <109842.rc567829104@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2021 13:50:32 +0000
+Message-ID: <109842.rc567839108@nixpkgs.nixlore.dev>
 In-Reply-To: <109842.rc566131857@nixpkgs.nixlore.dev>
 References: <109842@nixpkgs.nixlore.dev> <109842.rc566131857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109842#discussion_r567829104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109842#discussion_r567839108
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    rm -rf $out/bin/test
 
-Thanks, removed.
+If I don't build the not needed child package in the first place then I have not to remove it later.
