@@ -1,19 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 5.1.0 -> 5.1.2
-Date: Mon, 01 Feb 2021 14:48:13 +0000
-Message-ID: <111571.c770911207@nixpkgs.nixlore.dev>
-In-Reply-To: <111571@nixpkgs.nixlore.dev>
-References: <111571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scientifica: init at 2.1
+Date: Mon, 01 Feb 2021 14:49:28 +0000
+Message-ID: <111569.rc567881575@nixpkgs.nixlore.dev>
+In-Reply-To: <111569.patch.1b0a3444caa1@nixpkgs.nixlore.dev>
+References: <111569@nixpkgs.nixlore.dev> <111569.patch.1b0a3444caa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111571#issuecomment-770911207
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111569#discussion_r567881575
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111571` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/fonts/scientifica/default.nix b/pkgs/data/fonts/scientifica/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "scientifica";
+> +  version = "v2.1";
 
-  1 package built:
+Versions in nix do not start with the v letter that GitHub suggests to use for versions.
 
-- teleport
+```suggestion
+  version = "2.1";
+```
