@@ -1,23 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scry: does not build with latest crystal
-Date: Mon, 01 Feb 2021 08:26:32 +0000
-Message-ID: <111524.rc567636721@nixpkgs.nixlore.dev>
-In-Reply-To: <111524.rc567620983@nixpkgs.nixlore.dev>
-References: <111524@nixpkgs.nixlore.dev> <111524.rc567620983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oraclejdk8: remove dependency on libav
+Date: Mon, 01 Feb 2021 08:26:44 +0000
+Message-ID: <111528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111524#discussion_r567636721
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111528
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9569,7 +9569,7 @@ in
->  
->    icr = callPackage ../development/tools/icr { };
->  
-> -  scry = callPackage ../development/tools/scry {};
-> +  scry = callPackage ../development/tools/scry { crystal = crystal_0_35; };
+###### Motivation for this change
+Avoid oraclejdk being flagged as insecure after #111330. Affects oraclejdk8, ~~oraclejdk11, oraclejdk14~~. This needs more testing, but a priori, libav is not actually needed.
 
-Do you have a reference to where we've decided to use that approach as opposed to just overriding the input? IMHO is less messy to do it this way although it is of course less clear for someone who is just looking at the derivation itself in isolation to figure out what is going on.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111528
+base-commit: f5daa8ab31fb910712b3e1e71ae46818bc9e33b3
