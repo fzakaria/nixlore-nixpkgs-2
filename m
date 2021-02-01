@@ -1,30 +1,32 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-container: fix show-ip command to support IPv6 addresses
-Date: Mon, 01 Feb 2021 09:59:51 +0000
-Message-ID: <111530.c770732205@nixpkgs.nixlore.dev>
-In-Reply-To: <111530@nixpkgs.nixlore.dev>
-References: <111530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.0.27 -> 6.0.28
+Date: Mon, 01 Feb 2021 10:00:03 +0000
+Message-ID: <111539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111530#issuecomment-770732205
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that might be me using the configuration wrong.
+###### Motivation for this change
+Update to latest upstream release 6.0.28
 
-I use declarative containers like this:
-```
-  containers.foobar = {
-    autoStart = true;
-    privateNetwork = true;
-    hostAddress = ipv6Prefix + "::1";
-    localAddress = ipv6Prefix + "::2";
-    config = { config, pkgs, ... }:
-    …
-```
+###### Things done
 
-and `boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = 1;` in the host.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It has been working just fine so far except `nixos-container show-ip foobar`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111539
+base-commit: f5daa8ab31fb910712b3e1e71ae46818bc9e33b3
