@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] common-config: Enable RX 6000 Series AMDGPU
-Date: Mon, 01 Feb 2021 18:22:26 +0000
-Message-ID: <111177.c771059437@nixpkgs.nixlore.dev>
-In-Reply-To: <111177@nixpkgs.nixlore.dev>
-References: <111177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: init at 2.2.3
+Date: Mon, 01 Feb 2021 18:22:53 +0000
+Message-ID: <111366.rc568042193@nixpkgs.nixlore.dev>
+In-Reply-To: <111366.rc567454014@nixpkgs.nixlore.dev>
+References: <111366@nixpkgs.nixlore.dev> <111366.rc567454014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177#issuecomment-771059437
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111366#discussion_r568042193
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/fishnet/assets.nix b/pkgs/servers/fishnet/assets.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    rm *.exe.xz
+> +    find \! -name "*.xz" -delete
+> +    # Extract .xz files, except *.nnue.xz
+> +    # We don't have to unpack the latter and it takes ages to repack
+> +    find -name "*.xz" \! -name "*.nnue.xz" | xargs unxz -v
+> +
+> +    runHook postPatch
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/455
+Ah... Right.
