@@ -1,16 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmonad: fix type error for haskellPackages
-Date: Mon, 01 Feb 2021 10:04:32 +0000
-Message-ID: <111534.c770735408@nixpkgs.nixlore.dev>
-In-Reply-To: <111534@nixpkgs.nixlore.dev>
-References: <111534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: fix show-ip command to support IPv6 addresses
+Date: Mon, 01 Feb 2021 10:05:21 +0000
+Message-ID: <111530.c770735943@nixpkgs.nixlore.dev>
+In-Reply-To: <111530@nixpkgs.nixlore.dev>
+References: <111530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111534#issuecomment-770735408
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111530#issuecomment-770735943
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will not work.. `haskellPackages` is the whole *package set*, containing *all* haskell packages.
-Something like `types.attrsOf types.package` should be close, but does not work as is either, because `haskellPackages` also contains things like `ghcWithPackages`(which is itself a function).
+First of all, any reason you're not using `hostAddress6` and `localAddress6`?
+
+In that case you could look for `LOCAL_ADDRESS` and `LOCAL_ADDRESS6` in `nixos-container.pl`.
