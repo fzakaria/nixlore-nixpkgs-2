@@ -1,38 +1,30 @@
-From: "Sage Raflik" <neonfuz@gmail.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmenu: 4.4.1 -> 4.5.4
-Date: Mon, 01 Feb 2021 15:46:03 +0000
-Message-ID: <111580.patch.63be702a44b4@nixpkgs.nixlore.dev>
-In-Reply-To: <111580@nixpkgs.nixlore.dev>
-References: <111580@nixpkgs.nixlore.dev>
+Subject: Re: docker: version 20.10.2, using --host=fd:// gives socket error
+Date: Mon, 01 Feb 2021 15:50:34 +0000
+Message-ID: <111578.c770955680@nixpkgs.nixlore.dev>
+In-Reply-To: <111578@nixpkgs.nixlore.dev>
+References: <111578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111580/commits/63be702a44b4a8a41f8222646d24221f8cefc22e
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111578#issuecomment-770955680
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/xmenu/default.nix b/pkgs/applications/misc/xmenu/default.nix
-index f29bfcb55fe1..c6a37caf34da 100644
---- a/pkgs/applications/misc/xmenu/default.nix
-+++ b/pkgs/applications/misc/xmenu/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmenu";
--  version = "4.4.1";
-+  version = "4.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "phillbush";
-     repo = "xmenu";
-     rev = "v${version}";
--    sha256 = "1s70zvsaqnsjqs298vw3py0vcvia68xlks1wcz37pb88bwligz1x";
-+    sha256 = "1dy3aqqczs7d3f8rf6h7xssgr3881g8m5y4waskizjy9z7chs64q";
-   };
- 
-   buildInputs = [ imlib2 libX11 libXft libXinerama ];
+Unable to reproduce this on my system with following configuration:
+```nix
+{ ... }: {
+    # ... snip ...
+    virtualisation.docker.enable = true;
+}
+```
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.93, NixOS, 21.03pre267299.5ff6700bb82 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-21.03pre267299.5ff6700bb82"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
