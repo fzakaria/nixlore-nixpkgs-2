@@ -1,15 +1,33 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cppcheck-htmlreport doesn't work
-Date: Mon, 01 Feb 2021 12:21:39 +0000
-Message-ID: <111303.c770816987@nixpkgs.nixlore.dev>
-In-Reply-To: <111303@nixpkgs.nixlore.dev>
-References: <111303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.20.5 -> 3.20.11
+Date: Mon, 01 Feb 2021 12:24:17 +0000
+Message-ID: <111535.r580300137@nixpkgs.nixlore.dev>
+In-Reply-To: <111535@nixpkgs.nixlore.dev>
+References: <111535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111303#issuecomment-770816987
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111535#pullrequestreview-580300137
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not ready to write a pull request yet, but documenting for when I have time to circle back and fix it that I was able to get this working with an override that sets ```depsHostHost = [pkgs.python.withPackages(ps: [ps.pygments]) ```
+Approved.
+
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/111535#issuecomment-770816740)
+- [ ] all depending packages build
+- [x] executables tested on x86_64
+
+```bash
+...ew/pr-111535]$ ./results/hplip/bin/hp-scan -h
+
+HP Linux Imaging and Printing System (ver. 3.20.11)
+Scan Utility ver. 2.2
+
+Copyright (c) 2001-18 HP Development Company, LP
+[...]
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
