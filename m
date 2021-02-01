@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zfs: fix zfs legacy mount
-Date: Mon, 01 Feb 2021 15:41:21 +0000
-Message-ID: <111529.merged.1612194081@nixpkgs.nixlore.dev>
-In-Reply-To: <111529@nixpkgs.nixlore.dev>
-References: <111529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Mon, 01 Feb 2021 15:53:39 +0000
+Message-ID: <111330.c770957696@nixpkgs.nixlore.dev>
+In-Reply-To: <111330@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111529
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-770957696
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as 9d12e333f275c0332ac80f0e027ddfe2d50c4522.
+> 2021-02-01 15:59:04.016 Fatal: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+I think (some) Qt stuff was throwing this unless you installed it (via `nix-env` or `systemPackages`).
