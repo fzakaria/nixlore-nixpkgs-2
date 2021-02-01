@@ -1,23 +1,34 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud fresh install - Error: Command "upgrade" is not defined.
-Date: Mon, 01 Feb 2021 17:16:20 +0000
-Message-ID: <111175.c771014946@nixpkgs.nixlore.dev>
-In-Reply-To: <111175@nixpkgs.nixlore.dev>
-References: <111175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.nose2: 0.9.2 -> 0.10.0
+Date: Mon, 01 Feb 2021 17:16:50 +0000
+Message-ID: <111406.r580582924@nixpkgs.nixlore.dev>
+In-Reply-To: <111406@nixpkgs.nixlore.dev>
+References: <111406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111175#issuecomment-771014946
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111406#pullrequestreview-580582924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might sense to verify the `installed: true/false` result of `status` after the `maintenance:install` block, before executing `upgrade`, e.g. using `--output=json` and `jq -e '.["installed"]`, where `-e` causes `jq`'s returncode to represent the boolean value of `installed`.
+Approved.
 
-The `--output=json` of `nextcloud-occ` is unclean. Instead of returning simply JSON, it also returns an informative message on the same FD:
-```
-Nextcloud is not installed - only a limited number of commands are available
-{"installed":false,"version":"20.0.5.2","versionstring":"20.0.5","edition":""}
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/111406#issuecomment-771013683)
+- [ ] all depending packages build
+- [x] executables tested on x86_64
+
+```bash
+...ew/pr-111406]$ ./results/python38Packages.nose2/bin/nose2 -h
+usage: nose2 [-s START_DIR] [-t TOP_LEVEL_DIRECTORY] [--config [CONFIG]] [--no-user-config] [--no-plugins] [--plugin PLUGINS] [--exclude-plugin EXCLUDE_PLUGINS] [--verbosity VERBOSITY] [--verbose] [--quiet]
+             [--log-level LOG_LEVEL] [-B] [--coverage PATH] [--coverage-report TYPE] [--coverage-config FILE] [-C] [-D] [-F] [--log-capture] [--pretty-assert] [-h]
+             [testNames [testNames ...]]
+
+positional arguments:
+  testNames
+[...]
 ```
 
-Although this should be fixed upstream in the long term (see also https://github.com/nextcloud/server/issues/23596), it needs to be stripped away for now (e.g. using `grep -v ...`).
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
