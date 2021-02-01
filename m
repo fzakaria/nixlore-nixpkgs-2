@@ -1,39 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmonad: fix type error for haskellPackages
-Date: Mon, 01 Feb 2021 14:02:36 +0000
-Message-ID: <111534.rc567847211@nixpkgs.nixlore.dev>
-In-Reply-To: <111534.patch.07e947ce00b0@nixpkgs.nixlore.dev>
-References: <111534@nixpkgs.nixlore.dev> <111534.patch.07e947ce00b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
+Date: Mon, 01 Feb 2021 14:06:09 +0000
+Message-ID: <111551.rc567849570@nixpkgs.nixlore.dev>
+In-Reply-To: <111551.rc567836378@nixpkgs.nixlore.dev>
+References: <111551@nixpkgs.nixlore.dev> <111551.rc567836378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111534#discussion_r567847211
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111551#discussion_r567849570
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-> @@ -43,7 +43,7 @@ in {
->        haskellPackages = mkOption {
->          default = pkgs.haskellPackages;
->          defaultText = "pkgs.haskellPackages";
-> -        type = types.package;
-> +        type = types.functionTo (types.listOf types.package);
+> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+> @@ -466,6 +466,11 @@ self: super:
+>       ALSA OSS emulation (<varname>sound.enableOSSEmulation</varname>) is now disabled by default.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +       <xref linkend="opt-services.xserver.videoDrivers" /> no longer uses the deprecated <literal>cirrus</literal> and <literal>vesa</literal> device dependent X drivers by default. It also enables both amdgpu and nouveau drivers by default now.
+> +     </para>
+> +   </listitem>
 
-It isn't a function.
-
-I don't think we can do better than this without compromising performance.
-
-```suggestion
-        # unspecified: Avoid the cost of evaluating _every package_ in the `haskellPackages` attrset.
-        type = types.attrsOf types.unspecified;
-```
-
-This is lazy enough, because:
-
-```
-nix-repl> (lib.types.attrsOf lib.types.unspecified).check { a = builtins.throw "too strict"; } 
-true
-```
-
-I suppose we could set a `_type = "haskellPackages";` attribute in those package sets so we can catch the mistake without the cost, but let's fix this first.
+Just add `<literal>amdgpu</literal>` and `<literal>nouveau</literal>` and you're good to go.
