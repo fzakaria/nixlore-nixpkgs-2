@@ -1,15 +1,42 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.137.0 -> 0.138.1
-Date: Mon, 01 Feb 2021 02:59:37 +0000
-Message-ID: <111109.c770530711@nixpkgs.nixlore.dev>
-In-Reply-To: <111109@nixpkgs.nixlore.dev>
-References: <111109@nixpkgs.nixlore.dev>
+Subject: firefox: wayland reports window protocol reports "wayland" instead of "wayland/drm"
+Date: Mon, 01 Feb 2021 03:08:21 +0000
+Message-ID: <111520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111109#issuecomment-770530711
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111520
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! FWIW I don't think I've seen an automated update for helmfile that has had any issues. Sometimes there's a regression or something upstream, but as far as packaging goes, it seems fine. In my local packages, I've had `doCheck = true` for the last several versions, at least. I'll plan to open a PR.
+**Describe the bug**
+
+Per title, Firefox is reporting `wayland` again, rather than `wayland/drm` as expected.
+
+Last time I fixed this by adding `mesa`. Not sure what it needs this time since I didn't write down *how* I determined what was missing last time.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install firefox from `nixos-unstable`.
+2.  Go to `about:support`
+3. Look at `window protocol` and see what it says
+
+**Expected behavior**
+Since I'm on a drm platform, I expect it to use `wayland/drm` for best performance.
+
+**Notify maintainers**
+
+**Metadata**
+as of: 49f5e8799b22319843b8c99105fb267651104ce7
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/111520
