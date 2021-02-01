@@ -1,36 +1,22 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] egl-wayland: Fix pkg-config file
-Date: Mon, 01 Feb 2021 10:54:42 +0000
-Message-ID: <111541.patch.8724137a2743@nixpkgs.nixlore.dev>
-In-Reply-To: <111541@nixpkgs.nixlore.dev>
-References: <111541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chisel: add release
+Date: Mon, 01 Feb 2021 10:54:57 +0000
+Message-ID: <111201.rc567731510@nixpkgs.nixlore.dev>
+In-Reply-To: <111201.rc567177414@nixpkgs.nixlore.dev>
+References: <111201@nixpkgs.nixlore.dev> <111201.rc567177414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111541/commits/8724137a2743189688b3fe2768db3b6005e5c0d3
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111201#discussion_r567731510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/egl-wayland/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/tools/networking/chisel/default.nix b/pkgs/tools/networking/chisel/default.nix
+> @@ -17,6 +17,8 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "01wh8fn76jn8hnf7gj759k8dwqrr0p36xmsxfc8dayzinpl10fqv";
+>  
+> +  buildFlagsArray = [ "-ldflags=-X github.com/jpillora/chisel/share.BuildVersion=${version}" ];
 
-diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
-index 86687b417c97..b3654087ffd0 100644
---- a/pkgs/development/libraries/egl-wayland/default.nix
-+++ b/pkgs/development/libraries/egl-wayland/default.nix
-@@ -65,6 +65,13 @@ in stdenv.mkDerivation rec {
-     wayland
-   ];
- 
-+  postFixup = ''
-+    # Doubled prefix in pc file after postbuild hook replaces includedir prefix variable with dev output path
-+    substituteInPlace $dev/lib/pkgconfig/wayland-eglstream.pc \
-+      --replace "=$dev/$dev" "=$dev" \
-+      --replace "Requires:" "Requires.private:"
-+  '';
-+
-   meta = with lib; {
-     description = "The EGLStream-based Wayland external platform";
-     homepage = "https://github.com/NVIDIA/egl-wayland/";
+It feels like that `-s -w` should be applied by default but that's more a personal opinion.
