@@ -1,15 +1,19 @@
-From: "hexop" <hexop@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable doesn't build on raspberry pi
-Date: Mon, 01 Feb 2021 18:17:28 +0000
-Message-ID: <110842.c771055202@nixpkgs.nixlore.dev>
-In-Reply-To: <110842@nixpkgs.nixlore.dev>
-References: <110842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.10
+Date: Mon, 01 Feb 2021 18:22:36 +0000
+Message-ID: <110863.c771059544@nixpkgs.nixlore.dev>
+In-Reply-To: <110863@nixpkgs.nixlore.dev>
+References: <110863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110842#issuecomment-771055202
-X-GitHub-Login: hexop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#issuecomment-771059544
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be fixed now, `nixos-rebuild switch --upgrade` works on my Raspberry Pi 4
+> I don't really think we need to keep both v1 and v2. The changes are relatively minor and therefore quite easy to work around in the nixos module.
+
+Reworked the PR as a simple version update. Added cJSON to buildInputs.
+
+@peterhoeg I haven't touched the nixos module, will you update `nixos/modules/services/networking/mosquitto.nix`?
