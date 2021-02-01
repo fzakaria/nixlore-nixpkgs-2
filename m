@@ -1,27 +1,17 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: init at 2.2.3
-Date: Mon, 01 Feb 2021 18:22:53 +0000
-Message-ID: <111366.rc568042193@nixpkgs.nixlore.dev>
-In-Reply-To: <111366.rc567454014@nixpkgs.nixlore.dev>
-References: <111366@nixpkgs.nixlore.dev> <111366.rc567454014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Mon, 01 Feb 2021 18:24:45 +0000
+Message-ID: <111330.r580641920@nixpkgs.nixlore.dev>
+In-Reply-To: <111330@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111366#discussion_r568042193
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#pullrequestreview-580641920
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/fishnet/assets.nix b/pkgs/servers/fishnet/assets.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    rm *.exe.xz
-> +    find \! -name "*.xz" -delete
-> +    # Extract .xz files, except *.nnue.xz
-> +    # We don't have to unpack the latter and it takes ages to repack
-> +    find -name "*.xz" \! -name "*.nnue.xz" | xargs unxz -v
-> +
-> +    runHook postPatch
-> +  '';
+Approved.
 
-Ah... Right.
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
