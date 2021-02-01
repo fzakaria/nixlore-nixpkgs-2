@@ -1,13 +1,13 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Mon, 01 Feb 2021 14:19:19 +0000
-Message-ID: <100057.rc567858821@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2021 16:44:40 +0000
+Message-ID: <100057.rc567973456@nixpkgs.nixlore.dev>
 In-Reply-To: <100057.rc567437757@nixpkgs.nixlore.dev>
 References: <100057@nixpkgs.nixlore.dev> <100057.rc567437757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#discussion_r567858821
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#discussion_r567973456
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        services.xserver.desktopManager.plasma5.enable = true;
 > +      '';
 
-@worldofpeace This PR is based on a Nixpkgs commit from October, before you implemented `system.nixos-generate-config.desktopConfiguration` in November, and hasn't been rebased since. This part of your commit was `git add`ed in this  unrelated PR by mistake.
+how confusing. github :grin:
