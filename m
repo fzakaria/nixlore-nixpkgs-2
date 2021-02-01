@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytest_xdist: 2.1.0 -> 2.2.0
-Date: Mon, 01 Feb 2021 11:53:11 +0000
-Message-ID: <110601.merged.1612180391@nixpkgs.nixlore.dev>
-In-Reply-To: <110601@nixpkgs.nixlore.dev>
-References: <110601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yuzu-mainline: 482 -> 517 && yuzu-ea: init at 1377
+Date: Mon, 01 Feb 2021 12:32:51 +0000
+Message-ID: <110810.c770823047@nixpkgs.nixlore.dev>
+In-Reply-To: <110810@nixpkgs.nixlore.dev>
+References: <110810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110601
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110810#issuecomment-770823047
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 76048fe485071d27c61bf1ac319df41a0a33115b.
+@SuperSandro2000 have your comments been adequately addressed? Are you happy to merge?
