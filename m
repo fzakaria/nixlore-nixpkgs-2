@@ -1,25 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyotp: 2.4.1 -> 2.5.1
-Date: Mon, 01 Feb 2021 16:50:13 +0000
-Message-ID: <111558.c770996928@nixpkgs.nixlore.dev>
-In-Reply-To: <111558@nixpkgs.nixlore.dev>
-References: <111558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm-luks: add license
+Date: Mon, 01 Feb 2021 16:50:19 +0000
+Message-ID: <111589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111558#issuecomment-770996928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+License was missing.
 
-Result of `nixpkgs-review pr 111558` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Source: https://github.com/shpedoikal/tpm-luks/blob/master/tpm-luks.spec.in#L14
 
-4 packages built:
+###### Things done
 
-- home-assistant
-- python37Packages.pyotp
-- python38Packages.pyotp
-- python39Packages.pyotp
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111589
+base-commit: 1b718ca527451d2e3eae0c957991599241711289
