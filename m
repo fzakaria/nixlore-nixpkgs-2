@@ -1,41 +1,38 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] qemu: fix build w/glibc-2.33
-Date: Mon, 01 Feb 2021 23:15:45 +0000
-Message-ID: <111616.patch.04be5ced7efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] proj: 7.2.1 -> 8.0.1, fixes build w/glibc-2.33
+Date: Mon, 01 Feb 2021 23:15:46 +0000
+Message-ID: <111616.patch.25b20757e8c2@nixpkgs.nixlore.dev>
 In-Reply-To: <111616@nixpkgs.nixlore.dev>
 References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616/commits/04be5ced7efb8838821a16c78af4ad91ce38fa5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616/commits/25b20757e8c2e929ded0215eeaad19382497c318
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/qemu/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/libraries/proj/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 7fd01a8ffa95..df0e54798c53 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -114,6 +114,18 @@ stdenv.mkDerivation rec {
-     # This means `-accel hvf` is broken for now, on aarch64-darwin only.
-     substituteInPlace meson.build \
-       --replace 'if exe_sign' 'if false'
-+
-+    # glibc 2.33 compat fix: if `has_statx = true` is set, `tools/virtiofsd/passthrough_ll.c` will
-+    # rely on `stx_mnt_id`[1] which is not part of glibc's `statx`-struct definition.
-+    #
-+    # `has_statx` will be set to `true` if a simple C program which uses a few `statx`
-+    # consts & struct fields successfully compiles. It seems as this only builds on glibc-2.33
-+    # since most likely[2] and because of that, the problematic code-path will be used.
-+    #
-+    # [1] https://github.com/torvalds/linux/commit/fa2fcf4f1df1559a0a4ee0f46915b496cc2ebf60#diff-64bab5a0a3fcb55e1a6ad77b1dfab89d2c9c71a770a07ecf44e6b82aae76a03a
-+    # [2] https://sourceware.org/git/?p=glibc.git;a=blobdiff;f=io/bits/statx-generic.h;h=c34697e3c1fd79cddd60db294302e461ed8db6e2;hp=7a09e94be2abb92d2df612090c132e686a24d764;hb=88a2cf6c4bab6e94a65e9c0db8813709372e9180;hpb=c4e4b2e149705559d28b16a9b47ba2f6142d6a6c
-+    substituteInPlace meson.build \
-+      --replace 'has_statx = cc.links(statx_test)' 'has_statx = false'
-   '';
+diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+index 3bbc4c6da33a..26558502c122 100644
+--- a/pkgs/development/libraries/proj/default.nix
++++ b/pkgs/development/libraries/proj/default.nix
+@@ -11,13 +11,13 @@
  
-   preConfigure = ''
+ stdenv.mkDerivation rec {
+   pname = "proj";
+-  version = "7.2.1";
++  version = "8.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OSGeo";
+     repo = "PROJ";
+     rev = version;
+-    sha256 = "0mymvfvs8xggl4axvlj7kc1ksd9g94kaz6w1vdv0x2y5mqk93gx9";
++    sha256 = "sha256-pgmv/mtqpKbgU1RuKtue7NAnMyXR1BwGJwoeA/MTrpY=";
+   };
+ 
+   postPatch = lib.optionalString (version == "7.2.1") ''
