@@ -1,46 +1,40 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb-galera: 26.4.5 -> 26.4.7
-Date: Mon, 01 Feb 2021 14:58:24 +0000
-Message-ID: <111574.patch.0607ca0001a3@nixpkgs.nixlore.dev>
-In-Reply-To: <111574@nixpkgs.nixlore.dev>
-References: <111574@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: nextcloud-setup attempts chgrp as non-privileged user
+Date: Mon, 01 Feb 2021 15:00:32 +0000
+Message-ID: <111573.c770919833@nixpkgs.nixlore.dev>
+In-Reply-To: <111573@nixpkgs.nixlore.dev>
+References: <111573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111574/commits/0607ca0001a3c183b545fa3b12948d0c8f0406b9
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111573#issuecomment-770919833
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/galera/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Next up is this one:
+```
+● nextcloud-setup.service
+     Loaded: loaded (/nix/store/06j59lm9qkw80c54lfcgzm19hlvv7x2d-unit-nextcloud-setup.service/nextcloud-setup.service; enabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2021-02-01 14:57:29 UTC; 68ms ago
+    Process: 8609 ExecStart=/nix/store/bvvv8kq9qd2irdbq83v4cag4n6bnay3d-unit-script-nextcloud-setup-start/bin/nextcloud-setup-start (code=exited, status=1/FAILURE)
+   Main PID: 8609 (code=exited, status=1/FAILURE)
+         IP: 0B in, 0B out
+        CPU: 677ms
 
-diff --git a/pkgs/servers/sql/mariadb/galera/default.nix b/pkgs/servers/sql/mariadb/galera/default.nix
-index 7d1c49815e44..3c13388c4602 100644
---- a/pkgs/servers/sql/mariadb/galera/default.nix
-+++ b/pkgs/servers/sql/mariadb/galera/default.nix
-@@ -10,13 +10,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "mariadb-galera";
--  version = "26.4.5";
-+  version = "26.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "codership";
-     repo = "galera";
-     rev = "release_${version}";
--    sha256 = "10sir0hxxglw9jsjrclfgrqm8n5zng6rwj2fgff141x9n9l55w7l";
-+    sha256 = "0h7s670pcasq8wzprhyxqfca2cghi62b8xz2kikb2a86wd453qil";
-     fetchSubmodules = true;
-   };
- 
-@@ -47,7 +47,6 @@ in stdenv.mkDerivation rec {
-     install -m 444 "scripts/packages/freebsd/LICENSE" "$out/$GALERA_LICENSE_DIR"
-     install -m 444 "LICENSE"                          "$out/$GALERA_LICENSE_DIR/GPLv2"
-     install -m 444 "asio/LICENSE_1_0.txt"             "$out/$GALERA_LICENSE_DIR/LICENSE.asio"
--    install -m 444 "www.evanjones.ca/LICENSE"         "$out/$GALERA_LICENSE_DIR/LICENSE.crc32c"
-   '';
- 
-   meta = with lib; {
+Feb 01 14:57:29 web-prod-f2f8 nextcloud-setup-start[8617]: This can usually be fixed by giving the webserver write access to the apps directory or disabling the appstore in the config file.
+Feb 01 14:57:29 web-prod-f2f8 nextcloud-setup-start[8617]: An unhandled exception has been thrown:
+Feb 01 14:57:29 web-prod-f2f8 nextcloud-setup-start[8617]: Exception: Environment not properly prepared. in /nix/store/mppbmcbqnj6yv8xp27dcbc4a0nxzvbkp-nextcloud-20.0.5/lib/private/Console/Application.php:168
+Feb 01 14:57:29 web-prod-f2f8 nextcloud-setup-start[8617]: Stack trace:
+Feb 01 14:57:29 web-prod-f2f8 nextcloud-setup-start[8617]: #0 /nix/store/mppbmcbqnj6yv8xp27dcbc4a0nxzvbkp-nextcloud-20.0.5/console.php(99): OC\Console\Application->loadCommands(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+Feb 01 14:57:29 web-prod-f2f8 nextcloud-setup-start[8617]: #1 /nix/store/mppbmcbqnj6yv8xp27dcbc4a0nxzvbkp-nextcloud-20.0.5/occ(11): require_once('/nix/store/mppb...')
+Feb 01 14:57:29 web-prod-f2f8 nextcloud-setup-start[8617]: #2 {main}
+Feb 01 14:57:29 web-prod-f2f8 systemd[1]: nextcloud-setup.service: Main process exited, code=exited, status=1/FAILURE
+Feb 01 14:57:29 web-prod-f2f8 systemd[1]: nextcloud-setup.service: Failed with result 'exit-code'.
+Feb 01 14:57:29 web-prod-f2f8 systemd[1]: Failed to start nextcloud-setup.service.
+```
+
+Work around:
+```bash
+chmod g+w -R /var/lib/nextcloud/config/ /var/lib/nextcloud/data/ /var/lib/nextcloud/store-apps/
+```
