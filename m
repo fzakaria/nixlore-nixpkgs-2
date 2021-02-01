@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix startup by setting systemd as cgroup driver
-Date: Mon, 01 Feb 2021 17:02:09 +0000
-Message-ID: <111590.c771005179@nixpkgs.nixlore.dev>
-In-Reply-To: <111590@nixpkgs.nixlore.dev>
-References: <111590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-galera: 26.4.5 -> 26.4.7
+Date: Mon, 01 Feb 2021 17:03:39 +0000
+Message-ID: <111574.merged.1612199019@nixpkgs.nixlore.dev>
+In-Reply-To: <111574@nixpkgs.nixlore.dev>
+References: <111574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111590#issuecomment-771005179
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111574
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know if this is difficult, but could we have a test for those cases thinking ?
-
-There is a test for kubernetes. I am sure it broke in the process.
+Merged into master as 45153a295fc0948a7e17de8b39aec1517d076d02.
