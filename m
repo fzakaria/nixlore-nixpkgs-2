@@ -1,39 +1,42 @@
 From: "Chris Connelly" <github@logon.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] signal-cli: updated to version 0.7.4 and switched to openjdk11 due to new java 11 requirement
-Date: Mon, 01 Feb 2021 00:18:11 +0000
-Message-ID: <111513.patch.f8b0db1cfac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] adjusted jre_headless references
+Date: Mon, 01 Feb 2021 00:18:12 +0000
+Message-ID: <111513.patch.989661d13e44@nixpkgs.nixlore.dev>
 In-Reply-To: <111513@nixpkgs.nixlore.dev>
 References: <111513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111513/commits/f8b0db1cfac86fb5d5eccc1dacc1a786f4fb9335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111513/commits/989661d13e44234e43d36c41a9944f563f8ae04e
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/signal-cli/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/signal-cli/default.nix  | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-index 93ab78c439a6..c68712c579b6 100644
+index c68712c579b6..601489d4532d 100644
 --- a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-@@ -1,13 +1,13 @@
--{ stdenv, lib, fetchurl, makeWrapper, jre_headless, libmatthew_java, dbus, dbus_java }:
-+{ stdenv, lib, fetchurl, makeWrapper, openjdk11_headless, libmatthew_java, dbus, dbus_java }:
+@@ -18,15 +18,15 @@ stdenv.mkDerivation rec {
+     cp -r lib $out/lib
+     cp bin/signal-cli $out/bin/signal-cli
+   '' + (if stdenv.isLinux then ''
+-    makeWrapper ${jre_headless}/bin/java $out/bin/signal-cli \
+-      --set JAVA_HOME "${jre_headless}" \
++    makeWrapper ${openjdk11_headless}/bin/java $out/bin/signal-cli \
++      --set JAVA_HOME "${openjdk11_headless}" \
+       --add-flags "-classpath '$out/lib/*:${libmatthew_java}/lib/jni'" \
+       --add-flags "-Djava.library.path=${libmatthew_java}/lib/jni:${dbus_java}/share/java/dbus:$out/lib" \
+       --add-flags "org.asamk.signal.Main"
+   '' else ''
+     wrapProgram $out/bin/signal-cli \
+-      --prefix PATH : ${lib.makeBinPath [ jre_headless ]} \
+-      --set JAVA_HOME ${jre_headless}
++      --prefix PATH : ${lib.makeBinPath [ openjdk11_headless ]} \
++      --set JAVA_HOME ${openjdk11_headless}
+   '');
  
- stdenv.mkDerivation rec {
-   pname = "signal-cli";
--  version = "0.6.12";
-+  version = "0.7.4";
- 
-   # Building from source would be preferred, but is much more involved.
-   src = fetchurl {
-     url = "https://github.com/AsamK/signal-cli/releases/download/v${version}/signal-cli-${version}.tar.gz";
--    sha256 = "0i1y2p5qi2bwhkm8sv0wkb0lfi2vm26qalnpg6kn0ikcxkqkq5bc";
-+    sha256 = "18dv2944nsryl6372jqgb52z3s1grvgfc5sb1b1rgn0y84g8g46n";
-   };
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libmatthew_java dbus dbus_java ];
+   # Execution in the macOS (10.13) sandbox fails with
