@@ -1,33 +1,212 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "Tim Van Baak" <tim.vanbaak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] nixos/nebula: add basic module
-Date: Mon, 01 Feb 2021 02:49:08 +0000
-Message-ID: <111518@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nixos/nebula: add basic module
+Date: Mon, 01 Feb 2021 02:49:09 +0000
+Message-ID: <111518.patch.35d79e894c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <111518@nixpkgs.nixlore.dev>
+References: <111518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518/commits/35d79e894c7f580b5fb985baa05d547fb1ebc40f
 X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Nebula is similar to tinc, which is already packaged at [nixos/modules/services/networking/tinc.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/tinc.nix). This module allows users to easily add a machine to a Nebula vpn, provided they manage the secret keys on their own.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111518
-base-commit: 2c0e6a0e69af6c9a132f93d8500d50606e074f1f
+ nixos/modules/services/networking/nebula.nix | 187 +++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+ create mode 100644 nixos/modules/services/networking/nebula.nix
+
+diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+new file mode 100644
+index 000000000000..84eda281c854
+--- /dev/null
++++ b/nixos/modules/services/networking/nebula.nix
+@@ -0,0 +1,187 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.nebula;
++  nebulaDesc = "Nebula VPN service";
++
++in
++{
++  # Interface
++
++  options.services.nebula = {
++    enable = mkEnableOption nebulaDesc;
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.nebula;
++      defaultText = "pkgs.nebula";
++      description = "Nebula derivation to use.";
++    };
++
++    ca = mkOption {
++      type = types.path;
++      description = "Path to the certificate authority certificate.";
++      example = "/etc/nebula/ca.crt";
++    };
++
++    cert = mkOption {
++      type = types.path;
++      description = "Path to the host certificate.";
++      example = "/etc/nebula/host.crt";
++    };
++
++    key = mkOption {
++      type = types.path;
++      description = "Path to the host key.";
++      example = "/etc/nebula/host.key";
++    };
++
++    staticHostMap = mkOption {
++      type = types.attrsOf (types.listOf (types.str));
++      default = {};
++      description = ''
++        The static host map defines a set of hosts with fixed IP addresses on the internet (or any network).
++        A host can have multiple fixed IP addresses defined here, and nebula will try each when establishing a tunnel.
++      '';
++      example = literalExample ''
++        { "192.168.100.1" = [ "100.64.22.11:4242" ]; }
++      '';
++    };
++
++    isLighthouse = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Whether this node is a lighthouse.";
++    };
++
++    lighthouses = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      description = ''
++        List of IPs of lighthouse hosts this node should report to and query from. This should be empty on lighthouse
++        nodes. The IPs should be the lighthouse's Nebula IPs, not their external IPs.
++      '';
++      example = ''[ "192.168.100.1" ]'';
++    };
++
++    listen.host = mkOption {
++      type = types.str;
++      default = "0.0.0.0";
++      description = "IP address to listen on.";
++    };
++
++    listen.port = mkOption {
++      type = types.port;
++      default = 4242;
++      description = "Port number to listen on.";
++    };
++
++    punch = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Continues to punch inbound/outbound at a regular interval to avoid expiration of firewall nat mappings.
++      '';
++    };
++
++    tun.disable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        When tun is disabled, a lighthouse can be started without a local tun interface (and therefore without root).
++      '';
++    };
++
++    tun.device = mkOption {
++      type = types.str;
++      default = "nebula1";
++      description = "Name of the tun device.";
++    };
++
++    firewall.outbound = mkOption {
++      type = types.listOf types.attrs;
++      default = [];
++      description = "Firewall rules for outbound traffic.";
++      example = ''[ { port = "any"; proto = "any"; host = "any"; } ]'';
++    };
++
++    firewall.inbound = mkOption {
++      type = types.listOf types.attrs;
++      default = [];
++      description = "Firewall rules for inbound traffic.";
++      example = ''[ { port = "any"; proto = "any"; host = "any"; } ]'';
++    };
++
++    extraConfig = mkOption {
++      type = types.attrs;
++      default = {};
++      description = "Extra configuration added to the Nebula config file.";
++      example = literalExample ''
++        {
++          lighthouse.dns = {
++            host = "0.0.0.0";
++            port = 53;
++          };
++        }
++      '';
++    };
++  };
++
++  # Implementation
++
++  config =
++    let
++      # Convert the options to an attrset.
++      optionConfigSet = {
++        pki = { ca = cfg.ca; cert = cfg.cert; key = cfg.key; };
++        static_host_map = cfg.staticHostMap;
++        lighthouse = { am_lighthouse = cfg.isLighthouse; hosts = cfg.lighthouses; };
++        listen = { host = cfg.listen.host; port = cfg.listen.port; };
++        punchy = { punch = cfg.punch; };
++        tun = { disabled = cfg.tun.disable; dev = cfg.tun.device; };
++        firewall = { inbound = cfg.firewall.inbound; outbound = cfg.firewall.outbound; };
++      };
++
++      # Merge in the extraconfig attrset.
++      mergedConfigSet = lib.recursiveUpdate optionConfigSet cfg.extraConfig;
++
++      # Dump the config to JSON. Because Nebula reads YAML and YAML is a superset of JSON, this works.
++      nebulaConfig = pkgs.writeTextFile { name = "nebula-config.yml"; text = (builtins.toJSON mergedConfigSet); };
++
++      # The service needs to launch as root to access the tun device, if it's enabled.
++      serviceUser = if cfg.tun.disable then "nebula" else "root";
++      serviceGroup = if cfg.tun.disable then "nebula" else "root";
++
++    in mkIf cfg.enable {
++      # Create systemd service for Nebula.
++      systemd.services.nebula = {
++        description = nebulaDesc;
++        after = [ "network.target" ];
++        before = [ "sshd.service" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          Type = "simple";
++          Restart = "always";
++          User = serviceUser;
++          Group = serviceGroup;
++          ExecStart = "${cfg.package}/bin/nebula -config ${nebulaConfig}";
++        };
++      };
++
++      # Open the chosen port for UDP.
++      networking.firewall.allowedUDPPorts = [ cfg.listen.port ];
++
++      # Create the service user and its group.
++      users.users."nebula" = {
++        name = "nebula";
++        group = "nebula";
++        description = "Nebula service user";
++        isSystemUser = true;
++        packages = [ cfg.package ];
++      };
++      users.groups."nebula" = {};
++    };
++}
