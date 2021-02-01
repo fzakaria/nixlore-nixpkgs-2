@@ -1,21 +1,55 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "exFalso" <exFalso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.phpfpm` creates a master process for every pool
-Date: Mon, 01 Feb 2021 15:34:07 +0000
-Message-ID: <111570.c770944352@nixpkgs.nixlore.dev>
-In-Reply-To: <111570@nixpkgs.nixlore.dev>
-References: <111570@nixpkgs.nixlore.dev>
+Subject: docker: version 20.10.2, using --host=fd:// gives socket error
+Date: Mon, 01 Feb 2021 15:39:10 +0000
+Message-ID: <111578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111570#issuecomment-770944352
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111578
+X-GitHub-Login: exFalso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was a conscious decision for isolation. Each pool can have it's own version of `php` and it's own `php.ini`. The NixOS `phpfpm` module is fairly opinionated and likely to become more opinionated in the future.
+**Describe the bug**
+Apparently this bug was already caught in the original PR https://github.com/NixOS/nixpkgs/pull/108960, but for some reason the fix got later reverted in https://github.com/NixOS/nixpkgs/pull/109447? 
 
-In the past I have written a separate `services.php-fpm` module which is not opinionated at all and directly follows upstream intentions like you are mentioning.
+The error message from systemd is:
+```
+Feb 01 16:20:16 asd dockerd[21349]: time="2021-02-01T16:20:16.197031255+01:00" level=info msg="Starting up"
+Feb 01 16:20:16 asd dockerd[21349]: failed to load listeners: no sockets found via socket activation: make sure the service was started by systemd
+Feb 01 16:20:16 asd systemd[1]: docker.service: Main process exited, code=exited, status=1/FAILURE
+```
 
-I think it might be a challenge to merge both of these behaviours into a single module, especially given the intention to switch the `phpfpm` module to run without `root` privileges.
+**To Reproduce**
 
-I'll give this some thought and at some point when I have time I'll try to find the module and post it for your consideration.
+```
+  virtualisation.docker.enable = true;
+```
+
+**Expected behavior**
+
+docker should start
+
+**Additional context**
+
+`--host=unix://` fixes it
+
+**Notify maintainers**
+
+@mikroskeem @roberth 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.91, NixOS, 21.03pre265130.f217c0ea7c1 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(exfalso): `"nixos-21.03pre265130.f217c0ea7c1"`
+ - channels(root): `"nixos-21.03pre265130.f217c0ea7c1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/111578
