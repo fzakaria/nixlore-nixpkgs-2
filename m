@@ -1,32 +1,57 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binwalk: simplify visualizationSupport code
-Date: Mon, 01 Feb 2021 19:30:05 +0000
-Message-ID: <111600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binwalk: simplify visualizationSupport code
+Date: Mon, 01 Feb 2021 19:30:06 +0000
+Message-ID: <111600.patch.1ca5d3117c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <111600@nixpkgs.nixlore.dev>
+References: <111600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111600/commits/1ca5d3117c0e083140a6efd182824135bce41018
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I think the code is easier to understand and looks much nicer with this change.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111600
-base-commit: 449b698a0b554996ac099b4e3534514528019269
+ pkgs/development/python-modules/binwalk/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                  | 8 ++------
+ 2 files changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+index 499d442c8224..74d79bd677bb 100644
+--- a/pkgs/development/python-modules/binwalk/default.nix
++++ b/pkgs/development/python-modules/binwalk/default.nix
+@@ -17,10 +17,10 @@
+ , matplotlib
+ , nose
+ , pycrypto
+-, pyqtgraph ? null }:
++, pyqtgraph
++, visualizationSupport ? false }:
+ 
+ let
+-  visualizationSupport = (pyqtgraph != null) && (matplotlib != null);
+   version = "2.2.0";
+ in
+ buildPythonPackage {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 716981fbc9ed..35cf34393314 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -931,14 +931,10 @@ in {
+ 
+   binho-host-adapter = callPackage ../development/python-modules/binho-host-adapter { };
+ 
+-  binwalk = callPackage ../development/python-modules/binwalk {
+-    pyqtgraph = null;
+-    matplotlib = null;
+-  };
++  binwalk = callPackage ../development/python-modules/binwalk { };
+ 
+   binwalk-full = appendToName "full" (self.binwalk.override {
+-    pyqtgraph = self.pyqtgraph;
+-    matplotlib = self.matplotlib;
++    visualizationSupport = true;
+   });
+ 
+   biopython = callPackage ../development/python-modules/biopython { };
