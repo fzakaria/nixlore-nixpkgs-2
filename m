@@ -1,41 +1,35 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.phpfpm` creates a master process for every pool
-Date: Mon, 01 Feb 2021 15:17:20 +0000
-Message-ID: <111570.c770932090@nixpkgs.nixlore.dev>
-In-Reply-To: <111570@nixpkgs.nixlore.dev>
-References: <111570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] htmltest: init at 0.14.0
+Date: Mon, 01 Feb 2021 15:18:52 +0000
+Message-ID: <111576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111570#issuecomment-770932090
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@karantan 
-I'm against creating only one master pool **by default** because the isolation of the master process is not good in phpfpm. https://git.php.net/?p=php-src.git;a=blobdiff;f=ext/opcache/README;h=d5513c51cea1559ae6016d825c58e31178517fea;hp=693a7b4e3cc0a2a58e74130d0c0a8f37f6fdbbe2;hb=ecba563f2fa1e027ea91b9ee0d50611273852995;hpb=e922d89f667a228e440ef089ba4a81a7eb817816
-```diff
---- a/ext/opcache/README
-+++ b/ext/opcache/README
-@@ -102,6 +102,16 @@ opcache.validate_timestamps (default "1")
-        The frequency of the check is controlled by the directive
-        "opcache.revalidate_freq".
- 
-+opcache.validate_permission (default "0")
-+       Leads OPcache to check file readability on each access to cached file.
-+       This directive should be enabled in shared hosting environment, when few
-+       users (PHP-FPM pools) reuse the common OPcache shared memory.
-+
-+opcache.validate_root (default "0")
-+       This directive prevents file name collisions in different "chroot"
-+       environments. It should be enabled for sites that may serve requests in
-+       different "chroot" environments.
-+
- opcache.revalidate_freq (default "2")
-        How often (in seconds) to check file timestamps for changes to the shared
-        memory storage allocation. ("1" means validate once per second, but only
-```
-https://ma.ttias.be/mitigating-phps-long-standing-issue-opcache-leaking-sensitive-data/
-shows that they don't pay lots of attention. The APCu cache is also in the master process afaik. Also restarts would affect every service.
+###### Motivation for this change
+htmltest runs your HTML output through a series of checks to ensure all your
+links, images, scripts references work, your alt tags are filled in, etc.
 
-Maybe these values should be set by default on NixOS?
+https://github.com/wjdp/htmltest
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111576
+base-commit: 9ff91f967cb6ad74bb621f5dfa07ce42a83c29dc
