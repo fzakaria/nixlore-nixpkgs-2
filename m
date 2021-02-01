@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bookstack: init at 0.31.7, nixos/bookstack: init
-Date: Mon, 01 Feb 2021 19:22:54 +0000
-Message-ID: <109711.rc568079660@nixpkgs.nixlore.dev>
-In-Reply-To: <109711.patch.951f41fd41bc@nixpkgs.nixlore.dev>
-References: <109711@nixpkgs.nixlore.dev> <109711.patch.951f41fd41bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwanalyzer: init at 1.4.3
+Date: Mon, 01 Feb 2021 23:42:59 +0000
+Message-ID: <109842.rc568219684@nixpkgs.nixlore.dev>
+In-Reply-To: <109842.patch.cb127b053177@nixpkgs.nixlore.dev>
+References: <109842@nixpkgs.nixlore.dev> <109842.patch.cb127b053177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109711#discussion_r568079660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109842#discussion_r568219684
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-> @@ -0,0 +1,365 @@
+> diff --git a/pkgs/tools/filesystems/fwanalyzer/default.nix b/pkgs/tools/filesystems/fwanalyzer/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
+> +    sha256 = "1pj6s7lzw7490488a30pzvqy2riprfnhb4nzxm6sh2nsp51xalzv";
+> +  };
 > +
-> +    appKeyFile = mkOption {
-> +      default = "/run/keys/bookstack-appkey";
-> +      description = ''
-> +        A file containing the AppKey.
-> +        Used for encryption where needed. Can be generated with `head -c 32 /dev/urandom| base64` and must be prefixed with <literal>base64:</literal>.
-> +      '';
-> +      type = types.str;
+> +  vendorSha256 = "1cjbqx75cspnkx7fgc665q920dsxnsdhqgyiawkvx0i8akczbflw";
+> +
+> +  subPackages = [ "cmd/${pname}" ];
+> +
+> +  propagatedBuildInputs = [
 
-```suggestion
-      type = types.path;
-```
-
-If the file exists at startup it should a path.
+I am not sure if this is correct. Are they only required at runtime? Then maybe a wrapper would be a better choice.
