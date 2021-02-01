@@ -1,26 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbstluftwm: Add option to specify package
-Date: Mon, 01 Feb 2021 19:07:08 +0000
-Message-ID: <111312.rc568070537@nixpkgs.nixlore.dev>
-In-Reply-To: <111312.rc567353133@nixpkgs.nixlore.dev>
-References: <111312@nixpkgs.nixlore.dev> <111312.rc567353133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sabnzbd: add types
+Date: Mon, 01 Feb 2021 19:07:40 +0000
+Message-ID: <111435.merged.1612206460@nixpkgs.nixlore.dev>
+In-Reply-To: <111435@nixpkgs.nixlore.dev>
+References: <111435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111312#discussion_r568070537
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111435
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/herbstluftwm.nix b/nixos/modules/services/x11/window-managers/herbstluftwm.nix
-> @@ -11,6 +11,16 @@ in
->      services.xserver.windowManager.herbstluftwm = {
->        enable = mkEnableOption "herbstluftwm";
->  
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.herbstluftwm;
-> +        defaultText = "pkgs.herbstluftwm";
-> +        example = literalExample "pkgs.herbstluftwm";
-
-Well that isn't a real thing either. What do other modules do? Omit the `example` perhaps?
+Merged into master as 449b698a0b554996ac099b4e3534514528019269.
