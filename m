@@ -1,19 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.postgrest: broken -> unbroken
-Date: Sun, 31 Jan 2021 23:59:38 +0000
-Message-ID: <111480.r579951067@nixpkgs.nixlore.dev>
-In-Reply-To: <111480@nixpkgs.nixlore.dev>
-References: <111480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/igmpproxy: Add igmpproxy module to nixos.
+Date: Mon, 01 Feb 2021 00:03:35 +0000
+Message-ID: <111506.c770476764@nixpkgs.nixlore.dev>
+In-Reply-To: <111506@nixpkgs.nixlore.dev>
+References: <111506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111480#pullrequestreview-579951067
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111506#issuecomment-770476764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I realized through some more testing this evening that at boot this doesn't start properly, even with network-online.target ... will debug further.
 
-Could you rebase this change on the `haskell-updates` branch (as well as changing the base branch here on GitHub)?
-
-We always try to merge these Haskell-related changes into the `haskell-updates` branch.
+I'll mark it as draft until you could solve this. Feel free to undraft at any time.
