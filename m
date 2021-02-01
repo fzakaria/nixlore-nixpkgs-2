@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build-fhs-userenv: fixes for mount points
-Date: Mon, 01 Feb 2021 04:09:01 +0000
-Message-ID: <110825.c770549909@nixpkgs.nixlore.dev>
-In-Reply-To: <110825@nixpkgs.nixlore.dev>
-References: <110825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yuzu-mainline: 482 -> 517 && yuzu-ea: init at 1377
+Date: Mon, 01 Feb 2021 04:09:02 +0000
+Message-ID: <110810.c770549911@nixpkgs.nixlore.dev>
+In-Reply-To: <110810@nixpkgs.nixlore.dev>
+References: <110810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110825#issuecomment-770549909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110810#issuecomment-770549911
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
