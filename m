@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gobby: unstable-2020-12-29 -> 0.6.0 and rename from gobby5
-Date: Mon, 01 Feb 2021 11:50:08 +0000
-Message-ID: <111544.rc567764499@nixpkgs.nixlore.dev>
-In-Reply-To: <111544.rc567762876@nixpkgs.nixlore.dev>
-References: <111544@nixpkgs.nixlore.dev> <111544.rc567762876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radvd: 2.18 -> 2.19
+Date: Mon, 01 Feb 2021 11:50:55 +0000
+Message-ID: <111553.c770799662@nixpkgs.nixlore.dev>
+In-Reply-To: <111553@nixpkgs.nixlore.dev>
+References: <111553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111544#discussion_r567764499
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111553#issuecomment-770799662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/gobby/default.nix b/pkgs/applications/editors/gobby/default.nix
-> @@ -6,7 +6,7 @@ let
->    libinf = libinfinity.override { gtkWidgets = true; inherit avahiSupport; };
->  in stdenv.mkDerivation {
->    pname = "gobby";
-> -  version = "unstable-2020-12-29";
-> +  version = "0.6.0";
+Result of `nixpkgs-review pr 111553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, I missed staging that change, will push in a second.
+  1 package built:
+
+- radvd
