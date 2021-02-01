@@ -1,66 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Sun, 13 Dec 2026 23:48:58 +0000
-Message-ID: <602125.patch.243cdd453136@nixpkgs.nixlore.dev>
-In-Reply-To: <602125@nixpkgs.nixlore.dev>
-References: <602125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inconsolata: change source path for new google fonts
+Date: Mon, 01 Feb 2021 12:01:16 +0000
+Message-ID: <111556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602125/commits/243cdd45313669ec16bc53b7fec0d574b250f51b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111556
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+#110027 updated google-fonts to a new version. In the source of the new
+version, the built Inconsolata font files are in a different
+subdirectory.
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 9efa5cdbd493..dba6eabc5288 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -315,8 +315,7 @@
-     },
-     "members": {
-       "friedow": 17351844,
--      "trespaul": 7453891,
--      "wamirez": 24505474
-+      "trespaul": 7453891
-     },
-     "name": "Documentation Team"
-   },
-@@ -840,6 +839,18 @@
-     },
-     "name": "Node"
-   },
-+  "obs": {
-+    "description": "Team for maintaining OBS and its plugins",
-+    "id": 21151648,
-+    "maintainers": {
-+      "Mistyttm": 51770769
-+    },
-+    "members": {
-+      "iedame": 60272,
-+      "moeleak": 52288096
-+    },
-+    "name": "OBS"
-+  },
-   "ocaml": {
-     "description": "Maintain the OCaml compiler and package set",
-     "id": 7553013,
-@@ -1131,5 +1142,14 @@
-       "bobby285271": 20080233
-     },
-     "name": "Xfce"
-+  },
-+  "xr": {
-+    "description": "Maintain extended reality (augmented/virtual reality) packages and modules.",
-+    "id": 21155607,
-+    "maintainers": {
-+      "Scrumplex": 11587657
-+    },
-+    "members": {},
-+    "name": "XR"
-   }
- }
+Package contents before #110027:
+```
+Permissions Size User Date Modified Name
+.r--r--r--  108k root  1 Jan  1970  Inconsolata-Bold.ttf
+.r--r--r--   95k root  1 Jan  1970  Inconsolata-Regular.ttf
+```
+Package contents after #110027:
+```
+Permissions Size User Date Modified Name
+.r--r--r--  347k root  1 Jan  1970  Inconsolata[wdth,wght].ttf
+```
+Package contents after this:
+https://termbin.com/vcwh
+
+So this increases the font package size from a few hundred kilobytes to a few megabytes, but I think this is fine.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111556
+base-commit: aba5be8be2d7bbf67a00b7e8ca0333739d3bc44d
