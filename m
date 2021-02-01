@@ -1,30 +1,24 @@
-From: "Fritz Otlinghaus" <github@otlingha.us>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/hoogle: add type"
-Date: Mon, 01 Feb 2021 16:39:17 +0000
-Message-ID: <111585.patch.9b6afb66c7f6@nixpkgs.nixlore.dev>
-In-Reply-To: <111585@nixpkgs.nixlore.dev>
-References: <111585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terragrunt: add to the meta
+Date: Mon, 01 Feb 2021 16:39:22 +0000
+Message-ID: <111586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111585/commits/9b6afb66c7f6e7266da2d3456a5260983be40a85
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111586
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/development/hoogle.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
-index bd55483f46d8..6d6c88b9b2aa 100644
---- a/nixos/modules/services/development/hoogle.nix
-+++ b/nixos/modules/services/development/hoogle.nix
-@@ -41,7 +41,6 @@ in {
-     haskellPackages = mkOption {
-       description = "Which haskell package set to use.";
-       default = pkgs.haskellPackages;
--      type = types.package;
-       defaultText = "pkgs.haskellPackages";
-     };
- 
+Update homepage link and add changelog & platforms all
+
+###### Things done
+
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111586
+base-commit: 790c1c66a57b652a0250c99cde566ac597a948c9
