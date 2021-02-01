@@ -1,30 +1,22 @@
-From: "danielstaleiny" <danielstaleiny@tutanota.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.postgrest: broken -> unbroken Tested on NixOS
-Date: Mon, 01 Feb 2021 08:06:25 +0000
-Message-ID: <111527.patch.d6c6ee3ac507@nixpkgs.nixlore.dev>
-In-Reply-To: <111527@nixpkgs.nixlore.dev>
-References: <111527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmonad: add haskellPackages type
+Date: Mon, 01 Feb 2021 08:08:13 +0000
+Message-ID: <111451.rc567626822@nixpkgs.nixlore.dev>
+In-Reply-To: <111451.rc567434993@nixpkgs.nixlore.dev>
+References: <111451@nixpkgs.nixlore.dev> <111451.rc567434993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111527/commits/d6c6ee3ac507e8b590f3bd27d0f2b0c06eebbed6
-X-GitHub-Login: danielstaleiny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111451#discussion_r567626822
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+> @@ -43,6 +43,7 @@ in {
+>        haskellPackages = mkOption {
+>          default = pkgs.haskellPackages;
+>          defaultText = "pkgs.haskellPackages";
+> +        type = types.package;
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index fa18d7507db1..a19b005d52c6 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8963,7 +8963,6 @@ broken-packages:
-   - postgresql-tx-squeal
-   - postgresql-tx-squeal-compat-simple
-   - postgresql-typed-lifted
--  - postgrest
-   - postgrest-ws
-   - postie
-   - postmark
+Would be cool to have a type for package sets of this kind! But this type is indeed not correct and breaks eval for ppl, please revert it.
