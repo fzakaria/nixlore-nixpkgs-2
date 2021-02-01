@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] collectd: added interval option to collectd
-Date: Sun, 31 Jan 2021 02:54:31 +0000
-Message-ID: <97007.c770316478@nixpkgs.nixlore.dev>
-In-Reply-To: <97007@nixpkgs.nixlore.dev>
-References: <97007@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: lua-5.3.5: 1 advisory [7.8]
+Date: Mon, 01 Feb 2021 11:13:01 +0000
+Message-ID: <96801.c770778096@nixpkgs.nixlore.dev>
+In-Reply-To: <96801@nixpkgs.nixlore.dev>
+References: <96801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97007#issuecomment-770316478
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96801#issuecomment-770778096
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Please squash commits and rename to `nixos/collectd: add interval option`.
+closing in favour of https://github.com/NixOS/nixpkgs/issues/109190
