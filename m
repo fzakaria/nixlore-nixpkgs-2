@@ -1,17 +1,35 @@
 From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] common-config: Enable RX 6000 Series AMDGPU
-Date: Mon, 01 Feb 2021 03:13:24 +0000
-Message-ID: <111177.c770534680@nixpkgs.nixlore.dev>
-In-Reply-To: <111177@nixpkgs.nixlore.dev>
-References: <111177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plexamp: 3.3.1 -> 3.4.1
+Date: Mon, 01 Feb 2021 03:24:19 +0000
+Message-ID: <111521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177#issuecomment-770534680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111521
 X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kimat With this patch, you should no longer need the `boot.kernelPatches` configuration, as that is the purpose of the patch :wink:
+###### Motivation for this change
 
-If that's not the case, let me know :+1: My current configuration no longer contains the patch configuration.
+Update to latest release
+
+https://forums.plex.tv/t/plexamp-release-notes/221280/last
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111521
+base-commit: 86d5d9650d39128b028d0de33c5354cc20bb4608
