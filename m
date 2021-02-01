@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytz: 2020.04 -> 2020.05
-Date: Mon, 01 Feb 2021 12:16:13 +0000
-Message-ID: <109510.merged.1612181773@nixpkgs.nixlore.dev>
-In-Reply-To: <109510@nixpkgs.nixlore.dev>
-References: <109510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bee: init at 0.4.2
+Date: Mon, 01 Feb 2021 12:31:35 +0000
+Message-ID: <109393.c770822309@nixpkgs.nixlore.dev>
+In-Reply-To: <109393@nixpkgs.nixlore.dev>
+References: <109393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109510
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#issuecomment-770822309
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b97fca2868bd3738d035601489f1c777977a16fc.
+@attila-lendvai thank you for your patience during this process. I know that reviews can be a bit overwhelming for first time contributors, but I hope the experience proved valuable.
+
+Thank you for your contributions, and welcome to nixpkgs :tada:
