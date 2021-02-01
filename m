@@ -1,23 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cachetools: 4.1.1 -> 4.2.1
-Date: Mon, 01 Feb 2021 10:14:30 +0000
-Message-ID: <111483.c770741920@nixpkgs.nixlore.dev>
-In-Reply-To: <111483@nixpkgs.nixlore.dev>
-References: <111483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oraclejdk8: remove dependency on libav
+Date: Mon, 01 Feb 2021 10:14:56 +0000
+Message-ID: <111528.rc567705464@nixpkgs.nixlore.dev>
+In-Reply-To: <111528.rc567704340@nixpkgs.nixlore.dev>
+References: <111528@nixpkgs.nixlore.dev> <111528.rc567704340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111483#issuecomment-770741920
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111528#discussion_r567705464
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The override in python-packages.nix for cachetools_2 got broken.
+> diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+> @@ -171,7 +170,7 @@ let result = stdenv.mkDerivation rec {
+>     * libXt is only needed on amd64
+>     */
+>    libraries =
+> -    [stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg_3 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
+> +    [stdenv.cc.libc glib libxml2 ffmpeg_3 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
+>      (if swingSupport then [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc] else []);
 
-I removed `cachetools_2`. It doesn't seems to used anywhere here.
-
-```bash
-~/nixpkgs]$ git grep "cachetools_2"
-pkgs/top-level/python-packages.nix:    cachetools_2 = cachetools'.overridePythonAttrs (oldAttrs: rec {
-pkgs/top-level/python-packages.nix:  in if isPy3k then cachetools' else cachetools_2;
-```
+optionals, plural
