@@ -1,15 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysaml2: 5.0.0 -> 6.5.1, addressing CVE-2021-21238 & CVE-2021-21239
-Date: Mon, 01 Feb 2021 23:06:10 +0000
-Message-ID: <111511.c771223363@nixpkgs.nixlore.dev>
-In-Reply-To: <111511@nixpkgs.nixlore.dev>
-References: <111511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: added dev libraries for the emulator
+Date: Mon, 01 Feb 2021 23:12:00 +0000
+Message-ID: <111492.c771225828@nixpkgs.nixlore.dev>
+In-Reply-To: <111492@nixpkgs.nixlore.dev>
+References: <111492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111511#issuecomment-771223363
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111492#issuecomment-771225828
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what we're going to do about stable - the CVE-2021-21239 patch applies (and its tests pass), but I don't think getting the CVE-2021-21238 patch working is realistic.
+Result of `nixpkgs-review pr 111492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- flutter (flutterPackages.stable)
+- hover
+
+Tested with `flutter emulators --launch Pixel_2_API_30` and `flutter run`.
