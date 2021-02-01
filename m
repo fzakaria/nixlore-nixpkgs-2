@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyotp: 2.4.1 -> 2.5.1
-Date: Mon, 01 Feb 2021 17:01:38 +0000
-Message-ID: <111558.merged.1612198898@nixpkgs.nixlore.dev>
-In-Reply-To: <111558@nixpkgs.nixlore.dev>
-References: <111558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: fix startup by setting systemd as cgroup driver
+Date: Mon, 01 Feb 2021 17:02:09 +0000
+Message-ID: <111590.c771005179@nixpkgs.nixlore.dev>
+In-Reply-To: <111590@nixpkgs.nixlore.dev>
+References: <111590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111558
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111590#issuecomment-771005179
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed59801047dc11139bba36f21a364bfcc36e0095.
+> I don't know if this is difficult, but could we have a test for those cases thinking ?
+
+There is a test for kubernetes. I am sure it broke in the process.
