@@ -1,15 +1,21 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable doesn't build on raspberry pi
-Date: Mon, 01 Feb 2021 03:57:38 +0000
-Message-ID: <110842.c770546934@nixpkgs.nixlore.dev>
-In-Reply-To: <110842@nixpkgs.nixlore.dev>
-References: <110842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-fhs-userenv: fixes for mount points
+Date: Mon, 01 Feb 2021 04:09:01 +0000
+Message-ID: <110825.c770549909@nixpkgs.nixlore.dev>
+In-Reply-To: <110825@nixpkgs.nixlore.dev>
+References: <110825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110842#issuecomment-770546934
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110825#issuecomment-770549909
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just hit this as well :|
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
