@@ -1,23 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsixel: mark as insecure
-Date: Mon, 01 Feb 2021 15:45:00 +0000
-Message-ID: <111579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsixel: mark as insecure
+Date: Mon, 01 Feb 2021 15:45:01 +0000
+Message-ID: <111579.patch.bcfec5c7738f@nixpkgs.nixlore.dev>
+In-Reply-To: <111579@nixpkgs.nixlore.dev>
+References: <111579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111579/commits/bcfec5c7738f0fa96e50301468fef3ff8c793dee
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes https://github.com/NixOS/nixpkgs/issues/90869 and closes https://github.com/NixOS/nixpkgs/issues/106204
-Upstream has not replied to the issues https://github.com/saitoha/libsixel/issues/134 and https://github.com/saitoha/libsixel/issues/136.
-```
-8 packages removed:
-ffmpeg-sixel-nightly (†2.3.x) green-pdfviewer-nightly (†2014-04-22) libsixel (†1.8.6) SDL_sixel (†1.2-nightly) termplay (†2.0.6) vp (†1.8) xsw (†0.1.2) zgv (†5.9)
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111579
-base-commit: 65211f5afcc3637c55423b327157a5eae05dff67
+ pkgs/development/libraries/libsixel/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/libsixel/default.nix b/pkgs/development/libraries/libsixel/default.nix
+index e82ecde5ddd2..0d5a54f9693e 100644
+--- a/pkgs/development/libraries/libsixel/default.nix
++++ b/pkgs/development/libraries/libsixel/default.nix
+@@ -22,5 +22,9 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ vrthra ];
+     license = licenses.mit;
+     platforms = with platforms; unix;
++    knownVulnerabilities = [
++      "CVE-2020-11721" # https://github.com/saitoha/libsixel/issues/134
++      "CVE-2020-19668" # https://github.com/saitoha/libsixel/issues/136
++    ];
+   };
+ }
