@@ -1,32 +1,46 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb-galera: 26.4.5 -> 26.4.7
-Date: Mon, 01 Feb 2021 14:58:23 +0000
-Message-ID: <111574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb-galera: 26.4.5 -> 26.4.7
+Date: Mon, 01 Feb 2021 14:58:24 +0000
+Message-ID: <111574.patch.0607ca0001a3@nixpkgs.nixlore.dev>
+In-Reply-To: <111574@nixpkgs.nixlore.dev>
+References: <111574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111574/commits/0607ca0001a3c183b545fa3b12948d0c8f0406b9
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Mariadb Galera plugin to version 26.4.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111574
-base-commit: 0677b9d8e66738284e7a31c50180f301d4146449
+ pkgs/servers/sql/mariadb/galera/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/galera/default.nix b/pkgs/servers/sql/mariadb/galera/default.nix
+index 7d1c49815e44..3c13388c4602 100644
+--- a/pkgs/servers/sql/mariadb/galera/default.nix
++++ b/pkgs/servers/sql/mariadb/galera/default.nix
+@@ -10,13 +10,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mariadb-galera";
+-  version = "26.4.5";
++  version = "26.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "codership";
+     repo = "galera";
+     rev = "release_${version}";
+-    sha256 = "10sir0hxxglw9jsjrclfgrqm8n5zng6rwj2fgff141x9n9l55w7l";
++    sha256 = "0h7s670pcasq8wzprhyxqfca2cghi62b8xz2kikb2a86wd453qil";
+     fetchSubmodules = true;
+   };
+ 
+@@ -47,7 +47,6 @@ in stdenv.mkDerivation rec {
+     install -m 444 "scripts/packages/freebsd/LICENSE" "$out/$GALERA_LICENSE_DIR"
+     install -m 444 "LICENSE"                          "$out/$GALERA_LICENSE_DIR/GPLv2"
+     install -m 444 "asio/LICENSE_1_0.txt"             "$out/$GALERA_LICENSE_DIR/LICENSE.asio"
+-    install -m 444 "www.evanjones.ca/LICENSE"         "$out/$GALERA_LICENSE_DIR/LICENSE.crc32c"
+   '';
+ 
+   meta = with lib; {
