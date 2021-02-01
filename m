@@ -1,32 +1,38 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmenu: 4.4.1 -> 4.5.4
-Date: Mon, 01 Feb 2021 15:46:02 +0000
-Message-ID: <111580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmenu: 4.4.1 -> 4.5.4
+Date: Mon, 01 Feb 2021 15:46:03 +0000
+Message-ID: <111580.patch.63be702a44b4@nixpkgs.nixlore.dev>
+In-Reply-To: <111580@nixpkgs.nixlore.dev>
+References: <111580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111580/commits/63be702a44b4a8a41f8222646d24221f8cefc22e
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump. Various added features and bugfixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111580
-base-commit: 65211f5afcc3637c55423b327157a5eae05dff67
+ pkgs/applications/misc/xmenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmenu/default.nix b/pkgs/applications/misc/xmenu/default.nix
+index f29bfcb55fe1..c6a37caf34da 100644
+--- a/pkgs/applications/misc/xmenu/default.nix
++++ b/pkgs/applications/misc/xmenu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xmenu";
+-  version = "4.4.1";
++  version = "4.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "phillbush";
+     repo = "xmenu";
+     rev = "v${version}";
+-    sha256 = "1s70zvsaqnsjqs298vw3py0vcvia68xlks1wcz37pb88bwligz1x";
++    sha256 = "1dy3aqqczs7d3f8rf6h7xssgr3881g8m5y4waskizjy9z7chs64q";
+   };
+ 
+   buildInputs = [ imlib2 libX11 libXft libXinerama ];
