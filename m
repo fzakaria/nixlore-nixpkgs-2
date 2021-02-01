@@ -1,15 +1,21 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zfs: fix zfs legacy mount
-Date: Mon, 01 Feb 2021 19:13:41 +0000
-Message-ID: <111529.c771091323@nixpkgs.nixlore.dev>
-In-Reply-To: <111529@nixpkgs.nixlore.dev>
-References: <111529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20200922 -> 20210122
+Date: Mon, 01 Feb 2021 19:14:57 +0000
+Message-ID: <111499.c771092130@nixpkgs.nixlore.dev>
+In-Reply-To: <111499@nixpkgs.nixlore.dev>
+References: <111499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111529#issuecomment-771091323
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111499#issuecomment-771092130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZFS 2.0.2 just came out minutes ago.  Should we revert the patch and just push 2.0.2?
+>  I was assuming the squash would happen at merge-time
+
+It is always nicer to squash them because you can easily forget to squash them.
+
+> I'm not sure what is currently enabled.
+
+We have everything enabled.
