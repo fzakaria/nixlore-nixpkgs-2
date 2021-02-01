@@ -1,57 +1,28 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binwalk: simplify visualizationSupport code
-Date: Mon, 01 Feb 2021 19:30:06 +0000
-Message-ID: <111600.patch.1ca5d3117c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <111600@nixpkgs.nixlore.dev>
-References: <111600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy: remove myself as a maintainer
+Date: Mon, 01 Feb 2021 19:36:04 +0000
+Message-ID: <111567.rc568087463@nixpkgs.nixlore.dev>
+In-Reply-To: <111567.rc567845449@nixpkgs.nixlore.dev>
+References: <111567@nixpkgs.nixlore.dev> <111567.rc567845449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111600/commits/1ca5d3117c0e083140a6efd182824135bce41018
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111567#discussion_r568087463
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/binwalk/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix                  | 8 ++------
- 2 files changed, 4 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
+> @@ -35,6 +35,5 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/explosion/cython-blis";
+>      license = licenses.bsd3;
+>      platforms = platforms.x86_64;
+> -    maintainers = with maintainers; [ danieldk ];
 
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-index 499d442c8224..74d79bd677bb 100644
---- a/pkgs/development/python-modules/binwalk/default.nix
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -17,10 +17,10 @@
- , matplotlib
- , nose
- , pycrypto
--, pyqtgraph ? null }:
-+, pyqtgraph
-+, visualizationSupport ? false }:
- 
- let
--  visualizationSupport = (pyqtgraph != null) && (matplotlib != null);
-   version = "2.2.0";
- in
- buildPythonPackage {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 716981fbc9ed..35cf34393314 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -931,14 +931,10 @@ in {
- 
-   binho-host-adapter = callPackage ../development/python-modules/binho-host-adapter { };
- 
--  binwalk = callPackage ../development/python-modules/binwalk {
--    pyqtgraph = null;
--    matplotlib = null;
--  };
-+  binwalk = callPackage ../development/python-modules/binwalk { };
- 
-   binwalk-full = appendToName "full" (self.binwalk.override {
--    pyqtgraph = self.pyqtgraph;
--    matplotlib = self.matplotlib;
-+    visualizationSupport = true;
-   });
- 
-   biopython = callPackage ../development/python-modules/biopython { };
+But I don't really see how this communicates more clearly that there is no maintainer. If there is no `maintainers` attribute, then there is are no maintainers, right? And the absence of `meta.maintainers` is just as easy to query with Nix as whether `meta.maintainers` is an empty list.
+
+> Also counting occurrences is not a valid argument when we talk about best practices because many of the old packages do not pass the contributing guide.
+
+Or it is just the preferred way to indicate that a package does not have maintainers. Who knows?
+
+Anyway, I will just merge this, because I currently have little time to maintain this set of packages. If someone wants to stick an empty maintainer list in them, power to them, maybe they can also take over maintainership :grinning: .
