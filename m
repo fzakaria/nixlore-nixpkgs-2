@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 100700571 -> 100700710
-Date: Mon, 01 Feb 2021 10:09:57 +0000
-Message-ID: <111523.r580193951@nixpkgs.nixlore.dev>
-In-Reply-To: <111523@nixpkgs.nixlore.dev>
-References: <111523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orchis: init at 2021-01-22
+Date: Mon, 01 Feb 2021 10:11:46 +0000
+Message-ID: <111347.c770740125@nixpkgs.nixlore.dev>
+In-Reply-To: <111347@nixpkgs.nixlore.dev>
+References: <111347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111523#pullrequestreview-580193951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111347#issuecomment-770740125
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Would replacing `rev = "${version}";` with `rev = version;` be considered alright?
