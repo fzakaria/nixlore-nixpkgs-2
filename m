@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint 1.5.3
-Date: Mon, 01 Feb 2021 08:50:48 +0000
-Message-ID: <111517.c770686079@nixpkgs.nixlore.dev>
-In-Reply-To: <111517@nixpkgs.nixlore.dev>
-References: <111517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sql-nvim: Set a default libsqlite3.so
+Date: Mon, 01 Feb 2021 08:51:38 +0000
+Message-ID: <111414.c770686734@nixpkgs.nixlore.dev>
+In-Reply-To: <111414@nixpkgs.nixlore.dev>
+References: <111414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111517#issuecomment-770686079
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111414#issuecomment-770686734
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 111517` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- octoprint
+sry I was like "I should precise it's dependencies and not buildInputs" and ended up writing `buildInputs` xD
