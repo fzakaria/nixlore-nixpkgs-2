@@ -1,24 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix startup by setting systemd as cgroup driver
-Date: Mon, 01 Feb 2021 18:22:16 +0000
-Message-ID: <111590.r580639899@nixpkgs.nixlore.dev>
-In-Reply-To: <111590@nixpkgs.nixlore.dev>
-References: <111590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libgda6: init at 6.0.0
+Date: Mon, 01 Feb 2021 18:32:54 +0000
+Message-ID: <111597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111590#pullrequestreview-580639899
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111597
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+- libgda: clean up the expression
+- libgda6: init at 6.0.0
 
-Seems like the right fix because it also improves stability according to the docs, but does require instructions in the release notes, because of the following:
+###### Things done
 
-> Changing the cgroup driver of a Node that has joined a cluster is strongly not recommended.
-If the kubelet has created Pods using the semantics of one cgroup driver, changing the container runtime to another cgroup driver can cause errors when trying to re-create the Pod sandbox for such existing Pods. Restarting the kubelet may not solve such errors.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ 	] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> If you have automation that makes it feasible, replace the node with another using the updated configuration, or reinstall it using automation.
-
-  -- https://kubernetes.io/docs/setup/production-environment/container-runtimes/#cgroup-drivers
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111597
+base-commit: 449b698a0b554996ac099b4e3534514528019269
