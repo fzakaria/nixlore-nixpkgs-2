@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.smbclient: init at 1.0.4
-Date: Mon, 01 Feb 2021 02:45:16 +0000
-Message-ID: <111515.rc567535465@nixpkgs.nixlore.dev>
-In-Reply-To: <111515.rc567532263@nixpkgs.nixlore.dev>
-References: <111515@nixpkgs.nixlore.dev> <111515.rc567532263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] octoprint 1.5.3
+Date: Mon, 01 Feb 2021 02:45:36 +0000
+Message-ID: <111517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111515#discussion_r567535465
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111517
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/smbclient/default.nix b/pkgs/development/php-packages/smbclient/default.nix
-> @@ -0,0 +1,13 @@
-> +{ buildPecl, lib, pkgs }:
-> +buildPecl {
-> +  pname = "smbclient";
-> +  version = "1.0.4";
-> +  sha256 = "07p72m5kbdyp3r1mfxhiayzdvymhc8afwcxa9s86m96sxbmlbbp8";
-> +
-> +  LIBSMBCLIENT_INCDIR = "${pkgs.samba.dev}/include/samba-4.0";
+###### Motivation for this change
+Regular maintenance
 
-The package seems to use some ancient macros. Ideally it would switch to pkg-config.
+###### Things done
+```
+- octoprint: use nix-updater-script
+- octoprint: 1.5.1 -> 1.5.3
+```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And it seems our @bachp has been also looking into this: https://github.com/eduardok/libsmbclient-php/pull/66
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111517
+base-commit: 86d5d9650d39128b028d0de33c5354cc20bb4608
