@@ -1,19 +1,22 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.37 -> 1.0.0-alpha.38
-Date: Mon, 01 Feb 2021 17:18:58 +0000
-Message-ID: <111592.c771016610@nixpkgs.nixlore.dev>
-In-Reply-To: <111592@nixpkgs.nixlore.dev>
-References: <111592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htmltest: init at 0.14.0
+Date: Mon, 01 Feb 2021 17:21:11 +0000
+Message-ID: <111576.c771017995@nixpkgs.nixlore.dev>
+In-Reply-To: <111576@nixpkgs.nixlore.dev>
+References: <111576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111592#issuecomment-771016610
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111576#issuecomment-771017995
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  1 package built:
+Result of `nixpkgs-review pr 111576` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- pijul
+1 package built:
+
+- htmltest
