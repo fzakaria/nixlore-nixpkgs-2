@@ -1,19 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 1.6.12 -> 2.0.10
-Date: Mon, 01 Feb 2021 18:22:36 +0000
-Message-ID: <110863.c771059544@nixpkgs.nixlore.dev>
-In-Reply-To: <110863@nixpkgs.nixlore.dev>
-References: <110863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yuzu-mainline: 482 -> 517 && yuzu-ea: init at 1377
+Date: Mon, 01 Feb 2021 18:47:03 +0000
+Message-ID: <110810.c771074315@nixpkgs.nixlore.dev>
+In-Reply-To: <110810@nixpkgs.nixlore.dev>
+References: <110810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110863#issuecomment-771059544
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110810#issuecomment-771074315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really think we need to keep both v1 and v2. The changes are relatively minor and therefore quite easy to work around in the nixos module.
+> Not super important but can we get working version numbers instead of GIT-NOTFOUND GIT-NOTFOUND?
 
-Reworked the PR as a simple version update. Added cJSON to buildInputs.
-
-@peterhoeg I haven't touched the nixos module, will you update `nixos/modules/services/networking/mosquitto.nix`?
+I was waiting for an answer on this but not that important as stated.
