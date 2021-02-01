@@ -1,19 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "hexop" <hexop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: fix MemoryDenyWriteExecute not being disabled when needed
-Date: Mon, 01 Feb 2021 17:37:37 +0000
-Message-ID: <111011.r580601677@nixpkgs.nixlore.dev>
-In-Reply-To: <111011@nixpkgs.nixlore.dev>
-References: <111011@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable doesn't build on raspberry pi
+Date: Mon, 01 Feb 2021 18:17:28 +0000
+Message-ID: <110842.c771055202@nixpkgs.nixlore.dev>
+In-Reply-To: <110842@nixpkgs.nixlore.dev>
+References: <110842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111011#pullrequestreview-580601677
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110842#issuecomment-771055202
+X-GitHub-Login: hexop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Not tested, but looks reasonable to me.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+It seems to be fixed now, `nixos-rebuild switch --upgrade` works on my Raspberry Pi 4
