@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint 1.5.3
-Date: Mon, 01 Feb 2021 10:09:07 +0000
-Message-ID: <111517.merged.1612174147@nixpkgs.nixlore.dev>
-In-Reply-To: <111517@nixpkgs.nixlore.dev>
-References: <111517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 3.3.1 -> 3.4.1
+Date: Mon, 01 Feb 2021 10:09:21 +0000
+Message-ID: <111521.merged.1612174161@nixpkgs.nixlore.dev>
+In-Reply-To: <111521@nixpkgs.nixlore.dev>
+References: <111521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111521
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35a6e32b40fce6ff2352ef756d1433841e342403.
+Merged into master as 1b926b19671b4b545329346db09b5bbd11a97db5.
