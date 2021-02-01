@@ -1,31 +1,41 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hoogle: fix type for haskellPackages
-Date: Mon, 01 Feb 2021 09:21:30 +0000
-Message-ID: <111536.patch.5546dcf162bb@nixpkgs.nixlore.dev>
-In-Reply-To: <111536@nixpkgs.nixlore.dev>
-References: <111536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maven: use latest jdk
+Date: Mon, 01 Feb 2021 09:32:59 +0000
+Message-ID: <111537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111536/commits/5546dcf162bba0f00070a285177e362f6d551893
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111537
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/development/hoogle.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
-index bd55483f46d8..502e9792326e 100644
---- a/nixos/modules/services/development/hoogle.nix
-+++ b/nixos/modules/services/development/hoogle.nix
-@@ -41,7 +41,7 @@ in {
-     haskellPackages = mkOption {
-       description = "Which haskell package set to use.";
-       default = pkgs.haskellPackages;
--      type = types.package;
-+      type = types.functionTo (types.listOf types.package);
-       defaultText = "pkgs.haskellPackages";
-     };
- 
+jdk8 is inconveniently old. Picking between `jdk` and `jdk11` is not
+straightforward, but since https://maven.apache.org/download.cgi
+does not list an upper bound on the JDK version I think it makes sense
+to go with the latest release rather than with the latest LTS release.
+Projects that want to target a specific JDK should set up their build
+to achieve that anyway (or can fall back to a previous JDK if that is
+hard).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @cko
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111537
+base-commit: f5daa8ab31fb910712b3e1e71ae46818bc9e33b3
