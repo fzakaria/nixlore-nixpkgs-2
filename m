@@ -1,69 +1,34 @@
-From: "karantan" <karantan@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.phpfpm` creates a master process for every pool
-Date: Mon, 01 Feb 2021 15:07:45 +0000
-Message-ID: <111570.c770924755@nixpkgs.nixlore.dev>
-In-Reply-To: <111570@nixpkgs.nixlore.dev>
-References: <111570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.09] pythonPackages.databricks-connect: 7.1.0 -> 7.3.7
+Date: Mon, 01 Feb 2021 15:15:34 +0000
+Message-ID: <111575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111570#issuecomment-770924755
-X-GitHub-Login: karantan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111575
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added `pkgs.php` package to the systemPackages and I've stopped the phpfpm service (`systemctl stop phpfpm.slice`). Then I created the following file:
-```
-[global]
-daemonize = no
-error_log = syslog
+###### Motivation for this change
+Update databricks-connect from 7.1.0 -> 7.3.7 in nixos-20.09
 
+Changes are mostly fixes https://docs.databricks.com/release-notes/dbconnect/index.html. But version number is following Databricks Runtime. Now 7.3 is the Databricks version with LTS. https://docs.databricks.com/release-notes/dbconnect/index.html
 
-[phpdemo]
-catch_workers_output = yes
-group = phpdemo
-listen = /run/phpfpm/phpdemo.sock
-listen.owner = nginx
-php_admin_flag[log_errors] = yes
-php_admin_value[error_log] = stderr
-pm = dynamic
-pm.max_children = 32
-pm.max_requests = 500
-pm.max_spare_servers = 5
-pm.min_spare_servers = 2
-pm.start_servers = 2
-user = phpdemo
+###### Things done
 
-[phpdemo2]
-catch_workers_output = yes
-group = phpdemo2
-listen = /run/phpfpm/phpdemo2.sock
-listen.owner = nginx
-php_admin_flag[log_errors] = yes
-php_admin_value[error_log] = stderr
-pm = dynamic
-pm.max_children = 32
-pm.max_requests = 500
-pm.max_spare_servers = 5
-pm.min_spare_servers = 2
-pm.start_servers = 2
-user = phpdemo2
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[phpdemo3]
-catch_workers_output = yes
-group = phpdemo3
-listen = /run/phpfpm/phpdemo3.sock
-listen.owner = nginx
-php_admin_flag[log_errors] = yes
-php_admin_value[error_log] = stderr
-pm = dynamic
-pm.max_children = 32
-pm.max_requests = 500
-pm.max_spare_servers = 5
-pm.min_spare_servers = 2
-pm.start_servers = 2
-user = phpdemo3
-```
-and run the php-fpm master process with `php-fpm --fpm-config phpfpm.conf`. This correctly spawns 1 master process and 6 child processes:
-
-https://user-images.githubusercontent.com/7062631/106476668-965e2380-64a7-11eb-9921-0ba1b983e297.png
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111575
+base-commit: 75c9781712fcf6e4e8860954e1839f7dfcbeed39
