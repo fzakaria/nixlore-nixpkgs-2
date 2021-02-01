@@ -1,42 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox: wayland reports window protocol reports "wayland" instead of "wayland/drm"
-Date: Mon, 01 Feb 2021 03:08:21 +0000
-Message-ID: <111520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-config: Enable RX 6000 Series AMDGPU
+Date: Mon, 01 Feb 2021 03:13:24 +0000
+Message-ID: <111177.c770534680@nixpkgs.nixlore.dev>
+In-Reply-To: <111177@nixpkgs.nixlore.dev>
+References: <111177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111520
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177#issuecomment-770534680
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+@kimat With this patch, you should no longer need the `boot.kernelPatches` configuration, as that is the purpose of the patch :wink:
 
-Per title, Firefox is reporting `wayland` again, rather than `wayland/drm` as expected.
-
-Last time I fixed this by adding `mesa`. Not sure what it needs this time since I didn't write down *how* I determined what was missing last time.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install firefox from `nixos-unstable`.
-2.  Go to `about:support`
-3. Look at `window protocol` and see what it says
-
-**Expected behavior**
-Since I'm on a drm platform, I expect it to use `wayland/drm` for best performance.
-
-**Notify maintainers**
-
-**Metadata**
-as of: 49f5e8799b22319843b8c99105fb267651104ce7
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/111520
+If that's not the case, let me know :+1: My current configuration no longer contains the patch configuration.
