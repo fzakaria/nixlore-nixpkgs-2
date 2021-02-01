@@ -1,38 +1,32 @@
-From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amdvlk: 2020.Q4.6 -> 2021.Q1.2
-Date: Mon, 01 Feb 2021 09:10:45 +0000
-Message-ID: <111533.patch.ef34d6175566@nixpkgs.nixlore.dev>
-In-Reply-To: <111533@nixpkgs.nixlore.dev>
-References: <111533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xmonad: fix type error for haskellPackages
+Date: Mon, 01 Feb 2021 09:11:04 +0000
+Message-ID: <111534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111533/commits/ef34d6175566fc4d846ea11af0344a3da4a4b54f
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111534
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/amdvlk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+#111451
 
-diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-index fb48ef73905b..7141849a5e57 100644
---- a/pkgs/development/libraries/amdvlk/default.nix
-+++ b/pkgs/development/libraries/amdvlk/default.nix
-@@ -21,13 +21,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "amdvlk";
--  version = "2020.Q4.6";
-+  version = "2021.Q1.2";
- 
-   src = fetchRepoProject {
-     name = "${pname}-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${version}";
--    sha256 = "wminJxfku8Myag+SI7iLSvS+VzHlUd4c86BbpF/cr1w=";
-+    sha256 = "+oAetAHJ530e3IFPJDQiQn5vbUKeI1z0oF3Gy6mRVGM=";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111534
+base-commit: 26187c65b637c2ee2a27674a5585af8106878736
