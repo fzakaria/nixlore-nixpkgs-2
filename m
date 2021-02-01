@@ -1,33 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: fix startup by setting systemd as cgroup driver
-Date: Mon, 01 Feb 2021 16:51:05 +0000
-Message-ID: <111590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: fix startup by setting systemd as cgroup driver
+Date: Mon, 01 Feb 2021 16:51:06 +0000
+Message-ID: <111590.patch.bb6e51107b48@nixpkgs.nixlore.dev>
+In-Reply-To: <111590@nixpkgs.nixlore.dev>
+References: <111590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111590/commits/bb6e51107b480aa2e6607659a7a6ad30e1d5377c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/108960#issuecomment-770993006
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111590
-base-commit: 21b5924f246bce763cf57a606bd601876eecda11
+ nixos/modules/services/cluster/kubernetes/kubelet.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+index 2b6e45ba1b90..e536d9ef6dba 100644
+--- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
++++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+@@ -265,6 +265,7 @@ in
+             --authentication-token-webhook \
+             --authentication-token-webhook-cache-ttl="10s" \
+             --authorization-mode=Webhook \
++            --cgroup-driver systemd \
+             ${optionalString (cfg.clientCaFile != null)
+               "--client-ca-file=${cfg.clientCaFile}"} \
+             ${optionalString (cfg.clusterDns != "")
