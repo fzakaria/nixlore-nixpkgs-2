@@ -1,26 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: remove myself as a maintainer
-Date: Mon, 01 Feb 2021 13:59:54 +0000
-Message-ID: <111567.rc567845449@nixpkgs.nixlore.dev>
-In-Reply-To: <111567.patch.79e6a1f3e275@nixpkgs.nixlore.dev>
-References: <111567@nixpkgs.nixlore.dev> <111567.patch.79e6a1f3e275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.srsly: 2.3.2 -> 2.4.0
+Date: Mon, 01 Feb 2021 14:06:31 +0000
+Message-ID: <111566.c770881891@nixpkgs.nixlore.dev>
+In-Reply-To: <111566@nixpkgs.nixlore.dev>
+References: <111566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111567#discussion_r567845449
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111566#issuecomment-770881891
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -35,6 +35,5 @@ buildPythonPackage rec {
->      homepage = "https://github.com/explosion/cython-blis";
->      license = licenses.bsd3;
->      platforms = platforms.x86_64;
-> -    maintainers = with maintainers; [ danieldk ];
+Result of `nixpkgs-review pr 111566` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please leave the maintainers field empty to indicate that there is no maintainer.
+  3 packages failed to build:
 
-```suggestion
-    maintainers = with maintainers; [ ];
-```
+- python37Packages.textacy
+- python38Packages.textacy
+- python39Packages.textacy
+
+  9 packages built:
+
+- python37Packages.spacy
+- python37Packages.srsly
+- python37Packages.thinc
+- python38Packages.spacy
+- python38Packages.srsly
+- python38Packages.thinc
+- python39Packages.spacy
+- python39Packages.srsly
+- python39Packages.thinc
