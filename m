@@ -1,32 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Sol=C3=A8ne_Rapenne?= <solene@perso.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] mediawiki: 1.34.4 -> 1.35.1
-Date: Mon, 01 Feb 2021 11:25:20 +0000
-Message-ID: <111550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mediawiki: 1.34.4 -> 1.35.0
+Date: Mon, 01 Feb 2021 11:25:21 +0000
+Message-ID: <111550.patch.fba1bc139035@nixpkgs.nixlore.dev>
+In-Reply-To: <111550@nixpkgs.nixlore.dev>
+References: <111550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111550/commits/fba1bc139035b61b0e5d5f4454837edada4f624a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/106207 and fixes https://github.com/NixOS/nixpkgs/issues/109191
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 807bb3901288c065e806fd91ef8dc60c7540b36d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111550
-base-commit: f5543edb87dd52cf057bbe8a29a182b5042d2c73
+ pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
+index eb24f8f716d5..78f01f19faaf 100644
+--- a/pkgs/servers/web-apps/mediawiki/default.nix
++++ b/pkgs/servers/web-apps/mediawiki/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mediawiki";
+-  version = "1.34.4";
++  version = "1.35.0";
+ 
+   src = with stdenv.lib; fetchurl {
+     url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
+-    sha256 = "09sj7xsfsnki8pw1hx5dwikwqgr9pcwhfpklsszsdywdj35wqs9b";
++    sha256 = "1m1f7yaabmfpp3ma394j9nqhx9xv47vpbc48qrbknlq3xhfvqzrs";
+   };
+ 
+   prePatch = ''
