@@ -1,17 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv: warn about use of inherited lib
-Date: Mon, 01 Feb 2021 07:34:13 +0000
-Message-ID: <111284.c770638988@nixpkgs.nixlore.dev>
-In-Reply-To: <111284@nixpkgs.nixlore.dev>
-References: <111284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 9.4.35.v20201120 -> 9.4.36.v20210114
+Date: Mon, 01 Feb 2021 07:34:16 +0000
+Message-ID: <111410.c770639011@nixpkgs.nixlore.dev>
+In-Reply-To: <111410@nixpkgs.nixlore.dev>
+References: <111410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111284#issuecomment-770638988
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111410#issuecomment-770639011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> things like `==` forcing the thunks for otherwise unaccessed attributes
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Could that be what's causing https://github.com/NixOS/nixpkgs/issues/109001?
+Result of `nixpkgs-review pr 111410` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- jetty
