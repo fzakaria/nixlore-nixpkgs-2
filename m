@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cachetools: 4.1.1 -> 4.2.1
-Date: Mon, 01 Feb 2021 18:20:26 +0000
-Message-ID: <111483.merged.1612203626@nixpkgs.nixlore.dev>
-In-Reply-To: <111483@nixpkgs.nixlore.dev>
-References: <111483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-config: Enable RX 6000 Series AMDGPU
+Date: Mon, 01 Feb 2021 18:22:26 +0000
+Message-ID: <111177.c771059437@nixpkgs.nixlore.dev>
+In-Reply-To: <111177@nixpkgs.nixlore.dev>
+References: <111177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111483
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177#issuecomment-771059437
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1cc38d6f776a24d68b474f012b82c95ec2425fb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/455
