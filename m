@@ -1,28 +1,34 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: remove myself as a maintainer
-Date: Mon, 01 Feb 2021 19:36:04 +0000
-Message-ID: <111567.rc568087463@nixpkgs.nixlore.dev>
-In-Reply-To: <111567.rc567845449@nixpkgs.nixlore.dev>
-References: <111567@nixpkgs.nixlore.dev> <111567.rc567845449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] zfs: 2.0.1 -> 2.0.2
+Date: Mon, 01 Feb 2021 19:36:55 +0000
+Message-ID: <111601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111567#discussion_r568087463
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111601
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -35,6 +35,5 @@ buildPythonPackage rec {
->      homepage = "https://github.com/explosion/cython-blis";
->      license = licenses.bsd3;
->      platforms = platforms.x86_64;
-> -    maintainers = with maintainers; [ danieldk ];
+###### Motivation for this change
 
-But I don't really see how this communicates more clearly that there is no maintainer. If there is no `maintainers` attribute, then there is are no maintainers, right? And the absence of `meta.maintainers` is just as easy to query with Nix as whether `meta.maintainers` is an empty list.
+New release.
+https://github.com/openzfs/zfs/releases/tag/zfs-2.0.2
 
-> Also counting occurrences is not a valid argument when we talk about best practices because many of the old packages do not pass the contributing guide.
+###### Things done
 
-Or it is just the preferred way to indicate that a package does not have maintainers. Who knows?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Anyway, I will just merge this, because I currently have little time to maintain this set of packages. If someone wants to stick an empty maintainer list in them, power to them, maybe they can also take over maintainership :grinning: .
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111601
+base-commit: 9d12e333f275c0332ac80f0e027ddfe2d50c4522
