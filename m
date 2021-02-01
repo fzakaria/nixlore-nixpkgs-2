@@ -1,22 +1,31 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: remove myself as a maintainer
-Date: Mon, 01 Feb 2021 14:32:46 +0000
-Message-ID: <111567.rc567868742@nixpkgs.nixlore.dev>
-In-Reply-To: <111567.rc567845449@nixpkgs.nixlore.dev>
-References: <111567@nixpkgs.nixlore.dev> <111567.rc567845449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.srsly: 2.3.2 -> 2.4.0
+Date: Mon, 01 Feb 2021 14:36:54 +0000
+Message-ID: <111566.rc567871732@nixpkgs.nixlore.dev>
+In-Reply-To: <111566.rc567844483@nixpkgs.nixlore.dev>
+References: <111566@nixpkgs.nixlore.dev> <111566.rc567844483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111567#discussion_r567868742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111566#discussion_r567871732
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -35,6 +35,5 @@ buildPythonPackage rec {
->      homepage = "https://github.com/explosion/cython-blis";
->      license = licenses.bsd3;
->      platforms = platforms.x86_64;
-> -    maintainers = with maintainers; [ danieldk ];
+> diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
+> @@ -12,17 +13,19 @@
+> [...]
+>  
+>    nativeBuildInputs = [ cython ];
+>  
+> +  propagatedBuildInputs = [ catalogue ];
+> +
+>    checkInputs = [
+>      mock
+>      numpy
 
-Please could you point me to where this policy is described? Out of the 14901 `default.nix` files that we have in the `pkgs` directory, 2922 have no maintainers attribute, whereas there are 510 with an empty maintainer list.
+Unfortunately, they still don't :(.
+
+I did check the test dependencies, and they are still up to date. In the past reviewers have told me to keep the dependencies around in such cases as documentation. (Don't remember which PRs.)
+
+I can remove them as well, fine either way by me.
