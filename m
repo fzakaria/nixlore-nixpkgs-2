@@ -1,12 +1,12 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Mon, 01 Feb 2021 18:16:33 +0000
-Message-ID: <108414.rc568037905@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2021 18:18:38 +0000
+Message-ID: <108414.rc568039349@nixpkgs.nixlore.dev>
 In-Reply-To: <108414.patch.ed6ea6649541@nixpkgs.nixlore.dev>
 References: <108414@nixpkgs.nixlore.dev> <108414.patch.ed6ea6649541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r568037905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r568039349
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/desktops/gnome-3/extensions/update-extensions.py b/pkgs/desktops/gnome-3/extensions/update-extensions.py
 > @@ -0,0 +1,136 @@
 > [...]
+> +            for extension in data:
+> +                # Yeah, there are some extensions without any releases
+> +                if not extension["shell_version_map"]:
+> +                    continue
 > +
+> +                print("Processing " + extension["uuid"])
 > +
-> +# Fetching extensions
-> +page = 0
-> +extensions = []
-> +while True:
-> +    page += 1
-> +    print("Scraping page " + str(page))
+> +                # Throw away that 'pk' key. What is it for?
 
-Maybe using `logging` would be appropriate throughout the code.
+`pk` is likely the `primary key` in the Django backend on the gnome side. This can probably be used to uniquely identify an extension (in addition to the `uuid` field).
