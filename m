@@ -1,19 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer: Increase memory allocated to the VM
-Date: Mon, 01 Feb 2021 10:32:49 +0000
-Message-ID: <111495.c770753373@nixpkgs.nixlore.dev>
-In-Reply-To: <111495@nixpkgs.nixlore.dev>
-References: <111495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] go-ethereum: 1.9.24 -> 1.9.25
+Date: Mon, 01 Feb 2021 10:34:48 +0000
+Message-ID: <111540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111495#issuecomment-770753373
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111540
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem too important, but how's the i686 case for you?  I'm getting stuck on
-```
-vm-test-run-installer-luksroot-format1> boot-after-install: starting vm
-```
-both before and after this PR (and even if I increase it to 1024 as well).
+
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/109176
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111540
+base-commit: 6b7e7d814080212106c6b6f4d6a4be161b67768b
