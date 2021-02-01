@@ -1,27 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
-Date: Mon, 01 Feb 2021 01:02:31 +0000
-Message-ID: <107440.rc567515136@nixpkgs.nixlore.dev>
-In-Reply-To: <107440.rc550344071@nixpkgs.nixlore.dev>
-References: <107440@nixpkgs.nixlore.dev> <107440.rc550344071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] beam-packages: move wxSupport arg up to package set, add beam_nox
+Date: Mon, 01 Feb 2021 03:05:50 +0000
+Message-ID: <107394.r579986477@nixpkgs.nixlore.dev>
+In-Reply-To: <107394@nixpkgs.nixlore.dev>
+References: <107394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#discussion_r567515136
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107394#pullrequestreview-579986477
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  outputHashAlgo = "sha256";
-> +  outputHashMode = "recursive";
-> +  outputHash = sha256;
-> +
-> +  impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars;
-> +  inherit meta;
-> +})
+Approved.
 
-I like this feedback. I would say, for the time being, just in the interest of getting this over the line, let's proceed with the current course and we can change this when it is needed.
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
