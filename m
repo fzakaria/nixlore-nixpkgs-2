@@ -1,12 +1,12 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnome3: Package all the Gnome extensions
-Date: Mon, 01 Feb 2021 18:29:59 +0000
-Message-ID: <108414.rc568046836@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2021 18:31:14 +0000
+Message-ID: <108414.rc568047641@nixpkgs.nixlore.dev>
 In-Reply-To: <108414.patch.74463a402769@nixpkgs.nixlore.dev>
 References: <108414@nixpkgs.nixlore.dev> <108414.patch.74463a402769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r568046836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108414#discussion_r568047641
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,5 +17,9 @@ Content-Transfer-Encoding: 8bit
 > +{pkgs, ...}: let
 > +  # Index of all scraped extensions (with supported versions)
 > +  extensionsIndex = builtins.fromJSON (builtins.readFile ./extensions.json);
+> +  # Filter the extensions index to the matching Gnome shell version.
+> +  filterShellVersion = shell-version: extensions-index:
+> +    (builtins.map (e: {
+> +      inherit (e) uuid name description link pname;
 
-Use `lib.importJSON` instead (which should really have been called `loadJSON` but well...)
+It appears that we are missing a license? How do we ensure we aren't violating someones license?
