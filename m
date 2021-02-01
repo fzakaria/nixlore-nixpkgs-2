@@ -1,27 +1,32 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20200922 -> 20210122
-Date: Mon, 01 Feb 2021 02:04:01 +0000
-Message-ID: <111499.rc567526686@nixpkgs.nixlore.dev>
-In-Reply-To: <111499.rc567524316@nixpkgs.nixlore.dev>
-References: <111499@nixpkgs.nixlore.dev> <111499.rc567524316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php.extensions.smbclient: init at 1.0.4
+Date: Mon, 01 Feb 2021 02:27:11 +0000
+Message-ID: <111515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111499#discussion_r567526686
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111515
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-> @@ -1,21 +1,14 @@
-> [...]
->    };
->  
-> -  patches = [
-> -    ./fix-max-line-length-allowed.diff
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace src/parallel --subst-var-by coreutils ${coreutils}
+###### Motivation for this change
+I'm probably going to need this at some point. I also have a sneaking suspicion that `nextcloud` could make use of this.
 
-We may need `coreutils` still in the path to find things, but I believe the patch itself is not needed.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111515
+base-commit: 50d34017c234ac075298658c77817499aa713d58
