@@ -1,56 +1,29 @@
-From: "Tom McLaughlin" <tom@codedown.io>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Respond to review
-Date: Mon, 01 Feb 2021 20:48:17 +0000
-Message-ID: <111609.patch.e0a08e98c0bc@nixpkgs.nixlore.dev>
-In-Reply-To: <111609@nixpkgs.nixlore.dev>
-References: <111609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musl: 1.2.1 -> 1.2.2
+Date: Mon, 01 Feb 2021 20:52:14 +0000
+Message-ID: <111610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111609/commits/e0a08e98c0bcaf87420d0986d7e96a35607d7c1c
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111610
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmux-mem-cpu-load/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/misc/tmux-mem-cpu-load/default.nix b/pkgs/tools/misc/tmux-mem-cpu-load/default.nix
-index 072c2bb99206..2f9f436a1499 100644
---- a/pkgs/tools/misc/tmux-mem-cpu-load/default.nix
-+++ b/pkgs/tools/misc/tmux-mem-cpu-load/default.nix
-@@ -1,24 +1,23 @@
--{ stdenv, fetchgit, cmake }:
-+{ stdenv, lib, fetchFromGitHub, cmake }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "tmux-mem-cpu-load";
--  version = "v3.4.0";
-+  version = "3.4.0";
- 
--  src = fetchgit {
--    url = https://github.com/thewtex/tmux-mem-cpu-load.git;
--    rev = "54fdf3c68c13f7a5fd1a1e998d801d0a24dd910a";
-+  src = fetchFromGitHub {
-+    owner = "thewtex";
-+    repo = "tmux-mem-cpu-load";
-+    rev = "v${version}";
-     sha256 = "1ybj513l4953jhayrzb47dlh4yv9bkvs0q1lfvky17v9fdkxgn2j";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [];
--
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "CPU, RAM, and load monitor for use with tmux";
-     homepage = https://github.com/thewtex/tmux-mem-cpu-load;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ thomasjm ];
--    platforms = with platforms; linux ++ darwin ++ freebsd ++ openbsd ++ netbsd;
-+    platforms = platforms.all;
-   };
- }
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111610
+base-commit: 67bdaf0655f598f37523b6676a286a6453be6f6a
