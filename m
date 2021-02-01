@@ -1,15 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: added dev libraries for the emulator
-Date: Mon, 01 Feb 2021 12:03:12 +0000
-Message-ID: <111492.c770806595@nixpkgs.nixlore.dev>
-In-Reply-To: <111492@nixpkgs.nixlore.dev>
-References: <111492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armagetronad: 0.2.8.3.5 -> 0.2.9.1.0
+Date: Mon, 01 Feb 2021 12:07:21 +0000
+Message-ID: <111273.c770809109@nixpkgs.nixlore.dev>
+In-Reply-To: <111273@nixpkgs.nixlore.dev>
+References: <111273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111492#issuecomment-770806595
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111273#issuecomment-770809109
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's great we can now launch emulators from `flutter emulators` :D, thank you for that!
+Can you please split the commit into ``armagetronad: 0.2.8.3.5 -> 0.2.9.1.0`` and ``armagetronad-dedicated: init at 0.2.9.1.0``.
