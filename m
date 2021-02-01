@@ -1,27 +1,30 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: init at 2.2.3
-Date: Mon, 01 Feb 2021 18:27:51 +0000
-Message-ID: <111366.rc568045255@nixpkgs.nixlore.dev>
-In-Reply-To: <111366.rc567359712@nixpkgs.nixlore.dev>
-References: <111366@nixpkgs.nixlore.dev> <111366.rc567359712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20200922 -> 20210122
+Date: Mon, 01 Feb 2021 18:35:47 +0000
+Message-ID: <111499.c771067650@nixpkgs.nixlore.dev>
+In-Reply-To: <111499@nixpkgs.nixlore.dev>
+References: <111499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111366#discussion_r568045255
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111499#issuecomment-771067650
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/fishnet/default.nix b/pkgs/servers/fishnet/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rmdir ./assets
-> +    ln -snf ${assets}/${assets.relAssetsPath} ./assets
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Distributed Stockfish analysis for lichess.org";
-> +    homepage = "https://github.com/niklasf/fishnet";
-> +    license = licenses.gpl3;
+Result of `nixpkgs-review pr 111499` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Assets are stockfish which is licensed gpl3Only. Fishnet itself is gpl3Plus.
+  1 package marked as broken and skipped:
+
+- image_optim
+
+  8 packages built:
+
+- adapta-gtk-theme
+- jpeg-archive
+- last
+- parallel
+- parallel-full
+- plata-theme
+- profile-cleaner
+- tebreak
