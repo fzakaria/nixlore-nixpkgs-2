@@ -1,12 +1,12 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] vimPlugins.nvim-hlslens: init at 2021-01-21
-Date: Mon, 01 Feb 2021 11:07:39 +0000
-Message-ID: <111546.patch.445eaaece141@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] vimPlugins.vim-apm: init at 2020-09-28
+Date: Mon, 01 Feb 2021 11:07:40 +0000
+Message-ID: <111546.patch.e482444bb6ab@nixpkgs.nixlore.dev>
 In-Reply-To: <111546@nixpkgs.nixlore.dev>
 References: <111546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111546/commits/445eaaece141796ff8831a9ff51a1ae5f0aaebd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111546/commits/e482444bb6ab84f88a19ddbb5b8160f77b7e7a2b
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index fec8a5f2dd1d..ebb8ad78d2ef 100644
+index ebb8ad78d2ef..bcfd0418f6d1 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2938,6 +2938,18 @@ let
-     meta.homepage = "https://github.com/Iron-E/nvim-highlite/";
+@@ -4610,6 +4610,18 @@ let
+     meta.homepage = "https://github.com/osyo-manga/vim-anzu/";
    };
  
-+  nvim-hlslens = buildVimPluginFrom2Nix {
-+    pname = "nvim-hlslens";
-+    version = "2021-01-21";
++  vim-apm = buildVimPluginFrom2Nix {
++    pname = "vim-apm";
++    version = "2020-09-28";
 +    src = fetchFromGitHub {
-+      owner = "kevinhwang91";
-+      repo = "nvim-hlslens";
-+      rev = "492c61ccef4562687d319bba48f824426b4613d6";
-+      sha256 = "1587mms2qr8n6igsln54vanpzhhm1s7mhrvr4iyszh47dlhjkvdi";
++      owner = "ThePrimeagen";
++      repo = "vim-apm";
++      rev = "2da35c35febbe98a6704495cd4e0b9526a0651e3";
++      sha256 = "09amrb7bzrnwga8cm21fm4ylp2l0jd7cyfsf43fcym3f1k0bycwb";
 +    };
-+    meta.homepage = "https://github.com/kevinhwang91/nvim-hlslens/";
++    meta.homepage = "https://github.com/ThePrimeagen/vim-apm/";
 +  };
 +
-   nvim-hs-vim = buildVimPluginFrom2Nix {
-     pname = "nvim-hs-vim";
-     version = "2020-08-29";
+   vim-asterisk = buildVimPluginFrom2Nix {
+     pname = "vim-asterisk";
+     version = "2020-02-03";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 8ba9c3c9eabe..1fea0c253ec5 100644
+index 1fea0c253ec5..72c7ecd68422 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -258,6 +258,7 @@ kchmck/vim-coffee-script
- KeitaNakamura/neodark.vim
- keith/investigate.vim
- keith/swift.vim
-+kevinhwang91/nvim-hlslens@main
- kien/rainbow_parentheses.vim
- knubie/vim-kitty-navigator
- konfekt/fastfold
+@@ -553,6 +553,7 @@ terryma/vim-multiple-cursors
+ tex/vimpreviewpandoc
+ Th3Whit3Wolf/one-nvim@main
+ theHamsta/nvim-dap-virtual-text
++ThePrimeagen/vim-apm
+ thinca/vim-ft-diff_fold
+ thinca/vim-prettyprint
+ thinca/vim-quickrun
