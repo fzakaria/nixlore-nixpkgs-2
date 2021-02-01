@@ -1,38 +1,33 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] octoprint: 1.5.1 -> 1.5.3
-Date: Mon, 01 Feb 2021 02:45:38 +0000
-Message-ID: <111517.patch.97e1ee02e8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <111517@nixpkgs.nixlore.dev>
-References: <111517@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] nixos/nebula: add basic module
+Date: Mon, 01 Feb 2021 02:49:08 +0000
+Message-ID: <111518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111517/commits/97e1ee02e8bb54045d89979aec09e54b8190a0d1
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/octoprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index 1d6003313348..9f229e4821b7 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -90,13 +90,13 @@ let
-           self: super: {
-             octoprint = self.buildPythonPackage rec {
-               pname = "OctoPrint";
--              version = "1.5.1";
-+              version = "1.5.3";
- 
-               src = fetchFromGitHub {
-                 owner = "OctoPrint";
-                 repo = "OctoPrint";
-                 rev = version;
--                sha256 = "04x58cjivslsrld341ip11c50d50p2q01090nsyji0j255v986j9";
-+                sha256 = "sha256-ZL/P/YIHynPmP8ssZZUKZDJscBsSsCq3UtOHrTVLpec=";
-               };
- 
-               propagatedBuildInputs = with super; [
+Nebula is similar to tinc, which is already packaged at [nixos/modules/services/networking/tinc.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/tinc.nix). This module allows users to easily add a machine to a Nebula vpn, provided they manage the secret keys on their own.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111518
+base-commit: 2c0e6a0e69af6c9a132f93d8500d50606e074f1f
