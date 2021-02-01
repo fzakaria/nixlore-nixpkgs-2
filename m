@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zfs: fix zfs legacy mount
-Date: Mon, 01 Feb 2021 19:28:25 +0000
-Message-ID: <111529.c771099982@nixpkgs.nixlore.dev>
-In-Reply-To: <111529@nixpkgs.nixlore.dev>
-References: <111529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-config: Enable RX 6000 Series AMDGPU
+Date: Mon, 01 Feb 2021 19:39:34 +0000
+Message-ID: <111177.c771107326@nixpkgs.nixlore.dev>
+In-Reply-To: <111177@nixpkgs.nixlore.dev>
+References: <111177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111529#issuecomment-771099982
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177#issuecomment-771107326
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really dislike reverting, and in this case, the patch "is applied" in the 2.0.2, so it just makes sense.
+> This rebuilds a lot of kernels. Maybe it should go through staging?
+
+Sure @SuperSandro2000! Do I target `staging` or `staging-next`?
