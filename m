@@ -1,35 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdk-pixbuf: add patch for CVE-2020-29385
-Date: Mon, 01 Feb 2021 10:56:08 +0000
-Message-ID: <111542.patch.a80b6ca83fff@nixpkgs.nixlore.dev>
-In-Reply-To: <111542@nixpkgs.nixlore.dev>
-References: <111542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssh-to-pgp: init at 1.0.0
+Date: Mon, 01 Feb 2021 10:57:07 +0000
+Message-ID: <111543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111542/commits/a80b6ca83fffaf2ff5eff32a4460541dd523a7dd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111543
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gdk-pixbuf/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This is needed for onboarding sops-nix.
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 08b8f70b2d9a..ff2bae13f563 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -44,6 +44,12 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/merge_requests/59.diff";
-       sha256 = "0kaflac3mrh6031hwxk7j9fhli775hc503818h8zfl6b28zyn93f";
-     })
-+
-+    (fetchpatch {
-+      name = "CVE-2020-29385.patch";
-+      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/bdd3acbd48a575d418ba6bf1b32d7bda2fae1c81.patch";
-+      sha256 = "0cbf9sigdk49323wdhi46lxap8agjl72wjscvsg5mxq1dfc9f98k";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111543
+base-commit: 1474f873f7ef785b7f6b90023f982d725f9bd244
