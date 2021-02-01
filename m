@@ -1,17 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Mon, 01 Feb 2021 14:16:09 +0000
-Message-ID: <111551.c770888768@nixpkgs.nixlore.dev>
-In-Reply-To: <111551@nixpkgs.nixlore.dev>
-References: <111551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.emoji: 0.6.0 -> 1.2.0
+Date: Mon, 01 Feb 2021 14:17:50 +0000
+Message-ID: <111398.r580395518@nixpkgs.nixlore.dev>
+In-Reply-To: <111398@nixpkgs.nixlore.dev>
+References: <111398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111551#issuecomment-770888768
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111398#pullrequestreview-580395518
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In PR #100402 I already did some tests (using setting the same drivers from this PR in `release-20.09`), works fine for Intel.
+Approved.
 
-I don't know who we could ask for review here. Maybe use Marvin?
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/111398#issuecomment-770888063)
+- [ ] all depending packages build
+- [ ] executables tested on x86_64
+
+```bash
+...ew/pr-111398/results/python38Packages.emoji/lib/python3.8/site-packages]$ python
+Python 3.8.7 (default, Dec 21 2020, 17:18:55) 
+[GCC 10.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import emoji
+>>> print(emoji.emojize('Nix is :thumbs_up:'))
+Nix is 👍
+>>> 
+[...]
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
