@@ -1,17 +1,17 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Mon, 01 Feb 2021 19:48:13 +0000
-Message-ID: <100655.c771112423@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2021 19:56:35 +0000
+Message-ID: <100655.c771117243@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-771112423
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-771117243
+X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building now, but this rebuild is much larger scale than previous. will probably not be able to test today.
+No problem. It took me 2 whole days per build, and I had to build twice due to a mistake.
 
-i'm going to try to build only steam with those changes for initial testing, but that is still 1019 rebuilds.
+I don't think its worth it to build only Steam. I tried that previously, but I had problems with some of the things in my system referencing the updated ld-linux and some the old one.
