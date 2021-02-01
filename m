@@ -1,24 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] bee: init at 0.4.2
-Date: Mon, 01 Feb 2021 07:42:39 +0000
-Message-ID: <109393.c770643624@nixpkgs.nixlore.dev>
-In-Reply-To: <109393@nixpkgs.nixlore.dev>
-References: <109393@nixpkgs.nixlore.dev>
+Date: Mon, 01 Feb 2021 07:44:12 +0000
+Message-ID: <109393.rc567615704@nixpkgs.nixlore.dev>
+In-Reply-To: <109393.patch.0dc5f1f6d66c@nixpkgs.nixlore.dev>
+References: <109393@nixpkgs.nixlore.dev> <109393.patch.0dc5f1f6d66c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#issuecomment-770643624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109393#discussion_r567615704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/bee/bee.nix b/pkgs/applications/networking/bee/bee.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    cp packaging/bee.service $out/lib/systemd/system/
+> +    cp packaging/bee-get-addr $out/bin/
+> +    chmod +x $out/bin/bee-get-addr
+> +    patchShebangs $out/bin/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    # homepage = "https://gateway.ethswarm.org/bzz/docs.swarm.eth/";
 
-Result of `nixpkgs-review pr 109393` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- bee
-- bee-clef
-- bee-unstable
+```suggestion
+```
