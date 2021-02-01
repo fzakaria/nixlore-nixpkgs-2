@@ -1,31 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.5.3_=E2=86=92_1.5.5?=
-Date: Mon, 01 Feb 2021 22:22:16 +0000
-Message-ID: <111607.r580819821@nixpkgs.nixlore.dev>
-In-Reply-To: <111607@nixpkgs.nixlore.dev>
-References: <111607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-levenshtein: 0.12.0 -> 0.12.1
+Date: Mon, 01 Feb 2021 22:27:07 +0000
+Message-ID: <111614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111607#pullrequestreview-580819821
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111614
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/111607#issuecomment-771198456)
-- [x] all depending packages build
-- [x] executables tested on x86_64
+This fixes a potential segfault on 32bit machines when the input string
+causes some 32 bit size calculations (on size_t) to overflow.
 
-```bash
-...ew/pr-111607]$ sudo ./results/fwupd/bin/fwupdate -l
-system-firmware type, {42f29620-3d63-4f09-950b-9b7055570f28} version 65585 can be updated to any version above 65557
-device-firmware type, {63451986-0c42-42db-9a18-342a8455ac68} version 3092057680 can be updated to any version above 0
-device-firmware type, {ffaf3e12-a6ea-4352-851b-76c6455913c6} version 65550 can be updated to any version above 0
-[...]
-```
+See https://github.com/ztane/python-Levenshtein/issues/62 for details.
 
-Looks good to me.
+###### Things done
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111614
+base-commit: 238c4813986af887abc008e6b1884a655210ab1c
