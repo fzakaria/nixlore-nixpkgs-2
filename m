@@ -1,31 +1,31 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] slurm-spank-x11: fix license
-Date: Mon, 01 Feb 2021 12:47:57 +0000
-Message-ID: <111561.patch.18a9e0355c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] snapper: fix license
+Date: Mon, 01 Feb 2021 12:47:58 +0000
+Message-ID: <111561.patch.edd43fbb011a@nixpkgs.nixlore.dev>
 In-Reply-To: <111561@nixpkgs.nixlore.dev>
 References: <111561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111561/commits/18a9e0355c1137e65c1ed2cedbbb0d01725fc70a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111561/commits/edd43fbb011a34cbc7db7f8a4d2aecca6056bee3
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/computing/slurm-spank-x11/default.nix | 2 +-
+ pkgs/tools/misc/snapper/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/computing/slurm-spank-x11/default.nix b/pkgs/servers/computing/slurm-spank-x11/default.nix
-index 8e64185e71c6..454cdbb57e3d 100644
---- a/pkgs/servers/computing/slurm-spank-x11/default.nix
-+++ b/pkgs/servers/computing/slurm-spank-x11/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/hautreux/slurm-spank-x11";
-     description = "Plugin for SLURM to allow for interactive X11 sessions";
+diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
+index 5dfe76d7ebbb..03f24c16aab2 100644
+--- a/pkgs/tools/misc/snapper/default.nix
++++ b/pkgs/tools/misc/snapper/default.nix
+@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Tool for Linux filesystem snapshot management";
+     homepage = "http://snapper.io";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
      platforms = platforms.linux;
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ markuskowa ];
+     maintainers = with maintainers; [ tstrobel markuskowa ];
    };
- }
