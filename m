@@ -1,32 +1,32 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xmonad: fix type error for haskellPackages
-Date: Mon, 01 Feb 2021 09:11:04 +0000
-Message-ID: <111534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xmonad: fix type error for haskellPackages
+Date: Mon, 01 Feb 2021 09:11:05 +0000
+Message-ID: <111534.patch.07e947ce00b0@nixpkgs.nixlore.dev>
+In-Reply-To: <111534@nixpkgs.nixlore.dev>
+References: <111534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111534/commits/07e947ce00b0bd02f5cef3885a1aafee32ef15f2
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#111451
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111534
-base-commit: 26187c65b637c2ee2a27674a5585af8106878736
+ nixos/modules/services/x11/window-managers/xmonad.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+index 1ad0bb9ce677..a03530473f3e 100644
+--- a/nixos/modules/services/x11/window-managers/xmonad.nix
++++ b/nixos/modules/services/x11/window-managers/xmonad.nix
+@@ -43,7 +43,8 @@ in {
+       haskellPackages = mkOption {
+         default = pkgs.haskellPackages;
+         defaultText = "pkgs.haskellPackages";
+-        type = types.package;
++        # unspecified: Avoid the cost of evaluating _every package_ in the `haskellPackages` attrset.
++        type = types.attrsOf types.unspecified;
+         example = literalExample "pkgs.haskell.packages.ghc784";
+         description = ''
+           haskellPackages used to build Xmonad and other packages.
