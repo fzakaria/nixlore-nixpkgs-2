@@ -1,15 +1,30 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_rocm: 4.0.0 -> 4.0.1
-Date: Mon, 01 Feb 2021 10:52:34 +0000
-Message-ID: <111171.merged.1612176754@nixpkgs.nixlore.dev>
-In-Reply-To: <111171@nixpkgs.nixlore.dev>
-References: <111171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] egl-wayland: 1.1.4 -> 1.1.6, fix pkg-config file
+Date: Mon, 01 Feb 2021 10:54:40 +0000
+Message-ID: <111541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111171
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111541
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89220945cb84f697155a3fd807f74e39dab2fc9b.
+###### Motivation for this change
+Bump & fixing pkg-config file. I haven't tested the execution of any packages that depend on this, I don't use Wayland yet.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111541
+base-commit: 6f8eb1e65a091ff48c836e81e4c43f6217bad71f
