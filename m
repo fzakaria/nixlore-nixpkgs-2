@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] QMK tools update
-Date: Sun, 31 Jan 2021 18:06:09 +0000
-Message-ID: <109639.rc567462107@nixpkgs.nixlore.dev>
-In-Reply-To: <109639.rc567177064@nixpkgs.nixlore.dev>
-References: <109639@nixpkgs.nixlore.dev> <109639.rc567177064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.fuzzy-app-search: init at 4
+Date: Mon, 01 Feb 2021 00:40:36 +0000
+Message-ID: <110017.rc567511794@nixpkgs.nixlore.dev>
+In-Reply-To: <110017.patch.b5fed71c86e5@nixpkgs.nixlore.dev>
+References: <110017@nixpkgs.nixlore.dev> <110017.patch.b5fed71c86e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#discussion_r567462107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110017#discussion_r567511794
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29682,7 +29682,8 @@ in
->  
->    pentablet-driver = libsForQt5.callPackage ../misc/drivers/pentablet-driver { };
->  
-> -  qmk_firmware = callPackage ../development/misc/qmk_firmware {
-> +  qmk_cli = python3Packages.callPackage ../development/misc/qmk/cli.nix { };
-> +  qmk_firmware = callPackage ../development/misc/qmk/firmware.nix {
+> diff --git a/pkgs/desktops/gnome-3/extensions/fuzzy-app-search/default.nix b/pkgs/desktops/gnome-3/extensions/fuzzy-app-search/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "gnome-shell-extension-fuzzy-app-search";
+> +  version = "4";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "Czarlie";
+> +    repo = "gnome-fuzzy-app-search";
+> +    rev = "da9c15d39958d9c3b38df3b616fd40b85aed24e5";
 
-I think this only applies to python packages.
+https://gitlab.com/Czarlie/gnome-fuzzy-app-search/-/issues/3
