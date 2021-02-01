@@ -1,17 +1,15 @@
-From: "kf5grd" <kf5grd@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomacro: init at 2.7
-Date: Mon, 01 Feb 2021 16:16:08 +0000
-Message-ID: <111405.c770973589@nixpkgs.nixlore.dev>
-In-Reply-To: <111405@nixpkgs.nixlore.dev>
-References: <111405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: xdg_utils -> xdg-utils
+Date: Mon, 01 Feb 2021 16:18:57 +0000
+Message-ID: <111519.merged.1612196337@nixpkgs.nixlore.dev>
+In-Reply-To: <111519@nixpkgs.nixlore.dev>
+References: <111519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111405#issuecomment-770973589
-X-GitHub-Login: kf5grd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111519
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you squash the package related commits together with the commit message `gomacro: init at 2.7`.
-
-done
+Merged into master as 54f4529aec54fd9c06766e4c060ed1b9df125804.
