@@ -1,115 +1,133 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libgda: clean up the expression
-Date: Mon, 01 Feb 2021 18:32:55 +0000
-Message-ID: <111597.patch.e7b5ea29a036@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libgda6: init at 6.0.0
+Date: Mon, 01 Feb 2021 18:32:56 +0000
+Message-ID: <111597.patch.4d77a1ef3948@nixpkgs.nixlore.dev>
 In-Reply-To: <111597@nixpkgs.nixlore.dev>
 References: <111597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111597/commits/e7b5ea29a036367afedcc007a20c477adfb3ff6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111597/commits/4d77a1ef3948357fec9b68fbf33d173e4a4a90de
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make the diff against libgda6 smaller.
+https://blogs.gnome.org/despinosa/2021/01/31/gnome-data-access-6-0-released/
+https://gitlab.gnome.org/GNOME/libgda/-/blob/LIBGDA_6_0_0/NEWS#L1-92
 ---
- pkgs/development/libraries/libgda/default.nix | 67 +++++++++++++++----
- 1 file changed, 55 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/libgda/6.x.nix | 92 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/development/libraries/libgda/6.x.nix
 
-diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
-index 73e71de4aac6..307cc14a6efe 100644
---- a/pkgs/development/libraries/libgda/default.nix
-+++ b/pkgs/development/libraries/libgda/default.nix
-@@ -1,7 +1,27 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, itstool, libxml2, gtk3, openssl, gnome3, gobject-introspection, vala, libgee
--, overrideCC, gcc6, fetchpatch, autoreconfHook, gtk-doc, autoconf-archive, yelp-tools
--, mysqlSupport ? false, libmysqlclient ? null
--, postgresSupport ? false, postgresql ? null
+diff --git a/pkgs/development/libraries/libgda/6.x.nix b/pkgs/development/libraries/libgda/6.x.nix
+new file mode 100644
+index 000000000000..fc24fe41c4d3
+--- /dev/null
++++ b/pkgs/development/libraries/libgda/6.x.nix
+@@ -0,0 +1,92 @@
 +{ lib
 +, stdenv
 +, fetchurl
 +, pkg-config
 +, intltool
++, meson
++, ninja
 +, itstool
 +, libxml2
++, python3
 +, gtk3
++, json-glib
++, isocodes
 +, openssl
 +, gnome3
 +, gobject-introspection
 +, vala
 +, libgee
-+, overrideCC
-+, gcc6
-+, fetchpatch
-+, autoreconfHook
++, sqlite
 +, gtk-doc
-+, autoconf-archive
 +, yelp-tools
 +, mysqlSupport ? false
 +, libmysqlclient ? null
 +, postgresSupport ? false
 +, postgresql ? null
- }:
- 
- assert mysqlSupport -> libmysqlclient != null;
-@@ -24,7 +44,30 @@ assert postgresSupport -> postgresql != null;
-     })
-   ];
- 
--  configureFlags = with lib; [
++}:
++
++assert mysqlSupport -> libmysqlclient != null;
++assert postgresSupport -> postgresql != null;
++
++stdenv.mkDerivation rec {
++  pname = "libgda";
++  version = "6.0.0";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "0w564z7krgjk19r39mi5qn4kggpdg9ggbyn9pb4aavb61r14npwr";
++  };
++
 +  nativeBuildInputs = [
 +    pkg-config
 +    intltool
++    meson
++    ninja
 +    itstool
 +    libxml2
++    python3
 +    gobject-introspection
 +    vala
-+    autoreconfHook
 +    gtk-doc
-+    autoconf-archive
 +    yelp-tools
 +  ];
 +
 +  buildInputs = [
 +    gtk3
++    json-glib
++    isocodes
 +    openssl
 +    libgee
++    sqlite
 +  ] ++ lib.optionals mysqlSupport [
 +    libmysqlclient
 +  ] ++ lib.optionals postgresSupport [
 +    postgresql
 +  ];
 +
-+  configureFlags = [
-     "--with-mysql=${if mysqlSupport then "yes" else "no"}"
-     "--with-postgres=${if postgresSupport then "yes" else "no"}"
- 
-@@ -40,11 +83,6 @@ assert postgresSupport -> postgresql != null;
- 
-   hardeningDisable = [ "format" ];
- 
--  nativeBuildInputs = [ pkg-config intltool itstool libxml2 gobject-introspection vala autoreconfHook gtk-doc autoconf-archive yelp-tools ];
--  buildInputs = with lib; [ gtk3 openssl libgee ]
--    ++ optional (mysqlSupport) libmysqlclient
--    ++ optional (postgresSupport) postgresql;
--
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
-@@ -54,8 +92,13 @@ assert postgresSupport -> postgresql != null;
-   meta = with lib; {
-     description = "Database access library";
-     homepage = "https://www.gnome-db.org/";
--    license = [ licenses.lgpl2 licenses.gpl2 ];
++  postPatch = ''
++    patchShebangs \
++      providers/raw_spec.py \
++      providers/mysql/gen_bin.py
++  '';
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++      attrPath = "libgda6";
++    };
++  };
++
++  meta = with lib; {
++    description = "Database access library";
++    homepage = "https://www.gnome-db.org/";
 +    license = with licenses; [
 +      # library
 +      lgpl2Plus
 +      # CLI tools
 +      gpl2Plus
 +    ];
-     maintainers = teams.gnome.members;
--    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = teams.gnome.members;
 +    platforms = platforms.unix;
-   };
- }
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f27d960d6e4..243417590ccd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14747,6 +14747,8 @@ in
+ 
+   libgda = callPackage ../development/libraries/libgda { };
+ 
++  libgda6 = callPackage ../development/libraries/libgda/6.x.nix { };
++
+   libgdamm = callPackage ../development/libraries/libgdamm { };
+ 
+   libgdata = callPackage ../development/libraries/libgdata { };
