@@ -1,35 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gobby: unstable-2020-12-29 -> 0.6.0 and rename from gobby5
-Date: Mon, 01 Feb 2021 10:57:14 +0000
-Message-ID: <111544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gobby: rename from gobby5
+Date: Mon, 01 Feb 2021 10:57:15 +0000
+Message-ID: <111544.patch.2e29d7105d56@nixpkgs.nixlore.dev>
+In-Reply-To: <111544@nixpkgs.nixlore.dev>
+References: <111544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111544/commits/2e29d7105d56a52b144301d77697470cfed723ac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The attribute was initially renamed in ef403beb this way due to
+incompatibilities between versions 0.4.x and 0.5.x back in 2010.
+Additionally it hinders intuitive discovery of the package, because the
+versioned package name is nothing a user would guess.
 
-New upstream release: https://github.com/gobby/gobby/releases/tag/v0.6.0
-
-Renames gobby from gobby5 and adds an alias for the latter.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+As we are moving to 0.6.0 this makes little sense anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111544
-base-commit: 26187c65b637c2ee2a27674a5585af8106878736
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8738021a6a73..6e131f21d108 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -242,6 +242,7 @@ mapAliases ({
+   gnuvd = throw "gnuvd was removed because the backend service is missing"; # added 2020-01-14
+   go_1_12 = throw "go_1_12 has been removed"; # added 2020-04-26
+   go-pup = pup; # added 2017-12-19
++  gobby5 = gobby; # added 2021-02-01
+   gobjectIntrospection = gobject-introspection; # added 2018-12-02
+   goimports = gotools; # added 2018-09-16
+   gometalinter = throw "gometalinter was abandoned by upstream. Consider switching to golangci-lint instead"; # added 2020-04-23
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 037efb63f8ec..a4ff44947f14 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22401,7 +22401,7 @@ in
+ 
+   gocr = callPackage ../applications/graphics/gocr { };
+ 
+-  gobby5 = callPackage ../applications/editors/gobby { };
++  gobby = callPackage ../applications/editors/gobby { };
+ 
+   gphoto2 = callPackage ../applications/misc/gphoto2 { };
+ 
