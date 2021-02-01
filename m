@@ -1,15 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] mediawiki: 1.34.4 -> 1.35.1
-Date: Mon, 01 Feb 2021 12:59:46 +0000
-Message-ID: <111550.merged.1612184386@nixpkgs.nixlore.dev>
-In-Reply-To: <111550@nixpkgs.nixlore.dev>
-References: <111550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.xmlreader: Add internal dependency on `dom`
+Date: Mon, 01 Feb 2021 13:12:18 +0000
+Message-ID: <111317.r580336939@nixpkgs.nixlore.dev>
+In-Reply-To: <111317@nixpkgs.nixlore.dev>
+References: <111317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111550
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111317#pullrequestreview-580336939
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 75c9781712fcf6e4e8860954e1839f7dfcbeed39.
+Approved.
+
+Using [this](https://stackoverflow.com/a/1835308) example and `php.withExtensions ({ all, enabled }: enabled ++ [ all.dom all.xmlreader ])` as the `php` package I was able to reproduce the error reported in https://github.com/NixOS/nixpkgs/issues/93647.
+
+After applying this PR the error no longer exists.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
