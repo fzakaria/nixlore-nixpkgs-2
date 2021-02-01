@@ -1,24 +1,45 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oraclejdk8: remove dependency on libav
-Date: Mon, 01 Feb 2021 10:14:56 +0000
-Message-ID: <111528.rc567705464@nixpkgs.nixlore.dev>
-In-Reply-To: <111528.rc567704340@nixpkgs.nixlore.dev>
-References: <111528@nixpkgs.nixlore.dev> <111528.rc567704340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: use latest jdk
+Date: Mon, 01 Feb 2021 10:17:32 +0000
+Message-ID: <111537.c770743821@nixpkgs.nixlore.dev>
+In-Reply-To: <111537@nixpkgs.nixlore.dev>
+References: <111537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111528#discussion_r567705464
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111537#issuecomment-770743821
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-> @@ -171,7 +170,7 @@ let result = stdenv.mkDerivation rec {
->     * libXt is only needed on amd64
->     */
->    libraries =
-> -    [stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg_3 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
-> +    [stdenv.cc.libc glib libxml2 ffmpeg_3 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
->      (if swingSupport then [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc] else []);
+Result of `nixpkgs-review pr 111537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-optionals, plural
+  9 packages marked as broken and skipped:
+
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- pig
+- python37Packages.skein
+- python38Packages.skein
+- python39Packages.skein
+- spark
+
+  5 packages failed to build:
+
+- hadoop_3_0
+- hadoop_3_1
+- javaPackages.junit_4_12
+- javaPackages.mavenHello_1_0
+- javaPackages.mavenHello_1_1
+
+  7 packages built:
+
+- exhibitor
+- gephi
+- global-platform-pro
+- maven (maven3)
+- plantuml-server
+- soapui
+- sourcetrail
