@@ -1,50 +1,31 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox desktop file missing
-Date: Mon, 01 Feb 2021 11:04:53 +0000
-Message-ID: <111545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] vim: fix splitjoin-vim and sideways-vim branches, add nvim-hlslens, vim-apm, train-nvim, neogit
+Date: Mon, 01 Feb 2021 11:07:35 +0000
+Message-ID: <111546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111545
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111546
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The KDE Plasma 5 start menu doesn't contain an icon / desktop file for firefox and firefox-bin
+###### Motivation for this change
 
-**To Reproduce**
-1. Install firefox or firefox-bin
+###### Things done
 
-**Expected behavior**
-There should be an icon / desktop file for firefox.
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/13287984/106450437-7ae22100-6485-11eb-9ff3-bd9bd7cb256a.png)
-
-**Additional context**
-I'm not sure if this is a local issue but if it is I would love some hints on how to fix this.
-
-**Notify maintainers**
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.11, NixOS, 21.03.19700101.dirty (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `""`
- - channels(moritz): `"nixos"`
- - nixpkgs: `/nix/store/441xmv9qrlvkid5hbpcrpqkb3fddaf8d-source`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/111545
+GitHub: https://github.com/NixOS/nixpkgs/pull/111546
+base-commit: 89220945cb84f697155a3fd807f74e39dab2fc9b
