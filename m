@@ -1,17 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewall: support multicast
-Date: Mon, 01 Feb 2021 11:15:36 +0000
-Message-ID: <111531.c770779630@nixpkgs.nixlore.dev>
-In-Reply-To: <111531@nixpkgs.nixlore.dev>
-References: <111531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pykms: 2019-06-11 -> 2021-01-25
+Date: Mon, 01 Feb 2021 11:15:48 +0000
+Message-ID: <111548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111531#issuecomment-770779630
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111548
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feels unnecessarily coarse and exposes all UDP services that are bound to wildcards over multicast/broadcast, is this intended? Especially since multicast is basically broadcasted on many simple LAN segments and I'd assume the pkt-type is detected from the dst addr. It feels like a footgun, you didn't add `allowUnicast` either, but this comes pretty close.
+###### Motivation for this change
 
-Generally I think one should expose services on a port by port basis, maybe even interface scoped. Additionally I'd prefer people used `services.avahi.openFirewall` and similiar options if they aren't very familiar with firewalling.
+Drive-by update as nixos launcher was fixed.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111548
+base-commit: 1474f873f7ef785b7f6b90023f982d725f9bd244
