@@ -1,72 +1,19 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hplip: 3.20.5 -> 3.20.11
-Date: Mon, 01 Feb 2021 09:16:23 +0000
-Message-ID: <111535.patch.e13edc961599@nixpkgs.nixlore.dev>
-In-Reply-To: <111535@nixpkgs.nixlore.dev>
-References: <111535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scry: does not build with latest crystal
+Date: Mon, 01 Feb 2021 09:17:59 +0000
+Message-ID: <111524.r580147519@nixpkgs.nixlore.dev>
+In-Reply-To: <111524@nixpkgs.nixlore.dev>
+References: <111524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111535/commits/e13edc9615995b99e06503babadb290cae11a5f8
-X-GitHub-Login: kamentomov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111524#pullrequestreview-580147519
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/hplip/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index c4b7962122c8..a1517c99a4eb 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -2,7 +2,7 @@
- , pkgconfig
- , cups, zlib, libjpeg, libusb1, python3Packages, sane-backends
- , dbus, file, ghostscript, usbutils
--, net-snmp, openssl, perl, nettools
-+, net-snmp, openssl, perl, nettools, avahi
- , bash, coreutils, utillinux
- # To remove references to gcc-unwrapped
- , removeReferencesTo, qt5
-@@ -13,17 +13,17 @@
- 
- let
- 
--  name = "hplip-${version}";
--  version = "3.20.5";
-+  pname = "hplip";
-+  version = "3.20.11";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/hplip/${name}.tar.gz";
--    sha256 = "004bbd78487b7803cdcf2a96b00de938797227068c4de43ee7ad7d174c4e475a";
-+    url = "mirror://sourceforge/hplip/${pname}-${version}.tar.gz";
-+    sha256 = "CxZ1s9jnCaEyX+hj9arOO9NxB3mnPq6Gj3su6aVv2xE=";
-   };
- 
-   plugin = fetchurl {
--    url = "https://developers.hp.com/sites/default/files/${name}-plugin.run";
--    sha256 = "ff3dedda3158be64b985efbf636890ddda5b271ae1f1fbd788219e1344a9c2e7";
-+    url = "https://developers.hp.com/sites/default/files/${pname}-${version}-plugin.run";
-+    sha256 = "r8PoQQFfjdHKySPCFwtDR8Tl6v5Eag9gXpBAp6sCF9Q=";
-   };
- 
-   hplipState = substituteAll {
-@@ -50,7 +50,7 @@ assert withPlugin -> builtins.elem hplipArch pluginArches
-   || throw "HPLIP plugin not supported on ${stdenv.hostPlatform.system}";
- 
- python3Packages.buildPythonApplication {
--  inherit name src;
-+  inherit pname version src;
-   format = "other";
- 
-   buildInputs = [
-@@ -65,6 +65,7 @@ python3Packages.buildPythonApplication {
-     openssl
-     perl
-     zlib
-+    avahi
-   ];
- 
-   nativeBuildInputs = [
+Diff LGTM.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
