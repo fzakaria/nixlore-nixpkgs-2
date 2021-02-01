@@ -1,32 +1,17 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "lxea" <lxea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xmonad: fix type error for haskellPackages
-Date: Mon, 01 Feb 2021 09:11:05 +0000
-Message-ID: <111534.patch.07e947ce00b0@nixpkgs.nixlore.dev>
-In-Reply-To: <111534@nixpkgs.nixlore.dev>
-References: <111534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.0.23 -> 2.0.27
+Date: Mon, 01 Feb 2021 09:11:26 +0000
+Message-ID: <111465.c770701187@nixpkgs.nixlore.dev>
+In-Reply-To: <111465@nixpkgs.nixlore.dev>
+References: <111465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111534/commits/07e947ce00b0bd02f5cef3885a1aafee32ef15f2
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111465#issuecomment-770701187
+X-GitHub-Login: lxea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/window-managers/xmonad.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> Looks good to me - I wonder if there is a way to get the client tests running within the sandbox environment, presumably they only require loopback network access?
 
-diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-index 1ad0bb9ce677..a03530473f3e 100644
---- a/nixos/modules/services/x11/window-managers/xmonad.nix
-+++ b/nixos/modules/services/x11/window-managers/xmonad.nix
-@@ -43,7 +43,8 @@ in {
-       haskellPackages = mkOption {
-         default = pkgs.haskellPackages;
-         defaultText = "pkgs.haskellPackages";
--        type = types.package;
-+        # unspecified: Avoid the cost of evaluating _every package_ in the `haskellPackages` attrset.
-+        type = types.attrsOf types.unspecified;
-         example = literalExample "pkgs.haskell.packages.ghc784";
-         description = ''
-           haskellPackages used to build Xmonad and other packages.
+Unfortunately it seems to require external network connections -- it connects to httpbin https://github.com/miniflux/v2/blob/2cf9bde1af259bd3a2a82471ea5885853e367f53/http/client/client_test.go#L12
