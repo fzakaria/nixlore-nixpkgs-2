@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
-Date: Sun, 31 Jan 2021 23:13:25 +0000
-Message-ID: <110405.c770468917@nixpkgs.nixlore.dev>
-In-Reply-To: <110405@nixpkgs.nixlore.dev>
-References: <110405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: fix update script
+Date: Mon, 01 Feb 2021 01:22:03 +0000
+Message-ID: <110096.c770499453@nixpkgs.nixlore.dev>
+In-Reply-To: <110096@nixpkgs.nixlore.dev>
+References: <110096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405#issuecomment-770468917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110096#issuecomment-770499453
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pjjw Please allow pushes from maintainers or run the rebase-staging yourself.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/337
