@@ -1,34 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/availableKernelModules: add cherry hid
-Date: Mon, 01 Feb 2021 17:47:26 +0000
-Message-ID: <111595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/availableKernelModules: add cherry hid
+Date: Mon, 01 Feb 2021 17:47:27 +0000
+Message-ID: <111595.patch.cfb06016e80e@nixpkgs.nixlore.dev>
+In-Reply-To: <111595@nixpkgs.nixlore.dev>
+References: <111595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111595/commits/cfb06016e80ee46b642008d1a6b353127124c022
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This adds support for Cherry USB keyboards at boot.
-###### Motivation for this change
-I'm using a Cherry G230 and without this kernel module, this keyboard doesn't work in the initramfs.
-This PR is very similar to #96639.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111595
-base-commit: 2ec02913279188964b7d9e16e8773996353117d0
+ nixos/modules/system/boot/kernel.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 9287852bacfd..f98f8914e934 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -225,7 +225,7 @@ in
+             "xhci_pci"
+             "usbhid"
+             "hid_generic" "hid_lenovo" "hid_apple" "hid_roccat"
+-            "hid_logitech_hidpp" "hid_logitech_dj" "hid_microsoft"
++            "hid_logitech_hidpp" "hid_logitech_dj" "hid_microsoft" "hid_cherry"
+ 
+           ] ++ optionals (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) [
+             # Misc. x86 keyboard stuff.
