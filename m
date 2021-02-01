@@ -1,36 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.srsly: 2.3.2 -> 2.4.0
-Date: Mon, 01 Feb 2021 23:38:07 +0000
-Message-ID: <111566.c771237292@nixpkgs.nixlore.dev>
-In-Reply-To: <111566@nixpkgs.nixlore.dev>
-References: <111566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-levenshtein: 0.12.0 -> 0.12.1
+Date: Mon, 01 Feb 2021 23:41:21 +0000
+Message-ID: <111614.c771238503@nixpkgs.nixlore.dev>
+In-Reply-To: <111614@nixpkgs.nixlore.dev>
+References: <111614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111566#issuecomment-771237292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111614#issuecomment-771238503
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+The security fix is the only change according to `HISTORY.txt`.
 
-Result of `nixpkgs-review pr 111566` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 0.12.1
+> ------
+>
+> * Fixed handling of numerous possible wraparounds in calculating the size
+>   of memory allocations; incorrect handling of which could cause denial
+>   of service or even possible remote code execution in previous versions
+>   of the library.
 
-  3 packages failed to build and are new build failures:
+https://github.com/ztane/python-Levenshtein/blob/07785f1516ea099ded127bceea71b5fa41147306/HISTORY.txt#L5-L11
 
-- python37Packages.textacy: log https://termbin.com/je02 <https://termbin.com/je02>
-- python38Packages.textacy: log https://termbin.com/ekqh <https://termbin.com/ekqh>
-- python39Packages.textacy: log https://termbin.com/knn9 <https://termbin.com/knn9>
-
-9 packages built:
-
-- python37Packages.spacy
-- python37Packages.srsly
-- python37Packages.thinc
-- python38Packages.spacy
-- python38Packages.srsly
-- python38Packages.thinc
-- python39Packages.spacy
-- python39Packages.srsly
-- python39Packages.thinc
+Also the maintainer seemingly added doctest two weeks ago, mabye we can add that to our checkPhase? https://github.com/ztane/python-Levenshtein/commit/0a7703156ec4f78403391b3e0ce39e3a87cc92dd
