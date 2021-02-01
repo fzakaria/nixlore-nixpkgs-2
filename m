@@ -1,49 +1,87 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musl: 1.2.1 -> 1.2.2
-Date: Mon, 01 Feb 2021 20:52:15 +0000
-Message-ID: <111610.patch.36dd862b2f53@nixpkgs.nixlore.dev>
-In-Reply-To: <111610@nixpkgs.nixlore.dev>
-References: <111610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.0.1 -> 2.0.2
+Date: Mon, 01 Feb 2021 20:59:59 +0000
+Message-ID: <111599.c771154234@nixpkgs.nixlore.dev>
+In-Reply-To: <111599@nixpkgs.nixlore.dev>
+References: <111599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111610/commits/36dd862b2f5383e8116535c898bd4ed1fd3623ca
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111599#issuecomment-771154234
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/musl/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 111599` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index 63d8114ac77a..46337bce98a6 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -35,11 +35,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "musl";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchurl {
-     url    = "https://www.musl-libc.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "0jz8fzwgvfyjgxjbpw35ixdglp2apqjvp8m386f6yr4zacc6xbv8";
-+    sha256 = "sha256-m5aTIgEteW3CPdono1hmA0+mfY+2fg4sRckTw9QyGd0=";
-   };
- 
-   enableParallelBuilding = true;
-@@ -62,12 +62,6 @@ stdenv.mkDerivation rec {
-       url = "https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch";
-       sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
-     })
--    # wcsnrtombs destination buffer overflow, remove >= 1.2.2
--    (fetchurl {
--      name = "CVE-2020-28928.patch";
--      url = "https://www.openwall.com/lists/oss-security/2020/11/20/4/1";
--      sha256 = "077n2p165504nz9di6n8y5421591r3lsbcxgih8z26l6mvkhcs2h";
--    })
-   ];
-   CFLAGS = [ "-fstack-protector-strong" ]
-     ++ lib.optional stdenv.hostPlatform.isPower "-mlong-double-64";
+  1 package marked as broken and skipped:
+
+- bareos
+
+  46 packages failed to build:
+
+- ceph
+- ceph-client
+- collectd
+- collectd-data
+- docker-machine-kvm
+- docker-machine-kvm2
+- easysnap
+- gnome3.gnome-boxes
+- libceph
+- libguestfs
+- libguestfs-with-appliance
+- libvirt
+- libvirt-glib
+- libvirt_5_9_0
+- libvmi
+- linuxPackages-libre.zfs (linuxPackages-libre.zfsUnstable)
+- minikube
+- minishift
+- nixops
+- nixopsUnstable
+- nixops_1_6_1
+- ocamlPackages.ocaml_libvirt
+- perl530Packages.SysVirt
+- perl532Packages.SysVirt
+- python37Packages.guestfs
+- python37Packages.libvirt
+- python38Packages.guestfs
+- python38Packages.libvirt
+- python39Packages.guestfs
+- python39Packages.libvirt
+- qemu_full
+- rubyPackages.ruby-libvirt
+- rubyPackages_2_5.ruby-libvirt
+- rubyPackages_2_7.ruby-libvirt
+- samba4Full
+- sanoid
+- terraform-full
+- terraform-provider-libvirt (terraform-providers.libvirt)
+- vagrant
+- virtmanager (virt-manager)
+- virtmanager-qt (virt-manager-qt)
+- virt-top
+- virtviewer (virt-viewer)
+- virtlyst
+- zfs (zfsUnstable)
+- zfstools
+
+  16 packages built:
+
+- linuxPackages.zfs (linuxPackages.zfsUnstable)
+- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsUnstable)
+- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsUnstable)
+- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsUnstable)
+- linuxPackages_4_9.zfs (linuxPackages_4_9.zfsUnstable)
+- linuxPackages_5_10.zfs (linuxPackages_5_10.zfsUnstable)
+- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsUnstable)
+- linuxPackages_latest-libre.zfs (linuxPackages_latest-libre.zfsUnstable)
+- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsUnstable)
+- linuxPackages_latest_xen_dom0.zfs (linuxPackages_latest_xen_dom0.zfsUnstable)
+- linuxPackages_latest_xen_dom0_hardened.zfs (linuxPackages_latest_xen_dom0_hardened.zfsUnstable)
+- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsUnstable)
+- linuxPackages_testing_bcachefs.zfs (linuxPackages_testing_bcachefs.zfsUnstable)
+- linuxPackages_xen_dom0.zfs (linuxPackages_xen_dom0.zfsUnstable)
+- linuxPackages_xen_dom0_hardened.zfs (linuxPackages_xen_dom0_hardened.zfsUnstable)
+- linuxPackages_zen.zfs (linuxPackages_zen.zfsUnstable)
