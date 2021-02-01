@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-to-pgp: make platforms more liberal
-Date: Mon, 01 Feb 2021 12:18:53 +0000
-Message-ID: <111555.merged.1612181933@nixpkgs.nixlore.dev>
-In-Reply-To: <111555@nixpkgs.nixlore.dev>
-References: <111555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
+Date: Mon, 01 Feb 2021 12:20:20 +0000
+Message-ID: <111551.r580297181@nixpkgs.nixlore.dev>
+In-Reply-To: <111551@nixpkgs.nixlore.dev>
+References: <111551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111551#pullrequestreview-580297181
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a89bde3c0b3921f4af76b8e51f9ba18799b2390.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
