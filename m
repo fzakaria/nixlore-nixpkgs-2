@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.xknx: 0.16.1 -> 0.16.2
-Date: Tue, 02 Feb 2021 15:36:07 +0000
-Message-ID: <111661.patch.db80c8a1dcd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.emoji: 0.6.0 -> 1.2.0
+Date: Tue, 02 Feb 2021 15:36:08 +0000
+Message-ID: <111661.patch.ad2b162847a4@nixpkgs.nixlore.dev>
 In-Reply-To: <111661@nixpkgs.nixlore.dev>
 References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661/commits/db80c8a1dcd48ec46e45cba4a01b8e8213aa79f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661/commits/ad2b162847a4868a8845c8f2468e2c7a4bf79836
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xknx/default.nix | 4 ++--
+ pkgs/development/python-modules/emoji/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index b448f87a2d36..ae9156099c84 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
+index d15185e14479..ce2beb235116 100644
+--- a/pkgs/development/python-modules/emoji/default.nix
++++ b/pkgs/development/python-modules/emoji/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "xknx";
--  version = "0.16.1";
-+  version = "0.16.2";
-   disabled = pythonOlder "3.7";
+   pname = "emoji";
+-  version = "0.6.0";
++  version = "1.2.0";
  
-   src = fetchFromGitHub {
-     owner = "XKNX";
-     repo = pname;
-     rev = version;
--    sha256 = "0nma0fq67p9c90b6s5v7n4s6j94sdiwqf8rk1k2vfc6nxxn1jfll";
-+    sha256 = "14cx54ia38ifz7c750i8jxcmnybzwh03ds6hinlwhx8hd2cx9knj";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e42da4f8d648f8ef10691bc246f682a1ec6b18373abfd9be10ec0b398823bd11";
++    sha256 = "18siknldyqvxvjf0nv18m0a1c26ahkg7vmhkij1qayanb0h46vs9";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ nose ];
