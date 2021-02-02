@@ -1,54 +1,104 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.nvim-lightbulb: init at 2021-02-02
-Date: Tue, 02 Feb 2021 10:33:50 +0000
-Message-ID: <111639.patch.b374e808fe1e@nixpkgs.nixlore.dev>
-In-Reply-To: <111639@nixpkgs.nixlore.dev>
-References: <111639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.watchdog: 0.10.4 -> 1.0.2
+Date: Tue, 02 Feb 2021 10:35:19 +0000
+Message-ID: <111619.c771539902@nixpkgs.nixlore.dev>
+In-Reply-To: <111619@nixpkgs.nixlore.dev>
+References: <111619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111639/commits/b374e808fe1e3e1c7f2c58a3907b35153f41f9e4
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111619#issuecomment-771539902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+Result of `nixpkgs-review pr 111619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 9e091b8c4a53..6f0f6ffc24a1 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2986,6 +2986,18 @@ let
-     meta.homepage = "https://github.com/mfussenegger/nvim-jdtls/";
-   };
- 
-+  nvim-lightbulb = buildVimPluginFrom2Nix {
-+    pname = "nvim-lightbulb";
-+    version = "2021-02-02";
-+    src = fetchFromGitHub {
-+      owner = "kosayoda";
-+      repo = "nvim-lightbulb";
-+      rev = "3437cc5696f6c6f1a46b1ad1445d9c917d3fa4bc";
-+      sha256 = "1i53c7wrbx52ybm9v1m6p8n8894gyb2hylv7iac063nkhnhl7v6h";
-+    };
-+    meta.homepage = "https://github.com/kosayoda/nvim-lightbulb/";
-+  };
-+
-   nvim-lspconfig = buildVimPluginFrom2Nix {
-     pname = "nvim-lspconfig";
-     version = "2021-02-01";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 96a987a4b908..cded72abf299 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -263,6 +263,7 @@ kien/rainbow_parentheses.vim
- knubie/vim-kitty-navigator
- konfekt/fastfold
- konfekt/vim-DetectSpellLang
-+kosayoda/nvim-lightbulb
- kristijanhusak/defx-git
- kristijanhusak/defx-icons
- kristijanhusak/deoplete-phpactor
+  3 packages failed to build:
+
+- markdown-pp
+- octoprint
+- python39Packages.coconut
+
+  80 packages built:
+
+- archivy
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- coconut (python38Packages.coconut)
+- datasette (python38Packages.datasette)
+- devpi-client
+- devpi-server
+- hovercraft
+- maestral (python38Packages.maestral)
+- maestral-gui
+- pympress
+- python37Packages.Nikola
+- python37Packages.buildbot
+- python37Packages.buildbot-full
+- python37Packages.buildbot-ui
+- python37Packages.coconut
+- python37Packages.cornice
+- python37Packages.datasette
+- python37Packages.deform
+- python37Packages.easywatch
+- python37Packages.hupper
+- python37Packages.labelbox
+- python37Packages.lektor
+- python37Packages.maestral
+- python37Packages.ndjson
+- python37Packages.pypugjs
+- python37Packages.pyramid
+- python37Packages.pyramid_beaker
+- python37Packages.pyramid_chameleon
+- python37Packages.pyramid_exclog
+- python37Packages.pyramid_hawkauth
+- python37Packages.pyramid_jinja2
+- python37Packages.pyramid_mako
+- python37Packages.pyramid_multiauth
+- python37Packages.pytest-watch
+- python37Packages.spyder
+- python37Packages.staticjinja
+- python37Packages.watchdog
+- python38Packages.Nikola
+- python38Packages.cornice
+- python38Packages.deform
+- python38Packages.easywatch
+- python38Packages.hupper
+- python38Packages.labelbox
+- python38Packages.lektor
+- python38Packages.ndjson
+- python38Packages.pypugjs
+- python38Packages.pyramid
+- python38Packages.pyramid_beaker
+- python38Packages.pyramid_chameleon
+- python38Packages.pyramid_exclog
+- python38Packages.pyramid_hawkauth
+- python38Packages.pyramid_jinja2
+- python38Packages.pyramid_mako
+- python38Packages.pyramid_multiauth
+- python38Packages.pytest-watch
+- spyder (python38Packages.spyder)
+- staticjinja (python38Packages.staticjinja)
+- python38Packages.watchdog
+- python39Packages.Nikola
+- python39Packages.cornice
+- python39Packages.deform
+- python39Packages.easywatch
+- python39Packages.hupper
+- python39Packages.lektor
+- python39Packages.pypugjs
+- python39Packages.pyramid
+- python39Packages.pyramid_beaker
+- python39Packages.pyramid_chameleon
+- python39Packages.pyramid_exclog
+- python39Packages.pyramid_hawkauth
+- python39Packages.pyramid_jinja2
+- python39Packages.pyramid_mako
+- python39Packages.pyramid_multiauth
+- python39Packages.pytest-watch
+- python39Packages.staticjinja
+- python39Packages.watchdog
+- streamlit
+- topydo
