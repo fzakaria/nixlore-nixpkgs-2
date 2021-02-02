@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musikcube: 0.96.2 -> 0.96.4
-Date: Tue, 02 Feb 2021 00:33:27 +0000
-Message-ID: <110150.merged.1612226007@nixpkgs.nixlore.dev>
-In-Reply-To: <110150@nixpkgs.nixlore.dev>
-References: <110150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elfutils: 0.180 -> 0.182, fix building under musl
+Date: Tue, 02 Feb 2021 06:35:08 +0000
+Message-ID: <110405.r581022445@nixpkgs.nixlore.dev>
+In-Reply-To: <110405@nixpkgs.nixlore.dev>
+References: <110405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110150
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110405#pullrequestreview-581022445
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 459cbf1b30eff85e2795a55106412082e3f72e09.
+Approved.
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
