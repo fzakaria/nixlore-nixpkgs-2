@@ -1,33 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] home-assistant dependencies
-Date: Tue, 02 Feb 2021 15:36:01 +0000
-Message-ID: <111661@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python3Packages.brother: 0.1.18 -> 0.2.0
+Date: Tue, 02 Feb 2021 15:36:02 +0000
+Message-ID: <111661.patch.4082a4e50c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <111661@nixpkgs.nixlore.dev>
+References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661/commits/4082a4e50c7a92a042db9cbe904142a225239170
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-More home-assistant dep updates
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111661
-base-commit: e44011c1a6da4f055aa31693c29cc360a47a7225
+ pkgs/development/python-modules/brother/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
+index 394021ff2b21..1c261d173051 100644
+--- a/pkgs/development/python-modules/brother/default.nix
++++ b/pkgs/development/python-modules/brother/default.nix
+@@ -4,16 +4,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "brother";
+-  version = "0.1.18";
++  version = "0.2.0";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = pname;
+     rev = version;
+-    sha256 = "14fiwhgcgymgqsl9kcfb0597rcjxvdknhwbakpdf0xp2ph6cj266";
++    sha256 = "0d984apw73kzd6bid65bqhp26gvvgqjni56nqr0gnb2sv7mknnm8";
+   };
+ 
++  # pytest-error-for-skips is not packaged
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace " --error-for-skips" ""
++    substituteInPlace setup.py \
++      --replace "\"pytest-error-for-skips\"" ""
++  '';
++
+   propagatedBuildInputs = [
+     pysnmp
+   ];
