@@ -1,34 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: Remove doBuild = false, remove some stale substituteInPlace, fix some hanging tests on darwin
-Date: Tue, 02 Feb 2021 13:44:00 +0000
-Message-ID: <111646.c771643802@nixpkgs.nixlore.dev>
-In-Reply-To: <111646@nixpkgs.nixlore.dev>
-References: <111646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry2nix: 1.14.0 -> 1.15.2
+Date: Tue, 02 Feb 2021 13:44:10 +0000
+Message-ID: <111649.c771643903@nixpkgs.nixlore.dev>
+In-Reply-To: <111649@nixpkgs.nixlore.dev>
+References: <111649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111646#issuecomment-771643802
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111649#issuecomment-771643903
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+@SuperSandro2000 Tbh I'm pretty livid about all those treewide PRs having gone through despite this project being entirely developed outside of nixpkgs and only periodically copied over to nixpkgs.
 
-Result of `nixpkgs-review pr 111646` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This is hardly the only project getting developed outside of nixpkgs and they are all ruined by these treewide PRs merge without thorough review.
 
-  2 packages failed to build and are new build failures:
-
-- apache-airflow: log https://termbin.com/ucez <https://termbin.com/ucez>
-- (python37Packages.apache-airflow): log was empty
-
-8 packages built:
-
-- archivy
-- doit
-- fdroidserver
-- git-repo-updater
-- legit
-- octant
-- python37Packages.deform
-- python37Packages.doit
+My personal patience for nixpkgs breaking outside things is waning.
