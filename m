@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Customizing vim breaks remembering last file position
-Date: Tue, 02 Feb 2021 03:34:36 +0000
-Message-ID: <94350.c771329852@nixpkgs.nixlore.dev>
-In-Reply-To: <94350@nixpkgs.nixlore.dev>
-References: <94350@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.uranium name squatted by Ultimakers Uranium package
+Date: Tue, 02 Feb 2021 03:34:41 +0000
+Message-ID: <94498.c771329887@nixpkgs.nixlore.dev>
+In-Reply-To: <94498@nixpkgs.nixlore.dev>
+References: <94498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94350#issuecomment-771329852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94498#issuecomment-771329887
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
