@@ -1,19 +1,26 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Tue, 02 Feb 2021 19:44:52 +0000
-Message-ID: <100655.c771926888@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 19:51:44 +0000
+Message-ID: <100655.c771931499@nixpkgs.nixlore.dev>
 In-Reply-To: <100655@nixpkgs.nixlore.dev>
 References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-771926888
-X-GitHub-Login: LuigiPiucco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-771931499
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `strings /run/current-system/sw/etc/ld.so.cache | grep libstdc++.so` does not return anything. is that intentional?
+alright, now it says this:
+```
+libGL error: pci id for fd 130: 1002:731f, driver (null)
+libGL error: No driver found
+libGL error: failed to load driver: (null)
+libGL error: unable to load driver: swrast_dri.so
+libGL error: failed to load driver: swrast
+```
 
-Oh, that's the problem. It should contain `libstdc++.so`, yes. I think I forgot to say steam is supposed to be added with the config option `programs.steam.enable = true;`, just adding Steam to the environment packages won't add `libstdc++` to the cache, nor pull in proprietary drivers.
+maybe mesa isn't in the `ld.so.cache`?
 
-I think I said it in the first attempt, and forgot to mention it again on this one.
+edit: `libGLX_mesa.so` is in fact in the cache.
