@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boundary: 0.1.4 -> 0.1.5
-Date: Tue, 02 Feb 2021 18:39:31 +0000
-Message-ID: <111652.c771877392@nixpkgs.nixlore.dev>
-In-Reply-To: <111652@nixpkgs.nixlore.dev>
-References: <111652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autossh: add license
+Date: Tue, 02 Feb 2021 18:46:52 +0000
+Message-ID: <111650.c771883156@nixpkgs.nixlore.dev>
+In-Reply-To: <111650@nixpkgs.nixlore.dev>
+References: <111650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111652#issuecomment-771877392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111650#issuecomment-771883156
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,9 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 111652` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 111650` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1 package built:
+2 packages built:
 
-- boundary
+- autossh
+- guardian-agent
