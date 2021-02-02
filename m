@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python3Packages.zha-quirks: 0.0.51 -> 0.0.53
-Date: Tue, 02 Feb 2021 15:36:05 +0000
-Message-ID: <111661.patch.9cd60e0bbdad@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python3Packages.pywilight: 0.0.65 -> 0.0.68
+Date: Tue, 02 Feb 2021 15:36:06 +0000
+Message-ID: <111661.patch.984bc493834d@nixpkgs.nixlore.dev>
 In-Reply-To: <111661@nixpkgs.nixlore.dev>
 References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661/commits/9cd60e0bbdadb3cdd1e5167641eaa755ddc45f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661/commits/984bc493834da53ad862f7196225d7f7d618654f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ pkgs/development/python-modules/pywilight/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 2f3500516cb9..3141f666a63a 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/pywilight/default.nix b/pkgs/development/python-modules/pywilight/default.nix
+index 66bdcca4793d..4fa4c0fa8542 100644
+--- a/pkgs/development/python-modules/pywilight/default.nix
++++ b/pkgs/development/python-modules/pywilight/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.51";
-+  version = "0.0.53";
+   pname = "pywilight";
+-  version = "0.0.65";
++  version = "0.0.68";
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     rev = version;
--    sha256 = "14v01kclf096ax88cd6ckfs8gcffqissli9vpr0wfzli08afmbi9";
-+    sha256 = "16n99r7bjd3lnxn72lfnxg44n7mkv196vdhkw2sf1nq1an4ks1nc";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1bldhg81lal9mbf55ky3gj2ndlplr0vfjp1bamd0mz5d9icas8nf";
++    sha256 = "1s1xyw5hkfr4rlni1p9z4941pp1740fsg4a3b23a618hv2p1i4ww";
    };
  
-   propagatedBuildInputs = [ aiohttp zigpy ];
+   propagatedBuildInputs = [
