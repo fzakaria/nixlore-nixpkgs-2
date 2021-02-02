@@ -1,31 +1,64 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "Akshat Agarwal" <humancalico@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dotenv-linter: init at 3.0.0
-Date: Tue, 02 Feb 2021 22:42:56 +0000
-Message-ID: <111685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dotenv-linter: init at 3.0.0
+Date: Tue, 02 Feb 2021 22:42:57 +0000
+Message-ID: <111685.patch.61947bee3fde@nixpkgs.nixlore.dev>
+In-Reply-To: <111685@nixpkgs.nixlore.dev>
+References: <111685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111685/commits/61947bee3fde756e9da3b5c00084b11bd5c60a47
 X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111685
-base-commit: bf6df7187ebbd1f6614b788de4f5f68f03e4d51a
+ .../tools/analysis/dotenv-linter/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/dotenv-linter/default.nix
+
+diff --git a/pkgs/development/tools/analysis/dotenv-linter/default.nix b/pkgs/development/tools/analysis/dotenv-linter/default.nix
+new file mode 100644
+index 000000000000..b05f9b944400
+--- /dev/null
++++ b/pkgs/development/tools/analysis/dotenv-linter/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dotenv-linter";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "dotenv-linter";
++    repo = "dotenv-linter";
++    rev = "v${version}";
++    sha256 = "sha256-3Lj5GtWGyWDkZPhxYQu7UWzmh7TO5wk1UJ0lek1jTto=";
++  };
++
++  cargoSha256 = "sha256-zdvIC+VUASjhrlyRts+JJeh5xdcdpX6Ixle6HhbMJJU=";
++
++  meta = with lib; {
++    description = "Lightning-fast linter for .env files. Written in Rust";
++    homepage = "https://dotenv-linter.github.io";
++    license = licenses.mit;
++    maintainers = with maintainers; [ humancalico ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 34a46203fb17..c520d5317431 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2126,6 +2126,8 @@ in
+ 
+   dosage = callPackage ../applications/graphics/dosage { };
+ 
++  dotenv-linter = callPackage ../development/tools/analysis/dotenv-linter { };
++
+   dot-merlin-reader = callPackage ../development/tools/ocaml/merlin/dot-merlin-reader.nix { };
+ 
+   dozenal = callPackage ../applications/misc/dozenal { };
