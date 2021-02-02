@@ -1,62 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: Remove doBuild = false, remove some stale substituteInPlace, fix some hanging tests on darwin
-Date: Tue, 02 Feb 2021 14:15:38 +0000
-Message-ID: <111646.c771663960@nixpkgs.nixlore.dev>
-In-Reply-To: <111646@nixpkgs.nixlore.dev>
-References: <111646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boundary: 0.1.4 -> 0.1.5
+Date: Tue, 02 Feb 2021 14:16:16 +0000
+Message-ID: <111652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111646#issuecomment-771663960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111652
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 111646` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bump boundary to `0.1.5`
 
-  5 packages failed to build and are new build failures:
+###### Things done
 
-- apache-airflow: log https://termbin.com/pfze <https://termbin.com/pfze>
-- (python37Packages.apache-airflow): log was empty
-- python37Packages.Nikola: log https://termbin.com/ufnn <https://termbin.com/ufnn>
-- python38Packages.Nikola: log was empty
-- python39Packages.Nikola: log was empty
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-33 packages built:
-
-- archivy
-- doit (python38Packages.doit)
-- fdroidserver
-- git-repo-updater
-- legit
-- octant
-- python37Packages.deform
-- python37Packages.doit
-- python37Packages.dufte
-- python37Packages.exdown
-- python37Packages.git-sweep
-- python37Packages.jupyterlab-git
-- python37Packages.nbdime
-- python37Packages.perfplot
-- python37Packages.somajo
-- python38Packages.deform
-- python38Packages.dufte
-- python38Packages.exdown
-- python38Packages.git-sweep
-- python38Packages.jupyterlab-git
-- python38Packages.nbdime
-- python38Packages.perfplot
-- python38Packages.somajo
-- python39Packages.deform
-- python39Packages.doit
-- python39Packages.dufte
-- python39Packages.exdown
-- python39Packages.git-sweep
-- python39Packages.jupyterlab-git
-- python39Packages.nbdime
-- python39Packages.perfplot
-- python39Packages.somajo
-- vcs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111652
+base-commit: 4499ac8c756a72f7662c8fa5c58c48d2096d1d5c
