@@ -1,57 +1,22 @@
-From: "Matt Christ" <matt@christ.systems>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch: 1.8.5 -> 1.9.0
-Date: Tue, 02 Feb 2021 18:27:19 +0000
-Message-ID: <111674.patch.25af3d31abe0@nixpkgs.nixlore.dev>
-In-Reply-To: <111674@nixpkgs.nixlore.dev>
-References: <111674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.1.4 -> 0.1.5
+Date: Tue, 02 Feb 2021 18:39:31 +0000
+Message-ID: <111652.c771877392@nixpkgs.nixlore.dev>
+In-Reply-To: <111652@nixpkgs.nixlore.dev>
+References: <111652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111674/commits/25af3d31abe0493f539c3f206a20841a83d37596
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111652#issuecomment-771877392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/retroarch/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
-index a6ada570a500..1d068caf7044 100644
---- a/pkgs/misc/emulators/retroarch/default.nix
-+++ b/pkgs/misc/emulators/retroarch/default.nix
-@@ -17,18 +17,19 @@
- , fetchurl
- , wayland
- , libxkbcommon
-+, nix-update-script
- }:
- 
- with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "retroarch-bare";
--  version = "1.8.5";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "RetroArch";
--    sha256 = "1pg8j9wvwgrzsv4xdai6i6jgdcc922v0m42rbqxvbghbksrc8la3";
-+    sha256 = "sha256-dzPOuT+v1JtYzvAtqZ/eVWQSYQLAWX3TyS3jXdBmDdg=";
-     rev = "v${version}";
-   };
- 
-@@ -53,6 +54,12 @@ stdenv.mkDerivation rec {
- 
-   preFixup = "rm $out/bin/retroarch-cg2glsl";
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = "retroarchBare";
-+    };
-+  };
-+
-   meta = {
-     homepage = "https://libretro.com";
-     description = "Multi-platform emulator frontend for libretro cores";
+Result of `nixpkgs-review pr 111652` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- boundary
