@@ -1,15 +1,17 @@
-From: "nixin72" <nixin72@users.noreply.github.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wally-cli hangs and makes keyboard unresponsive
-Date: Tue, 02 Feb 2021 02:27:36 +0000
-Message-ID: <111199.closed.1612232856@nixpkgs.nixlore.dev>
-In-Reply-To: <111199@nixpkgs.nixlore.dev>
-References: <111199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hadoop: add types
+Date: Tue, 02 Feb 2021 03:01:59 +0000
+Message-ID: <111153.r580948245@nixpkgs.nixlore.dev>
+In-Reply-To: <111153@nixpkgs.nixlore.dev>
+References: <111153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111199
-X-GitHub-Login: nixin72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111153#pullrequestreview-580948245
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: aespinosa <aespinosa@users.noreply.github.com>
