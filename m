@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update Haskell package set to Stackage Nightly 2021-02-02 (plus other fixes)
-Date: Tue, 02 Feb 2021 20:17:25 +0000
-Message-ID: <111678.c771950514@nixpkgs.nixlore.dev>
-In-Reply-To: <111678@nixpkgs.nixlore.dev>
-References: <111678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-isns: 0.100 -> 0.101
+Date: Tue, 02 Feb 2021 20:27:28 +0000
+Message-ID: <111677.c771958065@nixpkgs.nixlore.dev>
+In-Reply-To: <111677@nixpkgs.nixlore.dev>
+References: <111677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111678#issuecomment-771950514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111677#issuecomment-771958065
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@SuperSandro2000 galene on master is still broken
