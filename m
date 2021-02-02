@@ -1,32 +1,57 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "Matt Christ" <matt@christ.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retroarch: 1.8.5 -> 1.9.0
-Date: Tue, 02 Feb 2021 18:27:18 +0000
-Message-ID: <111674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarch: 1.8.5 -> 1.9.0
+Date: Tue, 02 Feb 2021 18:27:19 +0000
+Message-ID: <111674.patch.25af3d31abe0@nixpkgs.nixlore.dev>
+In-Reply-To: <111674@nixpkgs.nixlore.dev>
+References: <111674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111674/commits/25af3d31abe0493f539c3f206a20841a83d37596
 X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple version bump. Add updateScript.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111674
-base-commit: a27a2c4b1598a1b98c8c14c262cee5ffc4c9c11c
+ pkgs/misc/emulators/retroarch/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
+index a6ada570a500..1d068caf7044 100644
+--- a/pkgs/misc/emulators/retroarch/default.nix
++++ b/pkgs/misc/emulators/retroarch/default.nix
+@@ -17,18 +17,19 @@
+ , fetchurl
+ , wayland
+ , libxkbcommon
++, nix-update-script
+ }:
+ 
+ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "retroarch-bare";
+-  version = "1.8.5";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "RetroArch";
+-    sha256 = "1pg8j9wvwgrzsv4xdai6i6jgdcc922v0m42rbqxvbghbksrc8la3";
++    sha256 = "sha256-dzPOuT+v1JtYzvAtqZ/eVWQSYQLAWX3TyS3jXdBmDdg=";
+     rev = "v${version}";
+   };
+ 
+@@ -53,6 +54,12 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = "rm $out/bin/retroarch-cg2glsl";
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "retroarchBare";
++    };
++  };
++
+   meta = {
+     homepage = "https://libretro.com";
+     description = "Multi-platform emulator frontend for libretro cores";
