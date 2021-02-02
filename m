@@ -1,32 +1,87 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: remove myself as a maintainer
-Date: Tue, 02 Feb 2021 13:05:46 +0000
-Message-ID: <111567.rc568585640@nixpkgs.nixlore.dev>
-In-Reply-To: <111567.rc567845449@nixpkgs.nixlore.dev>
-References: <111567@nixpkgs.nixlore.dev> <111567.rc567845449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.0.1 -> 2.0.2
+Date: Tue, 02 Feb 2021 13:06:08 +0000
+Message-ID: <111648.c771621288@nixpkgs.nixlore.dev>
+In-Reply-To: <111648@nixpkgs.nixlore.dev>
+References: <111648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111567#discussion_r568585640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111648#issuecomment-771621288
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -35,6 +35,5 @@ buildPythonPackage rec {
->      homepage = "https://github.com/explosion/cython-blis";
->      license = licenses.bsd3;
->      platforms = platforms.x86_64;
-> -    maintainers = with maintainers; [ danieldk ];
+Result of `nixpkgs-review pr 111648` [1](https://github.com/Mic92/nixpkgs-review)
 
-> If there is no maintainers attribute, then there is are no maintainers, right?
+  1 package marked as broken and skipped:
 
-Then you say it passively but when you actively write that it is empty it is way more clear that there is no maintainer.
+- bareos
 
-> And the absence of meta.maintainers is just as easy to query with Nix as whether meta.maintainers is an empty list.
+  3 packages failed to build:
 
-My text editor can't query for missing maintainers while I fix something. 
+- libvmi
+- linuxPackages-libre.zfs (linuxPackages-libre.zfsUnstable)
+- samba4Full
 
-> Anyway, I will just merge this, because I currently have little time to maintain this set of packages. If someone wants to stick an empty maintainer list in them, power to them, maybe they can also take over maintainership 😀 .
+  59 packages built:
 
-That is not a very nice way to avoide a discussion.
+- ceph
+- ceph-client
+- collectd
+- collectd-data
+- docker-machine-kvm
+- docker-machine-kvm2
+- easysnap
+- gnome3.gnome-boxes
+- libceph
+- libguestfs
+- libguestfs-with-appliance
+- libvirt
+- libvirt-glib
+- libvirt_5_9_0
+- linuxPackages.zfs (linuxPackages.zfsUnstable)
+- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsUnstable)
+- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsUnstable)
+- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsUnstable)
+- linuxPackages_4_9.zfs (linuxPackages_4_9.zfsUnstable)
+- linuxPackages_5_10.zfs (linuxPackages_5_10.zfsUnstable)
+- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsUnstable)
+- linuxPackages_latest-libre.zfs (linuxPackages_latest-libre.zfsUnstable)
+- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsUnstable)
+- linuxPackages_latest_xen_dom0.zfs (linuxPackages_latest_xen_dom0.zfsUnstable)
+- linuxPackages_latest_xen_dom0_hardened.zfs (linuxPackages_latest_xen_dom0_hardened.zfsUnstable)
+- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsUnstable)
+- linuxPackages_testing_bcachefs.zfs (linuxPackages_testing_bcachefs.zfsUnstable)
+- linuxPackages_xen_dom0.zfs (linuxPackages_xen_dom0.zfsUnstable)
+- linuxPackages_xen_dom0_hardened.zfs (linuxPackages_xen_dom0_hardened.zfsUnstable)
+- linuxPackages_zen.zfs (linuxPackages_zen.zfsUnstable)
+- minikube
+- minishift
+- nixops
+- nixopsUnstable
+- nixops_1_6_1
+- ocamlPackages.ocaml_libvirt
+- perl530Packages.SysVirt
+- perl532Packages.SysVirt
+- python37Packages.guestfs
+- python37Packages.libvirt
+- python38Packages.guestfs
+- python38Packages.libvirt
+- python39Packages.guestfs
+- python39Packages.libvirt
+- qemu_full
+- rubyPackages.ruby-libvirt
+- rubyPackages_2_5.ruby-libvirt
+- rubyPackages_2_7.ruby-libvirt
+- sanoid
+- terraform-full
+- terraform-provider-libvirt (terraform-providers.libvirt)
+- vagrant
+- virtmanager (virt-manager)
+- virtmanager-qt (virt-manager-qt)
+- virt-top
+- virtviewer (virt-viewer)
+- virtlyst
+- zfs (zfsUnstable)
+- zfstools
