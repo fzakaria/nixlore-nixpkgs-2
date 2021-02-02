@@ -1,33 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] galene: Fix wrong input
-Date: Tue, 02 Feb 2021 20:36:53 +0000
-Message-ID: <111681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] galene: Fix wrong input
+Date: Tue, 02 Feb 2021 20:36:54 +0000
+Message-ID: <111681.patch.23d381f62900@nixpkgs.nixlore.dev>
+In-Reply-To: <111681@nixpkgs.nixlore.dev>
+References: <111681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111681/commits/23d381f629005fa9158199a4c6fdcd991fedc4f2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Sorry about that...
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111681
-base-commit: 2a09e446a019ef032f0c1802f398c4113e2708b4
+ pkgs/servers/web-apps/galene/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/galene/default.nix b/pkgs/servers/web-apps/galene/default.nix
+index 3d42376aa017..1c2e16f76fc6 100644
+--- a/pkgs/servers/web-apps/galene/default.nix
++++ b/pkgs/servers/web-apps/galene/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule }:
+ 
+ buildGoModule rec {
+   pname = "galene";
