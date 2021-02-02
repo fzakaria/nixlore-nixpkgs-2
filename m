@@ -1,35 +1,61 @@
-From: "Akshat Agarwal" <humancalico@disroot.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add humancalico
-Date: Tue, 02 Feb 2021 22:42:58 +0000
-Message-ID: <111685.patch.8a71c15dc319@nixpkgs.nixlore.dev>
-In-Reply-To: <111685@nixpkgs.nixlore.dev>
-References: <111685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.markdown2: 2.3.6 -> 2.4.0
+Date: Tue, 02 Feb 2021 22:43:35 +0000
+Message-ID: <111676.c772064091@nixpkgs.nixlore.dev>
+In-Reply-To: <111676@nixpkgs.nixlore.dev>
+References: <111676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111685/commits/8a71c15dc319c8512c2f9261658124cbfb4886b0
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111676#issuecomment-772064091
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3adde0d14e41..3e1f2e1e371b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3723,6 +3723,12 @@
-       fingerprint = "78C2 E81C 828A 420B 269A  EBC1 49FA 39F8 A7F7 35F9";
-     }];
-   };
-+  humancalico = {
-+    email = "humancalico@disroot.org";
-+    github = "humancalico";
-+    githubId = 51334444;
-+    name = "Akshat Agarwal";
-+  };
-   hodapp = {
-     email = "hodapp87@gmail.com";
-     github = "Hodapp87";
+Result of `nixpkgs-review pr 111676` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- python39Packages.json-schema-for-humans
+
+9 packages built:
+
+- fava
+- json-schema-for-humans (python38Packages.json-schema-for-humans)
+- python37Packages.json-schema-for-humans
+- python37Packages.markdown2
+- python37Packages.ramlfications
+- python38Packages.markdown2
+- python38Packages.ramlfications
+- python39Packages.markdown2
+- python39Packages.ramlfications
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python37Packages.markdown2:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+
+python38Packages.markdown2:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+
+python39Packages.markdown2:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
