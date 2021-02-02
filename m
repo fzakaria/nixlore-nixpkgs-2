@@ -1,30 +1,48 @@
-From: "danielstaleiny" <danielstaleiny@tutanota.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] haskellPackages.postgrest: broken -> unbroken Tested on NixOS
-Date: Tue, 02 Feb 2021 20:10:06 +0000
-Message-ID: <111678.patch.103c5f4d9ff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] spago: fix build by specifying older version of dhall
+Date: Tue, 02 Feb 2021 20:10:07 +0000
+Message-ID: <111678.patch.f076ff3503c9@nixpkgs.nixlore.dev>
 In-Reply-To: <111678@nixpkgs.nixlore.dev>
 References: <111678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111678/commits/103c5f4d9ff07f467ed675a08bcb4ea5028697e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111678/commits/f076ff3503c9ebe408bfb48c34db139b3b051ee8
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix.yaml            | 3 ++-
+ pkgs/development/haskell-modules/configuration-nix.nix        | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index fa18d7507db1..a19b005d52c6 100644
+index a19b005d52c6..2a48989ab15a 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8963,7 +8963,6 @@ broken-packages:
-   - postgresql-tx-squeal
-   - postgresql-tx-squeal-compat-simple
-   - postgresql-typed-lifted
--  - postgrest
-   - postgrest-ws
-   - postie
-   - postmark
+@@ -2694,7 +2694,8 @@ default-package-overrides:
+ extra-packages:
+   - Cabal == 2.2.*                      # required for jailbreak-cabal etc.
+   - Cabal == 2.4.*                      # required for cabal-install etc.
+-  - dhall == 1.29.0                     # required for spago 0.14.0.
++  - dhall == 1.29.0                     # required for ats-pkg
++  - dhall == 1.37.1                     # required for spago 0.19.0.
+   - Diff < 0.4                          # required by liquidhaskell-0.8.10.2: https://github.com/ucsd-progsys/liquidhaskell/issues/1729
+   - ghc-tcplugins-extra ==0.3.2         # required for polysemy-plugin 0.2.5.0
+   - haddock == 2.23.*                   # required on GHC < 8.10.x
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 06578f565350..657c04b0d817 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -659,7 +659,9 @@ self: super: builtins.intersectAttrs super {
+     let
+       # spago requires an older version of megaparsec, but it appears to work
+       # fine with newer versions.
+-      spagoWithOverrides = doJailbreak super.spago;
++      spagoWithOverrides = doJailbreak (super.spago.override {
++        dhall = self.dhall_1_37_1;
++      });
+ 
+       # This defines the version of the purescript-docs-search release we are using.
+       # This is defined in the src/Spago/Prelude.hs file in the spago source.
