@@ -1,21 +1,29 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Mon, 01 Feb 2021 07:07:05 +0000
-Message-ID: <105026.c770625191@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 13:17:43 +0000
+Message-ID: <105026.rc568593017@nixpkgs.nixlore.dev>
+In-Reply-To: <105026.rc530971729@nixpkgs.nixlore.dev>
+References: <105026@nixpkgs.nixlore.dev> <105026.rc530971729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-770625191
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#discussion_r568593017
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apple carries this commit in their LLVM fork:
+> diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+> @@ -204,7 +224,11 @@ fi
+> [...]
+>  # Old bash workaround, see above.
+> -exec @prog@ \
+> +@prog@ \
+>      ${extraBefore+"${extraBefore[@]}"} \
+>      ${params+"${params[@]}"} \
+>      ${extraAfter+"${extraAfter[@]}"}
+> +
+> +if [ -e "@out@/nix-support/post-link-hook" ]; then
 
-* https://github.com/apple/llvm-project/commit/6be6e117b4aa5c593f93a23e97125cfef40769fc
+Any modification of the binary, including `strip` and `install_name_tool` will cause the signature to be invalid. However, upstream's versions of these tools recreate a valid signature. To be like upstream, I've also wrapped `strip` and `install_name_tool` to recreate valid signatures. One of the todo list: add a similar wrapper for `remove-references-to`, which is valid to call on a binary. This is probably the correct solution to https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-751163086. The current version will have broken this again (sorry @bobrik!).
 
-It's in `swift-5.3.2-RELEASE`, which [according to wikipedia](https://en.wikipedia.org/wiki/Xcode#Xcode_7.0_-_12.x_(since_Free_On-Device_Development)) matches `Apple clang version 12.0.0 (clang-1200.0.32.29)`, which is what I have from developer tools provided by Apple.
-
-I'm all for the latest toolchain, but if it doesn't work for some reason, I think it's fair game to cherry-pick this commit too.
+Initially I used a fixup phase hook, which generally worked, but ran into a few cases that needed extra work. `meson`, for example, calls `install_name_tool` internally on binaries that are then executed to generate caches in some package. I initially patched `meson` to call `codesign` again, but I think wrapping is more correct. I also had to be very carefully to the signing hook run last in the fixup phase, which seems to run before `postFixup`.
