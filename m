@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] pythonPackages.pillow: add patches for CVE-2020-35653, CVE-2020-35654, CVE-2020-35655
-Date: Tue, 02 Feb 2021 19:06:47 +0000
-Message-ID: <111673.c771898786@nixpkgs.nixlore.dev>
-In-Reply-To: <111673@nixpkgs.nixlore.dev>
-References: <111673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkinstall: mark as insecure
+Date: Tue, 02 Feb 2021 19:08:49 +0000
+Message-ID: <111672.c771900298@nixpkgs.nixlore.dev>
+In-Reply-To: <111672@nixpkgs.nixlore.dev>
+References: <111672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111673#issuecomment-771898786
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111672#issuecomment-771900298
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python38Packages.cartopy python37Packages.pytesseract python38Packages.imageio
+The package seems very dead. Maybe we can remove it entirely?
