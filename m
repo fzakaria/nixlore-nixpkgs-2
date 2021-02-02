@@ -1,65 +1,30 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.scikitlearn: patch for numpy 1.20.0
-Date: Tue, 02 Feb 2021 17:53:10 +0000
-Message-ID: <111671.patch.83770cf16a06@nixpkgs.nixlore.dev>
-In-Reply-To: <111671@nixpkgs.nixlore.dev>
-References: <111671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: 0.8.0 -> 0.9.0
+Date: Tue, 02 Feb 2021 17:54:46 +0000
+Message-ID: <111603.r581605978@nixpkgs.nixlore.dev>
+In-Reply-To: <111603@nixpkgs.nixlore.dev>
+References: <111603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111671/commits/83770cf16a0602105db27ecad124024c8f59b58a
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111603#pullrequestreview-581605978
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scikitlearn/default.nix    | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
-index e7307c926320..7e9e37831e0d 100644
---- a/pkgs/development/python-modules/scikitlearn/default.nix
-+++ b/pkgs/development/python-modules/scikitlearn/default.nix
-@@ -3,25 +3,38 @@
- , buildPythonPackage
- , fetchPypi
- , fetchpatch
--, gfortran, glibcLocales
--, numpy, scipy, pytest, pillow
-+, gfortran
-+, glibcLocales
-+, numpy
-+, scipy
-+, pytest
-+, pillow
- , cython
- , joblib
- , llvmPackages
- , threadpoolctl
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "scikit-learn";
-   version = "0.24.1";
--  # UnboundLocalError: local variable 'message' referenced before assignment
--  disabled = stdenv.isi686;  # https://github.com/scikit-learn/scikit-learn/issues/5534
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "oDNKGALmTWVgIsO/q1anP71r9LEpg0PzaIryFRgQu98=";
-   };
- 
-+  patches = [
-+    # This patch fixes compatibility with numpy 1.20. It was merged before 0.24.1 was released,
-+    # but for some reason was not included in the 0.24.1 release tarball.
-+    (fetchpatch {
-+      url = "https://github.com/scikit-learn/scikit-learn/commit/e7ef22c3ba2334cb3b476e95d7c083cf6b48ce56.patch";
-+      sha256 = "174554k1pbf92bj7wgq0xjj16bkib32ailyhwavdxaknh4bd9nmv";
-+    })
-+  ];
-+
-   buildInputs = [
-     pillow
-     gfortran
+Hey @Lucus16,
+
+thank you for your contribution. It’s obvious from the PR that you have put some work into it and I appreciate it. I have commented on a few details, and there is also one big thing.
+
+Our practice here in nixpkgs is to always use the package versions out of hackage. The fact that we didn‘t do this for haskell-language-server is only caused by the fact, that hls wasn’t released to hackage at the time of the 0.8.0.0 release.
+But now it is. So at this point the aim should be this:
+- [ ] Remove all hls related packages from `non-hackage-packages` and remove their files.
+- [ ] Use the hackage version of hls and set the cabal flags accordingly. My aim is to enable all-formaters and all-plugins.
+- [ ] See if this works and overrides to dependencies were necessary. Worst case scenario: We need to provide some dependencies as non-hackage-packages, Add this point I wouldn‘t be surprised if bug reports for upstream come up.
+- [ ] Urge upstream to release 0.9.0 to hackage. (There is no Haskell application in nixpkgs for which we manually maintain a newer version than the released-to-hackage one. I don‘t think we should make an exception here.)
+
+If you don‘t care to try this I fully understand. But I would be exited if you do. My suggestion would be to leave this PR open as a fallback in case my plan doesn‘t work and try a new PR with the changes I outlined here.
+
+I am sorry that your PR falls exactly into this transition phase, but we really should do this to have a more future-proof setup which in the end will make PRs like this completely unnecessary.
