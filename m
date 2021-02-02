@@ -1,203 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openslp: add patch for CVE-2019-5544
-Date: Tue, 02 Feb 2021 17:51:15 +0000
-Message-ID: <111670.patch.c3ae50892c82@nixpkgs.nixlore.dev>
-In-Reply-To: <111670@nixpkgs.nixlore.dev>
-References: <111670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.numpy: 1.19.4 -> 1.20.1
+Date: Tue, 02 Feb 2021 17:53:07 +0000
+Message-ID: <111671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111670/commits/c3ae50892c82d32ec3979d77c13318f4dee80295
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111671
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/openslp/CVE-2019-5544.patch     | 165 ++++++++++++++++++
- .../development/libraries/openslp/default.nix |   1 +
- 2 files changed, 166 insertions(+)
- create mode 100644 pkgs/development/libraries/openslp/CVE-2019-5544.patch
+###### Motivation for this change
+https://numpy.org/devdocs/release/1.20.0-notes.html
 
-diff --git a/pkgs/development/libraries/openslp/CVE-2019-5544.patch b/pkgs/development/libraries/openslp/CVE-2019-5544.patch
-new file mode 100644
-index 000000000000..2afc0aed3302
---- /dev/null
-+++ b/pkgs/development/libraries/openslp/CVE-2019-5544.patch
-@@ -0,0 +1,165 @@
-+diff -ur openslp-2.0.0.orig/common/slp_buffer.c openslp-2.0.0/common/slp_buffer.c
-+--- openslp-2.0.0.orig/common/slp_buffer.c	2012-12-10 15:31:53.000000000 -0800
-++++ openslp-2.0.0/common/slp_buffer.c	2019-11-26 21:54:20.000000000 -0800
-+@@ -30,6 +30,13 @@
-+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+  *-------------------------------------------------------------------------*/
-+ 
-++/* Copyright (c) 2019 VMware, Inc.
-++ * SPDX-License-Identifier: BSD-3-Clause
-++ * This file is provided under the BSD-3-Clause license.
-++ * See COPYING file for more details and other copyrights
-++ * that may apply.
-++ */
-++
-+ /** Functions for managing SLP message buffers.
-+  *
-+  * This file provides a higher level abstraction over malloc and free that
-+@@ -153,4 +160,20 @@
-+    xfree(buf);
-+ }
-+ 
-++/** Report remaining free buffer size in bytes.
-++ *
-++ * Check if buffer is allocated and if so return bytes left in a
-++ * @c SLPBuffer object.
-++ *
-++ * @param[in] buf The SLPBuffer to be freed.
-++ */
-++size_t
-++RemainingBufferSpace(SLPBuffer buf)
-++{
-++   if (buf->allocated == 0) {
-++      return 0;
-++   }
-++   return buf->end - buf->curpos;
-++}
-++
-+ /*=========================================================================*/
-+diff -ur openslp-2.0.0.orig/common/slp_buffer.h openslp-2.0.0/common/slp_buffer.h
-+--- openslp-2.0.0.orig/common/slp_buffer.h	2012-11-28 09:07:04.000000000 -0800
-++++ openslp-2.0.0/common/slp_buffer.h	2019-11-26 21:54:32.000000000 -0800
-+@@ -30,6 +30,13 @@
-+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+  *-------------------------------------------------------------------------*/
-+ 
-++/* Copyright (c) 2019 VMware, Inc.
-++ * SPDX-License-Identifier: BSD-3-Clause
-++ * This file is provided under the BSD-3-Clause license.
-++ * See COPYING file for more details and other copyrights
-++ * that may apply.
-++ */
-++
-+ /** Header file that defines SLP message buffer management routines.
-+  *
-+  * Includes structures, constants and functions that used to handle memory 
-+@@ -78,6 +85,8 @@
-+ 
-+ SLPBuffer SLPBufferListAdd(SLPBuffer * list, SLPBuffer buf);
-+ 
-++size_t RemainingBufferSpace(SLPBuffer buf);
-++
-+ /*! @} */
-+ 
-+ #endif /* SLP_BUFFER_H_INCLUDED */
-+diff -ur openslp-2.0.0.orig/slpd/slpd_process.c openslp-2.0.0/slpd/slpd_process.c
-+--- openslp-2.0.0.orig/slpd/slpd_process.c	2012-12-12 09:38:54.000000000 -0800
-++++ openslp-2.0.0/slpd/slpd_process.c	2019-11-26 21:55:10.000000000 -0800
-+@@ -30,6 +30,13 @@
-+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+  *-------------------------------------------------------------------------*/
-+ 
-++/* Copyright (c) 2019 VMware, Inc.
-++ * SPDX-License-Identifier: BSD-3-Clause
-++ * This file is provided under the BSD-3-Clause license.
-++ * See COPYING file for more details and other copyrights
-++ * that may apply.
-++ */
-++
-+ /** Processes incoming SLP messages.
-+  *
-+  * @file       slpd_process.c
-+@@ -514,13 +521,27 @@
-+    {
-+       for (i = 0; i < db->urlcount; i++)
-+       {
-+-         /* urlentry is the url from the db result */
-+          urlentry = db->urlarray[i];
-++         if (urlentry->opaque != NULL) {
-++            const int64_t newsize = size + urlentry->opaquelen;
-++            if (urlentry->opaquelen <= 0 || newsize > INT_MAX)
-++            {
-++               SLPDLog("Invalid opaquelen %d or sizeo of opaque url is too big, size=%d\n",
-++                       urlentry->opaquelen, size);
-++               errorcode = SLP_ERROR_PARSE_ERROR;
-++               goto FINISHED;
-++            }
-++            size +=  urlentry->opaquelen;
-++         }
-++         else
-++         {
-++            /* urlentry is the url from the db result */
-++            size += urlentry->urllen + 6; /*  1 byte for reserved  */
-++                                          /*  2 bytes for lifetime */
-++                                          /*  2 bytes for urllen   */
-++                                          /*  1 byte for authcount */
-++          }
-+ 
-+-         size += urlentry->urllen + 6; /*  1 byte for reserved  */
-+-                                       /*  2 bytes for lifetime */
-+-                                       /*  2 bytes for urllen   */
-+-                                       /*  1 byte for authcount */
-+ #ifdef ENABLE_SLPv2_SECURITY
-+          /* make room to include the authblock that was asked for */
-+          if (G_SlpdProperty.securityEnabled
-+@@ -594,7 +615,7 @@
-+          urlentry = db->urlarray[i];
-+ 
-+ #ifdef ENABLE_SLPv1
-+-         if (urlentry->opaque == 0)
-++         if (urlentry->opaque == NULL)
-+          {
-+             /* url-entry reserved */
-+             *result->curpos++ = 0;
-+@@ -606,8 +627,18 @@
-+             PutUINT16(&result->curpos, urlentry->urllen);
-+ 
-+             /* url-entry url */
-+-            memcpy(result->curpos, urlentry->url, urlentry->urllen);
-+-            result->curpos += urlentry->urllen;
-++            if (RemainingBufferSpace(result) >= urlentry->urllen)
-++            {
-++               memcpy(result->curpos, urlentry->url, urlentry->urllen);
-++               result->curpos = result->curpos + urlentry->urllen;
-++            }
-++            else
-++            {
-++                SLPDLog("Url too big (ask: %d have %" PRId64 "), failing request\n",
-++                        urlentry->opaquelen, (int64_t) RemainingBufferSpace(result));
-++                errorcode = SLP_ERROR_PARSE_ERROR;
-++                goto FINISHED;
-++            }
-+ 
-+             /* url-entry auths */
-+             *result->curpos++ = 0;
-+@@ -621,8 +652,18 @@
-+ 
-+             /* TRICKY: Fix up the lifetime. */
-+             TO_UINT16(urlentry->opaque + 1, urlentry->lifetime);
-+-            memcpy(result->curpos, urlentry->opaque, urlentry->opaquelen);
-+-            result->curpos += urlentry->opaquelen;
-++            if (RemainingBufferSpace(result) >= urlentry->opaquelen)
-++            {
-++               memcpy(result->curpos, urlentry->opaque, urlentry->opaquelen);
-++               result->curpos = result->curpos + urlentry->opaquelen;
-++             }
-++             else
-++             {
-++               SLPDLog("Opaque Url too big (ask: %d have %" PRId64 "), failing request\n",
-++                       urlentry->opaquelen, (int64_t) RemainingBufferSpace(result));
-++               errorcode = SLP_ERROR_PARSE_ERROR;
-++               goto FINISHED;
-++             }
-+          }
-+       }
-+    }
-diff --git a/pkgs/development/libraries/openslp/default.nix b/pkgs/development/libraries/openslp/default.nix
-index ddc0e893596f..4fa03c5e7c1b 100644
---- a/pkgs/development/libraries/openslp/default.nix
-+++ b/pkgs/development/libraries/openslp/default.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation {
-       sha256 = "0zp61axx93b7nrbsyhn2x4dnw7n9y6g4rys21hyqxk4khrnc2yr9";
-     })
-     ./CVE-2016-4912.patch
-+    ./CVE-2019-5544.patch
-   ];
- 
-   meta = with lib; {
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+-----------
+
+Based on https://github.com/joblib/joblib/pull/1136 (and my testing), there's an incompatibility between numpy 1.20 and joblib <= 1.0, so I've also bumped joblib in this PR as well.
+
+I did not rebuild everything since there are quite a lot of downstream packages that depend on `numpy`, but I did to a random selection of 62 packages:
+```
+NIXPKGS_ALLOW_BROKEN=1 nix build -f .  python39Packages.pyrr python39Packages.pysptk python39Packages.pysqueezebox python39Packages.pysrim python39Packages.pyssim python39Packages.pystray python39Packages.pytesseract python39Packages.pytest-aiohttp python39Packages.pytest-arraydiff python39Packages.pytest-black python39Packages.pytest-doctestplus python39Packages.pytest-filter-subpackage python39Packages.pytest-httpbin python39Packages.pytest-mpl python39Packages.pytest-randomly python39Packages.pytest-sanic python39Packages.pytest-vcr python39Packages.python-engineio python39Packages.python-miio python39Packages.python-mystrom python39Packages.python-opendata-transport python39Packages.python-socketio python39Packages.pytools python39Packages.pytorch python39Packages.pytorch-lightning python39Packages.pytorch-metric-learning python39Packages.pyuavcan python39Packages.pywbem python39Packages.pyworld python39Packages.pyxeoma python39Packages.py_stringmatching python39Packages.qdldl python39Packages.qimage2ndarray python39Packages.qrcode python39Packages.quantities python39Packages.rainbowstream python39Packages.rasterio python39Packages.regenmaschine python39Packages.regional python39Packages.reikna python39Packages.reportlab python39Packages.resampy python39Packages.ripser python39Packages.rising python39Packages.roboschool python39Packages.rtmixer python39Packages.s3fs python39Packages.sasmodels python39Packages.scapy python39Packages.scikit-fmm python39Packages.scikit-optimize python39Packages.scikit-tda python39Packages.scipy python39Packages.scrapy-deltafetch python39Packages.scrapy-fake-useragent python39Packages.scrapy-splash python39Packages.scs python39Packages.seabreeze python39Packages.seekpath python39Packages.seqdiag python39Packages.shapely python39Packages.sharedmem --keep-going
+```
+The failures are:
+ - python39Packages.rainbowstream: Also broken currently on hydra staging.
+ - python39Packages.fixtures. Also broken on currently on hydra staging.
+ - python39Packages.sasmodels: Also broken currently on hydra staging.
+ - python39Packages.scikitlearn: Not sure why. I think these are new failures not on staging though.
+
+ This is the scikit-learn failure: https://gist.github.com/rmcgibbo/21392d1c75d2c0809533bc3a97dce4ba
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111671
+base-commit: 13d21d9eb936315c98a690e958e7c22f7e036042
