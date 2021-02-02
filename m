@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Update Haskell package set to Stackage Nightly 2021-01-29 (plus other fixes)
-Date: Tue, 02 Feb 2021 20:11:33 +0000
-Message-ID: <111156.c771946133@nixpkgs.nixlore.dev>
-In-Reply-To: <111156@nixpkgs.nixlore.dev>
-References: <111156@nixpkgs.nixlore.dev>
+Subject: Re: Desktop menu entries are missing from many desktop applications
+Date: Tue, 02 Feb 2021 20:32:31 +0000
+Message-ID: <111467.c771962187@nixpkgs.nixlore.dev>
+In-Reply-To: <111467@nixpkgs.nixlore.dev>
+References: <111467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111156#issuecomment-771946133
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111467#issuecomment-771962187
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll merge https://github.com/NixOS/nixpkgs/pull/111678 next week.
+Ok, then it should be reasonably easy to fix this by yourself.
+Here is an example where the desktop file is provided by upstream but not installed: https://github.com/NixOS/nixpkgs/pull/100294
+Here is an example where the desktop file is created from scratch: https://github.com/NixOS/nixpkgs/pull/86913
