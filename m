@@ -1,15 +1,24 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20200821 -> 20210202
-Date: Tue, 02 Feb 2021 12:42:55 +0000
-Message-ID: <111645.c771608999@nixpkgs.nixlore.dev>
-In-Reply-To: <111645@nixpkgs.nixlore.dev>
-References: <111645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cmsis-svd: init at 0.4
+Date: Tue, 02 Feb 2021 12:44:06 +0000
+Message-ID: <111638.c771609632@nixpkgs.nixlore.dev>
+In-Reply-To: <111638@nixpkgs.nixlore.dev>
+References: <111638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111645#issuecomment-771608999
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111638#issuecomment-771609632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also tested building `pkgsCross.musl64.iputils` and `pkgsCross.aarch64-multiplatform.iputils`.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 111638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.cmsis-svd
+- python38Packages.cmsis-svd
+- python39Packages.cmsis-svd
