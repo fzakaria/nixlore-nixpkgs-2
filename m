@@ -1,32 +1,35 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] git-repo-update: Disable tests
-Date: Tue, 02 Feb 2021 12:36:59 +0000
-Message-ID: <111646.patch.1674178ca14d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] legit: Disable tests
+Date: Tue, 02 Feb 2021 12:37:00 +0000
+Message-ID: <111646.patch.e08919c89184@nixpkgs.nixlore.dev>
 In-Reply-To: <111646@nixpkgs.nixlore.dev>
 References: <111646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111646/commits/1674178ca14d8dfe4f95d1bd6c3401bb7207ba04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111646/commits/e08919c891846dc6c5492bdc57c3d1a8dff45afc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/git-repo-updater/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../version-management/git-and-tools/legit/default.nix      | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/git-repo-updater/default.nix b/pkgs/development/tools/git-repo-updater/default.nix
-index dbf83677999a..d78972aa07bd 100644
---- a/pkgs/development/tools/git-repo-updater/default.nix
-+++ b/pkgs/development/tools/git-repo-updater/default.nix
-@@ -12,6 +12,9 @@ buildPythonApplication rec {
+diff --git a/pkgs/applications/version-management/git-and-tools/legit/default.nix b/pkgs/applications/version-management/git-and-tools/legit/default.nix
+index 7dbdd6071a57..df2866527115 100644
+--- a/pkgs/applications/version-management/git-and-tools/legit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/legit/default.nix
+@@ -16,10 +16,8 @@ python3Packages.buildPythonApplication rec {
+     six
+   ];
  
-   propagatedBuildInputs = [ colorama GitPython ];
- 
+-  # Prevent tests from trying to create configuration in /homeless-shelter.
+-  preCheck = ''
+-    export HOME=$PWD/test-home
+-  '';
 +  # no tests
 +  doCheck = false;
-+
+ 
    meta = with lib; {
-     description = "Easily update multiple Git repositories at once";
-     homepage = "https://github.com/earwig/git-repo-updater";
+     homepage = "https://github.com/frostming/legit";
