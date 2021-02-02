@@ -1,51 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keystone-engine: init at 0.9.2
-Date: Tue, 02 Feb 2021 18:55:22 +0000
-Message-ID: <111160.c771889866@nixpkgs.nixlore.dev>
-In-Reply-To: <111160@nixpkgs.nixlore.dev>
-References: <111160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpich: 3.2.2 -> 3.4.1
+Date: Tue, 02 Feb 2021 19:04:52 +0000
+Message-ID: <111453.rc568857583@nixpkgs.nixlore.dev>
+In-Reply-To: <111453.rc567433651@nixpkgs.nixlore.dev>
+References: <111453@nixpkgs.nixlore.dev> <111453.rc567433651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111160#issuecomment-771889866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111453#discussion_r568857583
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+> @@ -1,24 +1,50 @@
+> [...]
+>      url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
+> -    sha256 = "1farz5zfx4cd0c3a0wb9pgfypzw0xxql1j1294z1sxslga1ziyjb";
+> +    sha256 = "09wpfw9lsrc84vcmfw94razd4xv4znx4mmg7rqmljvgg0jc96dl8";
+>    };
+>  
+> +  patches = [
+> +    # Reverts an upstream change that causes json-c test to fail
+> +    ./jsonc-test.patch
 
-Result of `nixpkgs-review pr 111160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.keystone-engine
-- python38Packages.keystone-engine
-- python39Packages.keystone-engine
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.keystone-engine:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
-
-python38Packages.keystone-engine:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
-
-python39Packages.keystone-engine:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+Yes, I tried, but the a/ and b/ from the github patch gets inserted in the middle producing a garbled path name (the `stripLen` parameter does not solve the issue).
