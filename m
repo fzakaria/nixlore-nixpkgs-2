@@ -1,15 +1,15 @@
-From: "equill" <equill@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfaults from applications using libsord on nixos-unstable starting at nixos-21.03pre261422.1a57d96edd1
-Date: Tue, 02 Feb 2021 06:56:33 +0000
-Message-ID: <109729.closed.1612248993@nixpkgs.nixlore.dev>
-In-Reply-To: <109729@nixpkgs.nixlore.dev>
-References: <109729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets.plugins.{alternative,copyartifacts}: fix evaluation
+Date: Tue, 02 Feb 2021 07:42:56 +0000
+Message-ID: <109679.c771436757@nixpkgs.nixlore.dev>
+In-Reply-To: <109679@nixpkgs.nixlore.dev>
+References: <109679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109729
-X-GitHub-Login: equill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109679#issuecomment-771436757
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@mdorman: Can you please rebase against master? This should also address the suggestions made by @SuperSandro2000.
