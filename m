@@ -1,36 +1,38 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccache: 4.1 -> 4.2
-Date: Tue, 02 Feb 2021 07:06:48 +0000
-Message-ID: <111628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccache: 4.1 -> 4.2
+Date: Tue, 02 Feb 2021 07:06:49 +0000
+Message-ID: <111628.patch.a3d19ca1c628@nixpkgs.nixlore.dev>
+In-Reply-To: <111628@nixpkgs.nixlore.dev>
+References: <111628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111628/commits/a3d19ca1c6285f93a1b4290a084e14b53e419e51
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-https://github.com/ccache/ccache/releases/tag/v4.2
-
-https://ccache.dev/releasenotes.html#_ccache_4_2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111628
-base-commit: a0dc0f6f2c965b5ef9de31ca56b1d7aec190841e
+ pkgs/development/tools/misc/ccache/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+index 655807d95069..0cf98d651c5b 100644
+--- a/pkgs/development/tools/misc/ccache/default.nix
++++ b/pkgs/development/tools/misc/ccache/default.nix
+@@ -13,13 +13,13 @@
+ 
+ let ccache = stdenv.mkDerivation rec {
+   pname = "ccache";
+-  version = "4.1";
++  version = "4.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1az11q3wmr8wc7alx9l70wq9am41cm0y17g5gsaqmahws3dxfi8m";
++    sha256 = "1lr9804xyzbs72f9jbbzy1fjqxwrwpb4rp431wqialvms4251d8f";
+   };
+ 
+   patches = lib.optional stdenv.isDarwin (substituteAll {
