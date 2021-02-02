@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] common-config: Enable RX 6000 Series AMDGPU
-Date: Tue, 02 Feb 2021 13:13:16 +0000
-Message-ID: <111177.c771625316@nixpkgs.nixlore.dev>
-In-Reply-To: <111177@nixpkgs.nixlore.dev>
-References: <111177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hadoop: add types
+Date: Tue, 02 Feb 2021 13:14:42 +0000
+Message-ID: <111153.merged.1612271682@nixpkgs.nixlore.dev>
+In-Reply-To: <111153@nixpkgs.nixlore.dev>
+References: <111153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177#issuecomment-771625316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111153
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This rebuilds a lot of kernels. Maybe it should go through staging?
-> 
-> Sure @SuperSandro2000! Do I target `staging` or `staging-next`?
-
-staging is correct here.
+Merged into master as 7c5064e14a6dc55ee17372efe7d57bef14f370d4.
