@@ -1,21 +1,69 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 SD card image broken on master
-Date: Tue, 02 Feb 2021 21:06:36 +0000
-Message-ID: <111683.c771986512@nixpkgs.nixlore.dev>
-In-Reply-To: <111683@nixpkgs.nixlore.dev>
-References: <111683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] home-assistant dependencies
+Date: Tue, 02 Feb 2021 21:09:43 +0000
+Message-ID: <111661.c771988854@nixpkgs.nixlore.dev>
+In-Reply-To: <111661@nixpkgs.nixlore.dev>
+References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111683#issuecomment-771986512
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661#issuecomment-771988854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the time being, there is no quick way to work around the issue. From the list of available modules, most are needed. We'd need to be able to filter out a module from the list, which AFAIK for lists is impossible with NixOS modules.
+Result of `nixpkgs-review pr 111661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-So uh... annoyingly it'll have to stay this way until some resolution of the overall issue :/...
+  51 packages built:
 
-An alternative, but quite intrusive, would be to split the aarch64 profile into an "aarch64 base profile", from which the normal aarch64 and the raspberry pi 4 profiles inherit. Though I don't really like the approach since the raspberry pi 4 profile is, overall, a temporary measure for a somewhat popular and hard-to-work-with platform.
-
-It might be more worthwhile , in the long run, to take a final look at 5.10/5.11 mainline and if it is enough to allow a user to bootstrap themselves finally.
+- beets
+- home-assistant
+- mpdris2
+- ntfy
+- octoprint
+- poezio (python38Packages.poezio)
+- python37Packages.bellows
+- python37Packages.emoji
+- python37Packages.influxdb-client
+- python37Packages.mpd2
+- python37Packages.poezio
+- python37Packages.pysonos
+- python37Packages.pywilight
+- python37Packages.xknx
+- python37Packages.zha-quirks
+- python37Packages.zigpy
+- python37Packages.zigpy-deconz
+- python37Packages.zigpy-znp
+- python38Packages.bellows
+- python38Packages.brother
+- python38Packages.emoji
+- python38Packages.influxdb-client
+- python38Packages.mpd2
+- python38Packages.pysonos
+- python38Packages.pywilight
+- python38Packages.xknx
+- python38Packages.zha-quirks
+- python38Packages.zigpy
+- python38Packages.zigpy-cc
+- python38Packages.zigpy-deconz
+- python38Packages.zigpy-xbee
+- python38Packages.zigpy-zigate
+- python38Packages.zigpy-znp
+- python39Packages.bellows
+- python39Packages.emoji
+- python39Packages.influxdb-client
+- python39Packages.mpd2
+- python39Packages.poezio
+- python39Packages.pywilight
+- python39Packages.xknx
+- python39Packages.zha-quirks
+- python39Packages.zigpy
+- python39Packages.zigpy-cc
+- python39Packages.zigpy-deconz
+- python39Packages.zigpy-xbee
+- python39Packages.zigpy-zigate
+- python39Packages.zigpy-znp
+- qtile
+- rofi-mpd
+- sonata
+- terraform-compliance
