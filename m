@@ -1,13 +1,13 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub2: fix grub-kbdcomp
-Date: Tue, 02 Feb 2021 17:30:25 +0000
-Message-ID: <100078.rc568793985@nixpkgs.nixlore.dev>
-In-Reply-To: <100078.rc568774812@nixpkgs.nixlore.dev>
-References: <100078@nixpkgs.nixlore.dev> <100078.rc568774812@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 17:35:32 +0000
+Message-ID: <100078.rc568797509@nixpkgs.nixlore.dev>
+In-Reply-To: <100078.patch.b3792f925a6d@nixpkgs.nixlore.dev>
+References: <100078@nixpkgs.nixlore.dev> <100078.patch.b3792f925a6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100078#discussion_r568793985
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100078#discussion_r568797509
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,6 +17,9 @@ Content-Transfer-Encoding: 8bit
 >      ./fix-bash-completion.patch
 >    ];
 >  
-> +  patchPhase = if kbdcompSupport then ''
+> +  postPatch = if kbdcompSupport then ''
+> +    sed -i util/grub-kbdcomp.in -e 's@\bckbcomp\b@${ckbcomp}/bin/ckbcomp@'
+> +  '' else ''
+> +    echo '#! ${stdenv.shell}' > util/grub-kbdcomp.in
 
-Updated to use `postPatch` and tested. Thanks for reviewing this :)
+Also you might need `runtimeShell` or something, to work properly with cross-compilation. cc @lopsided98
