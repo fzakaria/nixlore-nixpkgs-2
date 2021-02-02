@@ -1,35 +1,35 @@
-From: =?utf-8?b?TmV0aXggKEVzcGluZXQgRnJhbmPMp29pcyk=?= <dev.espinetfrancois@gmail.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/openvswitch: make ipsectools conditionnal
-Date: Tue, 02 Feb 2021 08:55:20 +0000
-Message-ID: <111636.patch.449dd4ef38b9@nixpkgs.nixlore.dev>
-In-Reply-To: <111636@nixpkgs.nixlore.dev>
-References: <111636@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rl-2105: document removal of the hidepid module
+Date: Tue, 02 Feb 2021 08:55:21 +0000
+Message-ID: <111635.patch.f7fce2c52fb4@nixpkgs.nixlore.dev>
+In-Reply-To: <111635@nixpkgs.nixlore.dev>
+References: <111635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111636/commits/449dd4ef38b9736ee849d1abcdad18bd87ed5f35
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111635/commits/f7fce2c52fb43511ebcd72d0ffb6b3c72c467654
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting from 20.09, the ipsectools package is no longer in cache.
-It is only required along openvswitch when the old version (which
-integrates with ipsec) is used. This pull ipsectools only if we are
-in this case.
 ---
- nixos/modules/virtualisation/openvswitch.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2105.xml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/openvswitch.nix b/nixos/modules/virtualisation/openvswitch.nix
-index c6a3ceddc3e0..12aecc7324b9 100644
---- a/nixos/modules/virtualisation/openvswitch.nix
-+++ b/nixos/modules/virtualisation/openvswitch.nix
-@@ -67,7 +67,7 @@ in {
- 
-   in (mkMerge [{
- 
--    environment.systemPackages = [ cfg.package pkgs.ipsecTools ];
-+    environment.systemPackages = [ cfg.package (mkIf (cfg.ipsec && (versionOlder cfg.package.version "2.6.0")) pkgs.ipsecTools) ];
- 
-     boot.kernelModules = [ "tun" "openvswitch" ];
- 
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 9894ab025000..2f6600b38914 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -100,6 +100,12 @@
+      <link linkend="sec-custom-ifnames">Assigning custom names</link> section
+      of the NixOS manual for an example using networkd links.
+     </para>
++   </listitem>
++   <listitem>
++    <para>
++     The <option>security.hideProcessInformation</option> module has been removed.
++     It was broken since the switch to cgroups-v2.
++    </para>
+    </listitem>
+     <listitem>
+       <para>
