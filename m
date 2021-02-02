@@ -1,31 +1,36 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity: 3.7.0 -> 3.7.1
-Date: Tue, 02 Feb 2021 03:08:17 +0000
-Message-ID: <111625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity: 3.7.0 -> 3.7.1
+Date: Tue, 02 Feb 2021 03:08:18 +0000
+Message-ID: <111625.patch.efd372d82cee@nixpkgs.nixlore.dev>
+In-Reply-To: <111625@nixpkgs.nixlore.dev>
+References: <111625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111625/commits/efd372d82ceebe894d34307a59a31ff4bf688e38
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111625
-base-commit: b67341749300331f587ef72f8aacb1dba4380ef6
+ pkgs/applications/virtualization/singularity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
+index 6961dcf7b893..cd059fd15c68 100644
+--- a/pkgs/applications/virtualization/singularity/default.nix
++++ b/pkgs/applications/virtualization/singularity/default.nix
+@@ -17,11 +17,11 @@ with lib;
+ 
+ buildGoPackage rec {
+   pname = "singularity";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/hpcng/singularity/releases/download/v${version}/singularity-${version}.tar.gz";
+-    sha256 = "0y6lm23g6a2ljm78w8iyak7yivxvpj3i55fjbd56m9b2ykssm5pv";
++    sha256 = "sha256-gtLGUGNWAZXsNFUZMb48MluV6OIAnpJ1X9farTRuCDw=";
+   };
+ 
+   goPackagePath = "github.com/sylabs/singularity";
