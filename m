@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer: Increase memory allocated to the VM
-Date: Tue, 02 Feb 2021 13:03:24 +0000
-Message-ID: <111495.merged.1612271004@nixpkgs.nixlore.dev>
-In-Reply-To: <111495@nixpkgs.nixlore.dev>
-References: <111495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herbstluftwm: Add option to specify package
+Date: Tue, 02 Feb 2021 13:07:54 +0000
+Message-ID: <111312.rc568586969@nixpkgs.nixlore.dev>
+In-Reply-To: <111312.rc567353133@nixpkgs.nixlore.dev>
+References: <111312@nixpkgs.nixlore.dev> <111312.rc567353133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111495
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111312#discussion_r568586969
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ca350660d9da49f7c16c44759ce303c215f6b76.
+> diff --git a/nixos/modules/services/x11/window-managers/herbstluftwm.nix b/nixos/modules/services/x11/window-managers/herbstluftwm.nix
+> @@ -11,6 +11,16 @@ in
+>      services.xserver.windowManager.herbstluftwm = {
+>        enable = mkEnableOption "herbstluftwm";
+>  
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.herbstluftwm;
+> +        defaultText = "pkgs.herbstluftwm";
+> +        example = literalExample "pkgs.herbstluftwm";
+
+In my opinion you should omit the `example` here. `syncthing` also should...
