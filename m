@@ -1,17 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] pythonPackages.pillow: add patches for CVE-2020-35653, CVE-2020-35654, CVE-2020-35655
-Date: Tue, 02 Feb 2021 19:46:16 +0000
-Message-ID: <111673.c771927809@nixpkgs.nixlore.dev>
-In-Reply-To: <111673@nixpkgs.nixlore.dev>
-References: <111673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciidoc: set revdate
+Date: Tue, 02 Feb 2021 19:50:12 +0000
+Message-ID: <111572.c771930466@nixpkgs.nixlore.dev>
+In-Reply-To: <111572@nixpkgs.nixlore.dev>
+References: <111572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111673#issuecomment-771927809
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111572#issuecomment-771930466
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't this target `staging-20.09`?
+Result of `nixpkgs-review pr 111572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Absolutely
+  7 packages built:
+
+- asciidoc
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoctor
+- asciidoctorj
+- asciigraph
+- asciinema-scenario
