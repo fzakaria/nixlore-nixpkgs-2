@@ -1,19 +1,294 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bazel: 3.3.1 -> 3.7.2
-Date: Tue, 02 Feb 2021 20:38:55 +0000
-Message-ID: <105439.r581752606@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 21:46:37 +0000
+Message-ID: <105439.c772016025@nixpkgs.nixlore.dev>
 In-Reply-To: <105439@nixpkgs.nixlore.dev>
 References: <105439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#pullrequestreview-581752606
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105439#issuecomment-772016025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Envoy fix LGTM, thanks!
+Result of `nixpkgs-review pr 105439` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+12 packages marked as broken and skipped:
+
+- bazel-watcher
+- python37Packages.arviz
+- python37Packages.graph_nets
+- python37Packages.optuna
+- python37Packages.pymc3
+- python37Packages.rl-coach
+- python38Packages.arviz
+- python38Packages.graph_nets
+- python38Packages.optuna
+- python38Packages.pymc3
+- python38Packages.rl-coach
+- python39Packages.graph_nets
+
+  1 package failed to build and are new build failure:
+
+- bazel-remote: log https://termbin.com/8et5 <https://termbin.com/8et5>
+
+1 package built:
+
+- bazel (bazel_3)
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+bazel:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/test/InstrumentedFilesInfo.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/test/InstrumentedFilesInfo.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/test/InstrumentedFilesInfo.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/test/InstrumentedFilesInfo.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/test/InstrumentedFilesInfo.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandHelper.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandHelper.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandHelper.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandHelper.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/OutputDirectories.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/OutputDirectories.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/OutputDirectories.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/OutputDirectories.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/OutputDirectories.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/BuildConfiguration.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/BuildConfiguration.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/BuildConfiguration.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/BuildConfiguration.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/config/BuildConfiguration.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandConstructor.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandConstructor.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandConstructor.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/CommandConstructor.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShellConfiguration.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShellConfiguration.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShellConfiguration.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShellConfiguration.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/actions/LauncherFileWriteAction.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/actions/LauncherFileWriteAction.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/actions/LauncherFileWriteAction.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/actions/LauncherFileWriteAction.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/actions/LauncherFileWriteAction.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShToolchain.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShToolchain.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShToolchain.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/ShToolchain.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BUILD'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/analysis/BUILD'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandFailureUtils.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandFailureUtils.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandFailureUtils.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandFailureUtils.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandBuilder.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandBuilder.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandBuilder.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/util/CommandBuilder.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/shell/Command.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/shell/Command.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/shell/Command.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/shell/Command.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/shell/Command.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/CleanCommand.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/CleanCommand.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/CleanCommand.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/CleanCommand.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/CleanCommand.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/RunCommand.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/RunCommand.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/RunCommand.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/runtime/commands/RunCommand.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/buildtool/BuildRequestOptions.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/buildtool/BuildRequestOptions.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/buildtool/BuildRequestOptions.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/buildtool/BuildRequestOptions.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/buildtool/BuildRequestOptions.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/LinuxSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/LinuxSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/LinuxSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/LinuxSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/repository/StripPrefixedPath.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/repository/StripPrefixedPath.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/repository/StripPrefixedPath.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/repository/StripPrefixedPath.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java.orig'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java.orig'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java.orig'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java.orig'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/python/python_stub_template.txt'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/jdk.WORKSPACE'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/jdk.WORKSPACE'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/jdk.WORKSPACE'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/jdk.WORKSPACE'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/jdk.WORKSPACE'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/java_stub_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/java_stub_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/java_stub_template.txt'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/java/java_stub_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/sh/BazelShRuleClasses.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/sh/BazelShRuleClasses.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/sh/BazelShRuleClasses.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/sh/BazelShRuleClasses.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r12/AndroidNdkCrosstoolsR12.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r12/AndroidNdkCrosstoolsR12.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r12/AndroidNdkCrosstoolsR12.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r12/AndroidNdkCrosstoolsR12.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r12/AndroidNdkCrosstoolsR12.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/NdkPaths.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/NdkPaths.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/NdkPaths.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/NdkPaths.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/NdkPaths.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r11/AndroidNdkCrosstoolsR11.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r11/AndroidNdkCrosstoolsR11.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r11/AndroidNdkCrosstoolsR11.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r11/AndroidNdkCrosstoolsR11.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/bazel/rules/android/ndkcrosstools/r11/AndroidNdkCrosstoolsR11.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/Artifact.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/Artifact.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/Artifact.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/Artifact.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/Artifact.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ActionExecutionMetadata.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ActionExecutionMetadata.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ActionExecutionMetadata.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ActionExecutionMetadata.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ActionExecutionMetadata.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ArtifactRoot.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ArtifactRoot.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ArtifactRoot.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ArtifactRoot.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/actions/ArtifactRoot.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/StandaloneTestStrategy.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/StandaloneTestStrategy.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/StandaloneTestStrategy.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/StandaloneTestStrategy.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/StandaloneTestStrategy.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/local/XcodeLocalEnvProvider.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/local/XcodeLocalEnvProvider.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/local/XcodeLocalEnvProvider.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/local/XcodeLocalEnvProvider.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/exec/local/XcodeLocalEnvProvider.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/genrule/GenRuleBaseRule.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/genrule/GenRuleBaseRule.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/genrule/GenRuleBaseRule.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/genrule/GenRuleBaseRule.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/genrule/GenRuleBaseRule.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/python/PyRuntimeRule.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/python/PyRuntimeRule.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/python/PyRuntimeRule.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/python/PyRuntimeRule.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/python/PyRuntimeRule.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/CcCompilationContext.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/CcCompilationContext.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/CcCompilationContext.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/CcCompilationContext.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/CcCompilationContext.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/LibrariesToLinkCollector.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/LibrariesToLinkCollector.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/LibrariesToLinkCollector.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/LibrariesToLinkCollector.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/cpp/LibrariesToLinkCollector.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_instrumentation_test_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_instrumentation_test_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_instrumentation_test_template.txt'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_instrumentation_test_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_device_stub_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_device_stub_template.txt'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_device_stub_template.txt'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/android/android_device_stub_template.txt'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/BUILD'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/BUILD'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/objc/CompilationSupport.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/objc/CompilationSupport.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/objc/CompilationSupport.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/objc/CompilationSupport.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/rules/objc/CompilationSupport.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/BUILD'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/BUILD'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/lib/BUILD'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/PredefinedAttributes.java'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/PredefinedAttributes.java'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/PredefinedAttributes.java'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/PredefinedAttributes.java'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/PredefinedAttributes.java'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/templates/be/make-variables.vm'
+substituteStream(): WARNING: pattern '/usr/bin/env bash' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/templates/be/make-variables.vm'
+substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/templates/be/make-variables.vm'
+substituteStream(): WARNING: pattern '/usr/bin/env' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/templates/be/make-variables.vm'
+substituteStream(): WARNING: pattern '/bin/true' doesn't match anything in file 'src/main/java/com/google/devtools/build/docgen/templates/be/make-variables.vm'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/BUILD.tools'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/msys_gcc_installation_error.bat'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/BUILD.tpl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/generate_system_module_map.sh'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/BUILD.empty'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/unix_cc_toolchain_config.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/cc_flags_supplier.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/cc_configure.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/toolchain_utils.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/windows_cc_toolchain_config.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/vc_installation_error.bat.tpl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/armeabi_cc_toolchain_config.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/compiler_flag.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/empty.cc'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/BUILD.static.bsd'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/runfiles/BUILD.tools'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/runfiles/runfiles_test.cc'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/runfiles/runfiles_src.h'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/runfiles/BUILD'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/runfiles/runfiles_src.cc'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/bsd_cc_toolchain_config.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/empty_cc_toolchain_config.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/lib_cc_configure.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/cc_toolchain_config_lib.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/cc_flags_supplier_lib.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/BUILD.toolchains.tpl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/windows_cc_configure.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/BUILD'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/clang_installation_error.bat.tpl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/unix_cc_configure.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/cc_toolchain_config.bzl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/BUILD.windows.tpl'
+substituteStream(): WARNING: pattern '/bin/bash' doesn't match anything in file 'tools/cpp/osx_cc_configure.bzl'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+
+Do you have an idea about bazel_remote? If not we could mark it broken on darwin.
