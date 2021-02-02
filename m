@@ -1,15 +1,55 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] home-assistant dependencies
-Date: Tue, 02 Feb 2021 15:46:25 +0000
-Message-ID: <111661.c771728968@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 15:48:51 +0000
+Message-ID: <111661.c771731114@nixpkgs.nixlore.dev>
 In-Reply-To: <111661@nixpkgs.nixlore.dev>
 References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661#issuecomment-771728968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661#issuecomment-771731114
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The octoprint build was broken on master, due to a version constraint for `watchdog==0.10.4`, and additionally on this branch due to `emoji==0.6.0`. Awesome version constraints ignore infrastructure. Kudos to the octoprint maintainers!
+Result of `nixpkgs-review pr 111661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  37 packages built:
+
+- home-assistant
+- ntfy
+- octoprint
+- python37Packages.bellows
+- python37Packages.emoji
+- python37Packages.pysonos
+- python37Packages.pywilight
+- python37Packages.xknx
+- python37Packages.zha-quirks
+- python37Packages.zigpy
+- python37Packages.zigpy-deconz
+- python37Packages.zigpy-znp
+- python38Packages.bellows
+- python38Packages.brother
+- python38Packages.emoji
+- python38Packages.pysonos
+- python38Packages.pywilight
+- python38Packages.xknx
+- python38Packages.zha-quirks
+- python38Packages.zigpy
+- python38Packages.zigpy-cc
+- python38Packages.zigpy-deconz
+- python38Packages.zigpy-xbee
+- python38Packages.zigpy-zigate
+- python38Packages.zigpy-znp
+- python39Packages.bellows
+- python39Packages.emoji
+- python39Packages.pywilight
+- python39Packages.xknx
+- python39Packages.zha-quirks
+- python39Packages.zigpy
+- python39Packages.zigpy-cc
+- python39Packages.zigpy-deconz
+- python39Packages.zigpy-xbee
+- python39Packages.zigpy-zigate
+- python39Packages.zigpy-znp
+- terraform-compliance
