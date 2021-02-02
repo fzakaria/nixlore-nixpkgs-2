@@ -1,61 +1,42 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hideProcessInformation breaks gdm on Wayland
-Date: Tue, 02 Feb 2021 07:31:11 +0000
-Message-ID: <111629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-settings: fix parallel build race condition
+Date: Tue, 02 Feb 2021 07:36:30 +0000
+Message-ID: <111630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111629
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111630
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-enabling `security.hideProcessInformation = true;` and gdm at the same time leads to 
-`org.gnome.Shell@wayland.service: Skipped due to 'exec-condition'.`
-resulting in gdm falling back to xorg.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `enable security.hideProcessInformation = true;` and `services.xserver.displayManager.gdm.enable = true;`
-2. enable some wayland DE or WM like `services.xserver.desktopManager.gnome3.enable = true;`
-3. reboot
-4. Only X11 WM/DMs are available
-
-**Expected behavior**
-GDM should be setup according to the security setup or it should be documented that these two settings are incompatible.
-
-
-**Additional context**
-I tried to fix it by adding gdm to the proc group
-`users.users.gdm.extraGroups = [ "proc" ];`
-which worked half way.
-Then gdm starts the wayland session, but I am not able to login.
-For now I have disabled the `hideProcessInformation` and wayland works as expected.
-
-Lastly I first thought my problem was related to https://github.com/NixOS/nixpkgs/issues/108672 but this was probably wrong.
-
-**Notify maintainers**
-@hedning
-@jtojnar
-@worldofpeace
-@dasj19
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.7, NixOS, 21.03.20210117.68398d2 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - nixpkgs: `/nix/store/qh1497vqx38yl6qcpdgf83jd45i96ahi-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: security.hideProcessInformation
-# a list of nixos modules affected by the problem
-module: services.xserver.displayManager.gdm
+Fix a race condition that occurs in parallel builds of
+`nvidia-settings`, frequently ending in the following error:
 ```
+/bin/bash: _out/Linux_x86_64/antialias.png.h: No such file or directory
+make[1]: *** [Makefile:320: _out/Linux_x86_64/antialias.png.h] Error 1
+```
+Upstream issue and fix from:
+https://github.com/NVIDIA/nvidia-settings/issues/59
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc: @fabianhjr @manveru
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/111629
+GitHub: https://github.com/NixOS/nixpkgs/pull/111630
+base-commit: f31d62b49e13d4d43ae9d5370fc923d7a5efc30b
