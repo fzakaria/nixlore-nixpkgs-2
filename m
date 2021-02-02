@@ -1,34 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: pre-release dependency update
-Date: Mon, 01 Feb 2021 23:56:17 +0000
-Message-ID: <111618.r580872827@nixpkgs.nixlore.dev>
-In-Reply-To: <111618@nixpkgs.nixlore.dev>
-References: <111618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
+Date: Tue, 02 Feb 2021 00:02:24 +0000
+Message-ID: <111616.c771245910@nixpkgs.nixlore.dev>
+In-Reply-To: <111616@nixpkgs.nixlore.dev>
+References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111618#pullrequestreview-580872827
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-771245910
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 111618 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
-
-- gnomecast
-- mkchromecast
-- python37Packages.PyChromecast
-- python37Packages.pyatv
-- python38Packages.PyChromecast
-- python38Packages.awesomeversion
-- python38Packages.pyatv
-- python38Packages.pyhaversion
-- python39Packages.PyChromecast
-- python39Packages.awesomeversion
-- python39Packages.pyatv
-- python39Packages.pyhaversion
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+We'll probably need a staging jobset for this: the last glibc bumps (#95089, #79391, #66528) had a noticeable fallout.
