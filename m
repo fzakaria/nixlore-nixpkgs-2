@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pillow: 8.0.1 -> 8.1.0
-Date: Tue, 02 Feb 2021 15:37:25 +0000
-Message-ID: <111655.c771722416@nixpkgs.nixlore.dev>
-In-Reply-To: <111655@nixpkgs.nixlore.dev>
-References: <111655@nixpkgs.nixlore.dev>
+Subject: Re: Launching either Brave, Chromium, or Kitty freezes the system with loud CPU fan on latest unstable
+Date: Tue, 02 Feb 2021 15:40:30 +0000
+Message-ID: <111657.c771724714@nixpkgs.nixlore.dev>
+In-Reply-To: <111657@nixpkgs.nixlore.dev>
+References: <111657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111655#issuecomment-771722416
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111657#issuecomment-771724714
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hah, funny. I checked the last pillow update that was pullrequested and that was in the 100-500 region. That was only a year ago.
+I managed to recover my passwords. All I did was to delete the `Login Data` file from `~/.config/BraveSoftware/Default` and then launched Brave. 
 
-https://github.com/NixOS/nixpkgs/pull/77714
+> When I did a rollback to the version before upgrade, the problem persist.
+
+This is no longer true. The problem has gone when I did the rollback. I have tried doing an upgrade again though, with the same freezes problem.
