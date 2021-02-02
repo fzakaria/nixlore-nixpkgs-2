@@ -1,16 +1,20 @@
-From: "berryoda" <berryoda@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Qt 6
-Date: Tue, 02 Feb 2021 09:06:50 +0000
-Message-ID: <108008.c771483423@nixpkgs.nixlore.dev>
-In-Reply-To: <108008@nixpkgs.nixlore.dev>
-References: <108008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby_3_0: init 3.0.0
+Date: Tue, 02 Feb 2021 15:59:43 +0000
+Message-ID: <107933.rc568719805@nixpkgs.nixlore.dev>
+In-Reply-To: <107933.rc549932685@nixpkgs.nixlore.dev>
+References: <107933@nixpkgs.nixlore.dev> <107933.rc549932685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108008#issuecomment-771483423
-X-GitHub-Login: berryoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107933#discussion_r568719805
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm raising the `Qt 6` packaging reward to 450 USD, paid in advance.
-cc @ttuegel @qknight @periklis @bkchr @nyanloutre @seqizz
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10836,7 +10836,8 @@ in
+>    })
+>      ruby_2_5
+
+I didn't see that anyone else had done it, so: #111662.
