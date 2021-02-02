@@ -1,36 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/9]_python37Packages.google-cloud-storage:_1.35.0_?= =?utf-8?q?=E2=86=92_1.35.1?=
-Date: Tue, 02 Feb 2021 22:48:52 +0000
-Message-ID: <111686.patch.6304943d3588@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/9]_python37Packages.pytest-snapshot:_0.4.2_=E2=86=92_0?= =?utf-8?q?.5.0?=
+Date: Tue, 02 Feb 2021 22:48:53 +0000
+Message-ID: <111686.patch.2dc1a2adef66@nixpkgs.nixlore.dev>
 In-Reply-To: <111686@nixpkgs.nixlore.dev>
 References: <111686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111686/commits/6304943d3588568aec6a73403af4903e0d115c68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111686/commits/2dc1a2adef66b93df83da6a13f25d19b5d19294f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-storage/default.nix           | 4 ++--
+ pkgs/development/python-modules/pytest-snapshot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index cf869d5c8eff..84706a8b5a91 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/pytest-snapshot/default.nix b/pkgs/development/python-modules/pytest-snapshot/default.nix
+index 42f399bb67f9..d57c7f66c244 100644
+--- a/pkgs/development/python-modules/pytest-snapshot/default.nix
++++ b/pkgs/development/python-modules/pytest-snapshot/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-storage";
--  version = "1.35.0";
-+  version = "1.35.1";
+   pname = "pytest-snapshot";
+-  version = "0.4.2";
++  version = "0.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "17kal75wmyjpva7g04cb9yg7qbyrgwfn575z4gqijd4gz2r0sp2m";
-+    sha256 = "dc076b6af6da991252416639cb93831f8e50c8328d5ac3fb8e03e40cd8de2290";
+-    sha256 = "1p33fcplfykwf5mdwg25n8hjgzxpx8w1iprjnfzibpxclfrxmy5i";
++    sha256 = "77d736073598a6224825eef8b8e0c760812a61410af2180cb070b27eb79f257d";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ setuptools-scm ];
