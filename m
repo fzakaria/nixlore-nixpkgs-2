@@ -1,33 +1,29 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pulumi AWS plugin out of date
-Date: Tue, 02 Feb 2021 20:10:32 +0000
-Message-ID: <111679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Update Haskell package set to Stackage Nightly 2021-02-02 (plus other fixes)
+Date: Tue, 02 Feb 2021 20:11:09 +0000
+Message-ID: <111678.rc568897697@nixpkgs.nixlore.dev>
+In-Reply-To: <111678.patch.b1d2e3b10ff5@nixpkgs.nixlore.dev>
+References: <111678@nixpkgs.nixlore.dev> <111678.patch.b1d2e3b10ff5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111679
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111678#discussion_r568897697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/pkgs/development/compilers/ghc/8.10.3.nix b/pkgs/development/compilers/ghc/8.10.3.nix
+> @@ -107,7 +107,15 @@ stdenv.mkDerivation (rec {
+> [...]
+> +    # See upstream patch at
+> +    # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/4885. Since we build
+> +    # from source distributions, the auto-generated configure script needs to be
+> +    # patched as well, therefore we use an in-tree patch instead of pulling the
+> +    # upstream patch. Don't forget to check backport status of the upstream patch
+> +    # when adding new GHC releases in nixpkgs.
+> +    ./respect-ar-path.patch
+> +  ] ++ stdenv.lib.optionals stdenv.isDarwin [
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: pulumi-bin
-
-current version: 2.19.0 (aws plugin 3.25.1)
-desired version: 2.19.0 (aws plugin 3.26.1)
-
-###### Notify maintainers
-
-maintainers: @cpcloud @ghuntley @peterromfeldhk @jlesquembre
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/111679
+```suggestion
+  ] ++ lib.optionals stdenv.isDarwin [
+```
