@@ -1,32 +1,36 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iotools: Init at 1.6
-Date: Tue, 02 Feb 2021 08:41:55 +0000
-Message-ID: <111632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add Felix Singer
+Date: Tue, 02 Feb 2021 08:41:56 +0000
+Message-ID: <111632.patch.a29eeb386efa@nixpkgs.nixlore.dev>
+In-Reply-To: <111632@nixpkgs.nixlore.dev>
+References: <111632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111632/commits/a29eeb386efa82e51bf7af37ac4446932fc68083
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Provides a set of simple command line tools which allow access to hardware device registers. Supported register interfaces include PCI, IO, memory mapped IO, SMBus, CPUID, and MSR. Also included are some utilities which allow for simple arithmetic, logical, and other operations.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111632
-base-commit: bac13d73570cf7a3f7eaddd8f83364763e14b950
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a6c6c547aedc..a400c87073b6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3043,6 +3043,12 @@
+     githubId = 9959940;
+     name = "Andreas Fehn";
+   };
++  felixsinger = {
++    email = "felixsinger@posteo.net";
++    github = "felixsinger";
++    githubId = 628359;
++    name = "Felix Singer";
++  };
+   felschr = {
+     email = "dev@felschr.com";
+     github = "felschr";
