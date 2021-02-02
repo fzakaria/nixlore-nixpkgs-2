@@ -1,46 +1,33 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: add nvim-lightbulb
-Date: Tue, 02 Feb 2021 10:38:50 +0000
-Message-ID: <111639.c771542001@nixpkgs.nixlore.dev>
-In-Reply-To: <111639@nixpkgs.nixlore.dev>
-References: <111639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cmsis-svd: init at 0.4
+Date: Tue, 02 Feb 2021 10:43:16 +0000
+Message-ID: <111638.rc568500404@nixpkgs.nixlore.dev>
+In-Reply-To: <111638.patch.ab2f1e78cd7a@nixpkgs.nixlore.dev>
+References: <111638@nixpkgs.nixlore.dev> <111638.patch.ab2f1e78cd7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111639#issuecomment-771542001
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111638#discussion_r568500404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111639` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/cmsis-svd/default.nix b/pkgs/development/python-modules/cmsis-svd/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "posborne";
+> +    repo = "${pname}";
+> +    rev = "python-${version}";
+> +    sha256 = "01f2z01gqgx0risqnbrlaqj49fmly30zbwsf7rr465ggnl2c04r0";
+> +  };
+> +
+> +  preConfigure = "cd python";
 
-  28 packages built:
+```suggestion
+  preConfigure = ''
+    cd python
+  '';
+```
 
-- spacevim
-- vimPlugins.nerdcommenter (vimPlugins.The_NERD_Commenter)
-- vimPlugins.UltiSnips (vimPlugins.ultisnips)
-- vimPlugins.airline (vimPlugins.vim-airline)
-- vimPlugins.ale
-- vimPlugins.chadtree
-- vimPlugins.coc-explorer
-- vimPlugins.vim-css-color (vimPlugins.css_color_5056)
-- vimPlugins.defx-nvim
-- vimPlugins.denite (vimPlugins.denite-nvim)
-- vimPlugins.falcon
-- vimPlugins.fzf-vim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.ncm2-ultisnips
-- vimPlugins.neogit
-- vimPlugins.nvim-compe
-- vimPlugins.nvim-lightbulb
-- vimPlugins.nvim-treesitter
-- vimPlugins.packer-nvim
-- vimPlugins.sql-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.vim-clap
-- vimPlugins.vim-devicons
-- vimPlugins.vim-lsp
-- vimPlugins.vim-qf
-- vimPlugins.vimtex
-- vimPlugins.vista-vim
+just best practice
