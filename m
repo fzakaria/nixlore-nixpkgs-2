@@ -1,87 +1,31 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.0.1 -> 2.0.2
-Date: Tue, 02 Feb 2021 13:06:08 +0000
-Message-ID: <111648.c771621288@nixpkgs.nixlore.dev>
-In-Reply-To: <111648@nixpkgs.nixlore.dev>
-References: <111648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poetry2nix: 1.14.0 -> 1.15.2
+Date: Tue, 02 Feb 2021 13:13:28 +0000
+Message-ID: <111649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111648#issuecomment-771621288
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111649
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111648` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- bareos
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages failed to build:
-
-- libvmi
-- linuxPackages-libre.zfs (linuxPackages-libre.zfsUnstable)
-- samba4Full
-
-  59 packages built:
-
-- ceph
-- ceph-client
-- collectd
-- collectd-data
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap
-- gnome3.gnome-boxes
-- libceph
-- libguestfs
-- libguestfs-with-appliance
-- libvirt
-- libvirt-glib
-- libvirt_5_9_0
-- linuxPackages.zfs (linuxPackages.zfsUnstable)
-- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsUnstable)
-- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsUnstable)
-- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsUnstable)
-- linuxPackages_4_9.zfs (linuxPackages_4_9.zfsUnstable)
-- linuxPackages_5_10.zfs (linuxPackages_5_10.zfsUnstable)
-- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsUnstable)
-- linuxPackages_latest-libre.zfs (linuxPackages_latest-libre.zfsUnstable)
-- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsUnstable)
-- linuxPackages_latest_xen_dom0.zfs (linuxPackages_latest_xen_dom0.zfsUnstable)
-- linuxPackages_latest_xen_dom0_hardened.zfs (linuxPackages_latest_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsUnstable)
-- linuxPackages_testing_bcachefs.zfs (linuxPackages_testing_bcachefs.zfsUnstable)
-- linuxPackages_xen_dom0.zfs (linuxPackages_xen_dom0.zfsUnstable)
-- linuxPackages_xen_dom0_hardened.zfs (linuxPackages_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_zen.zfs (linuxPackages_zen.zfsUnstable)
-- minikube
-- minishift
-- nixops
-- nixopsUnstable
-- nixops_1_6_1
-- ocamlPackages.ocaml_libvirt
-- perl530Packages.SysVirt
-- perl532Packages.SysVirt
-- python37Packages.guestfs
-- python37Packages.libvirt
-- python38Packages.guestfs
-- python38Packages.libvirt
-- python39Packages.guestfs
-- python39Packages.libvirt
-- qemu_full
-- rubyPackages.ruby-libvirt
-- rubyPackages_2_5.ruby-libvirt
-- rubyPackages_2_7.ruby-libvirt
-- sanoid
-- terraform-full
-- terraform-provider-libvirt (terraform-providers.libvirt)
-- vagrant
-- virtmanager (virt-manager)
-- virtmanager-qt (virt-manager-qt)
-- virt-top
-- virtviewer (virt-viewer)
-- virtlyst
-- zfs (zfsUnstable)
-- zfstools
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111649
+base-commit: add90df40fcc53a334e6b858c2263b6b5434043f
