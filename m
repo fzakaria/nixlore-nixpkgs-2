@@ -1,78 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.coconut: switch to pytestCheckHook
-Date: Tue, 02 Feb 2021 00:08:45 +0000
-Message-ID: <111619.patch.9c06d17d95d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.coconut: add patch to fix build issue
+Date: Tue, 02 Feb 2021 00:08:46 +0000
+Message-ID: <111619.patch.c0638b8591d1@nixpkgs.nixlore.dev>
 In-Reply-To: <111619@nixpkgs.nixlore.dev>
 References: <111619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111619/commits/9c06d17d95d928baac02d4bf862e7404d369660d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111619/commits/c0638b8591d1ef8360d45eea0159740156a8ceb8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coconut/default.nix        | 44 ++++++++++---------
- 1 file changed, 24 insertions(+), 20 deletions(-)
+ pkgs/development/python-modules/coconut/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
-index b75a82b6c2b2..966546a77758 100644
+index 966546a77758..55eadddaa1d6 100644
 --- a/pkgs/development/python-modules/coconut/default.nix
 +++ b/pkgs/development/python-modules/coconut/default.nix
-@@ -1,17 +1,15 @@
--{
--  lib,
--  buildPythonApplication,
--  fetchFromGitHub,
--  fetchpatch,
--
--  cpyparsing,
--  ipykernel,
--  mypy,
--  pygments,
--  pytest,
--  prompt_toolkit,
--  tkinter,
--  watchdog
-+{ lib
-+, buildPythonApplication
-+, fetchFromGitHub
-+, fetchpatch
-+, cpyparsing
-+, ipykernel
-+, mypy
-+, pygments
-+, pytestCheckHook
-+, prompt_toolkit
-+, tkinter
-+, watchdog
- }:
- 
- buildPythonApplication rec {
-@@ -35,13 +33,19 @@ buildPythonApplication rec {
+@@ -31,6 +31,11 @@ buildPythonApplication rec {
+       url = "https://github.com/LibreCybernetics/coconut/commit/2916a087da1e063cc4438b68d4077347fd1ea4a2.patch";
+       sha256 = "136jbd2rvnifw30y73vv667002nf7sbkm5qyihshj4db7ngysr6q";
      })
++    (fetchpatch {
++      name = "support-python-3.9.patch";
++      url = "https://github.com/evhub/coconut/commit/5c724b4dd92fb62c614d8192e3cac3dd1d475790.patch";
++      sha256 = "04xmzyfmyv6gr2l2z6pdxlllwzcmwxvahxzqyxglr36hfl33ad71";
++    })
    ];
  
--  checkInputs = [ pytest tkinter ];
-+  checkInputs = [
-+    pytestCheckHook
-+    tkinter
-+  ];
-+
-   # Currently most tests do not work on Hydra due to external fetches.
--  checkPhase = ''
--    pytest tests/constants_test.py
--    pytest tests/main_test.py::TestShell::test_compile_to_file
--    pytest tests/main_test.py::TestShell::test_convenience
--  '';
-+  pytestFlagsArray = [
-+    "tests/constants_test.py"
-+    "tests/main_test.py::TestShell::test_compile_to_file"
-+    "tests/main_test.py::TestShell::test_convenience"
-+  ];
-+
-+  pythonImportsCheck = [ "coconut" ];
- 
-   meta = with lib; {
-     homepage = "http://coconut-lang.org/";
+   checkInputs = [
