@@ -1,34 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.5.3_=E2=86=92_1.5.5?=
-Date: Tue, 02 Feb 2021 09:51:23 +0000
-Message-ID: <111607.c771512215@nixpkgs.nixlore.dev>
-In-Reply-To: <111607@nixpkgs.nixlore.dev>
-References: <111607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libkeyfinder: 2.1 -> 2.2.4
+Date: Tue, 02 Feb 2021 09:51:30 +0000
+Message-ID: <111633.c771512283@nixpkgs.nixlore.dev>
+In-Reply-To: <111633@nixpkgs.nixlore.dev>
+References: <111633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111607#issuecomment-771512215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111633#issuecomment-771512283
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> Can someone with knowledge of CMake explain why I see
+> 
+> ```
+> running tests
+> check flags: SHELL=/nix/store/cwnwyy82wrq53820z6yg7869z8dl5s7g-bash-4.4-p23/bin/bash VERBOSE=y test
+> Running tests...
+> /nix/store/mzbylj1zprn18m7h2nsf6vmfafkvz54r-cmake-3.19.3/bin/ctest --force-new-ctest-process
+> Test project /build/source/build
+> No tests were found!!!
+> ```
 
-Result of `nixpkgs-review pr 111607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+If you look at the lines before, you'll see the actual issue:
 
-2 packages marked as broken and skipped:
-
-- libsForQt512.discover
-- libsForQt514.discover
-
-1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-4 packages built:
-
-- fwupd
-- gnome-firmware-updater
-- gnome3.gnome-software
-- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
+```
+[100%] Linking CXX executable keyfinder-tests
+/build/source/build/tests/keyfinder-tests: error while loading shared libraries: libkeyfinder.so: cannot open shared object file: No such file or directory
+/build/source/build/tests/keyfinder-tests: error while loading shared libraries: libkeyfinder.so: cannot open shared object file: No such file or directory
+[100%] Built target keyfinder-tests
+```
