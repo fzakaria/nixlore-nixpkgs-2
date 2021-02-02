@@ -1,38 +1,34 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 0.9.10-5 -> 0.9.11-3
-Date: Tue, 02 Feb 2021 17:11:54 +0000
-Message-ID: <111666.patch.75978e83d8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <111666@nixpkgs.nixlore.dev>
-References: <111666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] rebar3: 3.12.0 -> 3.14.2
+Date: Tue, 02 Feb 2021 17:32:23 +0000
+Message-ID: <111667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111666/commits/75978e83d8c97426d140754168fb63486c32d8b1
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111667
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://1password.community/discussion/118649/1password-for-linux-beta-0-9-11
----
- pkgs/tools/security/1password-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/99844
 
-diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-index 8decd9781ac4..7c3495e608ee 100644
---- a/pkgs/tools/security/1password-gui/default.nix
-+++ b/pkgs/tools/security/1password-gui/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "0.9.10-5";
-+  version = "0.9.11-3";
- 
-   src = fetchurl {
-     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
--    hash = "sha256-eHQZjR3KUQ6SuacKwtV/5hAB0WxoJYulKU4LRn8hlmk=";
-+    hash = "sha256-vkW0LphgJsIVsdI7CjA2hOvxnjO77GA5eEKElIR4PkU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @cw789
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111667
+base-commit: 90cec09c3642b9be6699015a35e404ecb503aa0d
