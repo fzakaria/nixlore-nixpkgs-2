@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Tue, 02 Feb 2021 20:15:25 +0000
-Message-ID: <110615.c771948985@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
+Date: Tue, 02 Feb 2021 20:17:36 +0000
+Message-ID: <110813.c771950647@nixpkgs.nixlore.dev>
+In-Reply-To: <110813@nixpkgs.nixlore.dev>
+References: <110813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-771948985
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-771950647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Speaking of AAC, should `fdk_aac` be added to `buildInputs`?
+@ofborg eval
