@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
-Date: Tue, 02 Feb 2021 00:11:05 +0000
-Message-ID: <111616.c771249046@nixpkgs.nixlore.dev>
-In-Reply-To: <111616@nixpkgs.nixlore.dev>
-References: <111616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-levenshtein: 0.12.0 -> 0.12.1
+Date: Tue, 02 Feb 2021 00:18:54 +0000
+Message-ID: <111614.c771252842@nixpkgs.nixlore.dev>
+In-Reply-To: <111614@nixpkgs.nixlore.dev>
+References: <111614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-771249046
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111614#issuecomment-771252842
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this will need an update to our bootstrap binaries like https://github.com/NixOS/nixpkgs/pull/66528 did. I'll wait on advice on how to do this before proceeding.
+Can you handle the backport?
