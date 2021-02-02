@@ -1,17 +1,15 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fishnet
-Date: Tue, 02 Feb 2021 19:16:59 +0000
-Message-ID: <110678.c771905838@nixpkgs.nixlore.dev>
-In-Reply-To: <110678@nixpkgs.nixlore.dev>
-References: <110678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
+Date: Tue, 02 Feb 2021 19:27:15 +0000
+Message-ID: <110813.c771913775@nixpkgs.nixlore.dev>
+In-Reply-To: <110813@nixpkgs.nixlore.dev>
+References: <110813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110678#issuecomment-771905838
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-771913775
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. It's been merged however a corresponding service module is missing. I've done some preliminary work on that however I cannot easily test it on my only NixOS machine as it is using the 20.09 channel, so I cannot be the maintainer for it.
-
-https://github.com/tu-maurice/nixpkgs/commit/c147fbd0aa7236e7da7c56198ea1bb5f6f37c085
+@svanderburg yes just revert all changes in ` pkgs/development/compilers/elm/` directory. It should just work once you do so as the previous version was independent of nodePackages. Once this PR is merged I'll open separate PR and unify node-env.nix there and ping you for the review.
