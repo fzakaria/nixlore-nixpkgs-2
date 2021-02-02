@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda.withPackages: use GHC with ieee754 as default
-Date: Tue, 02 Feb 2021 17:57:08 +0000
-Message-ID: <110501.c771842768@nixpkgs.nixlore.dev>
-In-Reply-To: <110501@nixpkgs.nixlore.dev>
-References: <110501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Agda don't install Everything module
+Date: Tue, 02 Feb 2021 18:00:41 +0000
+Message-ID: <110512.r581625142@nixpkgs.nixlore.dev>
+In-Reply-To: <110512@nixpkgs.nixlore.dev>
+References: <110512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110501#issuecomment-771842768
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110512#pullrequestreview-581625142
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/338
+Reviewed-by: turion <turion@users.noreply.github.com>
