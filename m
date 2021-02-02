@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] egl-wayland: 1.1.4 -> 1.1.6, fix pkg-config file
-Date: Tue, 02 Feb 2021 14:21:47 +0000
-Message-ID: <111541.r581392082@nixpkgs.nixlore.dev>
-In-Reply-To: <111541@nixpkgs.nixlore.dev>
-References: <111541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Tue, 02 Feb 2021 14:36:41 +0000
+Message-ID: <111330.c771678401@nixpkgs.nixlore.dev>
+In-Reply-To: <111330@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111541#pullrequestreview-581392082
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-771678401
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> it's OK to leave some cases as they are
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Then I think this is ready to be merged.
