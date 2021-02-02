@@ -1,16 +1,31 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.0.1 -> 2.0.2
-Date: Tue, 02 Feb 2021 13:16:57 +0000
-Message-ID: <111648.c771627460@nixpkgs.nixlore.dev>
-In-Reply-To: <111648@nixpkgs.nixlore.dev>
-References: <111648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iotools: Init at 1.6
+Date: Tue, 02 Feb 2021 13:19:27 +0000
+Message-ID: <111632.rc568594105@nixpkgs.nixlore.dev>
+In-Reply-To: <111632.patch.f639ec7fc8fa@nixpkgs.nixlore.dev>
+References: <111632@nixpkgs.nixlore.dev> <111632.patch.f639ec7fc8fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111648#issuecomment-771627460
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111632#discussion_r568594105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/tools/misc/iotools/default.nix b/pkgs/tools/misc/iotools/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    owner = "adurbin";
+> +    repo = pname;
+> +    rev = "18949fdc4dedb1da3f51ee83a582b112fb9f2c71";
+> +    sha256 = "0vymnah44d5bzsjhfmxkcrlrikkp0db22k7a1s8bknz7glk9fldn";
+> +  };
+> +
+> +  nativeBuildInputs = [ gnumake gcc10 ];
+> +
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+```suggestion
+
+```
+
+Sorry that I did not notice this earlier but they should be included in stdenv already.
