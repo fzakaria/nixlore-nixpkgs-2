@@ -1,35 +1,32 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/rl-2105: document removal of the hidepid module
-Date: Tue, 02 Feb 2021 08:55:21 +0000
-Message-ID: <111635.patch.f7fce2c52fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <111635@nixpkgs.nixlore.dev>
-References: <111635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] planner: remove
+Date: Tue, 02 Feb 2021 08:55:49 +0000
+Message-ID: <111637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111635/commits/f7fce2c52fb43511ebcd72d0ffb6b3c72c467654
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111637
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+Fixes #74949
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 9894ab025000..2f6600b38914 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -100,6 +100,12 @@
-      <link linkend="sec-custom-ifnames">Assigning custom names</link> section
-      of the NixOS manual for an example using networkd links.
-     </para>
-+   </listitem>
-+   <listitem>
-+    <para>
-+     The <option>security.hideProcessInformation</option> module has been removed.
-+     It was broken since the switch to cgroups-v2.
-+    </para>
-    </listitem>
-     <listitem>
-       <para>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111637
+base-commit: f31d62b49e13d4d43ae9d5370fc923d7a5efc30b
