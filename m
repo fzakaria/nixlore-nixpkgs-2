@@ -1,52 +1,32 @@
-From: "Laurens Duijvesteijn" <git@duijf.io>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.markdown2: 2.3.6 -> 2.4.0
-Date: Tue, 02 Feb 2021 20:00:06 +0000
-Message-ID: <111676.patch.4de5194950dd@nixpkgs.nixlore.dev>
-In-Reply-To: <111676@nixpkgs.nixlore.dev>
-References: <111676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-isns: 0.100 -> 0.101
+Date: Tue, 02 Feb 2021 20:04:44 +0000
+Message-ID: <111677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111676/commits/4de5194950dda82279ace5214191c99ded6ea041
-X-GitHub-Login: duijf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111677
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/markdown2/default.nix      | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/markdown2/default.nix b/pkgs/development/python-modules/markdown2/default.nix
-index b1513d06e58b..b40254f08987 100644
---- a/pkgs/development/python-modules/markdown2/default.nix
-+++ b/pkgs/development/python-modules/markdown2/default.nix
-@@ -1,15 +1,23 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib, buildPythonPackage, fetchFromGitHub, python, pygments }:
- 
- buildPythonPackage rec {
-   pname = "markdown2";
--  version = "2.3.6";
-+  version = "2.4.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    extension = "zip";
--    sha256 = "08a124043aa0ad36ba2136239547d5011a2b770278abb11a5609611e0040ea05";
-+  # PyPI does not contain tests, so using GitHub instead.
-+  src = fetchFromGitHub {
-+    owner = "trentm";
-+    repo = "python-markdown2";
-+    rev = version;
-+    sha256 = "sha256:03qmf087phpj0h9hx111k4r5pkm48dhb61mqhp1v75gd09k0z79z";
-   };
- 
-+  checkInputs = [ pygments ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} ./test/test.py
-+  '';
-+
-   meta = with lib; {
-     description = "A fast and complete Python implementation of Markdown";
-     homepage =  "https://github.com/trentm/python-markdown2";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+ Out of tree test used: https://github.com/markuskowa/nix-system/blob/master/tests/isns.nix
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111677
+base-commit: ba5029b64eff98a9c9da16314c95bd6aca6cc188
