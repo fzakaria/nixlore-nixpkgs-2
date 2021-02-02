@@ -1,31 +1,70 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "Akshat Agarwal" <humancalico@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotenv-linter: init at 3.0.0
-Date: Tue, 02 Feb 2021 07:50:36 +0000
-Message-ID: <111631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-edit: init at 0.7.0
+Date: Tue, 02 Feb 2021 07:50:37 +0000
+Message-ID: <111631.patch.c7ba4c413474@nixpkgs.nixlore.dev>
+In-Reply-To: <111631@nixpkgs.nixlore.dev>
+References: <111631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111631/commits/c7ba4c413474a433f7931c5d70446b8ed0209a52
 X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111631
-base-commit: f31d62b49e13d4d43ae9d5370fc923d7a5efc30b
+ .../tools/rust/cargo-edit/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-edit/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-edit/default.nix b/pkgs/development/tools/rust/cargo-edit/default.nix
+new file mode 100644
+index 000000000000..254a3d58f8e2
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-edit/default.nix
+@@ -0,0 +1,30 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-edit";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "killercup";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0mx01h2zv7mpyi8s1545b7hjxn9aslzpbngrq4ii9rfqznz3r8k9";
++  };
++
++  cargoSha256 = "sha256-zlYYW1obLBbpCdHaGHZc4jSQIu1zf2ibl7H/c0nxOsA=";
++
++  doCheck = false;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl  ]
++    ++ lib.optionals stdenv.isDarwin [ Security libiconv curl ];
++
++  meta = with lib; {
++    description =
++      "A utility for managing cargo dependencies from the command line.";
++    homepage = "https://github.com/killercup/cargo-edit";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ humancalico ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6df1b6a4744a..6fb3c4326320 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10752,6 +10752,9 @@ in
+   cargo-deny = callPackage ../development/tools/rust/cargo-deny {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
++  cargo-edit = callPackage ../development/tools/rust/cargo-edit {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+   cargo-embed = callPackage ../development/tools/rust/cargo-embed { };
+   cargo-expand = callPackage ../development/tools/rust/cargo-expand { };
+   cargo-flash = callPackage ../development/tools/rust/cargo-flash { };
