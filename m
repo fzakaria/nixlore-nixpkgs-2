@@ -1,33 +1,37 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "Alexandre Peyroux" <alex@px.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] masterpdfeditor: 5.6.09 -> 5.7.20
-Date: Tue, 02 Feb 2021 17:50:08 +0000
-Message-ID: <111669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] masterpdfeditor: 5.6.09 -> 5.7.20
+Date: Tue, 02 Feb 2021 17:50:09 +0000
+Message-ID: <111669.patch.c458b38ae62f@nixpkgs.nixlore.dev>
+In-Reply-To: <111669@nixpkgs.nixlore.dev>
+References: <111669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111669/commits/c458b38ae62f98a0cd236421a9c5f3bb775750fc
 X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-up masterpdfeditor to 5.7.20
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111669
-base-commit: 8bad6906036d4f29d32f844a6914a3c7c97777fe
+ pkgs/applications/misc/masterpdfeditor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
+index a743a9fbc27d..2fd217e3cd6a 100644
+--- a/pkgs/applications/misc/masterpdfeditor/default.nix
++++ b/pkgs/applications/misc/masterpdfeditor/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "masterpdfeditor";
+-  version = "5.6.09";
++  version = "5.7.20";
+ 
+   src = fetchurl {
+-    url = "https://code-industry.net/public/master-pdf-editor-${version}-qt5.amd64.tar.gz";
+-    sha256 = "0v9j6fwr0xl03kr77vf4wdb06zlplmn4mr3jyzxhvs8a77scmfzb";
++    url = "https://code-industry.net/public/master-pdf-editor-${version}-qt5.x86_64.tar.gz";
++    sha256 = "0lyfss0r0dc6skhdlkslcdagdp9k1mi0w8n5pbrskwcd09c9mxym";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook wrapQtAppsHook ];
