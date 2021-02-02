@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HTTPie ignores system certificates
-Date: Tue, 02 Feb 2021 03:34:32 +0000
-Message-ID: <94666.c771329816@nixpkgs.nixlore.dev>
-In-Reply-To: <94666@nixpkgs.nixlore.dev>
-References: <94666@nixpkgs.nixlore.dev>
+Subject: Re: Kotlin native
+Date: Tue, 02 Feb 2021 03:34:37 +0000
+Message-ID: <94627.c771329856@nixpkgs.nixlore.dev>
+In-Reply-To: <94627@nixpkgs.nixlore.dev>
+References: <94627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94666#issuecomment-771329816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94627#issuecomment-771329856
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
