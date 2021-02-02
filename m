@@ -1,17 +1,16 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-settings: fix parallel build race condition
-Date: Tue, 02 Feb 2021 07:42:00 +0000
-Message-ID: <111630.r581057410@nixpkgs.nixlore.dev>
-In-Reply-To: <111630@nixpkgs.nixlore.dev>
-References: <111630@nixpkgs.nixlore.dev>
+Subject: Re: hideProcessInformation breaks gdm on Wayland
+Date: Tue, 02 Feb 2021 07:43:13 +0000
+Message-ID: <111629.c771436891@nixpkgs.nixlore.dev>
+In-Reply-To: <111629@nixpkgs.nixlore.dev>
+References: <111629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111630#pullrequestreview-581057410
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111629#issuecomment-771436891
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/issues/73800#issuecomment-738575794 for background on why this is currently broken.
+Maybe we should add a warning to the option description or something..
