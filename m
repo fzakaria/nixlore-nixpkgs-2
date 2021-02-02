@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sed-opal-unlocker: init at 1.0.0
-Date: Sat, 30 Jan 2021 03:18:34 +0000
-Message-ID: <89518.c770147281@nixpkgs.nixlore.dev>
-In-Reply-To: <89518@nixpkgs.nixlore.dev>
-References: <89518@nixpkgs.nixlore.dev>
+Subject: Re: Missing desktop file for vim
+Date: Tue, 02 Feb 2021 03:34:35 +0000
+Message-ID: <89431.c771329845@nixpkgs.nixlore.dev>
+In-Reply-To: <89431@nixpkgs.nixlore.dev>
+References: <89431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89518#issuecomment-770147281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89431#issuecomment-771329845
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
