@@ -1,38 +1,33 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] ghc: update the 9.0.1 version to the official release tarball
-Date: Tue, 02 Feb 2021 20:10:19 +0000
-Message-ID: <111678.patch.0b626654adb3@nixpkgs.nixlore.dev>
-In-Reply-To: <111678@nixpkgs.nixlore.dev>
-References: <111678@nixpkgs.nixlore.dev>
+Subject: Pulumi AWS plugin out of date
+Date: Tue, 02 Feb 2021 20:10:32 +0000
+Message-ID: <111679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111678/commits/0b626654adb3c24067846012c58651587e551df1
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111679
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/9.0.1.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Checklist
 
-diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index 39abe9c760e3..83f3534d3e4a 100644
---- a/pkgs/development/compilers/ghc/9.0.1.nix
-+++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -96,12 +96,12 @@ let
- 
- in
- stdenv.mkDerivation (rec {
--  version = "9.0.0.20201227";
-+  version = "9.0.1";
-   name = "${targetPrefix}ghc-${version}";
- 
-   src = fetchurl {
--    url = "https://downloads.haskell.org/ghc/9.0.1-rc1/ghc-${version}-src.tar.xz";
--    sha256 = "1kg227fzg9qq2p7r8xqr99vvnx7ind4clxkydikyzf3vqvaacjfy";
-+    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
-+    sha256 = "1y9mi9bq76z04hmggavrn8jwi1gx92bm3zhx6z69ypq6wha068x5";
-   };
- 
-   enableParallelBuilding = true;
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: pulumi-bin
+
+current version: 2.19.0 (aws plugin 3.25.1)
+desired version: 2.19.0 (aws plugin 3.26.1)
+
+###### Notify maintainers
+
+maintainers: @cpcloud @ghuntley @peterromfeldhk @jlesquembre
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/111679
