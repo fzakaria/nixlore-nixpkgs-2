@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cmsis-svd: init at 0.4
-Date: Tue, 02 Feb 2021 18:57:37 +0000
-Message-ID: <111638.c771891450@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 18:57:56 +0000
+Message-ID: <111638.merged.1612292276@nixpkgs.nixlore.dev>
 In-Reply-To: <111638@nixpkgs.nixlore.dev>
 References: <111638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111638#issuecomment-771891450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111638
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 111638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.cmsis-svd
-- python38Packages.cmsis-svd
-- python39Packages.cmsis-svd
+Merged into master as c13dc4a5d504ed01d3f1d5e96cbfa673efb45f4d.
