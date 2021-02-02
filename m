@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 323.0.0 -> 325.0.0
-Date: Tue, 02 Feb 2021 12:28:58 +0000
-Message-ID: <111626.c771601808@nixpkgs.nixlore.dev>
-In-Reply-To: <111626@nixpkgs.nixlore.dev>
-References: <111626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.watchdog: 0.10.4 -> 1.0.2
+Date: Tue, 02 Feb 2021 12:30:09 +0000
+Message-ID: <111619.merged.1612269009@nixpkgs.nixlore.dev>
+In-Reply-To: <111619@nixpkgs.nixlore.dev>
+References: <111619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111626#issuecomment-771601808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111619
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 111626` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- google-cloud-sdk (google-cloud-sdk-gce)
+Merged into master as 7868152ea59c92a63890cf2d14f439c9f935a9de.
