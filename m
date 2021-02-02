@@ -1,35 +1,63 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octant: refactor
-Date: Tue, 02 Feb 2021 14:59:50 +0000
-Message-ID: <111654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octant: add update script
+Date: Tue, 02 Feb 2021 14:59:51 +0000
+Message-ID: <111654.patch.f420ef7d80d7@nixpkgs.nixlore.dev>
+In-Reply-To: <111654@nixpkgs.nixlore.dev>
+References: <111654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111654/commits/f420ef7d80d734e1169396ac12ff16fe27d31891
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add update script
-Refactor to be more similar to recent boundary package (#111151)
-Resolves "treewide: Remove doBuild = false" for octant (#111646)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111654
-base-commit: 2fe492c198da46231700c8152f4c6ff885f1ef6b
+ .../networking/cluster/octant/update.sh       | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100755 pkgs/applications/networking/cluster/octant/update.sh
+
+diff --git a/pkgs/applications/networking/cluster/octant/update.sh b/pkgs/applications/networking/cluster/octant/update.sh
+new file mode 100755
+index 000000000000..4ffe4aefb30c
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/octant/update.sh
+@@ -0,0 +1,38 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused gawk nix-prefetch
++
++set -euo pipefail
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++NIX_DRV="$ROOT/default.nix"
++if [ ! -f "$NIX_DRV" ]; then
++  echo "ERROR: cannot find default.nix in $ROOT"
++  exit 1
++fi
++
++fetch_arch() {
++  VER="$1"; ARCH="$2"
++  URL="https://github.com/vmware-tanzu/octant/releases/download/v${VER}/octant_${VER}_${ARCH}.tar.gz"
++  nix-prefetch "{ stdenv, fetchzip }:
++stdenv.mkDerivation rec {
++  pname = \"octant\"; version = \"${VER}\";
++  src = fetchzip { url = \"$URL\"; };
++}
++"
++}
++
++replace_sha() {
++  sed -i "s#$1 = \"sha256-.\{44\}\"#$1 = \"$2\"#" "$NIX_DRV"
++}
++
++OCTANT_VER=$(curl -Ls -w "%{url_effective}" -o /dev/null https://github.com/vmware-tanzu/octant/releases/latest | awk -F'/' '{print $NF}' | sed 's/v//')
++
++OCTANT_LINUX_X64_SHA256=$(fetch_arch "$OCTANT_VER" "Linux-64bit")
++OCTANT_DARWIN_X64_SHA256=$(fetch_arch "$OCTANT_VER" "Linux-arm64")
++OCTANT_LINUX_AARCH64_SHA256=$(fetch_arch "$OCTANT_VER" "macOS-64bit")
++
++sed -i "s/version = \".*\"/version = \"$OCTANT_VER\"/" "$NIX_DRV"
++
++replace_sha "x86_64-linux" "$OCTANT_LINUX_X64_SHA256"
++replace_sha "x86_64-darwin" "$OCTANT_LINUX_AARCH64_SHA256"
++replace_sha "aarch64-linux" "$OCTANT_DARWIN_X64_SHA256"
