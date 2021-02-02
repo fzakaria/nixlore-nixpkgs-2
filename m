@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] wordpress: 5.5.1 -> 5.5.3
-Date: Tue, 02 Feb 2021 16:56:41 +0000
-Message-ID: <110522.merged.1612285001@nixpkgs.nixlore.dev>
-In-Reply-To: <110522@nixpkgs.nixlore.dev>
-References: <110522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agda.withPackages: use GHC with ieee754 as default
+Date: Tue, 02 Feb 2021 17:43:09 +0000
+Message-ID: <110501.r581608753@nixpkgs.nixlore.dev>
+In-Reply-To: <110501@nixpkgs.nixlore.dev>
+References: <110501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110522
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110501#pullrequestreview-581608753
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 90cec09c3642b9be6699015a35e404ecb503aa0d.
+Approved.
+
+Reviewed-by: turion <turion@users.noreply.github.com>
