@@ -1,19 +1,15 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Launching either Brave, Chromium, or Kitty freezes the system with loud CPU fan on latest unstable
-Date: Tue, 02 Feb 2021 15:40:30 +0000
-Message-ID: <111657.c771724714@nixpkgs.nixlore.dev>
-In-Reply-To: <111657@nixpkgs.nixlore.dev>
-References: <111657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] home-assistant dependencies
+Date: Tue, 02 Feb 2021 15:46:25 +0000
+Message-ID: <111661.c771728968@nixpkgs.nixlore.dev>
+In-Reply-To: <111661@nixpkgs.nixlore.dev>
+References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111657#issuecomment-771724714
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661#issuecomment-771728968
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to recover my passwords. All I did was to delete the `Login Data` file from `~/.config/BraveSoftware/Default` and then launched Brave. 
-
-> When I did a rollback to the version before upgrade, the problem persist.
-
-This is no longer true. The problem has gone when I did the rollback. I have tried doing an upgrade again though, with the same freezes problem.
+The octoprint build was broken on master, due to a version constraint for `watchdog==0.10.4`, and additionally on this branch due to `emoji==0.6.0`. Awesome version constraints ignore infrastructure. Kudos to the octoprint maintainers!
