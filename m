@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysaml2: 5.0.0 -> 6.5.1, addressing CVE-2021-21238 & CVE-2021-21239
-Date: Tue, 02 Feb 2021 13:11:52 +0000
-Message-ID: <111511.merged.1612271512@nixpkgs.nixlore.dev>
-In-Reply-To: <111511@nixpkgs.nixlore.dev>
-References: <111511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-config: Enable RX 6000 Series AMDGPU
+Date: Tue, 02 Feb 2021 13:13:16 +0000
+Message-ID: <111177.c771625316@nixpkgs.nixlore.dev>
+In-Reply-To: <111177@nixpkgs.nixlore.dev>
+References: <111177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111177#issuecomment-771625316
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f37eee4931bfc33db6aebaf99ca8eeee911a2616.
+> > This rebuilds a lot of kernels. Maybe it should go through staging?
+> 
+> Sure @SuperSandro2000! Do I target `staging` or `staging-next`?
+
+staging is correct here.
