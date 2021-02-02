@@ -1,27 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iotools: Init at 1.6
-Date: Tue, 02 Feb 2021 16:44:42 +0000
-Message-ID: <111632.rc568755468@nixpkgs.nixlore.dev>
-In-Reply-To: <111632.rc568594105@nixpkgs.nixlore.dev>
-References: <111632@nixpkgs.nixlore.dev> <111632.rc568594105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.7.5 -> 0.7.6
+Date: Tue, 02 Feb 2021 16:45:41 +0000
+Message-ID: <111665.c771776984@nixpkgs.nixlore.dev>
+In-Reply-To: <111665@nixpkgs.nixlore.dev>
+References: <111665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111632#discussion_r568755468
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111665#issuecomment-771776984
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/iotools/default.nix b/pkgs/tools/misc/iotools/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    owner = "adurbin";
-> +    repo = pname;
-> +    rev = "18949fdc4dedb1da3f51ee83a582b112fb9f2c71";
-> +    sha256 = "0vymnah44d5bzsjhfmxkcrlrikkp0db22k7a1s8bknz7glk9fldn";
-> +  };
-> +
-> +  nativeBuildInputs = [ gnumake gcc10 ];
-> +
+Result of `nixpkgs-review pr 111665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah okay. I removed it.
+  1 package built:
+
+- fluxcd
