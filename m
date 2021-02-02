@@ -1,24 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: 6.0.1 -> 6.1.0
-Date: Tue, 02 Feb 2021 07:49:24 +0000
-Message-ID: <111622.rc568385754@nixpkgs.nixlore.dev>
-In-Reply-To: <111622.patch.25b397e27c34@nixpkgs.nixlore.dev>
-References: <111622@nixpkgs.nixlore.dev> <111622.patch.25b397e27c34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
+Date: Tue, 02 Feb 2021 07:50:36 +0000
+Message-ID: <111616.c771440563@nixpkgs.nixlore.dev>
+In-Reply-To: <111616@nixpkgs.nixlore.dev>
+References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111622#discussion_r568385754
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-771440563
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-> @@ -5,7 +5,7 @@
->  
->  let
->    sha256 = {
-> -    x86_64-linux = "19751ygq1ng79aniqx91qawc0cw07cwdjdjd88azc9ww6z6nv0mp";
-> +    x86_64-linux = "1qbq6r0yanjappsi8yglw8r54bwf32bjb2i63awmr6pk5kmhhy3r";
->      i386-linux   = "0dwc7v4p1dz51444zwn0kds23yi87r4h2d3isfj9xwkn90pxb7in";
+It seems to be 2.27.  Generally, I think updating tools like glibc or gcc very soon after its release often needs relatively lots of work (I'd probably prefer the patch approach #110570 for now).
 
-6.1.0 has dropped support for 32Bit. Could you remove it here too?
+Similarly, it would be nice if we could avoid updating the bootstrap tools often; I think I mostly described it [around here](https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-582351637), but IIRC there were a few other less common platforms that also needed change, so altogether it would again cause quite some work.
