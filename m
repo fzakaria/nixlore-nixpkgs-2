@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octant: refactor
-Date: Tue, 02 Feb 2021 20:42:15 +0000
-Message-ID: <111654.c771968895@nixpkgs.nixlore.dev>
-In-Reply-To: <111654@nixpkgs.nixlore.dev>
-References: <111654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] pythonPackages.pillow: add patches for CVE-2020-35653, CVE-2020-35654, CVE-2020-35655
+Date: Tue, 02 Feb 2021 20:44:17 +0000
+Message-ID: <111673.c771970325@nixpkgs.nixlore.dev>
+In-Reply-To: <111673@nixpkgs.nixlore.dev>
+References: <111673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111654#issuecomment-771968895
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111673#issuecomment-771970325
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Interesting - someone once told me that the staging release branches were only used around release-time.
