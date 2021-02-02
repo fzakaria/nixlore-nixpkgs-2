@@ -1,15 +1,27 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chrony: add types
-Date: Tue, 02 Feb 2021 14:17:48 +0000
-Message-ID: <110686.c771665404@nixpkgs.nixlore.dev>
-In-Reply-To: <110686@nixpkgs.nixlore.dev>
-References: <110686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Tue, 02 Feb 2021 15:13:31 +0000
+Message-ID: <110822.rc568681073@nixpkgs.nixlore.dev>
+In-Reply-To: <110822.rc564596556@nixpkgs.nixlore.dev>
+References: <110822@nixpkgs.nixlore.dev> <110822.rc564596556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110686#issuecomment-771665404
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822#discussion_r568681073
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using `0.1` on one of my systems where I basically want it to step no matter what and chronyd's config parser accepts it. I have a very similar PR I've been testing and was planning to submit tonight.
+> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +        LockPersonality = "true";
+> +        RestrictRealtime = "true";
+> +        RestrictSUIDSGID= "true";
+> +        RemoveIPC = "true";
+> +        SystemCallFilter = "~@clock @debug @module @mount @raw-io @reboot @swap @privileged @resources @cpu-emulation @obsolete"; # maybe whitelist
+> +        SystemCallArchitectures = "native";
+> +        MemoryDenyWriteExecute = "true";
+> +	      DynamicUser = true;
+
+Thanks for the heads up. I think it's fine to have the default policies a bit strict as long as it's a configuration supported by the upstream project.
