@@ -1,40 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python3Packages.bt-proximity: 0.0.20180217 -> 0.2
-Date: Tue, 02 Feb 2021 15:36:12 +0000
-Message-ID: <111661.patch.078e37f32422@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python3Packages.fixerio: 0.1.1 -> 1.0.0-alpha
+Date: Tue, 02 Feb 2021 15:36:13 +0000
+Message-ID: <111661.patch.f22c637c9322@nixpkgs.nixlore.dev>
 In-Reply-To: <111661@nixpkgs.nixlore.dev>
 References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661/commits/078e37f32422b7433d4056b8a0645235aa035b9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661/commits/f22c637c93229d2c718b086dea06b5960f4f9c75
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bt-proximity/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/fixerio/default.nix        | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bt-proximity/default.nix b/pkgs/development/python-modules/bt-proximity/default.nix
-index 8ac1b977f392..584b7b126055 100644
---- a/pkgs/development/python-modules/bt-proximity/default.nix
-+++ b/pkgs/development/python-modules/bt-proximity/default.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/development/python-modules/fixerio/default.nix b/pkgs/development/python-modules/fixerio/default.nix
+index 786681df1c83..8605d0f65da0 100644
+--- a/pkgs/development/python-modules/fixerio/default.nix
++++ b/pkgs/development/python-modules/fixerio/default.nix
+@@ -4,23 +4,20 @@
+ , requests
+ , pytestCheckHook
+ , httpretty
++, responses
+ }:
  
- buildPythonPackage {
-   pname = "bt-proximity";
--  version = "0.0.20180217";
-+  version = "0.2";
+ buildPythonPackage rec {
+   pname = "fixerio";
+-  version = "0.1.1";
++  version = "1.0.0-alpha";
  
-   # pypi only has a pre-compiled wheel and no sources
    src = fetchFromGitHub {
-@@ -18,6 +18,8 @@ buildPythonPackage {
-   # there are no tests
-   doCheck = false;
+     owner = "amatellanes";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1k9ss5jc7sbpkjd2774vbmvljny0wm2lrc8155ha8yk2048jsaxk";
++    sha256 = "009h1mys175xdyznn5bl980vly40544s4ph1zcgqwg2i2ic93gvb";
+   };
  
-+  pythonImportsCheck = [ "bt_proximity" ];
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "requests==2.10.0" "requests"
+-  '';
+-
+   propagatedBuildInputs = [
+     requests
+   ];
+@@ -28,6 +25,17 @@ buildPythonPackage rec {
+   checkInputs = [
+     httpretty
+     pytestCheckHook
++    responses
++  ];
 +
-   meta = with lib; {
-     description = "Bluetooth Proximity Detection using Python";
-     homepage = "https://github.com/FrederikBolding/bluetooth-proximity";
++  disabledTests = [
++    # tests require network access
++    "test_returns_historical_rates_for_symbols_passed_if_both"
++    "test_returns_historical_rates_for_symbols_passed_in_constructor"
++    "test_returns_historical_rates_for_symbols_passed_in_method"
++    "test_returns_latest_rates_for_symbols_passed_in_constructor"
++    "test_returns_latest_rates_for_symbols_passed_in_method"
++    "test_returns_latest_rates_for_symbols_passed_in_method_if_both"
+   ];
+ 
+   pythonImportsCheck = [ "fixerio" ];
