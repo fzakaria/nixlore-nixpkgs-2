@@ -1,31 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python37Packages.google-*: Update, others
-Date: Tue, 02 Feb 2021 22:48:47 +0000
-Message-ID: <111686@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/9]_python37Packages.google-api-core:_1.24.1_=E2=86=92_?= =?utf-8?q?1.25.1?=
+Date: Tue, 02 Feb 2021 22:48:48 +0000
+Message-ID: <111686.patch.df6f0fbcba1b@nixpkgs.nixlore.dev>
+In-Reply-To: <111686@nixpkgs.nixlore.dev>
+References: <111686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111686/commits/df6f0fbcba1b5fefe1cc5bd89cb8678c57b043f0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111686
-base-commit: a618b4847d2d030e292ca4709362f5a842266842
+ pkgs/development/python-modules/google-api-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-api-core/default.nix b/pkgs/development/python-modules/google-api-core/default.nix
+index 6715590dc329..74d74d51c49d 100644
+--- a/pkgs/development/python-modules/google-api-core/default.nix
++++ b/pkgs/development/python-modules/google-api-core/default.nix
+@@ -15,11 +15,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-api-core";
+-  version = "1.24.1";
++  version = "1.25.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0sflnpgsvk2h1cr1m3mgxx6pzz55xw7sk4y4qdimhs5jdm2fw78g";
++    sha256 = "0e152ec37b8481d1be1258d95844a5a7031cd3d83d7c7046d9e9b2d807042440";
+   };
+ 
+   propagatedBuildInputs = [
