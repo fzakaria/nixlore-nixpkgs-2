@@ -1,27 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] musikcube: 0.96.2 -> 0.96.4
-Date: Tue, 02 Feb 2021 00:33:20 +0000
-Message-ID: <110150.rc568239001@nixpkgs.nixlore.dev>
-In-Reply-To: <110150.rc568188030@nixpkgs.nixlore.dev>
-References: <110150@nixpkgs.nixlore.dev> <110150.rc568188030@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 00:33:27 +0000
+Message-ID: <110150.merged.1612226007@nixpkgs.nixlore.dev>
+In-Reply-To: <110150@nixpkgs.nixlore.dev>
+References: <110150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110150#discussion_r568239001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110150
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musikcube/default.nix b/pkgs/applications/audio/musikcube/default.nix
-> @@ -17,13 +17,13 @@
-> [...]
-> +  version = "0.96.4";
->  
->    src = fetchFromGitHub {
->      owner = "clangen";
->      repo = pname;
->      rev = version;
-> -    sha256 = "1vvc8295yadprfqpmk9i43ghymgsqxsg8zfx3p5i86a8xrdhd9vn";
-> +    sha256 = "sha256-DYLLnmRHEK2nJUbJfJUDcA8qHZq+qZpHS5ei8qUGmFA=";
-
-Thanks!
+Merged into master as 459cbf1b30eff85e2795a55106412082e3f72e09.
