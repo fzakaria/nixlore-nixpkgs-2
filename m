@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: gnome-shell-3.36.5: 1 advisory [4.3]
-Date: Sun, 31 Jan 2021 12:13:51 +0000
-Message-ID: <99773.closed.1612095231@nixpkgs.nixlore.dev>
-In-Reply-To: <99773@nixpkgs.nixlore.dev>
-References: <99773@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: unrtf-0.21.9: 1 advisory [7.5]
+Date: Tue, 02 Feb 2021 17:19:16 +0000
+Message-ID: <99862.c771809482@nixpkgs.nixlore.dev>
+In-Reply-To: <99862@nixpkgs.nixlore.dev>
+References: <99862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99773
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99862#issuecomment-771809482
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+fixed in 2dab7782f3e46932bb5ca2d3e994428bfe03b134
