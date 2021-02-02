@@ -1,45 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autossh: add license
-Date: Tue, 02 Feb 2021 18:50:21 +0000
-Message-ID: <111650.c771885984@nixpkgs.nixlore.dev>
-In-Reply-To: <111650@nixpkgs.nixlore.dev>
-References: <111650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cmsis-svd: init at 0.4
+Date: Tue, 02 Feb 2021 18:57:37 +0000
+Message-ID: <111638.c771891450@nixpkgs.nixlore.dev>
+In-Reply-To: <111638@nixpkgs.nixlore.dev>
+References: <111638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111650#issuecomment-771885984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111638#issuecomment-771891450
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you reference where you found the license, because I tried to confirm it and couldn't find it.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-`autossh.c` contains this as file header.
+Result of `nixpkgs-review pr 111638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```text
-/*
- *	Start an ssh session (or tunnel) and monitor it.
- *	If it fails or blocks, restart it.
- *
- * 	From the example of rstunnel.
- *
- * Copyright (c) Carson Harding, 2002-2018.
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are freely permitted.
- *
- * THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, 
- * INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY 
- * AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
- * THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, 
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
- * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
- * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, 
- * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR 
- * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF 
- * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
- * $Id: autossh.c,v 1.91 2019/01/05 01:23:39 harding Exp $
- *
-```
+3 packages built:
+
+- python37Packages.cmsis-svd
+- python38Packages.cmsis-svd
+- python39Packages.cmsis-svd
