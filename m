@@ -1,15 +1,27 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rarely, my system can't run any new graphical application and gives me errors like "Cannot open display"
-Date: Tue, 02 Feb 2021 10:08:09 +0000
-Message-ID: <110494.c771523579@nixpkgs.nixlore.dev>
-In-Reply-To: <110494@nixpkgs.nixlore.dev>
-References: <110494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] top-level, lib: Remove platform attribute of platforms
+Date: Tue, 02 Feb 2021 10:45:18 +0000
+Message-ID: <110544.c771545568@nixpkgs.nixlore.dev>
+In-Reply-To: <110544@nixpkgs.nixlore.dev>
+References: <110544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110494#issuecomment-771523579
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110544#issuecomment-771545568
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, I've no idea. The strange thing to me is that it "disconnects" suddently all opened programs, while new programs are "connected" properly. I guess it's not possible to change the environment of all programs at the same time… Could it be possible that some X11 related libraries keep an internal state for each program, in such a way that if this library/binary is restarted it loses all the state of other libraries? One question would then be: why is this library restarded sometimes, and whx is it so hard to reproduce?
+Were those values intended to be entirely internal to Nixpkgs?
+
+Should a compatibility shim be put in place to prevent external breakage?
+
+Right now, I'm in a situation where I cannot just push the fix to Mobile NixOS because there are other breakage with cross-compilation that needs to be addressed. Applying the patch means I need an out-of-tree workaround to work with a known-good Nixpkgs. Not applying it means Hydra can't show the progress with regards to regressions.
+
+As a broader topic, not really fit for here, what's the expected stability of Nixpkgs APIs? Should things just disappear like that? Should there always be a transition period where both are possible?
+
+Sorry, I don't want to only rant here. I know the change is entirely made with good intentions in mind, and with Nixpkgs in mind.
+
+I want to get the ball rolling about thinking how to make all the platform things less problematic to use external to Nixpkgs. I think there were other changes with 20.09->21.05, that'll bite a few individuals who stick to stable I'm sure.
+
+These kind of breakage also make bisecting across different repos a bit more cumbersome.
