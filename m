@@ -1,19 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.7.5 -> 0.7.6
-Date: Tue, 02 Feb 2021 16:45:41 +0000
-Message-ID: <111665.c771776984@nixpkgs.nixlore.dev>
-In-Reply-To: <111665@nixpkgs.nixlore.dev>
-References: <111665@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_flatpak:_1.8.2_=E2=86=92_1.10.1?=
+Date: Tue, 02 Feb 2021 16:51:27 +0000
+Message-ID: <111613.c771781925@nixpkgs.nixlore.dev>
+In-Reply-To: <111613@nixpkgs.nixlore.dev>
+References: <111613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111665#issuecomment-771776984
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111613#issuecomment-771781925
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fluxcd
+The `pantheon.appcenter` failure look unrelated.
