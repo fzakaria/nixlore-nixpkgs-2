@@ -1,22 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-interactive-rebase-tool: 1.2.1 -> 2.0.0
-Date: Tue, 02 Feb 2021 18:47:06 +0000
-Message-ID: <111647.c771883345@nixpkgs.nixlore.dev>
-In-Reply-To: <111647@nixpkgs.nixlore.dev>
-References: <111647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove Ruby 2.5
+Date: Tue, 02 Feb 2021 18:47:07 +0000
+Message-ID: <111662.rc568846215@nixpkgs.nixlore.dev>
+In-Reply-To: <111662.rc568742297@nixpkgs.nixlore.dev>
+References: <111662@nixpkgs.nixlore.dev> <111662.rc568742297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111647#issuecomment-771883345
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111662#discussion_r568846215
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -563,7 +563,6 @@ mapAliases ({
+>    ruby_2_3 = throw "ruby_2_3 was deprecated on 2019-09-06: use a newer version of ruby";
+>    ruby_2_4_3 = throw "ruby_2_4_3 was deprecated on 2018-02-13: use a newer version of ruby";
+>    ruby_2_4 = throw "ruby_2_4 was deprecated in 2019-12: use a newer version of ruby";
+> -  ruby_2_5_0 = throw "ruby_2_5_0 was deprecated on 2018-02-13: use a newer version of ruby";
 
-Result of `nixpkgs-review pr 111647` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Oh, of course, I wasn't thinking.
 
-1 package built:
-
-- git-interactive-rebase-tool
+Should I add similar deprecation error lines to this file for `ruby_2_5` and `rubyPackages_2_5`?
