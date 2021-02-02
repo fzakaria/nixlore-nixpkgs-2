@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.criticality-score: init at 1.0.7
-Date: Mon, 01 Feb 2021 23:31:41 +0000
-Message-ID: <108794.merged.1612222301@nixpkgs.nixlore.dev>
-In-Reply-To: <108794@nixpkgs.nixlore.dev>
-References: <108794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] openblas: 0.3.10 -> 0.3.12
+Date: Tue, 02 Feb 2021 09:01:36 +0000
+Message-ID: <108709.c771480129@nixpkgs.nixlore.dev>
+In-Reply-To: <108709@nixpkgs.nixlore.dev>
+References: <108709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108709#issuecomment-771480129
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dab863e0d159c5771ab5e272c3b31d0b8b274eb4.
+> It would be my preference to have it included and squashed, as it allows me to review the package without failure.
+
+Done
