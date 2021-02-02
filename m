@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoreconfHook: make overridable
-Date: Tue, 02 Feb 2021 17:14:30 +0000
-Message-ID: <110728.merged.1612286070@nixpkgs.nixlore.dev>
-In-Reply-To: <110728@nixpkgs.nixlore.dev>
-References: <110728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.weechat-matrix: fix PYTHONPATH
+Date: Tue, 02 Feb 2021 18:02:45 +0000
+Message-ID: <110866.c771848085@nixpkgs.nixlore.dev>
+In-Reply-To: <110866@nixpkgs.nixlore.dev>
+References: <110866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110728
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110866#issuecomment-771848085
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bad6906036d4f29d32f844a6914a3c7c97777fe.
+Thank you!
