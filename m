@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: 6.0.1 -> 6.1.0
-Date: Wed, 03 Feb 2021 11:40:47 +0000
-Message-ID: <111622.r582274285@nixpkgs.nixlore.dev>
-In-Reply-To: <111622@nixpkgs.nixlore.dev>
-References: <111622@nixpkgs.nixlore.dev>
+Subject: Re: agda, nixos/tests/agda: LLVM error on aarch64-linux
+Date: Wed, 03 Feb 2021 11:41:05 +0000
+Message-ID: <111738.c772446352@nixpkgs.nixlore.dev>
+In-Reply-To: <111738@nixpkgs.nixlore.dev>
+References: <111738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111622#pullrequestreview-582274285
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111738#issuecomment-772446352
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Side note: It would be nice to have a `6.topic: agda` label, but I don't know who can create one.
