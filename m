@@ -1,17 +1,73 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libkeyfinder: 2.1 -> 2.2.4
-Date: Wed, 03 Feb 2021 04:35:00 +0000
-Message-ID: <111633.c772219644@nixpkgs.nixlore.dev>
-In-Reply-To: <111633@nixpkgs.nixlore.dev>
-References: <111633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Readd "Apple IST CA 2" to certificates
+Date: Wed, 03 Feb 2021 04:35:22 +0000
+Message-ID: <111699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111633#issuecomment-772219644
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111699
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you know how to fix it? I e.g. tried messing around with `CMAKE_LINK_LIBRARY_FLAG` but to no avail.
+Starting in version 3.60, NSS (Mozilla's SSL library) removes trust for the GeoTrust Global CA root certificate. This was a root certificate managed by Symtantec that is being [gradually phased out](https://wiki.mozilla.org/CA/Additional_Trust_Changes#Symantec).
 
-Ah, I didn't dig deeper than that, but given that upstream runs the `install` step before running tests, we *probably* (note: just guessing) may want to use `installCheckPhase` instead.
+Unfortunately, some intermediate certificates in use still rely on GeoTrust Global CA. Specifically, [Apple IST CA 2 intermediate certificate](https://crt.sh/?caid=1597)  is still in use by Apple and used for:
+
+- api.push.apple.com
+- api.sandbox.push.apple.com
+- browserbench.org
+- foundationdb.org
+- store.storeimages.cdn-apple.com
+
+and [potentially others](https://crt.sh/?Identity=%25&iCAID=1597&exclude=expired).
+
+This adds trust to the Apple intermediate certificate to avoid this issue. Mozilla whitelists this manually via the [b5cf82d47ef9823f9aa78f123186c52e8879ea84b0f822c91d83e04279b78fd5](https://crt.sh/?spkisha256=b5cf82d47ef9823f9aa78f123186c52e8879ea84b0f822c91d83e04279b78fd5) fingerprint, but only for the Firefox web browser.
+
+Interestingly, Apple IST CA 2 is also signed by the valid Baltimore CyberTrust Root, in addition to GeoTrust Global CA. But, the above hosts return only the GeoTrust Global one.
+
+This can be removed once Apple fixes its services. Even if this isn't merged, it's good to have this available for visibility. You can apply it in your NixOS configuration by adding this to your configuration.nix:
+
+```nix
+security.pki.certificateFiles = [
+  (builtins.toFile "Apple_IST_CA_2.crt" ''
+     Apple IST CA 2
+     -----BEGIN CERTIFICATE-----
+     MIIEnjCCA4agAwIBAgIQBVLH7/7sKSup8Th7B6+SnzANBgkqhkiG9w0BAQsFADBa
+     MQswCQYDVQQGEwJJRTESMBAGA1UEChMJQmFsdGltb3JlMRMwEQYDVQQLEwpDeWJl
+     clRydXN0MSIwIAYDVQQDExlCYWx0aW1vcmUgQ3liZXJUcnVzdCBSb290MB4XDTE4
+     MTIxMjEyMDAwMFoXDTI1MDUwNzEyMDAwMFowYjEcMBoGA1UEAxMTQXBwbGUgSVNU
+     IENBIDIgLSBHMTEgMB4GA1UECxMXQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzAR
+     BgNVBAoTCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMIIBIjANBgkqhkiG9w0BAQEF
+     AAOCAQ8AMIIBCgKCAQEA0JOhHUdDIBayC2vrw9W06MeYzfPev+hN6eM2gAf8RRtq
+     fEWGrlbTpAl/YQ1rXX5Sa320yDnE9Gc694POGW+GL35FfkccZ1LKlQVd4jZRhcDU
+     Z4A1bxXdPv0d0v2PNFDY7HYqvuPT2uT9yOsoApYRlxdhHOnEWTtC3DLRCR3aptFD
+     hv9esryMz2bbAYsCrpRI8ziP/eoyqAjshpdRlCQ+SUmWU+h5oUCB6QW7k5VR/OP9
+     fBFL954IsxVJFQf50Tegm0sy9rXE3GrR/Art9uDFKaCoi3H+DZK8/lRwGAptx+0M
+     +8ktBsOMhfzLhlzWNo4Siwl/+xkaONXwlDB6D6aM8wIDAQABo4IBVjCCAVIwHQYD
+     VR0OBBYEFNh6lER8kHCQFp7dF5wBRAOG1iopMB8GA1UdIwQYMBaAFOWdWTCCR1jM
+     rPoIVDaGezq1BE3wMA4GA1UdDwEB/wQEAwIBhjAdBgNVHSUEFjAUBggrBgEFBQcD
+     AQYIKwYBBQUHAwIwEgYDVR0TAQH/BAgwBgEB/wIBADA0BggrBgEFBQcBAQQoMCYw
+     JAYIKwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2ljZXJ0LmNvbTA6BgNVHR8EMzAx
+     MC+gLaArhilodHRwOi8vY3JsMy5kaWdpY2VydC5jb20vT21uaXJvb3QyMDI1LmNy
+     bDBbBgNVHSAEVDBSMAwGCiqGSIb3Y2QFCwQwCAYGZ4EMAQICMDgGCmCGSAGG/WwA
+     AgQwKjAoBggrBgEFBQcCARYcaHR0cHM6Ly93d3cuZGlnaWNlcnQuY29tL0NQUzAN
+     BgkqhkiG9w0BAQsFAAOCAQEAWgDobaZ4Dq8zSOdyWvCa+Tad60OIwE9qkz2o33KF
+     CcAM/CvxXrcXTTYo9VJHninE+G9SguIdukkDDAOHMT8WvsqomydMXknQJVbREOAX
+     KUKgS5q0/9ou9N1FjJvkhPGFzAbuLnSJtLomfJPxHW4h3l6bdliQodVQXd3xUbXR
+     qTKNUbF9bIh4601+KhyZL0u0B/eTppf/1O5S+qFAyRADr1lvfIeNHZv11iyf4u7e
+     uLBsXjyT3vPwxrihpAwB5pu/DhJWh4iv70Q7pcvAaRRfiJgMj3A0fFgvqvGbW9jm
+     t04+Cr/PjpWeMFt3KKj3DRh4jJKjJUGt+JxdGGJ4tCGyCw==
+     -----END CERTIFICATE-----
+  '')
+];
+```
+
+Related discussions:
+
+- https://bbs.archlinux.org/viewtopic.php?id=262737
+- https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=962596
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111699
+base-commit: a3a531071598cad0c604850ad68ea9bb7573612a
