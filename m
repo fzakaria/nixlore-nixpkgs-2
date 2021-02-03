@@ -1,35 +1,50 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "Matt Snider" <matt.snider@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ankisyncd: 2.1.0 -> 2.2.0
-Date: Wed, 03 Feb 2021 13:37:21 +0000
-Message-ID: <111755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ankisyncd: update repository org from unmaintained tsudoku -> ankicommunity
+Date: Wed, 03 Feb 2021 13:37:22 +0000
+Message-ID: <111755.patch.24740ce56896@nixpkgs.nixlore.dev>
+In-Reply-To: <111755@nixpkgs.nixlore.dev>
+References: <111755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111755/commits/24740ce5689635a22b4fb570fe82df7051b21bf0
 X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently ankisyncd uses the [tsudoko/anki-sync-server repository](https://github.com/tsudoko/anki-sync-server) which does not appear to maintained. The repository [ankicommunity/anki-sync-server](https://github.com/ankicommunity/anki-sync-server/) is actively maintained. In [this comment](https://github.com/ankicommunity/anki-sync-server/issues/33#issuecomment-711421178) the maintainer goes over the history of the repo and its connection to the original from dsnopek, and the fork from tsudoku.
-
 See #107526
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111755
-base-commit: a9ad537c11dd394e90311a35d6c7ba3e0d1c4064
+ pkgs/servers/ankisyncd/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
+index e10986701237..598483575cdc 100644
+--- a/pkgs/servers/ankisyncd/default.nix
++++ b/pkgs/servers/ankisyncd/default.nix
+@@ -6,12 +6,12 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ankisyncd";
+-  version = "2.1.0";
++  version = "2.2.0";
+   src = fetchFromGitHub {
+-    owner = "tsudoko";
++    owner = "ankicommunity";
+     repo = "anki-sync-server";
+     rev = version;
+-    sha256 = "6a140afa94fdb1725fed716918875e3d2ad0092cb955136e381c9d826cc4927c";
++    sha256 = "196xhd6vzp1ncr3ahz0bv0gp1ap2s37j8v48dwmvaywzayakqdab";
+   };
+   format = "other";
+ 
+@@ -60,8 +60,8 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Self-hosted Anki sync server";
+     maintainers = with maintainers; [ matt-snider ];
+-    homepage = "https://github.com/tsudoko/anki-sync-server";
+-    license = licenses.agpl3;
++    homepage = "https://github.com/ankicommunity/anki-sync-server";
++    license = licenses.agpl3Only;
+     platforms = platforms.linux;
+   };
+ }
