@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Cmdv" <Cmdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 2019-05-03 -> 0.0.3
-Date: Wed, 03 Feb 2021 09:27:22 +0000
-Message-ID: <111698.merged.1612344442@nixpkgs.nixlore.dev>
-In-Reply-To: <111698@nixpkgs.nixlore.dev>
-References: <111698@nixpkgs.nixlore.dev>
+Subject: Alternative solutions to building ghc compiler from scratch?
+Date: Wed, 03 Feb 2021 09:29:18 +0000
+Message-ID: <111721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111698
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111721
+X-GitHub-Login: Cmdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdf227415c6183fbc08488614f5d4fc29f2f2edd.
+## Issue description
+When using nix with Haskell, if the project I invoke isn't using a version of ghc I've already built via nix. Then the whole process has to happen again. Unfortunately for my self I'm on MacOs and this process can take 6-8 hours! 😞
+
+(Also with only 2 versions of ghc & 4-5 projects, it's taken up 115gig of hard drive space 😨 )
+
+### Question
+Is there an alternate way of achieving quicker build times or could it instead just pull down a pre compiled ghc?
+Hopefully my question isn't too naive, I've tried looking for a solution through other peoples projects, blog posts, FP slack etc, but to no avail.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/111721
