@@ -1,97 +1,82 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ca.nix: manually trust Apple IST CA 2 intermediate certificate
-Date: Wed, 03 Feb 2021 04:35:23 +0000
-Message-ID: <111699.patch.31a32e564c23@nixpkgs.nixlore.dev>
-In-Reply-To: <111699@nixpkgs.nixlore.dev>
-References: <111699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] U-Boot: Adds Orange Pi 3 build
+Date: Wed, 03 Feb 2021 04:39:17 +0000
+Message-ID: <111700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111699/commits/31a32e564c23c2647bac90a92bef0fbdb360d1ae
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111700
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting in version 3.60, NSS (Mozilla's SSL library) removes trust
-for the GeoTrust Global CA root certificate. This was a root
-certificate managed by Symtantec that is being gradually phased out
-(https://wiki.mozilla.org/CA/Additional_Trust_Changes#Symantec).
+### **This PR will function when U-Boot have released [`v2021.04` where Orange Pi 3 support has been upstreamed](https://github.com/u-boot/u-boot/commit/c81877a919d2ae214650b4f10b862dd62f0284a7):**
 
-Unfortunately, some intermediate certificates in use still rely on
-GeoTrust Global CA. Specifically, Apple IST CA 2 intermediate
-certificate is still in use by Apple (https://crt.sh/?caid=1597) and
-used for:
+###### Motivation for this change
 
-- api.push.apple.com
-- api.sandbox.push.apple.com
-- browserbench.org
-- foundationdb.org
-- store.storeimages.cdn-apple.com
+Getting NixOS bootable on the Orange Pi 3 along with Wiki documentation.
 
-and potentially others
-(https://crt.sh/?Identity=%25&iCAID=1597&exclude=expired).
+This adds a new attrname (attribute name) called `armTrustedFirmwareAllwinnerH6` that is necessary to make ATF (Arm Trusted Firmware) function on this board. This new attrname sets `platform = "sun50i_h6"` unlike `armTrustedFirmwareAllwinner` which sets only `sun50i_a64`. This ignores [this section of the U-Boot README from Sunxi](https://github.com/u-boot/u-boot/blob/e72a6be4fc071930016903638e1e493ab5d3be8a/board/sunxi/README.sunxi64#L54-L56) and assumes that `sun50i_a64` is the only value required for Sunxi boards:
 
-This adds trust to the Apple intermediate certificate to avoid this
-issue. Mozilla whitelists this manually via the
-b5cf82d47ef9823f9aa78f123186c52e8879ea84b0f822c91d83e04279b78fd5
-fingerprint, but only for the Firefox web browser.
+> The platform target "sun50i_a64" covers all boards with either an Allwinner
+A64 or H5 SoC (since they are very similar). For boards with an Allwinner H6
+SoC use "sun50i_h6".
 
-Interestingly, Apple IST CA 2 is also signed by the valid Baltimore
-CyberTrust Root, in addition to GeoTrust Global CA. But, the above
-hosts return only the GeoTrust Global one.
+https://github.com/NixOS/nixpkgs/blob/0cbb80e7f162fac25fdd173d38136068ed6856bb/pkgs/misc/arm-trusted-firmware/default.nix#L77-L80
+
+It may be a good idea to change `armTrustedFirmwareAllwinner` to something like `armTrustedFirmwareAllwinnerA64` based on this.
+
+@samueldr suggests the following in IRC:
+```
+<samueldr> one way I'd like to redesign the trusted firmware derivation may be to either make it an attrset or a function, both serving to ask "configuration xx_yy of ATF please"
+<samueldr> so `buildArmTrustedFirmware "sun50i_a64"` or `buildArmTrustedFirmware.sun50i_a64`
+<samueldr> uh
+<samueldr> or `armTrustedFirmware.sun50i_a64`
+<samueldr> the idea being to use exactly the config names
+<samueldr> hm, not sure it's worth it
+<samueldr> might just want to rename the existing attributes, it's already setup like u-boot is
+<samueldr> so instead of S905, Gxbb... instead of Allwinner Sun50iA64 and Sun50iH6
+<samueldr> that would more closely mirror the u-boot setup, where the attrnames come from the defconfig built
+```
+### If you want to boot on the Orange Pi Zero using this PR.
+```
+# Clone my repository and checkout my changes branch
+git clone https://github.com/MatthewCroughan/nixpkgs.git
+git checkout add-ubootOrangePi3
+
+# Cross compile U-Boot
+nix-build -I ./ -v -A pkgsCross.aarch64-multiplatform.ubootOrangePi3
+
+# Flash the NixOS Installer image for 
+# for aarch64 You can get it from here:
+# https://hydra.nixos.org/job/nixos/release-20.09/nixos.sd_image.aarch64-linux
+dd if=<aarch64-installer-image> of=/dev/mmcblkX
+
+# Flash U-Boot over top the NixOS Installer image
+dd if=u-boot-sunxi-with-spl.bin of=/dev/mmcblkX bs=1024 seek=8
+```
+The board should now boot into the NixOS installer image, this can be verified over serial.
+Since this board has little ram, you may need to use a swapfile in order to install NixOS with `nixos-install`.
+```
+fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/security/ca.nix | 41 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 40 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/security/ca.nix b/nixos/modules/security/ca.nix
-index 1c4ee421fc56..c92f4290b373 100644
---- a/nixos/modules/security/ca.nix
-+++ b/nixos/modules/security/ca.nix
-@@ -79,7 +79,46 @@ in
- 
-   config = {
- 
--    security.pki.certificateFiles = [ "${cacertPackage}/etc/ssl/certs/ca-bundle.crt" ];
-+    security.pki.certificateFiles = [
-+      "${cacertPackage}/etc/ssl/certs/ca-bundle.crt"
-+
-+      # GeoTrust Global CA is removed from NSS in version 3.60.
-+      # Unfortunately, some Apple hosts (api.push.apple.com &
-+      # store.storeimages.cdn-apple.com) still use certificates signed
-+      # by this root. To avoid, breaking these, Apple IST CA 2
-+      # intermediate certificate is enabled here. You can inspect this
-+      # CA at https://crt.sh/?caid=1597.
-+      (builtins.toFile "Apple_IST_CA_2.crt" ''
-+         Apple IST CA 2
-+         -----BEGIN CERTIFICATE-----
-+         MIIEnjCCA4agAwIBAgIQBVLH7/7sKSup8Th7B6+SnzANBgkqhkiG9w0BAQsFADBa
-+         MQswCQYDVQQGEwJJRTESMBAGA1UEChMJQmFsdGltb3JlMRMwEQYDVQQLEwpDeWJl
-+         clRydXN0MSIwIAYDVQQDExlCYWx0aW1vcmUgQ3liZXJUcnVzdCBSb290MB4XDTE4
-+         MTIxMjEyMDAwMFoXDTI1MDUwNzEyMDAwMFowYjEcMBoGA1UEAxMTQXBwbGUgSVNU
-+         IENBIDIgLSBHMTEgMB4GA1UECxMXQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzAR
-+         BgNVBAoTCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMIIBIjANBgkqhkiG9w0BAQEF
-+         AAOCAQ8AMIIBCgKCAQEA0JOhHUdDIBayC2vrw9W06MeYzfPev+hN6eM2gAf8RRtq
-+         fEWGrlbTpAl/YQ1rXX5Sa320yDnE9Gc694POGW+GL35FfkccZ1LKlQVd4jZRhcDU
-+         Z4A1bxXdPv0d0v2PNFDY7HYqvuPT2uT9yOsoApYRlxdhHOnEWTtC3DLRCR3aptFD
-+         hv9esryMz2bbAYsCrpRI8ziP/eoyqAjshpdRlCQ+SUmWU+h5oUCB6QW7k5VR/OP9
-+         fBFL954IsxVJFQf50Tegm0sy9rXE3GrR/Art9uDFKaCoi3H+DZK8/lRwGAptx+0M
-+         +8ktBsOMhfzLhlzWNo4Siwl/+xkaONXwlDB6D6aM8wIDAQABo4IBVjCCAVIwHQYD
-+         VR0OBBYEFNh6lER8kHCQFp7dF5wBRAOG1iopMB8GA1UdIwQYMBaAFOWdWTCCR1jM
-+         rPoIVDaGezq1BE3wMA4GA1UdDwEB/wQEAwIBhjAdBgNVHSUEFjAUBggrBgEFBQcD
-+         AQYIKwYBBQUHAwIwEgYDVR0TAQH/BAgwBgEB/wIBADA0BggrBgEFBQcBAQQoMCYw
-+         JAYIKwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2ljZXJ0LmNvbTA6BgNVHR8EMzAx
-+         MC+gLaArhilodHRwOi8vY3JsMy5kaWdpY2VydC5jb20vT21uaXJvb3QyMDI1LmNy
-+         bDBbBgNVHSAEVDBSMAwGCiqGSIb3Y2QFCwQwCAYGZ4EMAQICMDgGCmCGSAGG/WwA
-+         AgQwKjAoBggrBgEFBQcCARYcaHR0cHM6Ly93d3cuZGlnaWNlcnQuY29tL0NQUzAN
-+         BgkqhkiG9w0BAQsFAAOCAQEAWgDobaZ4Dq8zSOdyWvCa+Tad60OIwE9qkz2o33KF
-+         CcAM/CvxXrcXTTYo9VJHninE+G9SguIdukkDDAOHMT8WvsqomydMXknQJVbREOAX
-+         KUKgS5q0/9ou9N1FjJvkhPGFzAbuLnSJtLomfJPxHW4h3l6bdliQodVQXd3xUbXR
-+         qTKNUbF9bIh4601+KhyZL0u0B/eTppf/1O5S+qFAyRADr1lvfIeNHZv11iyf4u7e
-+         uLBsXjyT3vPwxrihpAwB5pu/DhJWh4iv70Q7pcvAaRRfiJgMj3A0fFgvqvGbW9jm
-+         t04+Cr/PjpWeMFt3KKj3DRh4jJKjJUGt+JxdGGJ4tCGyCw==
-+         -----END CERTIFICATE-----
-+      '')
-+    ];
- 
-     # NixOS canonical location + Debian/Ubuntu/Arch/Gentoo compatibility.
-     environment.etc."ssl/certs/ca-certificates.crt".source = caCertificates;
+GitHub: https://github.com/NixOS/nixpkgs/pull/111700
+base-commit: a3a531071598cad0c604850ad68ea9bb7573612a
