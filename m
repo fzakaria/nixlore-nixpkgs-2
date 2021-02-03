@@ -1,35 +1,34 @@
-From: "MazeChaZer" <MazeChaZer@users.noreply.github.com>
+From: =?utf-8?q?Jonas_Sch=C3=BCrmann?= <me@jonas-schuermann.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.mps: fix license
-Date: Wed, 03 Feb 2021 11:29:19 +0000
-Message-ID: <111737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.mps: fix license
+Date: Wed, 03 Feb 2021 11:29:20 +0000
+Message-ID: <111737.patch.8982abf3d5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <111737@nixpkgs.nixlore.dev>
+References: <111737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111737/commits/8982abf3d5b38ea68748e1bbf855042d5a64c332
 X-GitHub-Login: MazeChaZer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Jetbrains MPS is licensed under the Apache 2.0 license and all third-party
 libraries use proper open source licenses as well, so I see no reason why MPS
 would be marked as unfree.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111737
-base-commit: 993bbf7581527a8be13713e34d495127a9fc88d9
+ pkgs/applications/editors/jetbrains/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index c2415cf4f21b..6934b0611e80 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -336,7 +336,7 @@ in
+     name = "mps-${version}";
+     version = "2020.3"; /* updated by script */
+     description = "Create your own domain-specific language";
+-    license = lib.licenses.unfree;
++    license = lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/mps/2020.3/MPS-${version}.tar.gz";
+       sha256 = "0dr1z2sxarz1xif4swxx28hpzsyjd86m0c3xdaw5lmpqwqlzvc5h"; /* updated by script */
