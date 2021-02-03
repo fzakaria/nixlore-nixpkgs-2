@@ -1,27 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage1: chroot stage 2 init exists check so symlink resolve
-Date: Wed, 03 Feb 2021 20:50:46 +0000
-Message-ID: <111802.rc569738879@nixpkgs.nixlore.dev>
-In-Reply-To: <111802.rc569738668@nixpkgs.nixlore.dev>
-References: <111802@nixpkgs.nixlore.dev> <111802.rc569738668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmium-tool: 1.13.0 -> 1.13.1
+Date: Wed, 03 Feb 2021 20:52:02 +0000
+Message-ID: <111799.r582790265@nixpkgs.nixlore.dev>
+In-Reply-To: <111799@nixpkgs.nixlore.dev>
+References: <111799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111802#discussion_r569738879
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111799#pullrequestreview-582790265
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -614,10 +614,9 @@ echo /sbin/modprobe > /proc/sys/kernel/modprobe
-> [...]
->  # Start stage 2.  `switch_root' deletes all files in the ramfs on the
-> -# current root.  Note that $stage2Init might be an absolute symlink,
-> -# in which case "-e" won't work because we're not in the chroot yet.
-> -if [ ! -e "$targetRoot/$stage2Init" ] && [ ! -L "$targetRoot/$stage2Init" ] ; then
-> -    echo "stage 2 init script ($targetRoot/$stage2Init) not found"
-> +# current root.  The path has to be valid in the chroot not outside.
-> +if ! chroot "$targetRoot" [ -e "$stage2Init" ] ; then
-> +    echo "stage 2 init script ($stage2Init under $tagetRoot) not found"
+Approved.
 
-Is it possible to use shellcheck on this script?
+:+1: change LGTM
+:+1: commit LGTM
+:heavy_check_mark: `osmium` command seems to work (tested `osmium --help` and `osmium --version`)
+
+:shipit: Ship it!
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
