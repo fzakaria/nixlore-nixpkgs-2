@@ -1,22 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 4.5.0 -> 4.6.0
-Date: Wed, 03 Feb 2021 13:53:27 +0000
-Message-ID: <111687.c772522144@nixpkgs.nixlore.dev>
-In-Reply-To: <111687@nixpkgs.nixlore.dev>
-References: <111687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone-browser: use Qt 5.15
+Date: Wed, 03 Feb 2021 13:56:01 +0000
+Message-ID: <111758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111687#issuecomment-772522144
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111758
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The curl package still uses the `.dev` output.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/104474
 
-```
-pkgs/tools/networking/curl/default.nix
-93:    ++ lib.optional wolfsslSupport "--with-wolfssl=${wolfssl.dev}"
-```
+###### Things done
 
-I'm not sure removing the outputs is desirable, but I don't have a strong opinion about it either. I'm likely the wrong person to review this.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111758
+base-commit: 5c7a370a208d93d458193fc05ed84ced0ba7f387
