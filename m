@@ -1,15 +1,19 @@
-From: "demyanrogozhin" <demyanrogozhin@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particl-core: 0.19.1.1 -> 0.19.2.3
-Date: Wed, 03 Feb 2021 21:41:07 +0000
-Message-ID: <111803.c772843119@nixpkgs.nixlore.dev>
-In-Reply-To: <111803@nixpkgs.nixlore.dev>
-References: <111803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protolock: 0.15.0 -> 0.15.1
+Date: Wed, 03 Feb 2021 21:42:30 +0000
+Message-ID: <111811.r582828962@nixpkgs.nixlore.dev>
+In-Reply-To: <111811@nixpkgs.nixlore.dev>
+References: <111811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111803#issuecomment-772843119
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111811#pullrequestreview-582828962
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM :shipit:
+Approved.
+
+LGTM
+
+Reviewed-by: groodt <groodt@users.noreply.github.com>
