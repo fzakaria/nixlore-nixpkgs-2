@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cmd2: 1.4.0 -> 1.5.0
-Date: Wed, 03 Feb 2021 05:42:38 +0000
-Message-ID: <111707.patch.d298874b9ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <111707@nixpkgs.nixlore.dev>
-References: <111707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python37Packages.google-*: Update, others
+Date: Wed, 03 Feb 2021 05:45:29 +0000
+Message-ID: <111686.rc569146230@nixpkgs.nixlore.dev>
+In-Reply-To: <111686.patch.2ecc4cd19fd4@nixpkgs.nixlore.dev>
+References: <111686@nixpkgs.nixlore.dev> <111686.patch.2ecc4cd19fd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111707/commits/d298874b9ff9f36b8e8b198eb5ccef1159347537
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111686#discussion_r569146230
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cmd2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+> @@ -36,6 +37,7 @@ buildPythonPackage rec {
+>      ipython
+>      mock
+>      pandas
+> +    psutil
 
-diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
-index bafdb9cb95da..a6b49d32bcb9 100644
---- a/pkgs/development/python-modules/cmd2/default.nix
-+++ b/pkgs/development/python-modules/cmd2/default.nix
-@@ -6,11 +6,11 @@
- }:
- buildPythonPackage rec {
-   pname = "cmd2";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e59fa932418603af4e046a96c8985812b05af8a73bfd9d7a386cd1b02c6ab687";
-+    sha256 = "701a8c9975c4abc45e5d13906ab149f959f812869106347323a3f89ac0e82a62";
-   };
- 
-   LC_ALL="en_US.UTF-8";
+```suggestion
+    psutil
+    google-cloud-storage
+```
+```
+builder for '/nix/store/q5dlb6bcnpwbdklfp440rnn0w04jibdk-python3.8-google-cloud-bigquery-2.7.0.drv' failed with exit code 2; last 10 log lines:
+  Traceback:
+  /nix/store/wkw6fsjasr7jbbrlakxxpbiapa8hws42-python3-3.8.7/lib/python3.8/importlib/__init__.py:127: in import_module
+      return _bootstrap._gcd_import(name[level:], package, level)
+  tests/system/test_client.py:72: in <module>
+      from google.cloud import storage
+  E   ImportError: cannot import name 'storage' from 'google.cloud' (unknown location)
+```
