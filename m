@@ -1,58 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.convertdate: 2.2.1 -> 2.3.0
-Date: Wed, 03 Feb 2021 17:59:00 +0000
-Message-ID: <111785.patch.44059c4aff9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.holidays: 0.10.3 -> 0.10.5.2
+Date: Wed, 03 Feb 2021 17:59:01 +0000
+Message-ID: <111785.patch.d8b6ab7bbabb@nixpkgs.nixlore.dev>
 In-Reply-To: <111785@nixpkgs.nixlore.dev>
 References: <111785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785/commits/44059c4aff9cb1bb592ead295c23be9d54e9b3fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785/commits/d8b6ab7bbabb7339ed0bb572c63df8ae41d5c1c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/convertdate/default.nix    | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ .../python-modules/holidays/default.nix       | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/convertdate/default.nix b/pkgs/development/python-modules/convertdate/default.nix
-index 60eedd3ec177..f285a74e5449 100644
---- a/pkgs/development/python-modules/convertdate/default.nix
-+++ b/pkgs/development/python-modules/convertdate/default.nix
-@@ -1,18 +1,31 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pymeeus, pytz }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pymeeus
-+, pytz
-+, pytestCheckHook
-+}:
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index 789dc57a571a..3ac51ac050fb 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -3,25 +3,46 @@
+ , fetchPypi
+ , convertdate
+ , dateutil
++, hijri-converter
+ , korean-lunar-calendar
+ , six
++, python
++, flake8
+ }:
  
  buildPythonPackage rec {
-   pname = "convertdate";
--  version = "2.2.1";
-+  version = "2.3.0";
+   pname = "holidays";
+-  version = "0.10.3";
++  version = "0.10.5.2";
  
-   # Tests are not available in the PyPI tarball so use GitHub instead.
-   src = fetchFromGitHub {
-     owner = "fitnr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1xgi7x9b9kxm0q51bqnmwdm5lp8vwhx5yk4d1b23r37spz9dbhw5";
-+    sha256 = "17j188zlp46zmq8qyy4z4f9v25l3zibkwzj8wp4fxqgimjnfj2nr";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "839281f2b1ae7ac576da7951472482f6e714818296853107ea861fa60f5013cc";
++    sha256 = "0g4hqbb94cwxlcwsjzrzxzlann1ks2r4mgnfzqz74a2rg1nih5zd";
    };
  
--  propagatedBuildInputs = [ pymeeus pytz ];
-+  propagatedBuildInputs = [
-+    pymeeus
-+    pytz
-+  ];
++  postPatch = ''
++    # ignore too long line issues
++    # https://github.com/dr-prodigy/python-holidays/issues/423
++    substituteInPlace tests.py \
++      --replace "flake8.get_style_guide(ignore=[" "flake8.get_style_guide(ignore=['E501', "
++  '';
++
++
+   propagatedBuildInputs = [
+     convertdate
+     dateutil
++    hijri-converter
+     korean-lunar-calendar
+     six
+   ];
 +
 +  checkInputs = [
-+    pytestCheckHook
++    flake8
 +  ];
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest
++  '';
++
+   pythonImportsCheck = [ "holidays" ];
  
    meta = with lib; {
-     homepage = "https://github.com/fitnr/convertdate";
