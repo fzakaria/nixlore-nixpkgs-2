@@ -1,46 +1,36 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rt{audio,midi}: refactor
-Date: Wed, 03 Feb 2021 09:21:58 +0000
-Message-ID: <111621.c772361021@nixpkgs.nixlore.dev>
-In-Reply-To: <111621@nixpkgs.nixlore.dev>
-References: <111621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
+Date: Wed, 03 Feb 2021 09:22:26 +0000
+Message-ID: <111720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111621#issuecomment-772361021
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111720
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111621` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 2.0.1
 
-  1 package marked as broken and skipped:
+Change log: https://github.com/zalando/patroni/blob/master/docs/releases.rst#version-201
 
-- giada
+Should fix the build issue detected in #111717.
 
-  3 packages failed to build:
+###### Things done
 
-- polyphone
-- sdrangel
-- vcv-rack
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  16 packages built:
-
-- csound-qt
-- cubicsdr
-- gqrx
-- gr-ais
-- gr-gsm
-- gr-osmosdr
-- pianobooster
-- python37Packages.soapysdr-with-plugins
-- python38Packages.soapysdr-with-plugins
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- rtaudio
-- rtl_433
-- rtmidi
-- soapyaudio
-- soapysdr-with-plugins
-
-(build failures all replicable on master)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111720
+base-commit: df18d77f1ea455909d0799edfa2e425aa04faf14
