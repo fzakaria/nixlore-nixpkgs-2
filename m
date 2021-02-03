@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] etebase-server: init at 0.7.0
-Date: Wed, 03 Feb 2021 13:47:36 +0000
-Message-ID: <104003.c772518158@nixpkgs.nixlore.dev>
+Date: Wed, 03 Feb 2021 17:11:06 +0000
+Message-ID: <104003.c772671410@nixpkgs.nixlore.dev>
 In-Reply-To: <104003@nixpkgs.nixlore.dev>
 References: <104003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104003#issuecomment-772518158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104003#issuecomment-772671410
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
