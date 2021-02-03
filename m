@@ -1,17 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Remove Ruby 2.5
-Date: Wed, 03 Feb 2021 05:24:41 +0000
-Message-ID: <111662.r582013322@nixpkgs.nixlore.dev>
-In-Reply-To: <111662@nixpkgs.nixlore.dev>
-References: <111662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.49.0 -> 0.50.0
+Date: Wed, 03 Feb 2021 05:30:51 +0000
+Message-ID: <111704.c772241938@nixpkgs.nixlore.dev>
+In-Reply-To: <111704@nixpkgs.nixlore.dev>
+References: <111704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111662#pullrequestreview-582013322
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111704#issuecomment-772241938
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 111704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+  1 package built:
+
+- starship
