@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.33.9 -> 0.34.1
-Date: Wed, 03 Feb 2021 12:07:19 +0000
-Message-ID: <111742.patch.d716b23369c4@nixpkgs.nixlore.dev>
-In-Reply-To: <111742@nixpkgs.nixlore.dev>
-References: <111742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
+Date: Wed, 03 Feb 2021 12:11:36 +0000
+Message-ID: <111720.c772462940@nixpkgs.nixlore.dev>
+In-Reply-To: <111720@nixpkgs.nixlore.dev>
+References: <111720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111742/commits/d716b23369c44513ba401c662068f94a002c9626
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111720#issuecomment-772462940
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index d43c121bbf56..68a6660db9f3 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.33.9";
-+  version = "0.34.1";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1q3w2wv4lTIYPTO3weuZ0C2KeXcFWVV5KRJw2YRNWSE=";
-+    sha256 = "sha256-XwXGhFyPsJWHWea3Cj3X6mOV/oseaRAMaEHoppX+WRw=";
-   };
- 
-   vendorSha256 = null;
+Result of `nixpkgs-review pr 111720` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pysyncobj
+- python38Packages.pysyncobj
+- python39Packages.pysyncobj
