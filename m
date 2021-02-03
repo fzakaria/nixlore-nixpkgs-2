@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package auctex fails to be fetched
-Date: Wed, 03 Feb 2021 14:15:22 +0000
-Message-ID: <110796.c772541583@nixpkgs.nixlore.dev>
-In-Reply-To: <110796@nixpkgs.nixlore.dev>
-References: <110796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
+Date: Wed, 03 Feb 2021 14:55:02 +0000
+Message-ID: <110813.c772569210@nixpkgs.nixlore.dev>
+In-Reply-To: <110813@nixpkgs.nixlore.dev>
+References: <110813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110796#issuecomment-772541583
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-772569210
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They compress older versions for some reason. In principle, Nix could try to fetch both `X` and `X.lz` and use the first successful result.
+@SuperSandro2000 Looks like the output matches our expectation. The only exception is the failing `writers` test -- the fact that it fails with a `log was empty` error may have been caused by a problem with the build infrastructure. Not sure, if we can redo that build.
+
+The rest (I believe) should not cause any problems.
