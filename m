@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: 11.0.9+11 -> 11.0.10+9
-Date: Wed, 03 Feb 2021 07:17:25 +0000
-Message-ID: <110821.c772292293@nixpkgs.nixlore.dev>
-In-Reply-To: <110821@nixpkgs.nixlore.dev>
-References: <110821@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry PI 3: pitft35-resistive device-tree overlay help needed
+Date: Wed, 03 Feb 2021 08:43:09 +0000
+Message-ID: <111012.c772337508@nixpkgs.nixlore.dev>
+In-Reply-To: <111012@nixpkgs.nixlore.dev>
+References: <111012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110821#issuecomment-772292293
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111012#issuecomment-772337508
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+One question is how to pass extra parameters supported by kernel cmdline `dtoverlay=pitft35-resistive,rotate=90,speed=32000000,fps=20` to nixpkgs device tree overlay / `fdtoverlay` calls?
