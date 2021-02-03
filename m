@@ -1,32 +1,44 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab-runner: warn about possible secrets leak
-Date: Wed, 03 Feb 2021 15:20:16 +0000
-Message-ID: <111768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab-runner: warn about possible secrets leak
+Date: Wed, 03 Feb 2021 15:20:17 +0000
+Message-ID: <111768.patch.bdc96d33511d@nixpkgs.nixlore.dev>
+In-Reply-To: <111768@nixpkgs.nixlore.dev>
+References: <111768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111768/commits/bdc96d33511d95a783ead5533b0d866b0a251aab
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes https://github.com/NixOS/nixpkgs/issues/111746
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111768
-base-commit: ab5a9d5746c910ceb9b60193bf135510c3f32010
+ .../services/continuous-integration/gitlab-runner.nix     | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+index 2c6d9530a6b8..15c37c2bc76d 100644
+--- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+@@ -339,6 +339,9 @@ in
+               <literal>CI_SERVER_URL=&lt;CI server URL&gt;</literal>
+ 
+               <literal>REGISTRATION_TOKEN=&lt;registration secret&gt;</literal>
++
++              WARNING: make sure to use quoted absolute path,
++              or it is going to be copied to Nix Store.
+             '';
+           };
+           registrationFlags = mkOption {
+@@ -523,7 +526,10 @@ in
+     };
+   };
+   config = mkIf cfg.enable {
+-    warnings = optional (cfg.configFile != null) "services.gitlab-runner.`configFile` is deprecated, please use services.gitlab-runner.`services`.";
++    warnings = (mapAttrsToList
++      (n: v: "services.gitlab-runner.services.${n}.`registrationConfigFile` points to a file in Nix Store. You should use quoted absolute path to prevent this.")
++      (filterAttrs (n: v: isStorePath v.registrationConfigFile) cfg.services))
++    ++ optional (cfg.configFile != null) "services.gitlab-runner.`configFile` is deprecated, please use services.gitlab-runner.`services`.";
+     environment.systemPackages = [ cfg.package ];
+     systemd.services.gitlab-runner = {
+       description = "Gitlab Runner";
