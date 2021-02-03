@@ -1,24 +1,19 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: k3s doesn't work with unified cgroups and the docker runtime
-Date: Wed, 03 Feb 2021 23:30:22 +0000
-Message-ID: <111835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: fix for security advisory 2020-2
+Date: Wed, 03 Feb 2021 23:33:38 +0000
+Message-ID: <111833.c772900746@nixpkgs.nixlore.dev>
+In-Reply-To: <111833@nixpkgs.nixlore.dev>
+References: <111833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111835
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111833#issuecomment-772900746
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+https://lists.infradead.org/pipermail/hostap/2021-February/039294.html
 
-nixpkgs has moved to unified cgroups (woo :tada:) as of recently (https://github.com/NixOS/nixpkgs/issues/73800).
+Apparently this was part of the last Android Security Bulletin before it was upstreamed.
 
-Unfortunately, k3s fails to start correctly with unified cgroups without https://github.com/k3s-io/k3s/pull/2844, which isn't included in a release yet.
-
-Until that lands in a release and nixpkgs is updated, it can be worked around by setting `systemd.enableUnifiedCgroupHierarchy = false;`
-
-I intend to work on fixing this; I'll drop any notes along the way in this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/111835
+The CVE identifier is CVE-2021-0326.
