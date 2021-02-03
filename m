@@ -1,70 +1,19 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: 2.0.1 -> 2.0.2
-Date: Wed, 03 Feb 2021 19:38:47 +0000
-Message-ID: <111796.patch.37fd365c4a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <111796@nixpkgs.nixlore.dev>
-References: <111796@nixpkgs.nixlore.dev>
+Subject: Re: Nearly all services assume coreutils is present / systemd-confinement doesn't
+Date: Wed, 03 Feb 2021 19:39:21 +0000
+Message-ID: <111723.c772770861@nixpkgs.nixlore.dev>
+In-Reply-To: <111723@nixpkgs.nixlore.dev>
+References: <111723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111796/commits/37fd365c4a2c751167e176198c591073400aa428
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111723#issuecomment-772770861
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e52a344b6541662fc1473fdd3bf7a62443a46206)
----
- pkgs/os-specific/linux/zfs/default.nix | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+> If people commonly expect that path is included in confinement.packages we could change the default, but given that it will be painful in terms of backwards-compatibility (eg. existing services using the module silently get new store paths in the chroot) I'd rather see very convincing arguments why this would be a good default.
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index b23581c5fddb..ad4bb3c9e46f 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch
-+{ lib, stdenv, fetchFromGitHub
- , autoreconfHook, utillinux, nukeReferences, coreutils
- , perl, buildPackages
- , configFile ? "all"
-@@ -21,12 +21,6 @@ let
-   buildKernel = any (n: n == configFile) [ "kernel" "all" ];
-   buildUser = any (n: n == configFile) [ "user" "all" ];
- 
--  # remove this patch at the next ZFS release (> 2.0.1)
--  reapplyPathSanitizerPatch = fetchpatch {
--    url = "https://github.com/openzfs/zfs/commit/03f036cbccdd8699f5fe8540ef317595a35bceb8.patch";
--    sha256 = "c157bbb6551a4e720c3faba005e1b72e4692d304c6ff5e0e685691bd47197dca";
--  };
--
-   common = { version
-     , sha256
-     , extraPatches ? []
-@@ -192,11 +186,9 @@ in {
-     # incompatibleKernelVersion = "4.20";
- 
-     # this package should point to the latest release.
--    version = "2.0.1";
-+    version = "2.0.2";
- 
--    sha256 = "0wmw823ildwm9rcfyk22pvzg100yhps3y9hfjlrpspfd1hhkbp0d";
--
--    extraPatches = [ reapplyPathSanitizerPatch ];
-+    sha256 = "sha256-KzrRQwfQRvIQkHG5mj6cGBdcv2VEhC5y7bi09DaKqhY=";
-   };
- 
-   zfsUnstable = common {
-@@ -204,11 +196,9 @@ in {
-     # incompatibleKernelVersion = "4.19";
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "2.0.1";
--
--    sha256 = "0wmw823ildwm9rcfyk22pvzg100yhps3y9hfjlrpspfd1hhkbp0d";
-+    version = "2.0.2";
- 
--    extraPatches = [ reapplyPathSanitizerPatch ];
-+    sha256 = "sha256-KzrRQwfQRvIQkHG5mj6cGBdcv2VEhC5y7bi09DaKqhY=";
-   };
- }
- 
+I agree. I'd expect the risk to be low, seeing as that list of default paths hasn't really changed in the past 9 years, but it's a valid point. I would really prefer it if services were explicit about their dependencies. That's… rather impactful though, which is why I wanted to create this issue.
+
+I'm not entirely sure to what extent those hardcoded extra paths are actually necessary, except that now services of course depend on it and it's going to be difficult to change. I do think it would be a good idea if services listed their dependencies explicitly. Perhaps this should be an RFC instead? Not entirely up-to-date on the process any more...
