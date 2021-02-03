@@ -1,45 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sensu-go-agent: 6.1.2 -> 6.2.3
-Date: Wed, 03 Feb 2021 23:43:23 +0000
-Message-ID: <111838.patch.2ba43fb19146@nixpkgs.nixlore.dev>
-In-Reply-To: <111838@nixpkgs.nixlore.dev>
-References: <111838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: fix for security advisory 2020-2
+Date: Wed, 03 Feb 2021 23:45:20 +0000
+Message-ID: <111833.r582902948@nixpkgs.nixlore.dev>
+In-Reply-To: <111833@nixpkgs.nixlore.dev>
+References: <111833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111838/commits/2ba43fb19146a59e5151b6f79aaa6e289c097bfe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111833#pullrequestreview-582902948
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/sensu-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
-index 6755aeb9968c..e63cf4851668 100644
---- a/pkgs/servers/monitoring/sensu-go/default.nix
-+++ b/pkgs/servers/monitoring/sensu-go/default.nix
-@@ -4,19 +4,19 @@ let
-   generic = { subPackages, pname, postInstall ? "" }:
-     buildGoModule rec {
-       inherit pname;
--      version = "6.1.2";
-+      version = "6.2.3";
-       shortRev = "3a1ac58"; # for internal version info
- 
-       src = fetchFromGitHub {
-         owner = "sensu";
-         repo = "sensu-go";
-         rev = "v${version}";
--        sha256 = "1g4vh4ay5m3sl00j8rn4db87kfdyxcmnaf0rxnv4ah2fbj5nrh2n";
-+        sha256 = "sha256-8+ibl2D8hSzFV+snJAxRNTiyYqCndUDGVCVKt2bkPlQ=";
-       };
- 
-       inherit subPackages postInstall;
- 
--  vendorSha256 = "12qi94k8fjx0kaq2x977yhan8ynd6j6cbqx1l60gqs2xgkm71k9r";
-+  vendorSha256 = "sha256-KykxKJxel4E5VB8QAkEpBBaA7hKfSnTDkJ9qlNEln80=";
- 
-   doCheck = false;
- 
+Diff LGTM.
+
+---
+
+Result of `nixpkgs-review pr 111833` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- wifish
+- wpa_supplicant
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
