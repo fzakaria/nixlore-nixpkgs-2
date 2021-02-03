@@ -1,27 +1,33 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.numpy: 1.19.4 -> 1.20.1
-Date: Wed, 03 Feb 2021 22:24:51 +0000
-Message-ID: <111671.rc569794692@nixpkgs.nixlore.dev>
-In-Reply-To: <111671.rc569635037@nixpkgs.nixlore.dev>
-References: <111671@nixpkgs.nixlore.dev> <111671.rc569635037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ryujinx: 1.0.6448 -> 1.0.6498
+Date: Wed, 03 Feb 2021 22:27:45 +0000
+Message-ID: <111824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111671#discussion_r569794692
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111824
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
-> @@ -3,25 +3,39 @@
-> [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "scikit-learn";
->    version = "0.24.1";
->    # UnboundLocalError: local variable 'message' referenced before assignment
-> -  disabled = stdenv.isi686;  # https://github.com/scikit-learn/scikit-learn/issues/5534
-> +  disabled = pythonOlder "3.6" || stdenv.isi686;  # https://github.com/scikit-learn/scikit-learn/issues/5534
 
-:+1: I removed the disabled bit for 32-bit
+###### Motivation for this change
+Fixes a bunch of compilation warnings introduced with the switch to net5
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111824
+base-commit: f96a96c462f98c4d537572cb59a90f6eaec228a0
