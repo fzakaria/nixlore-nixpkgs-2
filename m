@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub2: fix grub-kbdcomp
-Date: Tue, 02 Feb 2021 17:35:32 +0000
-Message-ID: <100078.rc568797509@nixpkgs.nixlore.dev>
-In-Reply-To: <100078.patch.b3792f925a6d@nixpkgs.nixlore.dev>
-References: <100078@nixpkgs.nixlore.dev> <100078.patch.b3792f925a6d@nixpkgs.nixlore.dev>
+Date: Wed, 03 Feb 2021 00:07:12 +0000
+Message-ID: <100078.rc569017623@nixpkgs.nixlore.dev>
+In-Reply-To: <100078.rc568797509@nixpkgs.nixlore.dev>
+References: <100078@nixpkgs.nixlore.dev> <100078.rc568797509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100078#discussion_r568797509
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100078#discussion_r569017623
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  '' else ''
 > +    echo '#! ${stdenv.shell}' > util/grub-kbdcomp.in
 
-Also you might need `runtimeShell` or something, to work properly with cross-compilation. cc @lopsided98
+Yes, `runtimeShell` is needed here because this script will need to run on the host platform.
