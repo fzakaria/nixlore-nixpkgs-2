@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iotools: Init at 1.6
-Date: Wed, 03 Feb 2021 13:50:03 +0000
-Message-ID: <111632.r582380020@nixpkgs.nixlore.dev>
-In-Reply-To: <111632@nixpkgs.nixlore.dev>
-References: <111632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotenv-linter: init at 3.0.0
+Date: Wed, 03 Feb 2021 13:50:27 +0000
+Message-ID: <111685.merged.1612360227@nixpkgs.nixlore.dev>
+In-Reply-To: <111685@nixpkgs.nixlore.dev>
+References: <111685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111632#pullrequestreview-582380020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111685
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Sorry that I did not notice this earlier but after that it should be good to go.
+Merged into master as 5c7a370a208d93d458193fc05ed84ced0ba7f387.
