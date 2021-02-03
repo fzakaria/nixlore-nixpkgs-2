@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] libav: mark as insecure
-Date: Wed, 03 Feb 2021 00:40:20 +0000
-Message-ID: <111330.c772116688@nixpkgs.nixlore.dev>
-In-Reply-To: <111330@nixpkgs.nixlore.dev>
-References: <111330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.116 -> 0.0.118
+Date: Wed, 03 Feb 2021 01:35:41 +0000
+Message-ID: <111178.merged.1612316141@nixpkgs.nixlore.dev>
+In-Reply-To: <111178@nixpkgs.nixlore.dev>
+References: <111178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-772116688
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111178
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#111693 for signumone-ks. Removing `libav_0_8`
+Merged into master as a3a531071598cad0c604850ad68ea9bb7573612a.
