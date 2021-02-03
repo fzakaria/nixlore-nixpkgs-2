@@ -1,15 +1,21 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Wed, 03 Feb 2021 03:19:45 +0000
-Message-ID: <110615.c772189572@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 11.0.9+11 -> 11.0.10+9
+Date: Wed, 03 Feb 2021 07:17:25 +0000
+Message-ID: <110821.c772292293@nixpkgs.nixlore.dev>
+In-Reply-To: <110821@nixpkgs.nixlore.dev>
+References: <110821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-772189572
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110821#issuecomment-772292293
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a session manager is a separate program that can be executed at pipewire startup. pipewire-media-session is part of pipewire, so it is configured like this. wireplumber for instance has configuration files that live in /etc/wireplumber, so no need to worry about that at all.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
