@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokoscreenNG: 3.0.5 -> 3.0.8
-Date: Wed, 03 Feb 2021 20:29:10 +0000
-Message-ID: <111762.c772801296@nixpkgs.nixlore.dev>
-In-Reply-To: <111762@nixpkgs.nixlore.dev>
-References: <111762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zfs: 2.0.1 -> 2.0.2
+Date: Wed, 03 Feb 2021 20:29:21 +0000
+Message-ID: <111796.c772801416@nixpkgs.nixlore.dev>
+In-Reply-To: <111796@nixpkgs.nixlore.dev>
+References: <111796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111762#issuecomment-772801296
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111796#issuecomment-772801416
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 111762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- vokoscreen-ng
+@ofborg test zfs.stable zfs.unstable
