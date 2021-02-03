@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qemu-5.2.0 build on unstable possibly broken.
-Date: Wed, 03 Feb 2021 20:28:28 +0000
-Message-ID: <111651.c772800879@nixpkgs.nixlore.dev>
-In-Reply-To: <111651@nixpkgs.nixlore.dev>
-References: <111651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone-browser: use Qt 5.15
+Date: Wed, 03 Feb 2021 20:29:00 +0000
+Message-ID: <111758.merged.1612384140@nixpkgs.nixlore.dev>
+In-Reply-To: <111758@nixpkgs.nixlore.dev>
+References: <111758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111651#issuecomment-772800879
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With manual replacement it works.
-> 
-> Patch application doesn't work.
-
-than you can make a pull request out of it.
+Merged into master as b6a71423d5b93f81f58615aa18bf6333dc628bd3.
