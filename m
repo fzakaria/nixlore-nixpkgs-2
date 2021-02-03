@@ -1,34 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python37Packages.google-*: Update, others
-Date: Wed, 03 Feb 2021 05:45:29 +0000
-Message-ID: <111686.rc569146230@nixpkgs.nixlore.dev>
-In-Reply-To: <111686.patch.2ecc4cd19fd4@nixpkgs.nixlore.dev>
-References: <111686@nixpkgs.nixlore.dev> <111686.patch.2ecc4cd19fd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] libvirt: add patch for CVE-2020-25637
+Date: Wed, 03 Feb 2021 05:52:14 +0000
+Message-ID: <111708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111686#discussion_r569146230
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111708
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-> @@ -36,6 +37,7 @@ buildPythonPackage rec {
->      ipython
->      mock
->      pandas
-> +    psutil
+###### Motivation for this change
 
-```suggestion
-    psutil
-    google-cloud-storage
-```
-```
-builder for '/nix/store/q5dlb6bcnpwbdklfp440rnn0w04jibdk-python3.8-google-cloud-bigquery-2.7.0.drv' failed with exit code 2; last 10 log lines:
-  Traceback:
-  /nix/store/wkw6fsjasr7jbbrlakxxpbiapa8hws42-python3-3.8.7/lib/python3.8/importlib/__init__.py:127: in import_module
-      return _bootstrap._gcd_import(name[level:], package, level)
-  tests/system/test_client.py:72: in <module>
-      from google.cloud import storage
-  E   ImportError: cannot import name 'storage' from 'google.cloud' (unknown location)
-```
+Backport a CVE fix, see https://github.com/NixOS/nixpkgs/issues/100308
+
+This applies all 4 patches referenced in https://bugzilla.redhat.com/show_bug.cgi?id=1881037#c8, all of which also reference the CVE in their commit description.
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Note: I didn't test the execution of all binaries because libvirt gives you quite a few, but I verified `virsh` could connect to my libvirtd and list resources etc, so at least some of them run :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111708
+base-commit: faedefdac004cee2d6fc767457a6d6685ea01eb6
