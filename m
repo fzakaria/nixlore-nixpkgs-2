@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdu: 4.3.2 -> 4.3.3
-Date: Wed, 03 Feb 2021 13:40:58 +0000
-Message-ID: <111756.patch.bb1b1f54add9@nixpkgs.nixlore.dev>
-In-Reply-To: <111756@nixpkgs.nixlore.dev>
-References: <111756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankisyncd: 2.1.0 -> 2.2.0
+Date: Wed, 03 Feb 2021 13:42:07 +0000
+Message-ID: <111755.rc569421230@nixpkgs.nixlore.dev>
+In-Reply-To: <111755.patch.24740ce56896@nixpkgs.nixlore.dev>
+References: <111755@nixpkgs.nixlore.dev> <111755.patch.24740ce56896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111756/commits/bb1b1f54add9141016e486ccf2105c89aea3fa59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111755#discussion_r569421230
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gdu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
+> @@ -60,7 +60,7 @@ python3.pkgs.buildPythonApplication rec {
+>    meta = with lib; {
+>      description = "Self-hosted Anki sync server";
+>      maintainers = with maintainers; [ matt-snider ];
+> -    homepage = "https://github.com/tsudoko/anki-sync-server";
+> +    homepage = "https://github.com/ankicommunity/anki-sync-server";
+>      license = licenses.agpl3;
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index 0c63bf651bae..4ef18cc4c38f 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "gdu";
--  version = "4.3.2";
-+  version = "4.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "dundee";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-m4J797bmQzKuyA01JgDLVlf+PbXDVXWtYbID/0QVLxE=";
-+    sha256 = "sha256-jzjIO02AD5BI0Nth/pd/dpHsFrdTOCCT4NUhhWg6T4E=";
-   };
- 
-   vendorSha256 = "sha256-kIMd0xzQ+c+jCpX2+qdD/GcFEirR15PMInbEV184EBU=";
+agpl3Plus or agpl3Only?
