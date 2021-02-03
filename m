@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
-Date: Wed, 03 Feb 2021 09:24:49 +0000
-Message-ID: <111720.c772362761@nixpkgs.nixlore.dev>
-In-Reply-To: <111720@nixpkgs.nixlore.dev>
-References: <111720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 2019-05-03 -> 0.0.3
+Date: Wed, 03 Feb 2021 09:27:10 +0000
+Message-ID: <111698.c772364267@nixpkgs.nixlore.dev>
+In-Reply-To: <111698@nixpkgs.nixlore.dev>
+References: <111698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111720#issuecomment-772362761
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111698#issuecomment-772364267
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 111698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- patroni
-- python37Packages.pysyncobj
-- python38Packages.pysyncobj
-- python39Packages.pysyncobj
+- uutils-coreutils
