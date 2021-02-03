@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: 2021.01.25.00 -> 2021.02.01.00
-Date: Wed, 03 Feb 2021 13:23:12 +0000
-Message-ID: <111752.patch.f3522701a70a@nixpkgs.nixlore.dev>
-In-Reply-To: <111752@nixpkgs.nixlore.dev>
-References: <111752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskwarrior-tui: 0.9.5 -> 0.9.6
+Date: Wed, 03 Feb 2021 13:23:29 +0000
+Message-ID: <111753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111752/commits/f3522701a70a0eef15ef415420505b334ae1fd17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111753
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/folly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm forwarding this patch that I received via email:
+```
+commit c585670615275f661e9081818997f1d41d794bdf
+Author: Matthias Beyer <mail@beyermatthias.de>
+Date:   Mon Feb 1 15:22:57 2021 +0100
 
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 063678cbccc1..7ec40c815a14 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (rec {
-   pname = "folly";
--  version = "2021.01.25.00";
-+  version = "2021.02.01.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-     rev = "v${version}";
--    sha256 = "sha256-n2cpXdjPZYNjvSHBZFFn3JFwqYCFWc8qSKwet80LtJE=";
-+    sha256 = "sha256-AnULyCtF07ldBNPcM4gaTmpSdbLnHHbIBhq+8l72cMw=";
-   };
- 
-   nativeBuildInputs = [
+    taskwarrior-tui: 0.9.5 -> 0.9.6
+
+    Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+    Message-Id: <20210201142257.517-3-mail@beyermatthias.de>
+```
+You can find the submission in the [archive](https://lists.sr.ht/~andir/nixpkgs-dev/%3C20210201142257.517-3-mail%40beyermatthias.de%3E).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111753
+base-commit: e44011c1a6da4f055aa31693c29cc360a47a7225
