@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: 6.0.1 -> 6.1.0
-Date: Wed, 03 Feb 2021 14:10:41 +0000
-Message-ID: <111622.c772538554@nixpkgs.nixlore.dev>
-In-Reply-To: <111622@nixpkgs.nixlore.dev>
-References: <111622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 4.5.0 -> 4.6.0
+Date: Wed, 03 Feb 2021 14:10:43 +0000
+Message-ID: <111687.c772538571@nixpkgs.nixlore.dev>
+In-Reply-To: <111687@nixpkgs.nixlore.dev>
+References: <111687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111622#issuecomment-772538554
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111687#issuecomment-772538571
+X-GitHub-Login: mcmtroffaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably either keep the `throw` around or adjust the `meta.platforms` attribute, so this throws an error, if anyone tries to build it on anything but x86_64 linux.
+I'll have a look at curl though... I should have a derivation for quickly testing this.
