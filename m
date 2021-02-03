@@ -1,24 +1,39 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankisyncd: 2.1.0 -> 2.2.0
-Date: Wed, 03 Feb 2021 13:42:07 +0000
-Message-ID: <111755.rc569421230@nixpkgs.nixlore.dev>
-In-Reply-To: <111755.patch.24740ce56896@nixpkgs.nixlore.dev>
-References: <111755@nixpkgs.nixlore.dev> <111755.patch.24740ce56896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
+Date: Wed, 03 Feb 2021 13:42:30 +0000
+Message-ID: <111720.c772514831@nixpkgs.nixlore.dev>
+In-Reply-To: <111720@nixpkgs.nixlore.dev>
+References: <111720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111755#discussion_r569421230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111720#issuecomment-772514831
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
-> @@ -60,7 +60,7 @@ python3.pkgs.buildPythonApplication rec {
->    meta = with lib; {
->      description = "Self-hosted Anki sync server";
->      maintainers = with maintainers; [ matt-snider ];
-> -    homepage = "https://github.com/tsudoko/anki-sync-server";
-> +    homepage = "https://github.com/ankicommunity/anki-sync-server";
->      license = licenses.agpl3;
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-agpl3Plus or agpl3Only?
+Result of `nixpkgs-review pr 111720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- patroni
+- python37Packages.pysyncobj
+- python38Packages.pysyncobj
+- python39Packages.pysyncobj
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+patroni:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'cdiff' doesn't match anything in file 'requirements.txt'
+substituteStream(): WARNING: pattern 'cdiff' doesn't match anything in file 'tests/test_ctl.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
