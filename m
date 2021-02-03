@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] glibc: 2.31 -> 2.31-74 (CVE-2019-25013 CVE-2020-29562 CVE-2021-3326)
-Date: Tue, 02 Feb 2021 18:03:07 +0000
-Message-ID: <109123.c771848384@nixpkgs.nixlore.dev>
-In-Reply-To: <109123@nixpkgs.nixlore.dev>
-References: <109123@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 98: cimg-2.9.1: 1 advisory [8.1]
+Date: Wed, 03 Feb 2021 16:18:31 +0000
+Message-ID: <109152.closed.1612369111@nixpkgs.nixlore.dev>
+In-Reply-To: <109152@nixpkgs.nixlore.dev>
+References: <109152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109123#issuecomment-771848384
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109152
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this also fix CVE-2020-29562? See https://github.com/NixOS/nixpkgs/issues/109170.
+Closed.
