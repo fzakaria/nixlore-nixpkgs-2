@@ -1,54 +1,28 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: agda, nixos/tests/agda: LLVM error on aarch64-linux
-Date: Wed, 03 Feb 2021 12:26:23 +0000
-Message-ID: <111738.c772470741@nixpkgs.nixlore.dev>
-In-Reply-To: <111738@nixpkgs.nixlore.dev>
-References: <111738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_11.compiler-rt: fix build on darwin
+Date: Wed, 03 Feb 2021 12:27:59 +0000
+Message-ID: <111701.c772471587@nixpkgs.nixlore.dev>
+In-Reply-To: <111701@nixpkgs.nixlore.dev>
+References: <111701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111738#issuecomment-772470741
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111701#issuecomment-772471587
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With adisbladis' help I did the following:
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-* Add `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];` to my host system
-* `nix-build nixos/tests/agda.nix --option system aarch64-linux`
+Result of `nixpkgs-review pr 111701` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I then get:
-```
-$ nix-build nixos/tests/agda.nix --option system aarch64-linux --sandbox
-these derivations will be built:
-  /nix/store/2bfx002wcaizj49pc70nb63qr13klpwi-vm-test-run-agda.drv
-building '/nix/store/2bfx002wcaizj49pc70nb63qr13klpwi-vm-test-run-agda.drv'...
-starting VDE switch for network 1
-running the VM test script
-machine: must succeed: touch TestEmpty.agda
-machine: waiting for the VM to finish booting
-machine: starting vm
-machine # Formatting '/build/vm-state-machine/machine.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=536870912 lazy_refcounts=off refcount_bits=16
-machine # kvm version too old
-machine # qemu-system-aarch64: failed to initialize kvm: Function not implemented
-machine: QEMU running (pid 28)
-machine: connected to guest root shell
-machine: (connecting took 0.00 seconds)
-(0.65 seconds)
-error:
-Traceback (most recent call last):
-  File "/nix/store/avlkddzkp0q51w6rys4wkwcw5cc80b30-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 897, in run_tests
-    exec(tests, globals())
-  File "<string>", line 1, in <module>
-  File "<string>", line 2, in <module>
-  File "/nix/store/avlkddzkp0q51w6rys4wkwcw5cc80b30-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 419, in succeed
-    (status, out) = self.execute(command)
-  File "/nix/store/avlkddzkp0q51w6rys4wkwcw5cc80b30-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 400, in execute
-    self.shell.send(out_command.encode())
-BrokenPipeError: [Errno 32] Broken pipe
-cleaning up
-killing machine (pid 28)
-(0.00 seconds)
-builder for '/nix/store/2bfx002wcaizj49pc70nb63qr13klpwi-vm-test-run-agda.drv' failed with exit code 1
-error: build of '/nix/store/2bfx002wcaizj49pc70nb63qr13klpwi-vm-test-run-agda.drv' failed
-```
+2 packages marked as broken and skipped:
+
+- puppeteer-cli
+- zig
+
+2 packages built:
+
+- clang-analyzer
+- clang_11
