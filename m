@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mark: 3.5 -> 5.0
-Date: Wed, 03 Feb 2021 16:41:57 +0000
-Message-ID: <111774.patch.b356781b79a2@nixpkgs.nixlore.dev>
-In-Reply-To: <111774@nixpkgs.nixlore.dev>
-References: <111774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vokoscreenNG: 3.0.5 -> 3.0.8
+Date: Wed, 03 Feb 2021 16:45:15 +0000
+Message-ID: <111762.rc569570311@nixpkgs.nixlore.dev>
+In-Reply-To: <111762.patch.f01474f4e1cd@nixpkgs.nixlore.dev>
+References: <111762@nixpkgs.nixlore.dev> <111762.patch.f01474f4e1cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111774/commits/b356781b79a256ec000cb4ceb4af0f6f9c5b1c4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111762#discussion_r569570311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mark/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/video/vokoscreen-ng/default.nix b/pkgs/applications/video/vokoscreen-ng/default.nix
+> @@ -19,21 +20,19 @@
+> [...]
+>      rev = version;
+> -    sha256 = "1spyqw8h8bkc1prdb9aixiw5h3hk3gp2p0nj934bnwq04kmfp660";
+> +    sha256 = "1302663hyp2xxhaavhfky24a2p9gz23i3rykmrc6c1n23h24snri";
+>    };
+>  
+>    patches = [
+> -    # Better linux integration
+> -    (fetchpatch {
 
-diff --git a/pkgs/tools/text/mark/default.nix b/pkgs/tools/text/mark/default.nix
-index 36ca24ebf3e9..c91d2f208164 100644
---- a/pkgs/tools/text/mark/default.nix
-+++ b/pkgs/tools/text/mark/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mark";
--  version = "3.5";
-+  version = "5.0";
- 
-   src = fetchFromGitHub {
-     owner  = "kovetskiy";
-     repo   = "mark";
-     rev    = version;
--    sha256 = "0za4n2caqr3gflfxr1hdd328g7r52h7x0ws7r9mjvdnmwjgc0b2b";
-+    sha256 = "sha256-PN7YSpTl7RoW5zgoYjXHDFB6sTroSA3TNpTCsOsdB34=";
-   };
- 
--  vendorSha256 = "1hvizcg5b3y2qgjiw77rb795xz9w1dzr3b8q2ji48ihll27g9f0m";
-+  vendorSha256 = "sha256-1YQD+QwCOAPOsj946DNF92LYKfRgXZXcfhIADP8s2CY=";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+Please remove fetchpatch from inputs.
