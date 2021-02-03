@@ -1,32 +1,43 @@
-From: "junyi-hou" <junyi-hou@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add an authentication plugin to cyrus sasl for XOAUTH2
-Date: Tue, 02 Feb 2021 18:23:30 +0000
-Message-ID: <108480.c771865124@nixpkgs.nixlore.dev>
-In-Reply-To: <108480@nixpkgs.nixlore.dev>
-References: <108480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
+Date: Wed, 03 Feb 2021 00:24:23 +0000
+Message-ID: <108191.rc569023943@nixpkgs.nixlore.dev>
+In-Reply-To: <108191.rc568437225@nixpkgs.nixlore.dev>
+References: <108191@nixpkgs.nixlore.dev> <108191.rc568437225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108480#issuecomment-771865124
-X-GitHub-Login: junyi-hou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108191#discussion_r569023943
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, I use the following hack to get `xoauth2` plugin working for now:
-1. build a copy of `cyrus_sasl` since it is a dependency of `xoauth2` plugin
-2. build`xoauth2` plugin (I use [robn's sasl2-oauth plugin](https://github.com/robn/sasl2-oauth))
-3. add an overlay of `cyrus_sasl` with `xoauth2` libraries symlinking to `${cyruss_sasl}/lib/sasl2`:
-```
-self: super:
-{
-  cyrus_sasl = super.cyrus_sasl.overrideAttrs (div: rec {
-    postInstall = ''
-      for lib in ${oauth2Lib}/lib/sasl2/*; do
-        ln -sf $lib $out/lib/sasl2/
-      done
-    '';
-  });
-}
-```
+> diff --git a/pkgs/applications/misc/signumone-ks/default.nix b/pkgs/applications/misc/signumone-ks/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    autoPatchelfHook
+> +    dpkg
+> +    makeWrapper
+> +  ];
+> +
+> +  buildInputs = [
+> +    atk glibc gdk-pixbuf stdenv.cc.cc ffmpeg
+> +    libav_0_8 gtk3 libXtst
 
-This hack is not ideal (has to build a separate `cyrus_sasl` just for building `xoauth2` library). But it gets the job done.
+Not adding `libav_0_8` will not build.
+
+```
+autoPatchelfHook could not satisfy dependency libavcodec-ffmpeg.so.56 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-ffmpeg-56.so
+autoPatchelfHook could not satisfy dependency libavcodec.so.53 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-53.so
+autoPatchelfHook could not satisfy dependency libavcodec.so.57 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-ffmpeg-57.so
+autoPatchelfHook could not satisfy dependency libavcodec.so.56 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-56.so
+autoPatchelfHook could not satisfy dependency libavcodec.so.55 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-55.so
+autoPatchelfHook could not satisfy dependency libavcodec.so.54 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-54.so
+autoPatchelfHook could not satisfy dependency libavformat-ffmpeg.so.56 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-ffmpeg-56.so
+autoPatchelfHook could not satisfy dependency libavformat.so.54 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-54.so
+autoPatchelfHook could not satisfy dependency libavformat.so.55 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-55.so
+autoPatchelfHook could not satisfy dependency libavformat.so.56 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-56.so
+autoPatchelfHook could not satisfy dependency libavformat.so.57 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-ffmpeg-57.so
+autoPatchelfHook could not satisfy dependency libavformat.so.53 wanted by /nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3/opt/SignumOne-KS/runtime/lib/amd64/libavplugin-53.so
+/nix/store/zzzb60wwkcyq71n1h8gk6idjx66djzd6-signumone-ks-3.1.3
+```
