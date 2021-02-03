@@ -1,39 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
-Date: Wed, 03 Feb 2021 13:42:30 +0000
-Message-ID: <111720.c772514831@nixpkgs.nixlore.dev>
-In-Reply-To: <111720@nixpkgs.nixlore.dev>
-References: <111720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texworks: use Qt 5.15
+Date: Wed, 03 Feb 2021 13:42:44 +0000
+Message-ID: <111757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111720#issuecomment-772514831
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111757
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/104474
 
-Result of `nixpkgs-review pr 111720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-4 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- patroni
-- python37Packages.pysyncobj
-- python38Packages.pysyncobj
-- python39Packages.pysyncobj
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-patroni:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern 'cdiff' doesn't match anything in file 'requirements.txt'
-substituteStream(): WARNING: pattern 'cdiff' doesn't match anything in file 'tests/test_ctl.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111757
+base-commit: 5c7a370a208d93d458193fc05ed84ced0ba7f387
