@@ -1,18 +1,23 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] libvirt: add patch for CVE-2020-25637
-Date: Wed, 03 Feb 2021 18:03:56 +0000
-Message-ID: <111708.c772707630@nixpkgs.nixlore.dev>
-In-Reply-To: <111708@nixpkgs.nixlore.dev>
-References: <111708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.EmailStuffer: init at 0.018
+Date: Wed, 03 Feb 2021 18:04:18 +0000
+Message-ID: <111734.c772707891@nixpkgs.nixlore.dev>
+In-Reply-To: <111734@nixpkgs.nixlore.dev>
+References: <111734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111708#issuecomment-772707630
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111734#issuecomment-772707891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first 3 patches apply cleanly and fetchpatch would work for them.
-The 4th patch required resolving a merge conflict, which the upstream report notes had [no implications for the cve](https://bugzilla.redhat.com/show_bug.cgi?id=1881037#c3). The merge conflict was just replacing `g_strfeev` with `virStringListFree` in one place near the patched line.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Should I switch the first 3 to fetchpatch and keep the 4th checked in? Should I leave them all checked in for consistency? Should I add a note that the 4th suffered from a merge conflict?
+Result of `nixpkgs-review pr 111734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- perl530Packages.EmailStuffer
+- perl532Packages.EmailStuffer
