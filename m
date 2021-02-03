@@ -1,25 +1,22 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surface-control: init at 0.3.1-1
-Date: Wed, 03 Feb 2021 09:13:24 +0000
-Message-ID: <111690.r582143418@nixpkgs.nixlore.dev>
-In-Reply-To: <111690@nixpkgs.nixlore.dev>
-References: <111690@nixpkgs.nixlore.dev>
+Subject: Re: qemu-5.2.0 build on unstable possibly broken.
+Date: Wed, 03 Feb 2021 09:16:30 +0000
+Message-ID: <111651.c772357679@nixpkgs.nixlore.dev>
+In-Reply-To: <111651@nixpkgs.nixlore.dev>
+References: <111651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111690#pullrequestreview-582143418
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111651#issuecomment-772357679
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for contributing to nixpkgs :+1: 
-
-The program generates completion files during the build:
-
-https://github.com/linux-surface/surface-control/blob/4ae4afab421e2bd8cac652072adba5203bc5d07a/build.rs#L13
-
-It would be nice if they are installed too. You can use `installShellFiles` to install them, see the hooks section of the nixpkgs manual:
-
-https://nixos.org/manual/nixpkgs/stable/#ssec-setup-hooks
+@573 replace manually the line in file `pkgs/applications/virtualization/qemu/default.nix`
+```
+rm -f $out/share/applications/qemu.desktop
+```
+to
+```
+test -e $out/share/applications/qemu.desktop && rm -f $out/share/applications/qemu.desktop
+```
