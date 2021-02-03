@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-client: 2021-01-16T02-45-34Z -> 2021-01-30T00-50-42Z
-Date: Wed, 03 Feb 2021 17:10:37 +0000
-Message-ID: <111778.patch.26552bfc4331@nixpkgs.nixlore.dev>
-In-Reply-To: <111778@nixpkgs.nixlore.dev>
-References: <111778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.EmailStuffer: init at 0.018
+Date: Wed, 03 Feb 2021 17:11:05 +0000
+Message-ID: <111734.c772671403@nixpkgs.nixlore.dev>
+In-Reply-To: <111734@nixpkgs.nixlore.dev>
+References: <111734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111778/commits/26552bfc4331c36b6730ff77151a1c840beedbff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111734#issuecomment-772671403
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/minio-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
-index 9d667d0ee1dc..98abf7e843e3 100644
---- a/pkgs/tools/networking/minio-client/default.nix
-+++ b/pkgs/tools/networking/minio-client/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "minio-client";
--  version = "2021-01-16T02-45-34Z";
-+  version = "2021-01-30T00-50-42Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "mc";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-1JUCoeLFMDvzT5KdQw+ZdYWPgdWKIL3kJ/LCIsqc6xE=";
-+    sha256 = "sha256-6t9x2kViSUyZMbe9OFdoCFN4y/swelMVOm80YvOizwM=";
-   };
- 
-   vendorSha256 = "sha256-3wWUIFpNXom2MuUEDgAAEHlWRXhUzId+shZW/i5Rw4A=";
+Result of `nixpkgs-review pr 111734` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- perl530Packages.EmailStuffer
+- perl532Packages.EmailStuffer
