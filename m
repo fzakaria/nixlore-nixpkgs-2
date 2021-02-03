@@ -1,33 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cvxpy: 1.1.7 -> 1.1.8
-Date: Wed, 03 Feb 2021 07:44:58 +0000
-Message-ID: <111709.r582077883@nixpkgs.nixlore.dev>
-In-Reply-To: <111709@nixpkgs.nixlore.dev>
-References: <111709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 2019-05-03 -> 0.0.3
+Date: Wed, 03 Feb 2021 07:55:11 +0000
+Message-ID: <111698.rc569197638@nixpkgs.nixlore.dev>
+In-Reply-To: <111698.patch.c6c186f4107a@nixpkgs.nixlore.dev>
+References: <111698@nixpkgs.nixlore.dev> <111698.patch.c6c186f4107a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111709#pullrequestreview-582077883
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111698#discussion_r569197638
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+> @@ -1,26 +1,22 @@
+> [...]
+>  
+>    # too many impure/platform-dependent tests
+>    doCheck = false;
+>  
+> -  cargoSha256 = "186hwzdpy7j0gw7491qx02vy4di5md47hipf1xxi1qccvmcfghwh";
+> -
+> -  makeFlags =
+> -    [ "CARGO=${cargo}/bin/cargo" "PREFIX=$(out)" "PROFILE=release" "INSTALLDIR_MAN=$(out)/share/man/man1" ]
 
-LGTM
-
-Result of nixpkgs-review pr 111709 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
-
-- python37Packages.cvxpy
-- python37Packages.qiskit
-- python37Packages.qiskit-aer
-- python37Packages.qiskit-aqua
-- python37Packages.qiskit-ignis
-- python38Packages.cvxpy
-- python38Packages.qiskit
-- python38Packages.qiskit-aer
-- python38Packages.qiskit-aqua
-- python38Packages.qiskit-ignis
-- python39Packages.cvxpy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I think this is still required.
