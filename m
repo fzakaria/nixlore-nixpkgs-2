@@ -1,224 +1,107 @@
 From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/venus: Dropping module
-Date: Wed, 03 Feb 2021 07:09:39 +0000
-Message-ID: <111714.patch.661f7e934f36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/venus: Dropping package
+Date: Wed, 03 Feb 2021 07:09:40 +0000
+Message-ID: <111714.patch.9f630e2c0fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <111714@nixpkgs.nixlore.dev>
 References: <111714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111714/commits/661f7e934f36f478547340b3e559d2806f710432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111714/commits/9f630e2c0fb10b0ff43fb8c6eca1e7d95e126d81
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix    |   1 -
- nixos/modules/programs/venus.nix | 173 -------------------------------
- nixos/modules/rename.nix         |   1 +
- 3 files changed, 1 insertion(+), 174 deletions(-)
- delete mode 100644 nixos/modules/programs/venus.nix
+ pkgs/tools/misc/venus/default.nix | 53 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ pkgs/top-level/all-packages.nix   |  4 ---
+ 3 files changed, 1 insertion(+), 57 deletions(-)
+ delete mode 100644 pkgs/tools/misc/venus/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0dff21236e12..863d740bfba3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -177,7 +177,6 @@
-   ./programs/tsm-client.nix
-   ./programs/udevil.nix
-   ./programs/usbtop.nix
--  ./programs/venus.nix
-   ./programs/vim.nix
-   ./programs/wavemon.nix
-   ./programs/waybar.nix
-diff --git a/nixos/modules/programs/venus.nix b/nixos/modules/programs/venus.nix
+diff --git a/pkgs/tools/misc/venus/default.nix b/pkgs/tools/misc/venus/default.nix
 deleted file mode 100644
-index 58faf38777d0..000000000000
---- a/nixos/modules/programs/venus.nix
+index 28c4508525ec..000000000000
+--- a/pkgs/tools/misc/venus/default.nix
 +++ /dev/null
-@@ -1,173 +0,0 @@
--{ config, lib, pkgs, ... }:
+@@ -1,53 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, python, pythonPackages, libxslt, libxml2, makeWrapper }:
 -
--with lib;
--let
--  cfg = config.services.venus;
+-stdenv.mkDerivation rec {
+-  pname = "venus";
+-  version = "unstable-2011-02-18";
 -
--  configFile = pkgs.writeText "venus.ini"
--    ''
--      [Planet]
--      name = ${cfg.name}
--      link = ${cfg.link}
--      owner_name = ${cfg.ownerName}
--      owner_email = ${cfg.ownerEmail}
--      output_theme = ${cfg.cacheDirectory}/theme
--      output_dir = ${cfg.outputDirectory}
--      cache_directory = ${cfg.cacheDirectory}
--      items_per_page = ${toString cfg.itemsPerPage}
--      ${(concatStringsSep "\n\n"
--            (map ({ name, feedUrl, homepageUrl }:
--            ''
--              [${feedUrl}]
--              name = ${name}
--              link = ${homepageUrl}
--            '') cfg.feeds))}
--    '';
--
--in
--{
--
--  options = {
--    services.venus = {
--      enable = mkOption {
--        default = false;
--        type = types.bool;
--        description = ''
--          Planet Venus is an awesome ‘river of news’ feed reader. It downloads
--          news feeds published by web sites and aggregates their content
--          together into a single combined feed, latest news first.
--        '';
--      };
--
--      dates = mkOption {
--        default = "*:0/15";
--        type = types.str;
--        description = ''
--          Specification (in the format described by
--          <citerefentry><refentrytitle>systemd.time</refentrytitle>
--          <manvolnum>7</manvolnum></citerefentry>) of the time at
--          which the Venus will collect feeds.
--        '';
--      };
--
--      user = mkOption {
--        default = "root";
--        type = types.str;
--        description = ''
--          User for running venus script.
--        '';
--      };
--
--      group = mkOption {
--        default = "root";
--        type = types.str;
--        description = ''
--          Group for running venus script.
--        '';
--      };
--
--      name = mkOption {
--        default = "NixOS Planet";
--        type = types.str;
--        description = ''
--          Your planet's name.
--        '';
--      };
--
--      link = mkOption {
--        default = "https://planet.nixos.org";
--        type = types.str;
--        description = ''
--          Link to the main page.
--        '';
--      };
--
--      ownerName = mkOption {
--        default = "Rok Garbas";
--        type = types.str;
--        description = ''
--          Your name.
--        '';
--      };
--
--      ownerEmail = mkOption {
--        default = "some@example.com";
--        type = types.str;
--        description = ''
--          Your e-mail address.
--        '';
--      };
--
--      outputTheme = mkOption {
--        default = "${pkgs.venus}/themes/classic_fancy";
--        type = types.path;
--        description = ''
--          Directory containing a config.ini file which is merged with this one.
--          This is typically used to specify templating and bill of material
--          information.
--        '';
--      };
--
--      outputDirectory = mkOption {
--        type = types.path;
--        description = ''
--          Directory to place output files.
--        '';
--      };
--
--      cacheDirectory = mkOption {
--        default = "/var/cache/venus";
--        type = types.path;
--        description = ''
--            Where cached feeds are stored.
--        '';
--      };
--
--      itemsPerPage = mkOption {
--        default = 15;
--        type = types.int;
--        description = ''
--          How many items to put on each page.
--        '';
--      };
--
--      feeds = mkOption {
--        default = [];
--        example = [
--          {
--            name = "Rok Garbas";
--            feedUrl= "http://url/to/rss/feed.xml";
--            homepageUrl = "http://garbas.si";
--          }
--        ];
--        description = ''
--          List of feeds.
--        '';
--      };
--
--    };
+-  src = fetchFromGitHub {
+-    owner = "rubys";
+-    repo = "venus";
+-    rev = "9de21094a8cf565bdfcf75688e121a5ad1f5397b";
+-    sha256 = "10yyx4jaxxbwhica12aiw119aywghcr7b24gs9lrmafpa6xd3an2";
 -  };
 -
--  config = mkIf cfg.enable {
+-  preConfigure = ''
+-    substituteInPlace tests/test_spider.py \
+-        --replace "urllib.urlopen('http://127.0.0.1:%d/' % _PORT).read()" "" \
+-        --replace "[200,200,200,200,404]" "[200,200,200,404]"
+-    substituteInPlace planet.py \
+-        --replace "#!/usr/bin/env python" "#!${python}/bin/python"
+-    substituteInPlace tests/test_apply.py \
+-        --replace "'xsltproc" "'${libxslt.bin}/bin/xsltproc"
+-    substituteInPlace planet/shell/xslt.py \
+-        --replace "'xsltproc" "'${libxslt.bin}/bin/xsltproc"
+-  '';
 -
--    system.activationScripts.venus =
--      ''
--        mkdir -p ${cfg.outputDirectory}
--        chown ${cfg.user}:${cfg.group} ${cfg.outputDirectory} -R
--        rm -rf ${cfg.cacheDirectory}/theme
--        mkdir -p ${cfg.cacheDirectory}/theme
--        cp -R ${cfg.outputTheme}/* ${cfg.cacheDirectory}/theme
--        chown ${cfg.user}:${cfg.group} ${cfg.cacheDirectory} -R
--      '';
+-  doCheck = true;
+-  checkPhase = "python runtests.py";
 -
--    systemd.services.venus =
--      { description = "Planet Venus Feed Reader";
--        path  = [ pkgs.venus ];
--        script = "exec venus-planet ${configFile}";
--        serviceConfig.User = "${cfg.user}";
--        serviceConfig.Group = "${cfg.group}";
--        startAt = cfg.dates;
--      };
+-  buildInputs = [ python libxslt
+-    libxml2 pythonPackages.genshi pythonPackages.lxml makeWrapper ];
 -
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp -R ./* $out/
+-    ln -s $out/planet.py $out/bin/venus-planet
+-    wrapProgram $out/planet.py \
+-        --prefix PYTHONPATH : $PYTHONPATH:${pythonPackages.lxml}/lib/${python.libPrefix}/site-packages:${pythonPackages.genshi}/lib/${python.libPrefix}/site-packages
+-    python runtests.py
+-  '';
+-
+-  meta = {
+-    description = "News feed reader";
+-    longDescription = ''
+-      Planet Venus is an awesome ‘river of news’ feed reader. It downloads news
+-      feeds published by web sites and aggregates their content together into a
+-      single combined feed, latest news first.
+-    '';
+-    homepage = "http://intertwingly.net/code/venus/docs/index.html";
+-    license = lib.licenses.psfl;
+-    platforms = lib.platforms.all;
+-    maintainers = [];
 -  };
 -}
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index c6f705bb2d6c..1dd8b48d76b5 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -70,6 +70,7 @@ with lib;
-     '')
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c9a1bd7aea55..63cb97b315e8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -715,6 +715,7 @@ mapAliases ({
+   v8_3_16_14 = throw "v8_3_16_14 was removed in 2019-11-01: no longer referenced by other packages";
+   valadoc = throw "valadoc was deprecated on 2019-10-10: valadoc was merged into vala 0.38";
+   vamp = { vampSDK = vamp-plugin-sdk; }; # added 2020-03-26
++  venus = throw "venus has been removed from nixpkgs, as it's unmaintained"; # added 2021-02-05
+   vdirsyncerStable  = vdirsyncer; # added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
+   vimbWrapper = vimb; # added 2015-01
+   vimprobable2 = throw "vimprobable2 has been removed from nixpkgs. It relied on webkitgtk24x that has been removed."; # added 2019-12-05
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f27d960d6e4..811a645e85bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8934,10 +8934,6 @@ in
  
-     (mkRemovedOptionModule [ "services" "seeks" ] "")
-+    (mkRemovedOptionModule [ "services" "venus" ] "The corresponding package was removed from nixpkgs.")
+   hitch = callPackage ../servers/hitch { };
  
-     # Do NOT add any option renames here, see top of the file
-   ];
+-  venus = callPackage ../tools/misc/venus {
+-    python = python27;
+-  };
+-
+   veracrypt = callPackage ../applications/misc/veracrypt {
+     wxGTK = wxGTK30;
+   };
