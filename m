@@ -1,60 +1,70 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mnemonic: enable tests by fetching sources from github
-Date: Wed, 03 Feb 2021 12:04:51 +0000
-Message-ID: <111741.patch.c72b72a7c110@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.shamir-mnemonic: 0.1.0 -> 0.2.0
+Date: Wed, 03 Feb 2021 12:04:52 +0000
+Message-ID: <111741.patch.20d011152658@nixpkgs.nixlore.dev>
 In-Reply-To: <111741@nixpkgs.nixlore.dev>
 References: <111741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111741/commits/c72b72a7c1105fd08c246d393e18f25f6ea24103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111741/commits/20d011152658330a282bb462a959a1f7d23e7804
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mnemonic/default.nix       | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ .../shamir-mnemonic/default.nix               | 32 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mnemonic/default.nix b/pkgs/development/python-modules/mnemonic/default.nix
-index 2811d0ecda54..8d47db636964 100644
---- a/pkgs/development/python-modules/mnemonic/default.nix
-+++ b/pkgs/development/python-modules/mnemonic/default.nix
-@@ -1,20 +1,28 @@
--{ lib, fetchPypi, buildPythonPackage, pbkdf2 }:
+diff --git a/pkgs/development/python-modules/shamir-mnemonic/default.nix b/pkgs/development/python-modules/shamir-mnemonic/default.nix
+index 2225466658d5..23225c56c113 100644
+--- a/pkgs/development/python-modules/shamir-mnemonic/default.nix
++++ b/pkgs/development/python-modules/shamir-mnemonic/default.nix
+@@ -1,22 +1,40 @@
+-{ lib, fetchPypi, buildPythonPackage, isPy3k, click, colorama }:
 +{ lib
 +, buildPythonPackage
++, isPy3k
 +, fetchFromGitHub
++, attrs
++, click
++, colorama
 +, pytestCheckHook
 +}:
  
  buildPythonPackage rec {
-   pname = "mnemonic";
-   version = "0.19";
+   pname = "shamir-mnemonic";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   disabled = !isPy3k;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "4e37eb02b2cbd56a0079cabe58a6da93e60e3e4d6e757a586d9f23d96abea931";
+-    sha256 = "1cc08d276e05b13cd32bd3b0c5d1cb6c30254e0086e0f6857ec106d4cceff121";
 +  src = fetchFromGitHub {
 +    owner = "trezor";
 +    repo = "python-${pname}";
 +    rev = "v${version}";
-+    sha256 = "0rs3szdikkgypiwn43ad3lwh7zvpccw39j5ggkziq6v7pnw3isaq";
++    sha256 = "0lkkbl50n8g5z44x7rk1ly6ld0vlassahwagm8b15bvxfi0q9yqb";
    };
  
--  propagatedBuildInputs = [ pbkdf2 ];
-+  checkInputs = [ pytestCheckHook ];
- 
--  meta = {
--    description = "Implementation of Bitcoin BIP-0039";
-+  pythonImportsCheck = [ "mnemonic" ];
+-  propagatedBuildInputs = [ click colorama ];
++  propagatedBuildInputs = [
++    attrs
++    click
++    colorama
++  ];
 +
-+  meta = with lib; {
-+    description = "Reference implementation of BIP-0039";
-     homepage = "https://github.com/trezor/python-mnemonic";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ np ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ np prusnak ];
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "shamir_mnemonic" ];
+ 
+   meta = with lib; {
+     description = "Reference implementation of SLIP-0039";
+     homepage = "https://github.com/trezor/python-shamir-mnemonic";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ _1000101 ];
++    maintainers = with maintainers; [ _1000101 prusnak ];
    };
  }
