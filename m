@@ -1,21 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use conditionals for all architecture dependent initrd modules
-Date: Tue, 02 Feb 2021 21:04:00 +0000
-Message-ID: <109280.c771984818@nixpkgs.nixlore.dev>
-In-Reply-To: <109280@nixpkgs.nixlore.dev>
-References: <109280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20201205_a5d85d0 -> pre20210219_548437c
+Date: Wed, 03 Feb 2021 06:41:10 +0000
+Message-ID: <109309.c772274500@nixpkgs.nixlore.dev>
+In-Reply-To: <109309@nixpkgs.nixlore.dev>
+References: <109309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109280#issuecomment-771984818
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-772274500
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The image builder profile adds modules to the available kernel modules:
+reverted the gcc9 change, because it's no longer relevant, may also fix the darwin build
 
- * https://github.com/NixOS/nixpkgs/blob/c0974f3604980e548607ad2587d267b0a74bb932/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix#L22-L27
+added the related flake inputs changes which I cared about and attempted to open this PR in the first place
 
-This profile is also used by the Raspberry Pi 4 sd image, which uses an alternate kernel and configuration. In turn, see #111683, this module is not present on that *specialized* configuration.
-
-The solution should make it possible for users of the NixOS options to "maybe add modules" too. Just saying in case it wasn't the foregone and obvious conclusion :).
+@SuperSandro2000 do you mind doing a darwin review?
