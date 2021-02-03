@@ -1,32 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 4.3.2 -> 4.3.3
-Date: Wed, 03 Feb 2021 16:18:57 +0000
-Message-ID: <111756.r582544177@nixpkgs.nixlore.dev>
-In-Reply-To: <111756@nixpkgs.nixlore.dev>
-References: <111756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: list outdated libs in parse-requirements.py
+Date: Wed, 03 Feb 2021 16:24:48 +0000
+Message-ID: <111760.c772636060@nixpkgs.nixlore.dev>
+In-Reply-To: <111760@nixpkgs.nixlore.dev>
+References: <111760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111756#pullrequestreview-582544177
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111760#issuecomment-772636060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/111756#issuecomment-772630877)
-- [ ] all depending packages build
-- [x] executables tested on x86_64
-
-```bash
-...ew/pr-111756]$ ./results/gdu/bin/gdu -h
-Pretty fast disk usage analyzer written in Go.
-
-Gdu is intended primarily for SSD disks where it can fully utilize parallel processing.
-However HDDs work as well, but the performance gain is not so huge.
-[...]
+Before:
 ```
+Outdated packages:
+ - bt_proximity 0.0.20180217 < 0.2
+ - brother 0.1.18 < 0.1.20
+ - plexapi 4.1.2 < 4.2.0
+ - plexauth 0.0.5 < 0.0.6
+ - py-cpuinfo 5.0.0 < 7.0.0
+ - fixerio 0.1.1 < 1.0.0a0
+ - linode-api 4.1.8b1 < 4.1.9b1
+ - libsoundtouch 0.4.0 < 0.8
+ - python-telegram-bot 13.0 < 13.1
+ - holidays 0.10.3 < 0.10.4
+ ```
+ Now:
 
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+ ```
+              Outdated dependencies              
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┓
+┃ Package             ┃ Current      ┃ Wanted  ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━┩
+│ bt_proximity        │ 0.0.20180217 │ 0.2     │
+│ brother             │ 0.1.18       │ 0.1.20  │
+│ plexapi             │ 4.1.2        │ 4.2.0   │
+│ plexauth            │ 0.0.5        │ 0.0.6   │
+│ py-cpuinfo          │ 5.0.0        │ 7.0.0   │
+│ fixerio             │ 0.1.1        │ 1.0.0a0 │
+│ linode-api          │ 4.1.8b1      │ 4.1.9b1 │
+│ libsoundtouch       │ 0.4.0        │ 0.8     │
+│ python-telegram-bot │ 13.0         │ 13.1    │
+│ holidays            │ 0.10.3       │ 0.10.4  │
+└─────────────────────┴──────────────┴─────────┘
+```
