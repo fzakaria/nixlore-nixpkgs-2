@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: Replace VM test with installCheckPhase
-Date: Wed, 03 Feb 2021 18:44:42 +0000
-Message-ID: <111023.c772733414@nixpkgs.nixlore.dev>
-In-Reply-To: <111023@nixpkgs.nixlore.dev>
-References: <111023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
+Date: Wed, 03 Feb 2021 18:55:35 +0000
+Message-ID: <110813.c772740111@nixpkgs.nixlore.dev>
+In-Reply-To: <110813@nixpkgs.nixlore.dev>
+References: <110813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111023#issuecomment-772733414
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-772740111
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a bit curious about this. The NixOS checkings are mandatory once they are created?
+@SuperSandro2000 I just reverted that change (I did an amend/force push to make sure it won't get into `master` in by accident).
 
-As far as I think, they are complementary to the ones made by the upstream projects.
+We also briefly encountered that problem with the `vscode-extensions.vadimcn.vscode-lldb` package. It's indirectly caused by `sage` that segfaults in the build process of the plugin. A node package is an indirect dependency of it. Not sure, if there's a direct correlation between them.
