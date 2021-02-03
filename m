@@ -1,23 +1,49 @@
-From: "Cmdv" <Cmdv@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Alternative solutions to building ghc compiler from scratch?
-Date: Wed, 03 Feb 2021 09:29:18 +0000
-Message-ID: <111721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw: hardwire path to libGL.so.1 the intended way
+Date: Wed, 03 Feb 2021 09:33:06 +0000
+Message-ID: <111689.r582165142@nixpkgs.nixlore.dev>
+In-Reply-To: <111689@nixpkgs.nixlore.dev>
+References: <111689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111721
-X-GitHub-Login: Cmdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111689#pullrequestreview-582165142
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When using nix with Haskell, if the project I invoke isn't using a version of ghc I've already built via nix. Then the whole process has to happen again. Unfortunately for my self I'm on MacOs and this process can take 6-8 hours! 😞
+Approved.
 
-(Also with only 2 versions of ghc & 4-5 projects, it's taken up 115gig of hard drive space 😨 )
+Good catch!
 
-### Question
-Is there an alternate way of achieving quicker build times or could it instead just pull down a pre compiled ghc?
-Hopefully my question isn't too naive, I've tried looking for a solution through other peoples projects, blog posts, FP slack etc, but to no avail.
+Result of `nixpkgs-review pr 111689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/111721
+  1 package marked as broken and skipped:
+
+- idrisPackages.glfw
+
+  2 packages failed to build:
+
+- forge
+- io
+
+  14 packages built:
+
+- MIDIVisualizer
+- blender
+- ccextractor
+- embree
+- embree2
+- glfw (glfw3)
+- glslviewer
+- goxel
+- luxcorerender
+- taisei
+- tev
+- tracy
+- vcv-rack
+- vlang
+
+The failing builds are due to unrelated errors. Tested Blender, which works as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
