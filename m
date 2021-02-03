@@ -1,37 +1,22 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bowtie2: resolve missing runtime dependencies
-Date: Wed, 03 Feb 2021 00:15:26 +0000
-Message-ID: <111691.patch.6d84ba18d5bd@nixpkgs.nixlore.dev>
-In-Reply-To: <111691@nixpkgs.nixlore.dev>
-References: <111691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 0.9.10-5 -> 0.9.11-3
+Date: Wed, 03 Feb 2021 00:15:31 +0000
+Message-ID: <111666.c772105902@nixpkgs.nixlore.dev>
+In-Reply-To: <111666@nixpkgs.nixlore.dev>
+References: <111666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111691/commits/6d84ba18d5bd32b521ec1760efa6254739da87f4
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111666#issuecomment-772105902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/bowtie2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/science/biology/bowtie2/default.nix b/pkgs/applications/science/biology/bowtie2/default.nix
-index 715f5bb8bfa6..55f686844e65 100644
---- a/pkgs/applications/science/biology/bowtie2/default.nix
-+++ b/pkgs/applications/science/biology/bowtie2/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, tbb, zlib }:
-+{ lib, stdenv, fetchFromGitHub, cmake, tbb, zlib, python3, perl }:
- 
- stdenv.mkDerivation rec {
-   pname = "bowtie2";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ tbb zlib ];
-+  buildInputs = [ tbb zlib python3 perl ];
- 
-   meta = with lib; {
-     description = "An ultrafast and memory-efficient tool for aligning sequencing reads to long reference sequences";
+Result of `nixpkgs-review pr 111666` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- _1password-gui
