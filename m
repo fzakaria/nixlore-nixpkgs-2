@@ -1,73 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.asyncio-mqtt: init at 0.8.0
-Date: Wed, 03 Feb 2021 17:58:56 +0000
-Message-ID: <111785.patch.91f78faa40a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.python-openzwave-mqtt: init at 1.4.0
+Date: Wed, 03 Feb 2021 17:58:57 +0000
+Message-ID: <111785.patch.8557a6e0c671@nixpkgs.nixlore.dev>
 In-Reply-To: <111785@nixpkgs.nixlore.dev>
 References: <111785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785/commits/91f78faa40a3617e8f17a86f1d78f2bf3436eac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785/commits/8557a6e0c671fe7ad53278ce6bd1ab825d7481ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncio_mqtt/default.nix   | 34 +++++++++++++++++++
+ .../python-openzwave-mqtt/default.nix         | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/asyncio_mqtt/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-openzwave-mqtt/default.nix
 
-diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
+diff --git a/pkgs/development/python-modules/python-openzwave-mqtt/default.nix b/pkgs/development/python-modules/python-openzwave-mqtt/default.nix
 new file mode 100644
-index 000000000000..088681a19895
+index 000000000000..a2c76c7d6d54
 --- /dev/null
-+++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/python-openzwave-mqtt/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, async_generator
-+, paho-mqtt
++, fetchFromGitHub
++, asyncio-mqtt
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "asyncio_mqtt";
-+  version = "0.8.0";
++  pname = "python-openzwave-mqtt";
++  version = "1.4.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0hwfgww1ywhjvkpnvafbk2hxlqkrngfdz0sx5amzw68srzazvl6g";
++  src = fetchFromGitHub {
++    owner = "cgarwood";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0zqx00dacs59y4gjr4swrn46c7hrp8a1167bcl270333284m8mqm";
 +  };
 +
 +  propagatedBuildInputs = [
-+    paho-mqtt
-+  ] ++ lib.optional (pythonOlder "3.7") async_generator;
++    asyncio-mqtt
++  ];
 +
-+  doCheck = false; # no tests
-+
-+  pythonImportsCheck = [ "asyncio_mqtt" ];
++  checkInputs = [
++    pytestCheckHook
++  ];
 +
 +  meta = with lib; {
-+    description = "Idomatic asyncio wrapper around paho-mqtt";
-+    homepage = "https://github.com/sbtinstruments/asyncio-mqtt";
-+    license = licenses.bsd3;
-+    changelog = "https://github.com/sbtinstruments/asyncio-mqtt/blob/master/CHANGELOG.md";
++    description = "Python wrapper for OpenZWave's MQTT daemon";
++    homepage = "https://github.com/cgarwood/python-openzwave-mqtt";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 315e9202da00..3c020a285db8 100644
+index 3c020a285db8..bcb21cf5df95 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -484,6 +484,8 @@ in {
+@@ -4898,6 +4898,8 @@ in {
  
-   asyncio-dgram = callPackage ../development/python-modules/asyncio-dgram { };
+   python-openems = callPackage ../development/python-modules/python-openems { };
  
-+  asyncio-mqtt = callPackage ../development/python-modules/asyncio_mqtt { };
++  python-openzwave-mqtt = callPackage ../development/python-modules/python-openzwave-mqtt { };
 +
-   asyncio-throttle = callPackage ../development/python-modules/asyncio-throttle { };
+   python-tado = callPackage ../development/python-modules/python-tado { };
  
-   asyncpg = callPackage ../development/python-modules/asyncpg { };
+   pkutils = callPackage ../development/python-modules/pkutils { };
