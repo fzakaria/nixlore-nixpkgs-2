@@ -1,30 +1,63 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmium-tool: add meta.changelog
-Date: Wed, 03 Feb 2021 21:05:17 +0000
-Message-ID: <111809.patch.84cbe6e81378@nixpkgs.nixlore.dev>
-In-Reply-To: <111809@nixpkgs.nixlore.dev>
-References: <111809@nixpkgs.nixlore.dev>
+Subject: OctoPrint build breaks on unstable because of a missing watchdog==0.10.4 dependency
+Date: Wed, 03 Feb 2021 21:06:16 +0000
+Message-ID: <111810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111809/commits/84cbe6e813789946cb4cae9683263245b80bd70e
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111810
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/osmium-tool/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Describe the bug**
+Building `octoprint` on the latest unstable channel (currently commit https://github.com/NixOS/nixpkgs/commit/fab6fcdceb2560a4ab943830a2b1632458c7a6ff) fails due to pip not being able to find `watchdog==0.10.4`.
 
-diff --git a/pkgs/applications/misc/osmium-tool/default.nix b/pkgs/applications/misc/osmium-tool/default.nix
-index 2397f3b8806b..3ecfb6889b38 100644
---- a/pkgs/applications/misc/osmium-tool/default.nix
-+++ b/pkgs/applications/misc/osmium-tool/default.nix
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Multipurpose command line tool for working with OpenStreetMap data based on the Osmium library";
-     homepage = "https://osmcode.org/osmium-tool/";
-+    changelog = "https://github.com/osmcode/osmium-tool/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ gpl3Plus mit bsd3 ];
-     maintainers = with maintainers; [ das-g ];
-   };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Update to the latest unstable channel.
+2. Run `nix-shell -p octoprint` to trigger a build
+3. Observe the breakage (:
+
+**Expected behavior**
+I expected the build to not break.
+
+**Screenshots**
+`nix-shell -p octoprint`
+```
+[..cut..]
+ERROR: Could not find a version that satisfies the requirement watchdog==0.10.4 (from octoprint)
+ERROR: No matching distribution found for watchdog==0.10.4
+builder for '/nix/store/4v8asgaqddjq6h37r9i8i2cfiin7w1wg-python3.8-OctoPrint-1.5.3.drv' failed with exit code 1
+error: build of '/nix/store/4v8asgaqddjq6h37r9i8i2cfiin7w1wg-python3.8-OctoPrint-1.5.3.drv' failed
+```
+
+**Additional context**
+- I don't know much about python tooling so I can't fix this on my own. 
+- This didn't happen before I updated to the latest unstable. (I was a few weeks behind)
+
+**Notify maintainers**
+@abbradar @gebner @WhittlesJr
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.89, NixOS, 21.03pre267696.fab6fcdceb2 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-21.03pre267696.fab6fcdceb2"`
+ - channels(ron): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: octoprint
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/111810
