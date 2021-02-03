@@ -1,41 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lxea" <lxea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shipyard: 0.1.17 -> 0.1.18
-Date: Wed, 03 Feb 2021 23:49:17 +0000
-Message-ID: <111839.patch.455e25a285d5@nixpkgs.nixlore.dev>
-In-Reply-To: <111839@nixpkgs.nixlore.dev>
-References: <111839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gonic: 0.11.0 -> 0.12.0
+Date: Wed, 03 Feb 2021 23:54:37 +0000
+Message-ID: <111840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111839/commits/455e25a285d5392fffaa4c66b6a72b7ee98d3e28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111840
+X-GitHub-Login: lxea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/shipyard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+0.12.0 released
 
-diff --git a/pkgs/tools/virtualization/shipyard/default.nix b/pkgs/tools/virtualization/shipyard/default.nix
-index e3017e98a070..511c61caf578 100644
---- a/pkgs/tools/virtualization/shipyard/default.nix
-+++ b/pkgs/tools/virtualization/shipyard/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "shipyard";
--  version = "0.1.17";
-+  version = "0.1.18";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "shipyard-run";
-     repo = pname;
--    sha256 = "13cp7qpxchnyxdm26xwdcp557nj16f4h8vlj0p4h79z5g7pcklln";
-+    sha256 = "sha256-ZrzW1sx0wCuaICONS3SR0VsqDj2ZUM53LaB5Wj1s9uc=";
-   };
--  vendorSha256 = "0gib9s09lz91wawbms9zq4wc5k6bdxfzpxm8q92h0bsjw1bj1hzs";
-+  vendorSha256 = "sha256-eeR316CKlAqWxlYcPZVlP260NR7WHfmCVE3PywMay/w=";
- 
-   buildFlagsArray = [
-     "-ldflags=-s -w -X main.version=${version}"
+The motivation for moving to buildGoModule is it reduces the complexity of the package definition, i can remove it if thats unwanted though.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111840
+base-commit: ca14ff07774283b1d8305dd01fba7910dce4ae17
