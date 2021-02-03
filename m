@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hum: broken -> unbroken
-Date: Wed, 03 Feb 2021 00:15:16 +0000
-Message-ID: <111538.merged.1612311316@nixpkgs.nixlore.dev>
-In-Reply-To: <111538@nixpkgs.nixlore.dev>
-References: <111538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Wed, 03 Feb 2021 00:40:20 +0000
+Message-ID: <111330.c772116688@nixpkgs.nixlore.dev>
+In-Reply-To: <111330@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111538
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-772116688
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 3ce4ff700ea73fdffee954b9e756907fd71accbb.
+#111693 for signumone-ks. Removing `libav_0_8`
