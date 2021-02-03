@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.9.24 -> 1.9.25
-Date: Mon, 01 Feb 2021 10:35:36 +0000
-Message-ID: <106640.c770755100@nixpkgs.nixlore.dev>
-In-Reply-To: <106640@nixpkgs.nixlore.dev>
-References: <106640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8821ce: 5.5.2_34066.20200325 -> unstable-2020-12-16
+Date: Wed, 03 Feb 2021 19:51:26 +0000
+Message-ID: <106661.r582743507@nixpkgs.nixlore.dev>
+In-Reply-To: <106661@nixpkgs.nixlore.dev>
+References: <106661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106640#issuecomment-770755100
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106661#pullrequestreview-582743507
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport: https://github.com/NixOS/nixpkgs/pull/111540
+Approved.
+
+I can confirm this works and can be merged @SuperSandro2000 .
+I tested rebuilding with linuxPackages_latest and connecting to wifi after reboot.
+Sorry for taking so long to review this btw.
+
+Reviewed-by: samuelgrf <samuelgrf@users.noreply.github.com>
