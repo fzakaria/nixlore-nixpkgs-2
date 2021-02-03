@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
-Date: Wed, 03 Feb 2021 18:07:10 +0000
-Message-ID: <110813.r582653934@nixpkgs.nixlore.dev>
-In-Reply-To: <110813@nixpkgs.nixlore.dev>
-References: <110813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala: Replace VM test with installCheckPhase
+Date: Wed, 03 Feb 2021 18:44:42 +0000
+Message-ID: <111023.c772733414@nixpkgs.nixlore.dev>
+In-Reply-To: <111023@nixpkgs.nixlore.dev>
+References: <111023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#pullrequestreview-582653934
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111023#issuecomment-772733414
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I am a bit curious about this. The NixOS checkings are mandatory once they are created?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+As far as I think, they are complementary to the ones made by the upstream projects.
