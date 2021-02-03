@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: 1.7 -> 1.8
-Date: Wed, 03 Feb 2021 18:09:58 +0000
-Message-ID: <111772.merged.1612375798@nixpkgs.nixlore.dev>
-In-Reply-To: <111772@nixpkgs.nixlore.dev>
-References: <111772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numpy: 1.19.4 -> 1.20.1
+Date: Wed, 03 Feb 2021 18:10:04 +0000
+Message-ID: <111671.r582655037@nixpkgs.nixlore.dev>
+In-Reply-To: <111671@nixpkgs.nixlore.dev>
+References: <111671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111772
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111671#pullrequestreview-582655037
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b410e1e2ed2f68dbdebe7bd62fe39738649e14a9.
+Changes requested.
