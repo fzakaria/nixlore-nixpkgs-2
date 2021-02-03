@@ -1,17 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beam-modules: add fetch-mix-deps
-Date: Wed, 03 Feb 2021 19:04:11 +0000
-Message-ID: <107440.r582705299@nixpkgs.nixlore.dev>
-In-Reply-To: <107440@nixpkgs.nixlore.dev>
-References: <107440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
+Date: Wed, 03 Feb 2021 20:13:17 +0000
+Message-ID: <107268.c772791502@nixpkgs.nixlore.dev>
+In-Reply-To: <107268@nixpkgs.nixlore.dev>
+References: <107268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107440#pullrequestreview-582705299
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268#issuecomment-772791502
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
+Thanks for the report on Darwin, Sando. I think I've fix it now with some more darwin-specific fixups in libinchi.
