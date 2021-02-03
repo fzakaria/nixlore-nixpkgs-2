@@ -1,35 +1,20 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "wohanley" <wohanley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xow: fix service
-Date: Wed, 03 Feb 2021 01:50:00 +0000
-Message-ID: <111695.patch.9de9f6062c94@nixpkgs.nixlore.dev>
-In-Reply-To: <111695@nixpkgs.nixlore.dev>
-References: <111695@nixpkgs.nixlore.dev>
+Subject: Re: goimapnotify: sh not found in $PATH when retrieving password
+Date: Wed, 03 Feb 2021 02:14:39 +0000
+Message-ID: <111688.c772158281@nixpkgs.nixlore.dev>
+In-Reply-To: <111688@nixpkgs.nixlore.dev>
+References: <111688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111695/commits/9de9f6062c9495284609ab648db599c93ec76226
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111688#issuecomment-772158281
+X-GitHub-Login: wohanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable service when services.xow.enable is set to true.
-Load xow's modprobe blacklist to make sure the dongle isn't captured by the wrong driver.
----
- nixos/modules/services/hardware/xow.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Patching Nix packages is not something I know a lot about, and I'm struggling with the documentation... it seems like there are a few options here:
+1. patch the source
+2. patch the binary
+3. wrap the binary, ensuring a usable `sh` is added to `PATH`
 
-diff --git a/nixos/modules/services/hardware/xow.nix b/nixos/modules/services/hardware/xow.nix
-index a18d60ad83be..311181176bd8 100644
---- a/nixos/modules/services/hardware/xow.nix
-+++ b/nixos/modules/services/hardware/xow.nix
-@@ -10,7 +10,10 @@ in {
-   config = lib.mkIf cfg.enable {
-     hardware.uinput.enable = true;
- 
-+    boot.extraModprobeConfig = lib.readFile "${pkgs.xow}/lib/modprobe.d/xow-blacklist.conf";
-+
-     systemd.packages = [ pkgs.xow ];
-+    systemd.services.xow.wantedBy = [ "multi-user.target" ];
- 
-     services.udev.packages = [ pkgs.xow ];
-   };
+I don't know which one is the right choice. @collares or @duairc, if either of you can enlighten me, that would be great, although I will keep digging on my own. Alternatively, if either of you knows how to solve this problem and that would be faster than explaining it to me, don't let me hold you up :)
