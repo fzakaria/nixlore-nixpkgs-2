@@ -1,29 +1,23 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] home-assistant: 2021.1.5 -> 2021.2.0
-Date: Wed, 03 Feb 2021 22:38:05 +0000
-Message-ID: <111785.c772874881@nixpkgs.nixlore.dev>
-In-Reply-To: <111785@nixpkgs.nixlore.dev>
-References: <111785@nixpkgs.nixlore.dev>
+Date: Wed, 03 Feb 2021 22:39:45 +0000
+Message-ID: <111785.rc569802553@nixpkgs.nixlore.dev>
+In-Reply-To: <111785.rc569753866@nixpkgs.nixlore.dev>
+References: <111785@nixpkgs.nixlore.dev> <111785.rc569753866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785#issuecomment-772874881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785#discussion_r569802553
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Down to 
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -599,7 +603,7 @@
+>      "otp" = ps: with ps; [ pyotp ];
+>      "ovo_energy" = ps: with ps; [ ]; # missing inputs: ovoenergy
+>      "owntracks" = ps: with ps; [ pynacl aiohttp-cors hass-nabucasa paho-mqtt ];
+> -    "ozw" = ps: with ps; [ aiohttp-cors paho-mqtt ]; # missing inputs: python-openzwave-mqtt[mqtt-client]
+> +    "ozw" = ps: with ps; [ aiohttp-cors homeassistant-pyozw paho-mqtt pydispatcher python-openzwave-mqtt ];
 
-```
-           Outdated dependencies           
-┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
-┃ Package             ┃ Current ┃ Wanted  ┃
-┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩
-│ linode-api          │ 4.1.8b1 │ 4.1.9b1 │
-│ pillow              │ 8.0.1   │ 8.1.0   │
-│ plexapi             │ 4.1.2   │ 4.3.1   │
-│ py-cpuinfo          │ 5.0.0   │ 7.0.0   │
-│ python-telegram-bot │ 13.0    │ 13.1    │
-│ sqlalchemy          │ 1.3.20  │ 1.3.22  │
-└─────────────────────┴─────────┴─────────┘
-```
+https://github.com/wimglenn/johnnydep looks small enough to either use or learn that pip api from.
