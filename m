@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt515.qtwebkit: unbreak
-Date: Wed, 03 Feb 2021 13:59:32 +0000
-Message-ID: <104474.c772530921@nixpkgs.nixlore.dev>
-In-Reply-To: <104474@nixpkgs.nixlore.dev>
-References: <104474@nixpkgs.nixlore.dev>
+Subject: Re: php80
+Date: Wed, 03 Feb 2021 17:09:43 +0000
+Message-ID: <104107.c772670409@nixpkgs.nixlore.dev>
+In-Reply-To: <104107@nixpkgs.nixlore.dev>
+References: <104107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104474#issuecomment-772530921
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104107#issuecomment-772670409
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be a limit to the number of people you can ping in a message. We should remove the maintainer ping for the packages that have already been fixed.
+php80 was added to nixpkgs in d5c9e8e80af445dd0cc67b940c0fdf97e85c7713
