@@ -1,16 +1,21 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zfs: 2.0.1 -> 2.0.2
-Date: Wed, 03 Feb 2021 20:32:21 +0000
-Message-ID: <111796.c772803155@nixpkgs.nixlore.dev>
-In-Reply-To: <111796@nixpkgs.nixlore.dev>
-References: <111796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Add test references
+Date: Wed, 03 Feb 2021 20:35:15 +0000
+Message-ID: <111684.r582777917@nixpkgs.nixlore.dev>
+In-Reply-To: <111684@nixpkgs.nixlore.dev>
+References: <111684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111796#issuecomment-772803155
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111684#pullrequestreview-582777917
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Yep, that seems to have been the case.
+
+Diff LGTM! (However, do note that one should still manually run `@ofborg test zfs.unstable` on related PRs, since `isUnstable` is false by default -- ofborg doesn't do permutations of these flags to check evaluation / compilation / tests / etc.)
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
