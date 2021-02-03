@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/stage1: chroot stage 2 init exists check so symlink resolve
-Date: Wed, 03 Feb 2021 20:50:25 +0000
-Message-ID: <111802.rc569738668@nixpkgs.nixlore.dev>
-In-Reply-To: <111802.patch.aed7c9a22a8e@nixpkgs.nixlore.dev>
-References: <111802@nixpkgs.nixlore.dev> <111802.patch.aed7c9a22a8e@nixpkgs.nixlore.dev>
+Date: Wed, 03 Feb 2021 20:50:46 +0000
+Message-ID: <111802.rc569738879@nixpkgs.nixlore.dev>
+In-Reply-To: <111802.rc569738668@nixpkgs.nixlore.dev>
+References: <111802@nixpkgs.nixlore.dev> <111802.rc569738668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111802#discussion_r569738668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111802#discussion_r569738879
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +if ! chroot "$targetRoot" [ -e "$stage2Init" ] ; then
 > +    echo "stage 2 init script ($stage2Init under $tagetRoot) not found"
 
-```suggestion
-    echo "stage 2 init script ($stage2Init under $targetRoot) not found"
-```
+Is it possible to use shellcheck on this script?
