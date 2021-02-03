@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipfs-migrator: 1.7.0 -> 1.7.1
-Date: Wed, 03 Feb 2021 15:12:04 +0000
-Message-ID: <111767.patch.27835fe4926f@nixpkgs.nixlore.dev>
-In-Reply-To: <111767@nixpkgs.nixlore.dev>
-References: <111767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: list outdated libs in parse-requirements.py
+Date: Wed, 03 Feb 2021 15:14:23 +0000
+Message-ID: <111760.rc569495949@nixpkgs.nixlore.dev>
+In-Reply-To: <111760.rc569485880@nixpkgs.nixlore.dev>
+References: <111760@nixpkgs.nixlore.dev> <111760.rc569485880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111767/commits/27835fe4926f9f396b8128f2fbd8a7e5bfa7d97c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111760#discussion_r569495949
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ipfs-migrator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+> @@ -189,6 +201,11 @@ def main() -> None:
+>          f.write("  };\n")
+>          f.write("}\n")
+> 
+> +    if outdated:
+> +        print("\nOutdated packages:")
+> +        for package, version in outdated.items():
+> +            print(f" - {package} {version['nixpkgs']} < {version['hass']}")
 
-diff --git a/pkgs/applications/networking/ipfs-migrator/default.nix b/pkgs/applications/networking/ipfs-migrator/default.nix
-index 8d83c27e6208..abc81e213d7d 100644
---- a/pkgs/applications/networking/ipfs-migrator/default.nix
-+++ b/pkgs/applications/networking/ipfs-migrator/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ipfs-migrator";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "ipfs";
-     repo = "fs-repo-migrations";
-     rev = "v${version}";
--    sha256 = "0s2mmprhhb04i8pa3lfgb61wvlrp44xnb4d08y7vd2i82lmh234b";
-+    sha256 = "sha256-MxEKmoveIpuxBkGGGJHp9T11i3Py8a1fLpF0fWk0ftg=";
-   };
- 
-   vendorSha256 = null;
+```
+             Outdated dependencies              
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┓
+┃ Package             ┃ Current      ┃ Wanted  ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━┩
+│ bt_proximity        │ 0.0.20180217 │ 0.2     │
+│ brother             │ 0.1.18       │ 0.1.20  │
+│ plexapi             │ 4.1.2        │ 4.2.0   │
+│ plexauth            │ 0.0.5        │ 0.0.6   │
+│ py-cpuinfo          │ 5.0.0        │ 7.0.0   │
+│ fixerio             │ 0.1.1        │ 1.0.0a0 │
+│ linode-api          │ 4.1.8b1      │ 4.1.9b1 │
+│ libsoundtouch       │ 0.4.0        │ 0.8     │
+│ python-telegram-bot │ 13.0         │ 13.1    │
+│ holidays            │ 0.10.3       │ 0.10.4  │
+└─────────────────────┴──────────────┴─────────┘
+```
