@@ -1,36 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.volkszaehler: 0.2.0 -> 0.2.1
-Date: Wed, 03 Feb 2021 17:58:52 +0000
-Message-ID: <111785.patch.9fe60b6935a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.python-tado: 0.9.0 -> 0.11.0
+Date: Wed, 03 Feb 2021 17:58:53 +0000
+Message-ID: <111785.patch.bd1ee888814e@nixpkgs.nixlore.dev>
 In-Reply-To: <111785@nixpkgs.nixlore.dev>
 References: <111785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785/commits/9fe60b6935a59722785b9f35bf283bf952921aa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785/commits/bd1ee888814eed551ae48f3012fb57b868be8bff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/volkszaehler/default.nix | 4 ++--
+ pkgs/development/python-modules/python-tado/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/volkszaehler/default.nix b/pkgs/development/python-modules/volkszaehler/default.nix
-index fdd3e1923a39..b86394bc2b62 100644
---- a/pkgs/development/python-modules/volkszaehler/default.nix
-+++ b/pkgs/development/python-modules/volkszaehler/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
+index 98c03b893093..5562e411dd19 100644
+--- a/pkgs/development/python-modules/python-tado/default.nix
++++ b/pkgs/development/python-modules/python-tado/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "volkszaehler";
--  version = "0.2.0";
-+  version = "0.2.1";
+   pname = "python-tado";
+-  version = "0.9.0";
++  version = "0.11.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "087gw1k3f81lm859r0j65cjia8c2dcy4cx8c7s3mb5msb1csdh0x";
-+    sha256 = "13zhxq08wn5y9yn6xbazfl0gxxysmirwpc26wcnr6jk2va1kpc4l";
+   disabled = pythonOlder "3.5";
+ 
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+     owner = "wmalgadey";
+     repo = "PyTado";
+     rev = version;
+-    sha256 = "0cr5sxdvjgdrrlhl32rs8pwyay8liyi6prm37y66dn00b41cb5l3";
++    sha256 = "0fw4f9gqnhxwpxyb34qi8bl5pmzz13h4x3mdk903hhjyccanqncr";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ requests ];
