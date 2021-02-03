@@ -1,15 +1,20 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arb: 2.17.0 -> 2.18.0
-Date: Tue, 02 Feb 2021 18:27:22 +0000
-Message-ID: <90466.c771868001@nixpkgs.nixlore.dev>
-In-Reply-To: <90466@nixpkgs.nixlore.dev>
-References: <90466@nixpkgs.nixlore.dev>
+Subject: Re: nvidia prime offload does not seem to work with wayland
+Date: Wed, 03 Feb 2021 05:54:06 +0000
+Message-ID: <90152.c772252442@nixpkgs.nixlore.dev>
+In-Reply-To: <90152@nixpkgs.nixlore.dev>
+References: <90152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90466#issuecomment-771868001
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90152#issuecomment-772252442
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, feel free to ping me if you need a review. If you end up trying 2.19 you could open an upstream trac ticket and report your results there. If you encounter packaging specific issues, the [sage-packaging](https://groups.google.com/forum/#!forum/sage-packaging) mailing list may also be able to help.
+> @bryanasdev000 as in this scenario, the actual rendering on the client would be via the Intel driver, I don't know if this should still be relevant here.
+> I'd expect that if the actual handling of the output and rendering is done via a wayland supported output/driver, that offloading some rendering to nvidia should still be possible? There is not a lot of information available for this topic yet. Even in the arch wiki, no information is available. If prime offloading is not supported at all for nvidia in wayland, this should be added to the documentation.
+
+Yeah, the documentation on this topic is a little bit scarce.
+
+I do not use Wayland but from what I have understood NVIDIA driver did not provide the needed bits to make this (or the driver itself) works on Wayland.
