@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfs-ganesha: 3.4 -> 3.5
-Date: Wed, 03 Feb 2021 18:05:04 +0000
-Message-ID: <111787.patch.b7e5f53c0101@nixpkgs.nixlore.dev>
-In-Reply-To: <111787@nixpkgs.nixlore.dev>
-References: <111787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numpy: 1.19.4 -> 1.20.1
+Date: Wed, 03 Feb 2021 18:08:11 +0000
+Message-ID: <111671.rc569634302@nixpkgs.nixlore.dev>
+In-Reply-To: <111671.patch.83770cf16a06@nixpkgs.nixlore.dev>
+References: <111671@nixpkgs.nixlore.dev> <111671.patch.83770cf16a06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111787/commits/b7e5f53c01016b8e9aef49b8bb6e3d3b7ef35458
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111671#discussion_r569634302
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nfs-ganesha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
+> @@ -3,25 +3,39 @@
+> [...]
+>      sha256 = "oDNKGALmTWVgIsO/q1anP71r9LEpg0PzaIryFRgQu98=";
+>    };
+>  
+> +  patches = [
+> +    # This patch fixes compatibility with numpy 1.20. It was merged before 0.24.1 was released,
+> +    # but for some reason was not included in the 0.24.1 release tarball.
+> +    (fetchpatch {
+> +      url = "https://github.com/scikit-learn/scikit-learn/pull/19101/commits/e7ef22c3ba2334cb3b476e95d7c083cf6b48ce56.patch";
 
-diff --git a/pkgs/servers/nfs-ganesha/default.nix b/pkgs/servers/nfs-ganesha/default.nix
-index b5fefc963f07..b5533e10b2f6 100644
---- a/pkgs/servers/nfs-ganesha/default.nix
-+++ b/pkgs/servers/nfs-ganesha/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nfs-ganesha";
--  version = "3.4";
-+  version = "3.5";
- 
-   src = fetchFromGitHub {
-     owner = "nfs-ganesha";
-     repo = "nfs-ganesha";
-     rev = "V${version}";
--    sha256 = "1qi617ppjjl38mqpbxiqhpxanq9qgqshb87cajs30rqkv9nj811k";
-+    sha256 = "sha256-N0qVlnMshsEcWEpPhtR+zXwFKXlik1XnEuZdFMjpZTE=";
-   };
- 
-   patches = [ ./sysstatedir.patch ];
+```suggestion
+      url = "https://github.com/scikit-learn/scikit-learn/commit/e7ef22c3ba2334cb3b476e95d7c083cf6b48ce56.patch";
+```
