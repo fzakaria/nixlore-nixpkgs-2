@@ -1,101 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] home-assistant dependencies
-Date: Wed, 03 Feb 2021 08:30:42 +0000
-Message-ID: <111661.c772330097@nixpkgs.nixlore.dev>
-In-Reply-To: <111661@nixpkgs.nixlore.dev>
-References: <111661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doas: don't configure pamdir
+Date: Wed, 03 Feb 2021 08:33:46 +0000
+Message-ID: <111718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661#issuecomment-772330097
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111718
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+In the future, doas won't ship PAM files (see
+https://github.com/Duncaen/OpenDoas/commit/cfa9f0d3b306d6c1287ec4f2aa42be29de66c9de),
+and we already configure PAM in the doas module. Configuring the pamdir
+serves no purpose.
 
-Result of `nixpkgs-review pr 111661` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-10 packages marked as broken and skipped:
+I received an e-mail from Duncan about the recent doas CVE, where (following the disclosure of the fact he filed a CVE) he notified me that doas will stop shipping PAM files in the future. Seeing as how the presence (or lack thereof) of these files doesn't affect us (the doas module already configures PAM for it), I thought it best to just remove it.
 
-- poezio
-- python37Packages.bellows
-- python37Packages.bt_proximity
-- python37Packages.poezio
-- python38Packages.bellows
-- python38Packages.bt_proximity
-- python38Packages.poezio
-- python39Packages.bellows
-- python39Packages.bt_proximity
-- python39Packages.poezio
+###### Things done
 
-  1 package failed to build and already failed to build on hydra master:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- ntfy: log https://termbin.com/jddr <https://termbin.com/jddr>
-
-30 packages built:
-
-- home-assistant
-- mpdris2
-- octoprint
-- python37Packages.emoji
-- python37Packages.fixerio
-- python37Packages.influxdb-client
-- python37Packages.libsoundtouch
-- python37Packages.mpd2
-- python37Packages.pysonos
-- python37Packages.pywilight
-- python37Packages.xknx
-- python38Packages.brother
-- python38Packages.emoji
-- python38Packages.fixerio
-- python38Packages.influxdb-client
-- python38Packages.libsoundtouch
-- python38Packages.mpd2
-- python38Packages.pysonos
-- python38Packages.pywilight
-- python38Packages.xknx
-- python39Packages.brother
-- python39Packages.emoji
-- python39Packages.fixerio
-- python39Packages.influxdb-client
-- python39Packages.libsoundtouch
-- python39Packages.mpd2
-- python39Packages.pywilight
-- python39Packages.xknx
-- rofi-mpd
-- terraform-compliance
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.fixerio:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern 'requests==2.10.0' doesn't match anything in file 'setup.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
-
-python38Packages.fixerio:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern 'requests==2.10.0' doesn't match anything in file 'setup.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
-
-python39Packages.fixerio:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern 'requests==2.10.0' doesn't match anything in file 'setup.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111718
+base-commit: 70d71ec3386410a4e3c90b6eee0b83eca01e3914
