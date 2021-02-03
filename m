@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixUnstable: pre20201205_a5d85d0 -> pre20210219_548437c
-Date: Wed, 03 Feb 2021 14:45:24 +0000
-Message-ID: <109309.c772562407@nixpkgs.nixlore.dev>
+Date: Wed, 03 Feb 2021 17:33:38 +0000
+Message-ID: <109309.c772687577@nixpkgs.nixlore.dev>
 In-Reply-To: <109309@nixpkgs.nixlore.dev>
 References: <109309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-772562407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109309#issuecomment-772687577
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,8 +28,8 @@ Result of `nixpkgs-review pr 109309` run on x86_64-linux [1](https://github.com/
 
   2 packages failed to build and are new build failures:
 
-- haskellPackages.hercules-ci-agent: log https://termbin.com/tugp <https://termbin.com/tugp>
-- hercules-ci-agent: log https://termbin.com/4jqp <https://termbin.com/4jqp>
+- haskellPackages.hercules-ci-agent: log https://termbin.com/veld <https://termbin.com/veld>
+- hercules-ci-agent: log https://termbin.com/j26h <https://termbin.com/j26h>
 
 53 packages built:
 
