@@ -1,15 +1,21 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm.service: Two services allocated for the same bus name org.gnome.DisplayManager, refusing operation
-Date: Tue, 02 Feb 2021 18:20:37 +0000
-Message-ID: <108672.c771862863@nixpkgs.nixlore.dev>
-In-Reply-To: <108672@nixpkgs.nixlore.dev>
-References: <108672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Wed, 03 Feb 2021 07:17:26 +0000
+Message-ID: <108739.c772292296@nixpkgs.nixlore.dev>
+In-Reply-To: <108739@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108672#issuecomment-771862863
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-772292296
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The best way for bisecting it would be to write a test that triggers the issue. `./nixos/tests/gnome3.nix` should be a good starting point. Then, `nix-build` on the test file to bisect it. However, I haven't managed to find a configuration that reproduces it in the VM. Maybe it isn't event reproducible at all this way.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
