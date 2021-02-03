@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use the new zstd compression of kernel 5.9
-Date: Tue, 02 Feb 2021 22:28:20 +0000
-Message-ID: <101108.closed.1612304900@nixpkgs.nixlore.dev>
-In-Reply-To: <101108@nixpkgs.nixlore.dev>
-References: <101108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beats: Include dashboards, packetbeat
+Date: Wed, 03 Feb 2021 15:26:05 +0000
+Message-ID: <101219.closed.1612365965@nixpkgs.nixlore.dev>
+In-Reply-To: <101219@nixpkgs.nixlore.dev>
+References: <101219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101108
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101219
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
