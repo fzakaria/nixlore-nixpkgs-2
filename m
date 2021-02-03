@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: 1.8.30 -> 1.8.31
-Date: Wed, 03 Feb 2021 01:35:04 +0000
-Message-ID: <110971.merged.1612316104@nixpkgs.nixlore.dev>
-In-Reply-To: <110971@nixpkgs.nixlore.dev>
-References: <110971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
+Date: Wed, 03 Feb 2021 02:10:25 +0000
+Message-ID: <110615.c772156322@nixpkgs.nixlore.dev>
+In-Reply-To: <110615@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110971
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-772156322
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e51d3443c8491da666b7167dda317fc8745aab52.
+Codec switching is on master. Can be controlled through pavucontrol as like `pulseaudio-modules-bt`.
