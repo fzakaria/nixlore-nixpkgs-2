@@ -1,27 +1,23 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.4 -> 1.5
-Date: Wed, 03 Feb 2021 09:52:08 +0000
-Message-ID: <110830.rc569274361@nixpkgs.nixlore.dev>
-In-Reply-To: <110830.rc569271075@nixpkgs.nixlore.dev>
-References: <110830@nixpkgs.nixlore.dev> <110830.rc569271075@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry PI 3: pitft35-resistive device-tree overlay help needed
+Date: Wed, 03 Feb 2021 10:11:19 +0000
+Message-ID: <111012.c772392923@nixpkgs.nixlore.dev>
+In-Reply-To: <111012@nixpkgs.nixlore.dev>
+References: <111012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110830#discussion_r569274361
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111012#issuecomment-772392923
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/generic/default.nix b/pkgs/development/libraries/agda/generic/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->    pname = "generic";
-> -  version = "0.1.0.1";
-> +  version = "0.1.0.2";
->  
->    src = fetchFromGitHub {
-> -    repo = "Generic";
->      owner = "effectfully";
-> +    repo = "Generic";
-
-Yes good point. That way, it's easier to parse it into github.com/effectfully/generic.
+Thanks, will have a look!
+Is there a chance of being able to apply overlays from userspace after boot? (may be faster to play with, and also support more dynamic hw setup without recompilation)
+Smth like
+```sh
+mount -t configfs none /sys/kernel/config
+mkdir -p /sys/kernel/config/device-tree/overlays/myoverlay
+cat myoverlay.dtbo > /sys/kernel/config/device-tree/overlays/myoverlay/dtbo
+```
+Not quite sure what controls support for that, I was getting `permission denied` on `mkdir  /sys/kernel/config/device-tree`. Maybe these commands are little bit off/outdated?
