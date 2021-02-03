@@ -1,31 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 03 Feb 2021 20:42:50 +0000
-Message-ID: <111807.patch.2c29d8b2a4aa@nixpkgs.nixlore.dev>
-In-Reply-To: <111807@nixpkgs.nixlore.dev>
-References: <111807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry-mac: name -> pname
+Date: Wed, 03 Feb 2021 20:43:02 +0000
+Message-ID: <111780.merged.1612384982@nixpkgs.nixlore.dev>
+In-Reply-To: <111780@nixpkgs.nixlore.dev>
+References: <111780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111807/commits/2c29d8b2a4aaa0e8bfb77fff4bfe83effa6f76f5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111780
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index fc01fee85b83..2cb9eb6cd5ce 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -941,7 +941,7 @@
-     "x10" = ps: with ps; [ ];
-     "xbee" = ps: with ps; [ ]; # missing inputs: xbee-helper
-     "xbox" = ps: with ps; [ aiohttp-cors ]; # missing inputs: xbox-webapi
--    "xbox_live" = ps: with ps; [ ]; # missing inputs: xboxapi
-+    "xbox_live" = ps: with ps; [ xboxapi ];
-     "xeoma" = ps: with ps; [ pyxeoma ];
-     "xfinity" = ps: with ps; [ ]; # missing inputs: xfinity-gateway
-     "xiaomi" = ps: with ps; [ ha-ffmpeg ];
+Merged into master as bd8c677e09eadd0cdd26a63cd02553bb62317ed8.
