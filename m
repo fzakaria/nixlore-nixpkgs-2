@@ -1,50 +1,101 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.eventlet: 0.30.0 -> 0.30.1
-Date: Wed, 03 Feb 2021 08:13:37 +0000
-Message-ID: <111717.patch.99b5aa3a51bc@nixpkgs.nixlore.dev>
-In-Reply-To: <111717@nixpkgs.nixlore.dev>
-References: <111717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] home-assistant dependencies
+Date: Wed, 03 Feb 2021 08:30:42 +0000
+Message-ID: <111661.c772330097@nixpkgs.nixlore.dev>
+In-Reply-To: <111661@nixpkgs.nixlore.dev>
+References: <111661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111717/commits/99b5aa3a51bc5fb55d382e568e4324ecd1b27fe2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111661#issuecomment-772330097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eventlet/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index 93b058859858..700c68526d3d 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -3,7 +3,6 @@
- , fetchPypi
- , pythonOlder
- , dnspython
--, enum34
- , greenlet
- , monotonic
- , six
-@@ -12,15 +11,15 @@
- 
- buildPythonPackage rec {
-   pname = "eventlet";
--  version = "0.30.0";
-+  version = "0.30.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "19d6f3aa9525221ba60d0ec31b570508021af7ad5497fb77f77501fe9a7c34d3";
-+    sha256 = "d00649a7e17de0bcddff1a96311ed3baf1b295b3223d4b71aceafe7b45e6d6f8";
-   };
- 
--  propagatedBuildInputs = [ dnspython greenlet monotonic six ]
--    ++ lib.optional (pythonOlder "3.4") enum34;
-+  propagatedBuildInputs = [ dnspython greenlet six ]
-+    ++ lib.optional (pythonOlder "3.5") monotonic;
- 
-   prePatch = ''
-     substituteInPlace setup.py \
+Result of `nixpkgs-review pr 111661` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+10 packages marked as broken and skipped:
+
+- poezio
+- python37Packages.bellows
+- python37Packages.bt_proximity
+- python37Packages.poezio
+- python38Packages.bellows
+- python38Packages.bt_proximity
+- python38Packages.poezio
+- python39Packages.bellows
+- python39Packages.bt_proximity
+- python39Packages.poezio
+
+  1 package failed to build and already failed to build on hydra master:
+
+- ntfy: log https://termbin.com/jddr <https://termbin.com/jddr>
+
+30 packages built:
+
+- home-assistant
+- mpdris2
+- octoprint
+- python37Packages.emoji
+- python37Packages.fixerio
+- python37Packages.influxdb-client
+- python37Packages.libsoundtouch
+- python37Packages.mpd2
+- python37Packages.pysonos
+- python37Packages.pywilight
+- python37Packages.xknx
+- python38Packages.brother
+- python38Packages.emoji
+- python38Packages.fixerio
+- python38Packages.influxdb-client
+- python38Packages.libsoundtouch
+- python38Packages.mpd2
+- python38Packages.pysonos
+- python38Packages.pywilight
+- python38Packages.xknx
+- python39Packages.brother
+- python39Packages.emoji
+- python39Packages.fixerio
+- python39Packages.influxdb-client
+- python39Packages.libsoundtouch
+- python39Packages.mpd2
+- python39Packages.pywilight
+- python39Packages.xknx
+- rofi-mpd
+- terraform-compliance
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python37Packages.fixerio:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'requests==2.10.0' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+
+python38Packages.fixerio:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'requests==2.10.0' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+
+python39Packages.fixerio:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'requests==2.10.0' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
