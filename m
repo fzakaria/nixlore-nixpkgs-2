@@ -1,15 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] installer: split sd cards -> base for bespoke sd images
-Date: Wed, 03 Feb 2021 01:26:19 +0000
-Message-ID: <110827.c772136921@nixpkgs.nixlore.dev>
-In-Reply-To: <110827@nixpkgs.nixlore.dev>
-References: <110827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mavproxy: 1.8.30 -> 1.8.31
+Date: Wed, 03 Feb 2021 01:35:04 +0000
+Message-ID: <110971.merged.1612316104@nixpkgs.nixlore.dev>
+In-Reply-To: <110971@nixpkgs.nixlore.dev>
+References: <110971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110827#issuecomment-772136921
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110971
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr May I ask you for a review (maybe even merge)? You seem rather familiar with that portion of the code.
+Merged into master as e51d3443c8491da666b7167dda317fc8745aab52.
