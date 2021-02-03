@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rhash: 1.4.0 -> 1.4.1
-Date: Wed, 03 Feb 2021 22:24:49 +0000
-Message-ID: <111823.patch.7170007e08a1@nixpkgs.nixlore.dev>
-In-Reply-To: <111823@nixpkgs.nixlore.dev>
-References: <111823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numpy: 1.19.4 -> 1.20.1
+Date: Wed, 03 Feb 2021 22:24:51 +0000
+Message-ID: <111671.rc569794692@nixpkgs.nixlore.dev>
+In-Reply-To: <111671.rc569635037@nixpkgs.nixlore.dev>
+References: <111671@nixpkgs.nixlore.dev> <111671.rc569635037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111823/commits/7170007e08a1cdfaeb42ae7e6a92fc00d5dc2287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111671#discussion_r569794692
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rhash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
+> @@ -3,25 +3,39 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "scikit-learn";
+>    version = "0.24.1";
+>    # UnboundLocalError: local variable 'message' referenced before assignment
+> -  disabled = stdenv.isi686;  # https://github.com/scikit-learn/scikit-learn/issues/5534
+> +  disabled = pythonOlder "3.6" || stdenv.isi686;  # https://github.com/scikit-learn/scikit-learn/issues/5534
 
-diff --git a/pkgs/tools/security/rhash/default.nix b/pkgs/tools/security/rhash/default.nix
-index f4cc65f5d8e7..c602ec622cd2 100644
---- a/pkgs/tools/security/rhash/default.nix
-+++ b/pkgs/tools/security/rhash/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, which }:
- 
- stdenv.mkDerivation rec {
--  version = "1.4.0";
-+  version = "1.4.1";
-   pname = "rhash";
- 
-   src = fetchFromGitHub {
-     owner = "rhash";
-     repo = "RHash";
-     rev = "v${version}";
--    sha256 = "18zgr1bjzz8v6rckz2q2hx9f2ssbv8qfwclzpbyjaz0c1c9lqqar";
-+    sha256 = "sha256-kmi1FtJYPBUdMfJlzEsQkTwcYB99isP3yzH1EYlk54g=";
-   };
- 
-   nativeBuildInputs = [ which ];
+:+1: I removed the disabled bit for 32-bit
