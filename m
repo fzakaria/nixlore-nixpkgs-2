@@ -1,32 +1,29 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchgit: escape dot in regex
-Date: Wed, 03 Feb 2021 17:42:40 +0000
-Message-ID: <111782.patch.e238ff073f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <111782@nixpkgs.nixlore.dev>
-References: <111782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pillow: 8.0.1 -> 8.1.0
+Date: Wed, 03 Feb 2021 17:43:31 +0000
+Message-ID: <111655.rc569616540@nixpkgs.nixlore.dev>
+In-Reply-To: <111655.rc569577655@nixpkgs.nixlore.dev>
+References: <111655@nixpkgs.nixlore.dev> <111655.rc569577655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111782/commits/e238ff073f7cef9766261b6aec6cf98ae33f72b0
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111655#discussion_r569616540
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This regex should match files ending in `.git`, not any character and `git` after that.
----
- pkgs/build-support/fetchgit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+> @@ -5,13 +5,13 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "11c5c6e9b02c9dac08af04f093eb5a2f84857df70a7d4a6a6ad461aca803fb9e";
+> +    sha256 = "1fnvc07m15fv59bdlkds1q7rl9jrr3cbbn69sfqvzvdpjbknhxl8";
+>    };
+>  
+>    meta = with lib; {
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index df97ef1492d9..3222866dc781 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -3,7 +3,7 @@
-     inherit (lib) removeSuffix splitString last;
-     base = last (splitString ":" (baseNameOf (removeSuffix "/" url)));
- 
--    matched = builtins.match "(.*).git" base;
-+    matched = builtins.match "(.*)\\.git" base;
- 
-     short = builtins.substring 0 7 rev;
- 
+> Like PIL, Pillow is licensed under the open source HPND License:
+
+So `licenses.hpnd`.
