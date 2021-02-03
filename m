@@ -1,28 +1,49 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] systemd: add note about nixpkgs-fmt
-Date: Wed, 03 Feb 2021 18:00:07 +0000
-Message-ID: <111786.patch.2a19c18a745e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert "nixos/network-interfaces-systemd: fix IPv6 privacy extensions"
+Date: Wed, 03 Feb 2021 18:00:08 +0000
+Message-ID: <111786.patch.24bebfa3088b@nixpkgs.nixlore.dev>
 In-Reply-To: <111786@nixpkgs.nixlore.dev>
 References: <111786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111786/commits/2a19c18a745e122a584fa81e5ab71b2df31e5e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111786/commits/24bebfa3088ba597ee183b138faf5818e8de4122
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This reverts commit d349582c0769aa4b9c48e7921e5510072dd37c74.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 596156c4f792..7e3c6d1fe51f 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -1,3 +1,5 @@
-+# NOTE: Make sure to (re-)format this file on changes with `nixpkgs-fmt`!
-+
- { stdenv
- , lib
- , fetchFromGitHub
+The workaround initially applied isn't necessary anymore, as 247.3
+contains the following commit:
+
+> 242fc1d261 network: fix IPv6PrivacyExtensions=kernel handling
+
+… which fixes https://github.com/systemd/systemd/issues/18003.
+---
+ nixos/modules/tasks/network-interfaces-systemd.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 088bffd7c508..23e1e611a71e 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -93,17 +93,7 @@ in
+             (if i.useDHCP != null then i.useDHCP else false));
+           address = forEach (interfaceIps i)
+             (ip: "${ip.address}/${toString ip.prefixLength}");
+-          # IPv6PrivacyExtensions=kernel seems to be broken with networkd.
+-          # Instead of using IPv6PrivacyExtensions=kernel, configure it according to the value of
+-          # `tempAddress`:
+-          networkConfig.IPv6PrivacyExtensions = {
+-            # generate temporary addresses and use them by default
+-            "default" = true;
+-            # generate temporary addresses but keep using the standard EUI-64 ones by default
+-            "enabled" = "prefer-public";
+-            # completely disable temporary addresses
+-            "disabled" = false;
+-          }.${i.tempAddress};
++          networkConfig.IPv6PrivacyExtensions = "kernel";
+           linkConfig = optionalAttrs (i.macAddress != null) {
+             MACAddress = i.macAddress;
+           } // optionalAttrs (i.mtu != null) {
