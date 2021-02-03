@@ -1,27 +1,15 @@
-From: "duijf" <duijf@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.markdown2: 2.3.6 -> 2.4.0
-Date: Wed, 03 Feb 2021 18:49:44 +0000
-Message-ID: <111676.rc569660634@nixpkgs.nixlore.dev>
-In-Reply-To: <111676.rc569649219@nixpkgs.nixlore.dev>
-References: <111676@nixpkgs.nixlore.dev> <111676.rc569649219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patroni: 1.6.5 -> 2.0.1
+Date: Wed, 03 Feb 2021 18:49:53 +0000
+Message-ID: <111720.c772736489@nixpkgs.nixlore.dev>
+In-Reply-To: <111720@nixpkgs.nixlore.dev>
+References: <111720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111676#discussion_r569660634
-X-GitHub-Login: duijf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111720#issuecomment-772736489
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/markdown2/default.nix b/pkgs/development/python-modules/markdown2/default.nix
-> @@ -1,15 +1,23 @@
-> [...]
-> +    rev = "${version}";
-> +    sha256 = "sha256:03qmf087phpj0h9hx111k4r5pkm48dhb61mqhp1v75gd09k0z79z";
->    };
->  
-> +  checkInputs = [ pygments ];
-> +
-> +  checkPhase = ''
-> +    python ./test/test.py
-
-Thanks! I've force pushed a new commit to include your suggestions
+closes #111792
