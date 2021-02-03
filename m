@@ -1,22 +1,137 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rguevara84" <rguevara84@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] libav: mark as insecure
-Date: Wed, 03 Feb 2021 18:06:02 +0000
-Message-ID: <111330.rc569632845@nixpkgs.nixlore.dev>
-In-Reply-To: <111330.rc569456410@nixpkgs.nixlore.dev>
-References: <111330@nixpkgs.nixlore.dev> <111330.rc569456410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-provider-kafka: init at v0.2.12
+Date: Wed, 03 Feb 2021 19:58:03 +0000
+Message-ID: <111301.c772781943@nixpkgs.nixlore.dev>
+In-Reply-To: <111301@nixpkgs.nixlore.dev>
+References: <111301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#discussion_r569632845
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111301#issuecomment-772781943
+X-GitHub-Login: rguevara84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -294,6 +294,7 @@ mapAliases ({
->    kinetic-cpp-client = throw "kinetic-cpp-client has been removed from nixpkgs, as it's abandoned."; # 2020-04-28
->    kicad-with-packages3d = kicad; # added 2019-11-25
->    krename-qt5 = krename; # added 2017-02-18
-> +  keyfinder = throw "keyfinder has been removed because it was broken"; # added 2021-02-01
-
-False positive: https://github.com/NixOS/nixpkgs/issues/18475#issuecomment-772613652 ;-)
+what attribute should I override? I tried 
+```
+kafka = automated-providers.kafka.overrideAttrs (attrs: {
+      deleteVendor = true;
+      runVend = true;
+    });
+```
+Aren't those at the same level as prepatch, postBuild, and friends attributes?
+While debugging the build I can see some attributes but not the ones I'm looking for, is any of those equivalent to `deleteVendor` and `runVend` ?
+Any advice I'm kind of lost here :_( 
+```
+processing attribute 'allowSubstitutes'
+processing attribute 'args'
+processing attribute 'buildCommand'
+processing attribute 'buildInputs'
+processing attribute 'builder'
+processing attribute 'configureFlags'
+processing attribute 'depsBuildBuild'
+processing attribute 'depsBuildBuildPropagated'
+processing attribute 'depsBuildTarget'
+processing attribute 'depsBuildTargetPropagated'
+processing attribute 'depsHostHost'
+processing attribute 'depsHostHostPropagated'
+processing attribute 'depsTargetTarget'
+processing attribute 'depsTargetTargetPropagated'
+processing attribute 'doCheck'
+processing attribute 'doInstallCheck'
+processing attribute 'executable'
+processing attribute 'name'
+processing attribute 'nativeBuildInputs'
+processing attribute 'outputs'
+processing attribute 'passAsFile'
+processing attribute 'patches'
+processing attribute 'preferLocalBuild'
+processing attribute 'propagatedBuildInputs'
+processing attribute 'propagatedNativeBuildInputs'
+processing attribute 'stdenv'
+processing attribute 'strictDeps'
+processing attribute 'system'
+processing attribute 'text'
+processing attribute 'CGO_ENABLED'
+processing attribute 'GO111MODULE'
+processing attribute 'GO386'
+processing attribute 'GOARCH'
+processing attribute 'GOARM'
+processing attribute 'GOFLAGS'
+processing attribute 'GOHOSTARCH'
+processing attribute 'GOHOSTOS'
+processing attribute 'GOOS'
+processing attribute 'args'
+processing attribute 'buildInputs'
+processing attribute 'buildPhase'
+processing attribute 'builder'
+processing attribute 'checkPhase'
+processing attribute 'configureFlags'
+processing attribute 'configurePhase'
+processing attribute 'depsBuildBuild'
+processing attribute 'depsBuildBuildPropagated'
+processing attribute 'depsBuildTarget'
+processing attribute 'depsBuildTargetPropagated'
+processing attribute 'depsHostHost'
+processing attribute 'depsHostHostPropagated'
+processing attribute 'depsTargetTarget'
+processing attribute 'depsTargetTargetPropagated'
+processing attribute 'disallowedReferences'
+processing attribute 'doCheck'
+processing attribute 'doInstallCheck'
+processing attribute 'enableParallelBuilding'
+processing attribute 'enableParallelChecking'
+processing attribute 'goPackagePath'
+processing attribute 'installPhase'
+processing attribute 'name'
+processing attribute 'nativeBuildInputs'
+processing attribute 'outputs'
+processing attribute 'patches'
+processing attribute 'pname'
+processing attribute 'postBuild'
+processing attribute 'propagatedBuildInputs'
+processing attribute 'propagatedNativeBuildInputs'
+processing attribute 'renameImports'
+processing attribute 'shellHook'
+processing attribute 'src'
+processing attribute 'SSL_CERT_FILE'
+processing attribute 'args'
+processing attribute 'buildInputs'
+processing attribute 'builder'
+processing attribute 'configureFlags'
+processing attribute 'curlOpts'
+processing attribute 'depsBuildBuild'
+processing attribute 'depsBuildBuildPropagated'
+processing attribute 'depsBuildTarget'
+processing attribute 'depsBuildTargetPropagated'
+processing attribute 'depsHostHost'
+processing attribute 'depsHostHostPropagated'
+processing attribute 'depsTargetTarget'
+processing attribute 'depsTargetTargetPropagated'
+processing attribute 'doCheck'
+processing attribute 'doInstallCheck'
+processing attribute 'downloadToTemp'
+processing attribute 'executable'
+processing attribute 'impureEnvVars'
+processing attribute 'mirrorsFile'
+processing attribute 'name'
+processing attribute 'nativeBuildInputs'
+processing attribute 'nixpkgsVersion'
+processing attribute 'outputHash'
+processing attribute 'outputHashAlgo'
+processing attribute 'outputHashMode'
+processing attribute 'outputs'
+processing attribute 'patches'
+processing attribute 'postFetch'
+processing attribute 'postHook'
+processing attribute 'preferHashedMirrors'
+processing attribute 'preferLocalBuild'
+processing attribute 'propagatedBuildInputs'
+processing attribute 'propagatedNativeBuildInputs'
+processing attribute 'showURLs'
+processing attribute 'stdenv'
+processing attribute 'strictDeps'
+processing attribute 'system'
+processing attribute 'urls'
+processing attribute 'userHook'
+```
