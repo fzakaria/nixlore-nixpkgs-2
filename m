@@ -1,27 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iotools: Init at 1.6
-Date: Wed, 03 Feb 2021 16:53:49 +0000
-Message-ID: <111632.rc569577018@nixpkgs.nixlore.dev>
-In-Reply-To: <111632.rc569426395@nixpkgs.nixlore.dev>
-References: <111632@nixpkgs.nixlore.dev> <111632.rc569426395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pillow: 8.0.1 -> 8.1.0
+Date: Wed, 03 Feb 2021 16:54:26 +0000
+Message-ID: <111655.rc569577655@nixpkgs.nixlore.dev>
+In-Reply-To: <111655.patch.b5fa81e5c19c@nixpkgs.nixlore.dev>
+References: <111655@nixpkgs.nixlore.dev> <111655.patch.b5fa81e5c19c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111632#discussion_r569577018
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111655#discussion_r569577655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/iotools/default.nix b/pkgs/tools/misc/iotools/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+> @@ -5,13 +5,13 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "iotools";
-> +  version = "1.6";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "adurbin";
-> +    repo = pname;
-> +    rev = "18949fdc4dedb1da3f51ee83a582b112fb9f2c71";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "11c5c6e9b02c9dac08af04f093eb5a2f84857df70a7d4a6a6ad461aca803fb9e";
+> +    sha256 = "1fnvc07m15fv59bdlkds1q7rl9jrr3cbbn69sfqvzvdpjbknhxl8";
+>    };
+>  
+>    meta = with lib; {
 
-If it doesn't hurt too much, I would like to use the git revision since iotools got many improvements since v1.6.
+Unrelated but the license domain does not resolve anymore. I think https://github.com/python-pillow/Pillow/blob/master/LICENSE would fit.
