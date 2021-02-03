@@ -1,15 +1,19 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch: 1.8.5 -> 1.9.0
-Date: Wed, 03 Feb 2021 18:56:18 +0000
-Message-ID: <111674.closed.1612378578@nixpkgs.nixlore.dev>
-In-Reply-To: <111674@nixpkgs.nixlore.dev>
-References: <111674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.138.1 -> 0.138.2
+Date: Wed, 03 Feb 2021 18:59:54 +0000
+Message-ID: <111763.r582698722@nixpkgs.nixlore.dev>
+In-Reply-To: <111763@nixpkgs.nixlore.dev>
+References: <111763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111674
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111763#pullrequestreview-582698722
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Been using an equivalent expression for a few days now on NixOS (and Arch)
+
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
