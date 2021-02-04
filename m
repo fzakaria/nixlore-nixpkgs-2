@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 10.0.4 -> 10.1.0
-Date: Thu, 04 Feb 2021 17:09:07 +0000
-Message-ID: <111813.merged.1612458547@nixpkgs.nixlore.dev>
-In-Reply-To: <111813@nixpkgs.nixlore.dev>
-References: <111813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-sound-recorder: 3.38.0 -> 3.38.1
+Date: Thu, 04 Feb 2021 17:09:53 +0000
+Message-ID: <111890.r583622284@nixpkgs.nixlore.dev>
+In-Reply-To: <111890@nixpkgs.nixlore.dev>
+References: <111890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111813
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111890#pullrequestreview-583622284
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69f0201868d6bb6929bc860d6b204160e0207a19.
+Approved.
+
+I built this PR with nixpkgs-review. It builds and works just fine.
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
