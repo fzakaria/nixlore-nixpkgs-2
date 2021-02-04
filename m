@@ -1,15 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OctoPrint build breaks on unstable because of a missing watchdog==0.10.4 dependency
-Date: Thu, 04 Feb 2021 15:19:28 +0000
-Message-ID: <111810.c773387001@nixpkgs.nixlore.dev>
-In-Reply-To: <111810@nixpkgs.nixlore.dev>
-References: <111810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] each: init at 0.1.3
+Date: Thu, 04 Feb 2021 15:20:12 +0000
+Message-ID: <111933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111810#issuecomment-773387001
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111933
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The root cause of the problem is that `octoprint is pinning the watchdog release. Let's see if they are willing to lift the version constraint: https://github.com/OctoPrint/OctoPrint/issues/4002
+###### Motivation for this change
+
+https://github.com/arraypad/each
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111933
+base-commit: 25d09bddd609811ef0072129455469cd1cc8f256
