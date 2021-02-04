@@ -1,32 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytz: 2020.5 -> 2021.1
-Date: Thu, 04 Feb 2021 11:16:37 +0000
-Message-ID: <111897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytz: 2020.5 -> 2021.1
+Date: Thu, 04 Feb 2021 11:16:38 +0000
+Message-ID: <111897.patch.e6b3de560905@nixpkgs.nixlore.dev>
+In-Reply-To: <111897@nixpkgs.nixlore.dev>
+References: <111897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111897/commits/e6b3de560905fdc03a09bcc50537c0bf898afcb3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111897
-base-commit: 1873c55cde2ad6f6f90bbf4efd846276e370c961
+ pkgs/development/python-modules/pytz/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytz/default.nix b/pkgs/development/python-modules/pytz/default.nix
+index dab8f479c04e..1a1e1585d289 100644
+--- a/pkgs/development/python-modules/pytz/default.nix
++++ b/pkgs/development/python-modules/pytz/default.nix
+@@ -2,17 +2,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytz";
+-  version = "2020.5";
++  version = "2021.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "180befebb1927b16f6b57101720075a984c019ac16b1b7575673bea42c6c3da5";
++    sha256 = "sha256-g6SpCJS/OOJDzwUsi1jzgb/pp6SD9qnKsUC8f3AqxNo=";
+   };
+ 
+   checkPhase = ''
+     ${python.interpreter} -m unittest discover -s pytz/tests
+   '';
+ 
++  pythonImportsCheck = [ "pytz" ];
++
+   meta = with lib; {
+     description = "World timezone definitions, modern and historical";
+     homepage = "https://pythonhosted.org/pytz";
