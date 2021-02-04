@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: glibc-2.31: 2 advisories [7.5]
-Date: Thu, 04 Feb 2021 05:42:58 +0000
-Message-ID: <109170.closed.1612417378@nixpkgs.nixlore.dev>
-In-Reply-To: <109170@nixpkgs.nixlore.dev>
-References: <109170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-cpufreq: init module
+Date: Thu, 04 Feb 2021 18:25:52 +0000
+Message-ID: <109065.c773513798@nixpkgs.nixlore.dev>
+In-Reply-To: <109065@nixpkgs.nixlore.dev>
+References: <109065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109170
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109065#issuecomment-773513798
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+/status needs_reviewer
