@@ -1,46 +1,27 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fetchzip: simplify `postFetch` as per suggestions
-Date: Thu, 04 Feb 2021 15:11:45 +0000
-Message-ID: <111932.patch.2b94e5d934bb@nixpkgs.nixlore.dev>
-In-Reply-To: <111932@nixpkgs.nixlore.dev>
-References: <111932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: improve checkInputs package selection
+Date: Thu, 04 Feb 2021 15:12:25 +0000
+Message-ID: <111921.rc570301693@nixpkgs.nixlore.dev>
+In-Reply-To: <111921.patch.730eda4a695c@nixpkgs.nixlore.dev>
+References: <111921@nixpkgs.nixlore.dev> <111921.patch.730eda4a695c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932/commits/2b94e5d934bb945d1d657be23a6201dd56980c64
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111921#discussion_r570301693
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-of @veprbl, @adisbladis, and @MetaDark
----
- pkgs/build-support/fetchzip/default.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -96,22 +96,43 @@ in with py.pkgs; buildPythonApplication rec {
+> [...]
+>  
+>    checkInputs = [
+> -    asynctest pytestCheckHook pytest-aiohttp pytest_xdist requests-mock hass-nabucasa netdisco pydispatcher
+> -  ];
+> +    # test infrastructure
+> +    asynctest
+> +    pytest-aiohttp
+> +    pytest-xdist
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index d2f3bb48bbc2..b00983772e4b 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -47,17 +47,11 @@
-     '')
-     + ''
-       ${extraPostFetch}
--
--      # Remove write permissions for files unpacked with write bits set
--      # Fixes https://github.com/NixOS/nixpkgs/issues/38649
--      #
--      # However, we should (for the moment) retain write permission on the directory
--      # itself, to avoid tickling https://github.com/NixOS/nix/issues/4295 in
--      # single-user Nix installations. This is because in sandbox mode we'll try to
--      # move the path, and if we don't have write permissions on the directory,
--      # then we can't update the ".." entry.
--      chmod -R a-w "$out"
--      chmod u+w "$out"
-+    ''
-+    # Remove non-owner write permissions
-+    # Fixes https://github.com/NixOS/nixpkgs/issues/38649
-+    + ''
-+      chmod 755 "$out"
-     '';
- } // removeAttrs args [ "stripRoot" "extraPostFetch" ])).overrideAttrs (x: {
-   # Hackety-hack: we actually need unzip hooks, too
+Migrated from `pytest_xdist` to `pytest-xdist`.
