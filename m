@@ -1,27 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] libvirt: add patch for CVE-2020-25637
-Date: Thu, 04 Feb 2021 08:40:17 +0000
-Message-ID: <111708.rc570037723@nixpkgs.nixlore.dev>
-In-Reply-To: <111708.rc569991288@nixpkgs.nixlore.dev>
-References: <111708@nixpkgs.nixlore.dev> <111708.rc569991288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ssl: 0.5.9 -> 0.5.10
+Date: Thu, 04 Feb 2021 08:40:44 +0000
+Message-ID: <111798.c773133931@nixpkgs.nixlore.dev>
+In-Reply-To: <111798@nixpkgs.nixlore.dev>
+References: <111798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111708#discussion_r570037723
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111798#issuecomment-773133931
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-> @@ -33,6 +33,27 @@ in stdenv.mkDerivation rec {
-> [...]
-> +      sha256 = "1gz21hjaf02yqrx7ziyqsxcrrrf2fcw1h8py1rqkqbfcg146yn3y";
-> +    })
-> +    (fetchpatch {
-> +      name = "libvirt-CVE-2020-25637-p3";
-> +      url = "https://libvirt.org/git/?p=libvirt.git;a=patch;h=e4116eaa44cb366b59f7fe98f4b88d04c04970ad";
-> +      sha256 = "1m0408hnsyb8b7r88g2ykbfd0dc4971yndy07x7wkpzgayk1igjr";
-> +    })
-> +    # Part of the CVE-2020-25637 patches, but checked in to fix a merge conflict
-
-Yup, makes sense. Done
+Please set `useDune2` in `lwt_ssl`.
