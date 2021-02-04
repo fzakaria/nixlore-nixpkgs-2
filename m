@@ -1,38 +1,39 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] ffmpegthumbs: add taglib input
-Date: Thu, 04 Feb 2021 20:54:02 +0000
-Message-ID: <111957.patch.ff7b81e870f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] kdebugsettings: broken with Qt < 5.13
+Date: Thu, 04 Feb 2021 20:54:03 +0000
+Message-ID: <111957.patch.fc27c096aae5@nixpkgs.nixlore.dev>
 In-Reply-To: <111957@nixpkgs.nixlore.dev>
 References: <111957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/ff7b81e870f1e44fedef9016ab4982a8e2588971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/fc27c096aae55cd4cad97893f1e7c71907c04683
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/ffmpegthumbs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/kdebugsettings.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/ffmpegthumbs.nix b/pkgs/applications/kde/ffmpegthumbs.nix
-index 2a8b82352b40..f19ee1609843 100644
---- a/pkgs/applications/kde/ffmpegthumbs.nix
-+++ b/pkgs/applications/kde/ffmpegthumbs.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation, lib,
-   extra-cmake-modules,
--  ffmpeg_3, kio
-+  ffmpeg_3, kio, taglib
+diff --git a/pkgs/applications/kde/kdebugsettings.nix b/pkgs/applications/kde/kdebugsettings.nix
+index f4dd7ec145d0..0287830485e4 100644
+--- a/pkgs/applications/kde/kdebugsettings.nix
++++ b/pkgs/applications/kde/kdebugsettings.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules, kdoctools,
+   gettext,
+   kcoreaddons, kconfig, kdbusaddons, kwidgetsaddons, kitemviews, kcompletion,
+-  python
++  qtbase, python
  }:
  
  mkDerivation {
-@@ -11,5 +11,5 @@ mkDerivation {
-     maintainers = [ lib.maintainers.ttuegel ];
+@@ -11,6 +11,7 @@ mkDerivation {
+   meta = {
+     license = with lib.licenses; [ gpl2 ];
+     maintainers = [ lib.maintainers.rittelle ];
++    broken = lib.versionOlder qtbase.version "5.13";
    };
-   nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ ffmpeg_3 kio ];
-+  buildInputs = [ ffmpeg_3 kio taglib ];
- }
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
