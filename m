@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exodus: 21.1.18 -> 21.1.29
-Date: Thu, 04 Feb 2021 06:27:29 +0000
-Message-ID: <111876.patch.2a68dd8590fc@nixpkgs.nixlore.dev>
-In-Reply-To: <111876@nixpkgs.nixlore.dev>
-References: <111876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neon: 0.31.0 -> 0.31.2
+Date: Thu, 04 Feb 2021 06:31:35 +0000
+Message-ID: <111877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111876/commits/2a68dd8590fc57876690dcf4b01bff7e1090ee28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111877
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/exodus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/notroj/neon/blob/0.31.2/NEWS
 
-diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-index 72af1af9536d..8e32798dc435 100644
---- a/pkgs/applications/blockchains/exodus/default.nix
-+++ b/pkgs/applications/blockchains/exodus/default.nix
-@@ -4,11 +4,11 @@ cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa }:
- 
- stdenv.mkDerivation rec {
-   pname = "exodus";
--  version = "21.1.18";
-+  version = "21.1.29";
- 
-   src = fetchurl {
-     url = "https://downloads.exodus.io/releases/${pname}-linux-x64-${version}.zip";
--    sha256 = "sha256-cc0m1gOwIY4M0ljSSdj8WaQfU/ikGI1Zlf8gGDdht4Q=";
-+    sha256 = "sha256-Qdiyjutzt8r1tIfcW7/AtSuOpf1Un5TeHoeZx5uQthM=";
-   };
- 
-   sourceRoot = ".";
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111877
+base-commit: 1fd92ffe04012e516a5bd9a25d751673aa238451
