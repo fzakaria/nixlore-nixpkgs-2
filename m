@@ -1,39 +1,77 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] chromium: Don't set "channel" in the environment
-Date: Thu, 04 Feb 2021 13:19:23 +0000
-Message-ID: <111917.patch.d4369fbe36c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nixos/tests/chromium: Fix another potential race condition
+Date: Thu, 04 Feb 2021 13:19:24 +0000
+Message-ID: <111917.patch.8feb4b10cea3@nixpkgs.nixlore.dev>
 In-Reply-To: <111917@nixpkgs.nixlore.dev>
 References: <111917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111917/commits/d4369fbe36c7804bd4d6eaa75ffbd97ccf940a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111917/commits/8feb4b10cea3b0d12a2bce9cc3c27cfb2492364d
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "channel" variable shouldn't be part of the final derivation. This
-also makes it possible to avoid unnecessary rebuilds for identical
-channels (e.g. major updates are tested via the "beta" channel first and
-usually neither the source-code archive nor the dependencies change when
-the update makes it into the "stable" channel - this means we could
-better use chromiumBeta to test major updates in advance).
+The create_new_win() function could open multiple windows when used
+incorrectly. This change makes sure that a new window will only be
+created if the main window could be selected successfully.
 
-(cherry picked from commit fac05ac69522b1ae2fed1933c4dc0154734de927)
+This also ignores the out return values as they're never used.
+
+(cherry picked from commit 86897c8f633f38c9169e130e35fd9322aec6b329)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/chromium.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 3cd469694e44..3f3cc2ba921e 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -117,7 +117,7 @@ let
-   base = rec {
-     name = "${packageName}-unwrapped-${version}";
-     inherit (upstream-info) version;
--    inherit channel packageName buildType buildPath;
-+    inherit packageName buildType buildPath;
+diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+index 4d6b726d9e4c..43a99fda5c50 100644
+--- a/nixos/tests/chromium.nix
++++ b/nixos/tests/chromium.nix
+@@ -77,7 +77,7 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
  
-     src = fetchurl {
-       url = "https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${version}.tar.xz";
+     def create_new_win():
+         with machine.nested("Creating a new Chromium window"):
+-            machine.execute(
++            status, _ = machine.execute(
+                 ru(
+                     "${xdo "new-window" ''
+                       search --onlyvisible --name "startup done"
+@@ -86,13 +86,14 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+                     ''}"
+                 )
+             )
+-            machine.execute(
+-                ru(
+-                    "${xdo "new-window" ''
+-                      key Ctrl+n
+-                    ''}"
++            if status == 0:
++                machine.execute(
++                    ru(
++                        "${xdo "new-window" ''
++                          key Ctrl+n
++                        ''}"
++                    )
+                 )
+-            )
+ 
+ 
+     def close_win():
+@@ -115,7 +116,7 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+                     )
+                 )
+             for _ in range(1, 20):
+-                status, out = machine.execute(
++                status, _ = machine.execute(
+                     ru(
+                         "${xdo "wait-for-close" ''
+                           search --onlyvisible --name "new tab"
+@@ -134,7 +135,7 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+         ret = False
+         with machine.nested("Waiting for new Chromium window to appear"):
+             for _ in range(1, 20):
+-                status, out = machine.execute(
++                status, _ = machine.execute(
+                     ru(
+                         "${xdo "wait-for-window" ''
+                           search --onlyvisible --name "new tab"
