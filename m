@@ -1,15 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "DAVID24Ma" <DAVID24Ma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: fix for security advisory 2020-2
-Date: Thu, 04 Feb 2021 08:27:39 +0000
-Message-ID: <111833.merged.1612427259@nixpkgs.nixlore.dev>
-In-Reply-To: <111833@nixpkgs.nixlore.dev>
-References: <111833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] standardnotes: 3.5.11 -> 3.5.18
+Date: Thu, 04 Feb 2021 08:32:21 +0000
+Message-ID: <111850.c773129348@nixpkgs.nixlore.dev>
+In-Reply-To: <111850@nixpkgs.nixlore.dev>
+References: <111850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111833
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111850#issuecomment-773129348
+X-GitHub-Login: DAVID24Ma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8b862efbc9dd833f010096520daa33a3741d89a.
+Seems to work on my side. Tested: creating a new notes, restarting the app, using the local storage. didn't tested extension.
