@@ -1,29 +1,25 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pixelmatch: init at 0.2.2
-Date: Thu, 04 Feb 2021 22:19:14 +0000
-Message-ID: <111958.rc570582997@nixpkgs.nixlore.dev>
-In-Reply-To: <111958.patch.84a1c29c5ca8@nixpkgs.nixlore.dev>
-References: <111958@nixpkgs.nixlore.dev> <111958.patch.84a1c29c5ca8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.slackclient: 2.5.0 -> 2.9.3, python3Packages.slack-sdk: init at 3.3.0
+Date: Thu, 04 Feb 2021 22:20:21 +0000
+Message-ID: <111964.c773641167@nixpkgs.nixlore.dev>
+In-Reply-To: <111964@nixpkgs.nixlore.dev>
+References: <111964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111958#discussion_r570582997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111964#issuecomment-773641167
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    url = "https://github.com/whtsky/pixelmatch-py";
-> +    rev = "v${version}";
-> +    sha256 = "1lb80lz6pi014hf7a49fys1b3j89jz4i8ghpjk83fqp0sf25w2p9";
-> +    fetchLFS = true;
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    poetry
+Result of `nixpkgs-review pr 111964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let see if upstream is willing to move to  `poetry-core`.
+  1 package failed to build:
 
-https://github.com/whtsky/pixelmatch-py/pull/81
+- errbot
+
+  3 packages built:
+
+- python37Packages.slackclient
+- python38Packages.slackclient
+- python39Packages.slackclient
