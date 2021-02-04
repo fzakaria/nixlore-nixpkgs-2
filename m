@@ -1,17 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di: 4.48 -> 4.48.0.1
-Date: Thu, 04 Feb 2021 12:25:34 +0000
-Message-ID: <111883.r583338651@nixpkgs.nixlore.dev>
-In-Reply-To: <111883@nixpkgs.nixlore.dev>
-References: <111883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2020.1225.0 -> 2021.129.0
+Date: Thu, 04 Feb 2021 12:28:52 +0000
+Message-ID: <111793.c773270255@nixpkgs.nixlore.dev>
+In-Reply-To: <111793@nixpkgs.nixlore.dev>
+References: <111793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111883#pullrequestreview-583338651
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111793#issuecomment-773270255
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: manveru <manveru@users.noreply.github.com>
+Oops, there is a typo during the test. Now it's fixed.
