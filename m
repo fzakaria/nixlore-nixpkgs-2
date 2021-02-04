@@ -1,39 +1,36 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sacc: 1.02 -> 1.03
-Date: Thu, 04 Feb 2021 10:00:15 +0000
-Message-ID: <111888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sacc: 1.02 -> 1.03
+Date: Thu, 04 Feb 2021 10:00:16 +0000
+Message-ID: <111888.patch.e79bae00d6a4@nixpkgs.nixlore.dev>
+In-Reply-To: <111888@nixpkgs.nixlore.dev>
+References: <111888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888/commits/e79bae00d6a4c26b12189a1ce0ead8998877334b
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- proxy gopher link in meta
-- ~use fetchgit instead of fetchurl~
-- bump sacc to 1.03
-
-`./result/bin/sacc bitreich.org/1/scm/sacc/files.gph` worked fine
-
-@sternenseemann
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111888
-base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
+ pkgs/applications/networking/gopher/sacc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/gopher/sacc/default.nix b/pkgs/applications/networking/gopher/sacc/default.nix
+index a3ead49c69f3..046ae42ebcb7 100644
+--- a/pkgs/applications/networking/gopher/sacc/default.nix
++++ b/pkgs/applications/networking/gopher/sacc/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sacc";
+-  version = "1.02";
++  version = "1.03";
+ 
+   src = fetchurl {
+     url = "ftp://bitreich.org/releases/sacc/sacc-${version}.tgz";
+-    sha512 = "18ja95cscgjaj1xqn70dj0482f76d0561bdcc47flqfsjh4mqckjqr65qv7awnw6rzm03i5cp45j1qx12y0y83skgsar4pplmy8q014";
++    sha512 = "sha512-vOjAGBM2+080JZv4C4b5dNRTTX45evWFEJfK1DRaWCYrHRCAe07QdEIrHhbaIxhSYfrBd3D1y75rmDnuPC4THA==";
+   };
+ 
+   inherit patches;
