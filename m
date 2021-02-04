@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] home-assistant: 2021.1.5 -> 2021.2.0
-Date: Thu, 04 Feb 2021 08:33:26 +0000
-Message-ID: <111785.rc570033524@nixpkgs.nixlore.dev>
-In-Reply-To: <111785.patch.d153c3fd3396@nixpkgs.nixlore.dev>
-References: <111785@nixpkgs.nixlore.dev> <111785.patch.d153c3fd3396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libvirt: add patch for CVE-2020-25637
+Date: Thu, 04 Feb 2021 08:40:17 +0000
+Message-ID: <111708.rc570037723@nixpkgs.nixlore.dev>
+In-Reply-To: <111708.rc569991288@nixpkgs.nixlore.dev>
+References: <111708@nixpkgs.nixlore.dev> <111708.rc569991288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785#discussion_r570033524
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111708#discussion_r570037723
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -99,10 +100,10 @@ in with py.pkgs; buildPythonApplication rec {
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -33,6 +33,27 @@ in stdenv.mkDerivation rec {
 > [...]
-> -    # From default_config. frontend, http, image, mobile_app and recorder components as well as
-> -    # the auth.mfa_modules.totp module
-> -    aiohttp-cors defusedxml distro emoji hass-frontend pynacl pillow pyotp
-> -    pyqrcode sqlalchemy
-> +    # From default_config. dhcp, frontend, http, image, mobile_app and
-> +    # recorder components as well as the auth.mfa_modules.totp module
-> +    aiohttp-cors aiohue defusedxml distro emoji hass-frontend pynacl pillow pyotp
-> +    pyqrcode scapy sqlalchemy python-openzwave-mqtt
+> +      sha256 = "1gz21hjaf02yqrx7ziyqsxcrrrf2fcw1h8py1rqkqbfcg146yn3y";
+> +    })
+> +    (fetchpatch {
+> +      name = "libvirt-CVE-2020-25637-p3";
+> +      url = "https://libvirt.org/git/?p=libvirt.git;a=patch;h=e4116eaa44cb366b59f7fe98f4b88d04c04970ad";
+> +      sha256 = "1m0408hnsyb8b7r88g2ykbfd0dc4971yndy07x7wkpzgayk1igjr";
+> +    })
+> +    # Part of the CVE-2020-25637 patches, but checked in to fix a merge conflict
 
-Why were these three added? Scapy makes sense for dhcp I guess, but the rest?
+Yup, makes sense. Done
