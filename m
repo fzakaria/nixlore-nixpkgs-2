@@ -1,35 +1,53 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "Armijn Hemel" <armijn@tjaldur.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] e2tools: 0.0.16 -> 0.1.0
-Date: Thu, 04 Feb 2021 20:15:38 +0000
-Message-ID: <111955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] e2tools: 0.0.16 -> 0.1.0 repository moved to GitHub, website changed as well
+Date: Thu, 04 Feb 2021 20:15:39 +0000
+Message-ID: <111955.patch.ccf3d0199d45@nixpkgs.nixlore.dev>
+In-Reply-To: <111955@nixpkgs.nixlore.dev>
+References: <111955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111955/commits/ccf3d0199d45909e6a273a5b410290aa6a351d66
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-repository moved to GitHub, website changed as well
-
-###### Motivation for this change
-
-New version, old website is no longer online and development has moved to GitHub
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111955
-base-commit: 837b4d86baf835f561f8b6ae29e7436b3e214f08
+ pkgs/tools/filesystems/e2tools/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2tools/default.nix b/pkgs/tools/filesystems/e2tools/default.nix
+index 8621298275e4..454d891bab2c 100644
+--- a/pkgs/tools/filesystems/e2tools/default.nix
++++ b/pkgs/tools/filesystems/e2tools/default.nix
+@@ -1,21 +1,23 @@
+-{ lib, stdenv, fetchurl, pkg-config, e2fsprogs }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, e2fsprogs }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "e2tools";
+-  version = "0.0.16";
++  version = "0.1.0";
+ 
+-  src = fetchurl {
+-    url = "http://home.earthlink.net/~k_sheff/sw/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "16wlc54abqz06dpipjdkw58bncpkxlj5f55lkzy07k3cg0bqwg2f";
++src = fetchFromGitHub {
++    owner = "e2tools";
++    repo = "e2tools";
++    rev = "6ee7c2d9015dce7b90c3388096602e307e3bd790";
++    sha256 = "0nlqynrhj6ww7bnfhhfcx6bawii8iyvhgp6vz60zbnpgd68ifcx7";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ e2fsprogs ];
+ 
+   enableParallelBuilding = true;
+ 
+   meta = {
+-    homepage = "http://home.earthlink.net/~k_sheff/sw/e2tools/";
++    homepage = "https://e2tools.github.io/";
+     description = "Utilities to read/write/manipulate files in an ext2/ext3 filesystem";
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.linux;
