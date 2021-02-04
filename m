@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
-Date: Thu, 04 Feb 2021 14:30:46 +0000
-Message-ID: <111849.c773353051@nixpkgs.nixlore.dev>
-In-Reply-To: <111849@nixpkgs.nixlore.dev>
-References: <111849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcr: 3.38.0 -> 3.38.1
+Date: Thu, 04 Feb 2021 14:30:59 +0000
+Message-ID: <111894.r583451059@nixpkgs.nixlore.dev>
+In-Reply-To: <111894@nixpkgs.nixlore.dev>
+References: <111894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849#issuecomment-773353051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111894#pullrequestreview-583451059
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 111849` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+[Changes](https://gitlab.gnome.org/GNOME/gcr/-/blob/3.38.1/NEWS#L1-3) look okay.
 
-2 packages built:
-
-- python37Packages.aioinflux
-- python38Packages.aioinflux
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
