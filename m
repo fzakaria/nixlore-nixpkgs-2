@@ -1,34 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-httpserver: 0.3.6 -> 0.3.7
-Date: Thu, 04 Feb 2021 22:08:47 +0000
-Message-ID: <111966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-httpserver: 0.3.6 -> 0.3.7
+Date: Thu, 04 Feb 2021 22:08:48 +0000
+Message-ID: <111966.patch.cd9e9ea67d04@nixpkgs.nixlore.dev>
+In-Reply-To: <111966@nixpkgs.nixlore.dev>
+References: <111966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111966/commits/cd9e9ea67d04db32bb600f92cdd0495d46fc2999
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.7.
-
-Change log: `pytest-runner` was removed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111966
-base-commit: 24e5fe6075bc7a137bb701eb8a378f5a8689e10d
+ .../python-modules/pytest-httpserver/default.nix    | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-httpserver/default.nix b/pkgs/development/python-modules/pytest-httpserver/default.nix
+index 143d90e2f46b..f790629a29cf 100644
+--- a/pkgs/development/python-modules/pytest-httpserver/default.nix
++++ b/pkgs/development/python-modules/pytest-httpserver/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , pytest-asyncio
+ , pytest-cov
+ , pytestCheckHook
+@@ -11,22 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-httpserver";
+-  version = "0.3.6";
++  version = "0.3.7";
+ 
+   src = fetchPypi {
+     pname = "pytest_httpserver";
+     inherit version;
+-    sha256 = "1wdhbzv6x2v4qsqwgsc5660c4lxplh9b61vfj1zqhbhs36y96vl9";
++    sha256 = "sha256-YgTcrUlwh2jz0tJdMUgjm8RcqrtpJ/oUQm3SnxUc5Z4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-pytest-runner.patch";
+-      url = "https://github.com/csernazs/pytest-httpserver/commit/c9752018bc2f13d141dd52c92df75c19ea388836.patch";
+-      sha256 = "0b76ywzl2gwddbqqlb662mfv5j42l88l5hffm7jbxzvqbz94mx3k";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [ werkzeug ];
+ 
+   checkInputs = [
