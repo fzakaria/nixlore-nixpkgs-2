@@ -1,29 +1,25 @@
-From: "duijf" <duijf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.markdown2: 2.3.6 -> 2.4.0
-Date: Thu, 04 Feb 2021 17:44:23 +0000
-Message-ID: <111676.rc570420547@nixpkgs.nixlore.dev>
-In-Reply-To: <111676.rc570404617@nixpkgs.nixlore.dev>
-References: <111676@nixpkgs.nixlore.dev> <111676.rc570404617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-spicified: init
+Date: Thu, 04 Feb 2021 17:49:17 +0000
+Message-ID: <111946.rc570424167@nixpkgs.nixlore.dev>
+In-Reply-To: <111946.patch.4ba5b6e107e0@nixpkgs.nixlore.dev>
+References: <111946@nixpkgs.nixlore.dev> <111946.patch.4ba5b6e107e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111676#discussion_r570420547
-X-GitHub-Login: duijf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111946#discussion_r570424167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/markdown2/default.nix b/pkgs/development/python-modules/markdown2/default.nix
-> @@ -1,15 +1,23 @@
-> [...]
-> -    inherit pname version;
-> -    extension = "zip";
-> -    sha256 = "08a124043aa0ad36ba2136239547d5011a2b770278abb11a5609611e0040ea05";
-> +  # PyPI does not contain tests, so using GitHub instead.
-> +  src = fetchFromGitHub {
-> +    owner = "trentm";
-> +    repo = "python-markdown2";
-> +    rev = "${version}";
+> diff --git a/pkgs/applications/audio/spotify-spicified/default.nix b/pkgs/applications/audio/spotify-spicified/default.nix
+> @@ -0,0 +1,121 @@
+> +{ lib
+> +, spotify-unwrapped
+> +, spicetify-cli
+> +, spicetify-themes
+> +
+> +  # Spicetify settings
+> +  # The default spicetify theme is missing in nixpkgs, so an alternative is set
 
-Thanks! Fixed.
-
-(I did check my changes with `nixpkgs-review` myself but this suggestion didn't show up. I guess I was using an older version that didn't have this check yet)
+You can add that if it is not to much effort.
