@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.1.0_=E2=86=92_1.1.1?=
-Date: Thu, 04 Feb 2021 19:17:12 +0000
-Message-ID: <111923.merged.1612466232@nixpkgs.nixlore.dev>
-In-Reply-To: <111923@nixpkgs.nixlore.dev>
-References: <111923@nixpkgs.nixlore.dev>
+Subject: Re: OctoPrint build breaks on unstable because of a missing watchdog==0.10.4 dependency
+Date: Thu, 04 Feb 2021 19:20:59 +0000
+Message-ID: <111810.c773546258@nixpkgs.nixlore.dev>
+In-Reply-To: <111810@nixpkgs.nixlore.dev>
+References: <111810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111923
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111810#issuecomment-773546258
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20a8caa08c7dcee9a5a7beed482642bf00f2b2ef.
+Oh it seems I missed https://github.com/NixOS/nixpkgs/commit/7938f40c354de69a08e3ddfdd75f984abf872739 since it hadn't gotten into the unstable {branch,channel} yet. Sorry about that.
+
+Anyhow, it seems the OctoPrint folks aren't budging so I'll close this issue for now.
