@@ -1,35 +1,149 @@
-From: "f4814" <f4814@users.noreply.github.com>
+From: "Fabian Geiselhart" <me@f4814n.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/quake3-server: Init
-Date: Thu, 04 Feb 2021 19:46:00 +0000
-Message-ID: <111951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/quake3-server: Init
+Date: Thu, 04 Feb 2021 19:46:01 +0000
+Message-ID: <111951.patch.064b446fc0c7@nixpkgs.nixlore.dev>
+In-Reply-To: <111951@nixpkgs.nixlore.dev>
+References: <111951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951/commits/064b446fc0c7b79f05c6fac6b8da23eb18340d50
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This allows to host a Quake 3 server.
-
-###### Things done
-
-This adds a module to configure a Quake 3 server. Currently the home directory of the user starting the server is on the nix store (technically we only set $HOME and use DynamicUser), this is because the server only loads the baseq3 and config files from the home directory and creating it in a writable location would require to copy ~500Mb of data from the nix store there. The disadvantage is that this breaks things like persistent bans. To me this is acceptable, but maybe somebody can find a way to have persistent bans without duplicating the baseq3 data.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111951
-base-commit: 17efdfbbcafad4d63fb692ac7629064669054df6
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/games/quake3-server.nix  | 111 ++++++++++++++++++
+ 2 files changed, 112 insertions(+)
+ create mode 100644 nixos/modules/services/games/quake3-server.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0d26b7300d05..e3c5f35fad43 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -355,6 +355,7 @@
+   ./services/games/minecraft-server.nix
+   ./services/games/minetest-server.nix
+   ./services/games/openarena.nix
++  ./services/games/quake3-server.nix
+   ./services/games/teeworlds.nix
+   ./services/games/terraria.nix
+   ./services/hardware/acpid.nix
+diff --git a/nixos/modules/services/games/quake3-server.nix b/nixos/modules/services/games/quake3-server.nix
+new file mode 100644
+index 000000000000..1dc01260e8fa
+--- /dev/null
++++ b/nixos/modules/services/games/quake3-server.nix
+@@ -0,0 +1,111 @@
++{ config, pkgs, lib, ... }:
++with lib;
++
++let
++  cfg = config.services.quake3-server;
++  configFile = pkgs.writeText "q3ds-extra.cfg" ''
++    set net_port ${builtins.toString cfg.port}
++
++    ${cfg.extraConfig}
++  '';
++  defaultBaseq3 = pkgs.requireFile rec {
++    name = "baseq3";
++    hashMode = "recursive";
++    sha256 = "5dd8ee09eabd45e80450f31d7a8b69b846f59738726929298d8a813ce5725ed3";
++    message = ''
++      Unfortunately, we cannot download ${name} automatically.
++      Please purchase a legitimate copy of Quake 3 and change into the installation directory.
++
++      You can either add all relevant files to the nix-store like this:
++      mkdir /tmp/baseq3
++      cp baseq3/pak*.pk3 /tmp/baseq3
++      nix-store --add-fixed sha256 --recursive /tmp/baseq3
++
++      Alternatively you can set services.quake3-server.baseq3 to a path and copy the baseq3 directory into
++      $services.quake3-server.baseq3/.q3a/
++    '';
++  };
++  home = pkgs.runCommand "quake3-home" {} ''
++      mkdir -p $out/.q3a/baseq3
++
++      for file in ${cfg.baseq3}/*; do
++        ln -s $file $out/.q3a/baseq3/$(basename $file)
++      done
++
++      ln -s ${configFile} $out/.q3a/baseq3/nix.cfg
++  '';
++in {
++  options = {
++    services.quake3-server = {
++      enable = mkEnableOption "Quake 3 dedicated server";
++
++      port = mkOption {
++        type = types.port;
++        default = 27960;
++        description = ''
++          UDP Port the server should listen on.
++        '';
++      };
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Open the firewall.
++        '';
++      };
++
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        example = ''
++          seta rconPassword "superSecret"      // sets RCON password for remote console
++          seta sv_hostname "My Quake 3 server"      // name that appears in server list
++        '';
++        description = ''
++          Extra configuration options. Note that options changed via RCON will not be persisted. To list all possible
++          options, use "cvarlist 1" via RCON.
++        '';
++      };
++
++      baseq3 = mkOption {
++        type = types.either types.package types.path;
++        default = defaultBaseq3;
++        example = "/var/lib/q3ds";
++        description = ''
++          Path to the baseq3 files (pak*.pk3). If this is on the nix store (type = package) all .pk3 files should be saved
++          in the top-level directory. If this is on another filesystem (e.g /var/lib/baseq3) the .pk3 files are searched in
++          $baseq3/.q3a/baseq3/
++        '';
++      };
++    };
++  };
++
++  config = let
++    baseq3InStore = builtins.typeOf cfg.baseq3 == "set";
++  in mkIf cfg.enable {
++    networking.firewall.allowedUDPPorts = mkIf cfg.openFirewall [ cfg.port ];
++
++    systemd.services.q3ds = {
++      description = "Quake 3 dedicated server";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "networking.target" ];
++
++      environment.HOME = if baseq3InStore then home else cfg.baseq3;
++
++      serviceConfig = with lib; {
++        Restart = "always";
++        DynamicUser = true;
++        WorkingDirectory = home;
++
++        # It is possible to alter configuration files via RCON. To ensure reproducibility we have to prevent this
++        ReadOnlyPaths = if baseq3InStore then home else cfg.baseq3;
++        ExecStartPre = optionalString (!baseq3InStore) "+${pkgs.coreutils}/bin/cp ${configFile} ${cfg.baseq3}/.q3a/baseq3/nix.cfg";
++
++        ExecStart = "${pkgs.ioquake3}/ioq3ded.x86_64 +exec nix.cfg";
++      };
++    };
++  };
++
++  meta.maintainers = with maintainers; [ f4814n ];
++}
