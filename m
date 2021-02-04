@@ -1,29 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gvfs: 1.46.1 -> 1.46.2
-Date: Thu, 04 Feb 2021 15:24:26 +0000
-Message-ID: <111934.r583509915@nixpkgs.nixlore.dev>
-In-Reply-To: <111934@nixpkgs.nixlore.dev>
-References: <111934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [A rather critical bugfix] fetchzip: fix `extraPostFetch` concatenation
+Date: Thu, 04 Feb 2021 15:29:46 +0000
+Message-ID: <111932.r583516076@nixpkgs.nixlore.dev>
+In-Reply-To: <111932@nixpkgs.nixlore.dev>
+References: <111932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111934#pullrequestreview-583509915
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932#pullrequestreview-583516076
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/gvfs/1.46/gvfs-1.46.2.news) look okay:
+Thanks @oxij! This should definitely be merged as soon as possible. Is there some way that we can re-evaluate fixed output derivations through `nixpkgs-review`, so we can catch issues like these before they're merged?
 
-> Major changes in 1.46.2
-> =======================
-> * ftp: Prevent source file removal in case of transfer failure
-> * trash: Explicitly cancel file monitor to prevent deadlock
-> * smb: Set fast content type independently of other attributes
-> * smb: Report progress when move operation is done
-> * google: Set the display name for the root folder also
-> * Translation updates
->
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
