@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdev-python: 5.6.1 -> 5.6.2
-Date: Thu, 04 Feb 2021 16:36:16 +0000
-Message-ID: <111941.patch.27724b470247@nixpkgs.nixlore.dev>
-In-Reply-To: <111941@nixpkgs.nixlore.dev>
-References: <111941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: improve checkInputs package selection
+Date: Thu, 04 Feb 2021 16:36:21 +0000
+Message-ID: <111921.merged.1612456581@nixpkgs.nixlore.dev>
+In-Reply-To: <111921@nixpkgs.nixlore.dev>
+References: <111921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111941/commits/27724b4702471eb712708c15bcaff520edd3f701
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111921
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kdevelop5/kdev-python.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/kdevelop5/kdev-python.nix b/pkgs/applications/editors/kdevelop5/kdev-python.nix
-index 041c25f1728c..b17b0b571296 100644
---- a/pkgs/applications/editors/kdevelop5/kdev-python.nix
-+++ b/pkgs/applications/editors/kdevelop5/kdev-python.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kdev-python";
--  version = "5.6.1";
-+  version = "5.6.2";
- 
-   src = fetchurl {
-     url = "https://github.com/KDE/${pname}/archive/v${version}.tar.gz";
--    sha256 = "1jma7j70imzxlyz8580m79jycif7zphga3zzfmqimn8syzz917hv";
-+    sha256 = "sha256-Iw3puQ3ZS0eNfBvaZ4cxsP49IRqIMX3R+r3OPG771RI=";
-   };
- 
-   cmakeFlags = [
+Merged into master as 1054c03d96cce02c24817544d307b3c58c6e719e.
