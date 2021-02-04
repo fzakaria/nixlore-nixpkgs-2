@@ -1,39 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmpt123: 0.5.4 -> 0.5.5
-Date: Thu, 04 Feb 2021 22:00:22 +0000
-Message-ID: <111965.patch.532f38e64541@nixpkgs.nixlore.dev>
-In-Reply-To: <111965@nixpkgs.nixlore.dev>
-References: <111965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsprune: 20.1 -> 20.2
+Date: Thu, 04 Feb 2021 22:00:58 +0000
+Message-ID: <111909.c773631732@nixpkgs.nixlore.dev>
+In-Reply-To: <111909@nixpkgs.nixlore.dev>
+References: <111909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111965/commits/532f38e64541207b4e107db97b4047d7e9573df1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111909#issuecomment-773631732
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/openmpt123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/openmpt123/default.nix b/pkgs/applications/audio/openmpt123/default.nix
-index 5a610284c21e..8e6113a716d2 100644
---- a/pkgs/applications/audio/openmpt123/default.nix
-+++ b/pkgs/applications/audio/openmpt123/default.nix
-@@ -2,14 +2,14 @@
- , usePulseAudio ? config.pulseaudio or false, libpulseaudio }:
- 
- let
--  version = "0.5.4";
-+  version = "0.5.5";
- in stdenv.mkDerivation {
-   pname = "openmpt123";
-   inherit version;
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    sha256 = "0h7gpjx1221jwsq3k91p8zhf1h77qaxyasakc88s3g57vawhckgk";
-+    sha256 = "sha256-8eAUg+vxpoDZ7AMMmvIPXypawPHgZCwYvVWTz6qc62s=";
-   };
- 
-   enableParallelBuilding = true;
+Rebased to master in 507b30097320dc2704a2ae0ed3c0db0e1f04c857.
