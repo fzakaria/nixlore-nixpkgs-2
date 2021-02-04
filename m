@@ -1,15 +1,22 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: 1.10.6 -> 1.10.7
-Date: Thu, 04 Feb 2021 09:24:30 +0000
-Message-ID: <111313.c773161466@nixpkgs.nixlore.dev>
-In-Reply-To: <111313@nixpkgs.nixlore.dev>
-References: <111313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Thu, 04 Feb 2021 09:37:13 +0000
+Message-ID: <111330.rc570076348@nixpkgs.nixlore.dev>
+In-Reply-To: <111330.rc569456410@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev> <111330.rc569456410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111313#issuecomment-773161466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#discussion_r570076348
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an upstream issue. I think we should merge this and discuss the remaining CVEs in the issue linked above.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -294,6 +294,7 @@ mapAliases ({
+>    kinetic-cpp-client = throw "kinetic-cpp-client has been removed from nixpkgs, as it's abandoned."; # 2020-04-28
+>    kicad-with-packages3d = kicad; # added 2019-11-25
+>    krename-qt5 = krename; # added 2017-02-18
+> +  keyfinder = throw "keyfinder has been removed because it was broken"; # added 2021-02-01
+
+@ajs124 Or would say we should keep it anyway? It would defiitely be marked as insecure.
