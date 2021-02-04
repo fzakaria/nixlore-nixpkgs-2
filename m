@@ -1,31 +1,72 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swagger-codegen3: init at 3.0.25
-Date: Thu, 04 Feb 2021 15:03:44 +0000
-Message-ID: <111930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swagger-codegen3: init at 3.0.25
+Date: Thu, 04 Feb 2021 15:03:45 +0000
+Message-ID: <111930.patch.d7fda9f65c9c@nixpkgs.nixlore.dev>
+In-Reply-To: <111930@nixpkgs.nixlore.dev>
+References: <111930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930/commits/d7fda9f65c9c58acac14f752bb1f3850430345b0
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111930
-base-commit: 80b600af2998bab1b89f1673002c94da29952bfb
+ .../networking/swagger-codegen3/default.nix   | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/networking/swagger-codegen3/default.nix
+
+diff --git a/pkgs/tools/networking/swagger-codegen3/default.nix b/pkgs/tools/networking/swagger-codegen3/default.nix
+new file mode 100644
+index 000000000000..8fc908a1f2c2
+--- /dev/null
++++ b/pkgs/tools/networking/swagger-codegen3/default.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchurl, jre, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  version = "3.0.25";
++  pname = "swagger-codegen";
++
++  jarfilename = "${pname}-cli-${version}.jar";
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  src = fetchurl {
++    url = "https://repo1.maven.org/maven2/io/swagger/codegen/v3/${pname}-cli/${version}/${jarfilename}";
++    sha256 = "1rdz45kmmg60fs7ddnla1xq30nah6s6rd18fqbjbjxng8r92brnd";
++  };
++
++  dontUnpack = true;
++
++  installPhase = ''
++    install -D $src $out/share/java/${jarfilename}
++
++    makeWrapper ${jre}/bin/java $out/bin/${pname}3 \
++      --add-flags "-jar $out/share/java/${jarfilename}"
++  '';
++
++  meta = with lib; {
++    description = "Allows generation of API client libraries (SDK generation), server stubs and documentation automatically given an OpenAPI Spec";
++    homepage = "https://github.com/swagger-api/swagger-codegen/tree/3.0.0";
++    license = licenses.asl20;
++    maintainers = [ maintainers._1000101 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95ea8405c499..5b2aed436391 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8558,6 +8558,8 @@ in
+ 
+   swagger-codegen = callPackage ../tools/networking/swagger-codegen { };
+ 
++  swagger-codegen3 = callPackage ../tools/networking/swagger-codegen3 { };
++
+   swapview = callPackage ../os-specific/linux/swapview/default.nix { };
+ 
+   swec = callPackage ../tools/networking/swec { };
