@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 3.4.2 -> 3.4.3
-Date: Thu, 04 Feb 2021 17:21:45 +0000
-Message-ID: <111906.merged.1612459305@nixpkgs.nixlore.dev>
-In-Reply-To: <111906@nixpkgs.nixlore.dev>
-References: <111906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-builder: 3.38.1 -> 3.38.2
+Date: Thu, 04 Feb 2021 17:21:48 +0000
+Message-ID: <111889.r583633771@nixpkgs.nixlore.dev>
+In-Reply-To: <111889@nixpkgs.nixlore.dev>
+References: <111889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111906
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111889#pullrequestreview-583633771
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c2d5b3a0b9743fd2b29d549b3f3ab1ca6f085f1.
+Approved.
+
+Tested with nixpkgs-review. Builds and runs fine.
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
