@@ -1,17 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: 1.6.2 -> 1.6.3
-Date: Thu, 04 Feb 2021 04:02:07 +0000
-Message-ID: <111866.r583019163@nixpkgs.nixlore.dev>
-In-Reply-To: <111866@nixpkgs.nixlore.dev>
-References: <111866@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia failed to build for linux-5.10.11
+Date: Thu, 04 Feb 2021 04:18:44 +0000
+Message-ID: <111727.c773015958@nixpkgs.nixlore.dev>
+In-Reply-To: <111727@nixpkgs.nixlore.dev>
+References: <111727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111866#pullrequestreview-583019163
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111727#issuecomment-773015958
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm also encountering this on 5.9.16 for both beta and normal nvidia drivers.
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+EDIT: fixed with nixpkgs master kernel_latest.
