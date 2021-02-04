@@ -1,91 +1,111 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openntpd -s flag deprecated: how can I force synchronization ?
-Date: Thu, 04 Feb 2021 11:47:02 +0000
-Message-ID: <111899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neon: 0.31.0 -> 0.31.2
+Date: Thu, 04 Feb 2021 11:49:57 +0000
+Message-ID: <111877.c773249831@nixpkgs.nixlore.dev>
+In-Reply-To: <111877@nixpkgs.nixlore.dev>
+References: <111877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111899
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111877#issuecomment-773249831
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I have a dual boot windows/linux. Booting windows messes up my clock in linux by 1 hour (I have ` time.hardwareClockInLocalTime` to false, I know I can fix it by configuring windows to save it in non localtime too but for the sake of the argument, stay with me. I used to run `sudo ntpd -s` to force a resync but that's apparently a thing of the past:
-```
-$ sudo ntpd -s
--s option no longer works and will be removed soon.
-Please reconfigure to use constraints or trusted servers.
-```
-I've added constraints and restarted it
-```
-cat /etc/ntpd.conf                                                                                                                                                                        ~
-server 0.nixos.pool.ntp.org
-server 1.nixos.pool.ntp.org
-server 2.nixos.pool.ntp.org
-server 3.nixos.pool.ntp.org
-constraints from "https://www.google.com/"
-constraints from "https://www.nixos.org/"
-```
-with this log
-```
-Feb 04 13:07:38 jedha systemd[1]: Starting OpenNTP Server...
-Feb 04 13:07:38 jedha ntpd[15232]: ntp engine ready
-Feb 04 13:07:39 jedha ntpd[15232]: constraint reply from 216.58.214.68: offset -3596.721515
-Feb 04 13:07:39 jedha ntpd[15232]: constraint reply from 2a00:1450:4007:806::2004: offset -3596.731402
-Feb 04 13:07:39 jedha ntpd[15232]: cancel settime because offset is negative or close enough
-Feb 04 13:07:39 jedha systemd[1]: Started OpenNTP Server.
-Feb 04 13:07:39 jedha ntpd[15232]: constraint reply from 2a03:b0c0:3:d0::d24:5001: offset -3596.855468
-Feb 04 13:07:39 jedha ntpd[15232]: constraint reply from 165.22.65.139: offset -3596.855715
-Feb 04 13:07:39 jedha ntpd[15232]: constraint reply from 134.209.226.211: offset -3596.861501
-Feb 04 13:07:39 jedha ntpd[15232]: constraint reply from 2a05:d014:275:cb00:29f:95e8:f0de:2bdd: offset -3596.873497
-```
-I've tried "trusting" a server
-```
-server 1.nixos.pool.ntp.org
-server 2.nixos.pool.ntp.org
-server 0.nixos.pool.ntp.org trusted
-constraints from "https://www.google.com/"
-constraints from "https://www.nixos.org/
-```
-to no avail
-```
-Feb 04 13:38:18 jedha systemd[1]: Stopped OpenNTP Server.
-Feb 04 13:38:18 jedha systemd[1]: openntpd.service: Consumed 150ms CPU time, received 44.7K IP traffic, sent 24.5K IP traffic.
-Feb 04 13:38:18 jedha systemd[1]: Starting OpenNTP Server...
-Feb 04 13:38:18 jedha ntpd[23113]: ntp engine ready
-Feb 04 13:38:19 jedha ntpd[23113]: cancel settime because offset is negative or close enough
-Feb 04 13:38:19 jedha systemd[1]: Started OpenNTP Server.
-Feb 04 13:38:19 jedha ntpd[23113]: constraint reply from 2a00:1450:4007:80f::2004: offset -3596.577563
-Feb 04 13:38:19 jedha ntpd[23113]: constraint reply from 216.58.198.196: offset -3596.581681
-Feb 04 13:38:19 jedha ntpd[23113]: constraint reply from 18.195.76.55: offset -3596.728738
-Feb 04 13:38:19 jedha ntpd[23113]: constraint reply from 2a03:b0c0:3:d0::d19:7001: offset -3596.730574
-Feb 04 13:38:19 jedha ntpd[23113]: constraint reply from 18.198.68.141: offset -3596.735960
-Feb 04 13:38:19 jedha ntpd[23113]: constraint reply from 2a03:b0c0:3:e0::1b:1: offset -3596.801684
-Feb 04 13:38:37 jedha ntpd[23113]: peer 37.59.38.13 now valid
-Feb 04 13:38:40 jedha ntpd[23113]: peer 2001:bc8:2a01:100::42 now valid
-Feb 04 13:38:40 jedha ntpd[23113]: peer 37.187.104.44 now valid
-Feb 04 13:40:04 jedha ntpd[23231]: adjusting local clock by -3595.753295s
-```
-even though it says `adjusting local clock by -3595.753295s`, a call to  `Thu Feb  4 01:42:56 PM CET 2021` is still 1 hour more.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-@thoughtpolice asking here since I was unsure if https://github.com/openntpd-portable/openntpd-portable/issues was the correct tracker to ask for help ?
+Result of `nixpkgs-review pr 111877` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-One may want to change the example for
+25 packages marked as broken and skipped:
+
+- almanah
+- aravis
+- fractal
+- gnome-podcasts
+- gnome-recipes
+- gnome3.nautilus-python
+- gtk4
+- gtkd
+- mate.atril
+- mate.mate-user-guide
+- mopidy-musicbox-webclient
+- newsflash
+- odpdown
+- onboard
+- picard
+- python37Packages.wxPython_4_1
+- python38Packages.wxPython_4_1
+- python39Packages.wxPython_4_1
+- radiotray-ng
+- run-scaled
+- setzer
+- surf
+- termplay
+- vuze
+- yaxg
+
+  9 packages failed to build and already failed to build on hydra master:
+
+- balsa: log was empty
+- webkitgtk: log was empty
+- gnvim: log was empty
+- libmusicbrainz: log was empty
+- luakit: log was empty
+- pdfpc: log was empty
+- pithos: log was empty
+- rednotebook: log was empty
+- sayonara: log was empty
+
+  25 packages failed to build and are new build failures:
+
+- (gnome3.webkitgtk): log was empty
+- gnvim-unwrapped: log was empty
+- gst_all_1.gst-editing-services: log was empty
+- gst_all_1.gst-plugins-bad: log was empty
+- gst_all_1.gst-rtsp-server: log was empty
+- haskellPackages.reflex-dom: log was empty
+- haskellPackages.webkit2gtk3-javascriptcore: log was empty
+- (libmusicbrainz3): log was empty
+- libmusicbrainz5: log was empty
+- mopidy-iris: log was empty
+- mopidy-local: log was empty
+- mopidy-mopify: log was empty
+- mopidy-mpd: log was empty
+- mopidy-mpris: log was empty
+- mopidy-scrobbler: log was empty
+- mopidy-somafm: log was empty
+- mopidy-soundcloud: log was empty
+- mopidy-spotify-tunigo: log was empty
+- mopidy-tunein: log was empty
+- mopidy-youtube: log was empty
+- neon: log was empty
+- python37Packages.pysvn: log was empty
+- python38Packages.pysvn: log was empty
+- python39Packages.pysvn: log was empty
+- qutebrowser: log was empty
 ```
-    extraOptions = mkOption {
-      type = with types; separatedString " ";
-      default = "";
-      example = "-s";
-      description = ''
-        Extra options used when launching openntpd.
-      '';
+builder for '/nix/store/446m0w4dj9gwnaxpw3va3bkm55vy451m-libcanberra-0.30.drv' failed with exit code 2; last 10 log lines:
+CC       libcanberra_gtk3_module_la-canberra-gtk-module.lo
+canberra-gtk-module.c:28:10: fatal error: 'gdk/gdkx.h' file not found
+#include <gdk/gdkx.h>
+^~~~~~~~~~~~
+1 error generated
+.
+make[2]: *** [Makefile:1326: libcanberra_gtk3_module_la-canberra-gtk-module.lo] Error 1
+make[2]: Leaving directory '/private/tmp/nix-build-libcanberra-0.30.drv-0/libcanberra-0.30/src'
+make[1]: *** [Makefile:546: all-recursive] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-libcanberra-0.30.drv-0/libcanberra-0.30'
+make: *** [Makefile:408: all] Error 2
+error: --- Error -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+nixbuilder for '/nix/store/fd3h25c6yg5sg5wbi7sz045lqaxx8910-libspotify-12.1.51-Darwin-universal.zip.drv' failed with exit code 1; last 7 log lines:
+trying https://developer.spotify.com/download/libspotify/libspotify-12.1.51-Darwin-universal.zip
+% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+Dload  Upload   Total   Spent    Left  Speed
+0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download libspotify-12.1.51-Darwin-universal.zip from any mirror
+error: --- InvalidPath -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+nixpath '/nix/store/qyq452k41n0diyyr117zvrd34wqyhv6b-libspotify-12.1.51-Darwin-universal.zip' is not valid 
 ```
-sinmce `-s` is deprecated.
-
-**Notify maintainers**
-
-this is on unstable
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/111899
+I stopped the linux build because it wanted to build libreoffice.
