@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.evisum: 0.5.9 -> 0.5.10
-Date: Thu, 04 Feb 2021 12:30:07 +0000
-Message-ID: <111873.merged.1612441807@nixpkgs.nixlore.dev>
-In-Reply-To: <111873@nixpkgs.nixlore.dev>
-References: <111873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-problem-detector: 0.8.5 -> 0.8.6
+Date: Thu, 04 Feb 2021 12:31:13 +0000
+Message-ID: <111788.r583343101@nixpkgs.nixlore.dev>
+In-Reply-To: <111788@nixpkgs.nixlore.dev>
+References: <111788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111873
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111788#pullrequestreview-583343101
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 042aec261726587ce278343f4edf4494f3bb76e1.
+Approved.
+
+Reviewed-by: lbpdt <lbpdt@users.noreply.github.com>
