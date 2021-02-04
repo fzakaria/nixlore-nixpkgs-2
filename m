@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.osmpythontools: 0.2.8 -> 0.2.9
-Date: Thu, 04 Feb 2021 10:58:28 +0000
-Message-ID: <111847.rc570132074@nixpkgs.nixlore.dev>
-In-Reply-To: <111847.rc570050975@nixpkgs.nixlore.dev>
-References: <111847@nixpkgs.nixlore.dev> <111847.rc570050975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licenses: mark issl 'free' for inclusion in channels
+Date: Thu, 04 Feb 2021 10:59:07 +0000
+Message-ID: <111892.c773221083@nixpkgs.nixlore.dev>
+In-Reply-To: <111892@nixpkgs.nixlore.dev>
+References: <111892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111847#discussion_r570132074
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111892#issuecomment-773221083
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/osmpythontools/default.nix b/pkgs/development/python-modules/osmpythontools/default.nix
-> @@ -13,14 +13,17 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mocnik-science";
-> +    repo = "osm-python-tools";
-> +    rev = "v${version}";
-> +    sha256 = "1qpj03fgn8rmrg9a9vk7bw32k9hdy15g5p2q3a6q52ykpb78jdz5";
->    };
->  
-> +  patches = [ ./remove-test-only-dependencies.patch ];
+> The consensus in #83433 seemed to be that we don't want to build unfree, but redistributable, software on Hydra.
 
-Hmmm... Just keep it like this for now.
+Thanks for the pointer! I will then close this PR later. :crying_cat_face:
