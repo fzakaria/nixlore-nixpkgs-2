@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add CELPA to Emacs package lists
-Date: Wed, 03 Feb 2021 04:02:06 +0000
-Message-ID: <103047.c772206732@nixpkgs.nixlore.dev>
-In-Reply-To: <103047@nixpkgs.nixlore.dev>
-References: <103047@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: tcpreplay-4.3.3: 2 advisories [7.5]
+Date: Thu, 04 Feb 2021 09:46:22 +0000
+Message-ID: <102902.closed.1612431982@nixpkgs.nixlore.dev>
+In-Reply-To: <102902@nixpkgs.nixlore.dev>
+References: <102902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103047#issuecomment-772206732
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would put it first. It has a smaller number of packages and they are newer than the others.
+Closed.
