@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OctoPrint build breaks on unstable because of a missing watchdog==0.10.4 dependency
-Date: Thu, 04 Feb 2021 13:21:45 +0000
-Message-ID: <111810.c773299123@nixpkgs.nixlore.dev>
-In-Reply-To: <111810@nixpkgs.nixlore.dev>
-References: <111810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 3.4.2 -> 3.4.3
+Date: Thu, 04 Feb 2021 13:26:59 +0000
+Message-ID: <111906.c773302167@nixpkgs.nixlore.dev>
+In-Reply-To: <111906@nixpkgs.nixlore.dev>
+References: <111906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111810#issuecomment-773299123
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111906#issuecomment-773302167
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated watchdog to 1.0.2 [recently](https://github.com/NixOS/nixpkgs/pull/111619). In https://github.com/NixOS/nixpkgs/pull/111661/commits/7938f40c354de69a08e3ddfdd75f984abf872739 `octoprint` was made aware of this change yesterday.
+`pkgsMusl.wireshark` does not even come close to building.
