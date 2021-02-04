@@ -1,40 +1,37 @@
-From: "William O'Hanley" <me@wohanley.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goimapnotify: patch sh with runtimeShell
-Date: Thu, 04 Feb 2021 00:05:15 +0000
-Message-ID: <111844.patch.b2342c9aea5a@nixpkgs.nixlore.dev>
-In-Reply-To: <111844@nixpkgs.nixlore.dev>
-References: <111844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackagesFor: fix overriding kernel attribute
+Date: Thu, 04 Feb 2021 00:20:41 +0000
+Message-ID: <111845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111844/commits/b2342c9aea5a08394cea069b51bad25b92040abc
-X-GitHub-Login: wohanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111845
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sh is not on PATH in some environments (see #111688).
----
- pkgs/tools/networking/goimapnotify/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/goimapnotify/default.nix b/pkgs/tools/networking/goimapnotify/default.nix
-index 4232a5a4fedd..619e364c884f 100644
---- a/pkgs/tools/networking/goimapnotify/default.nix
-+++ b/pkgs/tools/networking/goimapnotify/default.nix
-@@ -1,4 +1,4 @@
--{ buildGoPackage, fetchFromGitLab, lib }:
-+{ buildGoPackage, fetchFromGitLab, lib, runtimeShell }:
- 
- buildGoPackage rec {
-   pname = "goimapnotify";
-@@ -13,6 +13,10 @@ buildGoPackage rec {
-     sha256 = "1d42gd3m2rkvy985d181dbcm5i3f7xsg2z8z6s4bpvw24pfnzs42";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace command.go --replace '"sh"' '"${runtimeShell}"'
-+  '';
-+
-   goDeps = ./deps.nix;
- 
-   meta = with lib; {
+The `kernel` argument to `linuxPackagesFor` was taking precedence over the `self.kernel` attribute brought into scope by the `with self;` statement. This prevented the `makeExtensible` machinery from working correctly when `kernel` was overridden.
+
+https://github.com/NixOS/nixpkgs/pull/87856 worked around this by not using `.extends`, but this significantly changed the semantics of the `boot.kernelPackages` option and broke one of the my machine configurations. I have reverted that PR here.
+
+cc @eadwu @veprbl
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111845
+base-commit: d7ee2a16bd762c38eb97e6f8898b176a65d56fa9
