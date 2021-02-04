@@ -1,19 +1,27 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-sound-recorder: 3.38.0 -> 3.38.1
-Date: Thu, 04 Feb 2021 17:09:53 +0000
-Message-ID: <111890.r583622284@nixpkgs.nixlore.dev>
-In-Reply-To: <111890@nixpkgs.nixlore.dev>
-References: <111890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [A rather critical bugfix] fetchzip: fix `extraPostFetch` concatenation
+Date: Thu, 04 Feb 2021 17:12:17 +0000
+Message-ID: <111932.rc570397768@nixpkgs.nixlore.dev>
+In-Reply-To: <111932.rc570392858@nixpkgs.nixlore.dev>
+References: <111932@nixpkgs.nixlore.dev> <111932.rc570392858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111890#pullrequestreview-583622284
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932#discussion_r570397768
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+> @@ -45,16 +45,17 @@
+> [...]
+> +      # However, we should (for the moment) retain write permission on the directory
+> +      # itself, to avoid tickling https://github.com/NixOS/nix/issues/4295 in
+> +      # single-user Nix installations. This is because in sandbox mode we'll try to
+> +      # move the path, and if we don't have write permissions on the directory,
+> +      # then we can't update the ".." entry.
+>        chmod -R a-w "$out"
+>        chmod u+w "$out"
+>      '';
 
-I built this PR with nixpkgs-review. It builds and works just fine.
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+Or by using `chmod go-w "$out"`, which is probably clearer.
