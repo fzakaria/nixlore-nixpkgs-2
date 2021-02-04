@@ -1,36 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] chromiumBeta: 89.0.4389.23 -> 89.0.4389.40
-Date: Thu, 04 Feb 2021 13:19:35 +0000
-Message-ID: <111917.patch.daf78430b302@nixpkgs.nixlore.dev>
-In-Reply-To: <111917@nixpkgs.nixlore.dev>
-References: <111917@nixpkgs.nixlore.dev>
+Subject: Re: OctoPrint build breaks on unstable because of a missing watchdog==0.10.4 dependency
+Date: Thu, 04 Feb 2021 13:21:45 +0000
+Message-ID: <111810.c773299123@nixpkgs.nixlore.dev>
+In-Reply-To: <111810@nixpkgs.nixlore.dev>
+References: <111810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111917/commits/daf78430b302ab774e28c00bf88418f1a6f64f8b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111810#issuecomment-773299123
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f0de2b0411489ccb4c5bf31e8672acbde9f4f13)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7707776bb217..15fdceb644af 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "89.0.4389.23",
--    "sha256": "1d5pv4bhskh4l8x5ygccxwiryf05mwr1qzq1dzn6q82damr6dpq5",
--    "sha256bin64": "0swyx2a1gh9mi2jayymcvzwm9cb265ks43wg823abss4q3rskg84",
-+    "version": "89.0.4389.40",
-+    "sha256": "1da7l8i8hhsjnziyapynnwzfxjrj6m4p8076hg8bjqqv8alhg2zq",
-+    "sha256bin64": "17f9yhz1w0r7panvzavmx7zyaw0i8yarlxx4zb5ghxl8hs37sasr",
-     "deps": {
-       "gn": {
-         "version": "2021-01-07",
+I updated watchdog to 1.0.2 [recently](https://github.com/NixOS/nixpkgs/pull/111619). In https://github.com/NixOS/nixpkgs/pull/111661/commits/7938f40c354de69a08e3ddfdd75f984abf872739 `octoprint` was made aware of this change yesterday.
