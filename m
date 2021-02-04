@@ -1,34 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openntpd -s flag deprecated: how can I force synchronization ?
-Date: Thu, 04 Feb 2021 12:12:32 +0000
-Message-ID: <111899.c773261748@nixpkgs.nixlore.dev>
-In-Reply-To: <111899@nixpkgs.nixlore.dev>
-References: <111899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weighttp: add license
+Date: Thu, 04 Feb 2021 12:14:09 +0000
+Message-ID: <111903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111899#issuecomment-773261748
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111903
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually my hardware clock assumes it's UTC when it is set to CET time instead
-```
-sudo hwclock --show --verbose
-[sudo] password for teto: 
-hwclock from util-linux 2.36.1
-System Time: 1612443215.577741
-Trying to open: /dev/rtc0
-Using the rtc interface to the clock.
-Last drift adjustment done at 1612426153 seconds after 1969
-Last calibration done at 1612426153 seconds after 1969
-Hardware clock is on UTC time
-Assuming hardware clock is kept in UTC time.
-Waiting for clock tick...
-...got clock tick
-Time read from Hardware Clock: 2021/02/04 12:53:40
-Hw clock time : 2021/02/04 12:53:40 = 1612443220 seconds since 1969
-Time since last adjustment is 17067 seconds
-Calculated Hardware Clock drift is 0.000000 seconds
-2021-02-04 13:53:39.655853+01:00
-```
+###### Motivation for this change
+Add license
+
+Source: https://github.com/lighttpd/weighttp/blob/master/COPYING
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111903
+base-commit: e74cfaf671063d4df0fe816a2f71a2a1e9ced8e8
