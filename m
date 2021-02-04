@@ -1,36 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] di: 4.48 -> 4.48.0.1
-Date: Thu, 04 Feb 2021 08:51:40 +0000
-Message-ID: <111883.patch.d93af0391e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <111883@nixpkgs.nixlore.dev>
-References: <111883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libvirt: add patch for CVE-2020-25637
+Date: Thu, 04 Feb 2021 08:52:35 +0000
+Message-ID: <111708.rc570045544@nixpkgs.nixlore.dev>
+In-Reply-To: <111708.patch.dea45a4de2d7@nixpkgs.nixlore.dev>
+References: <111708@nixpkgs.nixlore.dev> <111708.patch.dea45a4de2d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111883/commits/d93af0391e2a28f528223aaf2f8f328c1b822bd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111708#discussion_r570045544
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/di/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -33,6 +33,28 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    })
+> +    (fetchpatch {
+> +      name = "libvirt-CVE-2020-25637-p3";
+> +      url = "https://libvirt.org/git/?p=libvirt.git;a=patch;h=e4116eaa44cb366b59f7fe98f4b88d04c04970ad";
+> +      sha256 = "1m0408hnsyb8b7r88g2ykbfd0dc4971yndy07x7wkpzgayk1igjr";
+> +    })
+> +    # Part of the CVE-2020-25637 patches, but checked in to fix a merge conflict
+> +    # Modified from https://libvirt.org/git/?p=libvirt.git;a=patch;h=a63b48c5ecef077bf0f909a85f453a605600cf04
 
-diff --git a/pkgs/tools/system/di/default.nix b/pkgs/tools/system/di/default.nix
-index fcf4054c1820..6dcd3e87f68f 100644
---- a/pkgs/tools/system/di/default.nix
-+++ b/pkgs/tools/system/di/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "di";
--  version = "4.48";
-+  version = "4.48.0.1";
- 
-   src = fetchurl {
-     url = "https://gentoo.com/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0crvvfsxh8ryc0j19a2x52i9zacvggm8zi6j3kzygkcwnpz4km8r";
-+    sha256 = "sha256-YFCFRDGeq2h/UXKme/NnnCuFdtw2Vim6Y3SbytaItGc=";
-   };
- 
-   makeFlags = [ "INSTALL_DIR=$(out)" ];
+I get a 404.
+```suggestion
+    # Modified from https://libvirt.org/git/?p=libvirt.git;a=commitdiff;h=a63b48c5ecef077bf0f909a85f453a605600cf05
+```
