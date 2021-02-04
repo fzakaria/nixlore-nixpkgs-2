@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resvg: 0.12.0 -> 0.13.1
-Date: Thu, 04 Feb 2021 01:48:55 +0000
-Message-ID: <111822.merged.1612403335@nixpkgs.nixlore.dev>
-In-Reply-To: <111822@nixpkgs.nixlore.dev>
-References: <111822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: 0.3.0 -> 0.4.0
+Date: Thu, 04 Feb 2021 01:49:49 +0000
+Message-ID: <111784.merged.1612403389@nixpkgs.nixlore.dev>
+In-Reply-To: <111784@nixpkgs.nixlore.dev>
+References: <111784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111784
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a9b3a0a71e0ea2efd0a637738d6f9ba26a1c380.
+Merged into master as a467c7d34e6a19e73674b772342b84c4d893093e.
