@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediathekview: 13.7.0 -> 13.7.1
-Date: Thu, 04 Feb 2021 14:53:30 +0000
-Message-ID: <111861.merged.1612450410@nixpkgs.nixlore.dev>
-In-Reply-To: <111861@nixpkgs.nixlore.dev>
-References: <111861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clojure-lsp: migrate to GraalVM
+Date: Thu, 04 Feb 2021 14:53:56 +0000
+Message-ID: <111864.c773368877@nixpkgs.nixlore.dev>
+In-Reply-To: <111864@nixpkgs.nixlore.dev>
+References: <111864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111864#issuecomment-773368877
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206a3b6ca86950c58bbe5b4ee9e80d970d639713.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 111864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- clojure-lsp: log https://termbin.com/kxb1 <https://termbin.com/kxb1>
