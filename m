@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.23.5 -> 0.23.10
-Date: Thu, 04 Feb 2021 16:32:00 +0000
-Message-ID: <111842.c773438582@nixpkgs.nixlore.dev>
-In-Reply-To: <111842@nixpkgs.nixlore.dev>
-References: <111842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 7.3.7 -> 7.4.0
+Date: Thu, 04 Feb 2021 16:32:48 +0000
+Message-ID: <111926.c773439120@nixpkgs.nixlore.dev>
+In-Reply-To: <111926@nixpkgs.nixlore.dev>
+References: <111926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111842#issuecomment-773438582
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111926#issuecomment-773439120
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sickgear
+Thanks! Ported to stable as 1a5249ecfe788ff2fdd208e84f35e3c68e9a31c6.
