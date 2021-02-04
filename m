@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: 0.5.0 -> 0.5.1
-Date: Thu, 04 Feb 2021 14:49:30 +0000
-Message-ID: <111848.c773365770@nixpkgs.nixlore.dev>
-In-Reply-To: <111848@nixpkgs.nixlore.dev>
-References: <111848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej: 4.2.2 -> 5.0.0
+Date: Thu, 04 Feb 2021 14:49:32 +0000
+Message-ID: <111862.merged.1612450172@nixpkgs.nixlore.dev>
+In-Reply-To: <111862@nixpkgs.nixlore.dev>
+References: <111862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111848#issuecomment-773365770
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111862
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-hash mismatch in fixed-output derivation '/nix/store/4m89ipqhi822907h8354k5wj2vgjgqsb-OpenTabletDriver.deb':                                                                                  wanted: sha256:0c2kyilj440if0qlqdlymzk299x5whbyx1daxmr6ic96l67ssjdw                                                                                                                         got:    sha256:16a1rr0yxra1dhwysbbfgsxpigh2jhjlsl7r28dgp8qcxncck7wg                                                                                                                       cannot build derivation '/nix/store/56w0p9m0dhbvnmhqb3ff8wsy09kglj4k-OpenTabletDriver-0.5.1.drv': 1 dependencies couldn't be built                                                          cannot build derivation '/nix/store/4pizbmyllha200jg5hdr7aq8zyxri4dx-review-shell.drv': 1 dependencies couldn't be built
-```
+Merged into master as c32fe997147c1ae2c8ad1912c7c5b488f7fea6c8.
