@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lighttpd: 1.4.58 -> 1.4.59
-Date: Thu, 04 Feb 2021 22:24:31 +0000
-Message-ID: <111967.patch.08fdd0321753@nixpkgs.nixlore.dev>
-In-Reply-To: <111967@nixpkgs.nixlore.dev>
-References: <111967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.h3: 3.7.0 -> 3.7.1
+Date: Thu, 04 Feb 2021 22:33:00 +0000
+Message-ID: <111968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111967/commits/08fdd03217532673881ccb534809659a26273638
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111968
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/lighttpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix build that has been [broken on hydra](https://hydra.nixos.org/build/135971581#tabs-summary) for the last ~6 months
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index afc7c5c7453a..be631dd341e9 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -15,11 +15,11 @@ assert enableWebDAV -> libuuid != null;
- assert enableExtendedAttrs -> attr != null;
- 
- stdenv.mkDerivation rec {
--  name = "lighttpd-1.4.58";
-+  name = "lighttpd-1.4.59";
- 
-   src = fetchurl {
-     url = "https://download.lighttpd.net/lighttpd/releases-1.4.x/${name}.tar.xz";
--    sha256 = "sha256-Jn/v/aE6GQ69znsVFy2L4W2pgAhFfzD93s1ygy0SbQ4=";
-+    sha256 = "sha256-+5U9snPa7wjttuICVWyuij0H7tYIHJa9mQPblX0QhNU=";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111968
+base-commit: 64c12484642a76783c7c5b5e033b1ac76944697d
