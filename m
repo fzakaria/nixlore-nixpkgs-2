@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeUlukai" <LeUlukai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.multiline: init at 0.6.3
-Date: Thu, 04 Feb 2021 20:00:27 +0000
-Message-ID: <111914.rc570506844@nixpkgs.nixlore.dev>
-In-Reply-To: <111914.rc570274836@nixpkgs.nixlore.dev>
-References: <111914@nixpkgs.nixlore.dev> <111914.rc570274836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texstudio: 3.0.3 -> 3.0.4
+Date: Thu, 04 Feb 2021 20:02:07 +0000
+Message-ID: <111953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111914#discussion_r570506844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111953
+X-GitHub-Login: LeUlukai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/scripts/multiline/default.nix b/pkgs/applications/networking/irc/weechat/scripts/multiline/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "multiline";
-> +  version = "0.6.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://raw.githubusercontent.com/weechat/scripts/945315bed4bc2beaf1e47f9b946ffe8f638f77fe/perl/multiline.pl";
-> +    sha256 = "1smialb21ny7brhij4sbw46xvsmrdv6ig2da0ip63ga2afngwsy4";
-> +  };
+###### Motivation for this change
+There is a new bugfix release of TeXstudio.
 
-You are right. I wanted to make it easier to update it. We can probably just keep it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111953
+base-commit: 837b4d86baf835f561f8b6ae29e7436b3e214f08
