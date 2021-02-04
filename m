@@ -1,149 +1,27 @@
-From: "Fabian Geiselhart" <me@f4814n.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/quake3-server: Init
-Date: Thu, 04 Feb 2021 19:46:01 +0000
-Message-ID: <111951.patch.064b446fc0c7@nixpkgs.nixlore.dev>
-In-Reply-To: <111951@nixpkgs.nixlore.dev>
-References: <111951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uarray: 0.6.0 -> 0.8.2
+Date: Thu, 04 Feb 2021 19:47:28 +0000
+Message-ID: <111927.rc570499137@nixpkgs.nixlore.dev>
+In-Reply-To: <111927.rc570287377@nixpkgs.nixlore.dev>
+References: <111927@nixpkgs.nixlore.dev> <111927.rc570287377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951/commits/064b446fc0c7b79f05c6fac6b8da23eb18340d50
-X-GitHub-Login: f4814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111927#discussion_r570499137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/games/quake3-server.nix  | 111 ++++++++++++++++++
- 2 files changed, 112 insertions(+)
- create mode 100644 nixos/modules/services/games/quake3-server.nix
+> diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
+> @@ -1,33 +1,40 @@
+> [...]
+> +    # in the next release after 0.8.2
+> +    fetchpatch {
+> +      url = "https://github.com/Quansight-Labs/uarray/commit/a2012fc7bb94b3773eb402c6fe1ba1a894ea3d18.patch";
+> +      sha256 = "1qqh407qg5dz6x766mya2bxrk0ffw5h17k478f5kcs53g4dyfc3s";
+> +    }
+> +  )];
+>  
+> +  checkInputs = [ pytest pytestcov ];
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0d26b7300d05..e3c5f35fad43 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -355,6 +355,7 @@
-   ./services/games/minecraft-server.nix
-   ./services/games/minetest-server.nix
-   ./services/games/openarena.nix
-+  ./services/games/quake3-server.nix
-   ./services/games/teeworlds.nix
-   ./services/games/terraria.nix
-   ./services/hardware/acpid.nix
-diff --git a/nixos/modules/services/games/quake3-server.nix b/nixos/modules/services/games/quake3-server.nix
-new file mode 100644
-index 000000000000..1dc01260e8fa
---- /dev/null
-+++ b/nixos/modules/services/games/quake3-server.nix
-@@ -0,0 +1,111 @@
-+{ config, pkgs, lib, ... }:
-+with lib;
-+
-+let
-+  cfg = config.services.quake3-server;
-+  configFile = pkgs.writeText "q3ds-extra.cfg" ''
-+    set net_port ${builtins.toString cfg.port}
-+
-+    ${cfg.extraConfig}
-+  '';
-+  defaultBaseq3 = pkgs.requireFile rec {
-+    name = "baseq3";
-+    hashMode = "recursive";
-+    sha256 = "5dd8ee09eabd45e80450f31d7a8b69b846f59738726929298d8a813ce5725ed3";
-+    message = ''
-+      Unfortunately, we cannot download ${name} automatically.
-+      Please purchase a legitimate copy of Quake 3 and change into the installation directory.
-+
-+      You can either add all relevant files to the nix-store like this:
-+      mkdir /tmp/baseq3
-+      cp baseq3/pak*.pk3 /tmp/baseq3
-+      nix-store --add-fixed sha256 --recursive /tmp/baseq3
-+
-+      Alternatively you can set services.quake3-server.baseq3 to a path and copy the baseq3 directory into
-+      $services.quake3-server.baseq3/.q3a/
-+    '';
-+  };
-+  home = pkgs.runCommand "quake3-home" {} ''
-+      mkdir -p $out/.q3a/baseq3
-+
-+      for file in ${cfg.baseq3}/*; do
-+        ln -s $file $out/.q3a/baseq3/$(basename $file)
-+      done
-+
-+      ln -s ${configFile} $out/.q3a/baseq3/nix.cfg
-+  '';
-+in {
-+  options = {
-+    services.quake3-server = {
-+      enable = mkEnableOption "Quake 3 dedicated server";
-+
-+      port = mkOption {
-+        type = types.port;
-+        default = 27960;
-+        description = ''
-+          UDP Port the server should listen on.
-+        '';
-+      };
-+
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Open the firewall.
-+        '';
-+      };
-+
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example = ''
-+          seta rconPassword "superSecret"      // sets RCON password for remote console
-+          seta sv_hostname "My Quake 3 server"      // name that appears in server list
-+        '';
-+        description = ''
-+          Extra configuration options. Note that options changed via RCON will not be persisted. To list all possible
-+          options, use "cvarlist 1" via RCON.
-+        '';
-+      };
-+
-+      baseq3 = mkOption {
-+        type = types.either types.package types.path;
-+        default = defaultBaseq3;
-+        example = "/var/lib/q3ds";
-+        description = ''
-+          Path to the baseq3 files (pak*.pk3). If this is on the nix store (type = package) all .pk3 files should be saved
-+          in the top-level directory. If this is on another filesystem (e.g /var/lib/baseq3) the .pk3 files are searched in
-+          $baseq3/.q3a/baseq3/
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = let
-+    baseq3InStore = builtins.typeOf cfg.baseq3 == "set";
-+  in mkIf cfg.enable {
-+    networking.firewall.allowedUDPPorts = mkIf cfg.openFirewall [ cfg.port ];
-+
-+    systemd.services.q3ds = {
-+      description = "Quake 3 dedicated server";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "networking.target" ];
-+
-+      environment.HOME = if baseq3InStore then home else cfg.baseq3;
-+
-+      serviceConfig = with lib; {
-+        Restart = "always";
-+        DynamicUser = true;
-+        WorkingDirectory = home;
-+
-+        # It is possible to alter configuration files via RCON. To ensure reproducibility we have to prevent this
-+        ReadOnlyPaths = if baseq3InStore then home else cfg.baseq3;
-+        ExecStartPre = optionalString (!baseq3InStore) "+${pkgs.coreutils}/bin/cp ${configFile} ${cfg.baseq3}/.q3a/baseq3/nix.cfg";
-+
-+        ExecStart = "${pkgs.ioquake3}/ioq3ded.x86_64 +exec nix.cfg";
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with maintainers; [ f4814n ];
-+}
+I think preCheck should be executed before pytestCheckHook.
