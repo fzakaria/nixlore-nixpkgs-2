@@ -1,33 +1,35 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
-Date: Thu, 04 Feb 2021 00:39:40 +0000
-Message-ID: <111849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add liamdiprose
+Date: Thu, 04 Feb 2021 00:39:41 +0000
+Message-ID: <111849.patch.2ea93a493c2e@nixpkgs.nixlore.dev>
+In-Reply-To: <111849@nixpkgs.nixlore.dev>
+References: <111849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849/commits/2ea93a493c2e5d008a14e94b06eaa50d44afa64a
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the aioinflux Python package, an asyncio client for InfluxDB. This is an updated version of https://github.com/NixOS/nixpkgs/pull/70840. @liamdiprose I have included you as a maintainer, as in your original PR. Let me know if you would rather not be a maintainer for this package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111849
-base-commit: 64c12484642a76783c7c5b5e033b1ac76944697d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a7313e8fdfae..5ee482c9dd77 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5256,6 +5256,12 @@
+     githubId = 307589;
+     name = "Nathaniel Baxter";
+   };
++  liamdiprose = {
++    email = "liam@liamdiprose.com";
++    github = "liamdiprose";
++    githubId = 1769386;
++    name = "Liam Diprose";
++  };
+   liff = {
+     email = "liff@iki.fi";
+     github = "liff";
