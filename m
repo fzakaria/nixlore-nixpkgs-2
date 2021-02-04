@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosinfo: 1.8.0 -> 1.9.0
-Date: Thu, 04 Feb 2021 21:51:17 +0000
-Message-ID: <111963.patch.fe4f809ff451@nixpkgs.nixlore.dev>
-In-Reply-To: <111963@nixpkgs.nixlore.dev>
-References: <111963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyshark: init at 0.4.2.11
+Date: Thu, 04 Feb 2021 21:51:31 +0000
+Message-ID: <111729.rc570568199@nixpkgs.nixlore.dev>
+In-Reply-To: <111729.patch.cf650ed8ce4f@nixpkgs.nixlore.dev>
+References: <111729@nixpkgs.nixlore.dev> <111729.patch.cf650ed8ce4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111963/commits/fe4f809ff451193220572c3ef15ed40550ba59f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111729#discussion_r570568199
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libosinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyshark/default.nix b/pkgs/development/python-modules/pyshark/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    py
+> +    lxml
+> +  ];
+> +
+> +  preConfigure = "cd src";
+> +  preCheck = "cd ..";
 
-diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-index a6b170167198..c3852f25741f 100644
---- a/pkgs/development/libraries/libosinfo/default.nix
-+++ b/pkgs/development/libraries/libosinfo/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libosinfo";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1988l5rykpzvml1l7bi2hcax0gdc811vja0f92cnr7r01nz35zs9";
-+    sha256 = "sha256-tPNBgVTvP0PZQggnKUkWrqGCcCGvwG4WRPxWlRgwo1k=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+```suggestion
+  preConfigure = ''
+    cd src
+  '';
+
+  preCheck = ''
+    cd ..
+  '';
+```
