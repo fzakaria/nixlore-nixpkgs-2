@@ -1,34 +1,34 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimacs: don't assume vimPackage has a version attribute
-Date: Thu, 04 Feb 2021 21:32:41 +0000
-Message-ID: <111961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimacs: don't assume vimPackage has a version attribute
+Date: Thu, 04 Feb 2021 21:32:42 +0000
+Message-ID: <111961.patch.276ce86a1085@nixpkgs.nixlore.dev>
+In-Reply-To: <111961@nixpkgs.nixlore.dev>
+References: <111961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111961/commits/276ce86a108562f0bca3c779993a29b0419c0b64
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`vimPackage` may not have a version attribute if it was specified using a full name instead, such as with a `buildEnv` call. This can happen right now on Darwin when `vimPackage` is `macvim.configure {…}`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I tested by running `nix-env -qaA -f . vimacs` with and without this change, where I have an overlay that sets `macvim` to `super.macvim.configure`. Without this change nix-env throws an error about a missing 'version' attribute. With this change it prints the expected name-version combo.
-
+`vimPackage` may not have a version attribute if it was specified using
+a full name instead, such as with a `buildEnv` call. This can happen
+right now on Darwin when `vimPackage` is `macvim.configure {…}`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111961
-base-commit: 89136c1dcecb72660ab6b109ffe0b443974037d8
+ pkgs/applications/editors/vim/vimacs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vim/vimacs.nix b/pkgs/applications/editors/vim/vimacs.nix
+index 628b4c46cba5..d98e3b37514f 100644
+--- a/pkgs/applications/editors/vim/vimacs.nix
++++ b/pkgs/applications/editors/vim/vimacs.nix
+@@ -4,7 +4,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vimacs";
+-  version = vimPackage.version;
++  version = lib.getVersion vimPackage;
+   vimPackage = if useMacvim then macvim else vim_configurable;
+ 
+   buildInputs = [ vimPackage vimPlugins.vimacs ];
