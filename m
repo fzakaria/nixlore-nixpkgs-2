@@ -1,15 +1,22 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyqtwebengine: 5.15.0 -> 5.15.2
-Date: Thu, 04 Feb 2021 11:09:46 +0000
-Message-ID: <111131.merged.1612436986@nixpkgs.nixlore.dev>
-In-Reply-To: <111131@nixpkgs.nixlore.dev>
-References: <111131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Thu, 04 Feb 2021 14:44:44 +0000
+Message-ID: <111330.rc570278923@nixpkgs.nixlore.dev>
+In-Reply-To: <111330.rc569456410@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev> <111330.rc569456410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#discussion_r570278923
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53885f7943f97b2b94536bc32b5dc6ace3306cb7.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -294,6 +294,7 @@ mapAliases ({
+>    kinetic-cpp-client = throw "kinetic-cpp-client has been removed from nixpkgs, as it's abandoned."; # 2020-04-28
+>    kicad-with-packages3d = kicad; # added 2019-11-25
+>    krename-qt5 = krename; # added 2017-02-18
+> +  keyfinder = throw "keyfinder has been removed because it was broken"; # added 2021-02-01
+
+Instead of removing it, I now added a commit updating it to version 2.4.
