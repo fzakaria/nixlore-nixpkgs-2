@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.rdkit: init at 2020.09.3
-Date: Thu, 04 Feb 2021 18:23:52 +0000
-Message-ID: <107268.c773512504@nixpkgs.nixlore.dev>
+Date: Thu, 04 Feb 2021 19:18:01 +0000
+Message-ID: <107268.merged.1612466281@nixpkgs.nixlore.dev>
 In-Reply-To: <107268@nixpkgs.nixlore.dev>
 References: <107268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268#issuecomment-773512504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107268
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 107268` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- python37Packages.rdkit
-- python38Packages.rdkit
+Merged into master as 70d71ec3386410a4e3c90b6eee0b83eca01e3914.
