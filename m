@@ -1,39 +1,38 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] dolphin: broken with Qt < 5.14
-Date: Thu, 04 Feb 2021 20:54:01 +0000
-Message-ID: <111957.patch.e2e0b52daebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] ffmpegthumbs: add taglib input
+Date: Thu, 04 Feb 2021 20:54:02 +0000
+Message-ID: <111957.patch.ff7b81e870f1@nixpkgs.nixlore.dev>
 In-Reply-To: <111957@nixpkgs.nixlore.dev>
 References: <111957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/e2e0b52daebce2b643d60fb6b0846195c75b7eb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/ff7b81e870f1e44fedef9016ab4982a8e2588971
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/dolphin.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/ffmpegthumbs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/dolphin.nix b/pkgs/applications/kde/dolphin.nix
-index 3774c7e00b63..a558ad266773 100644
---- a/pkgs/applications/kde/dolphin.nix
-+++ b/pkgs/applications/kde/dolphin.nix
-@@ -5,7 +5,7 @@
-   kcompletion, kconfig, kcoreaddons, kdelibs4support, kdbusaddons,
-   kfilemetadata, ki18n, kiconthemes, kinit, kio, knewstuff, knotifications,
-   kparts, ktexteditor, kwindowsystem, phonon, solid,
--  wayland, qtwayland
-+  wayland, qtbase, qtwayland
+diff --git a/pkgs/applications/kde/ffmpegthumbs.nix b/pkgs/applications/kde/ffmpegthumbs.nix
+index 2a8b82352b40..f19ee1609843 100644
+--- a/pkgs/applications/kde/ffmpegthumbs.nix
++++ b/pkgs/applications/kde/ffmpegthumbs.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib,
+   extra-cmake-modules,
+-  ffmpeg_3, kio
++  ffmpeg_3, kio, taglib
  }:
  
  mkDerivation {
-@@ -13,6 +13,7 @@ mkDerivation {
-   meta = {
-     license = with lib.licenses; [ gpl2 fdl12 ];
+@@ -11,5 +11,5 @@ mkDerivation {
      maintainers = [ lib.maintainers.ttuegel ];
-+    broken = lib.versionOlder qtbase.version "5.14";
    };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedUserEnvPkgs = [ baloo ];
+   nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [ ffmpeg_3 kio ];
++  buildInputs = [ ffmpeg_3 kio taglib ];
+ }
