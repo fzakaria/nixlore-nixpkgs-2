@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entr: 4.6 -> 4.7
-Date: Thu, 04 Feb 2021 07:37:50 +0000
-Message-ID: <111879.merged.1612424270@nixpkgs.nixlore.dev>
-In-Reply-To: <111879@nixpkgs.nixlore.dev>
-References: <111879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xboxapi: init at 2.0.1
+Date: Thu, 04 Feb 2021 07:51:37 +0000
+Message-ID: <111807.c773107184@nixpkgs.nixlore.dev>
+In-Reply-To: <111807@nixpkgs.nixlore.dev>
+References: <111807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111879
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111807#issuecomment-773107184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 090067fc44a9d239209614e2f16fd856c07a491e.
+> Missing the pkgs/top-level/python-packages.nix change.
+
+Thanks, added.
