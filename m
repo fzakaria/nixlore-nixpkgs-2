@@ -1,27 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [A rather critical bugfix] fetchzip: fix `extraPostFetch` concatenation
-Date: Thu, 04 Feb 2021 17:12:17 +0000
-Message-ID: <111932.rc570397768@nixpkgs.nixlore.dev>
-In-Reply-To: <111932.rc570392858@nixpkgs.nixlore.dev>
-References: <111932@nixpkgs.nixlore.dev> <111932.rc570392858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fscryptctl-experimental: 2017-10-23 -> 0.1.0
+Date: Thu, 04 Feb 2021 17:13:30 +0000
+Message-ID: <111908.merged.1612458810@nixpkgs.nixlore.dev>
+In-Reply-To: <111908@nixpkgs.nixlore.dev>
+References: <111908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932#discussion_r570397768
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-> @@ -45,16 +45,17 @@
-> [...]
-> +      # However, we should (for the moment) retain write permission on the directory
-> +      # itself, to avoid tickling https://github.com/NixOS/nix/issues/4295 in
-> +      # single-user Nix installations. This is because in sandbox mode we'll try to
-> +      # move the path, and if we don't have write permissions on the directory,
-> +      # then we can't update the ".." entry.
->        chmod -R a-w "$out"
->        chmod u+w "$out"
->      '';
-
-Or by using `chmod go-w "$out"`, which is probably clearer.
+Merged into master as 31bc8c38e6fc33f13519788253549c17bff9e977.
