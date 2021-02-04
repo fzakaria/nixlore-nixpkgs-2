@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdevelop-unwrapped: 5.6.1 -> 5.6.2
-Date: Thu, 04 Feb 2021 16:53:29 +0000
-Message-ID: <111943.patch.193f7f211cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <111943@nixpkgs.nixlore.dev>
-References: <111943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] react-native-debugger: 0.11.5 -> 0.11.7
+Date: Thu, 04 Feb 2021 17:01:56 +0000
+Message-ID: <111820.merged.1612458116@nixpkgs.nixlore.dev>
+In-Reply-To: <111820@nixpkgs.nixlore.dev>
+References: <111820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111943/commits/193f7f211cd5468bf431f60e2b01bc004424884b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111820
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kdevelop5/kdevelop.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/kdevelop5/kdevelop.nix b/pkgs/applications/editors/kdevelop5/kdevelop.nix
-index b54015de7b8f..63a948c4c759 100644
---- a/pkgs/applications/editors/kdevelop5/kdevelop.nix
-+++ b/pkgs/applications/editors/kdevelop5/kdevelop.nix
-@@ -10,11 +10,11 @@
- 
- mkDerivation rec {
-   pname = "kdevelop";
--  version = "5.6.1";
-+  version = "5.6.2";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "02ip5r67hjfpywkm3mz86n6wbqcr7996ifzfd2fyzsvm4998hi4y";
-+    sha256 = "sha256-D4a8P+U/dhwePj91RFd6DEFDO+i/8xDPLnKfdvQ2O/Y=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 5d88c1c02ec0e5fd741c40226ad65ab07705d94a.
