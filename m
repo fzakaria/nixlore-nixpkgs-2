@@ -1,17 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sacc: 1.02 -> 1.03
-Date: Thu, 04 Feb 2021 10:54:03 +0000
-Message-ID: <111888.c773218028@nixpkgs.nixlore.dev>
-In-Reply-To: <111888@nixpkgs.nixlore.dev>
-References: <111888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: 2.0.1 -> 2.0.2
+Date: Thu, 04 Feb 2021 10:55:48 +0000
+Message-ID: <111895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888#issuecomment-773218028
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111895
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I put it into postPatch at the time to avoid the config.mk fix interfering with custom patches I inherit in this package.
+###### Motivation for this change
+https://github.com/qutebrowser/qutebrowser/releases/tag/v2.0.2
 
-That is the usual way to go to avoid messing with upstream patches and I would prefer that, too.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111895
+base-commit: 6f0de2b0411489ccb4c5bf31e8672acbde9f4f13
