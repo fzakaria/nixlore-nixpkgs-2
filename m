@@ -1,35 +1,38 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <mail@saschagrunert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cri-o: add OCI seccomp bpf hook support
-Date: Thu, 04 Feb 2021 14:04:45 +0000
-Message-ID: <111924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cri-o: add OCI seccomp bpf hook support
+Date: Thu, 04 Feb 2021 14:04:46 +0000
+Message-ID: <111924.patch.e2b7bdd08d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <111924@nixpkgs.nixlore.dev>
+References: <111924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111924/commits/e2b7bdd08d2fccaa5f714d35b78930c6091eb7e1
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 We now set the hooks dir correctly if the OCI hook is enabled. CRI-O
 supports this specific hook from v1.20.0.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/podman
-
+Signed-off-by: Sascha Grunert <mail@saschagrunert.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111924
-base-commit: fb9f618c5f72198e15daf9dfee844e8c34ddaadd
+ nixos/modules/virtualisation/cri-o.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+index aa416e7990a8..8d352e36ef99 100644
+--- a/nixos/modules/virtualisation/cri-o.nix
++++ b/nixos/modules/virtualisation/cri-o.nix
+@@ -103,7 +103,10 @@ in
+       cgroup_manager = "systemd"
+       log_level = "${cfg.logLevel}"
+       pinns_path = "${cfg.package}/bin/pinns"
+-      hooks_dir = []
++      hooks_dir = [
++      ${lib.optionalString config.virtualisation.containers.ociSeccompBpfHook.enable
++        ''"${config.boot.kernelPackages.oci-seccomp-bpf-hook}",''}
++      ]
+ 
+       ${optionalString (cfg.runtime != null) ''
+       default_runtime = "${cfg.runtime}"
