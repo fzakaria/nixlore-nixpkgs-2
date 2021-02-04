@@ -1,38 +1,15 @@
-From: "Michele Guerini Rocco" <rnhmjoj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyqtwebengine: 5.15.0 -> 5.15.2 (#111131)
-Date: Thu, 04 Feb 2021 23:17:46 +0000
-Message-ID: <111973.patch.4fe8cf0b6305@nixpkgs.nixlore.dev>
-In-Reply-To: <111973@nixpkgs.nixlore.dev>
-References: <111973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: 247.2 -> 247.3
+Date: Thu, 04 Feb 2021 23:19:54 +0000
+Message-ID: <111786.c773667627@nixpkgs.nixlore.dev>
+In-Reply-To: <111786@nixpkgs.nixlore.dev>
+References: <111786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111973/commits/4fe8cf0b6305bb332e3c353001adefb3c117bdb3
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111786#issuecomment-773667627
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53885f7943f97b2b94536bc32b5dc6ace3306cb7)
----
- pkgs/development/python-modules/pyqtwebengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-index 51506598ca18..f8a298b95b87 100644
---- a/pkgs/development/python-modules/pyqtwebengine/default.nix
-+++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
-@@ -14,12 +14,12 @@ let
- 
- in buildPythonPackage rec {
-   pname = "PyQtWebEngine";
--  version = "5.15.0";
-+  version = "5.15.2";
-   format = "other";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "0xdzhl07x3mzfnr5cf4d640168vxi7fyl0fz1pvpbgs0irl14237";
-+    sha256 = "0d56ak71r14w4f9r96vaj34qcn2rbln3s6ildvvyc707fjkzwwjd";
-   };
- 
-   inherit patches;
+With #110799 being merged, I pushed some cleanup fixes to remove the now-unused `/etc/systemd-mutable/system` paths and further simplify the amount of patching.
