@@ -1,12 +1,12 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.auto-session: init at 2021-02-05
-Date: Thu, 04 Feb 2021 20:13:11 +0000
-Message-ID: <111954.patch.4acf34c2de01@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.compe-tabnine: init at 2021-02-08
+Date: Thu, 04 Feb 2021 20:13:12 +0000
+Message-ID: <111954.patch.82ef6f509e08@nixpkgs.nixlore.dev>
 In-Reply-To: <111954@nixpkgs.nixlore.dev>
 References: <111954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111954/commits/4acf34c2de01c97771f830006a5287fb0ff2279c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111954/commits/82ef6f509e08b3b2053bc30c0b81aab51847bf80
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/overrides.nix    |  9 +++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 3 files changed, 22 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 349aaee6bec4..f1eeff758ed7 100644
+index f1eeff758ed7..a3f280942baa 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -207,6 +207,18 @@ let
-     meta.homepage = "https://github.com/jiangmiao/auto-pairs/";
+@@ -616,6 +616,18 @@ let
+     meta.homepage = "https://github.com/rhysd/committia.vim/";
    };
  
-+  auto-session = buildVimPluginFrom2Nix {
-+    pname = "auto-session";
-+    version = "2021-02-05";
++  compe-tabnine = buildVimPluginFrom2Nix {
++    pname = "compe-tabnine";
++    version = "2021-02-08";
 +    src = fetchFromGitHub {
-+      owner = "rmagatti";
-+      repo = "auto-session";
-+      rev = "691155697a809af8797c1b935aa4e73187516d42";
-+      sha256 = "199rcp3wcqg40a6lsrk83lv2kxgmnbapd5zw16jcxg4svy30dhfg";
++      owner = "tzachar";
++      repo = "compe-tabnine";
++      rev = "0b884f2b0bc965826e69d4377cd06a48a36995ec";
++      sha256 = "0mwqk9ixirjybv9b2f1n08052iv6hcdr5l73f7jij35nc5anclad";
 +    };
-+    meta.homepage = "https://github.com/rmagatti/auto-session/";
++    meta.homepage = "https://github.com/tzachar/compe-tabnine/";
 +  };
 +
-   autoload_cscope-vim = buildVimPluginFrom2Nix {
-     pname = "autoload_cscope-vim";
-     version = "2011-01-28";
+   completion-buffers = buildVimPluginFrom2Nix {
+     pname = "completion-buffers";
+     version = "2021-01-17";
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index c7aff3c97ae1..7f519f510189 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -741,6 +741,15 @@ self: super: {
+     meta.platforms = lib.platforms.all;
+   });
+ 
++  compe-tabnine = super.compe-tabnine.overrideAttrs (old: {
++    buildInputs = [ tabnine ];
++
++    postFixup = ''
++      mkdir $target/binaries
++      ln -s ${tabnine}/bin/TabNine $target/binaries/TabNine_$(uname -s)
++    '';
++  });
++
+   completion-tabnine = super.completion-tabnine.overrideAttrs (old: {
+     buildInputs = [ tabnine ];
+ 
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 9bf13675f4d5..a1d973a553f4 100644
+index a1d973a553f4..815d12d0861a 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -482,6 +482,7 @@ rhysd/vim-grammarous
- rhysd/vim-operator-surround
- RishabhRD/nvim-lsputils
- RishabhRD/popfix
-+rmagatti/auto-session@main
- rodjek/vim-puppet
- romainl/vim-cool
- romainl/vim-qf
+@@ -620,6 +620,7 @@ Twinside/vim-hoogle
+ tyru/caw.vim
+ tyru/open-browser-github.vim
+ tyru/open-browser.vim
++tzachar/compe-tabnine@main
+ uarun/vim-protobuf
+ udalov/kotlin-vim
+ ujihisa/neco-look
