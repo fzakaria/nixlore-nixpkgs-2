@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/teams: add beam team
-Date: Thu, 04 Feb 2021 13:40:27 +0000
-Message-ID: <110623.c773309893@nixpkgs.nixlore.dev>
-In-Reply-To: <110623@nixpkgs.nixlore.dev>
-References: <110623@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry PI 3: pitft35-resistive device-tree overlay help needed
+Date: Thu, 04 Feb 2021 18:44:27 +0000
+Message-ID: <111012.c773524597@nixpkgs.nixlore.dev>
+In-Reply-To: <111012@nixpkgs.nixlore.dev>
+References: <111012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110623#issuecomment-773309893
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111012#issuecomment-773524597
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 when you have a moment, please take a look. No problem if you are busy.
+Dynamic overlay support may be hiding under `CONFIG_OF_DYNAMIC` will try that to iterate faster (rebuilding kernel and/or sd-image, dd to sd card, boot = slow; could try nixos-rebuild but not sure how to generate the initial configuration and easily rollback on boot failures)
