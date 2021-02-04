@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Kernel updates 2021-02-04
-Date: Thu, 04 Feb 2021 20:17:26 +0000
-Message-ID: <111935.c773578133@nixpkgs.nixlore.dev>
-In-Reply-To: <111935@nixpkgs.nixlore.dev>
-References: <111935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libkeyfinder: 2.1 -> 2.2.4
+Date: Thu, 04 Feb 2021 20:18:31 +0000
+Message-ID: <111633.rc570517183@nixpkgs.nixlore.dev>
+In-Reply-To: <111633.rc570456252@nixpkgs.nixlore.dev>
+References: <111633@nixpkgs.nixlore.dev> <111633.rc570456252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111935#issuecomment-773578133
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111633#discussion_r570517183
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test latestKernel.hardened
+> diff --git a/pkgs/development/libraries/libkeyfinder/default.nix b/pkgs/development/libraries/libkeyfinder/default.nix
+> @@ -1,37 +1,32 @@
+> [...]
+> -  nativeBuildInputs = [ qmake ];
+> -  buildInputs = [ fftw qtbase ];
+> -
+> -  postPatch = ''
+> -    substituteInPlace LibKeyFinder.pro \
+> -      --replace "/usr/local" "$out" \
+> -      --replace "-stdlib=libc++" ""
+> +  # needed for linking libkeyfinder.so into keyfinder-tests executable
+
+Thanks! Fixed in 85e8220aa70ba637853cb31232a4c12c96760839.
