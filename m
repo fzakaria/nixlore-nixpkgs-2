@@ -1,70 +1,31 @@
-From: "Liam Diprose" <ldi30@uclive.ac.nz>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.aioinflux: init at 0.9.0
-Date: Thu, 04 Feb 2021 00:39:42 +0000
-Message-ID: <111849.patch.b65b13fa8ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <111849@nixpkgs.nixlore.dev>
-References: <111849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] standardnotes: 3.5.11 -> 3.5.18
+Date: Thu, 04 Feb 2021 00:48:34 +0000
+Message-ID: <111850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849/commits/b65b13fa8ce76c90be96cfd13f143021dd55a4fb
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111850
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioinflux/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioinflux/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aioinflux/default.nix b/pkgs/development/python-modules/aioinflux/default.nix
-new file mode 100644
-index 000000000000..25aa7f587b25
---- /dev/null
-+++ b/pkgs/development/python-modules/aioinflux/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, aiohttp
-+, ciso8601
-+, pandas
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aioinflux";
-+  version = "0.9.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1jy5mcg9wdz546s9wdwsgkxhm2ac4dmphd9vz243db39j1m0a3bj";
-+  };
-+
-+  propagatedBuildInputs = [ aiohttp ciso8601 pandas ];
-+
-+  # Tests require InfluxDB server
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "aioinflux" ];
-+
-+  meta = with lib; {
-+    description = "Asynchronous Python client for InfluxDB";
-+    homepage = "https://github.com/gusutabopb/aioinflux";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ liamdiprose lopsided98 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c612cb9cde16..526cdfd92f94 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -254,6 +254,8 @@ in {
- 
-   aioimaplib = callPackage ../development/python-modules/aioimaplib { };
- 
-+  aioinflux = callPackage ../development/python-modules/aioinflux { };
-+
-   aiojobs = callPackage ../development/python-modules/aiojobs { };
- 
-   aiokafka = callPackage ../development/python-modules/aiokafka { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111850
+base-commit: 05fbc82771a0a63473cbd22cdc2367f393ad00f4
