@@ -1,29 +1,25 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bintray/JCenter are going offline on 1st of May
-Date: Thu, 04 Feb 2021 11:01:19 +0000
-Message-ID: <111896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sacc: 1.02 -> 1.03
+Date: Thu, 04 Feb 2021 11:03:35 +0000
+Message-ID: <111888.rc570135155@nixpkgs.nixlore.dev>
+In-Reply-To: <111888.rc570105468@nixpkgs.nixlore.dev>
+References: <111888@nixpkgs.nixlore.dev> <111888.rc570105468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111896
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888#discussion_r570135155
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source: https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/
+> diff --git a/pkgs/applications/networking/gopher/sacc/default.nix b/pkgs/applications/networking/gopher/sacc/default.nix
+> @@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "A terminal gopher client";
+> -    homepage = "gopher://bitreich.org/1/scm/sacc";
+> +    homepage = "https://proxy.vulpes.one/gopher/bitreich.org/1/scm/sacc";
 
-Affected packages:
+I'd prefer floopgap probably since it has been around forever and is more likely to continue to do so, I'd guess.
 
-- [x] ~`pkgs/tools/typesetting/asciidoctorj/default.nix` @moaxcp~
-- [x] `pkgs/applications/editors/eclipse/plugins.nix` @romildo
-- [x] ~`pkgs/applications/graphics/ipe/default.nix`~
-- [x] ~`pkgs/development/libraries/libnfc/default.nix`~
-- [x] ~`pkgs/development/compilers/jetbrains-jdk/default.nix`~
-- [x] ~`pkgs/development/tools/jbake/default.nix`~
-- [x] ~`pkgs/development/interpreters/groovy/default.nix`~
-
-
-Boost packaging is also affected, but luckily there are two mirror locations for the sources (sourceforge and bintray)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/111896
+Still I don't really see the problem, `sacc` is a client for this ancient protocol after all and we track the license in the meta set as well.
