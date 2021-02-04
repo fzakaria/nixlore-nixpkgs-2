@@ -1,38 +1,296 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] kompare: remove backported patches
-Date: Thu, 04 Feb 2021 20:54:04 +0000
-Message-ID: <111957.patch.450caa651440@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] akonadi: update patches
+Date: Thu, 04 Feb 2021 20:54:05 +0000
+Message-ID: <111957.patch.ce5601d9ddae@nixpkgs.nixlore.dev>
 In-Reply-To: <111957@nixpkgs.nixlore.dev>
 References: <111957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/450caa651440eeeac3d7f02aea484106e7f26d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/ce5601d9ddae18ae58a9b09f495df6ea48b46b6d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kompare.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ .../kde/akonadi/0001-akonadi-paths.patch      | 74 +++++++++----------
+ .../kde/akonadi/0002-akonadi-timestamps.patch | 10 +--
+ ...0003-akonadi-revert-make-relocatable.patch | 26 +++----
+ 3 files changed, 52 insertions(+), 58 deletions(-)
 
-diff --git a/pkgs/applications/kde/kompare.nix b/pkgs/applications/kde/kompare.nix
-index a449a1e4f51e..d4d49c6a9426 100644
---- a/pkgs/applications/kde/kompare.nix
-+++ b/pkgs/applications/kde/kompare.nix
-@@ -12,15 +12,5 @@ mkDerivation {
-   buildInputs = [
-     kiconthemes kparts ktexteditor kwidgetsaddons libkomparediff2
-   ];
--
--  patches = [
--    (fetchpatch {
--      # Portaway from Obsolete methods of QPrinter
--      # Part of v20.12.0
--      url = "https://invent.kde.org/sdk/kompare/-/commit/68d3eee36c48a2f44ccfd3f9e5a36311b829104b.patch";
--      sha256 = "B2i5n5cUDjCqTEF0OyTb1+LhPa5yWCnFycwijf35kwU=";
--    })
--  ];
--
-   outputs = [ "out" "dev" ];
- }
+diff --git a/pkgs/applications/kde/akonadi/0001-akonadi-paths.patch b/pkgs/applications/kde/akonadi/0001-akonadi-paths.patch
+index 58390cba226b..3e5ccc9cdaa5 100644
+--- a/pkgs/applications/kde/akonadi/0001-akonadi-paths.patch
++++ b/pkgs/applications/kde/akonadi/0001-akonadi-paths.patch
+@@ -1,6 +1,6 @@
+-From 90969b9b36400d47b1afe761fb8468c1acb8a04a Mon Sep 17 00:00:00 2001
++From f4d718502ecd8242500078a7783e27caba72871e Mon Sep 17 00:00:00 2001
+ From: Thomas Tuegel <ttuegel@mailbox.org>
+-Date: Mon, 13 Jul 2020 11:41:19 -0500
++Date: Sun, 31 Jan 2021 11:00:03 -0600
+ Subject: [PATCH 1/3] akonadi paths
+ 
+ ---
+@@ -11,10 +11,10 @@ Subject: [PATCH 1/3] akonadi paths
+  4 files changed, 11 insertions(+), 40 deletions(-)
+ 
+ diff --git a/src/akonadicontrol/agentmanager.cpp b/src/akonadicontrol/agentmanager.cpp
+-index 23b4a1f..c13b658 100644
++index 31e0cf2..6436e87 100644
+ --- a/src/akonadicontrol/agentmanager.cpp
+ +++ b/src/akonadicontrol/agentmanager.cpp
+-@@ -61,7 +61,7 @@ public:
++@@ -48,7 +48,7 @@ public:
+                  []() {
+                      QCoreApplication::instance()->exit(255);
+                  });
+@@ -23,7 +23,7 @@ index 23b4a1f..c13b658 100644
+      }
+  
+      ~StorageProcessControl() override
+-@@ -84,7 +84,7 @@ public:
++@@ -70,7 +70,7 @@ public:
+                  []() {
+                      qCCritical(AKONADICONTROL_LOG) << "Failed to start AgentServer!";
+                  });
+@@ -33,10 +33,10 @@ index 23b4a1f..c13b658 100644
+  
+      ~AgentServerProcessControl() override
+ diff --git a/src/akonadicontrol/agentprocessinstance.cpp b/src/akonadicontrol/agentprocessinstance.cpp
+-index 4e58f7e..e8bb532 100644
++index c98946c..aa307ca 100644
+ --- a/src/akonadicontrol/agentprocessinstance.cpp
+ +++ b/src/akonadicontrol/agentprocessinstance.cpp
+-@@ -62,7 +62,7 @@ bool AgentProcessInstance::start(const AgentType &agentInfo)
++@@ -49,7 +49,7 @@ bool AgentProcessInstance::start(const AgentType &agentInfo)
+      } else {
+          Q_ASSERT(agentInfo.launchMethod == AgentType::Launcher);
+          const QStringList arguments = QStringList() << executable << identifier();
+@@ -46,10 +46,10 @@ index 4e58f7e..e8bb532 100644
+      }
+      return true;
+ diff --git a/src/server/storage/dbconfigmysql.cpp b/src/server/storage/dbconfigmysql.cpp
+-index cac40f5..527649b 100644
++index d595a3a..99324f6 100644
+ --- a/src/server/storage/dbconfigmysql.cpp
+ +++ b/src/server/storage/dbconfigmysql.cpp
+-@@ -83,7 +83,6 @@ bool DbConfigMysql::init(QSettings &settings)
++@@ -69,7 +69,6 @@ bool DbConfigMysql::init(QSettings &settings, bool storeSettings)
+      // determine default settings depending on the driver
+      QString defaultHostName;
+      QString defaultOptions;
+@@ -57,7 +57,7 @@ index cac40f5..527649b 100644
+      QString defaultCleanShutdownCommand;
+  
+  #ifndef Q_OS_WIN
+-@@ -92,16 +91,7 @@ bool DbConfigMysql::init(QSettings &settings)
++@@ -78,16 +77,7 @@ bool DbConfigMysql::init(QSettings &settings, bool storeSettings)
+  #endif
+  
+      const bool defaultInternalServer = true;
+@@ -75,7 +75,7 @@ index cac40f5..527649b 100644
+      if (!mysqladminPath.isEmpty()) {
+  #ifndef Q_OS_WIN
+          defaultCleanShutdownCommand = QStringLiteral("%1 --defaults-file=%2/mysql.conf --socket=%3/%4 shutdown")
+-@@ -111,10 +101,10 @@ bool DbConfigMysql::init(QSettings &settings)
++@@ -97,10 +87,10 @@ bool DbConfigMysql::init(QSettings &settings, bool storeSettings)
+  #endif
+      }
+  
+@@ -88,7 +88,7 @@ index cac40f5..527649b 100644
+      qCDebug(AKONADISERVER_LOG) << "Found mysqlcheck: " << mMysqlCheckPath;
+  
+      mInternalServer = settings.value(QStringLiteral("QMYSQL/StartServer"), defaultInternalServer).toBool();
+-@@ -131,7 +121,7 @@ bool DbConfigMysql::init(QSettings &settings)
++@@ -117,7 +107,7 @@ bool DbConfigMysql::init(QSettings &settings, bool storeSettings)
+      mUserName = settings.value(QStringLiteral("User")).toString();
+      mPassword = settings.value(QStringLiteral("Password")).toString();
+      mConnectionOptions = settings.value(QStringLiteral("Options"), defaultOptions).toString();
+@@ -97,7 +97,7 @@ index cac40f5..527649b 100644
+      mCleanServerShutdownCommand = settings.value(QStringLiteral("CleanServerShutdownCommand"), defaultCleanShutdownCommand).toString();
+      settings.endGroup();
+  
+-@@ -141,9 +131,6 @@ bool DbConfigMysql::init(QSettings &settings)
++@@ -127,9 +117,6 @@ bool DbConfigMysql::init(QSettings &settings, bool storeSettings)
+          // intentionally not namespaced as we are the only one in this db instance when using internal mode
+          mDatabaseName = QStringLiteral("akonadi");
+      }
+@@ -107,17 +107,17 @@ index cac40f5..527649b 100644
+  
+      qCDebug(AKONADISERVER_LOG) << "Using mysqld:" << mMysqldPath;
+  
+-@@ -152,9 +139,6 @@ bool DbConfigMysql::init(QSettings &settings)
+-     settings.setValue(QStringLiteral("Name"), mDatabaseName);
+-     settings.setValue(QStringLiteral("Host"), mHostName);
+-     settings.setValue(QStringLiteral("Options"), mConnectionOptions);
+--    if (!mMysqldPath.isEmpty()) {
+--        settings.setValue(QStringLiteral("ServerPath"), mMysqldPath);
+--    }
+-     settings.setValue(QStringLiteral("StartServer"), mInternalServer);
+-     settings.endGroup();
+-     settings.sync();
+-@@ -209,7 +193,7 @@ bool DbConfigMysql::startInternalServer()
++@@ -139,9 +126,6 @@ bool DbConfigMysql::init(QSettings &settings, bool storeSettings)
++         settings.setValue(QStringLiteral("Name"), mDatabaseName);
++         settings.setValue(QStringLiteral("Host"), mHostName);
++         settings.setValue(QStringLiteral("Options"), mConnectionOptions);
++-        if (!mMysqldPath.isEmpty()) {
++-            settings.setValue(QStringLiteral("ServerPath"), mMysqldPath);
++-        }
++         settings.setValue(QStringLiteral("StartServer"), mInternalServer);
++         settings.endGroup();
++         settings.sync();
++@@ -214,7 +198,7 @@ bool DbConfigMysql::startInternalServer()
+  #endif
+  
+      // generate config file
+@@ -127,10 +127,10 @@ index cac40f5..527649b 100644
+      const QString actualConfig = StandardDirs::saveDir("data") + QLatin1String("/mysql.conf");
+      if (globalConfig.isEmpty()) {
+ diff --git a/src/server/storage/dbconfigpostgresql.cpp b/src/server/storage/dbconfigpostgresql.cpp
+-index 09cdbd5..1c8996b 100644
++index dd273fc..05288d9 100644
+ --- a/src/server/storage/dbconfigpostgresql.cpp
+ +++ b/src/server/storage/dbconfigpostgresql.cpp
+-@@ -141,9 +141,7 @@ bool DbConfigPostgresql::init(QSettings &settings)
++@@ -127,9 +127,7 @@ bool DbConfigPostgresql::init(QSettings &settings, bool storeSettings)
+      // determine default settings depending on the driver
+      QString defaultHostName;
+      QString defaultOptions;
+@@ -140,7 +140,7 @@ index 09cdbd5..1c8996b 100644
+      QString defaultPgData;
+  
+  #ifndef Q_WS_WIN // We assume that PostgreSQL is running as service on Windows
+-@@ -154,12 +152,8 @@ bool DbConfigPostgresql::init(QSettings &settings)
++@@ -140,12 +138,8 @@ bool DbConfigPostgresql::init(QSettings &settings, bool storeSettings)
+  
+      mInternalServer = settings.value(QStringLiteral("QPSQL/StartServer"), defaultInternalServer).toBool();
+      if (mInternalServer) {
+@@ -154,7 +154,7 @@ index 09cdbd5..1c8996b 100644
+          defaultPgData = StandardDirs::saveDir("data", QStringLiteral("db_data"));
+      }
+  
+-@@ -178,20 +172,14 @@ bool DbConfigPostgresql::init(QSettings &settings)
++@@ -164,20 +158,14 @@ bool DbConfigPostgresql::init(QSettings &settings, bool storeSettings)
+      mUserName = settings.value(QStringLiteral("User")).toString();
+      mPassword = settings.value(QStringLiteral("Password")).toString();
+      mConnectionOptions = settings.value(QStringLiteral("Options"), defaultOptions).toString();
+@@ -177,14 +177,14 @@ index 09cdbd5..1c8996b 100644
+      qCDebug(AKONADISERVER_LOG) << "Found pg_upgrade:" << mPgUpgradePath;
+      mPgData = settings.value(QStringLiteral("PgData"), defaultPgData).toString();
+      if (mPgData.isEmpty()) {
+-@@ -207,7 +195,6 @@ bool DbConfigPostgresql::init(QSettings &settings)
+-         settings.setValue(QStringLiteral("Port"), mHostPort);
+-     }
+-     settings.setValue(QStringLiteral("Options"), mConnectionOptions);
+--    settings.setValue(QStringLiteral("ServerPath"), mServerPath);
+-     settings.setValue(QStringLiteral("InitDbPath"), mInitDbPath);
+-     settings.setValue(QStringLiteral("StartServer"), mInternalServer);
+-     settings.endGroup();
++@@ -194,7 +182,6 @@ bool DbConfigPostgresql::init(QSettings &settings, bool storeSettings)
++             settings.setValue(QStringLiteral("Port"), mHostPort);
++         }
++         settings.setValue(QStringLiteral("Options"), mConnectionOptions);
++-        settings.setValue(QStringLiteral("ServerPath"), mServerPath);
++         settings.setValue(QStringLiteral("InitDbPath"), mInitDbPath);
++         settings.setValue(QStringLiteral("StartServer"), mInternalServer);
++         settings.endGroup();
+ -- 
+-2.25.4
++2.29.2
+ 
+diff --git a/pkgs/applications/kde/akonadi/0002-akonadi-timestamps.patch b/pkgs/applications/kde/akonadi/0002-akonadi-timestamps.patch
+index ac9b3146e179..24f59f679161 100644
+--- a/pkgs/applications/kde/akonadi/0002-akonadi-timestamps.patch
++++ b/pkgs/applications/kde/akonadi/0002-akonadi-timestamps.patch
+@@ -1,6 +1,6 @@
+-From b8c6a2a017321649db8fec553a644b8da2300514 Mon Sep 17 00:00:00 2001
++From badd4be311afd37a99126c60490f1ae5daced6c4 Mon Sep 17 00:00:00 2001
+ From: Thomas Tuegel <ttuegel@mailbox.org>
+-Date: Mon, 13 Jul 2020 11:41:35 -0500
++Date: Sun, 31 Jan 2021 11:00:15 -0600
+ Subject: [PATCH 2/3] akonadi timestamps
+ 
+ ---
+@@ -8,10 +8,10 @@ Subject: [PATCH 2/3] akonadi timestamps
+  1 file changed, 1 insertion(+), 2 deletions(-)
+ 
+ diff --git a/src/server/storage/dbconfigmysql.cpp b/src/server/storage/dbconfigmysql.cpp
+-index 527649b..08c3dd4 100644
++index 99324f6..3c170a8 100644
+ --- a/src/server/storage/dbconfigmysql.cpp
+ +++ b/src/server/storage/dbconfigmysql.cpp
+-@@ -235,8 +235,7 @@ bool DbConfigMysql::startInternalServer()
++@@ -240,8 +240,7 @@ bool DbConfigMysql::startInternalServer()
+      bool confUpdate = false;
+      QFile actualFile(actualConfig);
+      // update conf only if either global (or local) is newer than actual
+@@ -22,5 +22,5 @@ index 527649b..08c3dd4 100644
+          QFile localFile(localConfig);
+          if (globalFile.open(QFile::ReadOnly) && actualFile.open(QFile::WriteOnly)) {
+ -- 
+-2.25.4
++2.29.2
+ 
+diff --git a/pkgs/applications/kde/akonadi/0003-akonadi-revert-make-relocatable.patch b/pkgs/applications/kde/akonadi/0003-akonadi-revert-make-relocatable.patch
+index 1a0bc000c804..3aa61da73e41 100644
+--- a/pkgs/applications/kde/akonadi/0003-akonadi-revert-make-relocatable.patch
++++ b/pkgs/applications/kde/akonadi/0003-akonadi-revert-make-relocatable.patch
+@@ -1,6 +1,6 @@
+-From 7afe018382cf68b477b35f87b666424d62d19ef4 Mon Sep 17 00:00:00 2001
++From 82bfa975af60757374ffad787e56a981d6df0f98 Mon Sep 17 00:00:00 2001
+ From: Thomas Tuegel <ttuegel@mailbox.org>
+-Date: Mon, 13 Jul 2020 11:41:55 -0500
++Date: Sun, 31 Jan 2021 11:01:24 -0600
+ Subject: [PATCH 3/3] akonadi revert make relocatable
+ 
+ ---
+@@ -9,10 +9,10 @@ Subject: [PATCH 3/3] akonadi revert make relocatable
+  2 files changed, 3 insertions(+), 6 deletions(-)
+ 
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index d927471..83a74c0 100644
++index 4bb5fec..35720b4 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -330,9 +330,6 @@ configure_package_config_file(
++@@ -343,9 +343,6 @@ configure_package_config_file(
+      "${CMAKE_CURRENT_SOURCE_DIR}/KF5AkonadiConfig.cmake.in"
+      "${CMAKE_CURRENT_BINARY_DIR}/KF5AkonadiConfig.cmake"
+      INSTALL_DESTINATION ${CMAKECONFIG_INSTALL_DIR}
+@@ -23,29 +23,23 @@ index d927471..83a74c0 100644
+  
+  install(FILES
+ diff --git a/KF5AkonadiConfig.cmake.in b/KF5AkonadiConfig.cmake.in
+-index 421e1df..e3abf27 100644
++index bcf7320..1574319 100644
+ --- a/KF5AkonadiConfig.cmake.in
+ +++ b/KF5AkonadiConfig.cmake.in
+-@@ -24,8 +24,8 @@ if(BUILD_TESTING)
+-     find_dependency(Qt5Test "@QT_REQUIRED_VERSION@")
+- endif()
++@@ -1,10 +1,10 @@
++ @PACKAGE_INIT@
+  
+ -set_and_check(AKONADI_DBUS_INTERFACES_DIR  "@PACKAGE_AKONADI_DBUS_INTERFACES_INSTALL_DIR@")
+ -set_and_check(AKONADI_INCLUDE_DIR          "@PACKAGE_AKONADI_INCLUDE_DIR@")
+ +set_and_check(AKONADI_DBUS_INTERFACES_DIR  "@AKONADI_DBUS_INTERFACES_INSTALL_DIR@")
+ +set_and_check(AKONADI_INCLUDE_DIR          "@AKONADI_INCLUDE_DIR@")
+  
+- find_dependency(Boost "@Boost_MINIMUM_VERSION@")
+- 
+-@@ -33,7 +33,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/KF5AkonadiTargets.cmake)
+- include(${CMAKE_CURRENT_LIST_DIR}/KF5AkonadiMacros.cmake)
+- 
+  # The directory where akonadi-xml.xsd and kcfg2dbus.xsl are installed
+ -set(KF5Akonadi_DATA_DIR "@PACKAGE_KF5Akonadi_DATA_DIR@")
+ +set(KF5Akonadi_DATA_DIR "@KF5Akonadi_DATA_DIR@")
+  
+- ####################################################################################
+- # CMAKE_AUTOMOC
++ # set the directories
++ if(NOT AKONADI_INSTALL_DIR)
+ -- 
+-2.25.4
++2.29.2
+ 
