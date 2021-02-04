@@ -1,27 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] home-assistant: 2021.1.5 -> 2021.2.0
-Date: Thu, 04 Feb 2021 12:54:16 +0000
-Message-ID: <111785.rc570200057@nixpkgs.nixlore.dev>
-In-Reply-To: <111785.rc570033524@nixpkgs.nixlore.dev>
-References: <111785@nixpkgs.nixlore.dev> <111785.rc570033524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechatScripts.multiline: init at 0.6.3
+Date: Thu, 04 Feb 2021 12:55:53 +0000
+Message-ID: <111914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785#discussion_r570200057
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111914
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -99,10 +100,10 @@ in with py.pkgs; buildPythonApplication rec {
-> [...]
-> -    # From default_config. frontend, http, image, mobile_app and recorder components as well as
-> -    # the auth.mfa_modules.totp module
-> -    aiohttp-cors defusedxml distro emoji hass-frontend pynacl pillow pyotp
-> -    pyqrcode sqlalchemy
-> +    # From default_config. dhcp, frontend, http, image, mobile_app and
-> +    # recorder components as well as the auth.mfa_modules.totp module
-> +    aiohttp-cors aiohue defusedxml distro emoji hass-frontend pynacl pillow pyotp
-> +    pyqrcode scapy sqlalchemy python-openzwave-mqtt
+###### Motivation for this change
+This pull requests introduces a new package for WeeChat's [multiline.pl](https://weechat.org/scripts/source/multiline.pl.html/) script.
 
-Oh right. That goes for a few more of the deps I guess. Not sure what I was thinking.
+One can test these changes with the following "short" one liner:
+`nix-shell -I nixpkgs=/path/to/nixpkgs -p '(weechat.override { configure = {...}: { scripts = [ weechatScripts.multiline ]; };})' --run weechat`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111914
+base-commit: 6b1057b452c55bb3b463f0d7055bc4ec3fd1f381
