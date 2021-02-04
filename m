@@ -1,33 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] libusb1: remove assert that breaks systemd = null deep override
-Date: Thu, 04 Feb 2021 15:51:22 +0000
-Message-ID: <111936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dbus: remove assert that breaks systemd = null deep override
+Date: Thu, 04 Feb 2021 15:51:23 +0000
+Message-ID: <111936.patch.d6bd3e152a17@nixpkgs.nixlore.dev>
+In-Reply-To: <111936@nixpkgs.nixlore.dev>
+References: <111936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111936/commits/d6bd3e152a17cedde5cc0d874705fb14057bd6d4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #111044
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 1fbb13bc85a392bc130487fecbb99c18972b8a24)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111936
-base-commit: 6fcbef537255f79ca002a441c89b011dd4c2dd84
+ pkgs/development/libraries/dbus/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index 3598d8d938e0..7a402e143308 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -12,12 +12,6 @@
+ , dbus
+ }:
+ 
+-assert
+-  x11Support ->
+-    libX11 != null && libICE != null && libSM != null;
+-
+-assert enableSystemd -> systemd != null;
+-
+ stdenv.mkDerivation rec {
+   pname = "dbus";
+   version = "1.12.20";
