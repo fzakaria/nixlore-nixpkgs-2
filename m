@@ -1,61 +1,17 @@
-From: "Lucas Ransan" <lucas@ransan.tk>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tartube: 2.3.042 -> 2.3.085
-Date: Thu, 04 Feb 2021 13:59:16 +0000
-Message-ID: <111922.patch.b50eb901dcfd@nixpkgs.nixlore.dev>
-In-Reply-To: <111922@nixpkgs.nixlore.dev>
-References: <111922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreoffice-fresh: 7.0.4.2 -> 7.1.0.3 & libreoffice-still: 6.3.5.2 -> 7.0.4.2
+Date: Thu, 04 Feb 2021 13:59:34 +0000
+Message-ID: <111887.c773321554@nixpkgs.nixlore.dev>
+In-Reply-To: <111887@nixpkgs.nixlore.dev>
+References: <111887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111922/commits/b50eb901dcfd167588ef3ccc43427db9249d0ee8
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111887#issuecomment-773321554
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/tartube/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> I will look into enabling PostgreSQL by default.
 
-diff --git a/pkgs/applications/video/tartube/default.nix b/pkgs/applications/video/tartube/default.nix
-index 12525da35c40..3619d4ee5e32 100644
---- a/pkgs/applications/video/tartube/default.nix
-+++ b/pkgs/applications/video/tartube/default.nix
-@@ -10,17 +10,18 @@
- , youtube-dl
- , glib
- , ffmpeg
-+, aria
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tartube";
--  version = "2.3.042";
-+  version = "2.3.085";
- 
-   src = fetchFromGitHub {
-     owner = "axcore";
-     repo = "tartube";
-     rev = "v${version}";
--    sha256 = "117q4s2b2js3204506qv3kjcsy3amcf0mpwj6q0ixs1256ilkxwj";
-+    sha256 = "bkz64nj6748552ZMRcL/I1lUXGpZjaATUEqv3Kkphck=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,6 +39,8 @@ python3Packages.buildPythonApplication rec {
-     feedparser
-     playsound
-     ffmpeg
-+    matplotlib
-+    aria
-   ];
- 
-   buildInputs = [
-@@ -49,7 +52,7 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   postPatch = ''
--    sed -i "/^\s*install_requires/s/, 'pgi'\|'pgi', \|'pgi'//" setup.py
-+    sed -i "/^\s*'pgi',$/d" setup.py
-   '';
- 
-   postInstall = ''
+I think the main problem is that it pulls in the full postgresql library although that may be avoided using `postgresql.libs`. But it would still need to build that. So I don't know if that is wanted although most people likely get it from the cache.
