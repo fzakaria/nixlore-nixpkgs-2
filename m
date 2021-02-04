@@ -1,39 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.h3: 3.7.0 -> 3.7.1
-Date: Thu, 04 Feb 2021 23:54:38 +0000
-Message-ID: <111968.c773680945@nixpkgs.nixlore.dev>
-In-Reply-To: <111968@nixpkgs.nixlore.dev>
-References: <111968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bazel: add execlog parser
+Date: Thu, 04 Feb 2021 23:57:10 +0000
+Message-ID: <111975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111968#issuecomment-773680945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111975
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 111968` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+https://docs.bazel.build/versions/master/remote-execution-caching-debug.html advises to build the execlog parser to troubleshoot bazel cache issues. I would like to add it to our bazel packaging. So far fails with
+```
+Analyzing: 2 targets (28 packages loaded, 323 targets configured)
+    currently loading: src/main/protobuf
+    Fetching @com_google_protobuf; fetching
+WARNING: Download from https://mirror.bazel.build/github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz failed: class com.google.devtools.build.lib.bazel.repository.downloader.UnrecoverableHttpException Unknown host: mirror.bazel.build
+Analyzing: 2 targets (28 packages loaded, 323 targets configured)
+    currently loading: src/main/protobuf
+WARNING: Download from https://github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz failed: class com.google.devtools.build.lib.bazel.repository.downloader.UnrecoverableHttpException Unknown host: github.com
+Analyzing: 2 targets (28 packages loaded, 323 targets configured)
+    currently loading: src/main/protobuf
+ERROR: An error occurred during the fetch of repository 'com_google_protobuf':
+   Traceback (most recent call last):
+        File "/build/bazel_src/tools/build_defs/repo/http.bzl", line 111, column 45, in _http_archive_impl
+                download_info = ctx.download_and_extract(
+Error in download_and_extract: java.io.IOException: Error downloading [https://mirror.bazel.build/github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz, https://github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz] to /build/tmp.Yby7S1DIZl/.cache/bazel/_bazel_nixbld/96c321f6d4067432c019ff2725c18acb/external/com_google_protobuf/temp12648161410897702521/v3.13.0.tar.gz: Unknown host: github.com
+```
+###### Things done
 
-  3 packages failed to build and are new build failures:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.h3: log https://termbin.com/slhf <https://termbin.com/slhf>
-- python38Packages.h3: log https://termbin.com/ukjb <https://termbin.com/ukjb>
-- python39Packages.h3: log https://termbin.com/t211 <https://termbin.com/t211>
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.h3:
-
-A typo in pythonImportsCheck got detected.
-
-python38Packages.h3:
-
-A typo in pythonImportsCheck got detected.
-
-python39Packages.h3:
-
-A typo in pythonImportsCheck got detected.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111975
+base-commit: 1af2af99ff354239b53bb9b5c9c689e236e06085
