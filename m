@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] akonadi: add lzma input
-Date: Thu, 04 Feb 2021 20:54:10 +0000
-Message-ID: <111957.patch.661affbd1716@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] akonadi-contacts: add grantleetheme input
+Date: Thu, 04 Feb 2021 20:54:11 +0000
+Message-ID: <111957.patch.6a3b9098d105@nixpkgs.nixlore.dev>
 In-Reply-To: <111957@nixpkgs.nixlore.dev>
 References: <111957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/661affbd171629162f006c2c6de120d23fd7b876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/6a3b9098d105ba67146f7e9296ac814377388d08
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/akonadi/default.nix | 4 ++--
+ pkgs/applications/kde/akonadi-contacts.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/akonadi/default.nix b/pkgs/applications/kde/akonadi/default.nix
-index d24e19f89e7e..e0b0e2324b14 100644
---- a/pkgs/applications/kde/akonadi/default.nix
-+++ b/pkgs/applications/kde/akonadi/default.nix
-@@ -3,7 +3,7 @@
-   extra-cmake-modules, shared-mime-info, qtbase, accounts-qt,
-   boost, kaccounts-integration, kcompletion, kconfigwidgets, kcrash, kdbusaddons,
-   kdesignerplugin, ki18n, kiconthemes, kio, kitemmodels, kwindowsystem, mysql, qttools,
--  signond,
-+  signond, lzma,
+diff --git a/pkgs/applications/kde/akonadi-contacts.nix b/pkgs/applications/kde/akonadi-contacts.nix
+index 2076723a372b..dc69f8c8a429 100644
+--- a/pkgs/applications/kde/akonadi-contacts.nix
++++ b/pkgs/applications/kde/akonadi-contacts.nix
+@@ -2,7 +2,7 @@
+   mkDerivation, lib, kdepimTeam,
+   extra-cmake-modules,
+   qtwebengine,
+-  grantlee,
++  grantlee, grantleetheme,
+   kdbusaddons, ki18n, kiconthemes, kio, kitemmodels, ktextwidgets, prison,
+   akonadi, akonadi-mime, kcontacts, kmime,
  }:
- 
- mkDerivation {
-@@ -21,7 +21,7 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
+@@ -16,7 +16,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules ];
    buildInputs = [
-     kaccounts-integration kcompletion kconfigwidgets kcrash kdbusaddons kdesignerplugin
--    ki18n kiconthemes kio kwindowsystem accounts-qt qttools signond
-+    ki18n kiconthemes kio kwindowsystem lzma accounts-qt qttools signond
+     qtwebengine
+-    grantlee
++    grantlee grantleetheme
+     kdbusaddons ki18n kiconthemes kio kitemmodels ktextwidgets prison
+     akonadi-mime kcontacts kmime
    ];
-   propagatedBuildInputs = [ boost kitemmodels ];
-   outputs = [ "out" "dev" ];
