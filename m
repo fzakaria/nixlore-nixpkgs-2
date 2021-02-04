@@ -1,27 +1,19 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "lxea" <lxea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swagger-codegen3: init at 3.0.25
-Date: Thu, 04 Feb 2021 15:46:09 +0000
-Message-ID: <111930.rc570329912@nixpkgs.nixlore.dev>
-In-Reply-To: <111930.rc570322340@nixpkgs.nixlore.dev>
-References: <111930@nixpkgs.nixlore.dev> <111930.rc570322340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: 0.11.0 -> 0.12.0
+Date: Thu, 04 Feb 2021 15:46:53 +0000
+Message-ID: <111846.c773406407@nixpkgs.nixlore.dev>
+In-Reply-To: <111846@nixpkgs.nixlore.dev>
+References: <111846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r570329912
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111846#issuecomment-773406407
+X-GitHub-Login: lxea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/swagger-codegen/default.nix b/pkgs/tools/networking/swagger-codegen/default.nix
-> @@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-> [...]
->    src = fetchurl {
-> -    url = "https://repo1.maven.org/maven2/io/swagger/${pname}-cli/${version}/${jarfilename}";
-> -    sha256 = "06xx42ayh4xqpr71lq1hj7kv1v6m9ld9jm1d15fhs935zqckv32a";
-> +    url = "https://repo1.maven.org/maven2/io/swagger/codegen/v3/${pname}-cli/${version}/${jarfilename}";
-> +    sha256 = "0akkc0mdxp2mhn8dl3lwv6y11b718aza78cndn9p7736ffw5q6s0";
->    };
->  
->    phases = [ "installPhase" ];
+> Can we use buildGoModule for this?
 
-I'm sorry, could you please elaborate on this?
+I'm happy to make the change to use `buildGoModule` and I had a version that did use it but i wasnt sure what the preference was after reading https://github.com/NixOS/nixpkgs/issues/84826 so I left it as is.
+
+E: changed to buildGoModule
