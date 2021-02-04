@@ -1,17 +1,15 @@
-From: "lbpdt" <lbpdt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-problem-detector: 0.8.5 -> 0.8.6
-Date: Thu, 04 Feb 2021 12:31:13 +0000
-Message-ID: <111788.r583343101@nixpkgs.nixlore.dev>
-In-Reply-To: <111788@nixpkgs.nixlore.dev>
-References: <111788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xboxapi: init at 2.0.1
+Date: Thu, 04 Feb 2021 12:33:56 +0000
+Message-ID: <111807.merged.1612442036@nixpkgs.nixlore.dev>
+In-Reply-To: <111807@nixpkgs.nixlore.dev>
+References: <111807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111788#pullrequestreview-583343101
-X-GitHub-Login: lbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111807
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lbpdt <lbpdt@users.noreply.github.com>
+Merged into master as 35fcd0461efe42b770da8376cafb09b7f41c7e96.
