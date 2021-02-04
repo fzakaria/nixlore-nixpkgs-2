@@ -1,37 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logcheck: 1.3.20 -> 1.3.22
-Date: Thu, 04 Feb 2021 22:48:55 +0000
-Message-ID: <111969.patch.ad41cccf90f0@nixpkgs.nixlore.dev>
-In-Reply-To: <111969@nixpkgs.nixlore.dev>
-References: <111969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyshark: init at 0.4.2.11
+Date: Thu, 04 Feb 2021 22:49:30 +0000
+Message-ID: <111729.c773654558@nixpkgs.nixlore.dev>
+In-Reply-To: <111729@nixpkgs.nixlore.dev>
+References: <111729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111969/commits/ad41cccf90f0b1fc7bf397006a4e45b17cc78fec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111729#issuecomment-773654558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/logcheck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/system/logcheck/default.nix b/pkgs/tools/system/logcheck/default.nix
-index bdf2a4bcd302..6fd66b40e15e 100644
---- a/pkgs/tools/system/logcheck/default.nix
-+++ b/pkgs/tools/system/logcheck/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "logcheck";
--  version = "1.3.20";
-+  version = "1.3.22";
-   _name    = "logcheck_${version}";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/l/logcheck/${_name}.tar.xz";
--    sha256 = "1rmkvxhcwr9gb6z4dlgr6rrx5l70hshlxdggs6qx0w1ljcmx1dlz";
-+    sha256 = "sha256-e7XeRNlFsexlVskK2OnLTmNV/ES2xWU+/+AElexV6E4=";
-   };
- 
-   prePatch = ''
+Result of `nixpkgs-review pr 111729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.pyshark
+- python38Packages.pyshark
+- python39Packages.pyshark
