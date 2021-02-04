@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio: 3.3.1 -> 3.3.2
-Date: Thu, 04 Feb 2021 01:39:39 +0000
-Message-ID: <111853.patch.3c3fcfc5d39f@nixpkgs.nixlore.dev>
-In-Reply-To: <111853@nixpkgs.nixlore.dev>
-References: <111853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] home-assistant: 2021.1.5 -> 2021.2.0
+Date: Thu, 04 Feb 2021 01:39:55 +0000
+Message-ID: <111785.merged.1612402795@nixpkgs.nixlore.dev>
+In-Reply-To: <111785@nixpkgs.nixlore.dev>
+References: <111785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111853/commits/3c3fcfc5d39f780b1ef78882eabd3acdb384333d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-index 2a12632494b0..9644182861d0 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwig-studio";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
--    sha256 = "0f7xysk0cl48q7i28m25hasmrp30grgm3kah0s7xmkjgm33887pi";
-+    sha256 = "sha256-R1e+eTheS9KqPIHw1QoMJgpSB1ss0gwTUGAojdJM0Zw=";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
+Merged into master as a2ed0cc6d7d814266641f70bf571d18f74617d6a.
