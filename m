@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] each: init at 0.1.3
-Date: Thu, 04 Feb 2021 20:27:41 +0000
-Message-ID: <111933.merged.1612470461@nixpkgs.nixlore.dev>
-In-Reply-To: <111933@nixpkgs.nixlore.dev>
-References: <111933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vim: add lspkind-nvim, auto-session, compe-tabnine; fix minimap-vim duplicate tag
+Date: Thu, 04 Feb 2021 20:31:44 +0000
+Message-ID: <111954.c773585837@nixpkgs.nixlore.dev>
+In-Reply-To: <111954@nixpkgs.nixlore.dev>
+References: <111954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111933
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111954#issuecomment-773585837
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7a1a1f1021c276196cdd46221062e27027ad012.
+Result of `nixpkgs-review pr 111954` [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- spacevim
+- vimPlugins.lspkind-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.nvim-lightbulb
+- vimPlugins.vimtex
