@@ -1,27 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyshark: init at 0.4.2.11
-Date: Thu, 04 Feb 2021 02:10:23 +0000
-Message-ID: <111729.rc569892486@nixpkgs.nixlore.dev>
-In-Reply-To: <111729.rc569319070@nixpkgs.nixlore.dev>
-References: <111729@nixpkgs.nixlore.dev> <111729.rc569319070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] defaultCrateOverrides: add rdkafka-sys
+Date: Thu, 04 Feb 2021 02:11:11 +0000
+Message-ID: <111856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111729#discussion_r569892486
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111856
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyshark/default.nix b/pkgs/development/python-modules/pyshark/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    py
-> +    lxml
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
+###### Motivation for this change
 
-Then please fetch the source from Git instead. We really want to have tests where possible in pythonPackages.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111856
+base-commit: cbf87c273521cce532ced4d425aa58e7a15ccfdf
