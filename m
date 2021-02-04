@@ -1,33 +1,36 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediathekview: 13.7.0 -> 13.7.1
-Date: Thu, 04 Feb 2021 02:43:32 +0000
-Message-ID: <111861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediathekview: 13.7.0 -> 13.7.1
+Date: Thu, 04 Feb 2021 02:43:33 +0000
+Message-ID: <111861.patch.32cfcdd47c38@nixpkgs.nixlore.dev>
+In-Reply-To: <111861@nixpkgs.nixlore.dev>
+References: <111861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111861/commits/32cfcdd47c380a503a8d2983cefd95431a85d900
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111861
-base-commit: faae68279a0310dd88e3c454b391e1213468015f
+ pkgs/applications/video/mediathekview/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
+index 1e4f47852651..2005a949a5c4 100644
+--- a/pkgs/applications/video/mediathekview/default.nix
++++ b/pkgs/applications/video/mediathekview/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, makeWrapper, jre }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "13.7.0";
++  version = "13.7.1";
+   pname = "mediathekview";
+   src = fetchurl {
+     url = "https://download.mediathekview.de/stabil/MediathekView-${version}-linux.tar.gz";
+-    sha256 = "sha256-9SQUsxs/Zt7YaZo6FdeEF3MOUO3IbkDGwV5i72/X4bk=";
++    sha256 = "sha256-yFPyj1Mbgj2eJv4DpvfOtPyTbL9gMAXC5TzSx8AV27o=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
