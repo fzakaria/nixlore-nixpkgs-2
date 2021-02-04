@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gpaste: 3.38.4 -> 3.38.5
-Date: Thu, 04 Feb 2021 14:25:44 +0000
-Message-ID: <111915.r583445524@nixpkgs.nixlore.dev>
-In-Reply-To: <111915@nixpkgs.nixlore.dev>
-References: <111915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 28.17.0 -> 29.0.0, switch to gtk3
+Date: Thu, 04 Feb 2021 14:27:17 +0000
+Message-ID: <111920.c773350657@nixpkgs.nixlore.dev>
+In-Reply-To: <111920@nixpkgs.nixlore.dev>
+References: <111920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111915#pullrequestreview-583445524
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111920#issuecomment-773350657
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Well, GTK3 is optional and is already present on Stable. We are just defaulting it to true; if anyone wants the old behaviour, it is just a matter of changing an option.
 
-Changes look okay: https://www.imagination-land.org/posts/2021-02-03-gpaste-3.38.5-released.html
+The only reason I can think it would be annoying is if some configuration was drastically changed from GTK2 to GTK3 - such as "file locations, fine-tuning options" etc.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Just backport everything.
