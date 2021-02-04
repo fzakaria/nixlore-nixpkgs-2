@@ -1,35 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wohanley" <wohanley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplenote: 2.2.0 -> 2.5.0
-Date: Thu, 04 Feb 2021 00:02:57 +0000
-Message-ID: <111843.patch.e4f534b8ab12@nixpkgs.nixlore.dev>
-In-Reply-To: <111843@nixpkgs.nixlore.dev>
-References: <111843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goimapnotify: patch sh with /bin/sh
+Date: Thu, 04 Feb 2021 00:05:14 +0000
+Message-ID: <111844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111843/commits/e4f534b8ab129a205ea120ba530f3cdf63ced890
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111844
+X-GitHub-Login: wohanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/simplenote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+sh is not on PATH in some environments (see #111688).
 
-diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
-index 840b37351c79..3fb99d5b3d55 100644
---- a/pkgs/applications/misc/simplenote/default.nix
-+++ b/pkgs/applications/misc/simplenote/default.nix
-@@ -17,10 +17,10 @@ let
- 
-   pname = "simplenote";
- 
--  version = "2.2.0";
-+  version = "2.5.0";
- 
-   sha256 = {
--    x86_64-linux = "123b0fh14068s2z3k6s5mmh46xwlz02qfnpmj838zlm5hckjmifv";
-+    x86_64-linux = "sha256-Mn1oie+YHNtYKriIAIHdO+tUQDqaA34dkAJgZvQy76I=";
-   }.${system} or throwSystem;
- 
-   meta = with lib; {
+###### Motivation for this change
+
+`goimapnotify` was failing to start, reporting `"sh": executable file not found in $PATH` (#111688).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111844
+base-commit: a959597802054177836821b7c8c47b5455fc8f2a
