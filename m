@@ -1,15 +1,15 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
-Date: Thu, 04 Feb 2021 16:45:29 +0000
-Message-ID: <98214.c773448064@nixpkgs.nixlore.dev>
+Date: Thu, 04 Feb 2021 17:02:05 +0000
+Message-ID: <98214.c773460189@nixpkgs.nixlore.dev>
 In-Reply-To: <98214@nixpkgs.nixlore.dev>
 References: <98214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-773448064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-773460189
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build agdaPackages.agda-categories
+@alexarice I only want to have _either_ testing all agda libraries in the nixos test, _or_ testing each agda library in each `agdaPackages.mylib.passthru.tests.build`. What's better? I think the second one.
