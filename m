@@ -1,15 +1,27 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 3.7.1 -> 4.5.0, revise build plan system
-Date: Thu, 04 Feb 2021 12:53:17 +0000
-Message-ID: <111878.c773283051@nixpkgs.nixlore.dev>
-In-Reply-To: <111878@nixpkgs.nixlore.dev>
-References: <111878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] home-assistant: 2021.1.5 -> 2021.2.0
+Date: Thu, 04 Feb 2021 12:54:16 +0000
+Message-ID: <111785.rc570200057@nixpkgs.nixlore.dev>
+In-Reply-To: <111785.rc570033524@nixpkgs.nixlore.dev>
+References: <111785@nixpkgs.nixlore.dev> <111785.rc570033524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111878#issuecomment-773283051
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785#discussion_r570200057
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to master because of nodePackages changes.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -99,10 +100,10 @@ in with py.pkgs; buildPythonApplication rec {
+> [...]
+> -    # From default_config. frontend, http, image, mobile_app and recorder components as well as
+> -    # the auth.mfa_modules.totp module
+> -    aiohttp-cors defusedxml distro emoji hass-frontend pynacl pillow pyotp
+> -    pyqrcode sqlalchemy
+> +    # From default_config. dhcp, frontend, http, image, mobile_app and
+> +    # recorder components as well as the auth.mfa_modules.totp module
+> +    aiohttp-cors aiohue defusedxml distro emoji hass-frontend pynacl pillow pyotp
+> +    pyqrcode scapy sqlalchemy python-openzwave-mqtt
+
+Oh right. That goes for a few more of the deps I guess. Not sure what I was thinking.
