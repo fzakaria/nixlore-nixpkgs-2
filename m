@@ -1,53 +1,56 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] chromiumDev: Build without TFLite and apply a fix
-Date: Thu, 04 Feb 2021 13:19:32 +0000
-Message-ID: <111917.patch.d158e09febc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] chromium: 88.0.4324.96 -> 88.0.4324.146
+Date: Thu, 04 Feb 2021 13:19:33 +0000
+Message-ID: <111917.patch.095e12d4eef2@nixpkgs.nixlore.dev>
 In-Reply-To: <111917@nixpkgs.nixlore.dev>
 References: <111917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111917/commits/d158e09febc5fc8022416fe30cc2bf49190bbb2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111917/commits/095e12d4eef2d4abfe6df2880da36f89793f3ca5
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During d6d4228b39b I failed to notice that the current chromiumDev
-version is older than the first one that contained the commit to fix the
-dependency on opus in webcodecs.
-This should hopefully fix build of chromiumDev (if there are no
-additional issues).
+https://chromereleases.googleblog.com/2021/02/stable-channel-update-for-desktop.html
 
-(cherry picked from commit d1c040f8c6139ff47f2508a9f762640078cec69c)
+This update includes 6 security fixes.
+
+CVEs:
+CVE-2021-21142 CVE-2021-21143 CVE-2021-21144 CVE-2021-21145
+CVE-2021-21146 CVE-2021-21147
+
+(cherry picked from commit 4fe69d33aeb6dac647e424d8f190a7635b34ef70)
 ---
- .../networking/browsers/chromium/common.nix            | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 46f3638fe120..6012f8580aaf 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -153,8 +153,8 @@ let
-       ./patches/no-build-timestamps.patch # Optional patch to use SOURCE_DATE_EPOCH in compute_build_timestamp.py (should be upstreamed)
-       ./patches/widevine-79.patch # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags
-       # ++ optional (versionRange "68" "72") (githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000")
--    ] ++ optional (versionRange "89" "90") (githubPatch
--      # To fix the build of chromiumBeta:
-+    ] ++ optional (versionRange "89" "90.0.4402.0") (githubPatch
-+      # To fix the build of chromiumBeta and chromiumDev:
-       "b5b80df7dafba8cafa4c6c0ba2153dfda467dfc9" # add dependency on opus in webcodecs
-       "1r4wmwaxz5xbffmj5wspv2xj8s32j9p6jnwimjmalqg3al2ba64x"
-     );
-@@ -279,6 +279,12 @@ let
-       # Disable PGO (defaults to 2 since M89) because it fails without additional changes:
-       # error: Could not read profile ../../chrome/build/pgo_profiles/chrome-linux-master-1610647094-405a32bcf15e5a84949640f99f84a5b9f61e2f2e.profdata: Unsupported instrumentation profile format version
-       chrome_pgo_phase = 0;
-+    } // optionalAttrs (chromiumVersionAtLeast "90") {
-+      # Disable build with TFLite library because it fails without additional changes:
-+      # ninja: error: '../../chrome/test/data/simple_test.tflite', needed by 'test_data/simple_test.tflite', missing and no known rule to make it
-+      # Note: chrome/test/data/simple_test.tflite is in the Git repository but not in chromium-90.0.4400.8.tar.xz
-+      # See also chrome/services/machine_learning/README.md
-+      build_with_tflite_lib = false;
-     } // optionalAttrs ungoogled {
-       chrome_pgo_phase = 0;
-       enable_hangout_services_extension = false;
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 46228e2b27d0..fbb00e62946c 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
+ {
+   "stable": {
+-    "version": "88.0.4324.96",
+-    "sha256": "17y7x50cx2d3bbz0hna25j8pyqsk0914266mpvrpk5am52xwb5c9",
+-    "sha256bin64": "09210781s9y49l6qkbd1v8w52741rmhxz6cc6qsldnqpm5mwlgsc",
++    "version": "88.0.4324.146",
++    "sha256": "0zc2gx5wjv00n2xmlagjd2xv4plg128d1kkhy7j8kpxvx3xiic9q",
++    "sha256bin64": "109wz6w1c8v32b7fvcbks1wj8ycdyb9y88alksmr3h42z3s0b4id",
+     "deps": {
+       "gn": {
+         "version": "2020-11-05",
+@@ -12,9 +12,9 @@
+       }
+     },
+     "chromedriver": {
+-      "version": "88.0.4324.27",
+-      "sha256_linux": "1vx1llg0x6903ggqa345iswd63y9c24184zv784q01zqxqwn0g8p",
+-      "sha256_darwin": "0x1s6crfwkcn86w6p8g4vmx5raqlr41pjr4h2dbwppgrc0nx1p14"
++      "version": "88.0.4324.96",
++      "sha256_linux": "0hhy3c50hlnic6kz19565s8wv2yn7k45hxnkxbvb46zhcc5s2z41",
++      "sha256_darwin": "11mzcmp6dr8wzyv7v2jic7l44lr77phi4y3z1ghszhfdz5dil5xp"
+     }
+   },
+   "beta": {
