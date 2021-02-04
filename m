@@ -1,21 +1,27 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gthumb: 3.10.1 -> 3.10.2
-Date: Thu, 04 Feb 2021 18:35:00 +0000
-Message-ID: <111919.c773519015@nixpkgs.nixlore.dev>
-In-Reply-To: <111919@nixpkgs.nixlore.dev>
-References: <111919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libkeyfinder: 2.1 -> 2.2.4
+Date: Thu, 04 Feb 2021 18:37:26 +0000
+Message-ID: <111633.rc570456252@nixpkgs.nixlore.dev>
+In-Reply-To: <111633.patch.4430bf64986f@nixpkgs.nixlore.dev>
+References: <111633@nixpkgs.nixlore.dev> <111633.patch.4430bf64986f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111919#issuecomment-773519015
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111633#discussion_r570456252
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to confirm that it works on a non-NixOS system, but both the wrapped and non-wrapped binary print:
+> diff --git a/pkgs/development/libraries/libkeyfinder/default.nix b/pkgs/development/libraries/libkeyfinder/default.nix
+> @@ -1,37 +1,32 @@
+> [...]
+> -  nativeBuildInputs = [ qmake ];
+> -  buildInputs = [ fftw qtbase ];
+> -
+> -  postPatch = ''
+> -    substituteInPlace LibKeyFinder.pro \
+> -      --replace "/usr/local" "$out" \
+> -      --replace "-stdlib=libc++" ""
+> +  # needed for linking libkeyfinder.so into keyfinder-tests executable
 
-```
-** (gthumb:8756): CRITICAL **: 19:31:24.445: Failed to parse arguments: Unable to initialize the Clutter backend: no available drivers found.
-```
-
-The current version fails with the same message though, so I suppose that is not caused by this update.
+This can be usually resolved using `cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];`.
