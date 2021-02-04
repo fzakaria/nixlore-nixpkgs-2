@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add musescore
-Date: Thu, 04 Feb 2021 16:30:11 +0000
-Message-ID: <111643.c773437474@nixpkgs.nixlore.dev>
-In-Reply-To: <111643@nixpkgs.nixlore.dev>
-References: <111643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 0.23.5 -> 0.23.10
+Date: Thu, 04 Feb 2021 16:32:00 +0000
+Message-ID: <111842.c773438582@nixpkgs.nixlore.dev>
+In-Reply-To: <111842@nixpkgs.nixlore.dev>
+References: <111842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111643#issuecomment-773437474
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111842#issuecomment-773438582
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 111842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/459
+  1 package built:
+
+- sickgear
