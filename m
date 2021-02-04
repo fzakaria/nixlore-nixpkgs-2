@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: improve checkInputs package selection
-Date: Thu, 04 Feb 2021 15:12:25 +0000
-Message-ID: <111921.rc570301693@nixpkgs.nixlore.dev>
-In-Reply-To: <111921.patch.730eda4a695c@nixpkgs.nixlore.dev>
-References: <111921@nixpkgs.nixlore.dev> <111921.patch.730eda4a695c@nixpkgs.nixlore.dev>
+Subject: Re: OctoPrint build breaks on unstable because of a missing watchdog==0.10.4 dependency
+Date: Thu, 04 Feb 2021 15:19:28 +0000
+Message-ID: <111810.c773387001@nixpkgs.nixlore.dev>
+In-Reply-To: <111810@nixpkgs.nixlore.dev>
+References: <111810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111921#discussion_r570301693
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111810#issuecomment-773387001
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -96,22 +96,43 @@ in with py.pkgs; buildPythonApplication rec {
-> [...]
->  
->    checkInputs = [
-> -    asynctest pytestCheckHook pytest-aiohttp pytest_xdist requests-mock hass-nabucasa netdisco pydispatcher
-> -  ];
-> +    # test infrastructure
-> +    asynctest
-> +    pytest-aiohttp
-> +    pytest-xdist
-
-Migrated from `pytest_xdist` to `pytest-xdist`.
+The root cause of the problem is that `octoprint is pinning the watchdog release. Let's see if they are willing to lift the version constraint: https://github.com/OctoPrint/OctoPrint/issues/4002
