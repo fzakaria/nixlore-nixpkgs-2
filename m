@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.slackclient: 2.5.0 -> 2.9.3, python3Packages.slack-sdk: init at 3.3.0
-Date: Thu, 04 Feb 2021 23:57:36 +0000
-Message-ID: <111964.c773681926@nixpkgs.nixlore.dev>
-In-Reply-To: <111964@nixpkgs.nixlore.dev>
-References: <111964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
+Date: Thu, 04 Feb 2021 23:59:22 +0000
+Message-ID: <111849.rc570627966@nixpkgs.nixlore.dev>
+In-Reply-To: <111849.rc570113205@nixpkgs.nixlore.dev>
+References: <111849@nixpkgs.nixlore.dev> <111849.rc570113205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111964#issuecomment-773681926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849#discussion_r570627966
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/aioinflux/default.nix b/pkgs/development/python-modules/aioinflux/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  version = "0.9.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1jy5mcg9wdz546s9wdwsgkxhm2ac4dmphd9vz243db39j1m0a3bj";
+> +  };
+> +
+> +  propagatedBuildInputs = [ aiohttp ciso8601 pandas ];
 
-Result of `nixpkgs-review pr 111964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- errbot: log was empty
-
-3 packages built:
-
-- python37Packages.slackclient
-- python38Packages.slackclient
-- python39Packages.slackclient
+I kept that based on the discussion here: https://github.com/NixOS/nixpkgs/pull/70840#discussion_r344992370, but I don't really care one way or the other.
