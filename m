@@ -1,33 +1,33 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The globalRedirect and enableACME options under services.nginx.virtualHosts produce a broken nginx config when used together
-Date: Thu, 04 Feb 2021 16:24:39 +0000
-Message-ID: <111939.c773433616@nixpkgs.nixlore.dev>
-In-Reply-To: <111939@nixpkgs.nixlore.dev>
-References: <111939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 1.15.3 -> 1.16.0
+Date: Thu, 04 Feb 2021 16:28:51 +0000
+Message-ID: <111940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111939#issuecomment-773433616
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111940
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed this issue quite easily with the following change:
+###### Motivation for this change
 
-```diff
- {
-   security.acme.acceptTerms = true;
-   security.acme.email = "YOUR_EMAIL_ADDRESS";
-   networking.firewall.allowedTCPPorts = [ 80 443 ];
-   services.nginx.enable = true;
-   services.nginx.virtualHosts.redirector = {
-     addSSL = true;
-     enableACME = true;
-     serverName = "example.com";
--    globalRedirect = "www.example.com";
-+    locations."/".return = "301 https://www.example.com$request_uri";
-   };
- }
-```
+bump esphome to latest version 1.16.0
 
-Whether the above is really a bug, or whether it's expected behaviour (the option name is "*global* redirect", after all), is still up for debate, I guess. :)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111940
+base-commit: cc9d44b2b9ae8093368a0d1ee1967efea01e34d0
