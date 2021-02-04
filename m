@@ -1,60 +1,71 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] rinutils: init at 0.8.0
-Date: Thu, 04 Feb 2021 20:54:06 +0000
-Message-ID: <111957.patch.500eb3096dff@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] black-hole-solver: init at 1.10.1
+Date: Thu, 04 Feb 2021 20:54:07 +0000
+Message-ID: <111957.patch.446405ccd2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <111957@nixpkgs.nixlore.dev>
 References: <111957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/500eb3096dffb156610c2ddf066a0e0ce65de1b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111957/commits/446405ccd2e84c6f1cb2cf68dfdcb3f6f945dc40
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rinutils/default.nix            | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/rinutils/default.nix
+ pkgs/games/black-hole-solver/default.nix | 30 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/games/black-hole-solver/default.nix
 
-diff --git a/pkgs/development/libraries/rinutils/default.nix b/pkgs/development/libraries/rinutils/default.nix
+diff --git a/pkgs/games/black-hole-solver/default.nix b/pkgs/games/black-hole-solver/default.nix
 new file mode 100644
-index 000000000000..35e48140fdd3
+index 000000000000..e859e72d96b1
 --- /dev/null
-+++ b/pkgs/development/libraries/rinutils/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/games/black-hole-solver/default.nix
+@@ -0,0 +1,30 @@
 +{
 +  stdenv, lib, fetchurl,
-+  cmake, perl,
++  cmake, perl, pkg-config, python3,
++  rinutils, PathTiny,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "rinutils";
-+  version = "0.8.0";
++  pname = "black-hole-solver";
++  version = "1.10.1";
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/shlomif/rinutils";
++    homepage = "https://www.shlomifish.org/open-source/projects/black-hole-solitaire-solver/";
++    description = "A solver for Solitaire variants Golf, Black Hole, and All in a Row.";
 +    license = licenses.mit;
 +  };
 +
 +  src = fetchurl {
-+    url = "https://github.com/shlomif/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
-+    sha256 = "1q09aihm5m42xiq2prpa9mf0srwiirzgzblkp5nl74i7zg6pg5hx";
++    url = "https://fc-solve.shlomifish.org/downloads/fc-solve/${pname}-${version}.tar.xz";
++    sha256 = "1qhihmk4fwz6n16c7bnxnh3v7jhbb7xhkc9wk9484bp0k4x9bq9n";
 +  };
 +
-+  nativeBuildInputs = [ cmake perl ];
++  nativeBuildInputs = [ cmake perl pkg-config python3 ];
++
++  buildInputs = [ rinutils PathTiny ];
++
++  prePatch = ''
++    patchShebangs ./scripts
++  '';
++
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52cf111329e8..5a83d7ea9755 100644
+index 5a83d7ea9755..6de110c3310a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16419,6 +16419,8 @@ in
+@@ -26385,6 +26385,10 @@ in
+     lua = lua5;
+   };
  
-   readosm = callPackage ../development/libraries/readosm { };
- 
-+  rinutils = callPackage ../development/libraries/rinutils { };
++  black-hole-solver = callPackage ../games/black-hole-solver {
++    inherit (perlPackages) PathTiny;
++  };
 +
-   kissfft = callPackage ../development/libraries/kissfft { };
+   blackshades = callPackage ../games/blackshades { };
  
-   lambdabot = callPackage ../development/tools/haskell/lambdabot {
+   blobby = callPackage ../games/blobby { };
