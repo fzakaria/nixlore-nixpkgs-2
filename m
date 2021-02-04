@@ -1,27 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] home-assistant: 2021.1.5 -> 2021.2.0
-Date: Thu, 04 Feb 2021 12:35:03 +0000
-Message-ID: <111785.rc570188401@nixpkgs.nixlore.dev>
-In-Reply-To: <111785.rc570033524@nixpkgs.nixlore.dev>
-References: <111785@nixpkgs.nixlore.dev> <111785.rc570033524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fscryptctl-experimental: 2017-10-23 -> 0.1.0
+Date: Thu, 04 Feb 2021 12:38:28 +0000
+Message-ID: <111908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111785#discussion_r570188401
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111908
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -99,10 +100,10 @@ in with py.pkgs; buildPythonApplication rec {
-> [...]
-> -    # From default_config. frontend, http, image, mobile_app and recorder components as well as
-> -    # the auth.mfa_modules.totp module
-> -    aiohttp-cors defusedxml distro emoji hass-frontend pynacl pillow pyotp
-> -    pyqrcode sqlalchemy
-> +    # From default_config. dhcp, frontend, http, image, mobile_app and
-> +    # recorder components as well as the auth.mfa_modules.totp module
-> +    aiohttp-cors aiohue defusedxml distro emoji hass-frontend pynacl pillow pyotp
-> +    pyqrcode scapy sqlalchemy python-openzwave-mqtt
+Version 0.1.0 is based on the last commit that included support for V1
+encryption policies. Version 1.0 is about to be released and will
+include a PR which removes V1 policy support and adds V2 policy support.
 
-`aiohue` was required when I reenabled `test_loader.py` and `python-openzwave-mqtt` was required for testing `config`, see https://github.com/NixOS/nixpkgs/pull/111785#issuecomment-772784234.
+When version 1.0 is released we'll likely package it as fscryptctl and
+mark fscryptctl-experimental as broken (referring to fscryptctl).
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111908
+base-commit: 35fcd0461efe42b770da8376cafb09b7f41c7e96
