@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin: 1.4.21 -> 1.4.30
-Date: Thu, 04 Feb 2021 21:25:47 +0000
-Message-ID: <111960.patch.40f661a4f26e@nixpkgs.nixlore.dev>
-In-Reply-To: <111960@nixpkgs.nixlore.dev>
-References: <111960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimacs: don't assume vimPackage has a version attribute
+Date: Thu, 04 Feb 2021 21:32:41 +0000
+Message-ID: <111961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111960/commits/40f661a4f26e87251696e3887aa7977d0eb61aab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111961
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/kotlin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`vimPackage` may not have a version attribute if it was specified using a full name instead, such as with a `buildEnv` call. This can happen right now on Darwin when `vimPackage` is `macvim.configure {…}`.
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index cd613c1b33be..6689011cf8f2 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, unzip }:
- 
- let
--  version = "1.4.21";
-+  version = "1.4.30";
- in stdenv.mkDerivation {
-   inherit version;
-   pname = "kotlin";
- 
-   src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
--    sha256 = "1ixnwrvgs14f9160d9d69r7w2dfp5cdwiwpk1ky0ps8nly8hjwj6";
-+    sha256 = "sha256-ewquncpeqJnvBd7cCm/dbjWUUeVv8N0zVEQ7MgizGAA=";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I tested by running `nix-env -qaA -f . vimacs` with and without this change, where I have an overlay that sets `macvim` to `super.macvim.configure`. Without this change nix-env throws an error about a missing 'version' attribute. With this change it prints the expected name-version combo.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111961
+base-commit: 89136c1dcecb72660ab6b109ffe0b443974037d8
