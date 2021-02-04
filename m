@@ -1,19 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.17.0 -> 29.0.0, switch to gtk3
-Date: Thu, 04 Feb 2021 14:27:17 +0000
-Message-ID: <111920.c773350657@nixpkgs.nixlore.dev>
-In-Reply-To: <111920@nixpkgs.nixlore.dev>
-References: <111920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-sound-recorder: 3.38.0 -> 3.38.1
+Date: Thu, 04 Feb 2021 14:27:54 +0000
+Message-ID: <111890.r583447823@nixpkgs.nixlore.dev>
+In-Reply-To: <111890@nixpkgs.nixlore.dev>
+References: <111890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111920#issuecomment-773350657
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111890#pullrequestreview-583447823
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, GTK3 is optional and is already present on Stable. We are just defaulting it to true; if anyone wants the old behaviour, it is just a matter of changing an option.
+Approved.
 
-The only reason I can think it would be annoying is if some configuration was drastically changed from GTK2 to GTK3 - such as "file locations, fine-tuning options" etc.
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-sound-recorder/3.38/gnome-sound-recorder-3.38.1.news) look okay:
 
-Just backport everything.
+>  3.38.1
+>  ======
+>  Translation updates
+>  Fix export dialog for recordings disappears shortly after opening
+>  Fix not able to use space bar in recording name input
+>  Fix recording is lost when using space bar in name input
+>  Fix ui becomes unusable and recording is lost after stopping a record
+>  Remove m4a option since using it results in unusable recordings
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
