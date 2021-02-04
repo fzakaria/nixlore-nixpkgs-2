@@ -1,32 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpreplay: mark as insecure
-Date: Thu, 04 Feb 2021 09:04:18 +0000
-Message-ID: <111884.patch.9ce66bca2b95@nixpkgs.nixlore.dev>
-In-Reply-To: <111884@nixpkgs.nixlore.dev>
-References: <111884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.6.2 -> 1.6.3
+Date: Thu, 04 Feb 2021 09:04:57 +0000
+Message-ID: <111866.c773148720@nixpkgs.nixlore.dev>
+In-Reply-To: <111866@nixpkgs.nixlore.dev>
+References: <111866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111884/commits/9ce66bca2b9582987910aa0c0b49a911df703b2e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111866#issuecomment-773148720
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tcpreplay/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
-index 0c322fe9f63f..a33bb4865687 100644
---- a/pkgs/tools/networking/tcpreplay/default.nix
-+++ b/pkgs/tools/networking/tcpreplay/default.nix
-@@ -31,5 +31,9 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ bsd3 gpl3 ];
-     maintainers = with maintainers; [ eleanor ];
-     platforms = platforms.unix;
-+    knownVulnerabilities = [
-+      "CVE-2020-24265" # https://github.com/appneta/tcpreplay/issues/616
-+      "CVE-2020-24266" # https://github.com/appneta/tcpreplay/issues/617
-+    ];
-   };
- }
+Backported to release-20.09 at faedefdac004cee2d6fc767457a6d6685ea01eb6.
