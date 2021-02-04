@@ -1,125 +1,72 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "ztzg" <ztzg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: 1.18 -> 1.19.2
-Date: Thu, 04 Feb 2021 17:37:27 +0000
-Message-ID: <111945.patch.36c59877d340@nixpkgs.nixlore.dev>
-In-Reply-To: <111945@nixpkgs.nixlore.dev>
-References: <111945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkinstall: mark as insecure
+Date: Thu, 04 Feb 2021 17:37:59 +0000
+Message-ID: <111672.c773484089@nixpkgs.nixlore.dev>
+In-Reply-To: <111672@nixpkgs.nixlore.dev>
+References: <111672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111945/commits/36c59877d340ce0f2392678d34cf0c08cdc74905
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111672#issuecomment-773484089
+X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...Fix-Linux-build-error-with-musl-libc.patch | 32 -------------------
- .../krb5-Fix-typo-in-musl-build-fix.patch     | 28 ----------------
- pkgs/development/libraries/kerberos/krb5.nix  | 16 ++--------
- 3 files changed, 3 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/development/libraries/kerberos/krb5-Fix-Linux-build-error-with-musl-libc.patch
- delete mode 100644 pkgs/development/libraries/kerberos/krb5-Fix-typo-in-musl-build-fix.patch
+> > The package seems very dead. Maybe we can remove it entirely?
+> 
+> `releaseTools.debBuild` depends on `checkinstall` and `vmTools` mentions it. I'm not sure what to do about those.
+> cc @abbradar @ztzg @aszlig
 
-diff --git a/pkgs/development/libraries/kerberos/krb5-Fix-Linux-build-error-with-musl-libc.patch b/pkgs/development/libraries/kerberos/krb5-Fix-Linux-build-error-with-musl-libc.patch
-deleted file mode 100644
-index 0f33815b6e91..000000000000
---- a/pkgs/development/libraries/kerberos/krb5-Fix-Linux-build-error-with-musl-libc.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--From cbdbc8d00d31344fafe00e0fdf984e04e631f7c4 Mon Sep 17 00:00:00 2001
--From: TBK <tbk@jjtc.eu>
--Date: Wed, 26 Feb 2020 21:12:45 +0100
--Subject: [PATCH] Fix Linux build error with musl libc
--
--Commit bf5953c549a6d279977df69ffe89b2ba51460eaf caused a build failure
--on non-glibc Linux build environments.  Change the conditionalization
--so that __GLIBC_PREREQ will only be used if it is defined.
--
--[ghudson@mit.edu: simplified conditionals; rewrote commit message]
--
--ticket: 8880 (new)
--tags: pullup
--target_version: 1.18-next
-----
-- src/util/support/plugins.c | 3 +--
-- 1 file changed, 1 insertion(+), 2 deletions(-)
--
--diff --git a/src/util/support/plugins.c b/src/util/support/plugins.c
--index 3329db7dc3..1644d16fd0 100644
----- a/src/util/support/plugins.c
--+++ b/src/util/support/plugins.c
--@@ -62,8 +62,7 @@
--  * dlopen() with RTLD_NODELETE, we weren't going to unload the plugin objects
--  * anyway.
--  */
---#ifdef __linux__
---#include <features.h>
--+#ifdef __GLIBC__PREREQ
-- #if ! __GLIBC_PREREQ(2, 25)
-- #define dlclose(x)
-- #endif
-diff --git a/pkgs/development/libraries/kerberos/krb5-Fix-typo-in-musl-build-fix.patch b/pkgs/development/libraries/kerberos/krb5-Fix-typo-in-musl-build-fix.patch
-deleted file mode 100644
-index f8718606a7f8..000000000000
---- a/pkgs/development/libraries/kerberos/krb5-Fix-typo-in-musl-build-fix.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--From b009cca2026b615ef5386faa4c0230bc27c4161d Mon Sep 17 00:00:00 2001
--From: Greg Hudson <ghudson@mit.edu>
--Date: Thu, 12 Mar 2020 00:44:10 -0400
--Subject: [PATCH] Fix typo in musl build fix
--
--Commit cbdbc8d00d31344fafe00e0fdf984e04e631f7c4 checked for
--__GLIBC__PREREQ instead of __GLIBC_PREREQ, thus accidentally reverting
--the workaround introduced in commit
--bf5953c549a6d279977df69ffe89b2ba51460eaf.  Fix the typo.
--
--ticket: 8880
-----
-- src/util/support/plugins.c | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/util/support/plugins.c b/src/util/support/plugins.c
--index 1644d16fd0..1ff10c354d 100644
----- a/src/util/support/plugins.c
--+++ b/src/util/support/plugins.c
--@@ -62,7 +62,7 @@
--  * dlopen() with RTLD_NODELETE, we weren't going to unload the plugin objects
--  * anyway.
--  */
---#ifdef __GLIBC__PREREQ
--+#ifdef __GLIBC_PREREQ
-- #if ! __GLIBC_PREREQ(2, 25)
-- #define dlclose(x)
-- #endif
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 5ef9e496b94d..01bcc2ae570f 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -19,23 +19,13 @@ in
- with lib;
- stdenv.mkDerivation rec {
-   name = "${type}krb5-${version}";
--  majorVersion = "1.18"; # remove patches below with next upgrade
--  version = majorVersion;
-+  version = "1.19.2";
- 
-   src = fetchurl {
--    url = "https://kerberos.org/dist/krb5/${majorVersion}/krb5-${version}.tar.gz";
--    sha256 = "121c5xsy3x0i4wdkrpw62yhvji6virbh6n30ypazkp0isws3k4bk";
-+    url = "https://kerberos.org/dist/krb5/${versions.majorMinor version}/krb5-${version}.tar.gz";
-+    sha256 = "0snz1jm2w4dkk65zcz953jmmv9mqa30fanch2bk8r3rs9vp3yi8h";
-   };
- 
--  patches = optionals stdenv.hostPlatform.isMusl [
--    # TODO: Remove with next release > 1.18
--    # Patches to fix musl build with 1.18.
--    # Not using `fetchpatch` for these for now to avoid infinite recursion
--    # errors in downstream projects (unclear if it's a nixpkgs issue so far).
--    ./krb5-Fix-Linux-build-error-with-musl-libc.patch
--    ./krb5-Fix-typo-in-musl-build-fix.patch
--  ];
--
-   outputs = [ "out" "dev" ];
- 
-   configureFlags = [ "--with-tcl=no" "--localstatedir=/var/lib"]
+I am actively using `vmTools`, but am not very familiar with `debBuild`.  There is indeed a relevant comment in the former, but `debBuild` is the root of the dependency DAG—and the only one which is broken by `checkinstall`.
+
+For the record: I tried to reproduce the instructions in this comment: https://github.com/NixOS/nixpkgs/issues/58379#issuecomment-476826482 but it appears that `debBuild` was already pretty broken before the `checkinstall` CVE.
+
+After applying these changes:
+
+ 1. Fix for "duplicate formal function argument 'lib'":
+
+    ```diff
+    --- a/pkgs/build-support/release/debian-build.nix
+    +++ b/pkgs/build-support/release/debian-build.nix
+    @@ -4,7 +4,7 @@
+     { name ? "debian-build"
+     , lib
+     , diskImage
+    -, src, lib, stdenv, vmTools, checkinstall
+    +, src, stdenv, vmTools, checkinstall
+     , fsTranslation ? false
+     , # Features provided by this package.
+       debProvides ? []
+    ```
+
+ 2. Fix for "cannot coerce a set to a string":
+
+    ```diff
+    --- a/pkgs/build-support/release/debian-build.nix
+    +++ b/pkgs/build-support/release/debian-build.nix
+    @@ -22,7 +22,7 @@ vmTools.runInLinuxImage (stdenv.mkDerivation (
+         prePhases = "installExtraDebsPhase sysInfoPhase";
+       }
+     
+    -  // removeAttrs args ["vmTools"] //
+    +  // removeAttrs args ["vmTools" "lib"] //
+     
+       {
+         name = name + "-" + diskImage.name + (if src ? version then "-" + src.version else "");
+    ```
+
+and adapting the "recipe" with `extraPackages` and `.src`:
+
+```nix
+let
+  pkgs = import ./. {};
+  vm   = pkgs.vmTools.diskImageFuns.debian8x86_64 { extraPackages = [ "ncurses-dev" ]; };
+  args = {
+    diskImage = vm;
+    src  = pkgs.vim.src;
+  };
+in
+pkgs.releaseTools.debBuild args
+```
+
+I get a `.deb` which installs (but does not run, due to missing shared libraries) on a `.deb`-based distro.  So: the functionality is salvageable, but definitely not fresh.
