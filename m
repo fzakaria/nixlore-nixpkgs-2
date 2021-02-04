@@ -1,31 +1,40 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "Shaw Vrana" <shaw@vranix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] standardnotes: 3.5.11 -> 3.5.18
-Date: Thu, 04 Feb 2021 00:48:34 +0000
-Message-ID: <111850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] standardnotes: 3.5.11 -> 3.5.18
+Date: Thu, 04 Feb 2021 00:48:35 +0000
+Message-ID: <111850.patch.dfb418523221@nixpkgs.nixlore.dev>
+In-Reply-To: <111850@nixpkgs.nixlore.dev>
+References: <111850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111850/commits/dfb418523221861306c729d8c8769242917031e4
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111850
-base-commit: 05fbc82771a0a63473cbd22cdc2367f393ad00f4
+ pkgs/applications/editors/standardnotes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
+index f88d4489504b..e66febbf7fc2 100644
+--- a/pkgs/applications/editors/standardnotes/default.nix
++++ b/pkgs/applications/editors/standardnotes/default.nix
+@@ -2,7 +2,7 @@
+ , fetchurl, runtimeShell, libsecret, gtk3, gsettings-desktop-schemas }:
+ 
+ let
+-  version = "3.5.11";
++  version = "3.5.18";
+   pname = "standardnotes";
+   name = "${pname}-${version}";
+ 
+@@ -13,7 +13,7 @@ let
+ 
+   sha256 = {
+     i386-linux = "009fnnd7ysxkyykkbmhvr0vn13b21j1j5mzwdvqdkhm9v3c9rbgj";
+-    x86_64-linux = "1fij00d03ky57jlnhf9n2iqvfa4dgmkgawrxd773gg03hdsk7xcf";
++    x86_64-linux = "1zrnvvr9x0s2gp948iajsmgn38xm6x0g2dgxrfjis39rpplsrdww";
+   }.${stdenv.hostPlatform.system};
+ 
+   src = fetchurl {
