@@ -1,70 +1,35 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lagrange:_1.1.0_=E2=86=92_1.1.1?=
-Date: Thu, 04 Feb 2021 14:03:06 +0000
-Message-ID: <111923.patch.35a47545d845@nixpkgs.nixlore.dev>
-In-Reply-To: <111923@nixpkgs.nixlore.dev>
-References: <111923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cri-o: add OCI seccomp bpf hook support
+Date: Thu, 04 Feb 2021 14:04:45 +0000
+Message-ID: <111924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111923/commits/35a47545d84529b1b542597f31d6eceb9673bff2
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111924
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/lagrange/default.nix       | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Motivation for this change
+We now set the hooks dir correctly if the OCI hook is enabled. CRI-O
+supports this specific hook from v1.20.0.
 
-diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-index 10831c57f8d8..64f4c27c96c6 100644
---- a/pkgs/applications/networking/browsers/lagrange/default.nix
-+++ b/pkgs/applications/networking/browsers/lagrange/default.nix
-@@ -1,9 +1,11 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, nix-update-script
- , cmake
- , pkg-config
- , libunistring
-+, mpg123
- , openssl
- , pcre
- , SDL2
-@@ -12,19 +14,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lagrange";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
-     rev = "v${version}";
--    sha256 = "04bp5k1byjbzwnmcx4b7sw68pr2jrj4c21z76jq311hyrmanj6fi";
-+    sha256 = "0c7w4a19cwx3bkmbhc9c1wx0zmqd3a1grrj4ffifdic95wdihv7x";
-     fetchSubmodules = true;
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
- 
--  buildInputs = [ libunistring openssl pcre SDL2 ]
-+  buildInputs = [ libunistring mpg123 openssl pcre SDL2 ]
-     ++ lib.optional stdenv.isDarwin AppKit;
- 
-   hardeningDisable = lib.optional (!stdenv.cc.isClang) "format";
-@@ -34,6 +36,12 @@ stdenv.mkDerivation rec {
-     mv Lagrange.app $out/Applications
-   '' else null;
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "A Beautiful Gemini Client";
-     homepage = "https://gmi.skyjake.fi/lagrange/";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/podman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111924
+base-commit: fb9f618c5f72198e15daf9dfee844e8c34ddaadd
