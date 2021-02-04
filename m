@@ -1,15 +1,17 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clojure-lsp: migrate to GraalVM
-Date: Thu, 04 Feb 2021 14:59:14 +0000
-Message-ID: <111864.c773372413@nixpkgs.nixlore.dev>
-In-Reply-To: <111864@nixpkgs.nixlore.dev>
-References: <111864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove Ruby 2.5
+Date: Thu, 04 Feb 2021 14:59:27 +0000
+Message-ID: <111662.r583481954@nixpkgs.nixlore.dev>
+In-Reply-To: <111662@nixpkgs.nixlore.dev>
+References: <111662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111864#issuecomment-773372413
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111662#pullrequestreview-583481954
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, the issue with the tests is that we are not using the same jar clojure-lsp use to build the native-image, I'll change the clojure-lsp release to provide that jar too
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
