@@ -1,27 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "f4814" <f4814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyshark: init at 0.4.2.11
-Date: Thu, 04 Feb 2021 19:41:25 +0000
-Message-ID: <111729.rc570495640@nixpkgs.nixlore.dev>
-In-Reply-To: <111729.rc569319070@nixpkgs.nixlore.dev>
-References: <111729@nixpkgs.nixlore.dev> <111729.rc569319070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/quake3-server: Init
+Date: Thu, 04 Feb 2021 19:46:00 +0000
+Message-ID: <111951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111729#discussion_r570495640
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951
+X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyshark/default.nix b/pkgs/development/python-modules/pyshark/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    py
-> +    lxml
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
+###### Motivation for this change
 
-Sure, done
+This allows to host a Quake 3 server.
+
+###### Things done
+
+This adds a module to configure a Quake 3 server. Currently the home directory of the user starting the server is on the nix store (technically we only set $HOME and use DynamicUser), this is because the server only loads the baseq3 and config files from the home directory and creating it in a writable location would require to copy ~500Mb of data from the nix store there. The disadvantage is that this breaks things like persistent bans. To me this is acceptable, but maybe somebody can find a way to have persistent bans without duplicating the baseq3 data.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/111951
+base-commit: 17efdfbbcafad4d63fb692ac7629064669054df6
