@@ -1,10 +1,12 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [A rather critical bugfix] fetchzip: fix `extraPostFetch` concatenation
-Date: Thu, 04 Feb 2021 15:11:43 +0000
-Message-ID: <111932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchzip: fix `extraPostFetch` concatenation
+Date: Thu, 04 Feb 2021 15:11:44 +0000
+Message-ID: <111932.patch.dcb6103bf2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <111932@nixpkgs.nixlore.dev>
+References: <111932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932/commits/dcb6103bf2d6bcb9bac2b86aef3a9a4a39e37f6d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,13 +28,38 @@ thus deleting "$out". Which is very unfortunate.
 Especially since this actually happens on master for all `fetchFromBitbucket`
 derivations. But since the results are fixed-output users bulding with hydra
 cache enabled are not hitting this for not recently updated derivations yet.
-
-Closes #108887, which does the same thing -- I found it after I made this one -- and, IMHO, is a bit uglier, so I'm PRing this one.
-
-Merge either one ASAP.
-
-/cc @vcunat @grahamc @dbueno @SuperSandro2000 @metadark @bhipple
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/111932
-base-commit: 25d09bddd609811ef0072129455469cd1cc8f256
+ pkgs/build-support/fetchzip/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+index a1744b48deb9..d2f3bb48bbc2 100644
+--- a/pkgs/build-support/fetchzip/default.nix
++++ b/pkgs/build-support/fetchzip/default.nix
+@@ -45,16 +45,17 @@
+     '' else ''
+       mv "$unpackDir" "$out"
+     '')
+-    + extraPostFetch
+-    # Remove write permissions for files unpacked with write bits set
+-    # Fixes https://github.com/NixOS/nixpkgs/issues/38649
+-    #
+-    # However, we should (for the moment) retain write permission on the directory
+-    # itself, to avoid tickling https://github.com/NixOS/nix/issues/4295 in
+-    # single-user Nix installations. This is because in sandbox mode we'll try to
+-    # move the path, and if we don't have write permissions on the directory,
+-    # then we can't update the ".." entry.
+     + ''
++      ${extraPostFetch}
++
++      # Remove write permissions for files unpacked with write bits set
++      # Fixes https://github.com/NixOS/nixpkgs/issues/38649
++      #
++      # However, we should (for the moment) retain write permission on the directory
++      # itself, to avoid tickling https://github.com/NixOS/nix/issues/4295 in
++      # single-user Nix installations. This is because in sandbox mode we'll try to
++      # move the path, and if we don't have write permissions on the directory,
++      # then we can't update the ".." entry.
+       chmod -R a-w "$out"
+       chmod u+w "$out"
+     '';
