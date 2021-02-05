@@ -1,31 +1,15 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.linuxfd: cleanup
-Date: Fri, 05 Feb 2021 16:36:41 +0000
-Message-ID: <112048.patch.0abc513510ff@nixpkgs.nixlore.dev>
-In-Reply-To: <112048@nixpkgs.nixlore.dev>
-References: <112048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 4.5.0 -> 4.6.0
+Date: Fri, 05 Feb 2021 16:43:04 +0000
+Message-ID: <111687.c774147288@nixpkgs.nixlore.dev>
+In-Reply-To: <111687@nixpkgs.nixlore.dev>
+References: <111687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112048/commits/0abc513510ff0792398bd0ee3195fee71952aeb5
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111687#issuecomment-774147288
+X-GitHub-Login: mcmtroffaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/linuxfd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/linuxfd/default.nix b/pkgs/development/python-modules/linuxfd/default.nix
-index e6202441da64..7d968c191441 100644
---- a/pkgs/development/python-modules/linuxfd/default.nix
-+++ b/pkgs/development/python-modules/linuxfd/default.nix
-@@ -19,6 +19,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python bindings for the Linux eventfd/signalfd/timerfd/inotify syscalls";
-     homepage = "https://github.com/FrankAbelbeck/linuxfd";
--    license = with lib.licenses; [ lgpl3 ];
-+    platforms = lib.platforms.linux;
-+    license = with lib.licenses; [ lgpl3Plus ];
-   };
- }
+You're welcome. I think this should fix your patch following all outcomes of this discussion: https://github.com/mcmtroffaes/nixpkgs/commit/0f1e15d0ce386a174cd7a8d00ed136f887c6b24e Feel free to cherry-pick and update your branch.
