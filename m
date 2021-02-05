@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard-tools: 2.24.1 -> 2.24.2
-Date: Fri, 05 Feb 2021 12:36:21 +0000
-Message-ID: <112021.patch.0adfe0f1084c@nixpkgs.nixlore.dev>
-In-Reply-To: <112021@nixpkgs.nixlore.dev>
-References: <112021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: add --no-local-copy option
+Date: Fri, 05 Feb 2021 12:37:41 +0000
+Message-ID: <111950.c774008072@nixpkgs.nixlore.dev>
+In-Reply-To: <111950@nixpkgs.nixlore.dev>
+References: <111950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112021/commits/0adfe0f1084cc4900831277c527ee8260baa21e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111950#issuecomment-774008072
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/picard-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/biology/picard-tools/default.nix b/pkgs/applications/science/biology/picard-tools/default.nix
-index 4a3816c4d4af..8914e1f8c1b3 100644
---- a/pkgs/applications/science/biology/picard-tools/default.nix
-+++ b/pkgs/applications/science/biology/picard-tools/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "picard-tools";
--  version = "2.24.1";
-+  version = "2.24.2";
- 
-   src = fetchurl {
-     url = "https://github.com/broadinstitute/picard/releases/download/${version}/picard.jar";
--    sha256 = "sha256-acCsYHyZ358hYqa2haOxR+g6FQGtK+hstYfLBvHLwR8=";
-+    sha256 = "sha256-O+bA7vP7Y9AbFA+nEjE6O1i0DcAWVLO2Guw0ntq55s4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+1. Installation source is super slow
+   The installation source is typically a USB drive, and USB drives are typically quite slow
+2. Internet is much faster than (1)
+   500+ Mbps broadband is not that uncommon in some places, and often faster than the USB drive
+3. Installation target is much faster than (1)
+   The installation target is usually an SSD, which is almost guaranteed to be faster than the USB drive.
