@@ -1,25 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: 2021.2.0 -> 2021.2.1
-Date: Fri, 05 Feb 2021 22:19:47 +0000
-Message-ID: <112038.c774319135@nixpkgs.nixlore.dev>
-In-Reply-To: <112038@nixpkgs.nixlore.dev>
-References: <112038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sacc: 1.02 -> 1.03
+Date: Fri, 05 Feb 2021 22:23:36 +0000
+Message-ID: <111888.rc571283098@nixpkgs.nixlore.dev>
+In-Reply-To: <111888.rc570105468@nixpkgs.nixlore.dev>
+References: <111888@nixpkgs.nixlore.dev> <111888.rc570105468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112038#issuecomment-774319135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888#discussion_r571283098
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How many test jobs does it start for you?
+> diff --git a/pkgs/applications/networking/gopher/sacc/default.nix b/pkgs/applications/networking/gopher/sacc/default.nix
+> @@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "A terminal gopher client";
+> -    homepage = "gopher://bitreich.org/1/scm/sacc";
+> +    homepage = "https://proxy.vulpes.one/gopher/bitreich.org/1/scm/sacc";
 
-If I read it correctly it starts 4 and I have cores set to 4 in nix.conf.
-
-```
-============================= test session starts ==============================                                                                                                            platform linux -- Python 3.8.7, pytest-6.1.2, py-1.9.0, pluggy-0.13.1
-rootdir: /build/source, configfile: pyproject.toml
-plugins: aiohttp-0.3.0, xdist-2.1.0, forked-1.3.0, requests-mock-1.8.0
-gw0 [3033] / gw1 [3033] / gw2 [3033] / gw3 [3033]
-........................................................................ [  2%]
-```
+fine for me. Maybe just revert it to the gopher link.
