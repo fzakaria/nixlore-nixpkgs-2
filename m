@@ -1,96 +1,34 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc: init at 2021-01-12
-Date: Fri, 05 Feb 2021 20:50:12 +0000
-Message-ID: <112075.patch.d3060cb33f16@nixpkgs.nixlore.dev>
-In-Reply-To: <112075@nixpkgs.nixlore.dev>
-References: <112075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.praw: 7.1.2 -> 7.1.3
+Date: Fri, 05 Feb 2021 20:59:39 +0000
+Message-ID: <112076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112075/commits/d3060cb33f1621181af4b6df6ddba5e8c38efeea
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112076
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/labwc/default.nix         | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/window-managers/labwc/default.nix
+###### Motivation for this change
+Update to latest upstream release 7.1.3
 
-diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
-new file mode 100644
-index 000000000000..3ebab2f62bf4
---- /dev/null
-+++ b/pkgs/applications/window-managers/labwc/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, meson
-+, ninja
-+, cairo
-+, glib
-+, libinput
-+, libxml2
-+, pandoc
-+, pango
-+, wayland
-+, wayland-protocols
-+, wlroots
-+, libxcb
-+, libxkbcommon
-+, xwayland
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "labwc";
-+  version = "unstable-2021-01-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "johanmalm";
-+    repo = pname;
-+    rev = "2a7086d9f7367d4a81bce58a6f7fc6614bbfbdb3";
-+    sha256 = "ECwEbWkCjktNNtbLSCflOVlEyxkg4XTfRevq7+qQ2IA=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config meson ninja pandoc ];
-+  buildInputs = [
-+    cairo
-+    glib
-+    libinput
-+    libxml2
-+    pango
-+    wayland
-+    wayland-protocols
-+    wlroots
-+    libxcb
-+    libxkbcommon
-+    xwayland
-+  ];
-+
-+  mesonFlags = [ "-Dxwayland=enabled" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/johanmalm/labwc";
-+    description = "Openbox alternative for Wayland";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
-+  };
-+}
-+# TODO: report a SIGSEGV when labwc starts inside a started Wayland window
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9bb455341e59..b92fa46b667f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23176,6 +23176,8 @@ in
- 
-   lame = callPackage ../development/libraries/lame { };
- 
-+  labwc = callPackage ../applications/window-managers/labwc { };
-+
-   larswm = callPackage ../applications/window-managers/larswm { };
- 
-   lash = callPackage ../applications/audio/lash { };
+Change log: https://praw.readthedocs.io/en/v7.1.3/package_info/change_log.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112076
+base-commit: 1af5968e2841cda496b3b4835d6bb0521cb58c5a
