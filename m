@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tremor-rs: init at 0.10.1
-Date: Fri, 05 Feb 2021 10:24:17 +0000
-Message-ID: <112004.rc570867444@nixpkgs.nixlore.dev>
-In-Reply-To: <112004.patch.6aaa89b38da1@nixpkgs.nixlore.dev>
-References: <112004@nixpkgs.nixlore.dev> <112004.patch.6aaa89b38da1@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 10:24:20 +0000
+Message-ID: <112004.r584205401@nixpkgs.nixlore.dev>
+In-Reply-To: <112004@nixpkgs.nixlore.dev>
+References: <112004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112004#discussion_r570867444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112004#pullrequestreview-584205401
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8851,6 +8851,8 @@ in
->  
->    tre = callPackage ../development/libraries/tre { };
->  
-> +  tremor-rs = callPackage ../tools/misc/tremor-rs { };
-
-```suggestion
-  tremor-rs = callPackage ../tools/misc/tremor-rs {
-    inherit (darwin.apple_sdk.frameworks) Security;
-  };
-```
+Changes requested.
