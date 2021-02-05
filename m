@@ -1,41 +1,32 @@
-From: "paumr" <paum@bdisk.eu>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: fixed darkmode for new qt versions
-Date: Fri, 05 Feb 2021 16:35:58 +0000
-Message-ID: <112047.patch.1e62f4a621c8@nixpkgs.nixlore.dev>
-In-Reply-To: <112047@nixpkgs.nixlore.dev>
-References: <112047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.linuxfd: mark linux only, clarify license
+Date: Fri, 05 Feb 2021 16:36:40 +0000
+Message-ID: <112048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112047/commits/1e62f4a621c86a4aefd6d4dcb41841a8932f7e2f
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112048
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This environment variable is ment as a workaround if QtWebEngine has
-been updated but PyQtWebEngine hasn't.
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Mark this package as linux-only, so that it doesn't fail to build on hydra, and correct the license (source: https://github.com/FrankAbelbeck/linuxfd/blob/master/setup.py#L8)
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index b1235fe2d8f2..5acc64bcf04d 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -29,6 +29,8 @@ let
-      Valid choices are qtwebengine (recommended) or qtwebkit.
-    '';
- 
-+  qtVersion = with lib.versions; "qt_${major qtbase.version}${minor qtbase.version}_${patch qtbase.version}";
-+
- in mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
-   version = "2.0.2";
-@@ -113,6 +115,7 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
-     wrapProgram $out/bin/qutebrowser \
-       "''${gappsWrapperArgs[@]}" \
-       "''${qtWrapperArgs[@]}" \
-+      --prefix QUTE_DARKMODE_VARIANT : ${qtVersion} \
-       --add-flags '--backend ${backend}'
-   '';
- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112048
+base-commit: 5ca36419d136c3658bf345ed668622bd53a68835
