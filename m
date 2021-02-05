@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microplane: 0.0.25 -> 0.0.26
-Date: Fri, 05 Feb 2021 09:24:03 +0000
-Message-ID: <111979.c773907994@nixpkgs.nixlore.dev>
-In-Reply-To: <111979@nixpkgs.nixlore.dev>
-References: <111979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.multiline: init at 0.6.3
+Date: Fri, 05 Feb 2021 09:32:50 +0000
+Message-ID: <111914.rc570835576@nixpkgs.nixlore.dev>
+In-Reply-To: <111914.rc570272671@nixpkgs.nixlore.dev>
+References: <111914@nixpkgs.nixlore.dev> <111914.rc570272671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111979#issuecomment-773907994
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111914#discussion_r570835576
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/irc/weechat/scripts/multiline/default.nix b/pkgs/applications/networking/irc/weechat/scripts/multiline/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://raw.githubusercontent.com/weechat/scripts/945315bed4bc2beaf1e47f9b946ffe8f638f77fe/perl/multiline.pl";
+> +    sha256 = "1smialb21ny7brhij4sbw46xvsmrdv6ig2da0ip63ga2afngwsy4";
+> +  };
+> +
+> +  dontUnpack = true;
+> +  prePatch = "cp $src multiline.pl";
 
-Result of `nixpkgs-review pr 111979` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- microplane
+That makes sense, thanks.
