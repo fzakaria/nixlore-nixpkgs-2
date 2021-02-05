@@ -1,15 +1,31 @@
-From: "Rovanion" <Rovanion@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
-Date: Fri, 05 Feb 2021 12:38:17 +0000
-Message-ID: <112010.c774008315@nixpkgs.nixlore.dev>
-In-Reply-To: <112010@nixpkgs.nixlore.dev>
-References: <112010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: format overrides.nix with nixpkgs-fmt 1.0
+Date: Fri, 05 Feb 2021 12:40:03 +0000
+Message-ID: <112022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#issuecomment-774008315
-X-GitHub-Login: Rovanion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112022
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that I have fixed all your comments @SuperSandro2000, but now the package fails in the test phase due to a binary `squeue` not being present when the tests are run. This binary is part of Slurm, is there a way I can make it available during the tests or should they be disabled?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112022
+base-commit: 4cd977e60d611130312b888077f99bc9d2b9f851
