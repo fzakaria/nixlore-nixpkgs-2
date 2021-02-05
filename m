@@ -1,45 +1,108 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
-Date: Fri, 05 Feb 2021 23:28:48 +0000
-Message-ID: <112083@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] lib/tests/property-test.nix: init
+Date: Fri, 05 Feb 2021 23:28:49 +0000
+Message-ID: <112083.patch.2981160cbca5@nixpkgs.nixlore.dev>
+In-Reply-To: <112083@nixpkgs.nixlore.dev>
+References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/2981160cbca5357da1e801ba22aaef8bd5fc8518
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-_Improve usability of `lib.sources`, specifically_
-
- - Extend the capabilities of `lib.sources`, primarily:
-   - `extend` to construct sources from pre-existing sources in related directories
-   - allow a source to point to a subpath inside the generated store path
- - Add documentation.
- - Add tests.
-
-Refactor `cleanSourceWith` to operate on a simple internal representation, in preparation for new combinators to be added later.
-
-I've discussed a union-like combinator [here before.](https://github.com/NixOS/nixpkgs/pull/56985#pullrequestreview-551210415)
-
-`extend` combines naturally with the [`subDir`](https://github.com/input-output-hk/haskell.nix/blob/master/lib/clean-source-with.nix#L34-L36) feature in the `haskell.nix` library. This became `subpath`. `includeSiblings` was replaced by `cutAt` and/or `extend`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] nix-build lib/tests/release.nix, also run by ofborg ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112083
-base-commit: 4826d60ba2724b0e9f56438ae0394424e32efc6a
+ lib/tests/property-test.nix | 83 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 lib/tests/property-test.nix
+
+diff --git a/lib/tests/property-test.nix b/lib/tests/property-test.nix
+new file mode 100644
+index 000000000000..efb26425df78
+--- /dev/null
++++ b/lib/tests/property-test.nix
+@@ -0,0 +1,83 @@
++
++/*
++This "property testing framework" leverages built-in asserts and traces in
++an attempt to provide the best feedback it can give with the limitations
++that:
++
++- the test writing experience is weird
++- only the first error is reported
++- no shrinking
++- no fuzzing
++
++To use it, stick to this pattern:
++
++    assert forceChecks (
++      withItems "prefix" somePaths (prefix:
++        withItems "other" somePaths (other:
++          assert pathHasPrefix prefix other == alternatePathHasPrefix prefix other; {}
++        )
++      )
++    );
++
++Let's have a look why everything is there.
++
++          assert pathHasPrefix prefix other == alternatePathHasPrefix prefix other; {}
++          ^^^^^^
++          reports the line number of the test failure, with an augmented stack
++          trace that contains the values that triggered the failure
++
++
++          assert pathHasPrefix prefix other == alternatePathHasPrefix prefix other; {}
++                                                                                    ^^
++          return non-bool, so we can detect when someone forgets
++          the essential assert keyword
++
++
++        withItems "other" somePaths (other:
++        ^^^^^^^^^
++        lets us do limited property testing, using examples instead of random generations
++
++
++        withItems "other" somePaths (other:
++                  ^^^^^^^
++        names the example when it is printed in the stack trace, so you know for
++        which values it failed
++
++
++        withItems "other" somePaths (other:
++                          ^^^^^^^^^  ^^^^^
++        a list of examples to test with. `other` will have each of these values
++
++      nesting of withItems:
++      tests all possible combinations
++
++    assert
++    ^^^^^^
++    while not essential, it's nice to reuse a syntax that doesn't produce
++    O(n) indentation pyramids. Lists would qualify for this purpose but turned
++    out to be messier.
++
++    assert forceChecks (
++           ^^^^^^^^^^^
++    because we want to detect accidental omissions of `assert`, we can't
++    normally return true, `forceChecks` forces its argument and then returns true.
++
++
++*/
++
++let
++  lib = import ../.;
++  inherit (builtins) concatMap seq addErrorContext;
++  inherit (lib.generators) toPretty;
++
++  forceChecks = x: builtins.seq x true;
++  checkAssert = r: if r == true || r == false then throw "Please use assert expressions in forceChecks and withItems." else r;
++  withItems = name: items: f:
++    lib.foldl'
++      (_prev: item: addErrorContext "while testing with ${name} = ${toPretty {} item}" (checkAssert (f item)))
++      true
++      items;
++
++in {
++  inherit forceChecks withItems;
++}
