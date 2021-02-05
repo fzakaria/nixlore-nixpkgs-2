@@ -1,36 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.dash-table: 4.11.0 -> 4.11.2
-Date: Fri, 05 Feb 2021 23:06:59 +0000
-Message-ID: <112080.patch.981058c66fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.dash: 1.17.0 -> 1.19.0
+Date: Fri, 05 Feb 2021 23:07:00 +0000
+Message-ID: <112080.patch.256efaa7b113@nixpkgs.nixlore.dev>
 In-Reply-To: <112080@nixpkgs.nixlore.dev>
 References: <112080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112080/commits/981058c66fa29ba5a4bd68d6b16c1b71f9602882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112080/commits/256efaa7b11334a983d107f29cef38ca88f40589
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dash-table/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dash/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dash-table/default.nix b/pkgs/development/python-modules/dash-table/default.nix
-index c313aea6c062..8374d8694ac9 100644
---- a/pkgs/development/python-modules/dash-table/default.nix
-+++ b/pkgs/development/python-modules/dash-table/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+index f6f00553d930..89ff61f6c5e9 100644
+--- a/pkgs/development/python-modules/dash/default.nix
++++ b/pkgs/development/python-modules/dash/default.nix
+@@ -16,13 +16,13 @@
  
  buildPythonPackage rec {
-   pname = "dash_table";
--  version = "4.11.0";
-+  version = "4.11.2";
+   pname = "dash";
+-  version = "1.17.0";
++  version = "1.19.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3170504a8626a9676b016c5ab456ab8c1fb1ea0206dcc2eddb8c4c6589216304";
-+    sha256 = "90fbdd12eaaf657aa80d429263de4bbeef982649eb5981ebeb2410d67c1d20eb";
+   src = fetchFromGitHub {
+     owner = "plotly";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fbnhpmkxavv6yirmhx7659q1y9bqynwjd1g6cscv1mfv9m59l60";
++    sha256 = "067ipkp186h26j7whfid8hjf6cwjmw2b5jp6fvvg280j7q9bjsa9";
    };
  
-   # No tests in archive
+   propagatedBuildInputs = [
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
+-    pytest tests/unit/test_{configs,fingerprint,import,resources}.py \
++    pytest tests/unit/test_{configs,fingerprint,resources}.py \
+       tests/unit/dash/
+   '';
+ 
