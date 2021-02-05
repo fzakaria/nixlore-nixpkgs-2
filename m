@@ -1,57 +1,77 @@
 From: "Rovanion Luckey" <rovanion.luckey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/prometheus: Added prometheus slurm exporter service
-Date: Fri, 05 Feb 2021 11:02:44 +0000
-Message-ID: <112010.patch.e7fe9731f9a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/prometheus: Added system tests for prometheus-slurm-exporter
+Date: Fri, 05 Feb 2021 11:02:45 +0000
+Message-ID: <112010.patch.3d5812516e5e@nixpkgs.nixlore.dev>
 In-Reply-To: <112010@nixpkgs.nixlore.dev>
 References: <112010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010/commits/e7fe9731f9a663b92da1599e5a094e7d3ac53e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010/commits/3d5812516e5ea4cdc2cc8aa4018f50f992fd2254
 X-GitHub-Login: Rovanion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../monitoring/prometheus/exporters/slurm.nix | 19 +++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/slurm.nix
+ .../monitoring/prometheus/exporters/slurm.nix |  5 ++--
+ nixos/tests/prometheus-exporters.nix          | 29 +++++++++++++++++++
+ 2 files changed, 32 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 1fd85c66f843..aa6c36aecf5b 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -47,6 +47,7 @@ let
-     "redis"
-     "rspamd"
-     "rtl_433"
-+    "slurm"
-     "snmp"
-     "smokeping"
-     "sql"
 diff --git a/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix b/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix
-new file mode 100644
-index 000000000000..00bd49361433
---- /dev/null
+index 00bd49361433..b68f36dd4593 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix
 +++ b/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix
-@@ -0,0 +1,19 @@
-+{ config, lib, pkgs, options }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.prometheus.exporters.slurm;
-+in
-+{
-+  port = 9341;
-+  serviceOpts = {
-+    serviceConfig = {
-+      ExecStart = ''
-+        ${pkgs.prometheus-slurm-exporter}/bin/slurm_exporter \
-+          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+          ${concatStringsSep " \\\n  " cfg.extraFlags}
+@@ -10,10 +10,11 @@ in
+   serviceOpts = {
+     serviceConfig = {
+       ExecStart = ''
+-        ${pkgs.prometheus-slurm-exporter}/bin/slurm_exporter \
+-          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
++        ${pkgs.prometheus-slurm-exporter}/bin/prometheus-slurm-exporter \
++          --listen-address "${cfg.listenAddress}:${toString cfg.port}" \
+           ${concatStringsSep " \\\n  " cfg.extraFlags}
+       '';
++      Environment = [ "PATH=${pkgs.slurm}/bin/" ];
+     };
+   };
+ }
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 89d17c9de8c0..5014cdde6292 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -699,6 +699,35 @@ let
+       '';
+     };
+ 
++    slurm = {
++      exporterConfig = {
++        enable = true;
++      };
++      exporterTest = ''
++        wait_for_unit("slurmctld.service")
++        succeed("sinfo")
++        wait_for_unit("prometheus-slurm-exporter.service")
++        wait_for_open_port(9341)
++        wait_until_succeeds(
++            "curl -sSf localhost:9341/metrics | grep '{}' | grep -qv ' 0$'".format(
++                "slurm_cpus_idle"
++            )
++        )
 +      '';
++      metricProvider = {
++        services.slurm = {
++          server.enable = true;
++          client.enable = true;
++          controlMachine = "slurm";
++          nodeName = [ "slurm CPUs=1 State=UNKNOWN" ];
++          partitionName = [ "debug Nodes=slurm Default=YES MaxTime=INFINITE State=UP" ];
++        };
++        systemd.tmpfiles.rules = [
++          "f /etc/munge/munge.key 0400 munge munge - mungeverryweakkeybuteasytointegratoinatest"
++        ];
++      };
 +    };
-+  };
-+}
++
+     smokeping = {
+       exporterConfig = {
+         enable = true;
