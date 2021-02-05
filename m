@@ -1,15 +1,29 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.32-35 -> 2.32-37 (CVE-2021-3326)
-Date: Fri, 05 Feb 2021 10:39:41 +0000
-Message-ID: <110570.c773950999@nixpkgs.nixlore.dev>
-In-Reply-To: <110570@nixpkgs.nixlore.dev>
-References: <110570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nb: init at 5.7.8
+Date: Fri, 05 Feb 2021 14:02:52 +0000
+Message-ID: <110962.rc570987902@nixpkgs.nixlore.dev>
+In-Reply-To: <110962.patch.6a444722f916@nixpkgs.nixlore.dev>
+References: <110962@nixpkgs.nixlore.dev> <110962.patch.6a444722f916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110570#issuecomment-773950999
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110962#discussion_r570987902
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates? It's hard to see what's going on as an outsider.
+> diff --git a/pkgs/applications/misc/nb/default.nix b/pkgs/applications/misc/nb/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin/
+> +    mv nb $out/bin/
+> +    mv bin/bookmark $out/bin/
+
+```suggestion
+    install -Dm755 nb bin/bookmark -t $out/bin
+```
