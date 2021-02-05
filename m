@@ -1,53 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: fail early if {admin,db}passFile is not readable
-Date: Fri, 05 Feb 2021 11:27:12 +0000
-Message-ID: <112013.patch.f4817027c175@nixpkgs.nixlore.dev>
-In-Reply-To: <112013@nixpkgs.nixlore.dev>
-References: <112013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rcs: 5.9.4 -> 5.10.0
+Date: Fri, 05 Feb 2021 11:28:03 +0000
+Message-ID: <112014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112013/commits/f4817027c175dabe3f605231d4d9f1613c252377
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112014
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise `nextcloud-setup.service` fails during the installation and
-thus leaves a corrupted state.
----
- nixos/modules/services/web-apps/nextcloud.nix | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 1b643bd3260a..8b21b009abc0 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -482,6 +482,28 @@ in {
-           path = [ occ ];
-           script = ''
-             chmod og+x ${cfg.home}
-+
-+            ${optionalString (c.dbpassFile != null) ''
-+              if [ ! -r "${c.dbpassFile}" ]; then
-+                echo "dbpassFile ${c.dbpassFile} is not readable by nextcloud:nextcloud! Aborting..."
-+                exit 1
-+              fi
-+              if [ -z "$(<${c.dbpassFile})" ]; then
-+                echo "dbpassFile ${c.dbpassFile} is empty!"
-+                exit 1
-+              fi
-+            ''}
-+            ${optionalString (c.adminpassFile != null) ''
-+              if [ ! -r "${c.adminpassFile}" ]; then
-+                echo "adminpassFile ${c.adminpassFile} is not readable by nextcloud:nextcloud! Aborting..."
-+                exit 1
-+              fi
-+              if [ -z "$(<${c.adminpassFile})" ]; then
-+                echo "adminpassFile ${c.adminpassFile} is empty!"
-+                exit 1
-+              fi
-+            ''}
-+
-             ln -sf ${cfg.package}/apps ${cfg.home}/
- 
-             # create nextcloud directories.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112014
+base-commit: 0b37436b8d608ef3cac5e989290a771063b2d403
