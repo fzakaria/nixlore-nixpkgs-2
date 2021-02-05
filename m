@@ -1,93 +1,75 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] lib.sources: Always validate paths
-Date: Fri, 05 Feb 2021 23:29:02 +0000
-Message-ID: <112083.patch.231ae3b4e5fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] lib.sources: Use naming convention to avoid bug
+Date: Fri, 05 Feb 2021 23:29:03 +0000
+Message-ID: <112083.patch.7589cf569ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <112083@nixpkgs.nixlore.dev>
 References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/231ae3b4e5fcb1e1830a8407540b030349d103ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/7589cf569ac9215707aacf5f5a84beedbe1d7f89
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The raw sourcelike must not be used.
 ---
- lib/sources.nix      | 38 ++++++++++++++++++++++++++++----------
- lib/tests/sources.sh |  9 +++++++++
- 2 files changed, 37 insertions(+), 10 deletions(-)
+ lib/sources.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/lib/sources.nix b/lib/sources.nix
-index 80e4512badd2..f39e66ae48b9 100644
+index f39e66ae48b9..f34120251d0b 100644
 --- a/lib/sources.nix
 +++ b/lib/sources.nix
-@@ -10,6 +10,7 @@ let
-     split
-     storeDir
-     tryEval
-+    typeOf
-     ;
-   inherit (lib)
-     attrByPath
-@@ -418,16 +419,33 @@ let
-   # (Existing ones being: paths, strings, sources and x//{outPath})
-   # So instead of exposing internals, we build a library of combinator functions.
-   toSourceAttributes = src:
--    let
--      isFiltered = src ? _isLibCleanSourceWith;
--    in
--    {
--      # The original path
--      origSrc = if isFiltered then src.origSrc else src;
--      filter = if isFiltered then src.filter else _: _: true;
--      name = if isFiltered then src.name else "source";
--      subpath = if isFiltered then src.subpath else [];
--    };
-+    if src ? _isLibCleanSourceWith
-+    then {
-+      inherit (src) origSrc filter name subpath;
-+    }
-+    else if typeOf src == "path" then
-+      if builtins.pathExists src
-+      then {
-+        origSrc = src;
-+        filter = _: _: true;
-+        name = "source";
-+        subpath = [];
-+      }
-+      else throw ''
-+        Path does not exist while attempting to construct a source.
-+        path: ${toString src}''
-+    else if typeOf src == "string" then
-+      if pathHasContext src then
-+        throw ''
-+          Path may require a build while attempting to construct a source.
-+          Using a build output like this is usually a bad idea because it blocks
-+          the evaluation process for the duration of the build. It's often better
-+          to filter built "sources" in a derivation than in an expression.
-+          path string: ${src}''
-+      else
-+        toSourceAttributes (/. + src)
-+    else
-+      throw "A value of type ${typeOf src} can not be automatically converted to a source.";
+@@ -126,12 +126,12 @@ let
+   */
+   extend =
+     # Source-like object that serves as the starting point. The path `"${extend base extras}"` points to the same file as `"${base}"`
+-    base:
++    baseRaw:
+     # List of sources that will also be included in the store path.
+-    extras:
++    extrasRaw:
+     let
+-      baseAttrs = toSourceAttributes base;
+-      extrasAttrs = map toSourceAttributes extras;
++      baseAttrs = toSourceAttributes baseRaw;
++      extrasAttrs = map toSourceAttributes extrasRaw;
+       root = lib.foldl' (a: b: commonPath a b.origSrc) baseAttrs.origSrc extrasAttrs;
+       sourcesIncludingPath =
+         memoizePathFunction
+@@ -150,7 +150,7 @@ let
+         origSrc = root;
+         filter = path: type: sourcesIncludingPath path != [];
+         name = "source";
+-        subpath = absolutePathComponentsBetween root base.origSrc ++ base.subpath;
++        subpath = absolutePathComponentsBetween root baseAttrs.origSrc ++ baseAttrs.subpath;
+       };
  
-   # (private) fromSourceAttributes : SourceAttrs -> Source
-   #
-diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
-index 5d00f3532d46..478f719bf02a 100755
---- a/lib/tests/sources.sh
-+++ b/lib/tests/sources.sh
-@@ -251,4 +251,13 @@ dir="$(nix eval --raw '(with import <nixpkgs/lib>; with sources; "${
- }")')"
- echo $dir | grep -- -anna >/dev/null || die "setName"
- 
-+{
-+  (
-+    nix eval --raw '(with import <nixpkgs/lib>; with sources; "${
-+      extend ./. [ ./does-not-exist ]
-+    }")' || true
-+  ) 2>&1 | grep 'error: Path does not exist while attempting to construct a source.' >/dev/null
-+} || die "non-existing paths are an error, even when used lazily in, say, extend's list argument."
-+echo $dir | grep -- -anna >/dev/null || die "setName"
-+
- echo >&2 tests ok
+   /*
+@@ -188,9 +188,9 @@ let
+       => "/nix/store/ls9...-source/../foo.json"
+       #  ^ does not exist (resolves to /nix/store/foo.json)
+   */
+-  pointAt = path: src:
++  pointAt = path: srcRaw:
+     let
+-      orig = toSourceAttributes src;
++      orig = toSourceAttributes srcRaw;
+       valid =
+         if ! pathHasPrefix orig.origSrc path
+         then throw "sources.pointAt: new path is must be a subpath (or self) of the original source directory. But ${toString path} is not a subpath (or self) of ${toString orig.origSrc}"
+@@ -233,10 +233,10 @@ let
+   cutAt =
+     # The path that will form the new root of the source
+     path:
+-    # A source that determines which nodes will be included, starting at `path`
+-    src:
++    # A sourcelike that determines which nodes will be included, starting at `path`
++    srcRaw:
+     let
+-      orig = toSourceAttributes src;
++      orig = toSourceAttributes srcRaw;
+       valid =
+         if ! pathHasPrefix orig.origSrc path
+         then throw "sources.cutAt: new source root must be a subpath (or self) of the original source directory. But ${toString path} is not a subpath (or self) of ${toString orig.origSrc}"
