@@ -1,52 +1,34 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] graalvm-ce: fix irb in Linux
+Subject: [PATCH 0/1] python3Packages.pywizlight: 0.4.1 -> 0.4.4
 Date: Fri, 05 Feb 2021 15:13:22 +0000
-Message-ID: <112042.patch.194c1f6aae06@nixpkgs.nixlore.dev>
-In-Reply-To: <112042@nixpkgs.nixlore.dev>
-References: <112042@nixpkgs.nixlore.dev>
+Message-ID: <112043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112042/commits/194c1f6aae06239a9c2263066223dda28048b652
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/graalvm/community-edition.nix      | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.4.4.
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
-index b98b146c85ca..96ba9afc2379 100644
---- a/pkgs/development/compilers/graalvm/community-edition.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition.nix
-@@ -146,8 +146,8 @@ let
-         '';
- 
-         postFixup = ''
--          rpath="${ {  "8" = "$out/jre/lib/amd64/jli:$out/jre/lib/amd64/server:$out/jre/lib/amd64";
--                      "11" = "$out/lib/jli:$out/lib/server:$out/lib";
-+          rpath="${ {  "8" = "$out/jre/lib/amd64/jli:$out/jre/lib/amd64/server:$out/jre/lib/amd64:$out/jre/languages/ruby/lib/cext";
-+                      "11" = "$out/lib/jli:$out/lib/server:$out/lib:$out/languages/ruby/lib/cext";
-                     }.${javaVersion}
-                  }:${
-             lib.makeLibraryPath [
-@@ -204,11 +204,13 @@ let
- 
-           echo '1 + 1' | $out/bin/graalpython
- 
--          # TODO: `irb` on MacOS gives an error saying "Could not find OpenSSL
--          # headers, install via Homebrew or MacPorts or set OPENSSL_PREFIX", even
--          # though `openssl` is in `propagatedBuildInputs`. For more details see:
--          # https://github.com/NixOS/nixpkgs/pull/105815
--          # echo '1 + 1' | $out/bin/irb
-+          ${lib.optionalString stdenv.isLinux ''
-+            # TODO: `irb` on MacOS gives an error saying "Could not find OpenSSL
-+            # headers, install via Homebrew or MacPorts or set OPENSSL_PREFIX", even
-+            # though `openssl` is in `propagatedBuildInputs`. For more details see:
-+            # https://github.com/NixOS/nixpkgs/pull/105815
-+            echo '1 + 1' | $out/bin/irb
-+          ''}
- 
-           echo '1 + 1' | $out/bin/node -i
-         ${lib.optionalString (javaVersion == "11") ''
+Change log: https://github.com/sbidy/pywizlight/releases/tag/v0.4.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112043
+base-commit: 4dae2acb8018bc5998ee2292999c847fdad403d1
