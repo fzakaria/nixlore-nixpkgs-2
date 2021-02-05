@@ -1,16 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/thinkfan: rewrite for 1.2 update
-Date: Fri, 05 Feb 2021 22:51:04 +0000
-Message-ID: <111624.c774330643@nixpkgs.nixlore.dev>
-In-Reply-To: <111624@nixpkgs.nixlore.dev>
-References: <111624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sacc: 1.02 -> 1.03
+Date: Fri, 05 Feb 2021 22:51:46 +0000
+Message-ID: <111888.r584761172@nixpkgs.nixlore.dev>
+In-Reply-To: <111888@nixpkgs.nixlore.dev>
+References: <111888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111624#issuecomment-774330643
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888#pullrequestreview-584761172
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe just add to the documentation of the settings option an example, and what it corresponds to in upstream documentation?
-Adding an option per type would be confusing in the option search.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
