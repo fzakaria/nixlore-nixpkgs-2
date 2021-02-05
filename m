@@ -1,45 +1,19 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: *FlagsArray do not work as people expect them to
-Date: Fri, 05 Feb 2021 17:26:29 +0000
-Message-ID: <112054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.7.6 -> 0.8.0
+Date: Fri, 05 Feb 2021 17:28:03 +0000
+Message-ID: <112053.c774173928@nixpkgs.nixlore.dev>
+In-Reply-To: <112053@nixpkgs.nixlore.dev>
+References: <112053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112054
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112053#issuecomment-774173928
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Result of `nixpkgs-review pr 112053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`buildGoModule` ignores `buildFlagsArray`
+  1 package built:
 
-For example `nebula` is built without `-ldflags='-X main.Build=${version}'` despite the instruction
-https://github.com/NixOS/nixpkgs/blob/bff1304ec286592736aafc9db3e4c449d57be76d/pkgs/tools/networking/nebula/default.nix#L20
-
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-$(nix-build -E "with (import (builtins.fetchTarball https://github.com/NixOS/nixpkgs/archive/master.tar.gz) {}); nebula")/bin/nebula -version
-$(nix-build -E "with (import (builtins.fetchTarball https://github.com/NixOS/nixpkgs/archive/release-20.09.tar.gz) {}); nebula")/bin/nebula -version
-$(nix-build -E "with (import (builtins.fetchTarball https://github.com/NixOS/nixpkgs/archive/release-20.03.tar.gz) {}); nebula")/bin/nebula -version
-```
-
-**Expected behavior**
-```
-Version: 1.3.0
-```
-
-**Screenshots**
-```
-Version: 
-```
-
-**Notify maintainers**
-@zowoq @flokli @c00w @kalbasit @marsam @basvandijk @Mic92 @Br1ght0ne
-
-**Metadata**
-reproducible with `release-20.03`, `release-20.09` and `master`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112054
+- fluxcd
