@@ -1,29 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ztzg" <ztzg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nunavut: 0.6.2 -> 1.0.1
-Date: Fri, 05 Feb 2021 20:19:58 +0000
-Message-ID: <112072.rc571227315@nixpkgs.nixlore.dev>
-In-Reply-To: <112072.patch.adbbf9c2fc45@nixpkgs.nixlore.dev>
-References: <112072@nixpkgs.nixlore.dev> <112072.patch.adbbf9c2fc45@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] debBuild: Assorted fixes
+Date: Fri, 05 Feb 2021 20:25:59 +0000
+Message-ID: <112073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112072#discussion_r571227315
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112073
+X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
-> @@ -19,7 +25,9 @@
->      export HOME=$TMPDIR
->    '';
->  
-> -  # repo doesn't contain tests, ensure imports aren't broken
-> +  # No tests in pypy package and no git tags yet for release versions, see
-> +  # https://github.com/UAVCAN/nunavut/issues/182
-> +
+###### Motivation for this change
 
-Add
+As discussed here:
 
-```suggestion
-  doCheck = false;
-```
+https://github.com/NixOS/nixpkgs/pull/111672#issuecomment-773484089
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112073
+base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
