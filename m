@@ -1,20 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "Rovanion" <Rovanion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: add --no-local-copy option
-Date: Fri, 05 Feb 2021 12:37:41 +0000
-Message-ID: <111950.c774008072@nixpkgs.nixlore.dev>
-In-Reply-To: <111950@nixpkgs.nixlore.dev>
-References: <111950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
+Date: Fri, 05 Feb 2021 12:38:17 +0000
+Message-ID: <112010.c774008315@nixpkgs.nixlore.dev>
+In-Reply-To: <112010@nixpkgs.nixlore.dev>
+References: <112010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111950#issuecomment-774008072
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#issuecomment-774008315
+X-GitHub-Login: Rovanion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Installation source is super slow
-   The installation source is typically a USB drive, and USB drives are typically quite slow
-2. Internet is much faster than (1)
-   500+ Mbps broadband is not that uncommon in some places, and often faster than the USB drive
-3. Installation target is much faster than (1)
-   The installation target is usually an SSD, which is almost guaranteed to be faster than the USB drive.
+I think that I have fixed all your comments @SuperSandro2000, but now the package fails in the test phase due to a binary `squeue` not being present when the tests are run. This binary is part of Slurm, is there a way I can make it available during the tests or should they be disabled?
