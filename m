@@ -1,17 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
-Date: Fri, 05 Feb 2021 14:18:46 +0000
-Message-ID: <112010.r584377406@nixpkgs.nixlore.dev>
-In-Reply-To: <112010@nixpkgs.nixlore.dev>
-References: <112010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agate: init at 2.3.0
+Date: Fri, 05 Feb 2021 14:20:31 +0000
+Message-ID: <111791.rc570999346@nixpkgs.nixlore.dev>
+In-Reply-To: <111791.rc570978279@nixpkgs.nixlore.dev>
+References: <111791@nixpkgs.nixlore.dev> <111791.rc570978279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#pullrequestreview-584377406
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111791#discussion_r570999346
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This binary is part of Slurm, is there a way I can make it available during the tests or should they be disabled?
+> diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  pname = "agate";
+> +  version = "2.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mbrubeck";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-rwoEZnxh0x+xaggJuoeSjE1ctF43ChW5awcDJyoWioA=";
 
-Try checkInputs. It puts binaries on the PATH during testing.
+Ok so going forward all should be hash?
+Also this is backwards compatible with non-2.4pre versions of nix?
