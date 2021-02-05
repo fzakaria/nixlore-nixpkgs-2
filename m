@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
-Date: Fri, 05 Feb 2021 10:01:09 +0000
-Message-ID: <111849.rc570853609@nixpkgs.nixlore.dev>
-In-Reply-To: <111849.rc570113205@nixpkgs.nixlore.dev>
-References: <111849@nixpkgs.nixlore.dev> <111849.rc570113205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cri-o: add OCI seccomp bpf hook support
+Date: Fri, 05 Feb 2021 10:04:56 +0000
+Message-ID: <111924.rc570855790@nixpkgs.nixlore.dev>
+In-Reply-To: <111924.rc570838664@nixpkgs.nixlore.dev>
+References: <111924@nixpkgs.nixlore.dev> <111924.rc570838664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849#discussion_r570853609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111924#discussion_r570855790
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioinflux/default.nix b/pkgs/development/python-modules/aioinflux/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  version = "0.9.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1jy5mcg9wdz546s9wdwsgkxhm2ac4dmphd9vz243db39j1m0a3bj";
-> +  };
-> +
-> +  propagatedBuildInputs = [ aiohttp ciso8601 pandas ];
+> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+> @@ -103,7 +103,10 @@ in
+>        cgroup_manager = "systemd"
+>        log_level = "${cfg.logLevel}"
+>        pinns_path = "${cfg.package}/bin/pinns"
+> -      hooks_dir = []
+> +      hooks_dir = [
+> +      ${lib.optionalString (config.virtualisation.containers.ociSeccompBpfHook.enable == true)
 
-If it is a package you normally want to use just add it.
+Fixed as suggested :+1:
