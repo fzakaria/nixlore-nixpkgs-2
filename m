@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enable spice usb redirection when libvirtd is enabled
-Date: Fri, 05 Feb 2021 16:57:06 +0000
-Message-ID: <112051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enable spice usb redirection when libvirtd is enabled
+Date: Fri, 05 Feb 2021 16:57:07 +0000
+Message-ID: <112051.patch.3535b644de8e@nixpkgs.nixlore.dev>
+In-Reply-To: <112051@nixpkgs.nixlore.dev>
+References: <112051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112051/commits/3535b644de8ea8e122795443b35d2c794722e15e
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,21 @@ Content-Transfer-Encoding: 8bit
 this allows virt-manager to just work when libvirtd is enabled.
 
 Fixes #106594
-
-tested in nixos-rebuild build-vm
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112051
-base-commit: c25f19bd15c6d7ddbb26aa43a53f8c57b1d0c4c9
+ nixos/modules/virtualisation/libvirtd.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index 1d6a9457dde4..eb9bd849edcc 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -169,6 +169,9 @@ in {
+       source = "/run/${dirName}/nix-helpers/qemu-bridge-helper";
+     };
+ 
++    # required for usb redirection in virt manager
++    virtualisation.spiceUSBRedirection.enable = lib.mkDefault true;
++
+     systemd.packages = [ pkgs.libvirt ];
+ 
+     systemd.services.libvirtd-config = {
