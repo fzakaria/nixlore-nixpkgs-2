@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.4.1 -> 0.4.4
-Date: Fri, 05 Feb 2021 16:04:58 +0000
-Message-ID: <112043.c774125192@nixpkgs.nixlore.dev>
-In-Reply-To: <112043@nixpkgs.nixlore.dev>
-References: <112043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidepid: remove module, it's broken
+Date: Fri, 05 Feb 2021 16:06:44 +0000
+Message-ID: <111635.c774126186@nixpkgs.nixlore.dev>
+In-Reply-To: <111635@nixpkgs.nixlore.dev>
+References: <111635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112043#issuecomment-774125192
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111635#issuecomment-774126186
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 112043` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.pywizlight
-- python38Packages.pywizlight
-- python39Packages.pywizlight
+If it cannot be fixed/is broken for all kernels, I propose removing the module & adding an entry to https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/rename.nix
