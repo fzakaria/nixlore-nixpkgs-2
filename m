@@ -1,46 +1,35 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Java diagnostic tools (visualvm, jmap) do not work with some applications
-Date: Fri, 05 Feb 2021 11:25:29 +0000
-Message-ID: <112012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: fail early if {admin,db}passFile is not readable
+Date: Fri, 05 Feb 2021 11:27:11 +0000
+Message-ID: <112013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112012
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112013
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
 
-Java has some diagnostic tools to inspect a running JVM, such as jmap and visualvm.
+###### Motivation for this change
 
-These work fine for very simple applications. For example the following minimal Java `Main.java` application:
-```
-public class Main {
-	public static void main(String[] argv) throws Exception {
-		System.out.println("hi");
-		java.lang.Thread.sleep(20000);
-		System.out.println("bye");
-	}
-}
-```
-You can `javac Main.java; java Main` and then `jmap -histo <PID>` to view the objects on the heap.
+Otherwise `nextcloud-setup.service` fails during the installation and
+thus leaves a corrupted state.
 
-**To Reproduce**
+###### Things done
 
-However, the same is not true for this (still pretty minimal) `Main.scala` Scala application:
-```
-object Main extends App {
-  println("Hi!");
-  Thread.sleep(20000)
-  println("Bye!");
-}
-```
-doing `scala Main.scala` and then `jmap -histo <PID>` makes the scala application spew some stack dumps, and jmap just times out. Also when using the longer-form "scalac Main.scala; java -cp .:scala-library.jar Main" the same problem appears.
-
-This is not specific to scala: it for example also happens for IntelliJ IDEA.
-
-This is a run-time problem, not a compile-time problem: the same jars (compiled and problematic on NixOS) work fine on Ubuntu. Vice-versa, jars compiled and working on Ubuntu show the same problem on NixOS.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112012
+GitHub: https://github.com/NixOS/nixpkgs/pull/112013
+base-commit: 89fee9cb9f78866058c6c109919e8085c0afd786
