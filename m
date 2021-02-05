@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python37Packages.google-*: Update, others
-Date: Fri, 05 Feb 2021 11:47:35 +0000
-Message-ID: <111686.c773984897@nixpkgs.nixlore.dev>
-In-Reply-To: <111686@nixpkgs.nixlore.dev>
-References: <111686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] duf: 0.5.0 -> 0.6.0, other cleanups, add me as maintainer to some packages
+Date: Fri, 05 Feb 2021 11:47:40 +0000
+Message-ID: <112011.c773984935@nixpkgs.nixlore.dev>
+In-Reply-To: <112011@nixpkgs.nixlore.dev>
+References: <112011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111686#issuecomment-773984897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112011#issuecomment-773984935
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,164 +15,65 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 111686` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112011` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-25 packages marked as broken and skipped:
+25 packages built:
 
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-bigquery-datatransfer
-- python39Packages.google-cloud-container
-- python39Packages.google-cloud-dataproc
-- python39Packages.google-cloud-datastore
-- python39Packages.google-cloud-dlp
-- python39Packages.google-cloud-error-reporting
-- python39Packages.google-cloud-iam
-- python39Packages.google-cloud-iot
-- python39Packages.google-cloud-kms
-- python39Packages.google-cloud-language
-- python39Packages.google-cloud-monitoring
-- python39Packages.google-cloud-os-config
-- python39Packages.google-cloud-pubsub
-- python39Packages.google-cloud-redis
-- python39Packages.google-cloud-secret-manager
-- python39Packages.google-cloud-securitycenter
-- python39Packages.google-cloud-spanner
-- python39Packages.google-cloud-speech
-- python39Packages.google-cloud-storage
-- python39Packages.google-cloud-tasks
-- python39Packages.google-cloud-texttospeech
-- python39Packages.google-cloud-translate
-- python39Packages.google-cloud-vision
-- python39Packages.google-cloud-websecurityscanner
+- duf
+- python37Packages.batchspawner
+- python37Packages.dockerspawner
+- python37Packages.jupyterhub
+- python37Packages.jupyterhub-ldapauthenticator
+- python37Packages.jupyterhub-systemdspawner
+- python37Packages.jupyterhub-tmpauthenticator
+- python37Packages.oauthenticator
+- python37Packages.slackclient
+- python38Packages.batchspawner
+- python38Packages.dockerspawner
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.oauthenticator
+- python38Packages.slackclient
+- python39Packages.batchspawner
+- python39Packages.dockerspawner
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.oauthenticator
+- python39Packages.slackclient
 
-129 packages built:
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
 
-- beancount (python38Packages.beancount)
-- deja-dup
-- duplicity
-- duply
-- dvc-with-remotes
-- fava
-- gcalcli
-- lieer (gmailieer)
-- kmymoney
-- ledger2beancount
-- python37Packages.beancount
-- python37Packages.beancount_docverif
-- python37Packages.cirq
-- python37Packages.goobook
-- python37Packages.google-api-core
-- python37Packages.google-cloud-access-context-manager
-- python37Packages.google-cloud-asset
-- python37Packages.google-cloud-automl
-- python37Packages.google-cloud-bigquery
-- python37Packages.google-cloud-bigquery-datatransfer
-- python37Packages.google-cloud-bigtable
-- python37Packages.google-cloud-container
-- python37Packages.google-cloud-core
-- python37Packages.google-cloud-dataproc
-- python37Packages.google-cloud-datastore
-- python37Packages.google-cloud-dlp
-- python37Packages.google-cloud-dns
-- python37Packages.google-cloud-error-reporting
-- python37Packages.google-cloud-firestore
-- python37Packages.google-cloud-iam
-- python37Packages.google-cloud-iot
-- python37Packages.google-cloud-kms
-- python37Packages.google-cloud-language
-- python37Packages.google-cloud-logging
-- python37Packages.google-cloud-monitoring
-- python37Packages.google-cloud-org-policy
-- python37Packages.google-cloud-os-config
-- python37Packages.google-cloud-pubsub
-- python37Packages.google-cloud-redis
-- python37Packages.google-cloud-resource-manager
-- python37Packages.google-cloud-runtimeconfig
-- python37Packages.google-cloud-secret-manager
-- python37Packages.google-cloud-securitycenter
-- python37Packages.google-cloud-spanner
-- python37Packages.google-cloud-speech
-- python37Packages.google-cloud-storage
-- python37Packages.google-cloud-tasks
-- python37Packages.google-cloud-texttospeech
-- python37Packages.google-cloud-trace
-- python37Packages.google-cloud-translate
-- python37Packages.google-cloud-videointelligence
-- python37Packages.google-cloud-vision
-- python37Packages.google-cloud-websecurityscanner
-- python37Packages.google_api_python_client
-- python37Packages.labelbox
-- python37Packages.pydrive
-- python37Packages.pytest-snapshot
-- python37Packages.sphinxcontrib-bibtex
-- python37Packages.weboob
-- python38Packages.beancount_docverif
-- python38Packages.cirq
-- python38Packages.goobook
-- python38Packages.google-api-core
-- python38Packages.google-cloud-access-context-manager
-- python38Packages.google-cloud-asset
-- python38Packages.google-cloud-automl
-- python38Packages.google-cloud-bigquery
-- python38Packages.google-cloud-bigquery-datatransfer
-- python38Packages.google-cloud-bigtable
-- python38Packages.google-cloud-container
-- python38Packages.google-cloud-core
-- python38Packages.google-cloud-dataproc
-- python38Packages.google-cloud-datastore
-- python38Packages.google-cloud-dlp
-- python38Packages.google-cloud-dns
-- python38Packages.google-cloud-error-reporting
-- python38Packages.google-cloud-firestore
-- python38Packages.google-cloud-iam
-- python38Packages.google-cloud-iot
-- python38Packages.google-cloud-kms
-- python38Packages.google-cloud-language
-- python38Packages.google-cloud-logging
-- python38Packages.google-cloud-monitoring
-- python38Packages.google-cloud-org-policy
-- python38Packages.google-cloud-os-config
-- python38Packages.google-cloud-pubsub
-- python38Packages.google-cloud-redis
-- python38Packages.google-cloud-resource-manager
-- python38Packages.google-cloud-runtimeconfig
-- python38Packages.google-cloud-secret-manager
-- python38Packages.google-cloud-securitycenter
-- python38Packages.google-cloud-spanner
-- python38Packages.google-cloud-speech
-- python38Packages.google-cloud-storage
-- python38Packages.google-cloud-tasks
-- python38Packages.google-cloud-texttospeech
-- python38Packages.google-cloud-trace
-- python38Packages.google-cloud-translate
-- python38Packages.google-cloud-videointelligence
-- python38Packages.google-cloud-vision
-- python38Packages.google-cloud-websecurityscanner
-- python38Packages.google_api_python_client
-- python38Packages.labelbox
-- python38Packages.pydrive
-- python38Packages.pytest-snapshot
-- python38Packages.sphinxcontrib-bibtex
-- python38Packages.weboob
-- python39Packages.beancount
-- python39Packages.beancount_docverif
-- python39Packages.goobook
-- python39Packages.google-api-core
-- python39Packages.google-cloud-access-context-manager
-- python39Packages.google-cloud-bigtable
-- python39Packages.google-cloud-core
-- python39Packages.google-cloud-dns
-- python39Packages.google-cloud-firestore
-- python39Packages.google-cloud-logging
-- python39Packages.google-cloud-org-policy
-- python39Packages.google-cloud-resource-manager
-- python39Packages.google-cloud-runtimeconfig
-- python39Packages.google-cloud-trace
-- python39Packages.google-cloud-videointelligence
-- python39Packages.google_api_python_client
-- python39Packages.pydrive
-- python39Packages.pytest-snapshot
-- python39Packages.sphinxcontrib-bibtex
-- python39Packages.weboob
-- tuijam
-- wal_e
+python37Packages.jupyterhub:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern ''npm', 'install', '--progress=false'' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+
+python38Packages.jupyterhub:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern ''npm', 'install', '--progress=false'' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+
+python39Packages.jupyterhub:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern ''npm', 'install', '--progress=false'' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
