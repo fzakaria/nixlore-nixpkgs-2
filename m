@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cdemu: add types
-Date: Fri, 05 Feb 2021 09:58:12 +0000
-Message-ID: <112000.merged.1612519092@nixpkgs.nixlore.dev>
-In-Reply-To: <112000@nixpkgs.nixlore.dev>
-References: <112000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
+Date: Fri, 05 Feb 2021 10:01:09 +0000
+Message-ID: <111849.rc570853609@nixpkgs.nixlore.dev>
+In-Reply-To: <111849.rc570113205@nixpkgs.nixlore.dev>
+References: <111849@nixpkgs.nixlore.dev> <111849.rc570113205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849#discussion_r570853609
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb9f618c5f72198e15daf9dfee844e8c34ddaadd.
+> diff --git a/pkgs/development/python-modules/aioinflux/default.nix b/pkgs/development/python-modules/aioinflux/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  version = "0.9.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1jy5mcg9wdz546s9wdwsgkxhm2ac4dmphd9vz243db39j1m0a3bj";
+> +  };
+> +
+> +  propagatedBuildInputs = [ aiohttp ciso8601 pandas ];
+
+If it is a package you normally want to use just add it.
