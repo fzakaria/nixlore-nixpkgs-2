@@ -1,27 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fish: Add fishEnvPreInit option
-Date: Fri, 05 Feb 2021 01:38:45 +0000
-Message-ID: <111978.rc570662931@nixpkgs.nixlore.dev>
-In-Reply-To: <111978.rc570653518@nixpkgs.nixlore.dev>
-References: <111978@nixpkgs.nixlore.dev> <111978.rc570653518@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 01:56:22 +0000
+Message-ID: <111978.c773726912@nixpkgs.nixlore.dev>
+In-Reply-To: <111978@nixpkgs.nixlore.dev>
+References: <111978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111978#discussion_r570662931
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111978#issuecomment-773726912
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -16,11 +16,18 @@
-> [...]
->  , nixosTests
->  , useOperatingSystemEtc ? true
-> +  # A path to a file to source early during initialization to set up the environment.
-> +  # In particular, if this file defines NIX_PROFILES then fish can set up its function,
-> +  # completion, and conf.d paths accordingly. If set to an attrset with `bash = true` the
-> +  # file will be interpreted as a bash file and parsed with fishPackages.foreign-env.
-> +  # Note: This path is not copied into the nix store but is referenced directly.
-> +, fishEnvPreInit ? { path = "/etc/fish/nixos-env-preinit.fish"; bash = false; }
-
-Sounds like an OK compromise to me. I'd just make sure it's obvious that the conversion uses `fishPlugins.foreign-env` and not, say, `babelfish`.
+@cole-h I updated this PR to use the new approach
