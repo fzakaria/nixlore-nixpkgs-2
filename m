@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lxea" <lxea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyshark: init at 0.4.2.11
-Date: Fri, 05 Feb 2021 10:19:50 +0000
-Message-ID: <111729.rc570864829@nixpkgs.nixlore.dev>
-In-Reply-To: <111729.rc570568199@nixpkgs.nixlore.dev>
-References: <111729@nixpkgs.nixlore.dev> <111729.rc570568199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maddy: init at 0.4.3
+Date: Fri, 05 Feb 2021 10:23:19 +0000
+Message-ID: <112005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111729#discussion_r570864829
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112005
+X-GitHub-Login: lxea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyshark/default.nix b/pkgs/development/python-modules/pyshark/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    py
-> +    lxml
-> +  ];
-> +
-> +  preConfigure = "cd src";
-> +  preCheck = "cd ..";
+###### Things done
 
-Still better save than sorry and it is easier to just put all commands into ''...'' instead of differentiating.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112005
+base-commit: 4cd977e60d611130312b888077f99bc9d2b9f851
