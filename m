@@ -1,33 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neomutt: 20201127 -> 20210205
-Date: Fri, 05 Feb 2021 12:40:33 +0000
-Message-ID: <112023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neomutt: 20201127 -> 20210205
+Date: Fri, 05 Feb 2021 12:40:34 +0000
+Message-ID: <112023.patch.b7652a680f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <112023@nixpkgs.nixlore.dev>
+References: <112023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112023/commits/b7652a680f1af354c9a100feb2ea8e0d668c8d74
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLog: https://github.com/neomutt/neomutt/releases/tag/20210205
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112023
-base-commit: 4cd977e60d611130312b888077f99bc9d2b9f851
+ pkgs/applications/networking/mailreaders/neomutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index 104e0da9a81e..c0ebb3d8078f 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -6,14 +6,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20201127";
++  version = "20210205";
+   pname = "neomutt";
+ 
+   src = fetchFromGitHub {
+     owner  = "neomutt";
+     repo   = "neomutt";
+     rev    = version;
+-    sha256 = "sha256-BkDGKZmpwahDw1vD67CyWfxD93H83kcpv5JBGVL5F/o=";
++    sha256 = "sha256-ADg/+gmndOiuQHsncOzS5K4chthXeUFz6RRJsrZNeZY=";
+   };
+ 
+   buildInputs = [
