@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uarray: 0.6.0 -> 0.8.2
-Date: Fri, 05 Feb 2021 10:41:36 +0000
-Message-ID: <111927.c773952043@nixpkgs.nixlore.dev>
-In-Reply-To: <111927@nixpkgs.nixlore.dev>
-References: <111927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zoom-us: 5.4.57862.0110 -> 5.5.6981.0202
+Date: Fri, 05 Feb 2021 10:42:02 +0000
+Message-ID: <112003.c773952289@nixpkgs.nixlore.dev>
+In-Reply-To: <112003@nixpkgs.nixlore.dev>
+References: <112003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111927#issuecomment-773952043
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112003#issuecomment-773952289
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 112003` [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 111927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  1 package built:
 
-3 packages built:
-
-- python37Packages.uarray
-- python38Packages.uarray
-- python39Packages.uarray
+- zoom-us
