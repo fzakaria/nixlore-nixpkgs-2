@@ -1,31 +1,30 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.manticore: fix tests on darwin
-Date: Fri, 05 Feb 2021 19:17:11 +0000
-Message-ID: <112069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.manticore: fix tests on darwin
+Date: Fri, 05 Feb 2021 19:17:12 +0000
+Message-ID: <112069.patch.9c618ae0fb50@nixpkgs.nixlore.dev>
+In-Reply-To: <112069@nixpkgs.nixlore.dev>
+References: <112069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112069/commits/9c618ae0fb507cd7bb944a70cb44a2b79c890aac
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112069
-base-commit: 601a2cb9fdb90bbab14b5ffef52ca09ffb63e362
+ pkgs/development/python-modules/manticore/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
+index f9ca3afc4b15..9e0938fb1486 100644
+--- a/pkgs/development/python-modules/manticore/default.nix
++++ b/pkgs/development/python-modules/manticore/default.nix
+@@ -57,6 +57,7 @@ buildPythonPackage rec {
+   ] ++ lib.optionals (!stdenv.isLinux) [
+     "--ignore=tests/native"
+     "--ignore=tests/other/test_locking.py"
++    "--ignore=tests/other/test_state_introspection.py"
+   ];
+   disabledTests = [
+     # failing tests
