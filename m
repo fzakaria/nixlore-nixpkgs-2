@@ -1,237 +1,320 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] lib.sources: Generate docs and sanitize source name
-Date: Fri, 05 Feb 2021 23:29:00 +0000
-Message-ID: <112083.patch.2ecbff2010db@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] lib.sources: Rewrite extend to be more efficient
+Date: Fri, 05 Feb 2021 23:29:01 +0000
+Message-ID: <112083.patch.11ff33e7dd9d@nixpkgs.nixlore.dev>
 In-Reply-To: <112083@nixpkgs.nixlore.dev>
 References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/2ecbff2010db043bb477743e17b4d6dda1850cf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/11ff33e7dd9ddb298ffe683f05bd76424bfc3ad3
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/sources.nix | 171 +++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 139 insertions(+), 32 deletions(-)
+Avoids calling filter functions that don't apply to a subdir
+because the subdir itself got false. Reduces the memoization to
+one tree per extend call instead of one tree for each extend
+source.
 
+This commit gets rid of the internal `union` definition as well.
+I've thought about reintroducing a `union` function on lists,
+but it would require a non-empty list, because its path needs
+to be defined.
+Supporting special "empty" source objects without a path
+would complicate the implementation unnecessarily.
+---
+ lib/filesystem.nix |  53 +++++++++++++++++
+ lib/sources.nix    | 141 +++++++++++----------------------------------
+ 2 files changed, 86 insertions(+), 108 deletions(-)
+
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 75aa891122c8..63bfede9a783 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -1,11 +1,19 @@
+ { lib }:
+ 
+ let
++  inherit (lib.attrsets)
++    mapAttrs
++    ;
++  inherit (lib.lists)
++    head
++    tail
++    ;
+   inherit (lib.strings)
+     hasPrefix
+     ;
+   inherit (lib.filesystem)
+     pathHasPrefix
++    absolutePathComponentsBetween
+     ;
+ in
+ 
+@@ -123,4 +131,49 @@ in
+       in
+         go (/. + descendant);
+ 
++  /*
++    Memoize a function that takes a path argument.
++
++    Example:
++
++      analyzeTree = dir:
++        let g = memoizePathFunction (p: t: expensiveFunction p) (p: {}) dir;
++        in presentExpensiveData g;
++
++    Type:
++      memoizePathFunction :: (Path -> Type -> a) -> (Path -> a) -> Path -> (Path -> a)
++  */
++  memoizePathFunction =
++    # Function to memoize
++    f:
++    # What to return when a path does not exist, as a function of the path
++    missing:
++    # Filesystem location below which the returned function is defined. `/.` may be acceptable, but a path closer to the data of interest is better.
++    root:
++    let
++      makeTree = dir: type: {
++        value = f dir type;
++        children =
++          if type == "directory"
++            then mapAttrs
++                  (key: type: makeTree (dir + "/${key}") type)
++                  (builtins.readDir dir)
++            else {};
++      };
++
++      # This is where the memoization happens
++      tree = makeTree root (lib.pathType root);
++
++      lookup = notFound: list: subtree:
++        if list == []
++        then subtree.value
++        else if subtree.children ? ${head list}
++        then lookup notFound (tail list) subtree.children.${head list}
++        else notFound;
++    in
++      path: lookup
++        (missing path)
++        (absolutePathComponentsBetween root path)
++        tree;
++
+ }
 diff --git a/lib/sources.nix b/lib/sources.nix
-index 41eefeb94b38..af0067b1ef32 100644
+index af0067b1ef32..80e4512badd2 100644
 --- a/lib/sources.nix
 +++ b/lib/sources.nix
-@@ -21,6 +21,7 @@ let
+@@ -17,14 +17,19 @@ let
+     concatMapStrings
+     filter
+     getAttr
++    head
+     isString
      mapAttrs
      pathExists
      readFile
-+    sanitizeDerivationName
++    tail
++    ;
++  inherit (lib.strings)
+     sanitizeDerivationName
      ;
    inherit (lib.filesystem)
      commonPath
-@@ -137,30 +138,60 @@ let
-         satisfiesSubpathInvariant = true;
-       };
++    memoizePathFunction
+     pathHasPrefix
+     pathIntersects
+     absolutePathComponentsBetween
+@@ -106,38 +111,6 @@ let
+     };
+   _filter = fn: src: cleanSourceWith { filter = fn; inherit src; };
  
--  # extend : SourceLike -> [SourceLike] -> Source
--  # extend base extras : Source
+-  # (private) sources.union : Source -> Source -> Source
+-  # sources.union a b
 -  #
--  # Produce a source that contains all the files in `base` and `extras` and
--  # points at the location of `base`. The returned source will be a reference
--  # to a subpath of a store path when it is necessary to accomodate for the
--  # relative locations of `extras`.
+-  # Combine the sources such that
+-  #  - if a file occurs in `a` or `b`, it occurs in `union a b`.
+-  #  - `"${union a b}"` refers to the location that corresponds to `"${a}"`
 -  #
--  # When used in the `stdenv` `src` parameter, the whole source will be copied
--  # and the build script will `cd` into the path that corresponds to `base`.
--  extend = base: lib.foldl union base;
-+  /*
-+    Produce a source that contains all the files in `base` and `extras` and
-+    points at the location of `base`. The returned source will be a reference
-+    to a subpath of a store path when it is necessary to accomodate for the
-+    relative locations of `extras`.
-+
-+    When used in the `stdenv` `src` parameter, the whole source will be copied
-+    and the build script will `cd` into the path that corresponds to `base`.
-+
-+    Type:
-+      extend : SourceLike -> [SourceLike] -> Source
-+  */
-+  extend =
-+    # Source-like object that serves as the starting point. The path `"${extend base extras}"` points to the same file as `"${base}"`
-+    base:
-+    # List of sources that will also be included in the store path.
-+    extras:
-+      lib.foldl union base extras;
- 
--  # Almost the identity of sources.extend when it comes to the filter function;
--  # `extend` will always include the nodes that lead up to `path`.
-+  /*
-+    Almost the identity of sources.extend when it comes to the filter function;
-+    `extend` will always include the nodes that lead up to `path`.
-+
-+    Type:
-+      empty :: Path -> Source
-+  */
-   empty = path: cleanSourceWith { src = path; filter = _: _: false; };
- 
--  # pointAt : Path -> Source -> Source
--  # pointAt path source
+-  # When `b` wasn't originally in `a`, the latter property necessitates that
+-  # `"${union a b}"` is a subpath of a store path, rather than a bare store path.
 -  #
--  # Produce a new source identical to `source` except its string interpolation
--  # (or `outPath`) resolves to a subpath that corresponds to `path`.
--  #
--  # When used in the `stdenv` `src` parameter, the whole of `source` will be
--  # copied and the build script will `cd` into the path that corresponds to `path`.
-+  /*
-+    Produce a new source identical to `source` except its string interpolation
-+    (or `outPath`) resolves to a subpath that corresponds to `path`.
-+
-+    When used in the `stdenv` `src` parameter, the whole of `source` will be
-+    copied and the build script will `cd` into the path that corresponds to `path`.
-+
-+    Type:
-+      pointAt :: Path -> Source -> Source
-+
-+    Example:
-+      # suppose we have files ./foo.json and ./bar/default.json
-+      src = sources.filter (path: type: type == "directory" || hasSuffix ".json" path) ./.
-+      "${src}/bar/default.json"
-+      => "/nix/store/pjn...-source/bar/default.json"
-+      #  ^ exists
-+
-+      "${sources.pointAt ./bar src}/../foo.json"
-+      => "/nix/store/pjn...-source/bar/../foo.json"
-+      #  ^ exists; notice the store hash is the same
-+
-+      # contrast with cutAt
-+      "${sources.cutAt ./bar src}/../foo.json"
-+      => "/nix/store/ls9...-source/../foo.json"
-+      #  ^ does not exist (resolves to /nix/store/foo.json)
-+  */
-   pointAt = path: src:
-     let
-       orig = toSourceAttributes src;
-@@ -183,11 +214,33 @@ let
-         satisfiesSubpathInvariant = orig.satisfiesSubpathInvariant or false;
-       });
- 
--  # cutAt : Path -> Source -> Source
--  # cutAt path source
--  #
--  # Produces a source that starts at `path` and only contains nodes that are in `source`.
--  cutAt = path: src:
-+  /*
-+    Produces a source that starts at `path` and only contains nodes that are in `src`.
-+
-+    Type:
-+      cutAt :: Path -> SourceLike -> Source
-+
-+    Example:
-+      # suppose we have files ./foo.json and ./bar/default.json
-+      src = sources.filter (path: type: type == "directory" || hasSuffix ".json" path) ./.
-+      "${src}/bar/default.json"
-+      => "/nix/store/pjn...-source/bar/default.json"
-+      #  ^ exists
-+
-+      "${sources.cutAt ./bar src}/default.json"
-+      => "/nix/store/ls9...-source/default.json"
-+      #  ^ exists, hash is not sensitive to foo.json
-+
-+      # contrast with pointAt
-+      "${sources.pointAt ./bar src}/../foo.json"
-+      => "/nix/store/pjn...-source/bar/../foo.json"
-+      #  ^ exists, hash is sensitive to both file hashes
-+  */
-+  cutAt =
-+    # The path that will form the new root of the source
-+    path:
-+    # A source that determines which nodes will be included, starting at `path`
-+    src:
-     let
-       orig = toSourceAttributes src;
-       valid =
-@@ -210,11 +263,14 @@ let
-         satisfiesSubpathInvariant = orig.satisfiesSubpathInvariant or false;
-       };
- 
--  # sources.reparent: Path -> Source -> Source
--  # sources.reparent parent source
--  #
--  # Change source such that the root is at the `parent` directory, but include
--  # nothing except source and the path leading up to it.
-+  /*
-+    Change source such that the root is at the `parent` directory, but include
-+    nothing except source and the path leading up to it.
-+
-+    Type:
-+      sources.reparent :: Path -> SourceLike -> Source
-+
-+  */
-   reparent = path: source: union (empty path) source;
+-  # When used in the `src` parameter, stdenv will copy the entire store path and
+-  # change directory into the subpath that corresponds to the original root of
+-  # `a`.
+-  union = left: right:
+-    let
+-      l = toSourceAttributes (enforceSubpathInvariant left);
+-      r = toSourceAttributes (enforceSubpathInvariant right);
+-      root = commonPath l.origSrc r.origSrc;
+-    in
+-      fromSourceAttributes {
+-        origSrc = root;
+-        filter = path: type:
+-          pathHasPrefix path l.origSrc # path leads up to l
+-          || (pathHasPrefix l.origSrc path && l.filter path type)
+-          || pathHasPrefix path r.origSrc # path leads up to r
+-          || (pathHasPrefix r.origSrc path && r.filter path type);
+-        name = "source";
+-        subpath = absolutePathComponentsBetween root l.origSrc ++ l.subpath;
+-      } // {
+-        satisfiesSubpathInvariant = true;
+-      };
+-
+   /*
+     Produce a source that contains all the files in `base` and `extras` and
+     points at the location of `base`. The returned source will be a reference
+@@ -155,7 +128,29 @@ let
+     base:
+     # List of sources that will also be included in the store path.
+     extras:
+-      lib.foldl union base extras;
++    let
++      baseAttrs = toSourceAttributes base;
++      extrasAttrs = map toSourceAttributes extras;
++      root = lib.foldl' (a: b: commonPath a b.origSrc) baseAttrs.origSrc extrasAttrs;
++      sourcesIncludingPath =
++        memoizePathFunction
++          (path: type:
++            if path == root
++            then [ baseAttrs ] ++ extrasAttrs
++            else filter
++                  (attr: pathHasPrefix path attr.origSrc # path leads up to origSrc
++                    || (pathHasPrefix attr.origSrc path && attr.filter path type))
++                  (sourcesIncludingPath (dirOf path))
++          )
++          (path: throw "sources.extend: path does not exist: ${toString path}")
++          root;
++    in
++      fromSourceAttributes {
++        origSrc = root;
++        filter = path: type: sourcesIncludingPath path != [];
++        name = "source";
++        subpath = absolutePathComponentsBetween root base.origSrc ++ base.subpath;
++      };
  
    /*
-@@ -240,7 +296,32 @@ let
-         satisfiesSubpathInvariant = src ? satisfiesSubpathInvariant && src.satisfiesSubpathInvariant;
-       };
+     Almost the identity of sources.extend when it comes to the filter function;
+@@ -210,9 +205,7 @@ let
+     in
+       valid (fromSourceAttributes (orig // {
+         subpath = absolutePathComponentsBetween orig.origSrc path;
+-       }) // {
+-        satisfiesSubpathInvariant = orig.satisfiesSubpathInvariant or false;
+-      });
++       }));
  
--  setName = name: src: cleanSourceWith { inherit name src; };
-+  /*
-+    Change the name of a source; the part after the hash in the store path.
-+
-+    NOTE: `lib.sources` defaults to `source`. It is tempting to name it after the
-+    last path component, but this was a bad default that led to unreproducable
-+    store paths when the same directory contents were read from a different
-+    location.
-+
-+    Type: sources.setName :: String -> SourceLike -> Source
-+
-+    Example:
-+      src = with sources; setName "fizzbuzz"
-+              (filter (path: type: !lib.hasSuffix ".nix" path) ./.);
-+      "${src}"
-+      => "/nix/store/cafri8rrc2bc1yvrsbmg5w6ci8rbqvzs-fizzbuzz""${src}"
-+
-+      src2 = sources.setName "easypeasy" ./.;
-+      "${src2}"
-+      => "/nix/store/crvhqahzla2nxxyilzigwki5bkf7nfpc-easypeasy"
-+    */
-+  setName =
-+    # A string that will be the new name. It will be passed to `lib.sanitizeDerivationName`
-+    name:
-+    # A source-like value
-+    src:
-+    cleanSourceWith { name = sanitizeDerivationName name; inherit src; };
+   /*
+     Produces a source that starts at `path` and only contains nodes that are in `src`.
+@@ -259,9 +252,7 @@ let
+           origSrc = path;
+           subpath = [];
+         })
+-      ) // {
+-        satisfiesSubpathInvariant = orig.satisfiesSubpathInvariant or false;
+-      };
++      );
  
-   # Filter sources by a list of regular expressions.
-   #
-@@ -465,5 +546,31 @@ in {
-     setName
-     trace
+   /*
+     Change source such that the root is at the `parent` directory, but include
+@@ -271,7 +262,7 @@ let
+       sources.reparent :: Path -> SourceLike -> Source
+ 
+   */
+-  reparent = path: source: union (empty path) source;
++  reparent = path: source: extend (empty path) [source];
+ 
+   /*
+     Add logging to a source, for troubleshooting the filtering behavior.
+@@ -292,9 +283,7 @@ let
+             in
+               builtins.trace "${attrs.name}.filter ${path} = ${boolToString r}" r;
+         }
+-      ) // {
+-        satisfiesSubpathInvariant = src ? satisfiesSubpathInvariant && src.satisfiesSubpathInvariant;
+-      };
++      );
+ 
+   /*
+     Change the name of a source; the part after the hash in the store path.
+@@ -452,70 +441,6 @@ let
+       outPath = root + "${concatMapStrings (x: "/${x}") subpath}";
+     };
+ 
+-  # (private) enforceSubpathInvariant : Source -> Source
+-  #
+-  # Enforces
+-  #
+-  #   forall source, a, b.
+-  #   pathHasPrefix source.origSrc a -> source.filter (a + "/${b}") x -> source.filter a x
+-  #
+-  # which means filter only returns true for paths whose ancestry up to
+-  # origSrc is also included.
+-  #
+-  # This reflects the behavior of filterSource, which is sensible, composes
+-  # and provides good performance thanks to early cutoff.
+-  #
+-  # This invariant is useful in a function like sources.extend, which sometimes
+-  # queries subpaths of excluded paths.
+-  #
+-  enforceSubpathInvariant = src:
+-    # Avoid memoization if the source claims to satisfy. Helps with performance
+-    # of nested sources.union calls, compared to plain `memoizeSource`.
+-    if src ? satisfiesSubpathInvariant && src.satisfiesSubpathInvariant
+-    then src
+-    else memoizeSource src;
+-
+-  # (private) memoizeSource : Source -> Source
+-  #
+-  # Does the work of enforcing the subpath invariant, while avoiding recomputation.
+-  #
+-  # See enforceSubpathInvariant
+-  memoizeSource = src:
+-    let
+-      attrs = toSourceAttributes src;
+-    in
+-      if src?memoized && src.memoized
+-      then src
+-      else
+-        fromSourceAttributes (attrs // {
+-          filter = memoizeSourceFilter attrs.origSrc attrs.filter;
+-        }) // {
+-          memoized = true;
+-          satisfiesSubpathInvariant = true;
+-        };
+-
+-  # See memoizeSource
+-  memoizeSourceFilter = origSrc: fn:
+-    let
+-      makeTree = dir:
+-        mapAttrs (key: type:
+-          let
+-            path' = dir + "/${key}";
+-          in
+-            if fn path' type
+-            then
+-              if type == "directory"
+-              then makeTree path'
+-              else true
+-            else false
+-         ) (builtins.readDir dir);
+-
+-      # This is where the memoization happens
+-      tree = makeTree origSrc;
+-    in
+-      path: _type:
+-        attrByPath (absolutePathComponentsBetween origSrc path) false tree != false;
+-
+ in {
+   inherit
+     pathType
+@@ -548,7 +473,7 @@ in {
      ;
-+
-+  /*
-+    Create a new source by deciding which files, directories, etc to keep.
-+
-+    By reducing the number of files that are available to a derivation, more
-+    evaluations will result in the same hash and therefore do not need to be
-+    rebuilt.
-+
-+    This function is similar to `builtins.filterSource`, but more useful
-+    because it returns a `Source` object that can be used by the other functions
-+    in `lib.sources`.
-+
-+    When nesting `sources.filter` calls, the inner call's predicate is respected
-+    by combining it with the && operator. If you want the opposite effect, the
-+    `sources.extend` function may be of interest.
-+
-+    Type: sources.filter :: (Path -> TypeString -> Bool) -> SourceLike -> Source
-+
-+    Example:
-+      src = lib.sources.filter (path: type: !lib.hasSuffix ".nix" path) ./.;
-+      "${src}"
-+      => "/nix/store/cdklw7jpc3ffjxhvpzwl5aaysay07z0y-source"
-+      src2 = lib.sources.filter (path: type: type == "directory" || lib.hasSuffix ".json" path)
-+      "${src2}"
-+      => "/nix/store/j7l6s884ngkdzzsnw8k3zxflsi6ax492-source"
-+  */
-   filter = _filter;
- }
+ 
+   /*
+-    Create a new source by deciding which files, directories, etc to keep.
++    Use a function to remove files, directories, etc from a source.
+ 
+     By reducing the number of files that are available to a derivation, more
+     evaluations will result in the same hash and therefore do not need to be
