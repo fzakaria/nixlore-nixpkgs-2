@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kmsxx: 2020-08-04 -> 2020-12-18
-Date: Fri, 05 Feb 2021 00:23:48 +0000
-Message-ID: <111976.rc570636925@nixpkgs.nixlore.dev>
-In-Reply-To: <111976.patch.c20b92e21f70@nixpkgs.nixlore.dev>
-References: <111976@nixpkgs.nixlore.dev> <111976.patch.c20b92e21f70@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 00:41:37 +0000
+Message-ID: <111976.rc570643259@nixpkgs.nixlore.dev>
+In-Reply-To: <111976.rc570636925@nixpkgs.nixlore.dev>
+References: <111976@nixpkgs.nixlore.dev> <111976.rc570636925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111976#discussion_r570636925
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111976#discussion_r570643259
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # meson uses CMake to find pybind11, it can't seem to find pybind11 otherwise
 > +  nativeBuildInputs = [ meson ninja pkg-config pybind11 git cmake ];
 
-Did you try if removing pkg-config works?
+Yes, it doesn't build without pkg-config.
