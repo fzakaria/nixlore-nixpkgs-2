@@ -1,24 +1,15 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.readline: fix Setup.hs to work with Cabal 3
-Date: Fri, 05 Feb 2021 20:03:35 +0000
-Message-ID: <111985.rc571219039@nixpkgs.nixlore.dev>
-In-Reply-To: <111985.rc570815793@nixpkgs.nixlore.dev>
-References: <111985@nixpkgs.nixlore.dev> <111985.rc570815793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngcheck: 2.3.0 -> 3.0.2
+Date: Fri, 05 Feb 2021 20:08:59 +0000
+Message-ID: <112039.merged.1612555739@nixpkgs.nixlore.dev>
+In-Reply-To: <112039@nixpkgs.nixlore.dev>
+References: <112039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111985#discussion_r571219039
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112039
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1490,6 +1490,11 @@ self: super: {
->    gi-gtk-hs = assert super.gi-gtk-hs.version == "0.3.8.1"; self.gi-gtk-hs_0_3_9;
->    gi-xlib = assert super.gi-xlib.version == "2.0.8"; self.gi-xlib_2_0_9;
->  
-> +  # Readline uses Distribution.Simple from Cabal 2, in a way that is not
-> +  # compatible with Cabal 3
-> +  readline = unmarkBroken (
-
-Ah true, I will update this
+Merged into master as 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab.
