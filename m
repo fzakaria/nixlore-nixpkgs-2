@@ -1,34 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] gns3-server: Remove stale substituteInPlace
-Date: Fri, 05 Feb 2021 11:08:53 +0000
-Message-ID: <112011.patch.5e3a73dba152@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] k3s: Avoid string conversion
+Date: Fri, 05 Feb 2021 11:08:54 +0000
+Message-ID: <112011.patch.0c9db04497e8@nixpkgs.nixlore.dev>
 In-Reply-To: <112011@nixpkgs.nixlore.dev>
 References: <112011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112011/commits/5e3a73dba15250508bcf1d4c4d42bc2510021e4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112011/commits/0c9db04497e843a227aa2e639adbc4f4a0009880
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/gns3/server.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/k3s/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
-index 62fdfd71f235..5ba6b57d5bd7 100644
---- a/pkgs/applications/networking/gns3/server.nix
-+++ b/pkgs/applications/networking/gns3/server.nix
-@@ -34,10 +34,8 @@ in python.pkgs.buildPythonPackage {
+diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+index 5a7d953a0695..739992e6bc0b 100644
+--- a/pkgs/applications/networking/cluster/k3s/default.nix
++++ b/pkgs/applications/networking/cluster/k3s/default.nix
+@@ -120,7 +120,7 @@ let
+   # with generated bindata yet.
+   k3sBuildStage1 = buildGoPackage rec {
+     name = "k3s-build-1";
+-    version = "${k3sVersion}";
++    version = k3sVersion;
+ 
+     goPackagePath = "github.com/rancher/k3s";
+ 
+@@ -160,7 +160,7 @@ let
    };
+   k3sBin = buildGoPackage rec {
+     name = "k3s-bin";
+-    version = "${k3sVersion}";
++    version = k3sVersion;
  
-   postPatch = ''
--    # yarl 1.4+ only requires Python 3.6+
-     substituteInPlace requirements.txt \
--      --replace "aiohttp==3.6.2" "aiohttp>=3.6.2" \
--      --replace "yarl==1.3.0" ""
-+      --replace "aiohttp==3.6.2" "aiohttp>=3.6.2"
-   '';
+     goPackagePath = "github.com/rancher/k3s";
  
-   propagatedBuildInputs = with python.pkgs; [
