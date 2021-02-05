@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: format overrides.nix with nixpkgs-fmt 1.0
-Date: Fri, 05 Feb 2021 14:08:25 +0000
-Message-ID: <112022.merged.1612534105@nixpkgs.nixlore.dev>
-In-Reply-To: <112022@nixpkgs.nixlore.dev>
-References: <112022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: add xdg_utils to runtime deps
+Date: Fri, 05 Feb 2021 14:09:35 +0000
+Message-ID: <112028.rc570992177@nixpkgs.nixlore.dev>
+In-Reply-To: <112028.patch.6c609628688c@nixpkgs.nixlore.dev>
+References: <112028@nixpkgs.nixlore.dev> <112028.patch.6c609628688c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112028#discussion_r570992177
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd76c102fc4286af63b1460cfa5d8588bba717ed.
+> diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
+> @@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
+>    buildInputs = [ gsettings-desktop-schemas ] ++ systemLibs;
+> +  propagatedBuildInputs = [ xdg_utils ];
+
+Can we reuse the existing wrapper?
