@@ -1,27 +1,27 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/thinkfan: rewrite for 1.2 update
-Date: Fri, 05 Feb 2021 17:40:58 +0000
-Message-ID: <111624.rc571138816@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 17:42:29 +0000
+Message-ID: <111624.rc571139658@nixpkgs.nixlore.dev>
 In-Reply-To: <111624.patch.02b872310d6a@nixpkgs.nixlore.dev>
 References: <111624@nixpkgs.nixlore.dev> <111624.patch.02b872310d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111624#discussion_r571138816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111624#discussion_r571139658
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
-> @@ -5,49 +5,80 @@ with lib;
+> @@ -59,76 +90,77 @@ in {
 > [...]
-> +          A list of values to be added to the temperature of each sensor,
-> +          can be used to equalize small discrepancies in temperature ratings.
-> +        '';
-> +      };
-> +    };
-> +  };
+>          description = ''
+> -          (LEVEL, LOW, HIGH)
+> +          [LEVEL LOW HIGH]
 > +
-> +  # removes NixOS special and unused attributes
+>            LEVEL is the fan level to use (0-7 with thinkpad_acpi).
+>            LOW is the temperature at which to step down to the previous level.
+>            HIGH is the temperature at which to step up to the next level.
+>            All numbers are integers.
 
-should it be generalized and put in lib? cc @Infinisil
+can you also mention what "level auto" does?
