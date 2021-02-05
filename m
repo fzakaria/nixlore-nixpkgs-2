@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yams: init at 0.7.3
-Date: Fri, 05 Feb 2021 16:53:55 +0000
-Message-ID: <110887.merged.1612544035@nixpkgs.nixlore.dev>
-In-Reply-To: <110887@nixpkgs.nixlore.dev>
-References: <110887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
+Date: Fri, 05 Feb 2021 17:15:27 +0000
+Message-ID: <110615.c774166936@nixpkgs.nixlore.dev>
+In-Reply-To: <110615@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-774166936
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c25f19bd15c6d7ddbb26aa43a53f8c57b1d0c4c9.
+Have you tested headphones? I just tried connecting cable-based, but pipewire does no longer switch to them.
