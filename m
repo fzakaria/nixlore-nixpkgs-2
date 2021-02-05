@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ggPeti" <ggPeti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbstluftwm: Add option to specify package
-Date: Fri, 05 Feb 2021 13:37:07 +0000
-Message-ID: <111312.c774037404@nixpkgs.nixlore.dev>
-In-Reply-To: <111312@nixpkgs.nixlore.dev>
-References: <111312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libav: mark as insecure
+Date: Fri, 05 Feb 2021 13:50:04 +0000
+Message-ID: <111330.r584352907@nixpkgs.nixlore.dev>
+In-Reply-To: <111330@nixpkgs.nixlore.dev>
+References: <111330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111312#issuecomment-774037404
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#pullrequestreview-584352907
+X-GitHub-Login: ggPeti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash and we can merge.
+Approved.
+
+Reviewed-by: ggPeti <ggPeti@users.noreply.github.com>
