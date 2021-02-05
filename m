@@ -1,44 +1,35 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/service-runner: fix evaluation
-Date: Fri, 05 Feb 2021 12:27:57 +0000
-Message-ID: <112019.patch.948637588775@nixpkgs.nixlore.dev>
-In-Reply-To: <112019@nixpkgs.nixlore.dev>
-References: <112019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailcap: 2.1.48 -> 2.1.49
+Date: Fri, 05 Feb 2021 12:28:35 +0000
+Message-ID: <112020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112019/commits/9486375887757abc92b78fe961f598b41b9353c3
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112020
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to: nixos/systemd: allow preStart with other ExecStartPre cmdlines #109976
+update version and move manpage to correct section
 
-As the additional ExecStartPre and ExecStartPost are now lists, update
-their processing by service-runner.nix
+###### Motivation for this change
+
+New version of mailcap, also moves manpage to correct section (changed in upstream)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/testing/service-runner.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/testing/service-runner.nix b/nixos/modules/testing/service-runner.nix
-index 99a9f979068d..76e9d4a68c41 100644
---- a/nixos/modules/testing/service-runner.nix
-+++ b/nixos/modules/testing/service-runner.nix
-@@ -52,7 +52,7 @@ let
- 
-       # Run the ExecStartPre program.  FIXME: this could be a list.
-       my $preStart = <<END_CMD;
--      ${service.serviceConfig.ExecStartPre or ""}
-+      ${concatStringsSep "\n" (service.serviceConfig.ExecStartPre or [])}
-       END_CMD
-       if (defined $preStart && $preStart ne "\n") {
-           print STDERR "running ExecStartPre: $preStart\n";
-@@ -79,7 +79,7 @@ let
- 
-       # Run the ExecStartPost program.
-       my $postStart = <<END_CMD;
--      ${service.serviceConfig.ExecStartPost or ""}
-+      ${concatStringsSep "\n" (service.serviceConfig.ExecStartPost or [])}
-       END_CMD
-       if (defined $postStart && $postStart ne "\n") {
-           print STDERR "running ExecStartPost: $postStart\n";
+GitHub: https://github.com/NixOS/nixpkgs/pull/112020
+base-commit: 9e1c01f5002225133ea164c0edbae2ed42d8c107
