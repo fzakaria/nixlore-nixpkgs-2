@@ -1,23 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Kritnich" <Kritnich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: 10.2.0 -> 10.2.1
-Date: Fri, 05 Feb 2021 20:35:43 +0000
-Message-ID: <112025.r584687382@nixpkgs.nixlore.dev>
-In-Reply-To: <112025@nixpkgs.nixlore.dev>
-References: <112025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcb2gcode: 2.1.0 -> 2.2.2
+Date: Fri, 05 Feb 2021 20:42:22 +0000
+Message-ID: <111804.r584691857@nixpkgs.nixlore.dev>
+In-Reply-To: <111804@nixpkgs.nixlore.dev>
+References: <111804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112025#pullrequestreview-584687382
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111804#pullrequestreview-584691857
+X-GitHub-Login: Kritnich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-change looks ok
-
-tests are sucessfull
-
-darwin tests still in queue.
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+Reviewed-by: Kritnich <Kritnich@users.noreply.github.com>
