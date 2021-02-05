@@ -1,59 +1,36 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] lib.sources.filter: init
+Subject: [PATCH 0/2] python3Packages.pymyq: 2.0.14 -> 3.0.0
 Date: Fri, 05 Feb 2021 23:28:54 +0000
-Message-ID: <112083.patch.e1a863c2ec14@nixpkgs.nixlore.dev>
-In-Reply-To: <112083@nixpkgs.nixlore.dev>
-References: <112083@nixpkgs.nixlore.dev>
+Message-ID: <112084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/e1a863c2ec147cd00c3fa8638cca8eb3b179d3ff
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112084
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/sources.nix      |  2 ++
- lib/tests/sources.sh | 11 +++++++++++
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 3.0.0.
 
-diff --git a/lib/sources.nix b/lib/sources.nix
-index 4137a01515d2..33cc8186fd58 100644
---- a/lib/sources.nix
-+++ b/lib/sources.nix
-@@ -97,6 +97,7 @@ let
-       filter = path: type: filter path type && orig.filter path type;
-       name = if name != null then name else orig.name;
-     };
-+  _filter = fn: src: cleanSourceWith { filter = fn; inherit src; };
- 
-   # sources.union : Source -> Source -> Source
-   # sources.union a b
-@@ -382,4 +383,5 @@ in {
-     trace
-     union
-     ;
-+  filter = _filter;
- }
-diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
-index 8dc429d9a1c9..115c012406a6 100755
---- a/lib/tests/sources.sh
-+++ b/lib/tests/sources.sh
-@@ -47,6 +47,17 @@ dir="$(nix eval --raw '(with import <nixpkgs/lib>; "${
- EOF
- ) || die "cleanSourceWith 1"
- 
-+
-+dir="$(nix eval --raw '(with import <nixpkgs/lib>; "${
-+  sources.filter (path: type: ! hasSuffix ".bar" path) ./.
-+}")')"
-+(cd $dir; find) | sort -f | diff -U10 - <(cat <<EOF
-+.
-+./module.o
-+./README.md
-+EOF
-+) || die "sources.filter"
-+
- dir="$(nix eval --raw '(with import <nixpkgs/lib>; "${
-   cleanSourceWith { src = cleanSource '"$work"'; filter = path: type: ! hasSuffix ".bar" path; }
- }")')"
+Change log: https://github.com/arraylabs/pymyq/releases/tag/v3.0.0
+
+Add [pkcs](https://github.com/RomeoDespres/pkce) as a new requirement.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112084
+base-commit: 7467ba0b1d7aa64dcb98b3c6235a33e1b4892a8a
