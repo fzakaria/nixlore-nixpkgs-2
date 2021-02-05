@@ -1,36 +1,33 @@
-From: "Damien Diederen" <dd@crosstwine.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] debBuild: Fix for "cannot coerce a set to a string"
-Date: Fri, 05 Feb 2021 20:26:01 +0000
-Message-ID: <112073.patch.56124f3e66ea@nixpkgs.nixlore.dev>
-In-Reply-To: <112073@nixpkgs.nixlore.dev>
-References: <112073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kube3d: 4.0.0 -> 4.1.0
+Date: Fri, 05 Feb 2021 20:37:51 +0000
+Message-ID: <112074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112073/commits/56124f3e66ea302818e979e5f86f1464f6340270
-X-GitHub-Login: ztzg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112074
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix won't let us turn `lib` into an environment variable.
+###### Motivation for this change
 
-As discussed here:
+Bump kube3d to `4.1.0`
 
-  https://github.com/NixOS/nixpkgs/pull/111672#issuecomment-773484089
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/release/debian-build.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/release/debian-build.nix b/pkgs/build-support/release/debian-build.nix
-index 9ac335d288a5..2ab9ebb85f8d 100644
---- a/pkgs/build-support/release/debian-build.nix
-+++ b/pkgs/build-support/release/debian-build.nix
-@@ -22,7 +22,7 @@ vmTools.runInLinuxImage (stdenv.mkDerivation (
-     prePhases = "installExtraDebsPhase sysInfoPhase";
-   }
- 
--  // removeAttrs args ["vmTools"] //
-+  // removeAttrs args ["vmTools" "lib"] //
- 
-   {
-     name = name + "-" + diskImage.name + (if src ? version then "-" + src.version else "");
+GitHub: https://github.com/NixOS/nixpkgs/pull/112074
+base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
