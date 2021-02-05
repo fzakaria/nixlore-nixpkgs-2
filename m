@@ -1,37 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: outdated PureScript Spago; go to 0.19.1
-Date: Fri, 05 Feb 2021 10:09:48 +0000
-Message-ID: <112002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.4.57862.0110 -> 5.5.6981.0202
+Date: Fri, 05 Feb 2021 10:13:58 +0000
+Message-ID: <111992.c773937167@nixpkgs.nixlore.dev>
+In-Reply-To: <111992@nixpkgs.nixlore.dev>
+References: <111992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112002
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111992#issuecomment-773937167
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name:
-
-current version: 0.19.0
-desired version: 0.19.1
-
-###### Notify maintainers
-
-maintainers: @cdepillabout
-
-###### Note for maintainers
-
-dhall version updated
-https://github.com/purescript/spago/pull/739
-windows cache fix
-https://github.com/purescript/spago/pull/741
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112002
+I think this should be backported as well as it depends on external services, similar to dropbox.
