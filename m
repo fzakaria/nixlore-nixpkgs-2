@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2021.0 -> 1.2021.1
-Date: Fri, 05 Feb 2021 14:16:13 +0000
-Message-ID: <112037.patch.0a23b3dd9403@nixpkgs.nixlore.dev>
-In-Reply-To: <112037@nixpkgs.nixlore.dev>
-References: <112037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clojure-lsp: migrate to GraalVM
+Date: Fri, 05 Feb 2021 14:16:45 +0000
+Message-ID: <111864.c774058847@nixpkgs.nixlore.dev>
+In-Reply-To: <111864@nixpkgs.nixlore.dev>
+References: <111864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112037/commits/0a23b3dd94032290c5c4165041443a12f6fe2db5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111864#issuecomment-774058847
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index 0355c65ac6c1..eb267e6007a4 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2021.0";
-+  version = "1.2021.1";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
--    sha256 = "sha256-QERrsTB8GO+B8DZkl1Ruru9Bw+uL9ojQbJ321sbqIws=";
-+    sha256 = "sha256-FOM+hao1lx6EJMccbhLzvVVmCR3F/igHTGN1vhhdmdQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Commit f6490f2 is building clojure-lsp completely from source. It will not work since `clojure-lsp` needs GraalVM 21.0.0 to compile, but since it is not working right now I decided to push this refactoring.
