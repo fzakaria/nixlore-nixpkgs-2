@@ -1,40 +1,75 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] clj-kondo: 2020.12.12 -> 2021.02.13
+Subject: [PATCH 1/1] python3Packages.pywizlight: 0.4.1 -> 0.4.4
 Date: Fri, 05 Feb 2021 15:13:23 +0000
-Message-ID: <112042.patch.e2016601d96c@nixpkgs.nixlore.dev>
-In-Reply-To: <112042@nixpkgs.nixlore.dev>
-References: <112042@nixpkgs.nixlore.dev>
+Message-ID: <112043.patch.0e669b9e5144@nixpkgs.nixlore.dev>
+In-Reply-To: <112043@nixpkgs.nixlore.dev>
+References: <112043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112042/commits/e2016601d96c5b4a028b8627d572318a19b15aae
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112043/commits/0e669b9e514427648f9d8509db493eacfff4285e
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/clj-kondo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pywizlight/default.nix     | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
-index 0cc386b657c7..5539489afb02 100644
---- a/pkgs/development/tools/clj-kondo/default.nix
-+++ b/pkgs/development/tools/clj-kondo/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/pywizlight/default.nix b/pkgs/development/python-modules/pywizlight/default.nix
+index 32baa25e52e7..28d7921e244d 100644
+--- a/pkgs/development/python-modules/pywizlight/default.nix
++++ b/pkgs/development/python-modules/pywizlight/default.nix
+@@ -1,19 +1,21 @@
+ { lib
+-, buildPythonPackage
+-, fetchFromGitHub
+ , asyncio-dgram
++, buildPythonPackage
+ , click
++, fetchFromGitHub
++, pytest-asyncio
++, pytestCheckHook
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "clj-kondo";
--  version = "2020.12.12";
-+  version = "2021.02.13";
+ buildPythonPackage rec {
+   pname = "pywizlight";
+-  version = "0.4.1";
++  version = "0.4.4";
  
-   reflectionJson = fetchurl {
-     name = "reflection.json";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "27b8a82fb613803ab9c712866b7cc89c40fcafc4ac3af178c11b4ed7549934dc";
-+    sha256 = "sha256-Rq7W5sP9nRB0TGRUSQIyC3U568uExmcM/gd+1HjAqac=";
+   src = fetchFromGitHub {
+     owner = "sbidy";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0kyhyda28zbni9sjv6kvky6wlhqldl47niddgpbjsv5dlb9xvxns";
++    sha256 = "139jnmyyfd8cq0xnxqbffkyjmy79gcpiwqmcn2dy27nz3608c1qv";
    };
  
-   dontUnpack = true;
+   propagatedBuildInputs = [
+@@ -21,13 +23,24 @@ buildPythonPackage rec {
+     click
+   ];
+ 
+-  # no tests are present
+-  doCheck = false;
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  # Tests requires network features (e. g., discovery testing)
++  disabledTests = [
++    "test_Bulb_Discovery"
++    "test_timeout"
++    "test_timeout_PilotBuilder"
++  ];
++
+   pythonImportsCheck = [ "pywizlight" ];
+ 
+   meta = with lib; {
+     description = "Python connector for WiZ light bulbs";
+     homepage = "https://github.com/sbidy/pywizlight";
++    changelog = "https://github.com/sbidy/pywizlight/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
