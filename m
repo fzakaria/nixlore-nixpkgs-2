@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flavours: init at 0.3.5
-Date: Fri, 05 Feb 2021 12:31:22 +0000
-Message-ID: <112017.r584294309@nixpkgs.nixlore.dev>
-In-Reply-To: <112017@nixpkgs.nixlore.dev>
-References: <112017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcap: 2.1.48 -> 2.1.49
+Date: Fri, 05 Feb 2021 12:32:04 +0000
+Message-ID: <112020.rc570935824@nixpkgs.nixlore.dev>
+In-Reply-To: <112020.rc570934517@nixpkgs.nixlore.dev>
+References: <112020@nixpkgs.nixlore.dev> <112020.rc570934517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112017#pullrequestreview-584294309
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112020#discussion_r570935824
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
+> @@ -1,23 +1,23 @@
+> [...]
+> -  sha256 = "08d0avz8971hkggd60dk9yyd14izz24yag3prpfafbvm670jlmqg";
+> +  sha256 = "1nl6zv6lwjyg85m7ffxlfy9gmhicg76l7iiy3qnn2vhkmaxipmcy";
+>  
+>    postFetch = ''
+>      tar -xavf $downloadedFile --strip-components=1
+>      substituteInPlace mailcap --replace "/usr/bin/" ""
+> -    gzip mailcap.4
+> +    gzip mailcap.5
+
+I will check. I merely adapted the existing recipe.
