@@ -1,17 +1,22 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx SSL stapling fails when service starts before network is online
-Date: Fri, 05 Feb 2021 22:56:59 +0000
-Message-ID: <112001.c774332738@nixpkgs.nixlore.dev>
-In-Reply-To: <112001@nixpkgs.nixlore.dev>
-References: <112001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 4.5.0 -> 4.6.0
+Date: Fri, 05 Feb 2021 23:09:49 +0000
+Message-ID: <111687.c774336953@nixpkgs.nixlore.dev>
+In-Reply-To: <111687@nixpkgs.nixlore.dev>
+References: <111687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112001#issuecomment-774332738
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111687#issuecomment-774336953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am a bit afraid to enable it as it slows down bootup. This will cause nginx to take up to 90 seconds to start up if for example you start it on a server without internet...
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-such a server cannot use stapling, so this is a bit moot
+Result of `nixpkgs-review pr 111687` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- wolfssl
