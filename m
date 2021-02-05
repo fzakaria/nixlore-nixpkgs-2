@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.52.1 -> 1.53.0
-Date: Fri, 05 Feb 2021 13:48:06 +0000
-Message-ID: <112018.c774043193@nixpkgs.nixlore.dev>
-In-Reply-To: <112018@nixpkgs.nixlore.dev>
-References: <112018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] palemoon: 28.17.0 -> 29.0.0, switch to gtk3
+Date: Fri, 05 Feb 2021 13:48:26 +0000
+Message-ID: <112030.r584351424@nixpkgs.nixlore.dev>
+In-Reply-To: <112030@nixpkgs.nixlore.dev>
+References: <112030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112018#issuecomment-774043193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112030#pullrequestreview-584351424
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 112018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- vscode
-- vscode-with-extensions
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
