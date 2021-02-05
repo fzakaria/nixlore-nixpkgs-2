@@ -1,19 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 6.0-rc4 -> 6.1 / wineStable: 5.0.3 -> 6.0
-Date: Fri, 05 Feb 2021 23:21:25 +0000
-Message-ID: <112034.r584772102@nixpkgs.nixlore.dev>
-In-Reply-To: <112034@nixpkgs.nixlore.dev>
-References: <112034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sacc: 1.02 -> 1.03
+Date: Fri, 05 Feb 2021 23:25:13 +0000
+Message-ID: <111888.merged.1612567513@nixpkgs.nixlore.dev>
+In-Reply-To: <111888@nixpkgs.nixlore.dev>
+References: <111888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112034#pullrequestreview-584772102
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Ran a program that didn't work in previous versions.
-
-Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
+Merged into master as ac7749d53b37be7497d2b55562b23caf50023aeb.
