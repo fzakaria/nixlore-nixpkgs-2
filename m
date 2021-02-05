@@ -1,31 +1,96 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] labwc: init at 2021-01-12
-Date: Fri, 05 Feb 2021 20:50:11 +0000
-Message-ID: <112075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labwc: init at 2021-01-12
+Date: Fri, 05 Feb 2021 20:50:12 +0000
+Message-ID: <112075.patch.d3060cb33f16@nixpkgs.nixlore.dev>
+In-Reply-To: <112075@nixpkgs.nixlore.dev>
+References: <112075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112075/commits/d3060cb33f1621181af4b6df6ddba5e8c38efeea
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112075
-base-commit: 2a0677fd9aa6c7e4aeccc5dd197fb2385b0fca8e
+ .../window-managers/labwc/default.nix         | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/labwc/default.nix
+
+diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
+new file mode 100644
+index 000000000000..3ebab2f62bf4
+--- /dev/null
++++ b/pkgs/applications/window-managers/labwc/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, meson
++, ninja
++, cairo
++, glib
++, libinput
++, libxml2
++, pandoc
++, pango
++, wayland
++, wayland-protocols
++, wlroots
++, libxcb
++, libxkbcommon
++, xwayland
++}:
++
++stdenv.mkDerivation rec {
++  pname = "labwc";
++  version = "unstable-2021-01-12";
++
++  src = fetchFromGitHub {
++    owner = "johanmalm";
++    repo = pname;
++    rev = "2a7086d9f7367d4a81bce58a6f7fc6614bbfbdb3";
++    sha256 = "ECwEbWkCjktNNtbLSCflOVlEyxkg4XTfRevq7+qQ2IA=";
++  };
++
++  nativeBuildInputs = [ pkg-config meson ninja pandoc ];
++  buildInputs = [
++    cairo
++    glib
++    libinput
++    libxml2
++    pango
++    wayland
++    wayland-protocols
++    wlroots
++    libxcb
++    libxkbcommon
++    xwayland
++  ];
++
++  mesonFlags = [ "-Dxwayland=enabled" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/johanmalm/labwc";
++    description = "Openbox alternative for Wayland";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++  };
++}
++# TODO: report a SIGSEGV when labwc starts inside a started Wayland window
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9bb455341e59..b92fa46b667f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23176,6 +23176,8 @@ in
+ 
+   lame = callPackage ../development/libraries/lame { };
+ 
++  labwc = callPackage ../applications/window-managers/labwc { };
++
+   larswm = callPackage ../applications/window-managers/larswm { };
+ 
+   lash = callPackage ../applications/audio/lash { };
