@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailcap: 2.1.48 -> 2.1.49
-Date: Fri, 05 Feb 2021 12:29:28 +0000
-Message-ID: <112020.rc570934517@nixpkgs.nixlore.dev>
-In-Reply-To: <112020.patch.607e239d75c4@nixpkgs.nixlore.dev>
-References: <112020@nixpkgs.nixlore.dev> <112020.patch.607e239d75c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maddy: init at 0.4.3
+Date: Fri, 05 Feb 2021 12:30:18 +0000
+Message-ID: <112005.c774004528@nixpkgs.nixlore.dev>
+In-Reply-To: <112005@nixpkgs.nixlore.dev>
+References: <112005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112020#discussion_r570934517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112005#issuecomment-774004528
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
-> @@ -1,23 +1,23 @@
-> [...]
-> -  sha256 = "08d0avz8971hkggd60dk9yyd14izz24yag3prpfafbvm670jlmqg";
-> +  sha256 = "1nl6zv6lwjyg85m7ffxlfy9gmhicg76l7iiy3qnn2vhkmaxipmcy";
->  
->    postFetch = ''
->      tar -xavf $downloadedFile --strip-components=1
->      substituteInPlace mailcap --replace "/usr/bin/" ""
-> -    gzip mailcap.4
-> +    gzip mailcap.5
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Isn't this done automatically?
+Result of `nixpkgs-review pr 112005` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- maddy
