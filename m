@@ -1,27 +1,22 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.h3: 3.7.0 -> 3.7.1
-Date: Fri, 05 Feb 2021 16:15:08 +0000
-Message-ID: <111968.rc571082252@nixpkgs.nixlore.dev>
-In-Reply-To: <111968.rc570725109@nixpkgs.nixlore.dev>
-References: <111968@nixpkgs.nixlore.dev> <111968.rc570725109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: add xdg_utils to runtime deps
+Date: Fri, 05 Feb 2021 16:16:02 +0000
+Message-ID: <112028.rc571082913@nixpkgs.nixlore.dev>
+In-Reply-To: <112028.rc570992177@nixpkgs.nixlore.dev>
+References: <112028@nixpkgs.nixlore.dev> <112028.rc570992177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111968#discussion_r571082252
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112028#discussion_r571082913
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
-> @@ -1,35 +1,37 @@
-> [...]
-> -    sha256 = "cd27fc8ecd9183f93934079b7c986401f499030ff2e2171eace9de462fab561d";
-> +    sha256 = "16pa023rdrw5iylky0y1mycz8pkfdwchr531w7grpyn0n06ym5w0";
->    };
+> diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
+> @@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
 >  
-> -  patches = [
-> -    ./disable-custom-install.patch
-> -    ./hardcode-h3-path.patch
-> -  ];
+>    nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
+>    buildInputs = [ gsettings-desktop-schemas ] ++ systemLibs;
+> +  propagatedBuildInputs = [ xdg_utils ];
 
-Yes, I think that's correct. These patches definitely don't apply cleanly anymore, so I didn't bother.
+Is there a benefit in using the wrapper? I think this much clearer.
