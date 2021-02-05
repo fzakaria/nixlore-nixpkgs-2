@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: init at 0.10.1
-Date: Fri, 05 Feb 2021 16:55:03 +0000
-Message-ID: <112004.rc571109140@nixpkgs.nixlore.dev>
-In-Reply-To: <112004.patch.6aaa89b38da1@nixpkgs.nixlore.dev>
-References: <112004@nixpkgs.nixlore.dev> <112004.patch.6aaa89b38da1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enable spice usb redirection when libvirtd is enabled
+Date: Fri, 05 Feb 2021 16:57:06 +0000
+Message-ID: <112051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112004#discussion_r571109140
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112051
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    repo = "tremor-runtime";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-fSyIwA9duYVRwrfbSnj6lqxpMlvKO0HWuoE34wSxsaw=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-6yJPlCYuQnSg3xDG/WwoUoHsYGsW7MlegmckhJKildc=";
-> +
-> +  nativeBuildInputs = [ cmake pkg-config clang gcc ];
+this allows virt-manager to just work when libvirtd is enabled.
 
-Do we really need clang and gcc on linux and darwin?
+Fixes #106594
+
+tested in nixos-rebuild build-vm
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112051
+base-commit: c25f19bd15c6d7ddbb26aa43a53f8c57b1d0c4c9
