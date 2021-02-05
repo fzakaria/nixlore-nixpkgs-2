@@ -1,31 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] duf: 0.5.0 -> 0.6.0, other cleanups, add me as maintainer to some packages
-Date: Fri, 05 Feb 2021 11:08:51 +0000
-Message-ID: <112011@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] pythonPackages.jupyterhub-systemdspawner: Disable tests
+Date: Fri, 05 Feb 2021 11:08:52 +0000
+Message-ID: <112011.patch.c3c8cb0f814a@nixpkgs.nixlore.dev>
+In-Reply-To: <112011@nixpkgs.nixlore.dev>
+References: <112011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112011/commits/c3c8cb0f814a60e98777b37b02d0000f9206697b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112011
-base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
+ .../python-modules/jupyterhub-systemdspawner/default.nix       | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+index 71fba8a12225..bd3e073a7724 100644
+--- a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
++++ b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+@@ -28,6 +28,9 @@ buildPythonPackage rec {
+       --replace "/bin/bash" "${bash}/bin/bash"
+   '';
+ 
++  # no tests
++  doCheck = false;
++
+   meta = with lib; {
+     description = "JupyterHub Spawner using systemd for resource isolation";
+     homepage = "https://github.com/jupyterhub/systemdspawner";
