@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.primer3: fix build on darwin
-Date: Fri, 05 Feb 2021 15:35:16 +0000
-Message-ID: <112026.merged.1612539316@nixpkgs.nixlore.dev>
-In-Reply-To: <112026@nixpkgs.nixlore.dev>
-References: <112026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Partial Revert "darwin: add impure-cmds"
+Date: Fri, 05 Feb 2021 15:38:01 +0000
+Message-ID: <112006.merged.1612539481@nixpkgs.nixlore.dev>
+In-Reply-To: <112006@nixpkgs.nixlore.dev>
+References: <112006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112006
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb2e6ba5c4c3d0d3c36e1cb9451c71152310c567.
+Merged into master as 580c2e4ec79087a3fca74669a187ef5328ce526b.
