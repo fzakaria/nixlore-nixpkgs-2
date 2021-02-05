@@ -1,77 +1,31 @@
-From: "Rovanion Luckey" <rovanion.luckey@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/prometheus: Added system tests for prometheus-slurm-exporter
-Date: Fri, 05 Feb 2021 11:02:45 +0000
-Message-ID: <112010.patch.3d5812516e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <112010@nixpkgs.nixlore.dev>
-References: <112010@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] duf: 0.5.0 -> 0.6.0, other cleanups, add me as maintainer to some packages
+Date: Fri, 05 Feb 2021 11:08:51 +0000
+Message-ID: <112011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010/commits/3d5812516e5ea4cdc2cc8aa4018f50f992fd2254
-X-GitHub-Login: Rovanion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/exporters/slurm.nix |  5 ++--
- nixos/tests/prometheus-exporters.nix          | 29 +++++++++++++++++++
- 2 files changed, 32 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix b/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix
-index 00bd49361433..b68f36dd4593 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/slurm.nix
-@@ -10,10 +10,11 @@ in
-   serviceOpts = {
-     serviceConfig = {
-       ExecStart = ''
--        ${pkgs.prometheus-slurm-exporter}/bin/slurm_exporter \
--          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+        ${pkgs.prometheus-slurm-exporter}/bin/prometheus-slurm-exporter \
-+          --listen-address "${cfg.listenAddress}:${toString cfg.port}" \
-           ${concatStringsSep " \\\n  " cfg.extraFlags}
-       '';
-+      Environment = [ "PATH=${pkgs.slurm}/bin/" ];
-     };
-   };
- }
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 89d17c9de8c0..5014cdde6292 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -699,6 +699,35 @@ let
-       '';
-     };
- 
-+    slurm = {
-+      exporterConfig = {
-+        enable = true;
-+      };
-+      exporterTest = ''
-+        wait_for_unit("slurmctld.service")
-+        succeed("sinfo")
-+        wait_for_unit("prometheus-slurm-exporter.service")
-+        wait_for_open_port(9341)
-+        wait_until_succeeds(
-+            "curl -sSf localhost:9341/metrics | grep '{}' | grep -qv ' 0$'".format(
-+                "slurm_cpus_idle"
-+            )
-+        )
-+      '';
-+      metricProvider = {
-+        services.slurm = {
-+          server.enable = true;
-+          client.enable = true;
-+          controlMachine = "slurm";
-+          nodeName = [ "slurm CPUs=1 State=UNKNOWN" ];
-+          partitionName = [ "debug Nodes=slurm Default=YES MaxTime=INFINITE State=UP" ];
-+        };
-+        systemd.tmpfiles.rules = [
-+          "f /etc/munge/munge.key 0400 munge munge - mungeverryweakkeybuteasytointegratoinatest"
-+        ];
-+      };
-+    };
-+
-     smokeping = {
-       exporterConfig = {
-         enable = true;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112011
+base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
