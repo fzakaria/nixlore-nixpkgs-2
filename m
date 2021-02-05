@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-pushgateway: 1.3.1 -> 1.4.0
-Date: Fri, 05 Feb 2021 15:06:54 +0000
-Message-ID: <112040.patch.96270247aed6@nixpkgs.nixlore.dev>
-In-Reply-To: <112040@nixpkgs.nixlore.dev>
-References: <112040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] farbfeld: enable on darwin
+Date: Fri, 05 Feb 2021 15:07:28 +0000
+Message-ID: <112041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112040/commits/96270247aed6319e9e681a1dfcf4bd42ebdba0f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112041
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/pushgateway.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+* enable on darwin
+* fetchgit -> fetchurl
+* add homepage
 
-diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-index 6eb9b4eb580d..0bdb0680ae9d 100644
---- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
-+++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "pushgateway";
--  version = "1.3.1";
-+  version = "1.4.0";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/prometheus/pushgateway";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "prometheus";
-     repo = "pushgateway";
--    sha256 = "sha256-z8xM9rq7wKH7bwzjSmGh+2pO5Y10szmIH82ztRrOCNs=";
-+    sha256 = "sha256-230JgG+TtAuopkkcUda+0hl8E6WXOtTUygWoyorLiEU=";
-   };
- 
-   buildUser = "nix@nixpkgs";
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112041
+base-commit: 686d43fb39079ebda5c684ebd783f88b86dcb4a0
