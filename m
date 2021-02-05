@@ -1,42 +1,16 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oauth2_proxy: 6.1.1 -> 7.0.0
-Date: Fri, 05 Feb 2021 07:12:02 +0000
-Message-ID: <111987.patch.da35462fd697@nixpkgs.nixlore.dev>
-In-Reply-To: <111987@nixpkgs.nixlore.dev>
-References: <111987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/venus: drop module since quite old and gets no updates
+Date: Fri, 05 Feb 2021 07:19:17 +0000
+Message-ID: <111714.c773846471@nixpkgs.nixlore.dev>
+In-Reply-To: <111714@nixpkgs.nixlore.dev>
+References: <111714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111987/commits/da35462fd6976852ad05b66c0bc88b1f07ee9079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111714#issuecomment-773846471
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/oauth2_proxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/oauth2_proxy/default.nix b/pkgs/servers/oauth2_proxy/default.nix
-index 4fd6a398a30d..8e57e253435a 100644
---- a/pkgs/servers/oauth2_proxy/default.nix
-+++ b/pkgs/servers/oauth2_proxy/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "oauth2-proxy";
--  version = "6.1.1";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "oauth2-proxy";
--    sha256 = "10vvib4089yywd10kigjszsfxkzv8xzj7dy3wr5df8h80rcfa74n";
-+    sha256 = "sha256-yH60mfuYRv31I0DOEtWxqGCzKOwDYsQh4yjvYO3vq3I=";
-     rev = "v${version}";
-   };
- 
--  vendorSha256 = "0z8ibmpil899xvjaw7siswy22shjhx17a6lnjpr62paqdxy1sfwc";
-+  vendorSha256 = "sha256-kclpoZ33JOciP2IUCQZB5idA7rgbWxPPFNwZU+pEJFU=";
- 
-   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
-   buildFlagsArray = ("-ldflags=-X main.VERSION=${version}");
+@cole-h Done, but in a different order. I figured first removing the module and then removing the package does not break things, since the module depends on the package. 
+Happy to change the order though if I missed something
