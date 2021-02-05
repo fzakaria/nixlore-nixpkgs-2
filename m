@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: document adminpassFile permissions
-Date: Fri, 05 Feb 2021 11:59:33 +0000
-Message-ID: <109144.c773990319@nixpkgs.nixlore.dev>
-In-Reply-To: <109144@nixpkgs.nixlore.dev>
-References: <109144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] modules-closure.sh: rewrite to use modinfo + small rust program
+Date: Fri, 05 Feb 2021 14:50:40 +0000
+Message-ID: <109094.c774078827@nixpkgs.nixlore.dev>
+In-Reply-To: <109094@nixpkgs.nixlore.dev>
+References: <109094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109144#issuecomment-773990319
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109094#issuecomment-774078827
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as 7f1d27f333f2b7d4687505954bae2df01d483f2c.
+fwiw I agree with @samueldr that we shouldn’t introduce new compiler toolchains until we are 100% certain they do not degrade bootstrapping and/or cross. These things are hard enough to do as-is, and incredibly worthwhile, so we shouldn’t risk them for small optional improvements. (As opposed to e.g. MacOS support, which should be at most a secondary concern to non MacOS users.)
