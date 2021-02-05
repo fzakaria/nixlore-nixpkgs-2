@@ -1,20 +1,15 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
-Date: Fri, 05 Feb 2021 21:38:48 +0000
-Message-ID: <110365.c774302594@nixpkgs.nixlore.dev>
-In-Reply-To: <110365@nixpkgs.nixlore.dev>
-References: <110365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.dash-renderer: 1.8.3 -> 1.9.0
+Date: Fri, 05 Feb 2021 23:18:29 +0000
+Message-ID: <110299.c774339724@nixpkgs.nixlore.dev>
+In-Reply-To: <110299@nixpkgs.nixlore.dev>
+References: <110299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#issuecomment-774302594
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110299#issuecomment-774339724
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased onto master and incorporated @rnhmjoj’s suggestions.
-
-I looked into @tadeokondrak’s attempt again. `vspipe` in the vapoursynth package isn’t wrapped, but when manually passing `LD_LIBRARY_PATH`, it works. With that, mpv and plain python scripts that import vapoursynth also work.
-
-I agree that using a preload is complex, but given vapoursynth’s limited ability to load plugins from dynamic locations, it seems like any solution requires at least some new code.  
-It is relatively easy to patch vapoursynth to use a static configuration file in `$out`, but if I understand it correctly, that would require recompiling vapoursynth every time the plugins change. Since vapoursynth uses a hardcoded path to the configuration file (https://github.com/vapoursynth/vapoursynth/blob/d2f6cb0294e725605e8d86596172f3e638de7435/src/core/vscore.cpp#L1339-L1352), using that mechanism to load plugins from a configuration file outside of vapoursynth’s store path would also require adding quite a bit of new code (at least from my understanding, please correct me if I’m mistaken).
+superseded by https://github.com/NixOS/nixpkgs/pull/112080
