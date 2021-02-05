@@ -1,32 +1,60 @@
-From: "jeblad" <jeblad@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: AX200 Bluetooth doesn't work on NixOS
-Date: Thu, 04 Feb 2021 23:32:30 +0000
-Message-ID: <93452.c773672617@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 00:02:31 +0000
+Message-ID: <93452.c773683856@nixpkgs.nixlore.dev>
 In-Reply-To: <93452@nixpkgs.nixlore.dev>
 References: <93452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93452#issuecomment-773672617
-X-GitHub-Login: jeblad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93452#issuecomment-773683856
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a TP-Link AX3000/Archer TX50E, and it shows up in `lsusb` as “Intel Corp. AX200 Bluetooth”. In `dmesg` it reports after initialization a set of strings like
+I also have a [TP-Link AX3000 (Archer TX3000E)](https://www.amazon.com/TP-Link-Bluetooth-Ultra-Low-Archer-TX3000E/dp/B07ZV2CJL2). In `lsusb -t -v`, these are probably it
 
-```bash
-[*] Bluetooth: hci0: failed to disable LE scan: status 0x1f
-[*] usb 5-1: new full-speed USB device number 36 using ohci-pci
-[*] usb 5-1: New USB device found, idVendor=8087, idProduct=0029, bcdDevice= 0.01
-[*] usb 5-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
-[*] Bluetooth: hci0: Firmware revision 0.0 build 121 week 36 2020
 ```
-This is dumped each 10 sec when I search for devices from Preferences.
+/:  Bus 03.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/14p, 480M
+    ID 1d6b:0002 Linux Foundation 2.0 root hub
+    |__ Port 3: Dev 2, If 0, Class=Wireless, Driver=btusb, 12M
+        ID 8087:0029 Intel Corp. 
+    |__ Port 3: Dev 2, If 1, Class=Wireless, Driver=btusb, 12M
+        ID 8087:0029 Intel Corp. 
+```
 
-This is on a pretty plain Ubuntu 20.10, `uname -a`reports “Linux chimera 5.8.0-41-generic #46-Ubuntu SMP Mon Jan 18 16:48:44 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux” (Yes, it is a tripple core AMD and it is old)
+Weirdly, they take two interfaces.
 
-I can do some limited debugging on this computer if necessary. It is a dual bot box, that also run Win10 Home. I should add that yes, Bluetooth do work in Windows.
+```
+$ lspci | grep AX
+02:00.0 Network controller: Intel Corporation Wi-Fi 6 AX200 (rev 1a)
+```
 
-Some writing on the net seems to indicate that the problems with this chip emerged around rollout of Ubuntu 19.10, and I wonder if BluetoothLE was included at the same time. That makes the LE scan error interesting. Something is inconsistent, and the chip is somehow reset. After that it does not work properly.
+`dmesg` is little different
 
-TP-Link AX3000/Archer TX50E is a PCIe x1 card with an additional USB interface for Bluetooth 5.0. I believe it is the same one as the TX3000, which is sold with additional items.
+```
+[  +0,007199] Bluetooth: hci0: Bootloader revision 0.3 build 0 week 24 2017
+[  +0,000972] Bluetooth: hci0: Device revision is 1
+[  +0,000003] Bluetooth: hci0: Secure boot is enabled
+[  +0,000002] Bluetooth: hci0: OTP lock is enabled
+[  +0,000002] Bluetooth: hci0: API lock is enabled
+[  +0,000001] Bluetooth: hci0: Debug lock is disabled
+[  +0,000002] Bluetooth: hci0: Minimum firmware build 1 week 10 2014
+[  +0,000005] Bluetooth: hci0: Found device firmware: intel/ibt-20-1-3.sfi
+[  +0,000003] video LNXVIDEO:00: Restoring backlight state
+[  +0,000006] PM: suspend exit
+[  +0,029815] firewire_core 0000:06:01.0: rediscovered device fw0
+[  +1,223484] e1000e: eth1 NIC Link is Down
+[  +0,229886] iwlwifi 0000:02:00.0: Applying debug destination EXTERNAL_DRAM
+[  +0,059989] Bluetooth: hci0: Waiting for firmware download to complete
+[  +0,000004] Bluetooth: hci0: Firmware loaded in 1510643 usecs
+[  +0,000028] Bluetooth: hci0: Waiting for device to boot
+[  +0,014758] Bluetooth: hci0: Device booted in 14435 usecs
+[  +0,000006] Bluetooth: hci0: Found Intel DDC parameters: intel/ibt-20-1-3.ddc
+[  +0,001998] Bluetooth: hci0: Applying Intel DDC parameters completed
+[  +0,077835] iwlwifi 0000:02:00.0: FW already configured (0) - re-configuring
+```
+
+Nothing about LE and both Bluetooth and Wi-Fi work just fine.
+
+That is on Ubuntu 20.04, kernel (5.4.0-62-generic). I thought it was the latest but it got stuck in the LTS pit again :woman_shrugging: let me update. And in the past, I [checked](https://github.com/NixOS/nixpkgs/issues/93452#issuecomment-723871144) that it works fine on NixOS with 5.9 series kernel.
