@@ -1,108 +1,174 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] lib/tests/property-test.nix: init
-Date: Fri, 05 Feb 2021 23:28:49 +0000
-Message-ID: <112083.patch.2981160cbca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] lib.filesystem.pathHasPrefix: init
+Date: Fri, 05 Feb 2021 23:28:50 +0000
+Message-ID: <112083.patch.d0d5abf303e5@nixpkgs.nixlore.dev>
 In-Reply-To: <112083@nixpkgs.nixlore.dev>
 References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/2981160cbca5357da1e801ba22aaef8bd5fc8518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/d0d5abf303e5961ee7f1d82d0351189ed2f4e41f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/property-test.nix | 83 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 lib/tests/property-test.nix
+ lib/filesystem.nix            | 30 ++++++++++++++++
+ lib/tests/filesystem-test.nix | 67 +++++++++++++++++++++++++++++++++++
+ lib/tests/filesystem.sh       | 15 ++++++++
+ lib/tests/release.nix         |  3 ++
+ 4 files changed, 115 insertions(+)
+ create mode 100644 lib/tests/filesystem-test.nix
+ create mode 100755 lib/tests/filesystem.sh
 
-diff --git a/lib/tests/property-test.nix b/lib/tests/property-test.nix
-new file mode 100644
-index 000000000000..efb26425df78
---- /dev/null
-+++ b/lib/tests/property-test.nix
-@@ -0,0 +1,83 @@
-+
-+/*
-+This "property testing framework" leverages built-in asserts and traces in
-+an attempt to provide the best feedback it can give with the limitations
-+that:
-+
-+- the test writing experience is weird
-+- only the first error is reported
-+- no shrinking
-+- no fuzzing
-+
-+To use it, stick to this pattern:
-+
-+    assert forceChecks (
-+      withItems "prefix" somePaths (prefix:
-+        withItems "other" somePaths (other:
-+          assert pathHasPrefix prefix other == alternatePathHasPrefix prefix other; {}
-+        )
-+      )
-+    );
-+
-+Let's have a look why everything is there.
-+
-+          assert pathHasPrefix prefix other == alternatePathHasPrefix prefix other; {}
-+          ^^^^^^
-+          reports the line number of the test failure, with an augmented stack
-+          trace that contains the values that triggered the failure
-+
-+
-+          assert pathHasPrefix prefix other == alternatePathHasPrefix prefix other; {}
-+                                                                                    ^^
-+          return non-bool, so we can detect when someone forgets
-+          the essential assert keyword
-+
-+
-+        withItems "other" somePaths (other:
-+        ^^^^^^^^^
-+        lets us do limited property testing, using examples instead of random generations
-+
-+
-+        withItems "other" somePaths (other:
-+                  ^^^^^^^
-+        names the example when it is printed in the stack trace, so you know for
-+        which values it failed
-+
-+
-+        withItems "other" somePaths (other:
-+                          ^^^^^^^^^  ^^^^^
-+        a list of examples to test with. `other` will have each of these values
-+
-+      nesting of withItems:
-+      tests all possible combinations
-+
-+    assert
-+    ^^^^^^
-+    while not essential, it's nice to reuse a syntax that doesn't produce
-+    O(n) indentation pyramids. Lists would qualify for this purpose but turned
-+    out to be messier.
-+
-+    assert forceChecks (
-+           ^^^^^^^^^^^
-+    because we want to detect accidental omissions of `assert`, we can't
-+    normally return true, `forceChecks` forces its argument and then returns true.
-+
-+
-+*/
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 0a1275e547cf..f46430191f9c 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -1,4 +1,14 @@
+ { lib }:
 +
 +let
++  inherit (lib.strings)
++    hasPrefix
++    ;
++  inherit (lib.filesystem)
++    pathHasPrefix
++    ;
++in
++
+ { # haskellPathsInDir : Path -> Map String Path
+   # A map of all haskell packages defined in the given path,
+   # identified by having a cabal file with the same name as the
+@@ -54,4 +64,24 @@
+       dir + "/${name}"
+   ) (builtins.readDir dir));
+ 
++  # pathHasPrefix : Path -> Path -> Bool
++  # pathHasPrefix ancestor somePath
++  #
++  # Return true iff, disregarding trailing slashes,
++  #   - somePath is below ancestor
++  #   - or equal to ancestor
++  #
++  # Equivalently, return true iff you can reach ancestor by starting at somePath
++  # and traversing the `..` node zero or more times.
++  pathHasPrefix = prefixPath: otherPath:
++    let
++      normalizedPathString = pathLike: toString (/. + pathLike);
++      pre = normalizedPathString prefixPath;
++      other = normalizedPathString otherPath;
++    in
++      if pre == "/" # root is the only path that already ends in "/"
++      then true
++      else
++        hasPrefix (pre + "/") (other + "/");
++
+ }
+diff --git a/lib/tests/filesystem-test.nix b/lib/tests/filesystem-test.nix
+new file mode 100644
+index 000000000000..3618957e46b8
+--- /dev/null
++++ b/lib/tests/filesystem-test.nix
+@@ -0,0 +1,67 @@
++let
 +  lib = import ../.;
-+  inherit (builtins) concatMap seq addErrorContext;
-+  inherit (lib.generators) toPretty;
++  inherit (lib) filesystem concatMap;
++  inherit (filesystem) pathHasPrefix pathIntersects;
++  inherit (import ./property-test.nix) forceChecks withItems;
 +
-+  forceChecks = x: builtins.seq x true;
-+  checkAssert = r: if r == true || r == false then throw "Please use assert expressions in forceChecks and withItems." else r;
-+  withItems = name: items: f:
-+    lib.foldl'
-+      (_prev: item: addErrorContext "while testing with ${name} = ${toPretty {} item}" (checkAssert (f item)))
-+      true
-+      items;
++  somePaths = [
++    /.
++    /foo
++    /bar
++    "/bar"
++    /foo/foo
++    /foo/bar
++    /bar/foo/bar
++    /foo/bar/foo
++  ];
 +
-+in {
-+  inherit forceChecks withItems;
++  alternatePathHasPrefix = prefixPath: otherPath:
++    let
++      normalizedPathString = pathLike: toString (/. + pathLike);
++      pre = normalizedPathString prefixPath;
++      other = normalizedPathString otherPath;
++    in
++      if other == pre
++      then true
++      else if other == "/"
++      then false
++      else alternatePathHasPrefix pre (dirOf other);
++
++in
++
++################
++# pathHasPrefix
++
++# basics
++assert pathHasPrefix /foo /foo;
++assert pathHasPrefix /foo /foo/bar;
++assert !pathHasPrefix /foo /bar;
++assert pathHasPrefix /foo/a /foo/a;
++assert pathHasPrefix /foo/a /foo/a/b;
++assert !pathHasPrefix /foo/a/b /foo/a;
++assert pathHasPrefix /. /foo;
++assert !pathHasPrefix /foo /.;
++
++# strings are normalized
++assert pathHasPrefix "/foo" "/foo/bar";
++assert pathHasPrefix "/foo" "/foo////bar";
++assert pathHasPrefix "/foo" "/foo/bar/";
++# This fits Nix's disregard for trailing slashes. Not great, but doing the opposite isn't great either.
++assert pathHasPrefix "/foo/" "/foo";
++assert pathHasPrefix "/foo" "/foo/";
++
++assert !pathHasPrefix /foo /.;
++assert !pathHasPrefix /foo /bar/foo;
++assert !pathHasPrefix /foo /foof; # not a simple string comparison
++
++
++assert forceChecks (
++  withItems "prefix" somePaths (prefix:
++    withItems "other" somePaths (other:
++      assert pathHasPrefix prefix other == alternatePathHasPrefix prefix other; {}
++    )
++  )
++);
++
++
++{}
+diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
+new file mode 100755
+index 000000000000..a809d36423e6
+--- /dev/null
++++ b/lib/tests/filesystem.sh
+@@ -0,0 +1,15 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++# Use
++#     || die
++die() {
++  echo >&2 "test case failed: " "$@"
++  exit 1
 +}
++
++cd "$(dirname ${BASH_SOURCE[0]})"
++
++nix-instantiate --eval --json --show-trace filesystem-test.nix >/dev/null || die filesystem-test.nix
++
++echo tests ok
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index c3b05251f709..424a800c9706 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -32,5 +32,8 @@ pkgs.runCommandNoCC "nixpkgs-lib-tests" {
+     echo "Running lib/tests/sources.sh"
+     TEST_LIB=$PWD/lib bash lib/tests/sources.sh
+ 
++    echo "Running lib/tests/filesystem.sh"
++    bash lib/tests/filesystem.sh
++
+     touch $out
+ ''
