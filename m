@@ -1,15 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "logan12358" <logan12358@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.0.1 -> 2.0.2
-Date: Fri, 05 Feb 2021 11:16:38 +0000
-Message-ID: <111648.c773970220@nixpkgs.nixlore.dev>
-In-Reply-To: <111648@nixpkgs.nixlore.dev>
-References: <111648@nixpkgs.nixlore.dev>
+Subject: Re: Nginx SSL stapling fails when service starts before network is online
+Date: Fri, 05 Feb 2021 11:20:23 +0000
+Message-ID: <112001.c773972068@nixpkgs.nixlore.dev>
+In-Reply-To: <112001@nixpkgs.nixlore.dev>
+References: <112001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111648#issuecomment-773970220
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112001#issuecomment-773972068
+X-GitHub-Login: logan12358
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The backport is at #111796 and open for review.
+Hmm, I just found [this Nginx ticket](https://trac.nginx.org/nginx/ticket/1305) which was closed as wontfix four years ago :confused:
+
+Both of those reasons make sense to not put `nginx.service` after `network-online.target`. Perhaps we could put `nginx-config-reload.service` after `network-online.target` and `nss-lookup.target`? It's already implicitly after these when using ACME. I don't know how this would best interact with `services.nginx.enableReload`, though.
