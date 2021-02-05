@@ -1,25 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmsxx: 2020-08-04 -> 2020-12-18
-Date: Fri, 05 Feb 2021 10:15:31 +0000
-Message-ID: <111976.rc570862114@nixpkgs.nixlore.dev>
-In-Reply-To: <111976.patch.c20b92e21f70@nixpkgs.nixlore.dev>
-References: <111976@nixpkgs.nixlore.dev> <111976.patch.c20b92e21f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] zoom-us: 5.4.57862.0110 -> 5.5.6981.0202
+Date: Fri, 05 Feb 2021 10:16:12 +0000
+Message-ID: <112003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111976#discussion_r570862114
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112003
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -3504,9 +3504,9 @@ in {
->  
->    kmapper = callPackage ../development/python-modules/kmapper { };
->  
-> -  kmsxx = toPythonModule ((callPackage ../development/libraries/kmsxx {
-> -    inherit (pkgs.kmsxx) stdenv;
-> -    inherit (pkgs) pkg-config;
-> +  kmsxx = toPythonModule ((pkgs.callPackage ../development/libraries/kmsxx {
+(cherry picked from commit 11daaf463ca9c938453869c860df7e5b7c81f015)
 
-I am not sure if this mixes python versions. @jonringer
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112003
+base-commit: 17dd592c980f992f55552a76340d62d3954481ca
