@@ -1,36 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pysma: init at 0.3.5
-Date: Fri, 05 Feb 2021 22:05:25 +0000
-Message-ID: <112077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pysma: init at 0.3.5
+Date: Fri, 05 Feb 2021 22:05:26 +0000
+Message-ID: <112077.patch.d8e5f408d5e7@nixpkgs.nixlore.dev>
+In-Reply-To: <112077@nixpkgs.nixlore.dev>
+References: <112077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112077/commits/d8e5f408d5e78aaf39ae81176f1753a247066591
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for interacting with SMA Solar's WebConnect.
-
-https://github.com/kellerza/pysma
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112077
-base-commit: 2a0677fd9aa6c7e4aeccc5dd197fb2385b0fca8e
+ .../python-modules/pysma/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysma/default.nix
+
+diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
+new file mode 100644
+index 000000000000..f1005fe0b7a9
+--- /dev/null
++++ b/pkgs/development/python-modules/pysma/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, aiohttp
++, attrs
++, buildPythonPackage
++, fetchPypi
++, jmespath
++, async-timeout
++}:
++
++buildPythonPackage rec {
++  pname = "pysma";
++  version = "0.3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1awcsbk14i2aw01f7b7hrmpn9q6vr9v6la0i9n7ldv1h8rzq6j16";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    async-timeout
++    attrs
++    jmespath
++  ];
++
++  # pypi does not contain tests and GitHub archive not available
++  doCheck = false;
++  pythonImportsCheck = [ "pysma" ];
++
++  meta = with lib; {
++    description = "Python library for interacting with SMA Solar's WebConnect";
++    homepage = "https://github.com/kellerza/pysma";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a50ce528fc41..3d66eaaa5b0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5929,6 +5929,8 @@ in {
+ 
+   pyslurm = callPackage ../development/python-modules/pyslurm { slurm = pkgs.slurm; };
+ 
++  pysma = callPackage ../development/python-modules/pysma { };
++
+   pysmb = callPackage ../development/python-modules/pysmb { };
+ 
+   pysmbc = callPackage ../development/python-modules/pysmbc { inherit (pkgs) pkg-config; };
