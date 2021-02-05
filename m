@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
-Date: Fri, 05 Feb 2021 10:46:31 +0000
-Message-ID: <111849.c773954691@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 10:46:32 +0000
+Message-ID: <111849.c773954695@nixpkgs.nixlore.dev>
 In-Reply-To: <111849@nixpkgs.nixlore.dev>
 References: <111849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849#issuecomment-773954691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849#issuecomment-773954695
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,7 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 111849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 111849` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
 2 packages built:
 
