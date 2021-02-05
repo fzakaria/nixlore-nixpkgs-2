@@ -1,15 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clojure-lsp: migrate to GraalVM
-Date: Fri, 05 Feb 2021 14:16:45 +0000
-Message-ID: <111864.c774058847@nixpkgs.nixlore.dev>
-In-Reply-To: <111864@nixpkgs.nixlore.dev>
-References: <111864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
+Date: Fri, 05 Feb 2021 14:18:13 +0000
+Message-ID: <112010.rc570997824@nixpkgs.nixlore.dev>
+In-Reply-To: <112010.patch.d6e20751abba@nixpkgs.nixlore.dev>
+References: <112010@nixpkgs.nixlore.dev> <112010.patch.d6e20751abba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111864#issuecomment-774058847
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#discussion_r570997824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit f6490f2 is building clojure-lsp completely from source. It will not work since `clojure-lsp` needs GraalVM 21.0.0 to compile, but since it is not working right now I decided to push this refactoring.
+> diff --git a/pkgs/servers/monitoring/prometheus/slurm-exporter.nix b/pkgs/servers/monitoring/prometheus/slurm-exporter.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    owner = "vpenso";
+> +    repo = "prometheus-slurm-exporter";
+> +    rev = version;
+> +    sha256 = "02d71q0pzgidn63x6hqz48kih3qw3dqlmwb09wgrcahdvjhrviqq";
+> +  };
+> +
+> +  goDeps = ./slurm-exporter-deps.nix;
+> +
+
+```suggestion
+
+```
+And the file itself can be deleted.
