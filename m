@@ -1,48 +1,53 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.nunavut: 0.6.2 -> 1.0.1
-Date: Fri, 05 Feb 2021 20:07:04 +0000
-Message-ID: <112072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pydsdl: 1.4.2 -> 1.9.4
+Date: Fri, 05 Feb 2021 20:07:05 +0000
+Message-ID: <112072.patch.271345235b97@nixpkgs.nixlore.dev>
+In-Reply-To: <112072@nixpkgs.nixlore.dev>
+References: <112072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112072/commits/271345235b97ea0fe0bd4fcf68e7fd1360e6efd6
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix `python3Packages.nunavut` (which was broken on hydra) by upgrading `python3Packages.pydsdl`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-------
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- python37Packages.nunavut
-- python37Packages.pydsdl
-- python37Packages.pyuavcan
-- python38Packages.nunavut
-- python38Packages.pydsdl
-- python38Packages.pyuavcan
-- python39Packages.nunavut
-- python39Packages.pydsdl
-- python39Packages.pyuavcan
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112072
-base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
+ pkgs/development/python-modules/pydsdl/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydsdl/default.nix b/pkgs/development/python-modules/pydsdl/default.nix
+index 655adecd5c89..08029d35df5b 100644
+--- a/pkgs/development/python-modules/pydsdl/default.nix
++++ b/pkgs/development/python-modules/pydsdl/default.nix
+@@ -2,25 +2,24 @@
+ 
+  buildPythonPackage rec {
+   pname = "pydsdl";
+-  version = "1.4.2";
++  version = "1.9.4";
+   disabled = pythonOlder "3.5"; # only python>=3.5 is supported
+ 
+   src = fetchFromGitHub {
+     owner = "UAVCAN";
+     repo = pname;
+     rev = version;
+-    sha256 = "03kbpzdrjzj5vpgz5rhc110pm1axdn3ynv88b42zq6iyab4k8k1x";
++    sha256 = "1hmmc4sg6dckbx2ghcjpi74yprapa6lkxxzy0h446mvyngp0kwfv";
+   };
+ 
+-  propagatedBuildInputs = [
+-  ];
+-
+   # allow for writable directory for darwin
+   preBuild = ''
+     export HOME=$TMPDIR
+   '';
+ 
+-  # repo doesn't contain tests, ensure imports aren't broken
++  # repo doesn't contain tests
++  doCheck = false;
++
+   pythonImportsCheck = [
+     "pydsdl"
+   ];
