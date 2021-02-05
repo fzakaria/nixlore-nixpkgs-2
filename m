@@ -1,39 +1,186 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Packages.phpstan: 0.12.70 -> 0.12.71
-Date: Fri, 05 Feb 2021 12:50:30 +0000
-Message-ID: <112027.patch.d6e9509ae416@nixpkgs.nixlore.dev>
-In-Reply-To: <112027@nixpkgs.nixlore.dev>
-References: <112027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-kernels: 5.10.10 -> 5.10.15
+Date: Fri, 05 Feb 2021 12:56:20 +0000
+Message-ID: <111994.c774016682@nixpkgs.nixlore.dev>
+In-Reply-To: <111994@nixpkgs.nixlore.dev>
+References: <111994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112027/commits/d6e9509ae416729cf23da36982dfc95efdd77e17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111994#issuecomment-774016682
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phpstan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 111994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
-index 74b44c21d047..1d6de2885620 100644
---- a/pkgs/development/php-packages/phpstan/default.nix
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, pkgs, lib, php }:
- let
-   pname = "phpstan";
--  version = "0.12.70";
-+  version = "0.12.71";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = pkgs.fetchurl {
-     url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
--    sha256 = "sha256-bQvLGrDUh66lipmML1VwrdNKkI6NezBckdlOqnDe7Qk=";
-+    sha256 = "sha256-VSA/37LTawwIL1qdyp35auml7we3xDdrZN21/V3BWlM=";
-   };
- 
-   phases = [ "installPhase" ];
+  18 packages marked as broken and skipped:
+
+- linuxPackages_lqx.ixgbevf
+- linuxPackages_lqx.lttng-modules
+- linuxPackages_lqx.ndiswrapper
+- linuxPackages_lqx.nvidia_x11_legacy304
+- linuxPackages_lqx.phc-intel
+- linuxPackages_lqx.r8125
+- linuxPackages_lqx.rtl8723bs
+- linuxPackages_lqx.sch_cake
+- linuxPackages_lqx.tbs
+- linuxPackages_zen.ixgbevf
+- linuxPackages_zen.lttng-modules
+- linuxPackages_zen.ndiswrapper
+- linuxPackages_zen.nvidia_x11_legacy304
+- linuxPackages_zen.phc-intel
+- linuxPackages_zen.r8125
+- linuxPackages_zen.rtl8723bs
+- linuxPackages_zen.sch_cake
+- linuxPackages_zen.tbs
+
+  36 packages failed to build:
+
+- linuxPackages_lqx.akvcam
+- linuxPackages_lqx.amdgpu-pro
+- linuxPackages_lqx.anbox
+- linuxPackages_lqx.chipsec
+- linuxPackages_lqx.cryptodev
+- linuxPackages_lqx.dpdk
+- linuxPackages_lqx.ena
+- linuxPackages_lqx.mwprocapture
+- linuxPackages_lqx.mxu11x0
+- linuxPackages_lqx.nvidia_x11_legacy340
+- linuxPackages_lqx.nvidia_x11_legacy390
+- linuxPackages_lqx.rtl8192eu
+- linuxPackages_lqx.rtl8812au
+- linuxPackages_lqx.rtl8814au
+- linuxPackages_lqx.rtl8821au
+- linuxPackages_lqx.rtl88x2bu
+- linuxPackages_lqx.rtl88xxau-aircrack
+- linuxPackages_lqx.rtlwifi_new
+- linuxPackages_zen.akvcam
+- linuxPackages_zen.amdgpu-pro
+- linuxPackages_zen.anbox
+- linuxPackages_zen.chipsec
+- linuxPackages_zen.cryptodev
+- linuxPackages_zen.dpdk
+- linuxPackages_zen.ena
+- linuxPackages_zen.mwprocapture
+- linuxPackages_zen.mxu11x0
+- linuxPackages_zen.nvidia_x11_legacy340
+- linuxPackages_zen.nvidia_x11_legacy390
+- linuxPackages_zen.rtl8192eu
+- linuxPackages_zen.rtl8812au
+- linuxPackages_zen.rtl8814au
+- linuxPackages_zen.rtl8821au
+- linuxPackages_zen.rtl88x2bu
+- linuxPackages_zen.rtl88xxau-aircrack
+- linuxPackages_zen.rtlwifi_new
+
+  108 packages built:
+
+- linuxPackages_lqx.acpi_call
+- linuxPackages_lqx.asus-wmi-sensors
+- linuxPackages_lqx.batman_adv
+- linuxPackages_lqx.bbswitch
+- linuxPackages_lqx.bcc
+- linuxPackages_lqx.bpftrace
+- linuxPackages_lqx.broadcom_sta
+- linuxPackages_lqx.can-isotp
+- linuxPackages_lqx.cpupower
+- linuxPackages_lqx.ddcci-driver
+- linuxPackages_lqx.digimend
+- linuxPackages_lqx.evdi
+- linuxPackages_lqx.facetimehd
+- linuxPackages_lqx.fwts-efi-runtime
+- linuxPackages_lqx.gcadapter-oc-kmod
+- linuxPackages_lqx.hyperv-daemons
+- linuxPackages_lqx.intel-speed-select
+- linuxPackages_lqx.it87
+- linuxPackages_lqx.jool
+- linux_lqx (linuxPackages_lqx.kernel)
+- linuxPackages_lqx.mba6x_bl
+- linuxPackages_lqx.netatop
+- linuxPackages_lqx.nvidia_x11
+- linuxPackages_lqx.nvidia_x11_beta
+- linuxPackages_lqx.nvidia_x11_vulkan_beta
+- linuxPackages_lqx.nvidiabl
+- linuxPackages_lqx.oci-seccomp-bpf-hook
+- linuxPackages_lqx.openafs (linuxPackages_lqx.openafs_1_8)
+- linuxPackages_lqx.openafs_1_9
+- linuxPackages_lqx.openrazer
+- linuxPackages_lqx.perf
+- linuxPackages_lqx.ply
+- linuxPackages_lqx.r8168
+- linuxPackages_lqx.rtl8821ce
+- linuxPackages_lqx.rtl8821cu
+- linuxPackages_lqx.sysdig
+- linuxPackages_lqx.system76
+- linuxPackages_lqx.system76-acpi
+- linuxPackages_lqx.system76-io
+- linuxPackages_lqx.systemtap
+- linuxPackages_lqx.tmon
+- linuxPackages_lqx.tp_smapi
+- linuxPackages_lqx.turbostat
+- linuxPackages_lqx.tuxedo-keyboard
+- linuxPackages_lqx.usbip
+- linuxPackages_lqx.v4l2loopback
+- linuxPackages_lqx.v86d
+- linuxPackages_lqx.vhba
+- linuxPackages_lqx.virtualbox
+- linuxPackages_lqx.virtualboxGuestAdditions
+- linuxPackages_lqx.x86_energy_perf_policy
+- linuxPackages_lqx.xpadneo
+- linuxPackages_lqx.zenpower
+- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsStable ,linuxPackages_lqx.zfsUnstable)
+- linuxPackages_zen.acpi_call
+- linuxPackages_zen.asus-wmi-sensors
+- linuxPackages_zen.batman_adv
+- linuxPackages_zen.bbswitch
+- linuxPackages_zen.bcc
+- linuxPackages_zen.bpftrace
+- linuxPackages_zen.broadcom_sta
+- linuxPackages_zen.can-isotp
+- linuxPackages_zen.cpupower
+- linuxPackages_zen.ddcci-driver
+- linuxPackages_zen.digimend
+- linuxPackages_zen.evdi
+- linuxPackages_zen.facetimehd
+- linuxPackages_zen.fwts-efi-runtime
+- linuxPackages_zen.gcadapter-oc-kmod
+- linuxPackages_zen.hyperv-daemons
+- linuxPackages_zen.intel-speed-select
+- linuxPackages_zen.it87
+- linuxPackages_zen.jool
+- linux_zen (linuxPackages_zen.kernel)
+- linuxPackages_zen.mba6x_bl
+- linuxPackages_zen.netatop
+- linuxPackages_zen.nvidia_x11
+- linuxPackages_zen.nvidia_x11_beta
+- linuxPackages_zen.nvidia_x11_vulkan_beta
+- linuxPackages_zen.nvidiabl
+- linuxPackages_zen.oci-seccomp-bpf-hook
+- linuxPackages_zen.openafs (linuxPackages_zen.openafs_1_8)
+- linuxPackages_zen.openafs_1_9
+- linuxPackages_zen.openrazer
+- linuxPackages_zen.perf
+- linuxPackages_zen.ply
+- linuxPackages_zen.r8168
+- linuxPackages_zen.rtl8821ce
+- linuxPackages_zen.rtl8821cu
+- linuxPackages_zen.sysdig
+- linuxPackages_zen.system76
+- linuxPackages_zen.system76-acpi
+- linuxPackages_zen.system76-io
+- linuxPackages_zen.systemtap
+- linuxPackages_zen.tmon
+- linuxPackages_zen.tp_smapi
+- linuxPackages_zen.turbostat
+- linuxPackages_zen.tuxedo-keyboard
+- linuxPackages_zen.usbip
+- linuxPackages_zen.v4l2loopback
+- linuxPackages_zen.v86d
+- linuxPackages_zen.vhba
+- linuxPackages_zen.virtualbox
+- linuxPackages_zen.virtualboxGuestAdditions
+- linuxPackages_zen.x86_energy_perf_policy
+- linuxPackages_zen.xpadneo
+- linuxPackages_zen.zenpower
+- linuxPackages_zen.zfs (linuxPackages_zen.zfsStable ,linuxPackages_zen.zfsUnstable)
