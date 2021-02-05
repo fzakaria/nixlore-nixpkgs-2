@@ -1,35 +1,34 @@
-From: "ztzg" <ztzg@users.noreply.github.com>
+From: "Damien Diederen" <dd@crosstwine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] debBuild: Assorted fixes
-Date: Fri, 05 Feb 2021 20:25:59 +0000
-Message-ID: <112073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] debBuild: Fix "duplicate formal function argument 'lib'"
+Date: Fri, 05 Feb 2021 20:26:00 +0000
+Message-ID: <112073.patch.9744abab0076@nixpkgs.nixlore.dev>
+In-Reply-To: <112073@nixpkgs.nixlore.dev>
+References: <112073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112073/commits/9744abab00769098b7d159a6426647ed78eb6494
 X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 As discussed here:
 
-https://github.com/NixOS/nixpkgs/pull/111672#issuecomment-773484089
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  https://github.com/NixOS/nixpkgs/pull/111672#issuecomment-773484089
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112073
-base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
+ pkgs/build-support/release/debian-build.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/release/debian-build.nix b/pkgs/build-support/release/debian-build.nix
+index 2544d5c740c2..9ac335d288a5 100644
+--- a/pkgs/build-support/release/debian-build.nix
++++ b/pkgs/build-support/release/debian-build.nix
+@@ -4,7 +4,7 @@
+ { name ? "debian-build"
+ , lib
+ , diskImage
+-, src, lib, stdenv, vmTools, checkinstall
++, src, stdenv, vmTools, checkinstall
+ , fsTranslation ? false
+ , # Features provided by this package.
+   debProvides ? []
