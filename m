@@ -1,15 +1,15 @@
-From: "rien" <rien@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Thu, 04 Feb 2021 22:57:52 +0000
-Message-ID: <102547.c773658143@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 05:55:55 +0000
+Message-ID: <102547.c773809614@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-773658143
-X-GitHub-Login: rien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-773809614
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: the problem originated in wrong audio driver settings. With the correct driver settings, things work perfectly :ok_hand:
+I get a lot of hiccups when using ardour on my macbook air even without plugins & only one track. With jack things are running very smoothly. I think it may be helpful if there were options to change the global framerate & buffersize to try getting it more stable. Or does pipewire require more resources than jack and isn't suited for such low power devices anyway?
