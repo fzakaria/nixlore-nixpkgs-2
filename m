@@ -1,40 +1,48 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 88.0.4324.146 -> 88.0.4324.150
-Date: Fri, 05 Feb 2021 20:04:23 +0000
-Message-ID: <112071.patch.ad588f04d428@nixpkgs.nixlore.dev>
-In-Reply-To: <112071@nixpkgs.nixlore.dev>
-References: <112071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.nunavut: 0.6.2 -> 1.0.1
+Date: Fri, 05 Feb 2021 20:07:04 +0000
+Message-ID: <112072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112071/commits/ad588f04d42806e8db8496d4e568d6d10c71a201
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112072
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/02/stable-channel-update-for-desktop_4.html
+###### Motivation for this change
+Fix `python3Packages.nunavut` (which was broken on hydra) by upgrading `python3Packages.pydsdl`.
 
-This update includes 1 security fix. Google is aware of reports that an
-exploit for CVE-2021-21148 exists in the wild.
+###### Things done
 
-CVEs: CVE-2021-21148
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+------
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- python37Packages.nunavut
+- python37Packages.pydsdl
+- python37Packages.pyuavcan
+- python38Packages.nunavut
+- python38Packages.pydsdl
+- python38Packages.pyuavcan
+- python39Packages.nunavut
+- python39Packages.pydsdl
+- python39Packages.pyuavcan
+
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 15fdceb644af..9b875e2e249a 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "88.0.4324.146",
--    "sha256": "0zc2gx5wjv00n2xmlagjd2xv4plg128d1kkhy7j8kpxvx3xiic9q",
--    "sha256bin64": "109wz6w1c8v32b7fvcbks1wj8ycdyb9y88alksmr3h42z3s0b4id",
-+    "version": "88.0.4324.150",
-+    "sha256": "1hrqrggg4g1hjmaajbpydwsij2mfkfj5ccs1lj76nv4qj91yj4mf",
-+    "sha256bin64": "0xyhvhppxk95clk6vycg2yca1yyzpi13rs3lhs4j9a482api6ks0",
-     "deps": {
-       "gn": {
-         "version": "2020-11-05",
+GitHub: https://github.com/NixOS/nixpkgs/pull/112072
+base-commit: 6c30adbcb377ae2ffef46628a5c9f0bc57c9f5ab
