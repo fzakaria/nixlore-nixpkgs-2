@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sacc: 1.02 -> 1.03
-Date: Fri, 05 Feb 2021 22:51:46 +0000
-Message-ID: <111888.r584761172@nixpkgs.nixlore.dev>
-In-Reply-To: <111888@nixpkgs.nixlore.dev>
-References: <111888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [A rather critical bugfix] fetchzip: fix `extraPostFetch` concatenation
+Date: Fri, 05 Feb 2021 22:53:50 +0000
+Message-ID: <111932.c774331590@nixpkgs.nixlore.dev>
+In-Reply-To: <111932@nixpkgs.nixlore.dev>
+References: <111932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111888#pullrequestreview-584761172
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932#issuecomment-774331590
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Thanks!
