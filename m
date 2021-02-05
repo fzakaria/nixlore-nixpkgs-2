@@ -1,17 +1,27 @@
-From: "dbueno" <dbueno@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [A rather critical bugfix] fetchzip: fix `extraPostFetch` concatenation
-Date: Fri, 05 Feb 2021 14:10:00 +0000
-Message-ID: <111932.c774055084@nixpkgs.nixlore.dev>
-In-Reply-To: <111932@nixpkgs.nixlore.dev>
-References: <111932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agate: init at 2.3.0
+Date: Fri, 05 Feb 2021 14:10:02 +0000
+Message-ID: <111791.rc570992469@nixpkgs.nixlore.dev>
+In-Reply-To: <111791.rc570978279@nixpkgs.nixlore.dev>
+References: <111791@nixpkgs.nixlore.dev> <111791.rc570978279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111932#issuecomment-774055084
-X-GitHub-Login: dbueno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111791#discussion_r570992469
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Closes #108887, which does the same thing -- I found it after I made this one -- and, IMHO, is a bit uglier, so I'm PRing this one.
+> diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  pname = "agate";
+> +  version = "2.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mbrubeck";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-rwoEZnxh0x+xaggJuoeSjE1ctF43ChW5awcDJyoWioA=";
 
-I'm glad you thought it was urgent. I thought the same thing but I guess I should have been less subtle in my PR.
+When did this change?
