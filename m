@@ -1,38 +1,43 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] wine{Unstable,Staging}: 6.0-rc4 -> 6.1 / wineStable: 5.0.3 -> 6.0
-Date: Fri, 05 Feb 2021 14:05:59 +0000
-Message-ID: <112034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wine{Unstable,Staging}: 6.0-rc4 -> 6.0-rc5
+Date: Fri, 05 Feb 2021 14:06:00 +0000
+Message-ID: <112034.patch.c8d207ed5a86@nixpkgs.nixlore.dev>
+In-Reply-To: <112034@nixpkgs.nixlore.dev>
+References: <112034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112034/commits/c8d207ed5a86e19b9685a253ceff10296bd952b4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New stable and unstable releases for wine.
-The same cert patch now again applies to both stable and unstable/staging.
-
-I keep having intermittent errors with nixpkgs-review (unexpected end-of-file), but that does not seem to be related to this PR in particular, but my setup somehow. 'Manual' nix-builds are working so far, but I'm still running some more tests.
-
-@avnik Could you try this one?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112034
-base-commit: 4cd977e60d611130312b888077f99bc9d2b9f851
+ pkgs/misc/emulators/wine/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index 3a5abe18d754..063b4f96d4fe 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -44,9 +44,9 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the SHA256 for staging as well.
+-    version = "6.0-rc4";
++    version = "6.0-rc5";
+     url = "https://dl.winehq.org/wine/source/6.0/wine-${version}.tar.xz";
+-    sha256 = "sha256-ndeBORgnfYmtPbvZEesaetocknePF8cnyjqfulkcfsU=";
++    sha256 = "sha256-8fEKCu9NzJz07Gfwgo/B9/Nk4ujnwvAnwlPI4gBL9FE=";
+     inherit (stable) mono gecko32 gecko64;
+ 
+     patches = [
+@@ -58,7 +58,7 @@ in rec {
+   staging = fetchFromGitHub rec {
+     # https://github.com/wine-staging/wine-staging/releases
+     inherit (unstable) version;
+-    sha256 = "sha256-GdFiCGnGSDOxGERlfsPMJdSrQTvnx8gf4z4joqIKT7c=";
++    sha256 = "sha256-xC8W87nvIzVk2pLJnf4JzBrrpwS1Opm4qqwOmF5NIeo";
+     owner = "wine-staging";
+     repo = "wine-staging";
+     rev = "v${version}";
