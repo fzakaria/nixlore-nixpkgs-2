@@ -1,45 +1,15 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 5.4.57862.0110 -> 5.5.6981.0202
-Date: Fri, 05 Feb 2021 10:16:13 +0000
-Message-ID: <112003.patch.5667ae7a7c10@nixpkgs.nixlore.dev>
-In-Reply-To: <112003@nixpkgs.nixlore.dev>
-References: <112003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.4.57862.0110 -> 5.5.6981.0202
+Date: Fri, 05 Feb 2021 10:16:26 +0000
+Message-ID: <111992.c773938437@nixpkgs.nixlore.dev>
+In-Reply-To: <111992@nixpkgs.nixlore.dev>
+References: <111992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112003/commits/5667ae7a7c105486ad3ed74134788b3f428e106e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111992#issuecomment-773938437
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11daaf463ca9c938453869c860df7e5b7c81f015)
----
- .../networking/instant-messengers/zoom-us/default.nix        | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index bd723305c5e9..6454f71aca08 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, mkDerivation
- , makeWrapper
- , fetchFromGitHub
- # Dynamic libraries
-@@ -32,11 +31,11 @@
- assert pulseaudioSupport -> libpulseaudio != null;
- 
- let
--  version = "5.4.57862.0110";
-+  version = "5.5.6981.0202";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
--      sha256 = "sha256-ZAwXhbZ3nT6PGkSC1vnX2y/XUOZfped0r3OuedI62gY=";
-+      sha256 = "05alb81cn1vbpva5rcfwh58sjbg4f2pils4vcdgw6dvi4pbvs694";
-     };
-   };
-   dontUnpack = true;
+https://github.com/NixOS/nixpkgs/pull/112003
