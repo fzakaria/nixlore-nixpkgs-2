@@ -1,31 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.dash: 1.17.0 -> 1.19.0
-Date: Fri, 05 Feb 2021 23:06:55 +0000
-Message-ID: <112080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.dash-core-components: 1.13.0 -> 1.15.0
+Date: Fri, 05 Feb 2021 23:06:56 +0000
+Message-ID: <112080.patch.2b1e1cf6b0c1@nixpkgs.nixlore.dev>
+In-Reply-To: <112080@nixpkgs.nixlore.dev>
+References: <112080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112080/commits/2b1e1cf6b0c11c3a67e3e1048f2df6bedc081a2c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112080
-base-commit: e7de728103e62557830e070edf2ff8f3601f004f
+ .../python-modules/dash-core-components/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dash-core-components/default.nix b/pkgs/development/python-modules/dash-core-components/default.nix
+index 9d5e650207bc..2782342c1b51 100644
+--- a/pkgs/development/python-modules/dash-core-components/default.nix
++++ b/pkgs/development/python-modules/dash-core-components/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "dash_core_components";
+-  version = "1.13.0";
++  version = "1.15.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f92025b12931539cdda2173f2b4cd077119cbabbf3ddf62333f6302fd0d8a3ac";
++    sha256 = "b61cb37322de91b4feb0d4d823694cbba8686f6459db774b53d553135350c71e";
+   };
+ 
+   # No tests in archive
