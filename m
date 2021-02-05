@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] agate: init at 2.3.0
-Date: Fri, 05 Feb 2021 14:20:31 +0000
-Message-ID: <111791.rc570999346@nixpkgs.nixlore.dev>
+Date: Fri, 05 Feb 2021 14:21:18 +0000
+Message-ID: <111791.rc570999919@nixpkgs.nixlore.dev>
 In-Reply-To: <111791.rc570978279@nixpkgs.nixlore.dev>
 References: <111791@nixpkgs.nixlore.dev> <111791.rc570978279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111791#discussion_r570999346
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111791#discussion_r570999919
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "v${version}";
 > +    sha256 = "sha256-rwoEZnxh0x+xaggJuoeSjE1ctF43ChW5awcDJyoWioA=";
 
-Ok so going forward all should be hash?
-Also this is backwards compatible with non-2.4pre versions of nix?
+SRI hashes technically should use hash but older nix versions do not support it. Right now it is whatever and will maybe change in the future.
