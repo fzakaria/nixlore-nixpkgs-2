@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graalvm-ce: 20.3.0 -> 21.0.0
-Date: Fri, 05 Feb 2021 15:27:56 +0000
-Message-ID: <112042.c774102024@nixpkgs.nixlore.dev>
-In-Reply-To: <112042@nixpkgs.nixlore.dev>
-References: <112042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.adafruit-platformdetect: 2.28.0 -> 3.0.0
+Date: Fri, 05 Feb 2021 15:28:11 +0000
+Message-ID: <112033.c774102145@nixpkgs.nixlore.dev>
+In-Reply-To: <112033@nixpkgs.nixlore.dev>
+References: <112033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112042#issuecomment-774102024
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112033#issuecomment-774102145
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW PR https://github.com/NixOS/nixpkgs/pull/111864 shows that we can build `leiningen` projects from source using a small hack: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/maven.section.md#double-invocation. Maybe building everything from source is the answer for making it easier to do those GraalVM bumps, but AFAIK we still need to provide stubs for older/newer versions of GraalVM.
+Result of `nixpkgs-review pr 112033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.adafruit-platformdetect
+- python38Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
