@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.37.5 -> 0.37.8
-Date: Fri, 05 Feb 2021 04:25:11 +0000
-Message-ID: <111980.patch.ec7c5b9aa08d@nixpkgs.nixlore.dev>
-In-Reply-To: <111980@nixpkgs.nixlore.dev>
-References: <111980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.h3: 3.7.0 -> 3.7.1
+Date: Fri, 05 Feb 2021 05:13:32 +0000
+Message-ID: <111968.rc570725109@nixpkgs.nixlore.dev>
+In-Reply-To: <111968.patch.5703ef1ca903@nixpkgs.nixlore.dev>
+References: <111968@nixpkgs.nixlore.dev> <111968.patch.5703ef1ca903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111980/commits/ec7c5b9aa08d134220a4de70907f50a71f2efb27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111968#discussion_r570725109
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
+> @@ -1,35 +1,37 @@
+> [...]
+> -    sha256 = "cd27fc8ecd9183f93934079b7c986401f499030ff2e2171eace9de462fab561d";
+> +    sha256 = "16pa023rdrw5iylky0y1mycz8pkfdwchr531w7grpyn0n06ym5w0";
+>    };
+>  
+> -  patches = [
+> -    ./disable-custom-install.patch
+> -    ./hardcode-h3-path.patch
+> -  ];
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index 0e1b207a755a..48b5a7195b5b 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.37.5";
-+  version = "0.37.8";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    sha256 = "1wvq5nx3y28w8wn6wyy650gc32hgkx7inbcylrdirhagzqhcm8z6";
-+    sha256 = "sha256-T3isJcnDUvN4TCd9tZA1p46pamhdPSwIKKAOr6+1F30=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Does this mean the python package will no longer use the h3 package and instead build its own?
