@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: Add fishEnvPreInit option
-Date: Fri, 05 Feb 2021 01:01:42 +0000
-Message-ID: <111978.c773707575@nixpkgs.nixlore.dev>
-In-Reply-To: <111978@nixpkgs.nixlore.dev>
-References: <111978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_14: 0.14.5 -> 0.14.6
+Date: Fri, 05 Feb 2021 01:02:48 +0000
+Message-ID: <111971.merged.1612486968@nixpkgs.nixlore.dev>
+In-Reply-To: <111971@nixpkgs.nixlore.dev>
+References: <111971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111978#issuecomment-773707575
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111971
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was somewhat tempted to try and autodetect the `bash` flag based on the extension, thus allowing this to be specified as a string, but I thought that might be unnecessarily complicated.
+Merged into master as ead24f04b06a5d5cb224b1cb5be6ae59c58c6915.
