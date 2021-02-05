@@ -1,19 +1,23 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zoom-us: 5.4.57862.0110 -> 5.5.6981.0202
-Date: Fri, 05 Feb 2021 10:42:02 +0000
-Message-ID: <112003.c773952289@nixpkgs.nixlore.dev>
-In-Reply-To: <112003@nixpkgs.nixlore.dev>
-References: <112003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
+Date: Fri, 05 Feb 2021 10:46:31 +0000
+Message-ID: <111849.c773954691@nixpkgs.nixlore.dev>
+In-Reply-To: <111849@nixpkgs.nixlore.dev>
+References: <111849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112003#issuecomment-773952289
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849#issuecomment-773954691
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112003` [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  1 package built:
+Result of `nixpkgs-review pr 111849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- zoom-us
+2 packages built:
+
+- python37Packages.aioinflux
+- python38Packages.aioinflux
