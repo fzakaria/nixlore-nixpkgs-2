@@ -1,17 +1,15 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_14: 1.14.14 -> 1.14.15, go_1_15: 1.15.7 -> 1.15.8
-Date: Fri, 05 Feb 2021 19:10:29 +0000
-Message-ID: <112066.r584630636@nixpkgs.nixlore.dev>
-In-Reply-To: <112066@nixpkgs.nixlore.dev>
-References: <112066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: Use hackage version and cleanup
+Date: Fri, 05 Feb 2021 19:14:10 +0000
+Message-ID: <112063.merged.1612552450@nixpkgs.nixlore.dev>
+In-Reply-To: <112063@nixpkgs.nixlore.dev>
+References: <112063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112066#pullrequestreview-584630636
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112063
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
+Merged into haskell-updates as .
