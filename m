@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.aioinflux: init at 0.9.0
-Date: Fri, 05 Feb 2021 10:47:37 +0000
-Message-ID: <111849.merged.1612522057@nixpkgs.nixlore.dev>
-In-Reply-To: <111849@nixpkgs.nixlore.dev>
-References: <111849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmsxx: 2020-08-04 -> 2020-12-18
+Date: Fri, 05 Feb 2021 10:47:53 +0000
+Message-ID: <111976.c773955448@nixpkgs.nixlore.dev>
+In-Reply-To: <111976@nixpkgs.nixlore.dev>
+References: <111976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111976#issuecomment-773955448
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39d6d4e5c86c54272b2d888f6941459e7b5265a4.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 111976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- kmsxx
+- python37Packages.kmsxx
+- python38Packages.kmsxx
+- python39Packages.kmsxx
