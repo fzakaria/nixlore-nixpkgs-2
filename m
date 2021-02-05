@@ -1,27 +1,23 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-copy-id: init at 8.4p1
-Date: Thu, 04 Feb 2021 15:24:48 +0000
-Message-ID: <105896.rc570312283@nixpkgs.nixlore.dev>
-In-Reply-To: <105896.rc567458521@nixpkgs.nixlore.dev>
-References: <105896@nixpkgs.nixlore.dev> <105896.rc567458521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Fri, 05 Feb 2021 12:34:43 +0000
+Message-ID: <105910.rc570937184@nixpkgs.nixlore.dev>
+In-Reply-To: <105910@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105896#discussion_r570312283
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r570937184
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-> @@ -18,124 +19,148 @@
-> [...]
-> +    meta = withDescription "An implementation of the SSH protocol";
-> +  };
-> +
-> +  ssh-copy-id = stdenv.mkDerivation {
-> +    pname = "ssh-copy-id";
-> +    inherit src version;
-> +
-> +    phases = [ "unpackPhase" "patchPhase" "installPhase" "fixupPhase" ];
+> diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
+> @@ -7,7 +7,7 @@ case "$1" in
+>      ;;
+>    --hash|--revision)
+>      if ! [[ @revision@ =~ ^[0-9a-f]+$ ]]; then
+> -      echo "$0: Nixpkgs commit hash is unknown"
+> +      echo "$0: Nixpkgs commit hash is unknown" >&2
 
-Fixed.
+I am not sure, if it is okay to redirect this to `stderr`
