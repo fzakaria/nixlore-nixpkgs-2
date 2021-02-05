@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice-fresh: 7.0.4.2 -> 7.1.0.3 & libreoffice-still: 6.3.5.2 -> 7.0.4.2
-Date: Fri, 05 Feb 2021 17:58:16 +0000
-Message-ID: <111887.c774190719@nixpkgs.nixlore.dev>
-In-Reply-To: <111887@nixpkgs.nixlore.dev>
-References: <111887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/venus: drop module since quite old and gets no updates
+Date: Fri, 05 Feb 2021 17:58:39 +0000
+Message-ID: <111714.r584576517@nixpkgs.nixlore.dev>
+In-Reply-To: <111714@nixpkgs.nixlore.dev>
+References: <111714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111887#issuecomment-774190719
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111714#pullrequestreview-584576517
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you still consider this a draft, or is it now ready to merge?
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
