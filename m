@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.flask-babel: 1.0.0 -> 2.0.0
-Date: Fri, 05 Feb 2021 22:28:50 +0000
-Message-ID: <100619.closed.1612564130@nixpkgs.nixlore.dev>
-In-Reply-To: <100619@nixpkgs.nixlore.dev>
-References: <100619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.py4j: 0.10.9 -> 0.10.9.1
+Date: Fri, 05 Feb 2021 22:29:27 +0000
+Message-ID: <100623.c774322875@nixpkgs.nixlore.dev>
+In-Reply-To: <100623@nixpkgs.nixlore.dev>
+References: <100623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100623#issuecomment-774322875
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+py4j is on version 0.10.9.1 on master
