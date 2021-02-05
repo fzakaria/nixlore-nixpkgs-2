@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: 88.0.4324.146 -> 88.0.4324.150
-Date: Fri, 05 Feb 2021 20:04:22 +0000
-Message-ID: <112071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 88.0.4324.146 -> 88.0.4324.150
+Date: Fri, 05 Feb 2021 20:04:23 +0000
+Message-ID: <112071.patch.ad588f04d428@nixpkgs.nixlore.dev>
+In-Reply-To: <112071@nixpkgs.nixlore.dev>
+References: <112071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112071/commits/ad588f04d42806e8db8496d4e568d6d10c71a201
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +18,23 @@ This update includes 1 security fix. Google is aware of reports that an
 exploit for CVE-2021-21148 exists in the wild.
 
 CVEs: CVE-2021-21148
-
-###### Motivation for this change
-
-cc @danielfullmer
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112071
-base-commit: c3fbb346ae93c6cef3a460b6f6295573a5eb28f7
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 15fdceb644af..9b875e2e249a 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
+ {
+   "stable": {
+-    "version": "88.0.4324.146",
+-    "sha256": "0zc2gx5wjv00n2xmlagjd2xv4plg128d1kkhy7j8kpxvx3xiic9q",
+-    "sha256bin64": "109wz6w1c8v32b7fvcbks1wj8ycdyb9y88alksmr3h42z3s0b4id",
++    "version": "88.0.4324.150",
++    "sha256": "1hrqrggg4g1hjmaajbpydwsij2mfkfj5ccs1lj76nv4qj91yj4mf",
++    "sha256bin64": "0xyhvhppxk95clk6vycg2yca1yyzpi13rs3lhs4j9a482api6ks0",
+     "deps": {
+       "gn": {
+         "version": "2020-11-05",
