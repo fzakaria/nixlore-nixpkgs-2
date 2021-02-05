@@ -1,36 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pymyq: 2.0.14 -> 3.0.0
-Date: Fri, 05 Feb 2021 23:28:54 +0000
-Message-ID: <112084@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] lib.sources.extend: init
+Date: Fri, 05 Feb 2021 23:28:55 +0000
+Message-ID: <112083.patch.802f84229a06@nixpkgs.nixlore.dev>
+In-Reply-To: <112083@nixpkgs.nixlore.dev>
+References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112084
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083/commits/802f84229a065fb29589462aef46bf277905b1c7
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.0.0.
-
-Change log: https://github.com/arraylabs/pymyq/releases/tag/v3.0.0
-
-Add [pkcs](https://github.com/RomeoDespres/pkce) as a new requirement.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112084
-base-commit: 7467ba0b1d7aa64dcb98b3c6235a33e1b4892a8a
+ lib/sources.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/lib/sources.nix b/lib/sources.nix
+index 33cc8186fd58..dfd893d439a1 100644
+--- a/lib/sources.nix
++++ b/lib/sources.nix
+@@ -14,6 +14,7 @@ let
+   inherit (lib)
+     attrByPath
+     boolToString
++    concatMapStrings
+     filter
+     getAttr
+     isString
+@@ -134,6 +135,13 @@ let
+       }
+     );
+ 
++  # extend : SourceLike -> [SourceLike] -> Source
++  # extend base extras : Source
++  #
++  # Produce a source that contains all the files in `base` and `extras` and
++  # points at the location of `base`.
++  extend = base: lib.foldl union base;
++
+   # Identity of sources.union when it comes to the filter function
+   empty = path: cleanSourceWith { src = path; filter = _: _: false; };
+ 
+@@ -378,6 +386,7 @@ in {
+     sourceFilesBySuffices
+ 
+     empty
++    extend
+     reparent
+     setName
+     trace
