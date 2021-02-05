@@ -2,14 +2,14 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37Packages.dash-table: 4.11.0 -> 4.11.1
 Date: Fri, 05 Feb 2021 23:07:32 +0000
-Message-ID: <106507.c774336238@nixpkgs.nixlore.dev>
+Message-ID: <106507.closed.1612566452@nixpkgs.nixlore.dev>
 In-Reply-To: <106507@nixpkgs.nixlore.dev>
 References: <106507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106507#issuecomment-774336238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106507
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superseded by https://github.com/NixOS/nixpkgs/pull/112080
+Closed without merging.
