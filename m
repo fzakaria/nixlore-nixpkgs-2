@@ -1,15 +1,31 @@
-From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 4.5.0 -> 4.6.0
-Date: Fri, 05 Feb 2021 16:43:04 +0000
-Message-ID: <111687.c774147288@nixpkgs.nixlore.dev>
-In-Reply-To: <111687@nixpkgs.nixlore.dev>
-References: <111687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kora-icon-theme: fix gtk-update-icon-cache
+Date: Fri, 05 Feb 2021 16:43:57 +0000
+Message-ID: <112049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111687#issuecomment-774147288
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112049
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome. I think this should fix your patch following all outcomes of this discussion: https://github.com/mcmtroffaes/nixpkgs/commit/0f1e15d0ce386a174cd7a8d00ed136f887c6b24e Feel free to cherry-pick and update your branch.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112049
+base-commit: 5ca36419d136c3658bf345ed668622bd53a68835
