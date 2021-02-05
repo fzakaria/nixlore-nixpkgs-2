@@ -1,24 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rcs: 5.9.4 -> 5.10.0
-Date: Fri, 05 Feb 2021 13:26:54 +0000
-Message-ID: <112014.c774032215@nixpkgs.nixlore.dev>
-In-Reply-To: <112014@nixpkgs.nixlore.dev>
-References: <112014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] palemoon: 28.17.0 -> 29.0.0, switch to gtk3
+Date: Fri, 05 Feb 2021 13:36:01 +0000
+Message-ID: <112030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112014#issuecomment-774032215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112030
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 112014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  3 packages failed to build and are new build failures:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- cvs_fast_export: log was empty
-- rcs: log https://termbin.com/et6e <https://termbin.com/et6e>
-- src: log was empty
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112030
+base-commit: 7f1d27f333f2b7d4687505954bae2df01d483f2c
