@@ -1,28 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Darwin platform versions
-Date: Fri, 05 Feb 2021 17:39:06 +0000
-Message-ID: <111988.rc571137673@nixpkgs.nixlore.dev>
-In-Reply-To: <111988.patch.2316ada93f48@nixpkgs.nixlore.dev>
-References: <111988@nixpkgs.nixlore.dev> <111988.patch.2316ada93f48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/thinkfan: rewrite for 1.2 update
+Date: Fri, 05 Feb 2021 17:40:58 +0000
+Message-ID: <111624.rc571138816@nixpkgs.nixlore.dev>
+In-Reply-To: <111624.patch.02b872310d6a@nixpkgs.nixlore.dev>
+References: <111624@nixpkgs.nixlore.dev> <111624.patch.02b872310d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111988#discussion_r571137673
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111624#discussion_r571138816
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-> @@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
->    };
->  
->    patches = [ ./darwin-3.1.3.patch ];
+> diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
+> @@ -5,49 +5,80 @@ with lib;
+> [...]
+> +          A list of values to be added to the temperature of each sensor,
+> +          can be used to equalize small discrepancies in temperature ratings.
+> +        '';
+> +      };
+> +    };
+> +  };
 > +
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace src/luarocks/core/cfg.lua --subst-var-by 'darwinMinVersion' '${stdenv.hostPlatform.darwinMinVersion}'
+> +  # removes NixOS special and unused attributes
 
-```suggestion
-  postPatch = lib.optionalString stdenv.targetPlatform.isDarwin ''
-    substituteInPlace src/luarocks/core/cfg.lua --subst-var-by 'darwinMinVersion' '${stdenv.targetPlatform.darwinMinVersion}'
-```
-because we should do this for other -> darwin cross too, I believe?
+should it be generalized and put in lib? cc @Infinisil
