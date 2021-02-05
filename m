@@ -1,27 +1,59 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailcap: 2.1.48 -> 2.1.49
-Date: Fri, 05 Feb 2021 12:32:04 +0000
-Message-ID: <112020.rc570935824@nixpkgs.nixlore.dev>
-In-Reply-To: <112020.rc570934517@nixpkgs.nixlore.dev>
-References: <112020@nixpkgs.nixlore.dev> <112020.rc570934517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Fri, 05 Feb 2021 12:32:36 +0000
+Message-ID: <111995.c774005605@nixpkgs.nixlore.dev>
+In-Reply-To: <111995@nixpkgs.nixlore.dev>
+References: <111995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112020#discussion_r570935824
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111995#issuecomment-774005605
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
-> @@ -1,23 +1,23 @@
-> [...]
-> -  sha256 = "08d0avz8971hkggd60dk9yyd14izz24yag3prpfafbvm670jlmqg";
-> +  sha256 = "1nl6zv6lwjyg85m7ffxlfy9gmhicg76l7iiy3qnn2vhkmaxipmcy";
->  
->    postFetch = ''
->      tar -xavf $downloadedFile --strip-components=1
->      substituteInPlace mailcap --replace "/usr/bin/" ""
-> -    gzip mailcap.4
-> +    gzip mailcap.5
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I will check. I merely adapted the existing recipe.
+Result of `nixpkgs-review pr 111995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+38 packages built:
+
+- spacevim
+- vimPlugins.chadtree
+- vimPlugins.coc-explorer
+- vimPlugins.coc-lua
+- vimPlugins.denite-nvim
+- vimPlugins.deoplete-vim-lsp
+- vimPlugins.fzf-lsp-nvim
+- vimPlugins.galaxyline-nvim
+- vimPlugins.git-messenger-vim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.julia-vim
+- vimPlugins.lf-vim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.neogit
+- vimPlugins.nvim-compe
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-lsputils
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.packer-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.sql-nvim
+- vimPlugins.tcomment_vim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.vim-airline
+- vimPlugins.vim-erlang-tags
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-graphql
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsc
+- vimPlugins.vim-ruby
+- vimPlugins.vim-vsnip
+- vimPlugins.vimtex
+- vimPlugins.vista-vim
