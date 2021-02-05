@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agate: init at 2.3.0
-Date: Fri, 05 Feb 2021 14:32:15 +0000
-Message-ID: <111791.rc571007314@nixpkgs.nixlore.dev>
-In-Reply-To: <111791.rc570978279@nixpkgs.nixlore.dev>
-References: <111791@nixpkgs.nixlore.dev> <111791.rc570978279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zfs: 2.0.1 -> 2.0.2
+Date: Fri, 05 Feb 2021 14:33:17 +0000
+Message-ID: <111796.r584391369@nixpkgs.nixlore.dev>
+In-Reply-To: <111796@nixpkgs.nixlore.dev>
+References: <111796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111791#discussion_r571007314
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111796#pullrequestreview-584391369
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  pname = "agate";
-> +  version = "2.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mbrubeck";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-rwoEZnxh0x+xaggJuoeSjE1ctF43ChW5awcDJyoWioA=";
+Approved.
 
-> Also this is backwards compatible with non-2.4pre versions of nix?
-
-Yes, it works with nix 2.3.
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
