@@ -1,41 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 2.3.4 -> 2.4.2
-Date: Sat, 06 Feb 2021 22:55:58 +0000
-Message-ID: <112234.patch.9eaa85c56eac@nixpkgs.nixlore.dev>
-In-Reply-To: <112234@nixpkgs.nixlore.dev>
-References: <112234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-sampledatahelper: fix build
+Date: Sat, 06 Feb 2021 22:57:16 +0000
+Message-ID: <112135.c774556063@nixpkgs.nixlore.dev>
+In-Reply-To: <112135@nixpkgs.nixlore.dev>
+References: <112135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112234/commits/9eaa85c56eac30200de64957672fcac1f8c30c9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112135#issuecomment-774556063
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index 340bad6bdc8a..d01252781768 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "traefik";
--  version = "2.3.4";
-+  version = "2.4.2";
- 
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    sha256 = "1vdnd6nb8bfiwd51rrqhrc9p8lh3fhny49lapgbzk36ynqc97bi5";
-+    sha256 = "sha256-W6NtlIxeRg432RTiaJHu25Izv1VWNqYetzilCr2gPjU=";
-     stripRoot = false;
-   };
- 
--  vendorSha256 = "0h3j0b034yh70c9bscj1k1jy8igsr7p0i014yr0zl7wlc6s6c9bp";
-+  vendorSha256 = "sha256-kwA0MtmlUEO1eQFr4NpdsMikEFQc3N3Meolw/xw9dgM=";
- 
-   doCheck = false;
- 
+Result of `nixpkgs-review pr 112135` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.django-sampledatahelper
+- python38Packages.django-sampledatahelper
+- python39Packages.django-sampledatahelper
