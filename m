@@ -1,51 +1,85 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
-Date: Sat, 06 Feb 2021 13:50:29 +0000
-Message-ID: <112148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waypoint: 0.2.0 -> 0.2.1
+Date: Sat, 06 Feb 2021 13:50:30 +0000
+Message-ID: <112148.patch.d4ed7e3d6c96@nixpkgs.nixlore.dev>
+In-Reply-To: <112148@nixpkgs.nixlore.dev>
+References: <112148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148/commits/d4ed7e3d6c96f0829d4560143d86f27dae391056
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 - General cleanup
 - Restructured so make bin succeeds
 - No need to destribute waypoint-entrypoint
-
-Last time we had issues with the resulting binary not being able to successfully inject the `waypoint-entrypoint` without adding extra static flags.
-(#103754)
-
-![image](https://user-images.githubusercontent.com/9866621/107119902-671e2c80-6882-11eb-841e-9a00b7e3b382.png)
-
-Using a more modern and maintained version of go-bindata resolved this issue.
-
-@winpat if you could double check this works that'd be great but `waypoint build` and `waypoint up` with a the example project and no actual deploy target worked fine.
-
-This version of go-bindata is also used by influxdb2.
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/nosql/influxdb2/default.nix#L77-L91
-
-Potentially it should replace the current version we're using for go-bindata. It's used by homebrew.
-
-If that's desireable I suggest that be done in a separate PR as there are plenty of packages that use it and it'll probably need to go into staging.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112148
-base-commit: c858d0f63ad0a1e8d4e6d04ace7b29db719bf907
+ .../networking/cluster/waypoint/default.nix   | 30 +++++++++----------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
+index 32a4aa373a49..3d62a1dcf29b 100644
+--- a/pkgs/applications/networking/cluster/waypoint/default.nix
++++ b/pkgs/applications/networking/cluster/waypoint/default.nix
+@@ -2,45 +2,43 @@
+ 
+ buildGoModule rec {
+   pname = "waypoint";
+-  version = "0.2.0";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-iGR2N1ZYA5G9K2cpfrwWRhSEfehRshx157ot1yq15AY=";
++    sha256 = "sha256-bCvi5xIL6xAtQ9mgf4feh076sAmog/3eGBlgvcLXJyc=";
+   };
+ 
+   deleteVendor = true;
+   vendorSha256 = "sha256-ArebHOjP3zvpASVAoaPXpSbrG/jq+Jbx7+EaQ1uHSVY=";
+ 
+-  subPackages = ["."];
+-
+   nativeBuildInputs = [ go-bindata ];
+ 
++  # GIT_{COMMIT,DIRTY} filled in blank to prevent trying to run git and ending up blank anyway
+   buildPhase = ''
+-    CGO_ENABLED=0 go build -ldflags '-s -w -extldflags "-static"' -o ./internal/assets/ceb/ceb ./cmd/waypoint-entrypoint
+-    cd internal/assets
+-    go-bindata -pkg assets -o prod.go -tags assetsembedded ./ceb
+-    cd ../../
+-    CGO_ENABLED=0 go build -ldflags '-s -w -X github.com/hashicorp/waypoint/version.GitDescribe=v${version}' -tags assetsembedded -o ./waypoint ./cmd/waypoint
+-    CGO_ENABLED=0 go build -ldflags '-s -w' -tags assetsembedded -o ./waypoint-entrypoint ./cmd/waypoint-entrypoint
++    make bin GIT_DESCRIBE="v${version}" GIT_COMMIT="" GIT_DIRTY=""
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mv waypoint{,-entrypoint} $out/bin/
++    install -D waypoint $out/bin/waypoint
+   '';
+ 
++  dontPatchELF = true;
++  dontPatchShebangs = true;
++
+   meta = with lib; {
++    homepage = "https://waypointproject.io";
++    changelog = "https://github.com/hashicorp/waypoint/blob/v${version}/CHANGELOG.md";
+     description = "A tool to build, deploy, and release any application on any platform";
+     longDescription = ''
+-      Waypoint allows developers to define their application build, deploy, and release lifecycle as code, reducing the
+-      time to deliver deployments through a consistent and repeatable workflow.
++      Waypoint allows developers to define their application build, deploy, and
++      release lifecycle as code, reducing the time to deliver deployments
++      through a consistent and repeatable workflow.
+     '';
+-    homepage = "https://waypointproject.io";
+-    platforms = platforms.linux;
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ winpat jk ];
++    platforms = platforms.linux;
+   };
+ }
