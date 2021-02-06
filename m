@@ -1,192 +1,111 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] cinnamon.cinnamon-settings-daemon: 4.6.4 -> 4.8.5
-Date: Sat, 06 Feb 2021 13:46:57 +0000
-Message-ID: <112147.patch.fd5331d9a6f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] cinnamon.cinnamon-control-center: 4.6.2 -> 4.8.2
+Date: Sat, 06 Feb 2021 13:46:58 +0000
+Message-ID: <112147.patch.1795c727ec30@nixpkgs.nixlore.dev>
 In-Reply-To: <112147@nixpkgs.nixlore.dev>
 References: <112147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147/commits/fd5331d9a6f912f55c2f60f16004d5f778276f7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147/commits/1795c727ec30974ffb9038f13e72aa9eb45b1485
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../csd-backlight-helper-fix.patch            | 29 ++++++++++---------
- .../cinnamon-settings-daemon/default.nix      | 21 ++++++++------
- .../use-sane-install-dir.patch                | 27 +++++++++++++++++
- 3 files changed, 54 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/desktops/cinnamon/cinnamon-settings-daemon/use-sane-install-dir.patch
+ .../cinnamon-control-center/default.nix       | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/csd-backlight-helper-fix.patch b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/csd-backlight-helper-fix.patch
-index 967ba98eb48f..a11660bdb115 100644
---- a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/csd-backlight-helper-fix.patch
-+++ b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/csd-backlight-helper-fix.patch
-@@ -1,4 +1,4 @@
--From 6d71bf9764fb81d437678a603826167850bbf453 Mon Sep 17 00:00:00 2001
-+From 7fa408ebd72c9f1ff7ff4e9d7f4a811465a8a41b Mon Sep 17 00:00:00 2001
- From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
- Date: Tue, 21 Jan 2020 03:19:28 +0100
- Subject: [PATCH] fix: use an impure path to csd-backlight-helper to fix
-@@ -6,35 +6,35 @@ Subject: [PATCH] fix: use an impure path to csd-backlight-helper to fix
- 
- ---
-  plugins/power/csd-power-manager.c                             | 4 ++--
-- .../org.cinnamon.settings-daemon.plugins.power.policy.in.in   | 2 +-
-+ .../org.cinnamon.settings-daemon.plugins.power.policy.in      | 2 +-
-  2 files changed, 3 insertions(+), 3 deletions(-)
- 
- diff --git a/plugins/power/csd-power-manager.c b/plugins/power/csd-power-manager.c
--index b24c456..212c47e 100755
-+index 33f4489..84dd98b 100644
- --- a/plugins/power/csd-power-manager.c
- +++ b/plugins/power/csd-power-manager.c
--@@ -2519,7 +2519,7 @@ backlight_helper_get_value (const gchar *argument, CsdPowerManager* manager,
-+@@ -2529,7 +2529,7 @@ backlight_helper_get_value (const gchar *argument, CsdPowerManager* manager,
-  #endif
--
-+ 
-          /* get the data */
- -        command = g_strdup_printf (LIBEXECDIR "/csd-backlight-helper --%s %s",
- +        command = g_strdup_printf ("/run/current-system/sw/bin/cinnamon-settings-daemon/csd-backlight-helper --%s %s",
-                                     argument,
-                                     manager->priv->backlight_helper_preference_args);
-          ret = g_spawn_command_line_sync (command,
--@@ -2609,7 +2609,7 @@ backlight_helper_set_value (const gchar *argument,
-+@@ -2619,7 +2619,7 @@ backlight_helper_set_value (const gchar *argument,
-  #endif
--
-+ 
-          /* get the data */
- -        command = g_strdup_printf ("pkexec " LIBEXECDIR "/csd-backlight-helper --%s %i %s",
- +        command = g_strdup_printf ("pkexec " "/run/current-system/sw/bin/cinnamon-settings-daemon/csd-backlight-helper --%s %i %s",
-                                     argument, value,
-                                     manager->priv->backlight_helper_preference_args);
-          ret = g_spawn_command_line_sync (command,
--diff --git a/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in.in b/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in.in
--index 2c44e62..c0a2348 100755
----- a/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in.in
--+++ b/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in.in
-+diff --git a/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in b/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in
-+index 504f017..3569e8c 100644
-+--- a/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in
-++++ b/plugins/power/org.cinnamon.settings-daemon.plugins.power.policy.in
- @@ -25,7 +25,7 @@
-        <allow_inactive>no</allow_inactive>
-        <allow_active>yes</allow_active>
-@@ -42,7 +42,8 @@ index 2c44e62..c0a2348 100755
- -    <annotate key="org.freedesktop.policykit.exec.path">@libexecdir@/csd-backlight-helper</annotate>
- +    <annotate key="org.freedesktop.policykit.exec.path">/run/current-system/sw/bin/cinnamon-settings-daemon/csd-backlight-helper</annotate>
-    </action>
--
-+ 
-  </policyconfig>
----
--2.24.1
-+-- 
-+2.30.0
-+
-diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
-index c5bae4e57671..200c2ec8f70c 100644
---- a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
-@@ -1,12 +1,9 @@
- { fetchFromGitHub
--, autoconf-archive
+diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+index 4e951bfcc586..3a711fbece69 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+@@ -1,11 +1,9 @@
+ { lib, stdenv
+ , fetchFromGitHub
+ , pkg-config
 -, autoreconfHook
- , cinnamon-desktop
- , colord
  , glib
- , gsettings-desktop-schemas
- , gtk3
+ , gettext
+ , cinnamon-desktop
 -, intltool
- , lcms2
- , libcanberra-gtk3
- , libgnomekbd
-@@ -29,11 +26,15 @@
+ , gtk3
+ , libnotify
+ , libxml2
+@@ -20,7 +18,7 @@
+ , libxklavier
+ , networkmanager
+ , libwacom
+-, libtool
++, gnome3
+ , wrapGAppsHook
  , tzdata
- , nss
- , libgudev
+ , glibc
+@@ -28,17 +26,19 @@
+ , modemmanager
+ , xorg
+ , gdk-pixbuf
 +, meson
 +, ninja
-+, dbus
-+, dbus-glib
  }:
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-settings-daemon";
--  version = "4.6.4";
-+  version = "4.8.5";
+   pname = "cinnamon-control-center";
+-  version = "4.6.2";
++  version = "4.8.2";
  
-   /* csd-power-manager.c:50:10: fatal error: csd-power-proxy.h: No such file or directory
-    #include "csd-power-proxy.h"
-@@ -48,14 +49,15 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
      rev = version;
--    sha256 = "1xcjzjfwnzvkv9jiyw8adsjyhz92almzhyfwb91115774zgqnb7m";
-+    sha256 = "sha256-PAWVTjGFs8yKXgNQ2ucDnEDS+n7bp2n3lhGl9gHXfdQ=";
+-    sha256 = "0fbgi2r2xikpa04k431qq9akngi9akyflq1kcks8f095qs5gsana";
++    sha256 = "sha256-vALThDY0uN9bV7b1fga3MK7b2/l5uL33+B2x6oSLPRE=";
    };
  
-   patches = [
-     ./csd-backlight-helper-fix.patch
-+    ./use-sane-install-dir.patch
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0"; # TODO: https://github.com/NixOS/nixpkgs/issues/36468
-+  mesonFlags = [ "-Dc_args=-I${glib.dev}/include/gio-unix-2.0" ];
- 
    buildInputs = [
-     cinnamon-desktop
-@@ -85,13 +87,14 @@ stdenv.mkDerivation rec {
-     fontconfig
-     nss
-     libgudev
-+    dbus
-+    dbus-glib
-   ];
+@@ -70,16 +70,11 @@ stdenv.mkDerivation rec {
+   ./panels/datetime/tz.h:34:#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab" */
+ 
+   postPatch = ''
+-    patchShebangs ./autogen.sh
+     sed 's|TZ_DIR "/usr/share/zoneinfo/"|TZ_DIR "${tzdata}/share/zoneinfo/"|g' -i ./panels/datetime/test-timezone.c
+     sed 's|TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"|TZ_DATA_FILE "${tzdata}/share/zoneinfo/zone.tab"|g' -i ./panels/datetime/tz.h
+     sed 's|"/usr/share/i18n/locales/"|"${glibc}/share/i18n/locales/"|g' -i panels/datetime/test-endianess.c
+   '';
+ 
+-  autoreconfPhase = ''
+-    NOCONFIGURE=1 bash ./autogen.sh
+-  '';
+-
+   # it needs to have access to that file, otherwise we can't run tests after build
+ 
+   preBuild = ''
+@@ -87,19 +82,23 @@ stdenv.mkDerivation rec {
+     ln -s $PWD/panels/datetime $out/share/cinnamon-control-center/
+   '';
+ 
++  mesonFlags = [
++    "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
++  ];
++
+   preInstall = ''
+-    rm -rfv $out
++    rm -r $out
+   '';
+ 
+-  doCheck = true;
++  # the only test is wacom-calibrator and it seems to need an xserver and prob more services aswell
++  doCheck = false;
  
    nativeBuildInputs = [
--    autoconf-archive
+     pkg-config
 -    autoreconfHook
 +    meson
 +    ninja
      wrapGAppsHook
+     gettext
 -    intltool
-     pkg-config
+-    libtool
    ];
  
-diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/use-sane-install-dir.patch b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/use-sane-install-dir.patch
-new file mode 100644
-index 000000000000..d980431f81b9
---- /dev/null
-+++ b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/use-sane-install-dir.patch
-@@ -0,0 +1,27 @@
-+From be57c01e6595a8e08ecc17de298e30640b532f11 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
-+Date: Sat, 6 Feb 2021 13:55:03 +0100
-+Subject: [PATCH] use sane install-dir
-+
-+---
-+ meson.build | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/meson.build b/meson.build
-+index 0e11d50..54f4637 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -156,8 +156,8 @@ subdir('cinnamon-settings-daemon')
-+ subdir('plugins')
-+ 
-+ install_subdir(
-+-    'files',
-+-    install_dir: '/',
-++    'files/usr',
-++    install_dir: get_option('prefix'),
-+     strip_directory: true,
-+ )
-+ 
-+-- 
-+2.30.0
-+
+   meta = with lib; {
