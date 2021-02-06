@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotop: add release
-Date: Sat, 06 Feb 2021 15:15:35 +0000
-Message-ID: <112140.rc571446976@nixpkgs.nixlore.dev>
-In-Reply-To: <112140.patch.ae9b96ed45f4@nixpkgs.nixlore.dev>
-References: <112140@nixpkgs.nixlore.dev> <112140.patch.ae9b96ed45f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mednaffe: 0.9.0 -> 0.9.1
+Date: Sat, 06 Feb 2021 15:16:10 +0000
+Message-ID: <112156.merged.1612624570@nixpkgs.nixlore.dev>
+In-Reply-To: <112156@nixpkgs.nixlore.dev>
+References: <112156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112140#discussion_r571446976
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112156
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
-> @@ -14,6 +14,8 @@ buildGoModule rec {
->    runVend = true;
->    vendorSha256 = "1mbjl7b49naaqkr2j658j17z9ryf5g3x6q34gvmrm7n9y082ggnz";
->  
-> +  buildFlagsArray = [ "-ldflags=-s -w -X main.Version=v${version}" ];
-
-Why do we also add `-s` and `-w`?
+Merged into staging as 84ddd2c9f12c8448b3b323681457630402b2f11b.
