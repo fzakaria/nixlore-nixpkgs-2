@@ -1,15 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Merge staging-next into staging
-Date: Sat, 06 Feb 2021 04:03:03 +0000
-Message-ID: <112095.patch.8dbc95f67b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] darwin.removefile: add appleHeaders
+Date: Sat, 06 Feb 2021 04:03:04 +0000
+Message-ID: <112095.patch.79c264411e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <112095@nixpkgs.nixlore.dev>
 References: <112095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/8dbc95f67b4cf13770c0037258f3d82d4c81d487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/79c264411e3cbce7b62d11cdd0a0dca814cb8768
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8dbc95f67b4cf13770c0037258f3d82d4c81d487 is a merge and has no patch of its own.]
+---
+ .../darwin/apple-source-releases/removefile/default.nix      | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix b/pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix
+index 2b45fbdb45e2..0b2c1c9c7dcc 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/removefile/default.nix
+@@ -5,4 +5,9 @@ appleDerivation {
+     mkdir -p $out/include/
+     cp removefile.h checkint.h $out/include/
+   '';
++
++  appleHeaders = ''
++    checkint.h
++    removefile.h
++  '';
+ }
