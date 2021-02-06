@@ -1,33 +1,57 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix: disable aws support on musl
-Date: Sat, 06 Feb 2021 04:02:45 +0000
-Message-ID: <112096.patch.7426b189b039@nixpkgs.nixlore.dev>
-In-Reply-To: <112096@nixpkgs.nixlore.dev>
-References: <112096@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] pythonPackages:pytest-forked: run tests
+Date: Sat, 06 Feb 2021 04:02:46 +0000
+Message-ID: <112095.patch.7267c7bade71@nixpkgs.nixlore.dev>
+In-Reply-To: <112095@nixpkgs.nixlore.dev>
+References: <112095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112096/commits/7426b189b039297e48bef3fe4762f46d89a1e995
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/7267c7bade711df09556a000dee06c69db1ee953
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is just a temporary measure until musl
-compatibility is restored to aws-c-common.
+Also update inputs to match setup.py and add dotlambda to maintainers.
 ---
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/pytest-forked/default.nix        | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 9ab08007ec71..50eb8d1a47e6 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -22,7 +22,7 @@ common =
-   , stateDir
-   , confDir
-   , withLibseccomp ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) libseccomp.meta.platforms, libseccomp
--  , withAWS ? !enableStatic && (stdenv.isLinux || stdenv.isDarwin), aws-sdk-cpp
-+  , withAWS ? !enableStatic && !stdenv.hostPlatform.isMusl && (stdenv.isLinux || stdenv.isDarwin), aws-sdk-cpp
-   , enableStatic ? stdenv.hostPlatform.isStatic
-   , name, suffix ? "", src
-   , patches ? [ ]
+diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
+index 89200f519e76..855e1fb470c2 100644
+--- a/pkgs/development/python-modules/pytest-forked/default.nix
++++ b/pkgs/development/python-modules/pytest-forked/default.nix
+@@ -2,7 +2,9 @@
+ , buildPythonPackage
+ , fetchPypi
+ , setuptools_scm
++, py
+ , pytest
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,19 +16,16 @@ buildPythonPackage rec {
+     sha256 = "6aa9ac7e00ad1a539c41bec6d21011332de671e938c7637378ec9710204e37ca";
+   };
+ 
+-  buildInputs = [ pytest setuptools_scm ];
++  nativeBuildInputs = [ setuptools_scm ];
+ 
+-  # Do not function
+-  doCheck = false;
++  propagatedBuildInputs = [ py pytest ];
+ 
+-  checkPhase = ''
+-    py.test testing
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = {
+     description = "Run tests in isolated forked subprocesses";
+     homepage = "https://github.com/pytest-dev/pytest-forked";
+     license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-
+ }
