@@ -1,79 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.pytest_xdist: 2.1.0 -> 2.2.0
-Date: Sat, 06 Feb 2021 04:02:47 +0000
-Message-ID: <112095.patch.3d19493fa572@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.psautohint: use pytest_6
+Date: Sat, 06 Feb 2021 04:02:48 +0000
+Message-ID: <112095.patch.2aafd59a1b9c@nixpkgs.nixlore.dev>
 In-Reply-To: <112095@nixpkgs.nixlore.dev>
 References: <112095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/3d19493fa572ce2c140f6bc27e6e4734b4525ea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/2aafd59a1b9ca00ebd72deb71dfa3880a3a0b630
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update inputs to match setup.py.
+We prefer using a single version of pytest within pythonPackages.
 ---
- .../python-modules/pytest-xdist/default.nix   | 43 ++++++++++++-------
- 1 file changed, 27 insertions(+), 16 deletions(-)
+ pkgs/development/python-modules/psautohint/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index 30e43c17c919..94feb1029945 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -1,28 +1,39 @@
--{ lib, fetchPypi, buildPythonPackage, execnet, pytest_6
--, setuptools_scm, pytest-forked, filelock, psutil, six, isPy3k }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy27
-+, setuptools_scm
-+, pytestCheckHook
-+, filelock
-+, execnet
-+, pytest
-+, pytest-forked
-+, psutil
-+}:
+diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
+index 68d151336706..4e9f07e2ccb8 100644
+--- a/pkgs/development/python-modules/psautohint/default.nix
++++ b/pkgs/development/python-modules/psautohint/default.nix
+@@ -2,7 +2,7 @@
+ , fonttools
+ , lxml, fs # for fonttools extras
+ , setuptools_scm
+-, pytestCheckHook, pytest_5, pytestcov, pytest_xdist
++, pytestCheckHook, pytestcov, pytest_xdist
+ }:
  
  buildPythonPackage rec {
-   pname = "pytest-xdist";
--  version = "2.1.0";
--  disabled = !isPy3k;
-+  version = "2.2.0";
-+  disabled = isPy27;
+@@ -30,14 +30,14 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ fonttools lxml fs ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0wh6pn66nncfs6ay0n863bgyriwsgppn8flx5l7551j1lbqkinc2";
-+    sha256 = "1d8edbb1a45e8e1f8e44b1260583107fc23f8bc8da6d18cb331ff61d41258ecf";
-   };
- 
--  nativeBuildInputs = [ setuptools_scm pytest_6 ];
--  checkInputs = [ pytest_6 filelock ];
--  propagatedBuildInputs = [ execnet pytest-forked psutil six ];
-+  nativeBuildInputs = [ setuptools_scm ];
-+  checkInputs = [ pytestCheckHook filelock ];
-+  propagatedBuildInputs = [ execnet pytest pytest-forked psutil ];
- 
--  # pytest6 doesn't allow for new lines
--  # capture_deprecated not compatible with latest pytest6
--  checkPhase = ''
--    # Excluded tests access file system
--    export HOME=$TMPDIR
--    pytest -n $NIX_BUILD_CORES \
--      -k "not (distribution_rsyncdirs_example or rsync or warning_captured_deprecated_in_pytest_6)"
--  '';
-+  # access file system
-+  disabledTests = [
-+    "test_distribution_rsyncdirs_example"
-+    "test_rsync_popen_with_path"
-+    "test_popen_rsync_subdir"
-+    "test_rsync_report"
-+    "test_init_rsync_roots"
-+    "test_rsyncignore"
-+  ];
- 
-   meta = with lib; {
-     description = "py.test xdist plugin for distributed testing and loop-on-failing modes";
+   checkInputs = [
+-    # Override pytestCheckHook to use pytest v5, because some tests fail on pytest >= v6
+-    # https://github.com/adobe-type-tools/psautohint/issues/284#issuecomment-742800965
+-    # Override might be able to be removed in future, check package dependency pins (coverage.yml)
+-    (pytestCheckHook.override{ pytest = pytest_5; })
++    pytestCheckHook
+     pytestcov
+     pytest_xdist
+   ];
+   disabledTests = [
++    # Test that fails on pytest >= v6
++    # https://github.com/adobe-type-tools/psautohint/issues/284#issuecomment-742800965
++    "test_hashmap_old_version"
+     # Slow tests, reduces test time from ~5 mins to ~30s
+     "test_mmufo"
+     "test_flex_ufo"
