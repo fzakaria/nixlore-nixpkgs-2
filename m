@@ -1,23 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pelican: 4.5.0 -> 4.5.4
-Date: Sat, 06 Feb 2021 12:40:24 +0000
-Message-ID: <112137.rc571430938@nixpkgs.nixlore.dev>
-In-Reply-To: <112137.patch.a25f5140388d@nixpkgs.nixlore.dev>
-References: <112137@nixpkgs.nixlore.dev> <112137.patch.a25f5140388d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: 4.1.0 -> 4.1.1
+Date: Sat, 06 Feb 2021 12:42:11 +0000
+Message-ID: <112136.r584881266@nixpkgs.nixlore.dev>
+In-Reply-To: <112136@nixpkgs.nixlore.dev>
+References: <112136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112137#discussion_r571430938
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112136#pullrequestreview-584881266
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
-> @@ -27,6 +27,8 @@ buildPythonPackage rec {
->    # Exclude custom locale test, which files were removed above to fix the source checksum
->    checkPhase = ''
->      nosetests -s \
-> +      --exclude=test_basic_generation_works \
-> +      --exclude=test_custom_generation_works \
+Approved.
 
-I have no idea why the additionally disabled tests fail and have no time to investigate.
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112136#issuecomment-774471607)
+- [ ] all depending packages build
+- [x] library tested on x86_64
+
+```bash
+...ew/pr-112136]$ ./results/gotop/bin/gotop -v
+gotop 0.0.0 (Hadean)
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
