@@ -1,32 +1,15 @@
-From: "Yorick" <yorick@yorickvanpelt.nl>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libusb: quote patch url
-Date: Sat, 06 Feb 2021 20:06:33 +0000
-Message-ID: <112194.patch.6340e720fca3@nixpkgs.nixlore.dev>
-In-Reply-To: <112194@nixpkgs.nixlore.dev>
-References: <112194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 0.8.27 -> 0.8.28
+Date: Sat, 06 Feb 2021 20:07:46 +0000
+Message-ID: <112170.merged.1612642066@nixpkgs.nixlore.dev>
+In-Reply-To: <112170@nixpkgs.nixlore.dev>
+References: <112170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112194/commits/6340e720fca3d497452d3123f01946c666e17463
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112170
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pavol Rusnak <pavol@rusnak.io>
----
- pkgs/development/libraries/libusb1/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 3b4e1b84cc6f..69410cf2b986 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [ (fetchpatch {
-     # https://bugs.archlinux.org/task/69121
--    url = https://github.com/libusb/libusb/commit/f6d2cb561402c3b6d3627c0eb89e009b503d9067.patch;
-+    url = "https://github.com/libusb/libusb/commit/f6d2cb561402c3b6d3627c0eb89e009b503d9067.patch";
-     sha256 = "1dbahikcbwkjhyvks7wbp7fy2bf7nca48vg5z0zqvqzjb9y595cq";
-     excludes = [ "libusb/version_nano.h" ];
-   }) ];
+Merged into master as 0c5dfd7fa8e7848769ffe951611a728a4aaad1dc.
