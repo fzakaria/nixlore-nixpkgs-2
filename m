@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geekbench5 --compute opencl fails
-Date: Sat, 06 Feb 2021 14:46:01 +0000
-Message-ID: <94982.c774487984@nixpkgs.nixlore.dev>
-In-Reply-To: <94982@nixpkgs.nixlore.dev>
-References: <94982@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitea: starts with a installation wizzard instead of beeing fully provisioned.
+Date: Sat, 06 Feb 2021 17:35:11 +0000
+Message-ID: <94751.c774512401@nixpkgs.nixlore.dev>
+In-Reply-To: <94751@nixpkgs.nixlore.dev>
+References: <94751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94982#issuecomment-774487984
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94751#issuecomment-774512401
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Probably still an issue.
