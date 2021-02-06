@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
-Date: Sat, 06 Feb 2021 13:17:06 +0000
-Message-ID: <108739.c774476239@nixpkgs.nixlore.dev>
-In-Reply-To: <108739@nixpkgs.nixlore.dev>
-References: <108739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add options for swap discarding (TRIM)
+Date: Sat, 06 Feb 2021 14:47:52 +0000
+Message-ID: <108948.rc571444010@nixpkgs.nixlore.dev>
+In-Reply-To: <108948.rc556822389@nixpkgs.nixlore.dev>
+References: <108948@nixpkgs.nixlore.dev> <108948.rc556822389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-774476239
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108948#discussion_r571444010
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -124,6 +124,17 @@ let
+> [...]
+> +        default = false;
+> +        type = types.bool;
+> +        description = ''
+> +          Use swapon -d, and if randomEncryption, make the encrypted mapping
+> +          with --allow-discards.
+> +
+> +          If you use encrypted.enable for this swap device, you should enable
+> +          there encrypted.allowDiscards.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+hm I'm not sure how. Any suggestion?
