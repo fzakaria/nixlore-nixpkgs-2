@@ -1,33 +1,39 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpcap: disable universal build for libpcap on darwin
-Date: Sat, 06 Feb 2021 18:48:31 +0000
-Message-ID: <112181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpcap: disable universal build for libpcap on darwin
+Date: Sat, 06 Feb 2021 18:48:32 +0000
+Message-ID: <112181.patch.4492265eb8ac@nixpkgs.nixlore.dev>
+In-Reply-To: <112181@nixpkgs.nixlore.dev>
+References: <112181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112181/commits/4492265eb8acfc3c38ec37044fc41a4dcd4016a6
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This allows building libpcap on top of #105026.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112181
-base-commit: 49cfaceb40fc62c7b51ef89c653d592d58c8a33d
+ pkgs/development/libraries/libpcap/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
+index 0b30bf6c2b0d..3840e9b63856 100644
+--- a/pkgs/development/libraries/libpcap/default.nix
++++ b/pkgs/development/libraries/libpcap/default.nix
+@@ -21,13 +21,11 @@ stdenv.mkDerivation rec {
+       linux = "linux";
+       darwin = "bpf";
+     }.${stdenv.hostPlatform.parsed.kernel.name})
++  ] ++ optionals stdenv.isDarwin [
++    "--disable-universal"
+   ] ++ optionals (stdenv.hostPlatform == stdenv.buildPlatform)
+     [ "ac_cv_linux_vers=2" ];
+ 
+-  prePatch = optionalString stdenv.isDarwin ''
+-    substituteInPlace configure --replace " -arch i386" ""
+-  '';
+-
+   postInstall = ''
+     if [ "$dontDisableStatic" -ne "1" ]; then
+       rm -f $out/lib/libpcap.a
