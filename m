@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tendermint: 0.34.0 -> 0.34.3
-Date: Sat, 06 Feb 2021 23:12:00 +0000
-Message-ID: <112213.merged.1612653120@nixpkgs.nixlore.dev>
-In-Reply-To: <112213@nixpkgs.nixlore.dev>
-References: <112213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 0.37.1 -> 0.37.3
+Date: Sat, 06 Feb 2021 23:12:11 +0000
+Message-ID: <112220.c774557582@nixpkgs.nixlore.dev>
+In-Reply-To: <112220@nixpkgs.nixlore.dev>
+References: <112220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112213
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112220#issuecomment-774557582
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d59732174e657f2ee78a542404b399e02ddadd61.
+Result of `nixpkgs-review pr 112220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tfsec
