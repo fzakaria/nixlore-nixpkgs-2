@@ -1,51 +1,56 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-bindata: use maintained copy
-Date: Sat, 06 Feb 2021 16:23:07 +0000
-Message-ID: <112164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-bindata: unstable-2015-10-23 -> 3.22.0
+Date: Sat, 06 Feb 2021 16:23:08 +0000
+Message-ID: <112164.patch.88130e419cad@nixpkgs.nixlore.dev>
+In-Reply-To: <112164@nixpkgs.nixlore.dev>
+References: <112164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112164/commits/88130e419cade2b2ed3a2cf583dd8a5d84420cbe
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-**This might need to merge into staging instead?**
-
-###### Motivation for this change
-
-Existing go-bindata is old and unmaintained https://github.com/jteeuwen/go-bindata/issues/5
-
-I've gone with https://github.com/kevinburke/go-bindata since that's the version used by HashiCorp for waypoint, Influx for InfluxDB2, and it's the copy in the homebrew repos.
-It also has more recent changes and a more recent release than https://github.com/go-bindata/go-bindata
-
-This more up-to-date copy also correctly resolves the issues we were having packaging waypoint
-https://github.com/NixOS/nixpkgs/pull/100994#issuecomment-711429095
-https://github.com/hashicorp/waypoint/pull/801
-
-The bin works when running `--version`. It's also using identical details of the copy that was being used in influxdb2 for ages
-```
-./result/bin/go-bindata --version
-go-bindata 3.22.0 (Go runtime go1.15.7).
-Copyright (c) 2010-2015, Jim Teeuwen.
-Copyright (c) 2017-2020, Kevin Burke.
-```
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 Use maintained version at https://github.com/kevinburke/go-bindata
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112164
-base-commit: 6969ad40209dbe2f428a8d2d61892b7b445077ec
+ pkgs/development/tools/go-bindata/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tools/go-bindata/default.nix b/pkgs/development/tools/go-bindata/default.nix
+index 3b73c5273159..fc44efca8289 100644
+--- a/pkgs/development/tools/go-bindata/default.nix
++++ b/pkgs/development/tools/go-bindata/default.nix
+@@ -1,22 +1,23 @@
+ { lib, buildGoPackage, fetchFromGitHub }:
+ 
+-buildGoPackage {
++buildGoPackage rec {
+   pname = "go-bindata";
+-  version = "unstable-2015-10-23";
++  version = "3.22.0";
+ 
+-  goPackagePath = "github.com/jteeuwen/go-bindata";
++  goPackagePath = "github.com/kevinburke/go-bindata";
+ 
+   src = fetchFromGitHub {
+-    owner = "jteeuwen";
+-    repo = "go-bindata";
+-    rev = "a0ff2567cfb70903282db057e799fd826784d41d";
+-    sha256 = "0d6zxv0hgh938rf59p1k5lj0ymrb8kcps2vfrb9kaarxsvg7y69v";
++    owner = "kevinburke";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "10dq77dml5jvvq2jkdq81a9yjg7rncq8iw8r84cc3dz6l9hxzj0x";
+   };
+ 
+-  excludedPackages = "testdata";
++  subPackages = [ "go-bindata" ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/jteeuwen/go-bindata";
++    homepage = "https://github.com/kevinburke/go-bindata";
++    changelog = "https://github.com/kevinburke/go-bindata/blob/v${version}/CHANGELOG.md";
+     description = "A small utility which generates Go code from any file, useful for embedding binary data in a Go program";
+     maintainers = with maintainers; [ cstrahan ];
+     license = licenses.cc0;
