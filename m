@@ -1,15 +1,20 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 6.0-rc4 -> 6.1 / wineStable: 5.0.3 -> 6.0
-Date: Sat, 06 Feb 2021 01:51:17 +0000
-Message-ID: <112034.merged.1612576277@nixpkgs.nixlore.dev>
-In-Reply-To: <112034@nixpkgs.nixlore.dev>
-References: <112034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.52.1 -> 1.53.0
+Date: Sat, 06 Feb 2021 01:55:29 +0000
+Message-ID: <112018.c774377372@nixpkgs.nixlore.dev>
+In-Reply-To: <112018@nixpkgs.nixlore.dev>
+References: <112018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112018#issuecomment-774377372
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1545cce64d793db2ada6ba4f1ceeb1efdb157312.
+Result of `nixpkgs-review pr 112018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- vscode
+- vscode-with-extensions
