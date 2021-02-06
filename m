@@ -1,34 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.starlette: 0.13.8 -> 0.14.2
-Date: Sat, 06 Feb 2021 13:18:28 +0000
-Message-ID: <112142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.starlette: 0.13.8 -> 0.14.2
+Date: Sat, 06 Feb 2021 13:18:29 +0000
+Message-ID: <112142.patch.f581e4c8a13b@nixpkgs.nixlore.dev>
+In-Reply-To: <112142@nixpkgs.nixlore.dev>
+References: <112142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112142/commits/f581e4c8a13b02334d7c00519918afb6d8eff13c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-doesn't build on master
-
-Maybe we should not update but just fix the tests because this breaks fastapi: https://github.com/tiangolo/fastapi/pull/2335.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112142
-base-commit: 671fd3a3c13383cc1d7805e2b7854b5226205d07
+ pkgs/development/python-modules/starlette/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index d802a2300035..d8bf0a4b4bf5 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -10,26 +10,25 @@
+ , python-multipart
+ , pyyaml
+ , requests
+-, ujson
+ , aiosqlite
+ , databases
+ , pytestCheckHook
++, pytest-cov
+ , pytest-asyncio
+-, pytestcov
+ , typing-extensions
+ , ApplicationServices
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "starlette";
+-  version = "0.13.8";
++  version = "0.14.2";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    sha256 = "11i0yd8cqwscixajl734g11vf8pghki11c81chzfh8ifmj6mf9jk";
++    sha256 = "0fz28czvwiww693ig9vwdja59xxs7m0yp1df32ms1hzr99666bia";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -40,13 +39,14 @@ buildPythonPackage rec {
+     python-multipart
+     pyyaml
+     requests
+-    ujson
+   ] ++ lib.optional stdenv.isDarwin [ ApplicationServices ];
+ 
+   checkInputs = [
+     aiosqlite
+     databases
+     pytestCheckHook
++    pytest-cov
++    pytest-asyncio
+     typing-extensions
+   ];
+ 
