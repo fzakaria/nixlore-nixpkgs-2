@@ -1,17 +1,28 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
-Date: Sat, 06 Feb 2021 19:04:04 +0000
-Message-ID: <112148.c774526016@nixpkgs.nixlore.dev>
-In-Reply-To: <112148@nixpkgs.nixlore.dev>
-References: <112148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox: 85.0 -> 85.0.1; firefox-esr: 78.7.0esr -> 78.7.1esr
+Date: Sat, 06 Feb 2021 19:04:54 +0000
+Message-ID: <112184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#issuecomment-774526016
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112184
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So there is a vendor folder with just a git submodule.
-I think deleteVendor = true; allowed me to get the sha for the new vendor
-Then when I removed it, because the sha was in my nix-store it just used that before checking if there was the pre-existing vendor
+###### Motivation for this change
+
+https://www.mozilla.org/en-US/firefox/85.0.1/releasenotes/
+https://www.mozilla.org/en-US/firefox/78.7.1/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-06/
+
+###### Things done
+
+- [x] Ran the nixos test for stable and esr
+- [x] Tested on x86_64-linux Wayland with Pipewire
+- [ ] Tested on x86_64-linux X11
+- [ ] Tested on aarch64
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112184
+base-commit: f11c4708da19f1ce7af7d4a55fc6b5db81c7e958
