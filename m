@@ -1,28 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotop: 4.1.0 -> 4.1.1
-Date: Sat, 06 Feb 2021 12:42:11 +0000
-Message-ID: <112136.r584881266@nixpkgs.nixlore.dev>
-In-Reply-To: <112136@nixpkgs.nixlore.dev>
-References: <112136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ht-rust: init at 0.5.0
+Date: Sat, 06 Feb 2021 12:43:30 +0000
+Message-ID: <112110.rc571431149@nixpkgs.nixlore.dev>
+In-Reply-To: <112110.rc571416559@nixpkgs.nixlore.dev>
+References: <112110@nixpkgs.nixlore.dev> <112110.rc571416559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112136#pullrequestreview-584881266
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112110#discussion_r571431149
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7101,6 +7101,12 @@
+>      githubId = 15645854;
+>      name = "Brad Christensen";
+>    };
+> +  payas = {
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112136#issuecomment-774471607)
-- [ ] all depending packages build
-- [x] library tested on x86_64
-
-```bash
-...ew/pr-112136]$ ./results/gotop/bin/gotop -v
-gotop 0.0.0 (Hadean)
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Ditto
