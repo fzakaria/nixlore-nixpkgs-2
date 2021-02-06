@@ -1,31 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cytoolz: run all tests
-Date: Sat, 06 Feb 2021 12:12:40 +0000
-Message-ID: <112133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cytoolz: run all tests
+Date: Sat, 06 Feb 2021 12:12:41 +0000
+Message-ID: <112133.patch.8587a74acfdf@nixpkgs.nixlore.dev>
+In-Reply-To: <112133@nixpkgs.nixlore.dev>
+References: <112133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112133/commits/8587a74acfdf63796c7d1139af1c66bd43cd9c72
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112133
-base-commit: 671fd3a3c13383cc1d7805e2b7854b5226205d07
+ pkgs/development/python-modules/cytoolz/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cytoolz/default.nix b/pkgs/development/python-modules/cytoolz/default.nix
+index 0e72ecaa8252..4e862d260927 100644
+--- a/pkgs/development/python-modules/cytoolz/default.nix
++++ b/pkgs/development/python-modules/cytoolz/default.nix
+@@ -22,9 +22,8 @@ buildPythonPackage rec {
+   checkInputs = [ nose ];
+   propagatedBuildInputs = [ toolz ];
+ 
+-  # Failing test https://github.com/pytoolz/cytoolz/issues/122
+   checkPhase = ''
+-    NOSE_EXCLUDE=test_introspect_builtin_modules nosetests -v $out/${python.sitePackages}
++    nosetests -v $out/${python.sitePackages}
+   '';
+ 
+   meta = {
