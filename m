@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "RocketPuppy" <RocketPuppy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.dask-ml: 1.7.0 -> 1.8.0
-Date: Sat, 06 Feb 2021 05:03:44 +0000
-Message-ID: <112099.patch.347436435ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <112099@nixpkgs.nixlore.dev>
-References: <112099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Add dunst service
+Date: Sat, 06 Feb 2021 06:14:50 +0000
+Message-ID: <112100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112099/commits/347436435ba92f2c1be97db69b681cf5c34ddd90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112100
+X-GitHub-Login: RocketPuppy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask-ml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
-index 4836fe35d18b..737def7b9ac3 100644
---- a/pkgs/development/python-modules/dask-ml/default.nix
-+++ b/pkgs/development/python-modules/dask-ml/default.nix
-@@ -20,13 +20,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.7.0";
-+  version = "1.8.0";
-   pname = "dask-ml";
-   disabled = pythonOlder "3.6"; # >= 3.6
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5f93e8560217ebbc5a2254eaf705e9cad8e1c82012567c658e26464a74fbab76";
-+    sha256 = "8fc4ac3ec1915e382fb8cae9ff1ec9b5ac1bee0b6f4c6975d6e6cb7191a4a815";
-   };
- 
-   propagatedBuildInputs = [
+Picking up #58209 and adding examples, defaults, and rebasing on master to fix merge conflicts.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112100
+base-commit: e924a8823325472a42c06bb519cc59d4c8bda614
