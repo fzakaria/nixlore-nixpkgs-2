@@ -1,61 +1,27 @@
-From: "madonius" <madonius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim_configurable does not set the `backspace` option
-Date: Sat, 06 Feb 2021 14:07:27 +0000
-Message-ID: <112150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
+Date: Sat, 06 Feb 2021 14:10:16 +0000
+Message-ID: <112148.rc571439958@nixpkgs.nixlore.dev>
+In-Reply-To: <112148.patch.d4ed7e3d6c96@nixpkgs.nixlore.dev>
+References: <112148@nixpkgs.nixlore.dev> <112148.patch.d4ed7e3d6c96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112150
-X-GitHub-Login: madonius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#discussion_r571439958
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When I install vim with vim_configurable the `backspace` option is not being set. This leads to rather wonky behaviour.
+> diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
+> @@ -1,46 +1,59 @@
+> [...]
+>    installPhase = ''
+> -    mkdir -p $out/bin
+> -    mv waypoint{,-entrypoint} $out/bin/
+> +    install -D waypoint $out/bin/waypoint
+>    '';
+>  
+> +  dontPatchELF = true;
+> +  dontPatchShebangs = true;
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add
-    ```
-      {
-        environment.variables = { EDITOR = "vim"; };
-      
-        environment.systemPackages = with pkgs; [
-          ((vim_configurable.override { python = python3; }).customize{
-            name = "vim";
-            vimrcConfig.packages.myplugins = with pkgs.vimPlugins; {
-              start = [
-              ];
-              opt = [];
-            };
-            vimrcConfig.customRC = ''
-            '';
-          }
-        )];
-      }
-   ```
-2. Start editing a file
-3. Try to delete a newline with backspace
-
-**Expected behavior**
-Default behaviour same as with the vim package
-
-**Notify maintainers**
-@jonringer
-
-**Metadata**
-```
-$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/ajidkqg53y0zvh0m5cjgqiw3pf9cvlf0-bash-interactive-4.4-p23-dev
-copying path '/nix/store/ajidkqg53y0zvh0m5cjgqiw3pf9cvlf0-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.94, NixOS, 20.09.2947.2b9daa020d4 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112150
+Why do we want this?
