@@ -1,42 +1,57 @@
-From: "Connor" <hello@cnnrro.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wmutils-core: 1.1 -> 1.5
-Date: Sat, 06 Feb 2021 22:33:13 +0000
-Message-ID: <112229.patch.522574791ff1@nixpkgs.nixlore.dev>
-In-Reply-To: <112229@nixpkgs.nixlore.dev>
-References: <112229@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] vscode-extensions: Update/add extensions
+Date: Sat, 06 Feb 2021 22:34:10 +0000
+Message-ID: <112230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112229/commits/522574791ff1766ffe05aff467644af7bef9b795
-X-GitHub-Login: cnnrro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112230
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/wmutils-core/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Updates the following extensions:
 
-diff --git a/pkgs/tools/X11/wmutils-core/default.nix b/pkgs/tools/X11/wmutils-core/default.nix
-index c8f3bd52c3e9..9250a10064ff 100644
---- a/pkgs/tools/X11/wmutils-core/default.nix
-+++ b/pkgs/tools/X11/wmutils-core/default.nix
-@@ -1,15 +1,15 @@
--{ lib, stdenv, fetchurl, libxcb }:
-+{ lib, stdenv, fetchurl, libxcb, xcbutil, xcb-util-cursor }:
- 
- stdenv.mkDerivation rec {
-   pname = "wmutils-core";
--  version = "1.1";
-+  version = "1.5";
- 
-   src = fetchurl {
-     url = "https://github.com/wmutils/core/archive/v${version}.tar.gz";
--    sha256 = "0aq95khs154j004b79w9rgm80vpggxfqynha5rckm2cx20d1fa5s";
-+    sha256 = "0wk39aq2lrnc0wjs8pv3cigw3lwy2qzaw0v61bwknd5wabm25bvj";
-   };
- 
--  buildInputs = [ libxcb ];
-+  buildInputs = [ libxcb xcbutil xcb-util-cursor ];
- 
-   installFlags = [ "PREFIX=$(out)" ];
- 
+- ms-azuretools.vscode-docker: 0.8.1 -> 1.9.1
+- scala-lang.scala: 0.4.5 -> 0.5.1
+- scalameta.metals: 1.9.10 -> 1.9.13
+
+Adds the following extensions:
+
+- alygin.vscode-tlaplus: 1.5.3
+- baccata.scaladex-search: 0.0.1
+- codezombiech.gitignore: 0.6.0
+- edonet.vscode-command-runner: 0.0.116
+- github.vscode-pull-request-github: 0.22.0
+- mishkinf.goto-next-previous-member: 0.0.5
+- shyykoserhiy.vscode-spotify: 3.2.1
+- slevesque.vscode-multiclip: 0.1.5
+- timonwong.shellcheck: 0.12.3
+- xyz.local-history: 1.8.1
+- yzhang.markdown-all-in-one: 3.4.0
+- zhuangtongfa.material-theme: 3.9.12
+
+Remaining changes are a result of automatic reformatting via the nixfmt
+extension.
+
+###### Motivation for this change
+
+Wanting newer / more extensions without maintaining a list of all the versions/shas myself ;)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] ~Tested execution of all binary files (usually in `./result/bin/`)~ - doesn't apply
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112230
+base-commit: 06733bcf290555154666410f2fb30ee4a2aba6c0
