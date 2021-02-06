@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable spice usb redirection when libvirtd is enabled
-Date: Sat, 06 Feb 2021 13:55:42 +0000
-Message-ID: <112051.c774481179@nixpkgs.nixlore.dev>
-In-Reply-To: <112051@nixpkgs.nixlore.dev>
-References: <112051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: 10.2.0 -> 10.2.1
+Date: Sat, 06 Feb 2021 13:56:04 +0000
+Message-ID: <112025.c774481228@nixpkgs.nixlore.dev>
+In-Reply-To: <112025@nixpkgs.nixlore.dev>
+References: <112025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112051#issuecomment-774481179
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112025#issuecomment-774481228
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I disagree with this change. This only makes sense for the system running the libvirt _client_, not the one running the daemon. USB devices from the machine running the daemon can also be added as host USB devices rather than via SPICE, which has the additional benefit of being more robust since it doesn't rely on a running client.
+@r-ryantm it's the first time i noticed @GrahamcOfBorg does darwin builds. it's fine with me to not wait for it
