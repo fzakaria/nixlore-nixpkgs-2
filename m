@@ -1,32 +1,57 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "Nikita Ursol" <nikita20001116@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xst: 0.7.2 -> 0.8.4.1
-Date: Sat, 06 Feb 2021 09:54:36 +0000
-Message-ID: <112116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xst: 0.7.2 -> 0.8.4.1
+Date: Sat, 06 Feb 2021 09:54:37 +0000
+Message-ID: <112116.patch.45bbc2e2fcf0@nixpkgs.nixlore.dev>
+In-Reply-To: <112116@nixpkgs.nixlore.dev>
+References: <112116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112116/commits/45bbc2e2fcf0513172921e0451940b73cf32b71a
 X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update, old one had memory leaks.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112116
-base-commit: be00513f415f2a825e21798dacc2991c26c43b89
+ .../applications/terminal-emulators/st/xst.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/st/xst.nix b/pkgs/applications/terminal-emulators/st/xst.nix
+index 9634a3be6b6d..baa71a09b9eb 100644
+--- a/pkgs/applications/terminal-emulators/st/xst.nix
++++ b/pkgs/applications/terminal-emulators/st/xst.nix
+@@ -1,18 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, libX11, ncurses, libXext, libXft, fontconfig }:
+ 
+-with lib;
+-
+-let
+-  version = "0.7.2";
+-  name = "xst-${version}";
+-in stdenv.mkDerivation {
+-  inherit name;
++stdenv.mkDerivation rec {
++  pname = "xst";
++  version = "0.8.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gnotclub";
+-    repo = "xst";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fplgy30gyrwkjsw3z947327r98i13zd1whwkplpj9fzckhb9vs9";
++    sha256 = "nOJcOghtzFkl7B/4XeXptn2TdrGQ4QTKBo+t+9npxOA=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -22,8 +18,8 @@ in stdenv.mkDerivation {
+     TERMINFO=$out/share/terminfo make install PREFIX=$out
+   '';
+ 
+-  meta = {
+-    homepage = "https://github.com/neeasade/xst";
++  meta = with lib; {
++    homepage = "https://github.com/gnotclub/xst";
+     description = "Simple terminal fork that can load config from Xresources";
+     license = licenses.mit;
+     maintainers = [ maintainers.vyp ];
