@@ -1,35 +1,33 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "Michael Roitzsch" <reactorcontrol@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailutils: fix compilation on Darwin
-Date: Sat, 06 Feb 2021 18:31:39 +0000
-Message-ID: <112180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailutils: fix compilation on Darwin
+Date: Sat, 06 Feb 2021 18:31:40 +0000
+Message-ID: <112180.patch.3e7bed8abe5b@nixpkgs.nixlore.dev>
+In-Reply-To: <112180@nixpkgs.nixlore.dev>
+References: <112180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112180/commits/3e7bed8abe5b6013378360e4fc16b0e7f8af9e19
 X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR removes the weird explicit assignment to `NIX_CFLAGS_COMPILE`. First, this seems to be unnecessary on Linux. The package builds fine without this line and the result appears to be identical.
-
-Second, removing `NIX_CFLAGS_COMPILE` fixes compilation on Darwin. Explanation: The `-L…` option is unneeded at compile time and consequently, `clang` outputs a warning that there were unused compiler flags. This additional warning output confuses `configure` and causes it to fail. This `configure` error is similar to #109903 and is resolved by this PR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Paging maintainers: @orivej @vrthra
-
+argument -L... being unused at compile-time breaks configure,
+setting NIX_CFLAGS_COMPILE appears to be superfluous
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112180
-base-commit: f11c4708da19f1ce7af7d4a55fc6b5db81c7e958
+ pkgs/tools/networking/mailutils/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
+index 4194605df531..f4ef542a9607 100644
+--- a/pkgs/tools/networking/mailutils/default.nix
++++ b/pkgs/tools/networking/mailutils/default.nix
+@@ -64,8 +64,6 @@ stdenv.mkDerivation rec {
+     (fetchurl { url = "${p}/weed.at"; sha256 = "1101xakhc99f5gb9cs3mmydn43ayli7b270pzbvh7f9rbvh0d0nh"; })
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = "-L${libmysqlclient}/lib/mysql -I${libmysqlclient}/include/mysql";
+-
+   checkInputs = [ dejagnu ];
+   doCheck = false; # fails 1 out of a bunch of tests, looks like a bug
+   doInstallCheck = false; # fails
