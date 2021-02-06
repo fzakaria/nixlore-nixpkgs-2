@@ -1,15 +1,42 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 2.10.0 -> 2.10.1
-Date: Sat, 06 Feb 2021 19:14:36 +0000
-Message-ID: <112098.merged.1612638876@nixpkgs.nixlore.dev>
-In-Reply-To: <112098@nixpkgs.nixlore.dev>
-References: <112098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.html2text: switch to pytestCheckHook
+Date: Sat, 06 Feb 2021 19:16:23 +0000
+Message-ID: <112103.c774528057@nixpkgs.nixlore.dev>
+In-Reply-To: <112103@nixpkgs.nixlore.dev>
+References: <112103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112103#issuecomment-774528057
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1010326d8676d160baec4f95b9d17dfc1f6b8fd7.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 112103` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+10 packages built:
+
+- python37Packages.html2text
+- python37Packages.trytond
+- python37Packages.weboob
+- python38Packages.html2text
+- trytond (python38Packages.trytond)
+- python38Packages.weboob
+- python39Packages.html2text
+- python39Packages.trytond
+- python39Packages.weboob
+- rss2email
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+rss2email:
+
+Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
+You have the following options to fix this:
+  - Tell pytest(CheckHook) where to find the tests included in the package
+  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
+  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
