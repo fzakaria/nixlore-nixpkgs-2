@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-agent: 0.11.0 -> 0.12.0
-Date: Sat, 06 Feb 2021 12:45:42 +0000
-Message-ID: <112138.patch.7cb90ef9bbc6@nixpkgs.nixlore.dev>
-In-Reply-To: <112138@nixpkgs.nixlore.dev>
-References: <112138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ht-rust: init at 0.5.0
+Date: Sat, 06 Feb 2021 12:45:48 +0000
+Message-ID: <112110.rc571431392@nixpkgs.nixlore.dev>
+In-Reply-To: <112110.patch.2f840975669f@nixpkgs.nixlore.dev>
+References: <112110@nixpkgs.nixlore.dev> <112110.patch.2f840975669f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112138/commits/7cb90ef9bbc617548d39841ce97d82278a9853d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112110#discussion_r571431392
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/ht-rust/default.nix b/pkgs/tools/networking/ht-rust/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    sha256 = "jT4Y6Yr3Cs2YPDSPNxTdIbyl6dP8v+HqG2zQJnPHvHA=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-GTH7rXbCWLl/R1xUdA5dYgx592rw5ITQuqDoNoXCL2g=";
+> +
+> +  cargoPatches = [
+> +    # a patch file to change package & output binary name as "ht" conflicts with another package
+> +    ./bin-rename.patch
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 520aedf2c3f5..1d5715176cae 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "agent";
--    sha256 = "092ry9gq9fpkkgsdymfwzdxz982pp0ljf2gs6mp419ivvllzwhiv";
-+    sha256 = "sha256-kWl6wkyN/ytnct2MseZ5FQgOL2WeGJDFPPGJxkdcDX8=";
-   };
- 
-   vendorSha256 = null;
+Is it really necessary to patch the source?  Can you just move the resulting executable to a new name like this?
+```nix
+{
+  postInstall = ''
+    mv $out/bin/ht $out/bin/ht-rs
+  '';
+}
+```
