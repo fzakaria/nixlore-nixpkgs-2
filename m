@@ -1,41 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add dunst service
-Date: Sat, 06 Feb 2021 16:53:30 +0000
-Message-ID: <112100.rc571457582@nixpkgs.nixlore.dev>
-In-Reply-To: <112100.rc571403218@nixpkgs.nixlore.dev>
-References: <112100@nixpkgs.nixlore.dev> <112100.rc571403218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 8.66.0.74 -> 8.68.0.100
+Date: Sat, 06 Feb 2021 16:58:49 +0000
+Message-ID: <112169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112100#discussion_r571457582
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112169
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/dunst.nix b/nixos/modules/services/x11/dunst.nix
-> @@ -0,0 +1,289 @@
-> [...]
-> +
-> +config =
-> +  let
-> +    dunstValueString = v: with builtins;
-> +      let err = t: v: abort
-> +        ("generators.mkValueStringDefault: " +
-> +         "${t} not supported: ${toPretty {} v}");
-> +      in   if isInt      v then toString v
+###### Motivation for this change
 
-I meant something like:
-```
-dunstValueString = v: with builtins;
-  let
-    err = t: v: abort
-      ("generators.mkValueStringDefault: " +
-       "${t} not supported: ${toPretty {} v}");
+###### Things done
 
-    isValid v = any id [(isInt v) (isString v) v];
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  in if isValid v
-       then builtins.toJSON v
-       else err "this value is" (toString v);
-```
-You're still doing the same type-checking but reusing the serialisation, which seems to be identical to JSON, in these cases.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112169
+base-commit: f612584976b473a318282931529cc30fced8a33c
