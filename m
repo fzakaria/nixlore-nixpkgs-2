@@ -1,42 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stern: 1.13.1 -> 1.14.0
-Date: Sat, 06 Feb 2021 20:04:05 +0000
-Message-ID: <112193.patch.ec6b0f81c3c6@nixpkgs.nixlore.dev>
-In-Reply-To: <112193@nixpkgs.nixlore.dev>
-References: <112193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cytoolz: run all tests
+Date: Sat, 06 Feb 2021 20:05:20 +0000
+Message-ID: <112133.c774535491@nixpkgs.nixlore.dev>
+In-Reply-To: <112133@nixpkgs.nixlore.dev>
+References: <112133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112193/commits/ec6b0f81c3c618bc8d9985152326492a52bd5728
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112133#issuecomment-774535491
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/stern/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/networking/cluster/stern/default.nix b/pkgs/applications/networking/cluster/stern/default.nix
-index 29aa7d41f32a..962647993447 100644
---- a/pkgs/applications/networking/cluster/stern/default.nix
-+++ b/pkgs/applications/networking/cluster/stern/default.nix
-@@ -4,16 +4,16 @@ let isCrossBuild = stdenv.hostPlatform != stdenv.buildPlatform;
- in
- buildGoModule rec {
-   pname = "stern";
--  version = "1.13.1";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "stern";
-     repo = "stern";
-     rev = "v${version}";
--    sha256 = "0fj6a52wb0jv5bz2j2wq3ljnlxnsj9bg3kbzgkz0vh0b63zyn782";
-+    sha256 = "sha256-8l/Tr+IxR3yPmt9hI70XuUQ4YEYzRTMLbo8BsngoU60=";
-   };
- 
--  vendorSha256 = "14nrdaaby74bjbk777hr82p0ybzk3spc59lbrjn9z0q3hc0p4vaf";
-+  vendorSha256 = "sha256-pvFT4A7bDBvBf1odyv3z4inw1/IsvOA+++OPbfNjzxM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Result of `nixpkgs-review pr 112133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages failed to build and are new build failures:
+
+- python37Packages.textacy: log https://termbin.com/aekx <https://termbin.com/aekx>
+- python38Packages.textacy: log https://termbin.com/m4tj <https://termbin.com/m4tj>
+- python39Packages.textacy: log https://termbin.com/d1lj <https://termbin.com/d1lj>
+
+25 packages built:
+
+- electron-cash
+- electrum
+- electrum-ltc
+- keepkey_agent (python38Packages.keepkey_agent)
+- python37Packages.cytoolz
+- python37Packages.eth-utils
+- python37Packages.keepkey
+- python37Packages.keepkey_agent
+- python37Packages.manticore
+- python37Packages.rlp
+- python37Packages.trezor
+- python37Packages.trezor_agent
+- python38Packages.cytoolz
+- python38Packages.eth-utils
+- python38Packages.keepkey
+- python38Packages.manticore
+- python38Packages.rlp
+- python38Packages.trezor
+- trezor_agent (python38Packages.trezor_agent)
+- python39Packages.cytoolz
+- python39Packages.eth-utils
+- python39Packages.keepkey
+- python39Packages.manticore
+- python39Packages.rlp
+- python39Packages.trezor
