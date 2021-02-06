@@ -1,42 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emplace: 0.4.3 -> 0.4.4
-Date: Sat, 06 Feb 2021 10:41:13 +0000
-Message-ID: <112123.patch.65fb91887536@nixpkgs.nixlore.dev>
-In-Reply-To: <112123@nixpkgs.nixlore.dev>
-References: <112123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django: 2.2.17 -> 2.2.18
+Date: Sat, 06 Feb 2021 10:42:16 +0000
+Message-ID: <112124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112123/commits/65fb91887536dfbae95c25328164276f8644e6c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112124
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/emplace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
-index 1497d09734f0..d70d7af30b0f 100644
---- a/pkgs/tools/package-management/emplace/default.nix
-+++ b/pkgs/tools/package-management/emplace/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "emplace";
--  version = "0.4.3";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "tversteeg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Qx989u2893Jv4/ZUdSqZk+q/FUjo0GDoVzeS63AO2HA=";
-+    sha256 = "sha256-OKKAYZz2ytiuc/U4fOZepBDvupzQdWC0Wk3wDi+Ih6w=";
-   };
- 
--  cargoSha256 = "sha256-s0RIEZw8FOdKqMXgDPNXmqp7V6flzE8eF1J/rSK+qKs=";
-+  cargoSha256 = "sha256-jEplQ/r/XPvLIQrQAiR1Fde5yfE98UuqDazPcEgvo+w=";
- 
-   meta = with lib; {
-     description = "Mirror installed software on multiple machines";
+###### Motivation for this change
+See https://docs.djangoproject.com/en/2.2/releases/2.2.18/ for release
+information
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112124
+base-commit: 41b1af7d90ccc3a8cd9f39a645a3df93b4f41f35
