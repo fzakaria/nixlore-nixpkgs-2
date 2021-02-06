@@ -1,49 +1,22 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfitsio: 3.47 -> 3.49
-Date: Sat, 06 Feb 2021 15:39:18 +0000
-Message-ID: <112159.patch.0dfbd51cfca4@nixpkgs.nixlore.dev>
-In-Reply-To: <112159@nixpkgs.nixlore.dev>
-References: <112159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: add release
+Date: Sat, 06 Feb 2021 15:44:09 +0000
+Message-ID: <112140.rc571450020@nixpkgs.nixlore.dev>
+In-Reply-To: <112140.rc571446976@nixpkgs.nixlore.dev>
+References: <112140@nixpkgs.nixlore.dev> <112140.rc571446976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112159/commits/0dfbd51cfca46fad70faad6841971038221ff654
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112140#discussion_r571450020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2018-3848 and CVE-2018-3849.
----
- pkgs/development/libraries/cfitsio/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+> @@ -14,6 +14,8 @@ buildGoModule rec {
+>    runVend = true;
+>    vendorSha256 = "1mbjl7b49naaqkr2j658j17z9ryf5g3x6q34gvmrm7n9y082ggnz";
+>  
+> +  buildFlagsArray = [ "-ldflags=-s -w -X main.Version=v${version}" ];
 
-diff --git a/pkgs/development/libraries/cfitsio/default.nix b/pkgs/development/libraries/cfitsio/default.nix
-index 28bb0761777c..a430bc317930 100644
---- a/pkgs/development/libraries/cfitsio/default.nix
-+++ b/pkgs/development/libraries/cfitsio/default.nix
-@@ -1,21 +1,18 @@
--{ fetchurl, lib, stdenv
--
--# Optional dependencies
--, bzip2 ? null }:
-+{ fetchurl, lib, stdenv, bzip2 }:
- stdenv.mkDerivation rec {
-   pname = "cfitsio";
--  version = "3.47";
-+  version = "3.49";
- 
-   src = fetchurl {
-     url = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-${version}.tar.gz";
--    sha256 = "1vzlxnrjckz78p2wf148v2z3krkwnykfqvlj42sz3q711vqid1a1";
-+    sha256 = "1cyl1qksnkl3cq1fzl4dmjvkd6329b57y9iqyv44wjakbh6s4rav";
-   };
- 
-   buildInputs = [ bzip2 ];
- 
-   patches = [ ./darwin-rpath-universal.patch ];
- 
--  configureFlags = lib.optional (bzip2 != null) "--with-bzip2=${bzip2.out}";
-+  configureFlags = "--with-bzip2=${bzip2.out}";
- 
-   hardeningDisable = [ "format" ];
- 
+This was requested in another PR (#111201). Turning off the debugging information and the stripping saves almost 10 % of the binary size in this case. Sure, `gdb` and other approaches to solve issues will no longer work.
