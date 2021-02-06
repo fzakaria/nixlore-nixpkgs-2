@@ -1,44 +1,43 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] darwin.CF: fix sandboxed build
-Date: Sat, 06 Feb 2021 04:02:29 +0000
-Message-ID: <112095.patch.684963881b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] pythonPackages.pyyaml: 5.3.1 -> 5.4.1
+Date: Sat, 06 Feb 2021 04:02:30 +0000
+Message-ID: <112095.patch.fef69cb5b8de@nixpkgs.nixlore.dev>
 In-Reply-To: <112095@nixpkgs.nixlore.dev>
 References: <112095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/684963881b19d2c93adf4423d293357a89b9f253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/fef69cb5b8de60d520a2a406d20a55a57afe2825
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to abandon the use of sourceRoot primarily because it prevents
-stdenv from chmod'ing the ../configure into a writable file.
 ---
- pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyyaml/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-index 9f0ee4db118c..560be0c31ab6 100644
---- a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-+++ b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-@@ -23,9 +23,9 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ ninja python3 ];
-   buildInputs = [ curl libxml2 objc4 ICU ];
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index 95ceeab3a04b..93cfad78d50e 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -2,18 +2,13 @@
  
--  sourceRoot = "source/CoreFoundation";
-+  postPatch = ''
-+    cd CoreFoundation
+ buildPythonPackage rec {
+   pname = "PyYAML";
+-  version = "5.3.1";
++  version = "5.4.1";
  
--  patchPhase = ''
-     cp ${sysdir-free-system-directories} Base.subproj/CFSystemDirectories.c
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0pb4zvkfxfijkpgd1b86xjsqql97ssf1knbd1v53wkg1qm9cgsmq";
++    sha256 = "607774cbba28732bfa802b54baa7484215f530991055bb562efbed5b2f20a45e";
+   };
  
-     # In order, since I can't comment individual lines:
-@@ -39,6 +39,7 @@ stdenv.mkDerivation {
-     # Fix sandbox impurities.
-     substituteInPlace ../lib/script.py \
-       --replace '/bin/cp' cp
-+    patchShebangs --build ../configure
+-  # force regeneration using Cython
+-  postPatch = ''
+-    rm ext/_yaml.c
+-  '';
+-
+   nativeBuildInputs = [ cython buildPackages.stdenv.cc ];
  
-     # Includes xpc for some initialization routine that they don't define anyway, so no harm here
-     substituteInPlace PlugIn.subproj/CFBundlePriv.h \
+   buildInputs = [ libyaml ];
