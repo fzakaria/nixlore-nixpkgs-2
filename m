@@ -1,24 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Darwin platform versions
-Date: Sat, 06 Feb 2021 06:35:04 +0000
-Message-ID: <111988.rc571369501@nixpkgs.nixlore.dev>
-In-Reply-To: <111988.rc571137673@nixpkgs.nixlore.dev>
-References: <111988@nixpkgs.nixlore.dev> <111988.rc571137673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/venus: drop module since quite old and gets no updates
+Date: Sat, 06 Feb 2021 06:53:24 +0000
+Message-ID: <111714.merged.1612594404@nixpkgs.nixlore.dev>
+In-Reply-To: <111714@nixpkgs.nixlore.dev>
+References: <111714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111988#discussion_r571369501
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111714
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-> @@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
->    };
->  
->    patches = [ ./darwin-3.1.3.patch ];
-> +
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace src/luarocks/core/cfg.lua --subst-var-by 'darwinMinVersion' '${stdenv.hostPlatform.darwinMinVersion}'
-
-I don't know if nixpkgs has has working cross compilation for lua packages, but assuming it does, `targetPackages` seems correct here 👍.
+Merged into master as b1a729198ccbf9007fb925871a1c45fd671866eb.
