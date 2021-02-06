@@ -1,19 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "afix-space" <afix-space@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nextcloud fresh install - Error: Command "upgrade" is not defined.
-Date: Fri, 05 Feb 2021 23:20:03 +0000
-Message-ID: <111175.c774340234@nixpkgs.nixlore.dev>
+Date: Sat, 06 Feb 2021 00:00:06 +0000
+Message-ID: <111175.c774351685@nixpkgs.nixlore.dev>
 In-Reply-To: <111175@nixpkgs.nixlore.dev>
 References: <111175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111175#issuecomment-774340234
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111175#issuecomment-774351685
+X-GitHub-Login: afix-space
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eliasp have you checked whether repeated `occ:install` calls are actually safe? Especially if you want to "work out" your options iteratively.
-
-> I don't know I need to reproduce this on the machine in question. i can try
-
-Yeah please do that. You can also answer my question "Was there any existing state in /var/lib/nextcloud during your install attempt?". This is IIRC the main cause for problems like this.
+I don't have access to the machine but I've just started a vps and the same config works with the same steps.
+the problem would not have been solved :-) ?
+I'm going to look at the merge for the fun
