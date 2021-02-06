@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "RocketPuppy" <RocketPuppy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stellarium: 0.20.3 -> 0.20.4
-Date: Sat, 06 Feb 2021 19:59:56 +0000
-Message-ID: <112192.patch.c0df733c0b5c@nixpkgs.nixlore.dev>
-In-Reply-To: <112192@nixpkgs.nixlore.dev>
-References: <112192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add dunst service
+Date: Sat, 06 Feb 2021 20:00:03 +0000
+Message-ID: <112100.c774533687@nixpkgs.nixlore.dev>
+In-Reply-To: <112100@nixpkgs.nixlore.dev>
+References: <112100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112192/commits/c0df733c0b5cf834b7f765f48b891c1383b5179d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112100#issuecomment-774533687
+X-GitHub-Login: RocketPuppy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
-index 4c773208d560..235d06a9cd6f 100644
---- a/pkgs/applications/science/astronomy/stellarium/default.nix
-+++ b/pkgs/applications/science/astronomy/stellarium/default.nix
-@@ -6,13 +6,13 @@
- 
- mkDerivation rec {
-   pname = "stellarium";
--  version = "0.20.3";
-+  version = "0.20.4";
- 
-   src = fetchFromGitHub {
-     owner = "Stellarium";
-     repo = "stellarium";
-     rev = "v${version}";
--    sha256 = "08abrshrzhdfcg3b2vzfmnq8fhzrasadg1ajs81kcw96yjc59vak";
-+    sha256 = "sha256-EhlcaMxlDyX2RneBrpbmLScc9vd77Tf7RPblbQqAqZ0=";
-   };
- 
-   nativeBuildInputs = [ cmake perl wrapQtAppsHook ];
+Looking into the above some more it seems like the dunst process started by the systemd service isn't connected to the same dbus. Echoing DBUS_SESSION_BUS_ADDRESS in the service gives `/run/user/1000/bus`, which looks to be from nixos/modules/services/x11/display-managers/default.nix importing that variable. In my terminal however, the value of DBUS_SESSION_BUS_ADDRESS is different, `unix:abstract=/tmp/dbus-YmXEExbzhH,guid=3303447c070ed8b1a512da0c601eef32`. And a debugging command from the Dunst FAQ, shows no notifications service registered:
+```
+ $ gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/Dbus --method org.freedesktop.DBus.ListNames
+(['org.freedesktop.DBus', ':1.30', ':1.3', ':1.2'],)
+```
+until I start dunst in a terminal:
+``` 
+$ gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/Dbus --method org.freedesktop.DBus.ListNames
+(['org.freedesktop.DBus', 'org.freedesktop.Notifications', ':1.3', ':1.31', ':1.32', ':1.2'],)
+```
+which explains why it would autostart dunst when a notification was sent, and is indicative to me that indeed the systemd dunst is not connecting to the right bus.
