@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotop: 4.1.0 -> 4.1.1
-Date: Sat, 06 Feb 2021 15:09:26 +0000
-Message-ID: <112136.merged.1612624166@nixpkgs.nixlore.dev>
-In-Reply-To: <112136@nixpkgs.nixlore.dev>
-References: <112136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multibootusb: mark as broken
+Date: Sat, 06 Feb 2021 15:10:39 +0000
+Message-ID: <112120.merged.1612624239@nixpkgs.nixlore.dev>
+In-Reply-To: <112120@nixpkgs.nixlore.dev>
+References: <112120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112136
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112120
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd120659b64599f5bad933be8f967da199840f1b.
+Merged into master as 6969ad40209dbe2f428a8d2d61892b7b445077ec.
