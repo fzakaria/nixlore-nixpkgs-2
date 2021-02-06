@@ -1,69 +1,61 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "madonius" <madonius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.binwalk: fix build on darwin
-Date: Sat, 06 Feb 2021 14:07:09 +0000
-Message-ID: <112149.patch.dfb4af02a1b3@nixpkgs.nixlore.dev>
-In-Reply-To: <112149@nixpkgs.nixlore.dev>
-References: <112149@nixpkgs.nixlore.dev>
+Subject: vim_configurable does not set the `backspace` option
+Date: Sat, 06 Feb 2021 14:07:27 +0000
+Message-ID: <112150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112149/commits/dfb4af02a1b3f1584e2d7d724d3fd232614284da
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112150
+X-GitHub-Login: madonius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/binwalk/default.nix        | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+**Describe the bug**
+When I install vim with vim_configurable the `backspace` option is not being set. This leads to rather wonky behaviour.
 
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-index 74d79bd677bb..b9120d412cb0 100644
---- a/pkgs/development/python-modules/binwalk/default.nix
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, stdenv
- , zlib
- , xz
- , ncompress
-@@ -20,22 +21,20 @@
- , pyqtgraph
- , visualizationSupport ? false }:
- 
--let
--  version = "2.2.0";
--in
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "binwalk";
--  inherit version;
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
--    owner = "devttys0";
-+    owner = "ReFirmLabs";
-     repo = "binwalk";
--    rev = "be738a52e09b0da2a6e21470e0dbcd5beb42ed1b";
-+    rev = "v${version}";
-     sha256 = "1bxgj569fzwv6jhcbl864nmlsi9x1k1r20aywjxc8b9b1zgqrlvc";
-   };
- 
--  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract cramfsswap cramfsprogs sasquatch squashfsTools lzma pycrypto ]
--  ++ lib.optionals visualizationSupport [ matplotlib pyqtgraph ];
-+  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract squashfsTools lzma pycrypto ]
-+  ++ lib.optionals visualizationSupport [ matplotlib pyqtgraph ]
-+  ++ lib.optionals (!stdenv.isDarwin) [ cramfsprogs cramfsswap sasquatch ];
- 
-   # setup.py only installs version.py during install, not test
-   postPatch = ''
-@@ -49,6 +48,8 @@ buildPythonPackage {
- 
-   checkInputs = [ nose ];
- 
-+  pythonImportsCheck = [ "binwalk" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/ReFirmLabs/binwalk";
-     description = "A tool for searching a given binary image for embedded files";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add
+    ```
+      {
+        environment.variables = { EDITOR = "vim"; };
+      
+        environment.systemPackages = with pkgs; [
+          ((vim_configurable.override { python = python3; }).customize{
+            name = "vim";
+            vimrcConfig.packages.myplugins = with pkgs.vimPlugins; {
+              start = [
+              ];
+              opt = [];
+            };
+            vimrcConfig.customRC = ''
+            '';
+          }
+        )];
+      }
+   ```
+2. Start editing a file
+3. Try to delete a newline with backspace
+
+**Expected behavior**
+Default behaviour same as with the vim package
+
+**Notify maintainers**
+@jonringer
+
+**Metadata**
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/ajidkqg53y0zvh0m5cjgqiw3pf9cvlf0-bash-interactive-4.4-p23-dev
+copying path '/nix/store/ajidkqg53y0zvh0m5cjgqiw3pf9cvlf0-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.94, NixOS, 20.09.2947.2b9daa020d4 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112150
