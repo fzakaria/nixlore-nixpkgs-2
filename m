@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskwarrior-tui: 0.9.6 -> 0.9.10
-Date: Sat, 06 Feb 2021 21:07:00 +0000
-Message-ID: <112209.patch.81073e513356@nixpkgs.nixlore.dev>
-In-Reply-To: <112209@nixpkgs.nixlore.dev>
-References: <112209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.nmigen, glasgow: update to unstable-2021-02-04
+Date: Sat, 06 Feb 2021 21:07:59 +0000
+Message-ID: <112210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112209/commits/81073e51335628ca3449b3b90b2fa4654a17df6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112210
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/taskwarrior-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
-index 5c5192ebb288..530d60c76313 100644
---- a/pkgs/applications/misc/taskwarrior-tui/default.nix
-+++ b/pkgs/applications/misc/taskwarrior-tui/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "taskwarrior-tui";
--  version = "0.9.6";
-+  version = "0.9.10";
- 
-   src = fetchFromGitHub {
-     owner = "kdheepak";
-     repo = "taskwarrior-tui";
-     rev = "v${version}";
--    sha256 = "1w8x3qfw7p4q8srdbamqlrz5nsilyd0dy87jp7kq2n7yxsrbyh4x";
-+    sha256 = "sha256-NQzZhWoLeDF7iTgIljbVi0ULAe7DeIn45Cu6bgFCfKQ=";
-   };
- 
-   # Because there's a test that requires terminal access
-   doCheck = false;
- 
--  cargoSha256 = "0b69qyb74r9may6n61i5a5nzwhxpaij6y40bq6kh8rzdwy0awwx7";
-+  cargoSha256 = "sha256-9qfqQ7zFw+EwY7o35Y6RhBJ8h5eXnTAsdbqo/w0zO5w=";
- 
-   meta = with lib; {
-     description = "A terminal user interface for taskwarrior ";
+The versions in nixpkgs are old and a lot of changes happened in the meantime. Nothing happened to glasgow between 2021-01-09 and 2021-02-06.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112210
+base-commit: 4554d11dc97d0225c4be5f22904d4412498c9721
