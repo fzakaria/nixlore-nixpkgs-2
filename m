@@ -1,27 +1,33 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
-Date: Sat, 06 Feb 2021 18:45:03 +0000
-Message-ID: <112148.c774523052@nixpkgs.nixlore.dev>
-In-Reply-To: <112148@nixpkgs.nixlore.dev>
-References: <112148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpcap: disable universal build for libpcap on darwin
+Date: Sat, 06 Feb 2021 18:48:31 +0000
+Message-ID: <112181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#issuecomment-774523052
-X-GitHub-Login: winpat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112181
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why, but my local build fails with:
+###### Motivation for this change
 
-```
-...
-patching sources
-configuring
-building
-vendor folder exists, please set 'vendorSha256 = null;' in your expression
-builder for '/nix/store/yw81b341hz0hdxf9j8n9bhnjvmx1x9rl-waypoint-0.2.1-go-modules.drv' failed with exit code 10
-...
-```
+This allows building libpcap on top of #105026.
 
-Any idea why this did not happen in your case @06kellyjac ?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112181
+base-commit: 49cfaceb40fc62c7b51ef89c653d592d58c8a33d
