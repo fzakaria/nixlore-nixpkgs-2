@@ -1,34 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.html2text: switch to pytestCheckHook
-Date: Sat, 06 Feb 2021 08:13:38 +0000
-Message-ID: <112103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.html2text: switch to pytestCheckHook
+Date: Sat, 06 Feb 2021 08:13:39 +0000
+Message-ID: <112103.patch.84d275395376@nixpkgs.nixlore.dev>
+In-Reply-To: <112103@nixpkgs.nixlore.dev>
+References: <112103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112103/commits/84d2753953764a10b1a3b65f3e29d1414dfae980
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Switch to pytestCheckHook
-- Add pythonImportsCheck
-- Update license
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112103
-base-commit: 4499343f03a325280a7597c2452150fd79a587e5
+ .../python-modules/html2text/default.nix        | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/html2text/default.nix b/pkgs/development/python-modules/html2text/default.nix
+index dd23ad6c619d..51b92c8a4f69 100644
+--- a/pkgs/development/python-modules/html2text/default.nix
++++ b/pkgs/development/python-modules/html2text/default.nix
+@@ -1,5 +1,8 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, pytest
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,15 +17,13 @@ buildPythonPackage rec {
+     sha256 = "1y924clp2hiqg3a9437z808p29mqcx537j5fmz71plx8qrcm5jf9";
+   };
+ 
+-  # python setup.py test is broken, use pytest
+-  checkInputs = [ pytest ];
+-  checkPhase = ''
+-    pytest
+-  '';
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "html2text" ];
+ 
+   meta = with lib; {
+     description = "Turn HTML into equivalent Markdown-structured text";
+     homepage = "https://github.com/Alir3z4/html2text/";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+   };
+ }
