@@ -1,27 +1,15 @@
-From: "zekestephens" <zekestephens@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-subidy: init at 1.0.0
-Date: Sat, 06 Feb 2021 02:26:43 +0000
-Message-ID: <104772.rc571342032@nixpkgs.nixlore.dev>
-In-Reply-To: <104772.rc546210307@nixpkgs.nixlore.dev>
-References: <104772@nixpkgs.nixlore.dev> <104772.rc546210307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Native support for Apple Silicon
+Date: Sat, 06 Feb 2021 05:47:30 +0000
+Message-ID: <105026.c774405479@nixpkgs.nixlore.dev>
+In-Reply-To: <105026@nixpkgs.nixlore.dev>
+References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#discussion_r571342032
-X-GitHub-Login: zekestephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-774405479
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/subidy.nix b/pkgs/applications/audio/mopidy/subidy.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  checkInputs = with pythonPackages; [ pytestCheckHook ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://www.mopidy.com/";
-> +    description = "Mopidy extension for playing music from a Subsonic-compatible Music Server";
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ wenngle ];
-> +    hydraPlatforms = [];
-
-That was a mistake; I initially used one of the other Mopidy extensions as a template for this one.
+~https://github.com/bobrik/nixpkgs/commit/f6ed955c21be9f589112bec939f5b2fe594a995c~ https://github.com/bobrik/nixpkgs/commit/acf5d961f45837999f27552869a65918d11252c3 seems like one way to do it.
