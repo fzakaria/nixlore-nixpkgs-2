@@ -1,39 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aws-lambda-builders: 1.1.0 -> 1.2.0
-Date: Sat, 06 Feb 2021 04:20:46 +0000
-Message-ID: <112097.patch.1630ba97d9c5@nixpkgs.nixlore.dev>
-In-Reply-To: <112097@nixpkgs.nixlore.dev>
-References: <112097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: 2.10.0 -> 2.10.1
+Date: Sat, 06 Feb 2021 04:53:19 +0000
+Message-ID: <112098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112097/commits/1630ba97d9c5aacc4229aec9766d539168b937ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112098
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 804ad078acb7..e2ea773f90c2 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   # No tests available in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "v${version}";
--    sha256 = "1r4939m5k1nj6l9bv972z4fkmkl0z5f5r29bq7588yk113kkqr0c";
-+    sha256 = "11gv5kyaqci0i1h1s19d558k292fdc5696fqdamw1rvargrbl25w";
-   };
- 
-   # Package is not compatible with Python 3.5
+Updates buildbot to the latest version.
+
+cc @nand0p @ryansydnor
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112098
+base-commit: 39856245006d24fb468959a91c5b017d2fdb3d99
