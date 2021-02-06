@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html2text: 1.3.2a -> 2.0.0
-Date: Sat, 06 Feb 2021 07:27:26 +0000
-Message-ID: <112094.c774417586@nixpkgs.nixlore.dev>
-In-Reply-To: <112094@nixpkgs.nixlore.dev>
-References: <112094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: 1.14.14 -> 1.14.15, go_1_15: 1.15.7 -> 1.15.8
+Date: Sat, 06 Feb 2021 07:27:28 +0000
+Message-ID: <112066.c774417590@nixpkgs.nixlore.dev>
+In-Reply-To: <112066@nixpkgs.nixlore.dev>
+References: <112066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112094#issuecomment-774417586
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112066#issuecomment-774417590
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Considering `1.15.7` and `1.14.4` were security releases, should I open a PR to upgrade 20.09 to either those versions or this version?
 
-  2 packages built:
-
-- bookworm
-- html2text
+Yes, we should backport security fixes.
