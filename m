@@ -1,48 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 2.10.0 -> 2.10.1
-Date: Sat, 06 Feb 2021 15:58:21 +0000
-Message-ID: <112098.c774498558@nixpkgs.nixlore.dev>
-In-Reply-To: <112098@nixpkgs.nixlore.dev>
-References: <112098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
+Date: Sat, 06 Feb 2021 15:59:32 +0000
+Message-ID: <112148.rc571451771@nixpkgs.nixlore.dev>
+In-Reply-To: <112148.rc571439958@nixpkgs.nixlore.dev>
+References: <112148@nixpkgs.nixlore.dev> <112148.rc571439958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112098#issuecomment-774498558
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#discussion_r571451771
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
+> @@ -1,46 +1,59 @@
+> [...]
+>    installPhase = ''
+> -    mkdir -p $out/bin
+> -    mv waypoint{,-entrypoint} $out/bin/
+> +    install -D waypoint $out/bin/waypoint
+>    '';
+>  
+> +  dontPatchELF = true;
+> +  dontPatchShebangs = true;
 
-Result of `nixpkgs-review pr 112098` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+As a note I'm getting this error with all builds:
 
-27 packages built:
+```
+running tests
+/nix/store/h50ypqigilk8cv8a2gvwr2x2gl6pfq8v-stdenv-linux/setup: line 1310: getGoDirs: command not found
+```
 
-- buildbot (python38Packages.buildbot)
-- buildbot-full (python38Packages.buildbot-full)
-- buildbot-ui (python38Packages.buildbot-ui)
-- buildbot-worker (python38Packages.buildbot-worker)
-- python37Packages.buildbot
-- python37Packages.buildbot-full
-- python37Packages.buildbot-pkg
-- python37Packages.buildbot-plugins.console-view
-- python37Packages.buildbot-plugins.grid-view
-- python37Packages.buildbot-plugins.waterfall-view
-- python37Packages.buildbot-plugins.wsgi-dashboards
-- python37Packages.buildbot-plugins.www
-- python37Packages.buildbot-ui
-- python37Packages.buildbot-worker
-- python38Packages.buildbot-pkg
-- python38Packages.buildbot-plugins.console-view
-- python38Packages.buildbot-plugins.grid-view
-- python38Packages.buildbot-plugins.waterfall-view
-- python38Packages.buildbot-plugins.wsgi-dashboards
-- python38Packages.buildbot-plugins.www
-- python39Packages.buildbot-pkg
-- python39Packages.buildbot-plugins.console-view
-- python39Packages.buildbot-plugins.grid-view
-- python39Packages.buildbot-plugins.waterfall-view
-- python39Packages.buildbot-plugins.wsgi-dashboards
-- python39Packages.buildbot-plugins.www
-- python39Packages.buildbot-worker
+I don't think I'm doing anything special to break it
