@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add dunst service
-Date: Sat, 06 Feb 2021 10:27:10 +0000
-Message-ID: <112100.rc571403218@nixpkgs.nixlore.dev>
-In-Reply-To: <112100.patch.a839a6763036@nixpkgs.nixlore.dev>
-References: <112100@nixpkgs.nixlore.dev> <112100.patch.a839a6763036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
+Date: Sat, 06 Feb 2021 10:27:44 +0000
+Message-ID: <112083.c774443087@nixpkgs.nixlore.dev>
+In-Reply-To: <112083@nixpkgs.nixlore.dev>
+References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112100#discussion_r571403218
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#issuecomment-774443087
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/dunst.nix b/nixos/modules/services/x11/dunst.nix
-> @@ -0,0 +1,289 @@
-> [...]
-> +
-> +config =
-> +  let
-> +    dunstValueString = v: with builtins;
-> +      let err = t: v: abort
-> +        ("generators.mkValueStringDefault: " +
-> +         "${t} not supported: ${toPretty {} v}");
-> +      in   if isInt      v then toString v
-
-Can't you use builtins.toJSON here? It seems to give identical results.
+@Infinisil thanks. I've added my ideas to the description for context, but this PR can be reviewed independently from those.
