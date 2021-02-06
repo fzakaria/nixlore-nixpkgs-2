@@ -1,30 +1,31 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] playonlinux: format
-Date: Sat, 06 Feb 2021 01:47:38 +0000
-Message-ID: <112093.patch.4883df8bc56e@nixpkgs.nixlore.dev>
-In-Reply-To: <112093@nixpkgs.nixlore.dev>
-References: <112093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] html2text: 1.3.2a -> 2.0.0
+Date: Sat, 06 Feb 2021 03:00:02 +0000
+Message-ID: <112094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112093/commits/4883df8bc56ec263e04eada144a3783f20662e9d
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112094
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/playonlinux/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/playonlinux/default.nix b/pkgs/applications/misc/playonlinux/default.nix
-index e5d4cf223b0d..320d771bc67c 100644
---- a/pkgs/applications/misc/playonlinux/default.nix
-+++ b/pkgs/applications/misc/playonlinux/default.nix
-@@ -82,7 +82,6 @@ in stdenv.mkDerivation {
-     makeFlagsArray+=(PYTHON="python -m py_compile")
-   '';
- 
--
-   buildInputs = [
-     xorg.libX11
-     libGL
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112094
+base-commit: eee731998046ba17887af0c586e0ea83ccd6c3c2
