@@ -1,57 +1,30 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] playonlinux: adding steam-run to exec downloaded wine
-Date: Sat, 06 Feb 2021 01:47:37 +0000
-Message-ID: <112093.patch.d83b8b4c287a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] playonlinux: format
+Date: Sat, 06 Feb 2021 01:47:38 +0000
+Message-ID: <112093.patch.4883df8bc56e@nixpkgs.nixlore.dev>
 In-Reply-To: <112093@nixpkgs.nixlore.dev>
 References: <112093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112093/commits/d83b8b4c287ad685cba557337855bdd3759a00c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112093/commits/4883df8bc56ec263e04eada144a3783f20662e9d
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/playonlinux/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/playonlinux/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/playonlinux/default.nix b/pkgs/applications/misc/playonlinux/default.nix
-index fe0e8fca2661..e5d4cf223b0d 100644
+index e5d4cf223b0d..320d771bc67c 100644
 --- a/pkgs/applications/misc/playonlinux/default.nix
 +++ b/pkgs/applications/misc/playonlinux/default.nix
-@@ -22,6 +22,7 @@
- , jq
- , xorg
- , libGL
-+, steam-run-native
- # needed for avoiding crash on file selector
- , gsettings-desktop-schemas
- }:
-@@ -100,9 +101,16 @@ in stdenv.mkDerivation {
+@@ -82,7 +82,6 @@ in stdenv.mkDerivation {
+     makeFlagsArray+=(PYTHON="python -m py_compile")
+   '';
  
-     install -D -m644 etc/PlayOnLinux.desktop $out/share/applications/playonlinux.desktop
- 
--    makeWrapper $out/share/playonlinux/playonlinux $out/bin/playonlinux \
-+    makeWrapper $out/share/playonlinux/playonlinux{,-wrapper} \
-       --prefix PATH : ${binpath} \
-       --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/GConf
-+    # steam-run is needed to run the downloaded wine executables
-+    mkdir -p $out/bin
-+    cat > $out/bin/playonlinux <<EOF
-+    #!${stdenv.shell} -e
-+    exec ${steam-run-native}/bin/steam-run $out/share/playonlinux/playonlinux-wrapper "\$@"
-+    EOF
-+    chmod a+x $out/bin/playonlinux
- 
-     bunzip2 $out/share/playonlinux/bin/check_dd_x86.bz2
-     patchelf --set-interpreter $(cat ${ld32}) --set-rpath ${libs pkgsi686Linux} $out/share/playonlinux/bin/check_dd_x86
-@@ -121,7 +129,7 @@ in stdenv.mkDerivation {
-     description = "GUI for managing Windows programs under linux";
-     homepage = "https://www.playonlinux.com/";
-     license = licenses.gpl3;
--    maintainers = [ maintainers.a1russell ];
-+    maintainers = [ maintainers.pasqui23 ];
-     platforms = [ "x86_64-linux" "i686-linux" ];
-   };
- }
+-
+   buildInputs = [
+     xorg.libX11
+     libGL
