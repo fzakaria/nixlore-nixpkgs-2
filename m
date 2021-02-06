@@ -1,22 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.mautrix: 0.8.11 -> 0.8.12
-Date: Sat, 06 Feb 2021 12:29:58 +0000
-Message-ID: <112090.c774470347@nixpkgs.nixlore.dev>
-In-Reply-To: <112090@nixpkgs.nixlore.dev>
-References: <112090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-sampledatahelper: fix build
+Date: Sat, 06 Feb 2021 12:31:57 +0000
+Message-ID: <112135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112090#issuecomment-774470347
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112090` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built:
+###### Things done
 
-- mautrix-telegram
-- python37Packages.mautrix (python37Packages.mautrix-appservice)
-- python38Packages.mautrix (python38Packages.mautrix-appservice)
-- python39Packages.mautrix (python39Packages.mautrix-appservice)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112135
+base-commit: 00ab9357817884b9eca7539133a266cc1d6205c2
