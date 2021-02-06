@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ht-rust: init at 0.5.0
-Date: Sat, 06 Feb 2021 11:22:22 +0000
-Message-ID: <112110.rc571416849@nixpkgs.nixlore.dev>
-In-Reply-To: <112110.patch.2f840975669f@nixpkgs.nixlore.dev>
-References: <112110@nixpkgs.nixlore.dev> <112110.patch.2f840975669f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delta: 0.5.1 -> 0.6.0
+Date: Sat, 06 Feb 2021 11:25:12 +0000
+Message-ID: <112118.merged.1612610712@nixpkgs.nixlore.dev>
+In-Reply-To: <112118@nixpkgs.nixlore.dev>
+References: <112118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112110#discussion_r571416849
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112118
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ht-rust/default.nix b/pkgs/tools/networking/ht-rust/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  '';
-> +
-> +  meta = with pkgs.lib; {
-> +    description = "Yet another HTTPie clone in Rust";
-> +    homepage = "https://github.com/ducaale/ht";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.payas ];
-> +    platforms = platforms.all;
-
-This can be removed as it's the default as far as I know.
+Merged into master as 45d5c015a98acdae64f1b6ab6493699cf57326a7.
