@@ -1,18 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: *FlagsArray do not work as people expect them to
-Date: Sat, 06 Feb 2021 13:14:07 +0000
-Message-ID: <112054.c774475841@nixpkgs.nixlore.dev>
-In-Reply-To: <112054@nixpkgs.nixlore.dev>
-References: <112054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootle: 0.2.0 -> 1.0
+Date: Sat, 06 Feb 2021 13:20:16 +0000
+Message-ID: <111952.c774476617@nixpkgs.nixlore.dev>
+In-Reply-To: <111952@nixpkgs.nixlore.dev>
+References: <111952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112054#issuecomment-774475841
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111952#issuecomment-774476617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Who cares how nebula displays the version?
-> It is too minor an issue to fix.
+Result of `nixpkgs-review pr 111952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry for wasting your time. Please don't ping me in future.
+  1 package built:
+
+- tootle
