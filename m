@@ -1,17 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "samuelrivas" <samuelrivas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openntpd -s flag deprecated: how can I force synchronization ?
-Date: Sat, 06 Feb 2021 04:17:06 +0000
-Message-ID: <111899.c774395587@nixpkgs.nixlore.dev>
-In-Reply-To: <111899@nixpkgs.nixlore.dev>
-References: <111899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.readline: fix Setup.hs to work with Cabal 3
+Date: Sat, 06 Feb 2021 06:34:25 +0000
+Message-ID: <111985.rc571369470@nixpkgs.nixlore.dev>
+In-Reply-To: <111985.rc570816187@nixpkgs.nixlore.dev>
+References: <111985@nixpkgs.nixlore.dev> <111985.rc570816187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111899#issuecomment-774395587
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111985#discussion_r571369470
+X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto Sorry for the delay on this. Yes, the documentation should certainly be fixed at the very least, but more broadly I've actually thought of deprecating and removing openntpd anyway, for reasons like this one (the inability to immediately force a synchronization and wait on that to occur also makes `openttpd` an unusable solution for daemons like Ceph or CockroachDB that mandate precise synchronization before startup; letting clock sync occur in the background asynchronously isn't acceptable and it's not possible to paper over this discrepancy in any way, AFAICS.) I think the reality is just that the openntpd project is tailored exclusively for the needs and desires of OpenBSD developers, and its usage on Linux is only "nice to have" due to the work of volunteers making it possible, but it's otherwise not a development priority. So stuff like this (behavioral differences, deprecation of `-s` out of nowhere, etc) is bound to happen due to cultural differences.
+> diff --git a/pkgs/development/haskell-modules/patches/readline-fix-for-cabal-3.patch b/pkgs/development/haskell-modules/patches/readline-fix-for-cabal-3.patch
+> @@ -0,0 +1,8 @@
+> +--- a/Setup.hs	2021-02-04 14:01:09.557970245 +0100
 
-Again, sorry for the delay here.
+I am planning to, but at the moment it is more urgent to me to get this fixed in nix, so I fixed it for myself with this change. If you prefer to wait until upstream fixes the problem that is fine for me.
