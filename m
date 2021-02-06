@@ -1,19 +1,38 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.3.4 -> 2.4.2
-Date: Sat, 06 Feb 2021 23:21:06 +0000
-Message-ID: <112234.r584926368@nixpkgs.nixlore.dev>
-In-Reply-To: <112234@nixpkgs.nixlore.dev>
-References: <112234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuptime: 5.0.1 -> 5.0.2
+Date: Sat, 06 Feb 2021 23:21:30 +0000
+Message-ID: <112235.r584926385@nixpkgs.nixlore.dev>
+In-Reply-To: <112235@nixpkgs.nixlore.dev>
+References: <112235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112234#pullrequestreview-584926368
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112235#pullrequestreview-584926385
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-builds and runs locally as expected :+1:
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112235#issuecomment-774558470)
+- [ ] all depending packages build
+- [x] library tested on x86_64
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+```bash
+...ew/pr-112235]$ sudo ./results/tuptime/bin/tuptime
+System startups:        1  since  12:05:55 PM 02/06/2021
+System shutdowns:       0 ok  +  0 bad
+System life:            12h 14m 37s
+
+System uptime:          100.0%  =  12h 14m 37s
+System downtime:        0.0%  =  0s
+
+Average uptime:         12h 14m 37s
+Average downtime:       0s
+
+Current uptime:         12h 14m 37s  since  12:05:55 PM 02/06/2021
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
