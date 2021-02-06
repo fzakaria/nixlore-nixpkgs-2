@@ -1,33 +1,35 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus: Support metric_relabel_configs in scrapeConfigs
-Date: Sat, 06 Feb 2021 21:01:22 +0000
-Message-ID: <112207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus: Support metric_relabel_configs in scrapeConfigs
+Date: Sat, 06 Feb 2021 21:01:23 +0000
+Message-ID: <112207.patch.713b33cb265c@nixpkgs.nixlore.dev>
+In-Reply-To: <112207@nixpkgs.nixlore.dev>
+References: <112207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112207/commits/713b33cb265c08d735aaef8ce64e69f50d55d0a9
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This commit makes it possible to configure `metric_relabel_config` in `scrapeConfigs`. Upstream documentations are available [here](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#metric_relabel_configs).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112207
-base-commit: 7d92af3626346f7eb8d91b9316eca2e144caedea
+ nixos/modules/services/monitoring/prometheus/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 9103a6f932db..abf5a5501acb 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -383,7 +383,11 @@ let
+       '';
+ 
+       relabel_configs = mkOpt (types.listOf promTypes.relabel_config) ''
+-        List of relabel configurations.
++        List of target relabel configurations.
++      '';
++
++      metric_relabel_configs = mkOpt (types.listOf promTypes.relabel_config) ''
++        List of metric relabel configurations.
+       '';
+ 
+       sample_limit = mkDefOpt types.int "0" ''
