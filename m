@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tempo: 0.4.0 -> 0.5.0
-Date: Sat, 06 Feb 2021 21:12:21 +0000
-Message-ID: <112211.patch.4e707dfa3087@nixpkgs.nixlore.dev>
-In-Reply-To: <112211@nixpkgs.nixlore.dev>
-References: <112211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 20.0.6 -> 20.0.7
+Date: Sat, 06 Feb 2021 21:15:28 +0000
+Message-ID: <112212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112211/commits/4e707dfa308778dbb4b9682a696bd469bf3c50c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112212
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tracing/tempo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
-index 6e5ae662b018..22c1df884b4f 100644
---- a/pkgs/servers/tracing/tempo/default.nix
-+++ b/pkgs/servers/tracing/tempo/default.nix
-@@ -1,14 +1,14 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- buildGoModule rec {
--  version = "0.4.0";
-+  version = "0.5.0";
-   pname = "tempo";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "tempo";
--    sha256 = "16hrvhnlciaf06l34p3bb3nvmxr8zwbh7zql13zja1hs0kvwxv5c";
-+    sha256 = "sha256-Har0JJqr6mkliKh25n+F4tork+bzfI/bv19H/rIRb9g=";
-   };
- 
-   vendorSha256 = null;
+Fix several bugs. The changelog: https://nextcloud.com/changelog/#latest20
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112212
+base-commit: bc898deb77db67d6c3cef2524cead6ecb2e38cc0
