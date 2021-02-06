@@ -1,38 +1,51 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] cinnamon.cinnamon-menus: 4.6.1 -> 4.8.2
-Date: Sat, 06 Feb 2021 13:46:55 +0000
-Message-ID: <112147.patch.762e2aadb474@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] cinnamon.cjs: 2010-10-19 -> 4.8.2
+Date: Sat, 06 Feb 2021 13:46:56 +0000
+Message-ID: <112147.patch.faaeacd1c6dd@nixpkgs.nixlore.dev>
 In-Reply-To: <112147@nixpkgs.nixlore.dev>
 References: <112147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147/commits/762e2aadb474497a62bbc99b6c379385e140025a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147/commits/faaeacd1c6dd14b48e3982d6ba13a45583111698
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/cinnamon-menus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/cjs/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
-index a17715064778..88a1b23dc23c 100644
---- a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+index 184c14381965..3c01d0039372 100644
+--- a/pkgs/desktops/cinnamon/cjs/default.nix
++++ b/pkgs/desktops/cinnamon/cjs/default.nix
+@@ -2,7 +2,8 @@
+ , fetchFromGitHub
+ , gobject-introspection
+ , pkg-config
+-, lib, stdenv
++, lib
++, stdenv
+ , wrapGAppsHook
+ , python3
+ , cairo
+@@ -27,14 +28,14 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-menus";
--  version = "4.6.1";
+-  pname = "cjs-unstable";
+-  version = "2020-10-19";
++  pname = "cjs";
 +  version = "4.8.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "1qdaql4mknhzvl2qi1pyw4c820lqb7lg07gblh0wzfk4f7h8hddx";
-+    sha256 = "sha256-9VSrqCjC8U3js1gqjl5QFctWYECATxN+AdfMdHLxYUY=";
+     repo = "cjs";
+-    rev = "befc11adb5ba10681464e6fa81b1a79f108ce61c";
+-    hash = "sha256-F2t8uKV2r29NxX2+3mYp5x1bug2lwihJZTK1dSS8rPg=";
++    rev = version;
++    hash = "sha256-6+zlWL0DmyP+RFp1ECA4XGbgYUlsMqqyTd6z46w99Ug=";
    };
  
-   buildInputs = [
+   outputs = [ "out" "dev" ];
