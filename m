@@ -1,33 +1,35 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "Andrew Fontaine" <andrew@afontaine.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aws-c-common: mark broken on musl
-Date: Sat, 06 Feb 2021 04:02:44 +0000
-Message-ID: <112096.patch.33f50b381653@nixpkgs.nixlore.dev>
-In-Reply-To: <112096@nixpkgs.nixlore.dev>
-References: <112096@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] common-config: Enable RX 6000 Series AMDGPU
+Date: Sat, 06 Feb 2021 04:02:45 +0000
+Message-ID: <112095.patch.6ebf1a17afe1@nixpkgs.nixlore.dev>
+In-Reply-To: <112095@nixpkgs.nixlore.dev>
+References: <112095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112096/commits/33f50b381653c60540c1d64623554162393340c2
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/6ebf1a17afe1ea5bc8ca73b90853a6450b557f64
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A recent update to aws-c-common uses the nonportable glibc-specific
-pthread_attr_setaffinity_np function, which precludes compilation on
-musl.
+The kernel config parameter `DRM_AMD_DC_DCN3_0` is required to enable
+the RX 6000 series GPUs, and is supported on kernels at least `5.9.12`.
+
+Source: https://wiki.gentoo.org/wiki/AMDGPU#Installation
 ---
- pkgs/development/libraries/aws-c-common/default.nix | 2 ++
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index 23d7f9d8629a..937eef2d0d99 100644
---- a/pkgs/development/libraries/aws-c-common/default.nix
-+++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -26,5 +26,7 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ orivej eelco ];
-+    # https://github.com/awslabs/aws-c-common/issues/754
-+    broken = stdenv.hostPlatform.isMusl;
-   };
- }
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index b8bb91b3b72c..bb429e0c999d 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -250,6 +250,8 @@ let
+       DRM_AMDGPU_SI = whenAtLeast "4.9" yes;
+       # (stable) amdgpu support for bonaire and newer chipsets
+       DRM_AMDGPU_CIK = whenAtLeast "4.9" yes;
++      # amdgpu support for RX6000 series
++      DRM_AMD_DC_DCN3_0 = whenAtLeast "5.9.12" yes;
+       # Allow device firmware updates
+       DRM_DP_AUX_CHARDEV = whenAtLeast "4.6" yes;
+     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux") {
