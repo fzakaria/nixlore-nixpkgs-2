@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] django3Packages.django: 3.1.5 -> 3.1.6
-Date: Sat, 06 Feb 2021 10:33:42 +0000
-Message-ID: <112122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] django3Packages.django: 3.1.5 -> 3.1.6
+Date: Sat, 06 Feb 2021 10:33:43 +0000
+Message-ID: <112122.patch.8f83eca2342f@nixpkgs.nixlore.dev>
+In-Reply-To: <112122@nixpkgs.nixlore.dev>
+References: <112122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112122/commits/8f83eca2342f3a92e8bc39c451daab16b9ee2347
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 See https://docs.djangoproject.com/en/3.1/releases/3.1.6/ for
 information
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112122
-base-commit: 9afb001819d70dab01bca02a3681bea36b59d1cb
+ pkgs/development/python-modules/django/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index 2444146e8374..be4ed9a6d45c 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -13,13 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "3.1.5";
++  version = "3.1.6";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2d78425ba74c7a1a74b196058b261b9733a8570782f4e2828974777ccca7edf7";
++    sha256 = "19vb41v02hj01hh14zj753d44i7bxj3zpw8s2y8qc7rnicmldh66";
+   };
+ 
+   patches = lib.optional withGdal
