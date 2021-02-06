@@ -1,42 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svlint: 0.4.8 -> 0.4.16
-Date: Sat, 06 Feb 2021 20:36:10 +0000
-Message-ID: <112202.patch.a057b67019e2@nixpkgs.nixlore.dev>
-In-Reply-To: <112202@nixpkgs.nixlore.dev>
-References: <112202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb: backport bugfix for 1.0.24
+Date: Sat, 06 Feb 2021 20:36:39 +0000
+Message-ID: <112194.c774539934@nixpkgs.nixlore.dev>
+In-Reply-To: <112194@nixpkgs.nixlore.dev>
+References: <112194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112202/commits/a057b67019e262921449347f2db689d6bbde1b28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112194#issuecomment-774539934
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/svlint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/svlint/default.nix b/pkgs/development/tools/analysis/svlint/default.nix
-index 51b363c6be33..3455d78b23f4 100644
---- a/pkgs/development/tools/analysis/svlint/default.nix
-+++ b/pkgs/development/tools/analysis/svlint/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svlint";
--  version = "0.4.8";
-+  version = "0.4.16";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = "svlint";
-     rev = "v${version}";
--    sha256 = "1anbanvaikj8g5jcmjd165krzvjdwj1cl8f3vm1nmy997x8vxihf";
-+    sha256 = "sha256-2PYHKJ141RWdUIDAKAFK6IzR4C41bHi/A8lDErSRLnU=";
-   };
- 
--  cargoSha256 = "18xnqsrnf2gc9zny8ayzf1bah8mq1fy5k807cz039gqz36cvnma0";
-+  cargoSha256 = "sha256-x5wU0Ld4ssRoNqo9graJhjlpel+VdVdkKZMjHFqZsrE=";
- 
-   meta = with lib; {
-     description = "SystemVerilog linter";
+@yorickvP `fetchpatch` has `excludes` argument precisely for that.
