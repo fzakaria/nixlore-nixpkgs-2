@@ -1,12 +1,12 @@
 From: =?utf-8?q?K=C3=A9vin_Unger?= <kevin.unger@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pkgs/games/cockatrice: Release 2.7.5 -> 2.8.0
-Date: Sat, 06 Feb 2021 20:16:41 +0000
-Message-ID: <112197.patch.84c13902504e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cockatrice: 2.7.5 -> 2.8.0
+Date: Sat, 06 Feb 2021 20:16:42 +0000
+Message-ID: <112197.patch.bcc974f58ad6@nixpkgs.nixlore.dev>
 In-Reply-To: <112197@nixpkgs.nixlore.dev>
 References: <112197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112197/commits/84c13902504e76a9627a323725cf1e6da0dac617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112197/commits/bcc974f58ad608a5c61143d2beac7cd23be70c80
 X-GitHub-Login: kevung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
