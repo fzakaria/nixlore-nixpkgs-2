@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swego: 0.7 -> 0.9
-Date: Sat, 06 Feb 2021 20:59:13 +0000
-Message-ID: <112204.c774542546@nixpkgs.nixlore.dev>
-In-Reply-To: <112204@nixpkgs.nixlore.dev>
-References: <112204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb: backport bugfix for 1.0.24
+Date: Sat, 06 Feb 2021 21:00:29 +0000
+Message-ID: <112194.c774542658@nixpkgs.nixlore.dev>
+In-Reply-To: <112194@nixpkgs.nixlore.dev>
+References: <112194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112204#issuecomment-774542546
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112194#issuecomment-774542658
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- swego
+@ofborg build libusb
