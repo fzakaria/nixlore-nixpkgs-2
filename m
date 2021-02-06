@@ -1,15 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i2c: add module to set up i2c permissions
-Date: Sat, 06 Feb 2021 17:22:35 +0000
-Message-ID: <111996.merged.1612632155@nixpkgs.nixlore.dev>
-In-Reply-To: <111996@nixpkgs.nixlore.dev>
-References: <111996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numpy: 1.19.4 -> 1.20.1
+Date: Sat, 06 Feb 2021 18:18:57 +0000
+Message-ID: <111671.r584904263@nixpkgs.nixlore.dev>
+In-Reply-To: <111671@nixpkgs.nixlore.dev>
+References: <111671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111996
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111671#pullrequestreview-584904263
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75156546fc493f3c6b3fe5b05f1091cce98ad7cc.
+Approved.
+
+```
+6 packages built:
+python37Packages.matplotlib python37Packages.scikitlearn python38Packages.matplotlib python38Packages.scikitlearn python39Packages.matplotlib python39Packages.scikitlearn
+```
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
