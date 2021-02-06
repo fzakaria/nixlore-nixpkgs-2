@@ -1,49 +1,128 @@
 From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] darwin.xnu: add appleHeaders
-Date: Sat, 06 Feb 2021 04:03:15 +0000
-Message-ID: <112095.patch.e2fb835ce26d@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] darwin.Libsystem: add appleHeaders
+Date: Sat, 06 Feb 2021 04:03:16 +0000
+Message-ID: <112095.patch.0681f7f979fe@nixpkgs.nixlore.dev>
 In-Reply-To: <112095@nixpkgs.nixlore.dev>
 References: <112095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/e2fb835ce26d0698f72744653bb68dd021156df7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/0681f7f979fe4f132bf7a7e0dc651350574e3e80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apple-source-releases/xnu/default.nix     |    2 +
- .../apple-source-releases/xnu/headers.txt     | 1318 +++++++++++++++++
- 2 files changed, 1320 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/xnu/headers.txt
+ .../Libsystem/default.nix                     |    2 +
+ .../Libsystem/headers.txt                     | 1727 +++++++++++++++++
+ 2 files changed, 1729 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-index da2d0c5dc7bf..9892814468e9 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-@@ -127,6 +127,8 @@ appleDerivation ({
-     mkdir $out/Library/PrivateFrameworks
-     mv $out/Library/Frameworks/IOKit.framework $out/Library/PrivateFrameworks
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+index ad3f5dea9757..2c98dd35e39d 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+@@ -115,6 +115,8 @@ appleDerivation {
+     ln -s libresolv.9.dylib $out/lib/libresolv.dylib
    '';
-+
+ 
 +  appleHeaders = builtins.readFile ./headers.txt;
- } // lib.optionalAttrs headersOnly {
-   HOST_CODESIGN = "echo";
-   HOST_CODESIGN_ALLOCATE = "echo";
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/headers.txt b/pkgs/os-specific/darwin/apple-source-releases/xnu/headers.txt
++
+   meta = with lib; {
+     description = "The Mac OS libc/libSystem (tapi library with pure headers)";
+     maintainers = with maintainers; [ copumpkin gridaphobe ];
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt
 new file mode 100644
-index 000000000000..93c0dbb18bf7
+index 000000000000..09b0ab410459
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/headers.txt
-@@ -0,0 +1,1318 @@
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt
+@@ -0,0 +1,1727 @@
 +AssertMacros.h
++Availability.h
++AvailabilityInternal.h
++AvailabilityMacros.h
++Block.h
++Block_private.h
++CommonCrypto/CommonBaseXX.h
++CommonCrypto/CommonBigNum.h
++CommonCrypto/CommonCMACSPI.h
++CommonCrypto/CommonCRC.h
++CommonCrypto/CommonCrypto.h
++CommonCrypto/CommonCryptoError.h
++CommonCrypto/CommonCryptoPriv.h
++CommonCrypto/CommonCryptor.h
++CommonCrypto/CommonCryptorSPI.h
++CommonCrypto/CommonDH.h
++CommonCrypto/CommonDigest.h
++CommonCrypto/CommonDigestSPI.h
++CommonCrypto/CommonECCryptor.h
++CommonCrypto/CommonHMAC.h
++CommonCrypto/CommonHMacSPI.h
++CommonCrypto/CommonKeyDerivation.h
++CommonCrypto/CommonKeyDerivationSPI.h
++CommonCrypto/CommonNumerics.h
++CommonCrypto/CommonRSACryptor.h
++CommonCrypto/CommonRandom.h
++CommonCrypto/CommonRandomSPI.h
++CommonCrypto/CommonSymmetricKeywrap.h
++CommonCrypto/aes.h
++CommonCrypto/lionCompat.h
++ConditionalMacros.h
++CrashReporterClient.h
++ExtentManager.h
++MacTypes.h
++NSSystemDirectories.h
++TargetConditionals.h
 +_errno.h
 +_libkernel_init.h
++_locale.h
++_simple.h
++_types.h
++_types/_intmax_t.h
++_types/_nl_item.h
++_types/_uint16_t.h
++_types/_uint32_t.h
++_types/_uint64_t.h
++_types/_uint8_t.h
++_types/_uintmax_t.h
++_types/_wctrans_t.h
++_types/_wctype_t.h
++_wctype.h
++_xlocale.h
++aio.h
++aliasdb.h
++alloca.h
++ar.h
++architecture/alignment.h
++architecture/byte_order.h
++architecture/i386/alignment.h
++architecture/i386/asm_help.h
++architecture/i386/byte_order.h
++architecture/i386/cpu.h
++architecture/i386/desc.h
++architecture/i386/fpu.h
++architecture/i386/frame.h
++architecture/i386/io.h
++architecture/i386/pio.h
++architecture/i386/reg_help.h
++architecture/i386/sel.h
++architecture/i386/table.h
++architecture/i386/tss.h
++arpa/ftp.h
++arpa/inet.h
++arpa/nameser_compat.h
++arpa/telnet.h
++arpa/tftp.h
++asl.h
++assert.h
 +atm/atm_notification.defs
 +atm/atm_types.defs
 +atm/atm_types.h
 +bank/bank_types.h
++bitstring.h
++bootparams.h
++bootstrap.h
++bootstrap_priv.h
 +bsd/bsm/audit.h
 +bsd/dev/random/randomdev.h
 +bsd/i386/_limits.h
@@ -379,6 +458,10 @@ index 000000000000..93c0dbb18bf7
 +bsm/audit_kevents.h
 +bsm/audit_record.h
 +bsm/audit_socket_type.h
++checkint.h
++complex.h
++configuration_profile.h
++copyfile.h
 +corecrypto/cc.h
 +corecrypto/cc_config.h
 +corecrypto/cc_debug.h
@@ -410,13 +493,100 @@ index 000000000000..93c0dbb18bf7
 +corecrypto/ccsha2.h
 +corecrypto/cczp.h
 +corpses/task_corpse.h
++cpio.h
++crt_externs.h
++ctype.h
++curses.h
++cursesapp.h
++cursesf.h
++cursesm.h
++cursesp.h
++cursesw.h
++cursslk.h
++db.h
 +default_pager/default_pager_types.h
 +device/device.defs
 +device/device_port.h
 +device/device_types.defs
 +device/device_types.h
++dirent.h
++disktab.h
++dispatch/base.h
++dispatch/benchmark.h
++dispatch/block.h
++dispatch/data.h
++dispatch/data_private.h
++dispatch/dispatch.h
++dispatch/group.h
++dispatch/introspection.h
++dispatch/introspection_private.h
++dispatch/io.h
++dispatch/io_private.h
++dispatch/layout_private.h
++dispatch/mach_private.h
++dispatch/object.h
++dispatch/once.h
++dispatch/private.h
++dispatch/queue.h
++dispatch/queue_private.h
++dispatch/semaphore.h
++dispatch/source.h
++dispatch/source_private.h
++dispatch/time.h
++dlfcn.h
++dns.h
++dns_sd.h
++dns_util.h
++err.h
++errno.h
++eti.h
++etip.h
++execinfo.h
++fcntl.h
++fenv.h
++fmtmsg.h
++fnmatch.h
++form.h
++fsproperties.h
++fstab.h
++fts.h
++ftw.h
++get_compat.h
 +gethostuuid.h
 +gethostuuid_private.h
++getopt.h
++glob.h
++grp.h
++hfs/BTreeScanner.h
++hfs/BTreesInternal.h
++hfs/BTreesPrivate.h
++hfs/CatalogPrivate.h
++hfs/FileMgrInternal.h
++hfs/HFSUnicodeWrappers.h
++hfs/UCStringCompareData.h
++hfs/hfs.h
++hfs/hfs_alloc_trace.h
++hfs/hfs_attrlist.h
++hfs/hfs_btreeio.h
++hfs/hfs_catalog.h
++hfs/hfs_cnode.h
++hfs/hfs_cprotect.h
++hfs/hfs_dbg.h
++hfs/hfs_endian.h
++hfs/hfs_extents.h
++hfs/hfs_format.h
++hfs/hfs_fsctl.h
++hfs/hfs_hotfiles.h
++hfs/hfs_iokit.h
++hfs/hfs_journal.h
++hfs/hfs_kdebug.h
++hfs/hfs_key_roll.h
++hfs/hfs_macos_defs.h
++hfs/hfs_mount.h
++hfs/hfs_quota.h
++hfs/hfs_unistr.h
++hfs/kext-config.h
++hfs/rangelist.h
 +i386/_limits.h
 +i386/_mcontext.h
 +i386/_param.h
@@ -431,6 +601,9 @@ index 000000000000..93c0dbb18bf7
 +i386/types.h
 +i386/user_ldt.h
 +i386/vmparam.h
++ifaddrs.h
++ils.h
++inttypes.h
 +iokit/IOKit/AppleKeyStoreInterface.h
 +iokit/IOKit/IOBSD.h
 +iokit/IOKit/IOBufferMemoryDescriptor.h
@@ -511,13 +684,29 @@ index 000000000000..93c0dbb18bf7
 +iokit/IOKit/rtc/IORTCController.h
 +iokit/IOKit/system.h
 +iokit/IOKit/system_management/IOWatchDogTimer.h
++iso646.h
 +kern/exc_resource.h
 +kern/kcdata.h
 +kern/kern_cdata.h
++kvbuf.h
++langinfo.h
++launch.h
++launch_internal.h
++launch_priv.h
++libc.h
++libc_private.h
++libgen.h
++libinfo.h
++libinfo_muser.h
++libkern/OSAtomic.h
++libkern/OSAtomicDeprecated.h
++libkern/OSAtomicQueue.h
 +libkern/OSByteOrder.h
++libkern/OSCacheControl.h
 +libkern/OSDebug.h
 +libkern/OSKextLib.h
 +libkern/OSReturn.h
++libkern/OSSpinLockDeprecated.h
 +libkern/OSTypes.h
 +libkern/_OSByteOrder.h
 +libkern/firehose/chunk_private.h
@@ -593,6 +782,41 @@ index 000000000000..93c0dbb18bf7
 +libkern/os/object_private.h
 +libkern/os/overflow.h
 +libkern/os/trace.h
++libproc.h
++libutil.h
++limits.h
++locale.h
++mach-o/arch.h
++mach-o/arm/reloc.h
++mach-o/arm64/reloc.h
++mach-o/dyld-interposing.h
++mach-o/dyld.h
++mach-o/dyld_gdb.h
++mach-o/dyld_images.h
++mach-o/dyld_priv.h
++mach-o/dyld_process_info.h
++mach-o/fat.h
++mach-o/getsect.h
++mach-o/hppa/reloc.h
++mach-o/hppa/swap.h
++mach-o/i386/swap.h
++mach-o/i860/reloc.h
++mach-o/i860/swap.h
++mach-o/ldsyms.h
++mach-o/loader.h
++mach-o/m68k/swap.h
++mach-o/m88k/reloc.h
++mach-o/m88k/swap.h
++mach-o/nlist.h
++mach-o/ppc/reloc.h
++mach-o/ppc/swap.h
++mach-o/ranlib.h
++mach-o/reloc.h
++mach-o/sparc/reloc.h
++mach-o/sparc/swap.h
++mach-o/stab.h
++mach-o/swap.h
++mach-o/x86_64/reloc.h
 +mach/audit_triggers.defs
 +mach/boolean.h
 +mach/bootstrap.h
@@ -755,9 +979,24 @@ index 000000000000..93c0dbb18bf7
 +machine/signal.h
 +machine/types.h
 +machine/vmparam.h
++malloc/malloc.h
++math.h
++membership.h
++membershipPriv.h
++memory.h
++menu.h
 +miscfs/devfs/devfs.h
 +miscfs/specfs/specdev.h
 +miscfs/union/union.h
++mntopts.h
++monetary.h
++monitor.h
++mpool.h
++msgcat.h
++nameser.h
++nc_tparm.h
++ncurses_dll.h
++ndbm.h
 +net/bpf.h
 +net/dlil.h
 +net/ethernet.h
@@ -775,6 +1014,8 @@ index 000000000000..93c0dbb18bf7
 +net/net_kev.h
 +net/pfkeyv2.h
 +net/route.h
++netdb.h
++netdb_async.h
 +netinet/bootp.h
 +netinet/icmp6.h
 +netinet/icmp_var.h
@@ -820,8 +1061,34 @@ index 000000000000..93c0dbb18bf7
 +nfs/nfsrvcache.h
 +nfs/rpcv2.h
 +nfs/xdr_subs.h
++nl_types.h
++nlist.h
++notify.h
++notify_keys.h
++ntsid.h
++objc-shared-cache.h
++os/activity.h
++os/alloc_once_impl.h
++os/assumes.h
++os/availability.h
++os/base.h
++os/base_private.h
++os/debug_private.h
++os/internal/atomic.h
++os/internal/crashlog.h
++os/internal/internal_shared.h
++os/lock.h
++os/lock_private.h
++os/log.h
++os/object.h
++os/object_private.h
++os/once_private.h
 +os/overflow.h
++os/semaphore_private.h
++os/trace.h
 +os/tsd.h
++os/voucher_activity_private.h
++os/voucher_private.h
 +osfmk/UserNotification/KUNCUserNotifications.h
 +osfmk/UserNotification/UNDReply.defs
 +osfmk/UserNotification/UNDRequest.defs
@@ -1122,6 +1389,8 @@ index 000000000000..93c0dbb18bf7
 +osfmk/vm/vm_shared_region.h
 +osfmk/voucher/ipc_pthread_priority_types.h
 +osfmk/x86_64/machine_kpc.h
++panel.h
++paths.h
 +pexpert/boot.h
 +pexpert/i386/boot.h
 +pexpert/i386/efi.h
@@ -1139,6 +1408,54 @@ index 000000000000..93c0dbb18bf7
 +pexpert/pexpert/pexpert.h
 +pexpert/pexpert/protos.h
 +pexpert/protos.h
++platform/compat.h
++platform/introspection_private.h
++platform/string.h
++poll.h
++printerdb.h
++printf.h
++protocols/routed.h
++protocols/rwhod.h
++protocols/talkd.h
++protocols/timed.h
++pthread.h
++pthread/introspection.h
++pthread/pthread.h
++pthread/pthread_impl.h
++pthread/pthread_spis.h
++pthread/qos.h
++pthread/sched.h
++pthread/spawn.h
++pthread_impl.h
++pthread_spis.h
++pthread_workqueue.h
++pwd.h
++ranlib.h
++readpassphrase.h
++reboot2.h
++regex.h
++removefile.h
++resolv.h
++rpc/auth.h
++rpc/auth_unix.h
++rpc/clnt.h
++rpc/pmap_clnt.h
++rpc/pmap_prot.h
++rpc/pmap_rmt.h
++rpc/rpc.h
++rpc/rpc_msg.h
++rpc/svc.h
++rpc/svc_auth.h
++rpc/types.h
++rpc/xdr.h
++rpcsvc/yp_prot.h
++rpcsvc/ypclnt.h
++runetype.h
++sched.h
++search.h
++secure/_common.h
++secure/_stdio.h
++secure/_string.h
 +security/audit/audit_ioctl.h
 +security/mac.h
 +security/mac_policy.h
@@ -1150,13 +1467,45 @@ index 000000000000..93c0dbb18bf7
 +security/security/mac_internal.h
 +security/security/mac_mach_internal.h
 +security/security/mac_policy.h
++semaphore.h
++servers/bootstrap.h
++servers/bootstrap_defs.h
 +servers/key_defs.h
 +servers/ls_defs.h
 +servers/netname.h
 +servers/netname_defs.h
 +servers/nm_defs.h
++setjmp.h
++sgtty.h
++si_data.h
++si_module.h
++signal.h
++spawn.h
++stab.h
++standards.h
++stdarg.h
++stddef.h
++stdint.h
++stdio.h
++stdlib.h
++strhash.h
++string.h
++stringlist.h
++strings.h
++struct.h
 +sys/_endian.h
 +sys/_posix_availability.h
++sys/_pthread/_pthread_attr_t.h
++sys/_pthread/_pthread_cond_t.h
++sys/_pthread/_pthread_condattr_t.h
++sys/_pthread/_pthread_key_t.h
++sys/_pthread/_pthread_mutex_t.h
++sys/_pthread/_pthread_mutexattr_t.h
++sys/_pthread/_pthread_once_t.h
++sys/_pthread/_pthread_rwlock_t.h
++sys/_pthread/_pthread_rwlockattr_t.h
++sys/_pthread/_pthread_t.h
++sys/_pthread/_pthread_types.h
 +sys/_select.h
 +sys/_structs.h
 +sys/_symbol_aliasing.h
@@ -1205,6 +1554,17 @@ index 000000000000..93c0dbb18bf7
 +sys/_types/_os_inline.h
 +sys/_types/_pid_t.h
 +sys/_types/_posix_vdisable.h
++sys/_types/_pthread_attr_t.h
++sys/_types/_pthread_cond_t.h
++sys/_types/_pthread_condattr_t.h
++sys/_types/_pthread_key_t.h
++sys/_types/_pthread_mutex_t.h
++sys/_types/_pthread_mutexattr_t.h
++sys/_types/_pthread_once_t.h
++sys/_types/_pthread_rwlock_t.h
++sys/_types/_pthread_rwlockattr_t.h
++sys/_types/_pthread_t.h
++sys/_types/_pthread_types.h
 +sys/_types/_ptrdiff_t.h
 +sys/_types/_rsize_t.h
 +sys/_types/_rune_t.h
@@ -1236,6 +1596,7 @@ index 000000000000..93c0dbb18bf7
 +sys/_types/_wchar_t.h
 +sys/_types/_wint_t.h
 +sys/acct.h
++sys/acl.h
 +sys/aio.h
 +sys/appleapiopts.h
 +sys/attr.h
@@ -1294,9 +1655,12 @@ index 000000000000..93c0dbb18bf7
 +sys/proc_info.h
 +sys/protosw.h
 +sys/ptrace.h
++sys/qos.h
++sys/qos_private.h
 +sys/queue.h
 +sys/quota.h
 +sys/random.h
++sys/rbtree.h
 +sys/reboot.h
 +sys/resource.h
 +sys/resourcevar.h
@@ -1313,6 +1677,7 @@ index 000000000000..93c0dbb18bf7
 +sys/sockio.h
 +sys/spawn.h
 +sys/stat.h
++sys/statvfs.h
 +sys/stdio.h
 +sys/sys_domain.h
 +sys/syscall.h
@@ -1352,6 +1717,50 @@ index 000000000000..93c0dbb18bf7
 +sys/vstat.h
 +sys/wait.h
 +sys/xattr.h
++sysexits.h
++syslog.h
++tar.h
++term.h
++term_entry.h
++termcap.h
++termios.h
++thread_data.h
++tic.h
++time.h
++timeconv.h
++ttyent.h
++tzfile.h
++tzlink.h
++tzlink_internal.h
++ucontext.h
++ulimit.h
++unctrl.h
++unistd.h
++util.h
++utime.h
++utmpx.h
++utmpx_thread.h
 +uuid/uuid.h
 +vfs/vfs_support.h
++vis.h
 +voucher/ipc_pthread_priority_types.h
++vproc.h
++vproc_internal.h
++vproc_priv.h
++wchar.h
++wctype.h
++wipefs.h
++wordexp.h
++xlocale.h
++xlocale/__wctype.h
++xlocale/_ctype.h
++xlocale/_inttypes.h
++xlocale/_langinfo.h
++xlocale/_monetary.h
++xlocale/_regex.h
++xlocale/_stdio.h
++xlocale/_stdlib.h
++xlocale/_string.h
++xlocale/_time.h
++xlocale/_wchar.h
++xlocale/_wctype.h
