@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toxic: 0.10.0 -> 0.10.1
-Date: Sat, 06 Feb 2021 22:44:34 +0000
-Message-ID: <112232.patch.8ea7863c0d49@nixpkgs.nixlore.dev>
-In-Reply-To: <112232@nixpkgs.nixlore.dev>
-References: <112232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nomad: 0.12.9 -> 0.12.10, 1.0.2 -> 1.0.3, drop 0.11
+Date: Sat, 06 Feb 2021 22:54:02 +0000
+Message-ID: <112233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112232/commits/8ea7863c0d49db74995418bedfafc04922acff5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112233
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/toxic/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Version bump. 1.0 has been around for a bit so it should be safe to make it default, 0.11 did not receive a backport for this CVE so we should drop it as it appears no longer supported.
 
-diff --git a/pkgs/applications/networking/instant-messengers/toxic/default.nix b/pkgs/applications/networking/instant-messengers/toxic/default.nix
-index e59e58644322..fc6c78a4f673 100644
---- a/pkgs/applications/networking/instant-messengers/toxic/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/toxic/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "toxic";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner  = "Tox";
-     repo   = "toxic";
-     rev    = "v${version}";
--    sha256 = "1v9cdpy6i3xl70g75zg33sqi4aqp20by0pyjhjg5iz24fxvfaw6c";
-+    sha256 = "sha256-EElDi/VEYgYPpoDNatxcKQC1pnCU8kOcj0bAFojD9fU=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)"];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112233
+base-commit: 69fb3614c23bc9a71ff9717925368e2ba2da7b29
