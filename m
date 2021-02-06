@@ -1,34 +1,40 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.django: 2.2.17 -> 2.2.18
-Date: Sat, 06 Feb 2021 10:42:16 +0000
-Message-ID: <112124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.django: 2.2.17 -> 2.2.18
+Date: Sat, 06 Feb 2021 10:42:17 +0000
+Message-ID: <112124.patch.e76d93367dd6@nixpkgs.nixlore.dev>
+In-Reply-To: <112124@nixpkgs.nixlore.dev>
+References: <112124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112124/commits/e76d93367dd6f54976175478fb3135495f4c188a
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 See https://docs.djangoproject.com/en/2.2/releases/2.2.18/ for release
 information
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112124
-base-commit: 41b1af7d90ccc3a8cd9f39a645a3df93b4f41f35
+ pkgs/development/python-modules/django/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/2.nix b/pkgs/development/python-modules/django/2.nix
+index eac48593de20..06ec880e328d 100644
+--- a/pkgs/development/python-modules/django/2.nix
++++ b/pkgs/development/python-modules/django/2.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "2.2.17";
++  version = "2.2.18";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "cf5370a4d7765a9dd6d42a7b96b53c74f9446cd38209211304b210fe0404b861";
++    sha256 = "1d0b91343i9n0qz8xia1fbm4s3q8wi98nyc9a3acncm0w3sr9jf9";
+   };
+ 
+   patches = lib.optional withGdal
