@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php73Extensions.redis: 5.3.2 -> 5.3.3
-Date: Sat, 06 Feb 2021 09:49:54 +0000
-Message-ID: <112032.merged.1612604994@nixpkgs.nixlore.dev>
-In-Reply-To: <112032@nixpkgs.nixlore.dev>
-References: <112032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/thinkfan: rewrite for 1.2 update
+Date: Sat, 06 Feb 2021 09:53:58 +0000
+Message-ID: <111624.rc571397223@nixpkgs.nixlore.dev>
+In-Reply-To: <111624.rc571139658@nixpkgs.nixlore.dev>
+References: <111624@nixpkgs.nixlore.dev> <111624.rc571139658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112032
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111624#discussion_r571397223
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be00513f415f2a825e21798dacc2991c26c43b89.
+> diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
+> @@ -59,76 +90,77 @@ in {
+> [...]
+>          description = ''
+> -          (LEVEL, LOW, HIGH)
+> +          [LEVEL LOW HIGH]
+> +
+>            LEVEL is the fan level to use (0-7 with thinkpad_acpi).
+>            LOW is the temperature at which to step down to the previous level.
+>            HIGH is the temperature at which to step up to the next level.
+>            All numbers are integers.
+
+Done.
