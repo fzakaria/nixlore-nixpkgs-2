@@ -1,15 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/venus: drop module since quite old and gets no updates
-Date: Sat, 06 Feb 2021 06:53:24 +0000
-Message-ID: <111714.merged.1612594404@nixpkgs.nixlore.dev>
-In-Reply-To: <111714@nixpkgs.nixlore.dev>
-References: <111714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logcheck: 1.3.20 -> 1.3.22
+Date: Sat, 06 Feb 2021 07:31:53 +0000
+Message-ID: <111969.c774418035@nixpkgs.nixlore.dev>
+In-Reply-To: <111969@nixpkgs.nixlore.dev>
+References: <111969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111714
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111969#issuecomment-774418035
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1a729198ccbf9007fb925871a1c45fd671866eb.
+Result of `nixpkgs-review pr 111969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- logcheck
