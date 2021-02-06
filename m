@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tanka: 0.12.0 -> 0.14.0
-Date: Sat, 06 Feb 2021 20:58:28 +0000
-Message-ID: <112206.patch.e4e8f908a3db@nixpkgs.nixlore.dev>
-In-Reply-To: <112206@nixpkgs.nixlore.dev>
-References: <112206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swego: 0.7 -> 0.9
+Date: Sat, 06 Feb 2021 20:59:13 +0000
+Message-ID: <112204.c774542546@nixpkgs.nixlore.dev>
+In-Reply-To: <112204@nixpkgs.nixlore.dev>
+References: <112204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112206/commits/e4e8f908a3db82ca38d176e894dd7ef205080604
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112204#issuecomment-774542546
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tanka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 112204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
-index 293cdb673711..44ad3dfd72c7 100644
---- a/pkgs/applications/networking/cluster/tanka/default.nix
-+++ b/pkgs/applications/networking/cluster/tanka/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tanka";
--  version = "0.12.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1f67b236njz1qdxjyf2568vkigjmpylqlra29jlgm6vhd5qky7ia";
-+    sha256 = "sha256-y2HhtYKgC9Y397dZ14eQoPZxqS1fTOXVD8B4wdLIHzM=";
-   };
- 
--  vendorSha256 = "1pr265g11lcviqw974lf05q52qrfpwnpn9a64q6088g0nfp4ly06";
-+  vendorSha256 = "sha256-vpm2y/CxRNWkz6+AOMmmZH5AjRQWAa6WD5Fnx5lqJYw=";
- 
-   doCheck = false;
- 
+  1 package built:
+
+- swego
