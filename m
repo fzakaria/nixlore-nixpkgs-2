@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.6.1 -> 1.6.2
-Date: Sat, 06 Feb 2021 19:04:57 +0000
-Message-ID: <112146.merged.1612638297@nixpkgs.nixlore.dev>
-In-Reply-To: <112146@nixpkgs.nixlore.dev>
-References: <112146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.h3: 3.7.0 -> 3.7.1
+Date: Sat, 06 Feb 2021 19:06:14 +0000
+Message-ID: <112091.c774526330@nixpkgs.nixlore.dev>
+In-Reply-To: <112091@nixpkgs.nixlore.dev>
+References: <112091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112091#issuecomment-774526330
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a007152316a53f54aff7cc147dde0378866269e2.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 112091` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.h3
+- python38Packages.h3
+- python39Packages.h3
