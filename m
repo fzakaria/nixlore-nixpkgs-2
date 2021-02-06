@@ -1,40 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "RocketPuppy" <RocketPuppy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 2.8.1 -> 2.9.1
-Date: Sat, 06 Feb 2021 23:36:40 +0000
-Message-ID: <112241.patch.5f8d2150842a@nixpkgs.nixlore.dev>
-In-Reply-To: <112241@nixpkgs.nixlore.dev>
-References: <112241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add dunst service
+Date: Sat, 06 Feb 2021 23:41:51 +0000
+Message-ID: <112100.c774560863@nixpkgs.nixlore.dev>
+In-Reply-To: <112100@nixpkgs.nixlore.dev>
+References: <112100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112241/commits/5f8d2150842a0b51d82a1d8e825d6032430d5a3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112100#issuecomment-774560863
+X-GitHub-Login: RocketPuppy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Because it may be relevant now: NixOS version 20.03.3324.929768261a3 (Markhor). I'll try upgrading to 20.09 and see if that fixes the issue.
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index bc7c43ca6ec4..59f5e7c0c0f8 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "2.8.1";
-+  version = "2.9.1";
- 
-   subPackages = [ "cmd/vale" ];
-   outputs = [ "out" "data" ];
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     owner  = "errata-ai";
-     repo   = "vale";
-     rev    = "v${version}";
--    sha256 = "0xvsg5j0nv6p6wskxg4gz79di6p495c78xbwl3xmh0wyk7g78lkx";
-+    sha256 = "sha256-ItkWmBq1mBVZfHcnqDp8koEAWBH3k9Et2bFA2mNYjVY=";
-   };
- 
-   vendorSha256 = null;
+Upgrading to 20.09 seems to have fixed my issue. I saw a few issues related to dbus that were closed (I can't find them again now). Perhaps one of those fixed the duplicate daemons.
+
+I'm going to experiment with the daemon-reload now and see if I can get the dunst service to reload with the new config.
