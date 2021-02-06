@@ -1,68 +1,48 @@
 From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] darwin.hfs: add appleHeaders and set headersOnly=true by default
-Date: Sat, 06 Feb 2021 04:03:17 +0000
-Message-ID: <112095.patch.4bc22226a2a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] darwin.apple-source-releases: implement headers check
+Date: Sat, 06 Feb 2021 04:03:18 +0000
+Message-ID: <112095.patch.c12df57435e8@nixpkgs.nixlore.dev>
 In-Reply-To: <112095@nixpkgs.nixlore.dev>
 References: <112095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/4bc22226a2a3118f710d25d4892fc7bf7fd7ca36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095/commits/c12df57435e8c373a7d3bd4a8249a2a9ff51be48
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apple-source-releases/hfs/default.nix     | 35 ++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ .../darwin/apple-source-releases/default.nix  | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix b/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix
-index 58f6fb8d7ab3..58bac765a959 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix
-@@ -1,4 +1,4 @@
--{ appleDerivation, lib, headersOnly ? false }:
-+{ appleDerivation, lib, headersOnly ? true }:
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+index 014904ca24d6..cb17d66e6a4b 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+@@ -165,6 +165,25 @@ let
  
- appleDerivation {
-   installPhase = lib.optionalString headersOnly ''
-@@ -6,6 +6,39 @@ appleDerivation {
-     cp core/*.h $out/include/hfs
-   '';
+     enableParallelBuilding = true;
  
-+  appleHeaders = ''
-+    hfs/BTreeScanner.h
-+    hfs/BTreesInternal.h
-+    hfs/BTreesPrivate.h
-+    hfs/CatalogPrivate.h
-+    hfs/FileMgrInternal.h
-+    hfs/HFSUnicodeWrappers.h
-+    hfs/UCStringCompareData.h
-+    hfs/hfs.h
-+    hfs/hfs_alloc_trace.h
-+    hfs/hfs_attrlist.h
-+    hfs/hfs_btreeio.h
-+    hfs/hfs_catalog.h
-+    hfs/hfs_cnode.h
-+    hfs/hfs_cprotect.h
-+    hfs/hfs_dbg.h
-+    hfs/hfs_endian.h
-+    hfs/hfs_extents.h
-+    hfs/hfs_format.h
-+    hfs/hfs_fsctl.h
-+    hfs/hfs_hotfiles.h
-+    hfs/hfs_iokit.h
-+    hfs/hfs_journal.h
-+    hfs/hfs_kdebug.h
-+    hfs/hfs_key_roll.h
-+    hfs/hfs_macos_defs.h
-+    hfs/hfs_mount.h
-+    hfs/hfs_quota.h
-+    hfs/hfs_unistr.h
-+    hfs/kext-config.h
-+    hfs/rangelist.h
-+  '';
++    # In rare cases, APPLE may drop some headers quietly on new release.
++    doInstallCheck = attrs ? appleHeaders;
++    passAsFile = [ "appleHeaders" ];
++    installCheckPhase = ''
++      cd $out/include
 +
-   meta = {
-     # Seems nobody wants its binary, so we didn't implement building.
-     broken = !headersOnly;
++      result=$(diff -u "$appleHeadersPath" <(find * -type f | sort) --label "Listed in appleHeaders" --label "Found in \$out/include" || true)
++
++      if [ -z "$result" ]; then
++        echo "Apple header list is matched."
++      else
++        echo >&2 "\
++      Apple header list is inconsistent, please ensure no header file is unexpectedly dropped.
++      $result
++      "
++        exit 1
++      fi
++    '';
++
+   } // attrs // {
+     meta = (with lib; {
+       platforms = platforms.darwin;
