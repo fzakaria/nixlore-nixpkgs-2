@@ -1,41 +1,69 @@
 From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] vscode-extensions.edonet.vscode-command-runner: init at 0.0.116
-Date: Sat, 06 Feb 2021 22:34:13 +0000
-Message-ID: <112230.patch.d7c188f61d21@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] vscode-extensions.github.vscode-pull-request-github: init at 0.22.0
+Date: Sat, 06 Feb 2021 22:34:14 +0000
+Message-ID: <112230.patch.9dc90969be8f@nixpkgs.nixlore.dev>
 In-Reply-To: <112230@nixpkgs.nixlore.dev>
 References: <112230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112230/commits/d7c188f61d214ee43f5d864ca89048d43e86ad01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112230/commits/9dc90969be8ffeff156fbf6a176f2863b5cfca38
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/misc/vscode-extensions/default.nix | 40 +++++++++++++++++--------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 5717d34a2ea6..e127fdb3f82f 100644
+index e127fdb3f82f..d281b165445f 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -253,6 +253,18 @@ let
+@@ -381,19 +381,33 @@ let
          };
        };
  
-+      edonet.vscode-command-runner = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-command-runner";
-+          publisher = "edonet";
-+          version = "0.0.116";
-+          sha256 = "0fxvplyk080m0cdsvzynp6wjillrd4flr5qz7af7fibb2jbmfdkn";
+-      github.github-vscode-theme = buildVscodeMarketplaceExtension {
+-        mktplcRef = {
+-          name = "github-vscode-theme";
+-          publisher = "github";
+-          version = "1.1.5";
+-          sha256 = "10f0098cce026d1f0c855fb7a66ea60b5d8acd2b76126ea94fe7361e49cd9ed2";
+-        };
+-        meta = with lib; {
+-          description = "GitHub theme for VS Code";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=GitHub.github-vscode-theme";
+-          homepage = "https://github.com/primer/github-vscode-theme";
+-          license = licenses.mit;
+-          maintainers = with maintainers; [ hugolgst ];
++      github = {
++        github-vscode-theme = buildVscodeMarketplaceExtension {
++          mktplcRef = {
++            name = "github-vscode-theme";
++            publisher = "github";
++            version = "1.1.5";
++            sha256 =
++              "10f0098cce026d1f0c855fb7a66ea60b5d8acd2b76126ea94fe7361e49cd9ed2";
++          };
++          meta = with lib; {
++            description = "GitHub theme for VS Code";
++            downloadPage =
++              "https://marketplace.visualstudio.com/items?itemName=GitHub.github-vscode-theme";
++            homepage = "https://github.com/primer/github-vscode-theme";
++            license = licenses.mit;
++            maintainers = with maintainers; [ hugolgst ];
++          };
 +        };
-+        meta = {
-+          license = lib.licenses.mit;
-+        };
-+      };
 +
-       elmtooling.elm-ls-vscode = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "elm-ls-vscode";
++        vscode-pull-request-github = buildVscodeMarketplaceExtension {
++          mktplcRef = {
++            name = "vscode-pull-request-github";
++            publisher = "github";
++            version = "0.22.0";
++            sha256 = "13p3z86vkra26npp5a78pxdwa4z6jqjzsd38arhgdnjgwmi6bnrw";
++          };
++          meta = { license = lib.licenses.mit; };
+         };
+       };
+ 
