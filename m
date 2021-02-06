@@ -1,15 +1,15 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: fixed darkmode for new qt versions
-Date: Sat, 06 Feb 2021 11:25:53 +0000
-Message-ID: <112047.closed.1612610753@nixpkgs.nixlore.dev>
-In-Reply-To: <112047@nixpkgs.nixlore.dev>
-References: <112047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i2c: add module to set up i2c permissions
+Date: Sat, 06 Feb 2021 11:41:02 +0000
+Message-ID: <111996.c774459425@nixpkgs.nixlore.dev>
+In-Reply-To: <111996@nixpkgs.nixlore.dev>
+References: <111996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112047
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111996#issuecomment-774459425
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Was using "TAG+=uaccess" considered? Thoughts?
