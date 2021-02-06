@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ht-rust: init at 0.5.0
-Date: Sat, 06 Feb 2021 13:58:36 +0000
-Message-ID: <112110.c774481581@nixpkgs.nixlore.dev>
-In-Reply-To: <112110@nixpkgs.nixlore.dev>
-References: <112110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: 0.5.1 -> 0.5.2
+Date: Sat, 06 Feb 2021 14:03:09 +0000
+Message-ID: <112108.r584886008@nixpkgs.nixlore.dev>
+In-Reply-To: <112108@nixpkgs.nixlore.dev>
+References: <112108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112110#issuecomment-774481581
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112108#pullrequestreview-584886008
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/343
+tested locally
+
+- [x] NixOS x86_64
+- [x] Darwin x86_64
+
+Good to be merged :+1:
+
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
