@@ -1,52 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cytoolz: run all tests
-Date: Sat, 06 Feb 2021 22:28:33 +0000
-Message-ID: <112133.c774552969@nixpkgs.nixlore.dev>
-In-Reply-To: <112133@nixpkgs.nixlore.dev>
-References: <112133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terrascan: 1.2.0 -> 1.3.2
+Date: Sat, 06 Feb 2021 22:29:36 +0000
+Message-ID: <112219.c774553070@nixpkgs.nixlore.dev>
+In-Reply-To: <112219@nixpkgs.nixlore.dev>
+References: <112219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112133#issuecomment-774552969
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112219#issuecomment-774553070
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 112219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 112133` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+  1 package built:
 
-  3 packages failed to build and are new build failures:
-
-- python37Packages.textacy: log was empty
-- python38Packages.textacy: log was empty
-- python39Packages.textacy: log was empty
-
-25 packages built:
-
-- electrum
-- keepkey_agent (python38Packages.keepkey_agent)
-- python37Packages.cytoolz
-- python37Packages.eth-utils
-- python37Packages.keepkey
-- python37Packages.keepkey_agent
-- python37Packages.manticore
-- python37Packages.rlp
-- python37Packages.trezor
-- python37Packages.trezor_agent
-- python38Packages.cytoolz
-- python38Packages.eth-utils
-- python38Packages.keepkey
-- python38Packages.manticore
-- python38Packages.rlp
-- python38Packages.trezor
-- trezor_agent (python38Packages.trezor_agent)
-- python39Packages.cytoolz
-- python39Packages.eth-utils
-- python39Packages.keepkey
-- python39Packages.keepkey_agent
-- python39Packages.manticore
-- python39Packages.rlp
-- python39Packages.trezor
-- python39Packages.trezor_agent
+- terrascan
