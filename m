@@ -1,42 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-swagger: 0.26.0 -> 0.26.1
-Date: Sat, 06 Feb 2021 12:25:05 +0000
-Message-ID: <112134.patch.2118f68aefe0@nixpkgs.nixlore.dev>
-In-Reply-To: <112134@nixpkgs.nixlore.dev>
-References: <112134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.mautrix: 0.8.11 -> 0.8.12
+Date: Sat, 06 Feb 2021 12:29:58 +0000
+Message-ID: <112090.c774470347@nixpkgs.nixlore.dev>
+In-Reply-To: <112090@nixpkgs.nixlore.dev>
+References: <112090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112134/commits/2118f68aefe0fdf3ae53644b69d04ed3478680df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112090#issuecomment-774470347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-swagger/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 112090` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/go-swagger/default.nix b/pkgs/development/tools/go-swagger/default.nix
-index 1515dae3391d..94f9b6d8ebe8 100644
---- a/pkgs/development/tools/go-swagger/default.nix
-+++ b/pkgs/development/tools/go-swagger/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-swagger";
--  version = "0.26.0";
-+  version = "0.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "go-swagger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-mBBjZRjaD1m6sIKR1/MRAKW25bGVNihxBwQMbw/lby4=";
-+    sha256 = "sha256-gA7YpzroIP26u/kmbwlcYkWVfeJ8YDEAl0H9GGQrXA8=";
-   };
- 
--  vendorSha256 = "sha256-Am0ypcViUcAcf96qv5qE7K3FvQuQs1XlpIqZf2upWyc=";
-+  vendorSha256 = "sha256-eRcE6ai7076HqTWRJ8zKoV6/PJRgUpKvKF+0T7MgLQE=";
- 
-   doCheck = false;
- 
+  4 packages built:
+
+- mautrix-telegram
+- python37Packages.mautrix (python37Packages.mautrix-appservice)
+- python38Packages.mautrix (python38Packages.mautrix-appservice)
+- python39Packages.mautrix (python39Packages.mautrix-appservice)
