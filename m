@@ -1,38 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuptime: 5.0.1 -> 5.0.2
-Date: Sat, 06 Feb 2021 23:21:30 +0000
-Message-ID: <112235.r584926385@nixpkgs.nixlore.dev>
-In-Reply-To: <112235@nixpkgs.nixlore.dev>
-References: <112235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.transmission-rpc: 0.11 -> 3.2.2
+Date: Sat, 06 Feb 2021 23:22:17 +0000
+Message-ID: <112237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112235#pullrequestreview-584926385
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112237
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Flexget will no longer work with 0.11, and it is VERY outdated (2013 vs. 2020).
+The new version is a fork of the old one, but it seems to work just fine (at least for Flexget!)
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112235#issuecomment-774558470)
-- [ ] all depending packages build
-- [x] library tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-112235]$ sudo ./results/tuptime/bin/tuptime
-System startups:        1  since  12:05:55 PM 02/06/2021
-System shutdowns:       0 ok  +  0 bad
-System life:            12h 14m 37s
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-System uptime:          100.0%  =  12h 14m 37s
-System downtime:        0.0%  =  0s
-
-Average uptime:         12h 14m 37s
-Average downtime:       0s
-
-Current uptime:         12h 14m 37s  since  12:05:55 PM 02/06/2021
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112237
+base-commit: ad80a512817c340b7db9a47f28e11e4712a05578
