@@ -1,15 +1,21 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 20.0.6 -> 20.0.7
-Date: Sat, 06 Feb 2021 21:18:59 +0000
-Message-ID: <112212.c774545499@nixpkgs.nixlore.dev>
-In-Reply-To: <112212@nixpkgs.nixlore.dev>
-References: <112212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyopenuv: init at 2.0.1
+Date: Sat, 06 Feb 2021 21:21:57 +0000
+Message-ID: <112214.c774545869@nixpkgs.nixlore.dev>
+In-Reply-To: <112214@nixpkgs.nixlore.dev>
+References: <112214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112212#issuecomment-774545499
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112214#issuecomment-774545869
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will also be backported to `nixos-20.09`.
+Result of `nixpkgs-review pr 112214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.pyopenuv
+- python38Packages.pyopenuv
+- python39Packages.pyopenuv
