@@ -1,35 +1,45 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libusb: backport bugfix for 1.0.24
-Date: Sat, 06 Feb 2021 20:06:31 +0000
-Message-ID: <112194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libusb: backport bugfix for 1.0.24
+Date: Sat, 06 Feb 2021 20:06:32 +0000
+Message-ID: <112194.patch.2c96c55e8444@nixpkgs.nixlore.dev>
+In-Reply-To: <112194@nixpkgs.nixlore.dev>
+References: <112194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112194/commits/2c96c55e84440d8615412e0ee7514ac49c61b304
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both arch and debian apply this same patch. Resolves the issue at https://github.com/libusb/libusb/issues/831 .
-
-###### Motivation for this change
-
-I spent half the day debugging an issue no other distros were having. It turns out to be a regression that the other distros are patching. See https://bugs.archlinux.org/task/69121
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Both arch and debian apply this same patch. Resolves the issue at
+https://github.com/libusb/libusb/issues/831 .
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112194
-base-commit: 6f6593d19d273de87e41712639edde764ee6efb8
+ pkgs/development/libraries/libusb1/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index d69c8d670c4a..3b4e1b84cc6f 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , autoreconfHook
+ , pkg-config
+ , enableUdev ? stdenv.isLinux && !stdenv.hostPlatform.isMusl
+@@ -22,6 +23,13 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
++  patches = [ (fetchpatch {
++    # https://bugs.archlinux.org/task/69121
++    url = https://github.com/libusb/libusb/commit/f6d2cb561402c3b6d3627c0eb89e009b503d9067.patch;
++    sha256 = "1dbahikcbwkjhyvks7wbp7fy2bf7nca48vg5z0zqvqzjb9y595cq";
++    excludes = [ "libusb/version_nano.h" ];
++  }) ];
++
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   propagatedBuildInputs =
+     lib.optional enableUdev udev ++
