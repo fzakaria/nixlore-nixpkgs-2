@@ -1,42 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssmsh: 1.4.4 -> 1.4.5
-Date: Sat, 06 Feb 2021 19:47:55 +0000
-Message-ID: <112190.patch.0f7d5747c7d5@nixpkgs.nixlore.dev>
-In-Reply-To: <112190@nixpkgs.nixlore.dev>
-References: <112190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alerta: move to all-packages.nix and use buildPythonApplication
+Date: Sat, 06 Feb 2021 19:49:15 +0000
+Message-ID: <112125.c774532162@nixpkgs.nixlore.dev>
+In-Reply-To: <112125@nixpkgs.nixlore.dev>
+References: <112125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112190/commits/0f7d5747c7d5cab9701b749cd8b7e9acbd70a681
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112125#issuecomment-774532162
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ssmsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/admin/ssmsh/default.nix b/pkgs/tools/admin/ssmsh/default.nix
-index 8ed8b0b812b0..3ed29af25fdc 100644
---- a/pkgs/tools/admin/ssmsh/default.nix
-+++ b/pkgs/tools/admin/ssmsh/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ssmsh";
--  version = "1.4.4";
-+  version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "bwhaley";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0mgx4q21f6rxih79l0hwgzwafxviz5a33dpvc5k0z172sfw0dmj1";
-+    sha256 = "sha256-WZ2glv/f4LwTK/G8QdaVRIAHvgGLPLPL8xjAg/kUokQ=";
-   };
- 
--  vendorSha256 = "147f02bl3sf073dy2ximbavdcbphdn7djgisla1cyyy4ng6dhf7f";
-+  vendorSha256 = "sha256-17fmdsfOrOaySPsXofLzz0+vmiemg9MbnWhRoZ67EuQ=";
- 
-   doCheck = true;
- 
+Result of `nixpkgs-review pr 112125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- alerta
+- alerta-server
