@@ -1,43 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotop: 4.1.0 -> 4.1.1
-Date: Sat, 06 Feb 2021 12:35:02 +0000
-Message-ID: <112136.patch.1f9fe9ff5c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <112136@nixpkgs.nixlore.dev>
-References: <112136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.mautrix: 0.8.11 -> 0.8.12
+Date: Sat, 06 Feb 2021 12:37:05 +0000
+Message-ID: <112090.r584880999@nixpkgs.nixlore.dev>
+In-Reply-To: <112090@nixpkgs.nixlore.dev>
+References: <112090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112136/commits/1f9fe9ff5c9f6c1184838140decd0541f44c73a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112090#pullrequestreview-584880999
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gotop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
-index 0c27e9e4e713..f854e2b8c3fd 100644
---- a/pkgs/tools/system/gotop/default.nix
-+++ b/pkgs/tools/system/gotop/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gotop";
--  version = "4.1.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "xxxserxxx";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "09cs97fjjxcjxzsl2kh8j607cs5zy2hnrh1pb21pggzhg7dzsz0w";
-+    sha256 = "sha256-3t6I4ah9gUmPlIBRL86BdgiUaMNiKNEeoUSRMASz1Yc=";
-   };
- 
-   runVend = true;
--  vendorSha256 = "1mbjl7b49naaqkr2j658j17z9ryf5g3x6q34gvmrm7n9y082ggnz";
-+  vendorSha256 = "sha256-GcIaUIuTiSY1aKxRtclfl7hMNaZZx4uoVG7ahjF/4Hs=";
- 
-   preCheck = ''
-     export HOME=$(mktemp -d)
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112090#issuecomment-774470347)
+- [ ] all depending packages build
+- [x] library tested on x86_64
+```bash
+...ew/pr-112090]$ ./results/mautrix-telegram/bin/mautrix-telegram -h
+usage: python -m mautrix-telegram [-h] [-c <path>] [-b <path>] [-n] [-g] [-r <path>]
+
+A Matrix-Telegram puppeting bridge.
+
+optional arguments:
+  -h, --help            show this help message and exit
+[...]
+```
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
