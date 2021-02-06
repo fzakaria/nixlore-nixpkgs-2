@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: fix internal build version
-Date: Sat, 06 Feb 2021 09:10:34 +0000
-Message-ID: <112104.r584845123@nixpkgs.nixlore.dev>
-In-Reply-To: <112104@nixpkgs.nixlore.dev>
-References: <112104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add dunst service
+Date: Sat, 06 Feb 2021 09:10:46 +0000
+Message-ID: <112100.c774430403@nixpkgs.nixlore.dev>
+In-Reply-To: <112100@nixpkgs.nixlore.dev>
+References: <112100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112104#pullrequestreview-584845123
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112100#issuecomment-774430403
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112104#issuecomment-774430169)
-- [ ] all depending packages build
-- [x] library tested on x86_64
-
-```bash
-...ew/pr-112104]$ ./results/nebula/bin/nebula -version
-Version: 1.3.0
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Thanks for picking this up, I tested it on my system and looks good so far :)
