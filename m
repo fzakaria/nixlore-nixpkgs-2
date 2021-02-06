@@ -1,19 +1,18 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.3.4 -> 2.4.2
-Date: Sat, 06 Feb 2021 23:18:57 +0000
-Message-ID: <112234.c774558373@nixpkgs.nixlore.dev>
-In-Reply-To: <112234@nixpkgs.nixlore.dev>
-References: <112234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update vscode and vscode ms-python.python extension
+Date: Sat, 06 Feb 2021 23:19:05 +0000
+Message-ID: <112183.c774558386@nixpkgs.nixlore.dev>
+In-Reply-To: <112183@nixpkgs.nixlore.dev>
+References: <112183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112234#issuecomment-774558373
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112183#issuecomment-774558386
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Re the Jupyter requirement
 
-  1 package built:
-
-- traefik
+This is what I was referring to: ![image](https://user-images.githubusercontent.com/641278/107131793-b7f44c00-68a7-11eb-87e9-d865ee9f41a8.png)
+Source: https://github.com/microsoft/vscode-python/releases/tag/2020.11.358366026
