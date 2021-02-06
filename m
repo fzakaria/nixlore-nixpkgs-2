@@ -1,184 +1,143 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] cinnamon.cinnamon-common: 4.6.1 -> 4.8.6
-Date: Sat, 06 Feb 2021 13:46:59 +0000
-Message-ID: <112147.patch.048ccae8c5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] cinnamon.*: sha256 = sha256-.. => hash = sha256-..
+Date: Sat, 06 Feb 2021 13:47:00 +0000
+Message-ID: <112147.patch.0de0287bff3f@nixpkgs.nixlore.dev>
 In-Reply-To: <112147@nixpkgs.nixlore.dev>
 References: <112147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147/commits/048ccae8c5efbd621ac17c9f97da23b8270ec381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147/commits/0de0287bff3f4caa140760bfcf8580a0691af59e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cinnamon/cinnamon-common/default.nix      | 35 ++++++-------------
- .../cinnamon/cinnamon-common/libdir.patch     | 25 +++++++++++++
- .../use-sane-install-dir.patch                | 33 +++++++++++++++++
- 3 files changed, 68 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
- create mode 100644 pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch
+ pkgs/desktops/cinnamon/cinnamon-control-center/default.nix  | 2 +-
+ pkgs/desktops/cinnamon/cinnamon-desktop/default.nix         | 2 +-
+ pkgs/desktops/cinnamon/cinnamon-menus/default.nix           | 2 +-
+ pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix     | 2 +-
+ pkgs/desktops/cinnamon/cinnamon-session/default.nix         | 2 +-
+ pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix | 2 +-
+ pkgs/desktops/cinnamon/cinnamon-translations/default.nix    | 2 +-
+ pkgs/desktops/cinnamon/muffin/default.nix                   | 2 +-
+ pkgs/desktops/cinnamon/nemo/default.nix                     | 2 +-
+ 9 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 11fcdb7452bb..127516e58c18 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -1,5 +1,4 @@
- { atk
--, autoreconfHook
- , cacert
- , fetchpatch
- , dbus
-@@ -42,32 +41,25 @@
- , pciutils
- , timezonemap
- , libnma
-+, meson
-+, ninja
-+, gst_all_1
- }:
- 
--let
--  libcroco = callPackage ./libcroco.nix { };
--in
- stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
--  version = "4.6.1";
-+  version = "4.8.6";
- 
-   src = fetchFromGitHub {
+diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+index 3a711fbece69..c2e50c65557e 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
-     repo = "cinnamon";
+     repo = pname;
      rev = version;
--    sha256 = "149lhg953fa0glm250f76z2jzyaabh97jxiqkjnqvsk6bjk1d0bw";
-+    hash = "sha256-4DMXQYH1/RjLhgrn55I7Vkk6+gGsR+OVmiwxVHUIyro=";
+-    sha256 = "sha256-vALThDY0uN9bV7b1fga3MK7b2/l5uL33+B2x6oSLPRE=";
++    hash = "sha256-vALThDY0uN9bV7b1fga3MK7b2/l5uL33+B2x6oSLPRE=";
+   };
+ 
+   buildInputs = [
+diff --git a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+index a591f8f2f1af..25af38d43b5e 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-FLruY1lxzB3iJ/So3jSjrbv9e8VoN/0+U2YDXju/u3E=";
++    hash = "sha256-FLruY1lxzB3iJ/So3jSjrbv9e8VoN/0+U2YDXju/u3E=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
+index 88a1b23dc23c..44566a94c6df 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-9VSrqCjC8U3js1gqjl5QFctWYECATxN+AdfMdHLxYUY=";
++    hash = "sha256-9VSrqCjC8U3js1gqjl5QFctWYECATxN+AdfMdHLxYUY=";
+   };
+ 
+   buildInputs = [
+diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+index fe7be30a6d96..39dee473cc5a 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-gvSGxSYKnRqJhj2unRYRHp6qGw/O9SxKPzhw5xjCSSQ=";
++    hash = "sha256-gvSGxSYKnRqJhj2unRYRHp6qGw/O9SxKPzhw5xjCSSQ=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
+index 5a9c3fceb813..ba20bce4100d 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-session/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-lrwR8VSdPzHoc9MeBEQPbVfWNhPZDJ2wYizKSVpobmk=";
++    hash = "sha256-lrwR8VSdPzHoc9MeBEQPbVfWNhPZDJ2wYizKSVpobmk=";
    };
  
    patches = [
--    # remove dbus-glib
--    (fetchpatch {
--      url = "https://github.com/linuxmint/cinnamon/commit/ce99760fa15c3de2e095b9a5372eeaca646fbed1.patch";
--      sha256 = "0p2sbdi5w7sgblqbgisb6f8lcj1syzq5vlk0ilvwaqayxjylg8gz";
--    })
--    (fetchpatch {
--      url = "https://leigh123linux.fedorapeople.org/pub/patches/new_cjs.patch";
--      sha256 = "07biv3vkbn3jzijbdrxcw73p8xz2djbsax014mlkvmryrmys0rg4";
--    })
-+    ./use-sane-install-dir.patch
-+    ./libdir.patch
-   ];
+diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+index 200c2ec8f70c..3df8760c8582 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-PAWVTjGFs8yKXgNQ2ucDnEDS+n7bp2n3lhGl9gHXfdQ=";
++    hash = "sha256-PAWVTjGFs8yKXgNQ2ucDnEDS+n7bp2n3lhGl9gHXfdQ=";
+   };
  
-   buildInputs = [
-@@ -84,7 +76,6 @@ stdenv.mkDerivation rec {
-     glib
-     gtk3
-     json-glib
--    libcroco
-     libsoup
-     libstartup_notification
-     libXtst
-@@ -94,6 +85,7 @@ stdenv.mkDerivation rec {
-     polkit
-     libxml2
-     libgnomekbd
-+    gst_all_1.gstreamer
- 
-     # bindings
-     cairo
-@@ -114,23 +106,16 @@ stdenv.mkDerivation rec {
+   patches = [
+diff --git a/pkgs/desktops/cinnamon/cinnamon-translations/default.nix b/pkgs/desktops/cinnamon/cinnamon-translations/default.nix
+index 0519ce52b76c..dafb5f4b3fea 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-translations/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-translations/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-o/JFfwloXLUOy9YQzHtMCuzK7yBp/G43VS/RguxiTPY=";
++    hash = "sha256-o/JFfwloXLUOy9YQzHtMCuzK7yBp/G43VS/RguxiTPY=";
+   };
  
    nativeBuildInputs = [
-     gobject-introspection
--    autoreconfHook
-+    meson
-+    ninja
-     wrapGAppsHook
-     intltool
-     gtk-doc
-   ];
+diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
+index fd567e5ec821..2df5f875b41c 100644
+--- a/pkgs/desktops/cinnamon/muffin/default.nix
++++ b/pkgs/desktops/cinnamon/muffin/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-zRW+hnoaKKTe4zIJpY1D0Ahc8k5zRbvYBF5Y4vZ6Rbs=";
++    hash = "sha256-zRW+hnoaKKTe4zIJpY1D0Ahc8k5zRbvYBF5Y4vZ6Rbs=";
+   };
  
--  autoreconfPhase = ''
--    GTK_DOC_CHECK=false NOCONFIGURE=1 bash ./autogen.sh
--  '';
--
-   configureFlags = [ "--disable-static" "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt" "--with-libxml=${libxml2.dev}/include/libxml2" "--enable-gtk-doc=no" ];
+   buildInputs = [
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+index 7b41ccc8a7fc..79a5e09c4ffc 100644
+--- a/pkgs/desktops/cinnamon/nemo/default.nix
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-OOPjxYrYUd1PIRxRgHwYbm7ennmAChbXqcM8MEPKXO0=";
++    hash = "sha256-OOPjxYrYUd1PIRxRgHwYbm7ennmAChbXqcM8MEPKXO0=";
+   };
  
-   postPatch = ''
--    substituteInPlace src/Makefile.am \
--      --replace "\$(libdir)/muffin" "${muffin}/lib/muffin"
--    patchShebangs autogen.sh
--
-     find . -type f -exec sed -i \
-       -e s,/usr/share/cinnamon,$out/share/cinnamon,g \
-       -e s,/usr/share/locale,/run/current-system/sw/share/locale,g \
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch b/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
-new file mode 100644
-index 000000000000..7783d0b3ad12
---- /dev/null
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
-@@ -0,0 +1,25 @@
-+From 1c99ff9b042d77d97a0841c78fceb7cfbf41aa8b Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
-+Date: Sun, 28 Feb 2021 05:58:09 +0100
-+Subject: [PATCH] libdir patch
-+
-+---
-+ meson.build | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/meson.build b/meson.build
-+index 3c1e9a4f..a77d9b3c 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -14,7 +14,7 @@ includedir = get_option('includedir')
-+ libexecdir = get_option('libexecdir')
-+ desktopdir = join_paths(datadir, 'applications')
-+ schemadir = join_paths(datadir, 'glib-2.0', 'schemas')
-+-pkglibdir = join_paths(libdir, meson.project_name().to_lower())
-++pkglibdir = libdir
-+ servicedir = join_paths(datadir, 'dbus-1', 'services')
-+ pkgdatadir = join_paths(datadir, meson.project_name().to_lower())
-+ po_dir = join_paths(meson.source_root(), 'po')
-+-- 
-+2.30.0
-+
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch b/pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch
-new file mode 100644
-index 000000000000..8cb6949cb2d3
---- /dev/null
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch
-@@ -0,0 +1,33 @@
-+From f7e802959d7a5c217ed574cab30404fc769f174d Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
-+Date: Sat, 6 Feb 2021 14:26:26 +0100
-+Subject: [PATCH] use sane install dir
-+
-+---
-+ meson.build | 10 ++++++++--
-+ 1 file changed, 8 insertions(+), 2 deletions(-)
-+
-+diff --git a/meson.build b/meson.build
-+index bd803f20..3c1e9a4f 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -127,8 +127,14 @@ configure_file(
-+ )
-+ 
-+ install_subdir(
-+-    'files',
-+-    install_dir: '/',
-++    'files/usr',
-++    install_dir: get_option('prefix'),
-++    strip_directory: true,
-++)
-++
-++install_subdir(
-++    'files/etc',
-++    install_dir: join_paths(get_option('prefix'), 'etc'),
-+     strip_directory: true,
-+ )
-+ 
-+-- 
-+2.30.0
-+
+   outputs = [ "out" "dev" ];
