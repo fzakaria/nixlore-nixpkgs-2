@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solanum: use older autoreconfHook & support parallel building
-Date: Fri, 05 Feb 2021 00:36:29 +0000
-Message-ID: <108330.c773698330@nixpkgs.nixlore.dev>
-In-Reply-To: <108330@nixpkgs.nixlore.dev>
-References: <108330@nixpkgs.nixlore.dev>
+Subject: Re: callCabal2nix is broken on nixos-20.09
+Date: Sat, 06 Feb 2021 03:50:46 +0000
+Message-ID: <108246.c774392726@nixpkgs.nixlore.dev>
+In-Reply-To: <108246@nixpkgs.nixlore.dev>
+References: <108246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108330#issuecomment-773698330
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108246#issuecomment-774392726
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/hakyll-nix-starter-template/9111/3
