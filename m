@@ -1,52 +1,35 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: Add auto-update support
-Date: Sat, 06 Feb 2021 18:31:05 +0000
-Message-ID: <112179.patch.83e1c6ccc271@nixpkgs.nixlore.dev>
-In-Reply-To: <112179@nixpkgs.nixlore.dev>
-References: <112179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailutils: fix compilation on Darwin
+Date: Sat, 06 Feb 2021 18:31:39 +0000
+Message-ID: <112180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112179/commits/83e1c6ccc2711719fd756660d9c44fa09c5bf744
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112180
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allow auto-update of the package and reduce maintenance burden.
+This PR removes the weird explicit assignment to `NIX_CFLAGS_COMPILE`. First, this seems to be unnecessary on Linux. The package builds fine without this line and the result appears to be identical.
 
-Refs: #80979
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+Second, removing `NIX_CFLAGS_COMPILE` fixes compilation on Darwin. Explanation: The `-L…` option is unneeded at compile time and consequently, `clang` outputs a warning that there were unused compiler flags. This additional warning output confuses `configure` and causes it to fail. This `configure` error is similar to #109903 and is resolved by this PR.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Paging maintainers: @orivej @vrthra
+
 ---
- .../networking/remote/anydesk/default.nix         | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index c742d076f9da..f88a2e3d8e88 100644
---- a/pkgs/applications/networking/remote/anydesk/default.nix
-+++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, makeWrapper, makeDesktopItem
-+{ lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, genericUpdater, writeShellScript
- , atk, cairo, gdk-pixbuf, glib, gnome2, gtk2, libGLU, libGL, pango, xorg
- , lsb-release, freetype, fontconfig, polkit, polkit_gnome
- , pulseaudio }:
-@@ -28,6 +28,19 @@ in stdenv.mkDerivation rec {
-     sha256 = "1qbq6r0yanjappsi8yglw8r54bwf32bjb2i63awmr6pk5kmhhy3r";
-   };
- 
-+  passthru = {
-+    updateScript = genericUpdater {
-+      inherit pname version;
-+      versionLister = writeShellScript "anydesk-versionLister" ''
-+        echo "# Versions for $1:" >> "$2"
-+        curl -s https://anydesk.com/en/downloads/linux \
-+          | grep "https://[a-z0-9._/-]*-amd64.tar.gz" -o \
-+          | uniq \
-+          | sed 's,.*/anydesk-\(.*\)-amd64.tar.gz,\1,g'
-+      '';
-+    };
-+  };
-+
-   buildInputs = [
-     atk cairo gdk-pixbuf glib gtk2 stdenv.cc.cc pango
-     gnome2.gtkglext libGLU libGL freetype fontconfig
+GitHub: https://github.com/NixOS/nixpkgs/pull/112180
+base-commit: f11c4708da19f1ce7af7d4a55fc6b5db81c7e958
