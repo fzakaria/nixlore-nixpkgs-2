@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system/boot: add includeDefaultModules option
-Date: Sun, 07 Feb 2021 00:33:46 +0000
-Message-ID: <111452.c774566485@nixpkgs.nixlore.dev>
-In-Reply-To: <111452@nixpkgs.nixlore.dev>
-References: <111452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] firefox: 84.0.2 -> 85.0; firefox-esr: 78.6.1esr -> 78.7.0esr
+Date: Sun, 07 Feb 2021 00:59:43 +0000
+Message-ID: <111180.c774568960@nixpkgs.nixlore.dev>
+In-Reply-To: <111180@nixpkgs.nixlore.dev>
+References: <111180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111452#issuecomment-774566485
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111180#issuecomment-774568960
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you keep the comment? I'd like to try removing some of the modules in another PR: unlike 12 years ago there are tests for the installer and initrd that can help testing this change.
+I was about to merge this, but noticed the `Merge branch 'release-20.09'` commit, are we okay with merging these commits back?
+
+Idk what the policy is
