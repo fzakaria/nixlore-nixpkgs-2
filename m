@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] vscode-extensions: Update/add extensions
-Date: Sun, 07 Feb 2021 02:11:44 +0000
-Message-ID: <112230.r584933478@nixpkgs.nixlore.dev>
-In-Reply-To: <112230@nixpkgs.nixlore.dev>
-References: <112230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.hvac: 0.10.6 -> 0.10.7
+Date: Sun, 07 Feb 2021 02:12:48 +0000
+Message-ID: <112059.merged.1612663968@nixpkgs.nixlore.dev>
+In-Reply-To: <112059@nixpkgs.nixlore.dev>
+References: <112059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112230#pullrequestreview-584933478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112059
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-To comply with the contributing guide each package update and addition needs to be its own commit. The formatting changes should also get their own commit.
+Merged into master as 8e7fbbf535fb6f08cdacfbfbd98c4abb7a4a5312.
