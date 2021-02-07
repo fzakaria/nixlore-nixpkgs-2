@@ -1,31 +1,35 @@
-From: "Ashlynn Anderson" <github@pea.sh>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] releaseTools.debBuild: remove double lib in args
-Date: Sun, 07 Feb 2021 16:03:23 +0000
-Message-ID: <112310.patch.56dc6a7f0870@nixpkgs.nixlore.dev>
-In-Reply-To: <112310@nixpkgs.nixlore.dev>
-References: <112310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: patch libpci.so{,.3} path in glxtest
+Date: Sun, 07 Feb 2021 16:03:48 +0000
+Message-ID: <112311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112310/commits/56dc6a7f0870ed543f4cc19a6193072588f47818
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112311
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to have been added during some sweeping changes, but breaks calling `releaseTools.debBuild`
----
- pkgs/build-support/release/debian-build.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/release/debian-build.nix b/pkgs/build-support/release/debian-build.nix
-index 2544d5c740c2..4c2d82ce630b 100644
---- a/pkgs/build-support/release/debian-build.nix
-+++ b/pkgs/build-support/release/debian-build.nix
-@@ -2,7 +2,6 @@
- # that contains a Debian-like (i.e. dpkg-based) OS.
- 
- { name ? "debian-build"
--, lib
- , diskImage
- , src, lib, stdenv, vmTools, checkinstall
- , fsTranslation ? false
+> Crash Annotation GraphicsCriticalError: |[0][GFX1-]: glxtest: libpci missing (t=0.460635) [GFX1-]: glxtest: libpci missing
+
+https://hg.mozilla.org/mozilla-central/file/tip/toolkit/xre/glxtest.cpp#l246
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112311
+base-commit: fd9663817caea10774038b3dad5b36432d0cb09b
