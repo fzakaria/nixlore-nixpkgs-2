@@ -1,27 +1,25 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Cinnamon v4.8
-Date: Sun, 07 Feb 2021 07:24:19 +0000
-Message-ID: <112147.rc571570665@nixpkgs.nixlore.dev>
-In-Reply-To: <112147.patch.048ccae8c5ef@nixpkgs.nixlore.dev>
-References: <112147@nixpkgs.nixlore.dev> <112147.patch.048ccae8c5ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Make named fenics lib
+Date: Sun, 07 Feb 2021 07:25:45 +0000
+Message-ID: <112262.rc571570885@nixpkgs.nixlore.dev>
+In-Reply-To: <112262.patch.45492aeaf1cf@nixpkgs.nixlore.dev>
+References: <112262@nixpkgs.nixlore.dev> <112262.patch.45492aeaf1cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147#discussion_r571570665
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262#discussion_r571570885
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-> @@ -114,22 +110,18 @@ stdenv.mkDerivation rec {
-> [...]
-> -
->    configureFlags = [ "--disable-static" "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt" "--with-libxml=${libxml2.dev}/include/libxml2" "--enable-gtk-doc=no" ];
->  
->    postPatch = ''
-> -    substituteInPlace src/Makefile.am \
-> -      --replace "\$(libdir)/muffin" "${muffin}/lib/muffin"
-> -    patchShebangs autogen.sh
-> +    # substituteInPlace src/Makefile.am \
+> diff --git a/pkgs/development/libraries/dolfin/default.nix b/pkgs/development/libraries/dolfin/default.nix
+> @@ -0,0 +1,107 @@
+> +{ stdenv
+> +, lib
+> +, fetchurl
+> +, fetchpatch
+> +# - Python Dependencies
+> +, python3
+> +, python3Packages
 
-it works without that - I guess it can be deleted but need a second opinion
+only `python3` or `python3Packages`, not both.
