@@ -1,27 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbibtex: init at 0.9.2
-Date: Sun, 07 Feb 2021 19:51:37 +0000
-Message-ID: <112296.rc571679334@nixpkgs.nixlore.dev>
-In-Reply-To: <112296.rc571640323@nixpkgs.nixlore.dev>
-References: <112296@nixpkgs.nixlore.dev> <112296.rc571640323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obfuscate: init at unstable
+Date: Sun, 07 Feb 2021 19:51:47 +0000
+Message-ID: <112324.rc571679344@nixpkgs.nixlore.dev>
+In-Reply-To: <112324.patch.2a5aeabfccc6@nixpkgs.nixlore.dev>
+References: <112324@nixpkgs.nixlore.dev> <112324.patch.2a5aeabfccc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112296#discussion_r571679334
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112324#discussion_r571679344
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/kbibtex/default.nix b/pkgs/applications/office/kbibtex/default.nix
-> @@ -0,0 +1,74 @@
+> diff --git a/pkgs/applications/misc/obfuscate/default.nix b/pkgs/applications/misc/obfuscate/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +    "--prefix" "PATH" ":" "${lib.makeBinPath [ bibutils ]}"
-> +  ];
+> +    patchShebangs build-aux/meson_post_install.py
+> +    mesonConfigurePhase
+> +    ninjaBuildPhase
+> +  '';
 > +
-> +  meta = with lib; {
-> +    description = "Bibliography editor for KDE";
-> +    homepage = "https://userbase.kde.org/KBibTeX";
-> +    changelog = "https://invent.kde.org/office/kbibtex/-/raw/v${version}/ChangeLog";
-> +    license = licenses.gpl2;
+> +  installPhase = ''
+> +    ninjaInstallPhase
+> +  '';
 
-gpl2Plus
+```suggestion
+```
+
+I am not sure what you are trying to achieve.
