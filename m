@@ -1,29 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please package oh-my-git
-Date: Sun, 07 Feb 2021 22:30:54 +0000
-Message-ID: <112341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltk: build with cmake and fix license
+Date: Sun, 07 Feb 2021 22:34:55 +0000
+Message-ID: <112307.rc571711023@nixpkgs.nixlore.dev>
+In-Reply-To: <112307.rc571640652@nixpkgs.nixlore.dev>
+References: <112307@nixpkgs.nixlore.dev> <112307.rc571640652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112341
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112307#discussion_r571711023
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
+> @@ -27,20 +17,33 @@ stdenv.mkDerivation {
+> [...]
+>  
+> -  enableParallelBuilding = true;
+> -
+>    meta = with lib; {
+>      description = "A C++ cross-platform lightweight GUI library";
+>      homepage = "https://www.fltk.org";
+>      platforms = platforms.linux ++ platforms.darwin;
+>      license = licenses.gpl2;
 
->  An interactive Git learning game!
-
-made with godot engine
-
-it does not run with steam-run (https://github.com/git-learning-game/oh-my-git/issues/2), so a proper package would be great
-
-**Metadata**
-
-* homepage URL: https://blinry.itch.io/oh-my-git
-* source URL: https://github.com/git-learning-game/oh-my-git
-* license: Blue Oak Model License
-* platforms: linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112341
+Added this change to the PR, but I prefer to keep changes with different topics in seperate PRs.
