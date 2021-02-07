@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apk-tools: 2.10.5 -> 2.12.2; fix cross
-Date: Sun, 07 Feb 2021 23:28:24 +0000
-Message-ID: <112330.merged.1612740504@nixpkgs.nixlore.dev>
-In-Reply-To: <112330@nixpkgs.nixlore.dev>
-References: <112330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upterm: init at 0.5.2
+Date: Sun, 07 Feb 2021 23:29:29 +0000
+Message-ID: <112346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112330
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112346
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dbcdd2bc19d4377a250c73e658445426de64957.
+###### Motivation for this change
+We need a working replacement for tmate.
+
+Thanks @gilligan for PR https://github.com/NixOS/nixpkgs/pull/102276
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS x86_64
+     - upterm
+     - uptermd
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112346
+base-commit: e1fb00e77ecd3e37a68ae631b1ed904c37410a12
