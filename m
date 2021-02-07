@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: imagemagick-6.9.11-14: 48 advisories [9.8]
-Date: Sat, 06 Feb 2021 23:19:34 +0000
-Message-ID: <90847.closed.1612653574@nixpkgs.nixlore.dev>
-In-Reply-To: <90847@nixpkgs.nixlore.dev>
-References: <90847@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: libvirt-5.9.0: 5 advisories [8.1]
+Date: Sun, 07 Feb 2021 09:38:09 +0000
+Message-ID: <90862.closed.1612690689@nixpkgs.nixlore.dev>
+In-Reply-To: <90862@nixpkgs.nixlore.dev>
+References: <90862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90862
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
