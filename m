@@ -1,25 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyotp: 2.5.1 -> 2.6.0
-Date: Sun, 07 Feb 2021 10:51:55 +0000
-Message-ID: <112283.c774653052@nixpkgs.nixlore.dev>
-In-Reply-To: <112283@nixpkgs.nixlore.dev>
-References: <112283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sundials: 5.6.1 -> 5.7.0
+Date: Sun, 07 Feb 2021 10:57:39 +0000
+Message-ID: <112286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112283#issuecomment-774653052
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112286
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112283` at c42ed4c8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+###### Things done
 
-- home-assistant <https://gist.github.com/4929740223a7d94e559cc4afedd18a2a>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages built:
-
-- python37Packages.pyotp <https://gist.github.com/4e57fe332440b210bfc453e2d9c318c8>
-- python38Packages.pyotp <https://gist.github.com/f7eb6af16806957b5d066f84a4044cb7>
-- python39Packages.pyotp <https://gist.github.com/72d803375213fc05b0036f0fcd91e7ed>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112286
+base-commit: 8d1f23cdd311c37810bcec30fc099ca3fa9345c9
