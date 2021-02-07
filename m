@@ -1,32 +1,31 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/generic: allowAlises -> allowAliases
-Date: Sun, 07 Feb 2021 03:17:51 +0000
-Message-ID: <112255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/generic: allowAlises -> allowAliases
+Date: Sun, 07 Feb 2021 03:17:52 +0000
+Message-ID: <112255.patch.5b278c2f48cc@nixpkgs.nixlore.dev>
+In-Reply-To: <112255@nixpkgs.nixlore.dev>
+References: <112255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112255/commits/5b278c2f48cc136cb8f383e133729a69e84a594a
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-@jtojnar @siraben
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112255
-base-commit: 7d66c3488f542e13d9c353f25c24b3986a274721
+ pkgs/stdenv/generic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index 139c9212b584..6203e8a87081 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -153,7 +153,7 @@ let
+       }) mkDerivation;
+ 
+       # Slated for deprecation in 21.11
+-      lib = if config.allowAlises then builtins.trace
++      lib = if config.allowAliases then builtins.trace
+         ( "Warning: `stdenv.lib` is deprecated and will be removed in the next release."
+          + " Please use `pkgs.lib` instead."
+          + " For more information see https://github.com/NixOS/nixpkgs/issues/108938")
