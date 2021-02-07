@@ -1,15 +1,15 @@
-From: "nagromLobo" <nagromLobo@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-prezto not building on x86_64-darwin nix-pkgs unstable
-Date: Sun, 07 Feb 2021 03:23:07 +0000
-Message-ID: <112253.c774584417@nixpkgs.nixlore.dev>
-In-Reply-To: <112253@nixpkgs.nixlore.dev>
-References: <112253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/generic: allowAlises -> allowAliases
+Date: Sun, 07 Feb 2021 03:23:36 +0000
+Message-ID: <112255.merged.1612668216@nixpkgs.nixlore.dev>
+In-Reply-To: <112255@nixpkgs.nixlore.dev>
+References: <112255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112253#issuecomment-774584417
-X-GitHub-Login: nagromLobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112255
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You know what, on further poking/thinking, I think that this is an issue in home-manager, and is captured here: https://github.com/nix-community/home-manager/issues/1773, not going to close immediately because it is probably worth the bump, but I'm thinking that this isn't an issue with nixpkgs themselves.
+Merged into master as 06e13dda74da8c6b159ce9dc7138f8dceaacd021.
