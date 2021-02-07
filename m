@@ -1,50 +1,61 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nagromLobo" <nagromLobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.gradient: 1.4.0 -> 1.4.1
-Date: Sun, 07 Feb 2021 02:40:48 +0000
-Message-ID: <112057.r584934960@nixpkgs.nixlore.dev>
-In-Reply-To: <112057@nixpkgs.nixlore.dev>
-References: <112057@nixpkgs.nixlore.dev>
+Subject: zsh-prezto not building on x86_64-darwin nix-pkgs unstable
+Date: Sun, 07 Feb 2021 02:54:07 +0000
+Message-ID: <112253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112057#pullrequestreview-584934960
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112253
+X-GitHub-Login: nagromLobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Describe the bug**
 
-The tests, the import check, the resulting executable all fail like this. This package needs work. @thoughtpolice
-```pytb
-[nix-shell:~/.cache/nixpkgs-review/pr-112057]$ ./results/python38Packages.gradient/bin/gradient 
-Traceback (most recent call last):
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/bin/.gradient-wrapped", line 6, in <module>
-    from gradient import main
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/__init__.py", line 4, in <module>
-    from .api_sdk import *
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/__init__.py", line 1, in <module>
-    from .clients import *
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/clients/__init__.py", line 1, in <module>
-    from .clusters import ClustersClient
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/clients/clusters.py", line 1, in <module>
-    from .base_client import BaseClient
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/clients/base_client.py", line 4, in <module>
-    from ..repositories.common import BaseRepository
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/repositories/__init__.py", line 1, in <module>
-    from .clusters import ListClusters
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/repositories/clusters.py", line 5, in <module>
-    from ..repositories.common import GetResource, ListResources
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/repositories/common.py", line 10, in <module>
-    from .. import serializers, sdk_exceptions
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/__init__.py", line 6, in <module>
-    from .experiment import BaseExperimentSchema, MultiNodeExperimentSchema, SingleNodeExperimentSchema, \
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/experiment.py", line 5, in <module>
-    from . import experiment_dataset
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/experiment_dataset.py", line 15, in <module>
-    class ExperimentDatasetSchema(BaseSchema):
-  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/experiment_dataset.py", line 26, in ExperimentDatasetSchema
-    tags = ma.fields.Nested(TagSchema, only="name", many=True, load_only=True)
-  File "/nix/store/2f7ynywwrw2isz3wp48n20y9wxnrbzmv-python3.8-marshmallow-3.9.1/lib/python3.8/site-packages/marshmallow/fields.py", line 489, in __init__
-    raise StringNotCollectionError('"only" should be a collection of strings.')
-marshmallow.exceptions.StringNotCollectionError: "only" should be a collection of strings.
+It looks like builds of `zsh-prezto` still expect files to be in the root of `$out` instead of their new location (at least for builds on macOS 10.16).
+
+**To Reproduce**
+
+Steps to reproduce the behavior:
+
+1. Update nix-channel to latest unstable on macOS 10.16
+2. list `zsh-prezto` as a required package
+3.  try to build (I noticed this failure when using `home-manager`), and notice that it expects files to be in the root of `$out` instead of the new location. 
+I saw: 
 ```
+error: opening file '/nix/store/5asnfm639ywhnycam5m4pcvhrgnkqmjd-zsh-prezto-unstable-2021-01-19/runcoms/zlogin': No such file or directory
+```
+
+**Expected behavior**
+
+Install should complete as expected, and not fail on missing expected files. 
+
+**Additional context**
+
+This appears to be related to this change here: https://github.com/NixOS/nixpkgs/pull/111264
+
+**Notify maintainers**
+
+@holymonson 
+
+**Metadata**
+
+- system: `"x86_64-darwin"`
+ - host os: `Darwin 20.2.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(nagromlobo): `"home-manager, nixpkgs-21.03pre268255.e5b478271ea"`
+ - nixpkgs: `/Users/nagromlobo/.nix-defexpr/channels/nixpkgs`
+ 
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- zsh-prezto
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112253
