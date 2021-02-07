@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system/boot: add includeDefaultModules option
-Date: Sun, 07 Feb 2021 11:33:52 +0000
-Message-ID: <111452.merged.1612697632@nixpkgs.nixlore.dev>
-In-Reply-To: <111452@nixpkgs.nixlore.dev>
-References: <111452@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.kafka:_0.4_=E2=86=92_0.5?=
+Date: Sun, 07 Feb 2021 13:07:55 +0000
+Message-ID: <111500.merged.1612703275@nixpkgs.nixlore.dev>
+In-Reply-To: <111500@nixpkgs.nixlore.dev>
+References: <111500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111452
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111500
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 237d5fa67a67c91d873eb756dcbb25b33423f57d.
+Merged into master as 3c347959355cb9fabd081c2b9e84b363e8132b5e.
