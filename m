@@ -1,28 +1,33 @@
-From: "novoxd" <novoxd@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vaapi + i915 is not working (again)
-Date: Sun, 07 Feb 2021 11:31:34 +0000
-Message-ID: <112031.c774658441@nixpkgs.nixlore.dev>
+Date: Sun, 07 Feb 2021 12:08:33 +0000
+Message-ID: <112031.c774663804@nixpkgs.nixlore.dev>
 In-Reply-To: <112031@nixpkgs.nixlore.dev>
 References: <112031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112031#issuecomment-774658441
-X-GitHub-Login: novoxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112031#issuecomment-774663804
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should probably be using `LIBVA_DRIVER_NAME=i965`.
+`LIBVA_DRIVER_NAME=i915` where did you find this? `i915` shouldn't be a valid VA-API driver (there are `i965` (older) and `iHD` (newer)).
 
+Both of Intel's VA-API drivers work fine on my system though I have a Kaby Lake CPU, I'm testing on Wayland (except for Chromium), and AFAIK `iHD` still doesn't work for Firefox and Chromium due to their GPU sandboxing (if not disabled).
 
-That's correct, you can check in message upper:
-```
-LIBVA_DRIVER_NAME=i915 vainfo
-```
-A am interested mostly in i915 cause on my machines it shows the best result versus iHD.
+> Btw, maybe the problem is because of modern hardware - i5-10210U.
 
-Btw it is not just all, I have problems with iHD too. The vainfo works for it. But anything with gpu acceleration hangs, mpv cant display anything, chrome just hangs after launches. All system performs badly and there is awful tearing (especially on window movement or scroll). But I guess this problem is more complicated and I totally don't know how to find what is wrong. The only clue what I have - on my Arch setup after update I have the same problem. Maybe there are some changes in the i915 module, maybe something else. 
+Yeah, that's probably part of the problem. And I'm not sure if / how well `i965` supports current CPU generations. 
 
-What good with i915 - It has a reasonable error message. But I am afraid that after fixing it nothing global will change. 
+> Maybe there are some changes in the i915 module
 
-Btw, maybe the problem is because of modern hardware - i5-10210U . On my older laptop, all works perfectly with the intel driver.
+That's also very likely IMO. I had a lot of issues with Intel's f** `i915` kernel module/driver and I'm currently using a fixed/specific kernel version that works fine.
+
+> mpv cant display anything
+
+That's very strange btw. `mpv`+`iHD` should have the highest chances to work and `mpv` supports VA-API very well.
+
+> NixOS, 20.09.2947.2b9daa020d4 (Nightingale)
+
+`nixos-unstable` might be worth a try but it's obviously not guaranteed to improve things.
