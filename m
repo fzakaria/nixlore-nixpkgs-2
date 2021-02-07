@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wayfire: 0.6.0 -> 0.7.0
-Date: Sun, 07 Feb 2021 20:01:42 +0000
-Message-ID: <112326.rc571682948@nixpkgs.nixlore.dev>
-In-Reply-To: <112326.patch.c841a939c806@nixpkgs.nixlore.dev>
-References: <112326@nixpkgs.nixlore.dev> <112326.patch.c841a939c806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squashfs-tools-ng: 1.0.1 -> 1.0.4
+Date: Sun, 07 Feb 2021 20:02:04 +0000
+Message-ID: <112328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112326#discussion_r571682948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112328
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/wayfire/wcm.nix b/pkgs/applications/window-managers/wayfire/wcm.nix
-> @@ -1,16 +1,14 @@
-> [...]
->  
-> -  src = fetchFromGitHub {
-> -    owner = "WayfireWM";
-> -    repo = "wcm";
-> -    rev = "v${version}";
-> -    sha256 = "1b22gymqfn0c49nf39676q5bj25rxab874iayiq31cmn14r30dyg";
-> +  src = fetchurl {
-> +    url = "https://github.com/WayfireWM/wcm/releases/download/v${version}/wcm-${version}.tar.xz";
+###### Motivation for this change
 
-Whats the difference between this download and the github repo?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112328
+base-commit: e0d7cadb9963b97283400335a531d6a30be114ca
