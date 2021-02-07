@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] webrtc-audio-processing: 0.3.1 -> 1.0
+Subject: Re: [PATCH 0/2] dwm: cleanup
 Date: Sun, 07 Feb 2021 16:07:49 +0000
-Message-ID: <112293.rc571639833@nixpkgs.nixlore.dev>
-In-Reply-To: <112293.patch.5c5a9907132e@nixpkgs.nixlore.dev>
-References: <112293@nixpkgs.nixlore.dev> <112293.patch.5c5a9907132e@nixpkgs.nixlore.dev>
+Message-ID: <112299.c774699923@nixpkgs.nixlore.dev>
+In-Reply-To: <112299@nixpkgs.nixlore.dev>
+References: <112299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112293#discussion_r571639833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#issuecomment-774699923
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-> @@ -1,14 +1,17 @@
-> -{ lib, stdenv, fetchurl, darwin }:
-> +{ lib, stdenv, fetchurl, darwin, meson, abseil-cpp, ninja }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "webrtc-audio-processing-0.3.1";
-> +  name = "webrtc-audio-processing-1.0";
-
-```suggestion
-  pname = "webrtc-audio-processing";
-  version = "1.0";
-```
+If the git version is not being updated in 2 years, then it looks more logical to me it is the true stable one.
