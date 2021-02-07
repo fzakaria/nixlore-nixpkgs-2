@@ -1,118 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.autobahn: update check section
-Date: Sun, 07 Feb 2021 18:10:04 +0000
-Message-ID: <112318.patch.5c42f1081bde@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.hyperlink: cleanups, add homepage
+Date: Sun, 07 Feb 2021 18:10:05 +0000
+Message-ID: <112318.patch.29aaa03932e6@nixpkgs.nixlore.dev>
 In-Reply-To: <112318@nixpkgs.nixlore.dev>
 References: <112318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318/commits/5c42f1081bde88d84bbea566b6de130e0234bd26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318/commits/29aaa03932e614724e0d907c39b929eedcbbd0e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/autobahn/default.nix       | 78 +++++++++++++++----
- 1 file changed, 61 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/hyperlink/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index 19015a5729ad..2585cd539d78 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -1,34 +1,78 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k,
--  six, txaio, twisted, zope_interface, cffi,
--  mock, pytest, cryptography, pynacl
+diff --git a/pkgs/development/python-modules/hyperlink/default.nix b/pkgs/development/python-modules/hyperlink/default.nix
+index ad56de86782b..21927683b18b 100644
+--- a/pkgs/development/python-modules/hyperlink/default.nix
++++ b/pkgs/development/python-modules/hyperlink/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27, idna, typing ? null }:
 +{ lib
-+, argon2_cffi
-+, attrs
 +, buildPythonPackage
-+, cbor
-+, cbor2
-+, cffi
-+, cryptography
 +, fetchPypi
-+, flatbuffers
-+, mock
-+, msgpack
-+, passlib
-+, pynacl
-+, pytest-asyncio
-+, pytestCheckHook
-+, pythonOlder
-+, twisted
-+, py-ubjson
-+, txaio
-+, ujson
-+, zope_interface
- }:
-+
++, isPy27
++, idna
++, typing ? null
++}:
+ 
  buildPythonPackage rec {
-   pname = "autobahn";
-   version = "21.3.1";
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.7";
+   pname = "hyperlink";
+@@ -6,7 +12,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e126c1f583e872fb59e79d36977cfa1f2d0a8a79f90ae31f406faae7664b8e03";
-+    sha256 = "00wf9dkfgakg80gy62prg650lb8zz9y9fdlxwxcznwp8hgsw29p1";
+-    sha256 = "427af957daa58bc909471c6c40f74c5450fa123dd093fc53efd2e91d2705a56b";
++    sha256 = "0sx50lkivsfjxx9zr4yh7l9gll2l9kvl0v0w8w4wk2x5v9bzjyj2";
    };
  
--  propagatedBuildInputs = [ six txaio twisted zope_interface cffi cryptography pynacl ];
-+  propagatedBuildInputs = [
-+    argon2_cffi
-+    cbor
-+    cbor2
-+    cffi
-+    cryptography
-+    flatbuffers
-+    msgpack
-+    passlib
-+    py-ubjson
-+    pynacl
-+    twisted
-+    txaio
-+    ujson
-+    zope_interface
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
--  checkInputs = [ mock pytest ];
--  checkPhase = ''
--    runHook preCheck
--    USE_TWISTED=true py.test $out
--    runHook postCheck
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pytest>=2.8.6,<3.3.0" "pytest"
-   '';
- 
--  # Tests do no seem to be compatible yet with pytest 5.1
--  # https://github.com/crossbario/autobahn-python/issues/1235
--  doCheck = false;
-+  preCheck = ''
-+    # Run asyncio tests (requires twisted)
-+    export USE_ASYNCIO=1
-+  '';
-+
-+  pytestFlagsArray = [ "--pyargs autobahn" ];
-+
-+  pythonImportsCheck = [ "autobahn" ];
+   propagatedBuildInputs = [ idna ]
+@@ -14,6 +20,7 @@ buildPythonPackage rec {
  
    meta = with lib; {
--    description = "WebSocket and WAMP in Python for Twisted and asyncio.";
--    homepage    = "https://crossbar.io/autobahn";
--    license     = licenses.mit;
-+    description = "WebSocket and WAMP in Python for Twisted and asyncio";
-+    homepage = "https://crossbar.io/autobahn";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ nand0p ];
-   };
- }
+     description = "A featureful, correct URL for Python";
++    homepage = "https://github.com/python-hyper/hyperlink";
+     license = licenses.mit;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ apeschar ];
