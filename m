@@ -1,36 +1,32 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] python.pkgs.ffc: init at dolfin's version
-Date: Sun, 07 Feb 2021 04:40:41 +0000
-Message-ID: <112262.patch.9d1212770ecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] python.pkgs.fiat: init at dolfin's version
+Date: Sun, 07 Feb 2021 04:40:42 +0000
+Message-ID: <112262.patch.39e6ac0dc876@nixpkgs.nixlore.dev>
 In-Reply-To: <112262@nixpkgs.nixlore.dev>
 References: <112262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262/commits/9d1212770ecb4f686be818b8d30fb48005acc67c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262/commits/39e6ac0dc87693907d9531db3107c1f7d732d1bc
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python.pkgs.ffc: get licenses correct
+python.pkgs.fiat: get licenses correct
 
-python.pkgs.ffc: use with lib
-
-python.pkgs.ffc: correct licenses
-
-python.pkgs.ffc: add pythonImportsCheck
+python.pkgs.fiat: correct licenses
 ---
- .../python-modules/ffc/default.nix            | 53 +++++++++++++++++++
+ .../python-modules/fiat/default.nix           | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/ffc/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fiat/default.nix
 
-diff --git a/pkgs/development/python-modules/ffc/default.nix b/pkgs/development/python-modules/ffc/default.nix
+diff --git a/pkgs/development/python-modules/fiat/default.nix b/pkgs/development/python-modules/fiat/default.nix
 new file mode 100644
-index 000000000000..ed1aa9aa8f69
+index 000000000000..f53fecbcfe29
 --- /dev/null
-+++ b/pkgs/development/python-modules/ffc/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/fiat/default.nix
+@@ -0,0 +1,40 @@
 +{ stdenv
 +, lib
 +, fetchurl
@@ -38,36 +34,25 @@ index 000000000000..ed1aa9aa8f69
 +, dolfin
 +}:
 +
-+with python3Packages;
-+
-+buildPythonPackage rec {
-+  pname = "ffc";
++python3Packages.buildPythonPackage rec {
++  pname = "fiat";
 +  inherit (dolfin) version;
 +
 +  src = fetchurl {
-+    url = "https://bitbucket.org/fenics-project/ffc/downloads/ffc-${version}.tar.gz";
-+    sha256 = "1zdg6pziss4va74pd7jjl8sc3ya2gmhpypccmyd8p7c66ji23y2g";
++    url = "https://bitbucket.org/fenics-project/fiat/downloads/fiat-${version}.tar.gz";
++    sha256 = "1sbi0fbr7w9g9ajr565g3njxrc3qydqjy3334vmz5xg0rd3106il";
 +  };
 +
-+  nativeBuildInputs = [
-+    pybind11
-+  ];
++  propagatedBuildInputs = with python3Packages; [ numpy six sympy ];
 +
-+  propagatedBuildInputs = [
-+    dijitso
-+    fiat
-+    numpy
-+    six
-+    sympy
-+    ufl
-+    setuptools
-+  ];
-+
-+  checkInputs = [ pytest ];
++  checkInputs = with python3Packages; [ pytest ];
 +
 +  preCheck = ''
-+    export HOME=$PWD
-+    rm test/unit/ufc/finite_element/test_evaluate.py
++    # Workaround pytest 4.6.3 issue.
++    # See: https://bitbucket.org/fenics-project/fiat/pull-requests/59
++    rm test/unit/test_quadrature.py
++    rm test/unit/test_reference_element.py
++    rm test/unit/test_fiat.py
 +  '';
 +
 +  checkPhase = ''
@@ -76,24 +61,22 @@ index 000000000000..ed1aa9aa8f69
 +    runHook postCheck
 +  '';
 +
-+  pythonImportsCheck = [ "ffc" ];
-+
 +  meta = with lib; {
-+    description = "A compiler for finite element variational forms";
++    description = "Automatic generation of arbitrary order instances of the Lagrange elements on lines, triangles, and tetrahedra";
 +    homepage = "https://fenicsproject.org/";
 +    license = with licenses; [ lgpl3Plus ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5daf81d22023..5f79a16e9d63 100644
+index 5f79a16e9d63..ce35f6951021 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2363,6 +2363,8 @@ in {
-     hdf5 = pkgs.hdf5_1_10;
-   };
- 
-+  ffc = callPackage ../development/python-modules/ffc { };
-+
-   ffmpeg-python = callPackage ../development/python-modules/ffmpeg-python { };
+@@ -2369,6 +2369,8 @@ in {
  
    ffmpeg-progress-yield = callPackage ../development/python-modules/ffmpeg-progress-yield { };
+ 
++  fiat = callPackage ../development/python-modules/fiat { };
++
+   fido2 = callPackage ../development/python-modules/fido2 { };
+ 
+   filebrowser_safe = callPackage ../development/python-modules/filebrowser_safe { };
