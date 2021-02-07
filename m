@@ -1,19 +1,25 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.3.0 -> 1.4.0
-Date: Sun, 07 Feb 2021 11:36:10 +0000
-Message-ID: <112161.r585004525@nixpkgs.nixlore.dev>
-In-Reply-To: <112161@nixpkgs.nixlore.dev>
-References: <112161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtstyleplugins: fix gtk2 background
+Date: Sun, 07 Feb 2021 11:39:21 +0000
+Message-ID: <112177.rc571603060@nixpkgs.nixlore.dev>
+In-Reply-To: <112177.rc571551234@nixpkgs.nixlore.dev>
+References: <112177@nixpkgs.nixlore.dev> <112177.rc571551234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112161#pullrequestreview-585004525
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112177#discussion_r571603060
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qtstyleplugins/default.nix b/pkgs/development/libraries/qtstyleplugins/default.nix
+> @@ -10,7 +10,10 @@ mkDerivation {
+>      sha256 = "085wyn85nrmzr8nv5zv7fi2kqf8rp1gnd30h72s30j55xvhmxvmy";
+>    };
+>  
+> -  patches = [ ./fix-build-against-Qt-5.15.patch ];
+> +  patches = [
+> +    ./fix-build-against-Qt-5.15.patch
+> +    ./fix-gtk2-background.patch
 
-LGTM
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+Fetch patch doesen't seem to work, but fetchurl does.
