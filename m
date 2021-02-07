@@ -1,43 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gensio: 2.2.3 -> 2.2.4
-Date: Sun, 07 Feb 2021 07:21:27 +0000
-Message-ID: <112265.c774625922@nixpkgs.nixlore.dev>
-In-Reply-To: <112265@nixpkgs.nixlore.dev>
-References: <112265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Cinnamon v4.8
+Date: Sun, 07 Feb 2021 07:23:29 +0000
+Message-ID: <112147.rc571570584@nixpkgs.nixlore.dev>
+In-Reply-To: <112147.patch.048ccae8c5ef@nixpkgs.nixlore.dev>
+References: <112147@nixpkgs.nixlore.dev> <112147.patch.048ccae8c5ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112265#issuecomment-774625922
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147#discussion_r571570584
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112265` at 6ba66bc3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+> @@ -156,6 +148,14 @@ stdenv.mkDerivation rec {
+>      sed "s|/usr/bin|$out/bin|g" -i ./files/usr/share/xsessions/cinnamon.desktop ./files/usr/share/xsessions/cinnamon2d.desktop
+>    '';
+>  
+> +  preFixup = '' # it looks for the lib in the wrong place
+> +    pushd $out/lib
+> +    for f in cinnamon/*; do
 
-  2 packages built:
-
-- gensio <https://gist.github.com/d80e0021fa9c5f07437db1d90873efea>
-- ser2net <https://gist.github.com/35d7a5ffa567edea87dc9cccb42965f1>
-
-  2 warnings produced:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/gensio/default.nix:35:5:
-```
-   |
-35 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/ser2net/default.nix:35:5:
-```
-   |
-35 |     license = licenses.gpl2;
-   |     ^
-```
+not sure if we could change something in the meson file instead - or what even is causing this difference between 4.6
