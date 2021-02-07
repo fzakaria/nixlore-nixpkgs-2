@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libewf: 20201210 -> 20201230
-Date: Sun, 07 Feb 2021 16:09:49 +0000
-Message-ID: <112312.patch.21de5708b4fb@nixpkgs.nixlore.dev>
-In-Reply-To: <112312@nixpkgs.nixlore.dev>
-References: <112312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.28 -> 6.0.29
+Date: Sun, 07 Feb 2021 16:10:09 +0000
+Message-ID: <112294.merged.1612714209@nixpkgs.nixlore.dev>
+In-Reply-To: <112294@nixpkgs.nixlore.dev>
+References: <112294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112312/commits/21de5708b4fbd254669e02c4a3700f9587cc972b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112294
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libewf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libewf/default.nix b/pkgs/development/libraries/libewf/default.nix
-index f38f09410ff1..01c10dab60a0 100644
---- a/pkgs/development/libraries/libewf/default.nix
-+++ b/pkgs/development/libraries/libewf/default.nix
-@@ -1,12 +1,12 @@
- { fetchurl, lib, stdenv, zlib, openssl, libuuid, pkg-config }:
- 
- stdenv.mkDerivation rec {
--  version = "20201210";
-+  version = "20201230";
-   pname = "libewf";
- 
-   src = fetchurl {
-     url = "https://github.com/libyal/libewf/releases/download/${version}/libewf-experimental-${version}.tar.gz";
--    sha256 = "sha256-dI1We2bsBRDcyqd6HLC7eBE99dpzSkhHtNgt0ZE4aDc=";
-+    sha256 = "sha256-10r4jPzsA30nHQzjdg/VkwTG1PwOskwv8Bra34ZPMgc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Merged into master as a25070fd1116bb311d3929990dfb60374b1e9bb6.
