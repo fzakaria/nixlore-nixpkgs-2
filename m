@@ -1,29 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: cleanup Adobe Flash Player
-Date: Sun, 07 Feb 2021 23:27:38 +0000
-Message-ID: <112335.rc571717989@nixpkgs.nixlore.dev>
-In-Reply-To: <112335.rc571709452@nixpkgs.nixlore.dev>
-References: <112335@nixpkgs.nixlore.dev> <112335.rc571709452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apk-tools: 2.10.5 -> 2.12.2; fix cross
+Date: Sun, 07 Feb 2021 23:28:24 +0000
+Message-ID: <112330.merged.1612740504@nixpkgs.nixlore.dev>
+In-Reply-To: <112330@nixpkgs.nixlore.dev>
+References: <112330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112335#discussion_r571717989
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -47,28 +46,28 @@ let
-> [...]
-> -            "jre"
-> +            "enableVLC"
->              "icedtea"
-> -            "enableGoogleTalkPlugin"
-> -            "enableFriBIDPlugin"
-> -            "enableBluejeans"
-> -            "enableAdobeReader"
-> +            "jre"
-
-Do any of these still work? Those are all NPAPI plugins, right? Those haven't been working [for a while](https://support.mozilla.org/en-US/kb/npapi-plugins).
-
-Not saying this should be part of this PR, just wondering if we should drop all of this other stuff like `enableGoogleTalk`, `enableAdobeReader`, etc. as well and if you'd be interested in doing this as a follow-up PR.
+Merged into master as 6dbcdd2bc19d4377a250c73e658445426de64957.
