@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcms2: 2.11 -> 2.12
-Date: Sun, 07 Feb 2021 13:55:29 +0000
-Message-ID: <112304.patch.024ed190d34f@nixpkgs.nixlore.dev>
-In-Reply-To: <112304@nixpkgs.nixlore.dev>
-References: <112304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pikepdf: 2.2.0 -> 2.5.2
+Date: Sun, 07 Feb 2021 13:55:40 +0000
+Message-ID: <112305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112304/commits/024ed190d34f96bc4a06c8ac2c616697cc69977b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112305
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lcms2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.5.2.
 
-diff --git a/pkgs/development/libraries/lcms2/default.nix b/pkgs/development/libraries/lcms2/default.nix
-index 129b57851989..66bdcc03b966 100644
---- a/pkgs/development/libraries/lcms2/default.nix
-+++ b/pkgs/development/libraries/lcms2/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, libtiff, libjpeg, zlib }:
- 
- stdenv.mkDerivation rec {
--  name = "lcms2-2.11";
-+  name = "lcms2-2.12";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/lcms/${name}.tar.gz";
--    sha256 = "0bkpf315925lhmd9i4mzjnkq5dh255r1lms0c0vzzkfpwk4bjjfw";
-+    sha256 = "sha256-GGY5hehkEARVrD5QdiXEOMNxA1TYXly7fNQEPhH+EPU=";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+Change log: https://github.com/pikepdf/pikepdf/blob/master/docs/release_notes.rst
+
+Fixes #112291
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112305
+base-commit: 3c347959355cb9fabd081c2b9e84b363e8132b5e
