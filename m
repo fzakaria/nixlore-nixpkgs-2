@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.lxd: 1.4.0 -> 1.5.0
-Date: Sun, 07 Feb 2021 00:59:03 +0000
-Message-ID: <112217.merged.1612659543@nixpkgs.nixlore.dev>
-In-Reply-To: <112217@nixpkgs.nixlore.dev>
-References: <112217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] b4: init at 0.6.2
+Date: Sun, 07 Feb 2021 00:59:23 +0000
+Message-ID: <112244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112217
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112244
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be02581fb808af79a5b54691f57726c3e42e823.
+```
+Signed-off-by: William Casarin <jb55@jb55.com>
+Reviewed-by: Xinglu Chen <public@yoctocell.xyz>
+Reviewed-by: Matthias Beyer <mail@beyermatthias.de>
+Message-Id: 20210206202618.32583-1-jb55@jb55.com
+Link: https://lists.sr.ht/~andir/nixpkgs-dev/patches/20096
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112244
+base-commit: 2f5b03627ea53ebf105e6df0f6bf4b139c2d0db3
