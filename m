@@ -1,19 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ducaale" <ducaale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-language-server: default ghc 8.10.2 -> 8.10.3
-Date: Sun, 07 Feb 2021 14:07:21 +0000
-Message-ID: <112303.c774680068@nixpkgs.nixlore.dev>
-In-Reply-To: <112303@nixpkgs.nixlore.dev>
-References: <112303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ht-rust: init at 0.5.0
+Date: Sun, 07 Feb 2021 14:09:19 +0000
+Message-ID: <112110.c774680344@nixpkgs.nixlore.dev>
+In-Reply-To: <112110@nixpkgs.nixlore.dev>
+References: <112110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112303#issuecomment-774680068
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112110#issuecomment-774680344
+X-GitHub-Login: ducaale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112303` at 16c10f8b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@payasrelekar ht author here, Thanks for taking the time to make ht available in nixpkgs. Would you mind renaming the package to `ht-rust` so it can be consistent with the [homebrew-core](https://github.com/Homebrew/homebrew-core/blob/master/Formula/ht-rust.rb) version?
 
-  1 package failed to build:
+>Built OK for me on NixOS but literally the first request I made caused a panic:
 
-- haskell-language-server
+This is now fixed as part of the v0.5.0 release. If for some reason you can't upgrade to that version, you can unset the `HOST` header as a workaround i.e `ht -v https://ipinfo.io/json host:`.
