@@ -1,36 +1,36 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] python.pkgs.dijitso: init at dolfin's version
-Date: Sun, 07 Feb 2021 04:40:40 +0000
-Message-ID: <112262.patch.069dd8456ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] python.pkgs.ffc: init at dolfin's version
+Date: Sun, 07 Feb 2021 04:40:41 +0000
+Message-ID: <112262.patch.9d1212770ecb@nixpkgs.nixlore.dev>
 In-Reply-To: <112262@nixpkgs.nixlore.dev>
 References: <112262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262/commits/069dd8456ec04681b00bd156bafdc4b3c9d7b23f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262/commits/9d1212770ecb4f686be818b8d30fb48005acc67c
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python.pkgs.dijitso: get licenses correct
+python.pkgs.ffc: get licenses correct
 
-python.pkgs.dijitso: use with lib
+python.pkgs.ffc: use with lib
 
-python.pkgs.dijitso: correct licenses
+python.pkgs.ffc: correct licenses
 
-python.pkgs.dijitso: add pythonImportsCheck
+python.pkgs.ffc: add pythonImportsCheck
 ---
- .../python-modules/dijitso/default.nix        | 37 +++++++++++++++++++
+ .../python-modules/ffc/default.nix            | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/dijitso/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ffc/default.nix
 
-diff --git a/pkgs/development/python-modules/dijitso/default.nix b/pkgs/development/python-modules/dijitso/default.nix
+diff --git a/pkgs/development/python-modules/ffc/default.nix b/pkgs/development/python-modules/ffc/default.nix
 new file mode 100644
-index 000000000000..8048e6573087
+index 000000000000..ed1aa9aa8f69
 --- /dev/null
-+++ b/pkgs/development/python-modules/dijitso/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/ffc/default.nix
+@@ -0,0 +1,53 @@
 +{ stdenv
 +, lib
 +, fetchurl
@@ -38,46 +38,62 @@ index 000000000000..8048e6573087
 +, dolfin
 +}:
 +
-+python3Packages.buildPythonPackage rec {
-+  pname = "dijitso";
++with python3Packages;
++
++buildPythonPackage rec {
++  pname = "ffc";
 +  inherit (dolfin) version;
 +
 +  src = fetchurl {
-+    url = "https://bitbucket.org/fenics-project/dijitso/downloads/dijitso-${version}.tar.gz";
-+    sha256 = "1ncgbr0bn5cvv16f13g722a0ipw6p9y6p4iasxjziwsp8kn5x97a";
++    url = "https://bitbucket.org/fenics-project/ffc/downloads/ffc-${version}.tar.gz";
++    sha256 = "1zdg6pziss4va74pd7jjl8sc3ya2gmhpypccmyd8p7c66ji23y2g";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [ numpy six ];
-+  checkInputs = with python3Packages; [ pytest ];
++  nativeBuildInputs = [
++    pybind11
++  ];
++
++  propagatedBuildInputs = [
++    dijitso
++    fiat
++    numpy
++    six
++    sympy
++    ufl
++    setuptools
++  ];
++
++  checkInputs = [ pytest ];
 +
 +  preCheck = ''
 +    export HOME=$PWD
++    rm test/unit/ufc/finite_element/test_evaluate.py
 +  '';
 +
 +  checkPhase = ''
 +    runHook preCheck
-+    py.test test/
++    py.test test/unit/
 +    runHook postCheck
 +  '';
 +
-+  pythonImportsCheck = [ "dijitso" ];
++  pythonImportsCheck = [ "ffc" ];
 +
 +  meta = with lib; {
-+    description = "Distributed just-in-time shared library building";
++    description = "A compiler for finite element variational forms";
 +    homepage = "https://fenicsproject.org/";
 +    license = with licenses; [ lgpl3Plus ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21eacfb16c28..5daf81d22023 100644
+index 5daf81d22023..5f79a16e9d63 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1825,6 +1825,8 @@ in {
+@@ -2363,6 +2363,8 @@ in {
+     hdf5 = pkgs.hdf5_1_10;
+   };
  
-   digi-xbee = callPackage ../development/python-modules/digi-xbee { };
- 
-+  dijitso = callPackage ../development/python-modules/dijitso { };
++  ffc = callPackage ../development/python-modules/ffc { };
 +
-   dill = callPackage ../development/python-modules/dill { };
+   ffmpeg-python = callPackage ../development/python-modules/ffmpeg-python { };
  
-   diofant = callPackage ../development/python-modules/diofant { };
+   ffmpeg-progress-yield = callPackage ../development/python-modules/ffmpeg-progress-yield { };
