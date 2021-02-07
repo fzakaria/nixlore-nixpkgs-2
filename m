@@ -1,24 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Cinnamon v4.8
-Date: Sun, 07 Feb 2021 18:17:13 +0000
-Message-ID: <112147.rc571660451@nixpkgs.nixlore.dev>
-In-Reply-To: <112147.rc571570584@nixpkgs.nixlore.dev>
-References: <112147@nixpkgs.nixlore.dev> <112147.rc571570584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: unzip buildInputs to nativeBuildInputs
+Date: Sun, 07 Feb 2021 18:17:33 +0000
+Message-ID: <112302.rc571660493@nixpkgs.nixlore.dev>
+In-Reply-To: <112302.patch.ecab2a2e0e73@nixpkgs.nixlore.dev>
+References: <112302@nixpkgs.nixlore.dev> <112302.patch.ecab2a2e0e73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147#discussion_r571660451
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112302#discussion_r571660493
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-> @@ -156,6 +148,14 @@ stdenv.mkDerivation rec {
->      sed "s|/usr/bin|$out/bin|g" -i ./files/usr/share/xsessions/cinnamon.desktop ./files/usr/share/xsessions/cinnamon2d.desktop
->    '';
+> diff --git a/pkgs/misc/emulators/atari800/default.nix b/pkgs/misc/emulators/atari800/default.nix
+> @@ -13,9 +13,9 @@ stdenv.mkDerivation rec {
+>      sha256 = "15l08clqqayi9izrgsz9achan6gl4x57wqsc8mad3yn0xayzz3qy";
+>    };
 >  
-> +  preFixup = '' # it looks for the lib in the wrong place
-> +    pushd $out/lib
-> +    for f in cinnamon/*; do
+> -  nativeBuildInputs = [ autoreconfHook ];
+> +  nativeBuildInputs = [ autoreconfHook unzip ];
 
-Perhaps https://github.com/linuxmint/cinnamon/commit/1b52e96ecf499f1a7d7c8c71c1aff39d88dca04d but that is supposed to be already merged.
+fetchFromGitHub
