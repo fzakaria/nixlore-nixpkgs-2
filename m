@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.66.0.74 -> 8.68.0.100
-Date: Sun, 07 Feb 2021 00:08:55 +0000
-Message-ID: <112169.c774563922@nixpkgs.nixlore.dev>
-In-Reply-To: <112169@nixpkgs.nixlore.dev>
-References: <112169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cytoolz: run all tests
+Date: Sun, 07 Feb 2021 00:10:12 +0000
+Message-ID: <112133.merged.1612656612@nixpkgs.nixlore.dev>
+In-Reply-To: <112133@nixpkgs.nixlore.dev>
+References: <112133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112169#issuecomment-774563922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112133
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 112169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- skypeforlinux
+Merged into master as 1f218c632d89dd6b3965d3aba252a8c3747545ba.
