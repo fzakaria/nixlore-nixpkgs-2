@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
-Date: Sun, 07 Feb 2021 17:03:45 +0000
-Message-ID: <112148.c774709585@nixpkgs.nixlore.dev>
-In-Reply-To: <112148@nixpkgs.nixlore.dev>
-References: <112148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltk: build with cmake and fix license
+Date: Sun, 07 Feb 2021 17:12:48 +0000
+Message-ID: <112307.rc571648376@nixpkgs.nixlore.dev>
+In-Reply-To: <112307.rc571640652@nixpkgs.nixlore.dev>
+References: <112307@nixpkgs.nixlore.dev> <112307.rc571640652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#issuecomment-774709585
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112307#discussion_r571648376
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
+> @@ -27,20 +17,33 @@ stdenv.mkDerivation {
+> [...]
+>  
+> -  enableParallelBuilding = true;
+> -
+>    meta = with lib; {
+>      description = "A C++ cross-platform lightweight GUI library";
+>      homepage = "https://www.fltk.org";
+>      platforms = platforms.linux ++ platforms.darwin;
+>      license = licenses.gpl2;
 
-  1 package built:
-
-- waypoint
+Actually not GPL at all, but how is this related to the change?
