@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 2.2.0 -> 2.5.2
-Date: Sun, 07 Feb 2021 16:25:37 +0000
-Message-ID: <112305.merged.1612715137@nixpkgs.nixlore.dev>
-In-Reply-To: <112305@nixpkgs.nixlore.dev>
-References: <112305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwm: cleanup
+Date: Sun, 07 Feb 2021 16:25:47 +0000
+Message-ID: <112299.c774702908@nixpkgs.nixlore.dev>
+In-Reply-To: <112299@nixpkgs.nixlore.dev>
+References: <112299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112305
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#issuecomment-774702908
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7201401f12ec34ce0c9913e99781c7968a36dc5.
+I haven't seen any stability concerns over 6.2 and it's not exactly a new release coming out 2019-02-02, and there are a lot of projects based off dwm at some point or another.
+If it is a stable version it should be called dwm-stable-DATE IMO
+
+@xeji would probably remember but they've not been active on GH for a while
