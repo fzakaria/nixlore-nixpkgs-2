@@ -1,15 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuchardet: disable tests on i686
-Date: Sun, 07 Feb 2021 18:34:29 +0000
-Message-ID: <112300.c774728691@nixpkgs.nixlore.dev>
-In-Reply-To: <112300@nixpkgs.nixlore.dev>
-References: <112300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia: 1.0.0 -> 0.24.0
+Date: Sun, 07 Feb 2021 18:36:37 +0000
+Message-ID: <112162.c774729072@nixpkgs.nixlore.dev>
+In-Reply-To: <112162@nixpkgs.nixlore.dev>
+References: <112162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112300#issuecomment-774728691
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112162#issuecomment-774729072
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pkgsi686Linux.libuchardet
+I'm a bit late to the party, sorry about that.
+
+> Since Rust programs using sequoia will bring in their own copy, rather than using this package, I think this package is only really useful for the command line tool. So we should probably use the version of the CLI, rather than the library.
+
+I'm not completely sure about that, the package provides Python bindings. Right now, it doesn't matter much as they do not seem versioned, and they are a [work in progress](https://gitlab.com/sequoia-pgp/sequoia/-/tree/main/ffi/lang/python). But that makes me a bit confused for the future, since multi-output packages don't support having different versions.
+
+Maybe when the bindings are stable, we will need to make a completely separate package for them.
