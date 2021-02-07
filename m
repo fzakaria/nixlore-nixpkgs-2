@@ -1,36 +1,152 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] Make named fenics lib
-Date: Sun, 07 Feb 2021 04:40:38 +0000
-Message-ID: <112262@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] dolfin: init at 2019.1.0
+Date: Sun, 07 Feb 2021 04:40:39 +0000
+Message-ID: <112262.patch.9d568995a5f8@nixpkgs.nixlore.dev>
+In-Reply-To: <112262@nixpkgs.nixlore.dev>
+References: <112262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262/commits/9d568995a5f849a015bf7d7cbdf0c512a1da0c66
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Before, the dolfin (and supporting) packages were defined in a `let`-binding, for the `pythonPackages.fenics` package.  There are some other packages that use the library that dolfin provides (`dolfin.h` and others). For example, there are several packages for octave that rely on the dolfin/fenics package being available for use.
+remove unneeded comment listing required python packages
 
-###### Things done
+dolfin: get licenses correct
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+dolfin: use with lib
 
-I should say that right now `python37Packages.dolfin` and `python39Packages.dolfin` don't build for different reasons. `python37` doesn't build because of `ffc`. `python39` doesn't build because of `dijitso`. However, `python38` builds perfectly fine.
-
-Hey, @jonringer and @FRidh, this is a fairly substantial change. I want to run this by both of you before it gets merged. I hope you also have some insight as to why only python37 and python39 fail, but python38 works perfectly.
-
+dolfin: correct licenses
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112262
-base-commit: 9dda6a505531346e963ca9ae849a098619b17d15
+ pkgs/development/libraries/dolfin/default.nix | 106 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/development/libraries/dolfin/default.nix
+
+diff --git a/pkgs/development/libraries/dolfin/default.nix b/pkgs/development/libraries/dolfin/default.nix
+new file mode 100644
+index 000000000000..4f8602fb30bf
+--- /dev/null
++++ b/pkgs/development/libraries/dolfin/default.nix
+@@ -0,0 +1,106 @@
++{ stdenv
++, lib
++, fetchurl
++, fetchpatch
++# - Python Dependencies
++, python3
++, python3Packages
++# Package Building
++, pkg-config
++, cmake
++, boost
++, eigen
++, hdf5
++, mpi
++, scotch
++, swig
++, zlib
++# Documentation Building
++, doxygen
++# Linear-Algebra
++, blas, lapack, suitesparse
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dolfin";
++  version = "2019.1.0";
++
++  src = fetchurl {
++    url = "https://bitbucket.org/fenics-project/dolfin/downloads/${pname}-${version}.tar.gz";
++    sha256 = "0kbyi4x5f6j4zpasch0swh0ch81w2h92rqm1nfp3ydi4a93vky33";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "fix-double-prefix.patch";
++      url = "https://bitbucket.org/josef_kemetmueller/dolfin/commits/328e94acd426ebaf2243c072b806be3379fd4340/raw";
++      sha256 = "1zj7k3y7vsx0hz3gwwlxhq6gdqamqpcw90d4ishwx5ps5ckcsb9r";
++    })
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    dijitso
++    fiat
++    numpy
++    six
++    ufl
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost
++    python3Packages.dijitso
++    eigen
++    python3Packages.ffc
++    python3Packages.fiat
++    hdf5
++    mpi
++    python3Packages.numpy
++    blas
++    lapack
++    python3Packages.ply
++    python3
++    scotch
++    python3Packages.six
++    python3Packages.sphinx
++    suitesparse
++    swig
++    python3Packages.sympy
++    python3Packages.ufl
++    zlib
++  ];
++
++  cmakeFlags = [
++    "-DDOLFIN_CXX_FLAGS=-std=c++11"
++    "-DDOLFIN_AUTO_DETECT_MPI=ON"
++    "-DDOLFIN_ENABLE_CHOLMOD=ON"
++    "-DDOLFIN_ENABLE_DOCS=ON"
++    "-DDOLFIN_ENABLE_HDF5=ON"
++    "-DDOLFIN_ENABLE_MPI=ON"
++    "-DDOLFIN_ENABLE_SCOTCH=ON"
++    "-DDOLFIN_ENABLE_UMFPACK=ON"
++    "-DDOLFIN_ENABLE_ZLIB=ON"
++    "-DDOLFIN_SKIP_BUILD_TESTS=ON" # Otherwise SCOTCH is not found
++    # TODO: Enable the following features
++    "-DDOLFIN_ENABLE_PARMETIS=OFF"
++    "-DDOLFIN_ENABLE_PETSC=OFF"
++    "-DDOLFIN_ENABLE_SLEPC=OFF"
++    "-DDOLFIN_ENABLE_TRILINOS=OFF"
++  ];
++
++  installCheckPhase = ''
++    source $out/share/dolfin/dolfin.conf
++    make runtests
++  '';
++
++  meta = with lib; {
++    description = "The FEniCS Problem Solving Environment in Python and C++";
++    homepage = "https://fenicsproject.org/";
++    license = with licenses; [ lgpl3Plus ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 714d8b56c80a..e49c124375f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14401,6 +14401,8 @@ in
+ 
+   dssi = callPackage ../development/libraries/dssi {};
+ 
++  dolfin = callPackage ../development/libraries/dolfin {};
++
+   duckdb = callPackage ../development/libraries/duckdb {};
+ 
+   duckstation = libsForQt5.callPackage ../misc/emulators/duckstation {};
