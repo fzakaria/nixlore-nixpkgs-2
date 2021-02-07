@@ -1,60 +1,26 @@
-From: "daizeng1984" <daizeng1984@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tickrs fails build on darwin
-Date: Sun, 07 Feb 2021 22:25:51 +0000
-Message-ID: <112338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] firefox: 85.0 -> 85.0.1; firefox-esr: 78.7.0esr -> 78.7.1esr
+Date: Sun, 07 Feb 2021 22:26:22 +0000
+Message-ID: <112339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112338
-X-GitHub-Login: daizeng1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112339
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Cannot build tickrs on darwin:
-```
-  cargo:warning=curl/lib/vtls/sectransp.c:45:10: fatal error: 'Security/Security.h' file not found
-  cargo:warning=#include <Security/Security.h>
-  cargo:warning=         ^~~~~~~~~~~~~~~~~~~~~
-  cargo:warning=1 error generated.
-  exit code: 1
+###### Motivation for this change
 
-  --- stderr
-  fatal: not a git repository (or any of the parent directories): .git
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. clone nixpkgs
-2. nix-build . -A tickrs
+Backport #112184
 
-**Expected behavior**
-Success
+###### Things done
 
-**Screenshots**
-N/A
-**Additional context**
-
-**Notify maintainers**
-
-@mredaelli
-
-**Metadata**
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.3.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(zdai): `"home-manager, nixpkgs-21.03pre265283.fd0daed2e8d"`
- - nixpkgs: `/Users/zdai/.nix-defexpr/channels/nixpkgs`
- -
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-tickrs
-```
+- [ ] Completed nixos tests
+- [ ] Tested on aarch64
+- [ ] Tested on x86_64 X11
+- [ ] Tested on x86_64 Wayland
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112338
+GitHub: https://github.com/NixOS/nixpkgs/pull/112339
+base-commit: 2875bc9a55d4859be86f8250987aed58405be552
