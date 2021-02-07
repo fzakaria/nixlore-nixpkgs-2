@@ -1,91 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.txaio: update check part
-Date: Sun, 07 Feb 2021 18:10:02 +0000
-Message-ID: <112318.patch.9677aba91e92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.py-ubjson: init at 0.16.1
+Date: Sun, 07 Feb 2021 18:10:03 +0000
+Message-ID: <112318.patch.5396cc05d9a1@nixpkgs.nixlore.dev>
 In-Reply-To: <112318@nixpkgs.nixlore.dev>
 References: <112318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318/commits/9677aba91e9208dc84490bc460dacd693cf72417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318/commits/5396cc05d9a12ee135dbfa35e414b6f654ecfc69
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/txaio/default.nix          | 51 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 13 deletions(-)
+ .../python-modules/py-ubjson/default.nix      | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-ubjson/default.nix
 
-diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
-index c2f2c9451bdc..fa219a94513d 100644
---- a/pkgs/development/python-modules/txaio/default.nix
-+++ b/pkgs/development/python-modules/txaio/default.nix
-@@ -1,30 +1,55 @@
--{ lib, buildPythonPackage, fetchPypi, pytest, mock, six, twisted, isPy37, isPy27 }:
+diff --git a/pkgs/development/python-modules/py-ubjson/default.nix b/pkgs/development/python-modules/py-ubjson/default.nix
+new file mode 100644
+index 000000000000..4efa2b8b6fdb
+--- /dev/null
++++ b/pkgs/development/python-modules/py-ubjson/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, mock
-+, pytest-asyncio
++, fetchFromGitHub
 +, pytestCheckHook
-+, pythonOlder
-+, six
-+, twisted
-+, zope_interface
 +}:
- 
- buildPythonPackage rec {
-   pname = "txaio";
-   version = "21.2.1";
--  disabled = isPy27;
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7d6f89745680233f1c4db9ddb748df5e88d2a7a37962be174c0fd04c8dba1dc8";
-+    sha256 = "sha256-fW+JdFaAIz8cTbndt0jfXojSp6N5Yr4XTA/QTI26Hcg=";
-   };
- 
--  checkInputs = [ pytest mock ];
-+  propagatedBuildInputs = [
-+    six
-+    twisted
-+    zope_interface
-+  ];
- 
--  propagatedBuildInputs = [ six twisted ];
++
++buildPythonPackage rec {
++  pname = "py-ubjson";
++  version = "0.16.1";
++
++  src = fetchFromGitHub {
++    owner = "Iotic-Labs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1frn97xfa88zrfmpnvdk1pc03yihlchhph99bhjayvzlfcrhm5v3";
++  };
++
 +  checkInputs = [
-+    mock
-+    pytest-asyncio
 +    pytestCheckHook
 +  ];
++
++  pytestFlagsArray = [ "test/test.py" ];
++
++  pythonImportsCheck = [ "ubjson" ];
++
++  meta = with lib; {
++    description = "Universal Binary JSON draft-12 serializer for Python";
++    homepage = "https://github.com/Iotic-Labs/py-ubjson";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7249173d7072..2089342201dd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5260,6 +5260,8 @@ in {
  
--  checkPhase = ''
--    py.test -k "not test_sdist"
--  '';
-+  disabledTests = [
-+    # No real value
-+    "test_sdist"
-+    # Some tests seems out-dated and require additional data
-+    "test_as_future"
-+    "test_errback"
-+    "test_create_future"
-+    "test_callback"
-+    "test_immediate_result"
-+    "test_cancel"
-+  ];
+   py-air-control-exporter = callPackage ../development/python-modules/py-air-control-exporter { };
  
--  # Needs some fixing
--  doCheck = false;
-+  pythonImportsCheck = [ "txaio" ];
++  py-ubjson = callPackage ../development/python-modules/py-ubjson { };
++
+   py2bit = callPackage ../development/python-modules/py2bit { };
  
-   meta = with lib; {
--    description = "Utilities to support code that runs unmodified on Twisted and asyncio.";
--    homepage    = "https://github.com/crossbario/txaio";
--    license     = licenses.mit;
-+    description = "Utilities to support code that runs unmodified on Twisted and asyncio";
-+    homepage = "https://github.com/crossbario/txaio";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ nand0p ];
-   };
- }
+   py3buddy = toPythonModule (callPackage ../development/python-modules/py3buddy { });
