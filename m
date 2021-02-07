@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-checksums: 0.1.10 -> 0.1.11
-Date: Sun, 07 Feb 2021 01:12:02 +0000
-Message-ID: <112246.patch.de61f56ee2d8@nixpkgs.nixlore.dev>
-In-Reply-To: <112246@nixpkgs.nixlore.dev>
-References: <112246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] l2md: init at unstable-2020-07-31
+Date: Sun, 07 Feb 2021 01:16:37 +0000
+Message-ID: <112247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112246/commits/de61f56ee2d8d426b5c4d8ed0597b92c040b0fbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112247
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-checksums/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+l2md is a tool for converting public-inbox archives [1] to maildir
+messages.
 
-diff --git a/pkgs/development/libraries/aws-checksums/default.nix b/pkgs/development/libraries/aws-checksums/default.nix
-index bf50401a213e..75b26695e2f2 100644
---- a/pkgs/development/libraries/aws-checksums/default.nix
-+++ b/pkgs/development/libraries/aws-checksums/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-checksums";
--  version = "0.1.10";
-+  version = "0.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1f9scl5734pgjlsixspwljrrlndzhllwlfygdcr1gx5p0za08zjb";
-+    sha256 = "sha256-fXu7GI2UR9QiBGP2n2pEFRjz9ZwA+BAK9zxhNnoYWt4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+[1] https://80x24.org/public-inbox.git/about/
+
+Reviewed-by: William Casarin <jb55@jb55.com>
+Message-Id: 53327d3418ac20fa5e8f4c7bb524b6584c52c024.1612463858.git.public@yoctocell.xyz
+Link: https://lists.sr.ht/~andir/nixpkgs-dev/patches/20022
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112247
+base-commit: 2f5b03627ea53ebf105e6df0f6bf4b139c2d0db3
