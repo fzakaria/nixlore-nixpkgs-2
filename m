@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wayfire: 0.6.0 -> 0.7.0
-Date: Sun, 07 Feb 2021 21:38:23 +0000
-Message-ID: <112326.c774772692@nixpkgs.nixlore.dev>
-In-Reply-To: <112326@nixpkgs.nixlore.dev>
-References: <112326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiorecollect: init 1.0.2
+Date: Sun, 07 Feb 2021 21:47:50 +0000
+Message-ID: <112199.rc571705041@nixpkgs.nixlore.dev>
+In-Reply-To: <112199.rc571506194@nixpkgs.nixlore.dev>
+References: <112199@nixpkgs.nixlore.dev> <112199.rc571506194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112326#issuecomment-774772692
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112199#discussion_r571705041
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @alyssais -- Sorry for the bot posts here. I know you asked Sandro not to post these reports on your PRs if there was no build failure, and I was trying to honor that request as well, but there was a bug in my logic. It's now fixed, so these "everything is peachy" comments won't be posted on yours PRs again.
+> diff --git a/pkgs/development/python-modules/aiorecollect/default.nix b/pkgs/development/python-modules/aiorecollect/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  # Ignore the examples as they are prefixed with test_
+> +  pytestFlagsArray = [ "--ignore examples/" ];
+> +  pythonImportsCheck = [ "aiorecollect" ];
+> +
+> +  meta = with lib; {
+> +    description = " Python library for the Recollect Waste API";
 
-No worries! Thanks for being so considerate! :)
+Thanks, removed.
