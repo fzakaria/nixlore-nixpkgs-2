@@ -1,15 +1,15 @@
-From: "novoxd" <novoxd@users.noreply.github.com>
+From: "f4814" <f4814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vaapi + i915 is not working (again)
-Date: Sun, 07 Feb 2021 12:46:11 +0000
-Message-ID: <112031.c774668731@nixpkgs.nixlore.dev>
-In-Reply-To: <112031@nixpkgs.nixlore.dev>
-References: <112031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/quake3-server: Init
+Date: Sun, 07 Feb 2021 12:46:59 +0000
+Message-ID: <111951.c774668834@nixpkgs.nixlore.dev>
+In-Reply-To: <111951@nixpkgs.nixlore.dev>
+References: <111951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112031#issuecomment-774668731
-X-GitHub-Login: novoxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951#issuecomment-774668834
+X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, with correct `LIBVA_DRIVER_NAME=i965` the result is the same. It expected to libs have `_video.so` postfix.
+One additional question: Currently the option is called `services.quake3-server`, the `.nix` file is also called `quake3-server.nix`, but the created systemd service is called `q3ds.service`. Should have a single name for all of them? And is `quake3-server` better than just `quake3`?
