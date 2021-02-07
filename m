@@ -1,26 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
-Date: Sun, 07 Feb 2021 14:52:00 +0000
-Message-ID: <112148.rc571628761@nixpkgs.nixlore.dev>
-In-Reply-To: <112148.patch.d4ed7e3d6c96@nixpkgs.nixlore.dev>
-References: <112148@nixpkgs.nixlore.dev> <112148.patch.d4ed7e3d6c96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: 3.47 -> 3.49
+Date: Sun, 07 Feb 2021 14:52:11 +0000
+Message-ID: <112159.c774687217@nixpkgs.nixlore.dev>
+In-Reply-To: <112159@nixpkgs.nixlore.dev>
+References: <112159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#discussion_r571628761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112159#issuecomment-774687217
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
-> @@ -1,46 +1,60 @@
-> -{ lib, buildGoModule, fetchFromGitHub, go-bindata }:
-> -
-> +{ buildGoPackage, buildGoModule, fetchFromGitHub, lib }:
-> +
-> +let
-> +  # nixpkgs go-bindata causes issues with the waypoint-entrypoint
-> +  go-bindata = buildGoPackage rec {
-> +    pname = "go-bindata";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I just merged the PR that adds go-bindata globally. Can we use that here?
+Result of `nixpkgs-review pr 112159` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- cfitsio
+- gildas
+- gwyddion
