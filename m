@@ -1,45 +1,63 @@
-From: "Hedtke, Moritz" <Moritz.Hedtke@t-online.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Add mohe2015 as maintainer to step-ca and nixos/step-ca
-Date: Sun, 07 Feb 2021 18:59:18 +0000
-Message-ID: <112322.patch.01b1ddfa7019@nixpkgs.nixlore.dev>
-In-Reply-To: <112322@nixpkgs.nixlore.dev>
-References: <112322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nbxplorer: 2.1.46 -> 2.1.49 & btcpayserver: 1.0.5.9 -> 1.0.6.8
+Date: Sun, 07 Feb 2021 19:01:51 +0000
+Message-ID: <112319.c774735252@nixpkgs.nixlore.dev>
+In-Reply-To: <112319@nixpkgs.nixlore.dev>
+References: <112319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322/commits/01b1ddfa701914e7eb8a2cba1fcc084cc7aa1404
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112319#issuecomment-774735252
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/step-ca.nix | 2 ++
- pkgs/tools/security/step-ca/default.nix     | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 112319` at 60d22c24 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-index b749ec6e56d0..64eee11f5880 100644
---- a/nixos/modules/services/security/step-ca.nix
-+++ b/nixos/modules/services/security/step-ca.nix
-@@ -4,6 +4,8 @@ let
-   settingsFormat = (pkgs.formats.json { });
- in
- {
-+  meta.maintainers = with lib.maintainers; [ mohe2015 ];
-+
-   options = {
-     services.step-ca = {
-       enable = lib.mkEnableOption "the smallstep certificate authority server";
-diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-index 82afc06e1c51..84fe06e6c19c 100644
---- a/pkgs/tools/security/step-ca/default.nix
-+++ b/pkgs/tools/security/step-ca/default.nix
-@@ -49,7 +49,7 @@ buildGoModule rec {
-     description = "A private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management, so you can use TLS everywhere & SSO for SSH";
-     homepage = "https://smallstep.com/certificates/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ cmcdragonkai ];
-+    maintainers = with maintainers; [ cmcdragonkai mohe2015 ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+  2 packages built:
+
+- btcpayserver <https://gist.github.com/d91ef7c0091f0f4ceebe1c90cca303af>
+- nbxplorer <https://gist.github.com/1f5b737aa775ed15198154c7d116e758>
+
+  4 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/blockchains/btcpayserver/default.nix:29:3:
+```
+   |
+29 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/blockchains/nbxplorer/default.nix:29:3:
+```
+   |
+29 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/blockchains/btcpayserver/default.nix:43:3:
+```
+   |
+43 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/blockchains/nbxplorer/default.nix:41:3:
+```
+   |
+41 |   installPhase = ''
+   |   ^
+```
