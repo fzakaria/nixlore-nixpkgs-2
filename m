@@ -1,35 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: 5.4.3 -> 5.5
-Date: Sun, 07 Feb 2021 10:44:20 +0000
-Message-ID: <112285.patch.8f4e68203bae@nixpkgs.nixlore.dev>
-In-Reply-To: <112285@nixpkgs.nixlore.dev>
-References: <112285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 6.43.0 -> 6.51.1
+Date: Sun, 07 Feb 2021 10:45:04 +0000
+Message-ID: <112282.c774652069@nixpkgs.nixlore.dev>
+In-Reply-To: <112282@nixpkgs.nixlore.dev>
+References: <112282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112285/commits/8f4e68203bae6ae038982e63b4fb5fac5ea62a7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112282#issuecomment-774652069
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/homebank/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112282` at 9b2976a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
-index 03c9445fe249..17c72e8a3306 100644
---- a/pkgs/applications/office/homebank/default.nix
-+++ b/pkgs/applications/office/homebank/default.nix
-@@ -2,10 +2,10 @@
- , libsoup, gnome3 }:
- 
- stdenv.mkDerivation rec {
--  name = "homebank-5.4.3";
-+  name = "homebank-5.5";
-   src = fetchurl {
-     url = "http://homebank.free.fr/public/${name}.tar.gz";
--    sha256 = "02wd569viwy6ncy0144z9nxr3zmpl4shkqhz7zzwyky4gknxf8lj";
-+    sha256 = "sha256-3tqmsCxQXNAsDsLdiyuk4MydH0WgHqsNpgqxvCp+bHU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+  3 packages built:
+
+- python37Packages.twilio <https://gist.github.com/cc965c4edb33873392c147be96144209>
+- python38Packages.twilio <https://gist.github.com/724372937811b718b43ff34439b23515>
+- python39Packages.twilio <https://gist.github.com/fc89065ea5694250c74c9bed3ec276e4>
