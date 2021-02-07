@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdupes: 1.19.0 -> 1.19.1
-Date: Sun, 07 Feb 2021 22:50:04 +0000
-Message-ID: <112144.merged.1612738204@nixpkgs.nixlore.dev>
-In-Reply-To: <112144@nixpkgs.nixlore.dev>
-References: <112144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update vscode and vscode ms-python.python extension
+Date: Sun, 07 Feb 2021 22:50:36 +0000
+Message-ID: <112183.c774782639@nixpkgs.nixlore.dev>
+In-Reply-To: <112183@nixpkgs.nixlore.dev>
+References: <112183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112144
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112183#issuecomment-774782639
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a6bd8652b42d92eec6026be3f9d61b35d784ad8.
+> Ok, so I assume this is fine now that this has been merged?
+
+I don't quite follow.
