@@ -1,15 +1,16 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.idea-ultimate: Needs FHS to run downloaded JDKs
-Date: Sat, 06 Feb 2021 14:35:03 +0000
-Message-ID: <93829.c774486555@nixpkgs.nixlore.dev>
-In-Reply-To: <93829@nixpkgs.nixlore.dev>
-References: <93829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea-ultimate: add zlib fhs
+Date: Sun, 07 Feb 2021 07:08:06 +0000
+Message-ID: <93832.c774618353@nixpkgs.nixlore.dev>
+In-Reply-To: <93832@nixpkgs.nixlore.dev>
+References: <93832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93829#issuecomment-774486555
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93832#issuecomment-774618353
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue
+Hey @mkg20001  I tried out this patch and there is one issue - it loads **whole** IntelliJ into chroot and that impacts the terminal as well :/
+I believe that LD_LIBRARY_PATH is the only option
