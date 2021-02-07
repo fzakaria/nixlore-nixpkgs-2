@@ -1,31 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jitsi-meet-electron: 2.3.1 -> 2.4.2
-Date: Sun, 07 Feb 2021 11:33:41 +0000
-Message-ID: <112289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jitsi-meet-electron: 2.3.1 -> 2.4.2
+Date: Sun, 07 Feb 2021 11:33:42 +0000
+Message-ID: <112289.patch.ab17d2143fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <112289@nixpkgs.nixlore.dev>
+References: <112289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112289/commits/ab17d2143fc8e895f007ea0f9d3519fbd2611e70
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112289
-base-commit: 237d5fa67a67c91d873eb756dcbb25b33423f57d
+ .../instant-messengers/jitsi-meet-electron/default.nix    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+index 7cb614f1d413..feffbe312d5e 100644
+--- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+@@ -2,19 +2,19 @@
+ , fetchurl
+ , appimageTools
+ , makeWrapper
+-, electron_9
++, electron_10
+ }:
+ 
+ let
+-  electron = electron_9;
++  electron = electron_10;
+ in
+ stdenv.mkDerivation rec {
+   pname = "jitsi-meet-electron";
+-  version = "2.3.1";
++  version = "2.4.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v${version}/jitsi-meet-x86_64.AppImage";
+-    sha256 = "0af87lvqw3sagi2cayripm62q17nfd841xz0ghvbixzfnqkvgf7x";
++    sha256 = "1lv3ca9qlggyb8vcg8zlxv46i8fgx5qrx7i7y71dlqblajalf42p";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
