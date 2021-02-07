@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfr: 0.150 -> 0.151
-Date: Sun, 07 Feb 2021 04:19:14 +0000
-Message-ID: <112259.patch.e5cd5b33ed4b@nixpkgs.nixlore.dev>
-In-Reply-To: <112259@nixpkgs.nixlore.dev>
-References: <112259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/generic: allowAliases should default to true if unset
+Date: Sun, 07 Feb 2021 04:19:45 +0000
+Message-ID: <112260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112259/commits/e5cd5b33ed4b9b86dfa3f02f710d7bd6b5a6e99d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112260
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/java/cfr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since the deprecation is fairly recent, we should warn by default.
 
-diff --git a/pkgs/development/tools/java/cfr/default.nix b/pkgs/development/tools/java/cfr/default.nix
-index 35ac0dbc6a51..68841d48d47e 100644
---- a/pkgs/development/tools/java/cfr/default.nix
-+++ b/pkgs/development/tools/java/cfr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cfr";
--  version = "0.150";
-+  version = "0.151";
- 
-   src = fetchurl {
-     url = "http://www.benf.org/other/cfr/cfr_${version}.jar";
--    sha256 = "09lq21phnhr374wb8gj355jsqj8c4m5m818r3pbr8f8zpaamjxfj";
-+    sha256 = "sha256-MW6QFbmvKVP8/0/oa/O7pwXzLnzSW9blNcaY3ool6Dc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Also fix the wording of the comment: stdenv.lib will be removed for the 21.11
+release, not just deprecated (as it already is deprecated).
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112260
+base-commit: afbeed62bb22ef8abec72c7ae1db5d6593f62357
