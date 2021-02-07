@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-bindata: use maintained copy
-Date: Sun, 07 Feb 2021 14:50:20 +0000
-Message-ID: <112164.merged.1612709420@nixpkgs.nixlore.dev>
-In-Reply-To: <112164@nixpkgs.nixlore.dev>
-References: <112164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clight: 4.1 -> 4.2
+Date: Sun, 07 Feb 2021 14:50:23 +0000
+Message-ID: <112254.c774686829@nixpkgs.nixlore.dev>
+In-Reply-To: <112254@nixpkgs.nixlore.dev>
+References: <112254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112254#issuecomment-774686829
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19ec821760bd281f4e528106f5074bf68a26a029.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 112254` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- clight
+- clightd
