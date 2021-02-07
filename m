@@ -1,43 +1,80 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] treewide: cleanup Adobe Flash Player
-Date: Sun, 07 Feb 2021 22:13:18 +0000
-Message-ID: <112335@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] firefox: remove flash support
+Date: Sun, 07 Feb 2021 22:13:19 +0000
+Message-ID: <112335.patch.76dc1086dc3f@nixpkgs.nixlore.dev>
+In-Reply-To: <112335@nixpkgs.nixlore.dev>
+References: <112335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112335/commits/76dc1086dc3f4fe74b7c3866c5768730d39c2a88
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Fixes: #110314
-
-###### Things done
-```
-- firefox: remove flash support
-- lib: remove mention of flashplayer in docs
-- doc: remove mentions of flashplayer
-- stdenv: remove mention of flashplayer (in comments)
-- flashplayer: drop
-- hal-flash: drop
-- qt48: remove flashplayerFix
-- qt5: remove flashplayerFix from qtwebkit
-- nixos.flashpolicyd: drop
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112335
-base-commit: 2c7411861566c2c06bd1a4ab57eac97bd56b7535
+ .../networking/browsers/firefox/wrapper.nix   | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 31cfe0247ee4..96a4e15adf87 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -2,7 +2,6 @@
+ , replace, fetchurl, zip, unzip, jq, xdg-utils, writeText
+ 
+ ## various stuff that can be plugged in
+-, flashplayer, hal-flash
+ , ffmpeg, xorg, alsaLib, libpulseaudio, libcanberra-gtk2, libglvnd, libnotify
+ , gnome3/*.gnome-shell*/
+ , browserpass, chrome-gnome-shell, uget-integrator, plasma5Packages, bukubrow, pipewire
+@@ -47,28 +46,31 @@ let
+     assert forceWayland -> (browser ? gtk3); # Can only use the wayland backend if gtk3 is being used
+ 
+     let
+-      enableAdobeFlash = cfg.enableAdobeFlash or false;
+       ffmpegSupport = browser.ffmpegSupport or false;
+       gssSupport = browser.gssSupport or false;
+       alsaSupport = browser.alsaSupport or false;
+       pipewireSupport = browser.pipewireSupport or false;
+ 
++      # FIXME: This should probably be an assertion now?
+       plugins =
+         let
+           removed = lib.filter (a: builtins.hasAttr a cfg) [
+-            "enableVLC"
++            "enableAdobeFlash"
++            "enableAdobeReader"
++            "enableBluejeans"
+             "enableDjvu"
++            "enableFriBIDPlugin"
++            "enableGoogleTalkPlugin"
+             "enableMPlayer"
+-            "jre"
++            "enableVLC"
+             "icedtea"
+-            "enableGoogleTalkPlugin"
+-            "enableFriBIDPlugin"
+-            "enableBluejeans"
+-            "enableAdobeReader"
++            "jre"
+           ];
+-        in if removed != []
+-           then throw "Your configuration mentions ${lib.concatMapStringsSep ", " (p: browserName + "." + p) removed}. All plugin related options, except for the adobe flash player, have been removed, since Firefox from version 52 onwards no longer supports npapi plugins (see https://support.mozilla.org/en-US/kb/npapi-plugins)."
+-           else lib.optional enableAdobeFlash flashplayer;
++        in if removed != [] then
++          throw "Your configuration mentions ${lib.concatMapStringsSep ", " (p: browserName + "." + p) removed}. All plugin related options have been removed, since Firefox from version 52 onwards no longer supports npapi plugins (see https://support.mozilla.org/en-US/kb/npapi-plugins)."
++        else
++          []
++        ;
+ 
+       nativeMessagingHosts =
+         ([ ]
+@@ -88,7 +90,6 @@ let
+             ++ lib.optional useGlvnd libglvnd
+             ++ lib.optionals (cfg.enableQuakeLive or false)
+             (with xorg; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib ])
+-            ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash
+             ++ lib.optional (config.pulseaudio or true) libpulseaudio
+             ++ lib.optional alsaSupport alsaLib
+             ++ pkcs11Modules;
