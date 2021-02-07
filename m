@@ -1,21 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zfs: 2.0.1 -> 2.0.2
-Date: Sun, 07 Feb 2021 20:46:54 +0000
-Message-ID: <111796.r585071450@nixpkgs.nixlore.dev>
-In-Reply-To: <111796@nixpkgs.nixlore.dev>
-References: <111796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.eventlet: 0.30.0 -> 0.30.1
+Date: Sun, 07 Feb 2021 20:53:10 +0000
+Message-ID: <111717.c774759011@nixpkgs.nixlore.dev>
+In-Reply-To: <111717@nixpkgs.nixlore.dev>
+References: <111717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111796#pullrequestreview-585071450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111717#issuecomment-774759011
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-tests pass
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I would love if nix just allows `/etc/protocols` to be inside the build environment. The file is largely static now.
