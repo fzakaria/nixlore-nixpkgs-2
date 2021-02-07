@@ -1,24 +1,15 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clight: 4.1 -> 4.2
-Date: Sun, 07 Feb 2021 05:37:19 +0000
-Message-ID: <112254.rc571548534@nixpkgs.nixlore.dev>
-In-Reply-To: <112254.patch.5662c1e2af77@nixpkgs.nixlore.dev>
-References: <112254@nixpkgs.nixlore.dev> <112254.patch.5662c1e2af77@nixpkgs.nixlore.dev>
+Date: Sun, 07 Feb 2021 05:37:24 +0000
+Message-ID: <112254.r584962481@nixpkgs.nixlore.dev>
+In-Reply-To: <112254@nixpkgs.nixlore.dev>
+References: <112254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112254#discussion_r571548534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112254#pullrequestreview-584962481
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clight/clightd.nix b/pkgs/applications/misc/clight/clightd.nix
-> @@ -48,15 +56,18 @@ stdenv.mkDerivation rec {
->      glib
->      udev
->      polkit
-> +    libusb
-
-```suggestion
-    libusb1
-```
+Changes requested.
