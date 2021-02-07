@@ -1,23 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: unzip buildInputs to nativeBuildInputs
-Date: Sun, 07 Feb 2021 18:22:12 +0000
-Message-ID: <112302.rc571661363@nixpkgs.nixlore.dev>
-In-Reply-To: <112302.patch.ecab2a2e0e73@nixpkgs.nixlore.dev>
-References: <112302@nixpkgs.nixlore.dev> <112302.patch.ecab2a2e0e73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ht-rust: init at 0.5.0
+Date: Sun, 07 Feb 2021 18:22:45 +0000
+Message-ID: <112110.rc571661449@nixpkgs.nixlore.dev>
+In-Reply-To: <112110.patch.2f840975669f@nixpkgs.nixlore.dev>
+References: <112110@nixpkgs.nixlore.dev> <112110.patch.2f840975669f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112302#discussion_r571661363
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112110#discussion_r571661449
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/debian-devscripts/default.nix b/pkgs/tools/misc/debian-devscripts/default.nix
-> @@ -16,7 +16,8 @@ in stdenv.mkDerivation rec {
->      sha256 = "0xy1nvqrnifx46g8ch69pk31by0va6hn10wpi1fkrsrgncanjjh1";
->    };
->  
-> -  buildInputs = [ unzip xz dpkg libxslt python setuptools makeWrapper curl gnupg diffutils ] ++
-> +  nativeBuildInputs = [ unzip ];
+> diff --git a/pkgs/tools/networking/ht-rust/default.nix b/pkgs/tools/networking/ht-rust/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = "ht";
+> +    rev = "v${version}";
+> +    sha256 = "cr/iavCRdFYwVR6Iemm1hLKqd0OFG1iDmxpQ9fiwOmU=";
+> +  };
+> +
+> +  cargoSha256 = "uB23/9AjPwCwf9ljE8ai7zJQZqE0SoBPzRqqBOXa9QA=";
+> +
+> +  buildInputs = [ ] ++ lib.optional stdenv.isDarwin Security;
 
-A tar.xz
+```
+buildInputs = lib.optional stdenv.isDarwin Security;
+```
+
+or even better:
+
+```
+buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+```
