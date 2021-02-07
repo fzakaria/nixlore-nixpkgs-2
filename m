@@ -1,27 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Cinnamon v4.8
-Date: Sun, 07 Feb 2021 18:12:27 +0000
-Message-ID: <112147.rc571659922@nixpkgs.nixlore.dev>
-In-Reply-To: <112147.rc571570665@nixpkgs.nixlore.dev>
-References: <112147@nixpkgs.nixlore.dev> <112147.rc571570665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ht-rust: init at 0.5.0
+Date: Sun, 07 Feb 2021 18:12:37 +0000
+Message-ID: <112110.c774724408@nixpkgs.nixlore.dev>
+In-Reply-To: <112110@nixpkgs.nixlore.dev>
+References: <112110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147#discussion_r571659922
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112110#issuecomment-774724408
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-> @@ -114,22 +110,18 @@ stdenv.mkDerivation rec {
-> [...]
-> -
->    configureFlags = [ "--disable-static" "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt" "--with-libxml=${libxml2.dev}/include/libxml2" "--enable-gtk-doc=no" ];
->  
->    postPatch = ''
-> -    substituteInPlace src/Makefile.am \
-> -      --replace "\$(libdir)/muffin" "${muffin}/lib/muffin"
-> -    patchShebangs autogen.sh
-> +    # substituteInPlace src/Makefile.am \
+> > > @ducaale I requested to change it from `ht-rust` to `ht-rs` because until yesterday if was called `ht-rs` in your README.
+> > 
+> > 
+> > I have changed back to ht-rust on author's request and also updated version to 0.5.0, confirmed working. I will also remove binary renaming depending on what @Mic92 suggests.
+> 
+> I would do a symlink if you want to keep compatibility.
 
-the build system is meson so the file doesn't exist. can be removed
+Done!
