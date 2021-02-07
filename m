@@ -1,27 +1,32 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsb: init at 1.2.0.9
-Date: Sun, 07 Feb 2021 17:39:27 +0000
-Message-ID: <112264.rc571652054@nixpkgs.nixlore.dev>
-In-Reply-To: <112264.rc571637070@nixpkgs.nixlore.dev>
-References: <112264@nixpkgs.nixlore.dev> <112264.rc571637070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxpanel: 0.10.0 -> 0.10.1
+Date: Sun, 07 Feb 2021 17:45:20 +0000
+Message-ID: <112316.c774717155@nixpkgs.nixlore.dev>
+In-Reply-To: <112316@nixpkgs.nixlore.dev>
+References: <112316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112264#discussion_r571652054
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112316#issuecomment-774717155
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    "--enable-pkg-config-install"
-> +    "--enable-matrix-types=all"
-> +  ]
-> +  ++ lib.optionals (zlib != null) [ "--with-zlib=${zlib}/lib/libz.so" ]
-> +  ++ lib.optionals (memHierarchy != "") [ "--with-memhinfo=${memHierarchy}" ];
-> +
-> +  # Ensure C/Fortran code is position-independent.
-> +  CFLAGS = [ "-fPIC" "-Ofast" ];
+Result of `nixpkgs-review pr 112316` at c295a1f4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How about the `FCFLAGS` for the fortran portion of the code? Does Nix have a `NIX_FCFLAGS_COMPILE`?
+  1 package built:
+
+- lxpanel <https://gist.github.com/1d3aef9ab3145771b2f42b5621cccea1>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/desktops/lxde/core/lxpanel/default.nix:31:5:
+```
+   |
+31 |     license = lib.licenses.gpl2;
+   |     ^
+```
