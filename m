@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upterm: init at 0.5.2
-Date: Sun, 07 Feb 2021 23:56:27 +0000
-Message-ID: <112346.rc571721734@nixpkgs.nixlore.dev>
-In-Reply-To: <112346.patch.c2206a145f08@nixpkgs.nixlore.dev>
-References: <112346@nixpkgs.nixlore.dev> <112346.patch.c2206a145f08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/snapserver: Add test of connection and buffer size setting
+Date: Sun, 07 Feb 2021 23:57:54 +0000
+Message-ID: <112344.r585098696@nixpkgs.nixlore.dev>
+In-Reply-To: <112344@nixpkgs.nixlore.dev>
+References: <112344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112346#discussion_r571721734
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112344#pullrequestreview-585098696
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/upterm/default.nix b/pkgs/tools/misc/upterm/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +
-> +  doCheck = true;
-> +
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  meta = with lib; {
-> +    description = "secure terminal-session sharing";
+Approved.
 
-```suggestion
-    description = "Secure terminal-session sharing";
-```
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
