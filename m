@@ -1,34 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsb: init at 1.2.0.9
-Date: Sun, 07 Feb 2021 15:49:15 +0000
-Message-ID: <112264.rc571637240@nixpkgs.nixlore.dev>
-In-Reply-To: <112264.patch.df310bb165cf@nixpkgs.nixlore.dev>
-References: <112264@nixpkgs.nixlore.dev> <112264.patch.df310bb165cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sharness: Init at 1.1.0-dev
+Date: Sun, 07 Feb 2021 15:50:19 +0000
+Message-ID: <112309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112264#discussion_r571637240
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112309
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    "--enable-octave-testing"
-> +    "--enable-sparse-blas-interface"
-> +    "--enable-fortran-module-install"
-> +    "--enable-pkg-config-install"
-> +    "--enable-matrix-types=all"
-> +  ]
-> +  ++ lib.optionals (zlib != null) [ "--with-zlib=${zlib}/lib/libz.so" ]
-> +  ++ lib.optionals (memHierarchy != "") [ "--with-memhinfo=${memHierarchy}" ];
+###### Motivation for this change
 
-Is there a use case when you would want to overwrite them? If not we can simplify this.
+A simple portable shell library to write and run tests adhering to the Test Anything Protocol.
 
-```suggestion
-    "--enable-matrix-types=all"
-    "--with-zlib=${zlib}/lib/libz.so"
-    "--with-memhinfo=${memHierarchy}"
-  ];
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112309
+base-commit: 77ffc4c2413dc4e1d269e1ec65d4b005188f8536
