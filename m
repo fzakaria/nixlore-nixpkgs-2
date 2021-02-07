@@ -1,49 +1,33 @@
-From: "Gytis Ivaskevicius" <me@gytis.io>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add gytis-ivaskevicius
-Date: Sun, 07 Feb 2021 08:06:21 +0000
-Message-ID: <112268.patch.6af5b71c6be0@nixpkgs.nixlore.dev>
-In-Reply-To: <112268@nixpkgs.nixlore.dev>
-References: <112268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] thunderbird, thunderbird-bin: 78.7.0 -> 78.7.1
+Date: Sun, 07 Feb 2021 08:09:33 +0000
+Message-ID: <112269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112268/commits/6af5b71c6be016620eb5fb40f8615e1f9f50a80e
-X-GitHub-Login: gytis-ivaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112269
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                 | 6 ++++++
- pkgs/applications/editors/jetbrains/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f46e36c9899e..19d64ba5c8ea 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3581,6 +3581,12 @@
-     githubId = 443978;
-     name = "Gabriel Volpe";
-   };
-+  gytis-ivaskevicius = {
-+    name = "Gytis Ivaskevicius";
-+    email = "me@gytis.io";
-+    github = "gytis-ivaskevicius";
-+    githubId = 23264966;
-+  };
-   hakuch = {
-     email = "hakuch@gmail.com";
-     github = "hakuch";
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 4707717d52be..bd229beb5f40 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -135,7 +135,7 @@ let
-           with JUnit, TestNG, popular SCMs, Ant & Maven. Also known
-           as IntelliJ.
-         '';
--        maintainers = with maintainers; [ edwtjo ];
-+        maintainers = with maintainers; [ edwtjo gytis-ivaskevicius ];
-         platforms = [ "x86_64-darwin" "i686-darwin" "i686-linux" "x86_64-linux" ];
-       };
-     });
+ #112101 for 20.09.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112269
+base-commit: 8e78c2cfbae71720869c35b6710d652bf28b37cc
