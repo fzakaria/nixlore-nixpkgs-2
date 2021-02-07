@@ -1,27 +1,19 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] system/boot: add includeDefaultModules option
-Date: Sun, 07 Feb 2021 11:15:01 +0000
-Message-ID: <111452.rc571599629@nixpkgs.nixlore.dev>
-In-Reply-To: <111452.rc571599218@nixpkgs.nixlore.dev>
-References: <111452@nixpkgs.nixlore.dev> <111452.rc571599218@nixpkgs.nixlore.dev>
+Date: Sun, 07 Feb 2021 11:32:26 +0000
+Message-ID: <111452.r585004188@nixpkgs.nixlore.dev>
+In-Reply-To: <111452@nixpkgs.nixlore.dev>
+References: <111452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111452#discussion_r571599629
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111452#pullrequestreview-585004188
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -156,6 +156,16 @@ in
-> [...]
->      };
-> 
-> +    boot.initrd.includeDefaultModules = mkOption {
-> +      type = types.bool;
-> +      default = true;
-> +      description = ''
-> +        This option, if set, adds a collection of default kernel modules
-> +        to `<option>boot.initrd.availableKernelModules</option>` and
+Approved.
 
-Done :+1:
+The diff looked already good. I just run a bunch of initrd tests, with and without `includeDefaultModules`, and all seems well.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
