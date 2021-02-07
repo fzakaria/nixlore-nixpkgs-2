@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: cleanup Adobe Flash Player
-Date: Sun, 07 Feb 2021 23:17:02 +0000
-Message-ID: <112335.rc571716714@nixpkgs.nixlore.dev>
-In-Reply-To: <112335.patch.77a76e2ff82e@nixpkgs.nixlore.dev>
-References: <112335@nixpkgs.nixlore.dev> <112335.patch.77a76e2ff82e@nixpkgs.nixlore.dev>
+Date: Sun, 07 Feb 2021 23:19:09 +0000
+Message-ID: <112335.rc571717037@nixpkgs.nixlore.dev>
+In-Reply-To: <112335.rc571716714@nixpkgs.nixlore.dev>
+References: <112335@nixpkgs.nixlore.dev> <112335.rc571716714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112335#discussion_r571716714
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112335#discussion_r571717037
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      <listitem><package>qt48</package></listitem>
 > +      <listitem><package>qt5.qtwebkit</package></listitem>
 
-[List items](https://tdg.docbook.org/tdg/5.1/listitem.html) need to contain a paragraph of sorts.
-```suggestion
-      <listitem><simpara><package>chromium</package></simpara></listitem>
-      <listitem><simpara><package>firefox</package></simpara></listitem>
-      <listitem><simpara><package>qt48</package></simpara></listitem>
-      <listitem><simpara><package>qt5.qtwebkit</package></simpara></listitem>
-```
+Fixed!
