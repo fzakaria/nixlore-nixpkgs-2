@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: 2.83 -> 2.84
-Date: Sun, 07 Feb 2021 03:18:35 +0000
-Message-ID: <111885.merged.1612667915@nixpkgs.nixlore.dev>
-In-Reply-To: <111885@nixpkgs.nixlore.dev>
-References: <111885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: add xdg_utils to runtime deps
+Date: Sun, 07 Feb 2021 05:34:34 +0000
+Message-ID: <112028.c774606246@nixpkgs.nixlore.dev>
+In-Reply-To: <112028@nixpkgs.nixlore.dev>
+References: <112028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111885
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112028#issuecomment-774606246
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 515df4313c83090097120ddc5be05d110d4869aa.
+@wamserma Hi, thanks heaps for the effort. I tried but it doesn't seem to work... I get the same error as before when trying to open a linked PDF.
