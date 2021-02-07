@@ -1,62 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.teslajsonpy: 0.11.0 -> 0.11.5
-Date: Sun, 07 Feb 2021 09:16:33 +0000
-Message-ID: <112275.patch.c695ad809a52@nixpkgs.nixlore.dev>
-In-Reply-To: <112275@nixpkgs.nixlore.dev>
-References: <112275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: makeWrapper buildInputs to nativeBuildInputs, makeWrapper: use proper shell when cross-compiling
+Date: Sun, 07 Feb 2021 09:18:51 +0000
+Message-ID: <112276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112275/commits/c695ad809a52b031d5b03ed87b476d17d8604c60
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112276
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/teslajsonpy/default.nix        | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
-index 08ef9975b228..46c8a2853b54 100644
---- a/pkgs/development/python-modules/teslajsonpy/default.nix
-+++ b/pkgs/development/python-modules/teslajsonpy/default.nix
-@@ -1,26 +1,37 @@
- { lib
- , aiohttp
- , backoff
-+, beautifulsoup4
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pytestCheckHook
- , wrapt
- }:
- 
- buildPythonPackage rec {
-   pname = "teslajsonpy";
--  version = "0.11.0";
-+  version = "0.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "zabuldon";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-yfaUa12doOvdFkbHHdOYcFcu86hYZtt2i0tya2ENjf4=";
-+    sha256 = "sha256-s0IZ1UNldYddaR3zJoYS6ey8Kjxd1fr4fOwf0gNNbow=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "dont-use-dummpy-module-bs4.patch";
-+      url = "https://github.com/zabuldon/teslajsonpy/pull/138/commits/f5a788e47d8338c8ebb06d954f802ba1ec614db3.patch";
-+      sha256 = "0rws7fhxmca8d5w0bkygx8scvzah3yvb3yfhn05qmp73mn3pmcb3";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     backoff
-+    beautifulsoup4
-     wrapt
-   ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112276
+base-commit: 06c2bba257d77f2aeada7f943244d9afd5998645
