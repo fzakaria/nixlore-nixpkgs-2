@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fltk: build with cmake and fix license
-Date: Sun, 07 Feb 2021 15:46:05 +0000
-Message-ID: <112307.rc571636761@nixpkgs.nixlore.dev>
-In-Reply-To: <112307.rc571636515@nixpkgs.nixlore.dev>
-References: <112307@nixpkgs.nixlore.dev> <112307.rc571636515@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling nixos for armv6l failing to build File-ShareDir
+Date: Sun, 07 Feb 2021 15:47:04 +0000
+Message-ID: <112173.c774696462@nixpkgs.nixlore.dev>
+In-Reply-To: <112173@nixpkgs.nixlore.dev>
+References: <112173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112307#discussion_r571636761
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112173#issuecomment-774696462
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
-> @@ -27,20 +17,34 @@ stdenv.mkDerivation {
-> [...]
-> +
-> +  fltk14 = generic rec {
-> +    version = "1.4.x-r13121";
-> +    src = fetchurl {
-> +      url = "https://www.fltk.org/pub/fltk/snapshots/fltk-${version}.tar.gz";
-> +      sha256 = "1v8wxvxcbk99i82x2v5fpqg5vj8n7g8a38g30ry7nzcjn5sf3r63";
-> +    };
-> +    #preConfigure = "make clean";
-
-Done, thanks!
+This is the same problem reported in https://github.com/NixOS/mobile-nixos/issues/284, but a fix still hasn't been found. I'll try to bisect the commit that introduced this regression.
