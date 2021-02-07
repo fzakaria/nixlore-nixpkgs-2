@@ -1,37 +1,79 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualization/amazon-init: enable option
-Date: Sun, 07 Feb 2021 21:38:11 +0000
-Message-ID: <112332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualization/amazon-init: enable option
+Date: Sun, 07 Feb 2021 21:38:12 +0000
+Message-ID: <112332.patch.a6766bee7bee@nixpkgs.nixlore.dev>
+In-Reply-To: <112332@nixpkgs.nixlore.dev>
+References: <112332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112332/commits/a6766bee7bee10903232660dd9f200da9cdc1210
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a non-functional, backwards-compatible change.
-
-This change adds the `enable` option to the `amazon-init` module.
-
-###### Motivation for this change
-
-To make it possible to disable the `amazon-init` service at bootup.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112332
-base-commit: 2df97e4b0ab73f0087af2e6f33e694140150db1b
+ nixos/modules/virtualisation/amazon-init.nix | 41 ++++++++++++++------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+index c5470b7af09b..be83607c0af7 100644
+--- a/nixos/modules/virtualisation/amazon-init.nix
++++ b/nixos/modules/virtualisation/amazon-init.nix
+@@ -1,6 +1,10 @@
+-{ config, pkgs, ... }:
++{ config, lib, pkgs, ... }:
++
++with lib;
+ 
+ let
++  cfg = config.virtualisation.amazon-init;
++
+   script = ''
+     #!${pkgs.runtimeShell} -eu
+ 
+@@ -41,20 +45,33 @@ let
+     nixos-rebuild switch
+   '';
+ in {
+-  systemd.services.amazon-init = {
+-    inherit script;
+-    description = "Reconfigure the system from EC2 userdata on startup";
+ 
+-    wantedBy = [ "multi-user.target" ];
+-    after = [ "multi-user.target" ];
+-    requires = [ "network-online.target" ];
++  options.virtualisation.amazon-init = {
++    enable = mkOption {
++      default = true;
++      type = types.bool;
++      description = ''
++        Enable or disable the amazon-init service.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.amazon-init = {
++      inherit script;
++      description = "Reconfigure the system from EC2 userdata on startup";
++
++      wantedBy = [ "multi-user.target" ];
++      after = [ "multi-user.target" ];
++      requires = [ "network-online.target" ];
+ 
+-    restartIfChanged = false;
+-    unitConfig.X-StopOnRemoval = false;
++      restartIfChanged = false;
++      unitConfig.X-StopOnRemoval = false;
+ 
+-    serviceConfig = {
+-      Type = "oneshot";
+-      RemainAfterExit = true;
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++      };
+     };
+   };
+ }
