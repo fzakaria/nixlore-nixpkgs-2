@@ -1,36 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ox: init at 0.2.7
-Date: Sun, 07 Feb 2021 12:32:05 +0000
-Message-ID: <112263.r585009284@nixpkgs.nixlore.dev>
-In-Reply-To: <112263@nixpkgs.nixlore.dev>
-References: <112263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libuchardet: disable tests on i686
+Date: Sun, 07 Feb 2021 12:33:57 +0000
+Message-ID: <112300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112263#pullrequestreview-585009284
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112300
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+This fixes the build for packages like mpv that depend on libuchardet transitively.
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112263#issuecomment-774665674)
-- [ ] all depending packages build
-- [x] tested on x86_64
-```bash
-...ew/pr-112263]$ ./results/ox/bin/ox -h
-Ox 0.2.7
-Author: Luke <https://github.com/curlpipe>
-An independent Rust powered text editor
-```
-Looks good to me. The naming could lead to a discussion as it could conflict with Ox, programming language. Ox is not Open Source, thus is only a minor issue.
+###### Things done
 
-Looks good to me.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112300
+base-commit: 7467ba0b1d7aa64dcb98b3c6235a33e1b4892a8a
