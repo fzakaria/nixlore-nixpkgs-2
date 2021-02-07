@@ -1,19 +1,28 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Snapcast:_v0.20.0_=E2=86=92_v0.23.0,_including_?= =?utf-8?q?various_fixes_to_nixos/snapserver?=
-Date: Fri, 05 Feb 2021 23:33:49 +0000
-Message-ID: <98962.c774344561@nixpkgs.nixlore.dev>
-In-Reply-To: <98962@nixpkgs.nixlore.dev>
-References: <98962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
+Date: Sun, 07 Feb 2021 21:04:53 +0000
+Message-ID: <98734.rc571695751@nixpkgs.nixlore.dev>
+In-Reply-To: <98734.patch.a9ce4c4a0ea0@nixpkgs.nixlore.dev>
+References: <98734@nixpkgs.nixlore.dev> <98734.patch.a9ce4c4a0ea0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98962#issuecomment-774344561
-X-GitHub-Login: zopieux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r571695751
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the swift resolution in the end! 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25866,6 +25866,8 @@ in
+>  
+>    zathura = callPackage ../applications/misc/zathura { };
+>  
+> +  zerobin = python3Packages.callPackage ../applications/networking/zerobin { };
 
-> I'm sorry that merging took so long.
+There's this rule of thumb that recommends using in this case:
 
-No worries, open-source work is best-effort.
+```nix
+  zerobin = callPackage ../.... { };
+```
+
+And use `python3Packages.buildPythonApplication` inside the expression.
