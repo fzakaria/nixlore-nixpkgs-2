@@ -1,61 +1,32 @@
-From: "nagromLobo" <nagromLobo@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zsh-prezto not building on x86_64-darwin nix-pkgs unstable
-Date: Sun, 07 Feb 2021 02:54:07 +0000
-Message-ID: <112253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clight: 4.1 -> 4.2
+Date: Sun, 07 Feb 2021 03:02:13 +0000
+Message-ID: <112254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112253
-X-GitHub-Login: nagromLobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112254
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/112117
 
-It looks like builds of `zsh-prezto` still expect files to be in the root of `$out` instead of their new location (at least for builds on macOS 10.16).
+###### Things done
 
-**To Reproduce**
-
-Steps to reproduce the behavior:
-
-1. Update nix-channel to latest unstable on macOS 10.16
-2. list `zsh-prezto` as a required package
-3.  try to build (I noticed this failure when using `home-manager`), and notice that it expects files to be in the root of `$out` instead of the new location. 
-I saw: 
-```
-error: opening file '/nix/store/5asnfm639ywhnycam5m4pcvhrgnkqmjd-zsh-prezto-unstable-2021-01-19/runcoms/zlogin': No such file or directory
-```
-
-**Expected behavior**
-
-Install should complete as expected, and not fail on missing expected files. 
-
-**Additional context**
-
-This appears to be related to this change here: https://github.com/NixOS/nixpkgs/pull/111264
-
-**Notify maintainers**
-
-@holymonson 
-
-**Metadata**
-
-- system: `"x86_64-darwin"`
- - host os: `Darwin 20.2.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.9`
- - channels(nagromlobo): `"home-manager, nixpkgs-21.03pre268255.e5b478271ea"`
- - nixpkgs: `/Users/nagromlobo/.nix-defexpr/channels/nixpkgs`
- 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- zsh-prezto
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112253
+GitHub: https://github.com/NixOS/nixpkgs/pull/112254
+base-commit: f0d8828b86c8105f722e9b1cceec50bcba1c9df6
