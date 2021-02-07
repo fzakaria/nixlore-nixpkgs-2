@@ -1,33 +1,29 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/vscode/generic.nix
-Date: Sun, 07 Feb 2021 13:08:59 +0000
-Message-ID: <112302.patch.068e264e6adc@nixpkgs.nixlore.dev>
-In-Reply-To: <112302@nixpkgs.nixlore.dev>
-References: <112302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viu: 1.2.1 -> 1.3.0
+Date: Sun, 07 Feb 2021 13:15:33 +0000
+Message-ID: <112287.r585013696@nixpkgs.nixlore.dev>
+In-Reply-To: <112287@nixpkgs.nixlore.dev>
+References: <112287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112302/commits/068e264e6adcd3c9db755350435fd08a9ed048cf
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112287#pullrequestreview-585013696
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
----
- pkgs/applications/editors/vscode/generic.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 1c44161820d0..39ed4e8032ea 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -60,7 +60,8 @@ in
-       '';
-     };
- 
--    buildInputs = [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages ++ [ libsecret libXScrnSaver ];
-+    buildInputs = [ libsecret libXScrnSaver ]
-+      ++ lib.optionals (!stdenv.isDarwin) ([ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages);
- 
-     runtimeDependencies = lib.optional (stdenv.isLinux) [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
- 
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112287#issuecomment-774669179)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-112287-1]$ curl https://raw.githubusercontent.com/NixOS/nixos-artwork/master/logo/nixos-social-preview.png -o logo.png
+...ew/pr-112287-1]$ ./results/viu/bin/viu --height 100 /home/fab/nixpkgs/logo.png
+[...]
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
