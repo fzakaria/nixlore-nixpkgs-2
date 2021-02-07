@@ -1,36 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-progs: 5.10 -> 5.10.1
-Date: Sun, 07 Feb 2021 02:39:43 +0000
-Message-ID: <112252.patch.e0401c38d900@nixpkgs.nixlore.dev>
-In-Reply-To: <112252@nixpkgs.nixlore.dev>
-References: <112252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.gradient: 1.4.0 -> 1.4.1
+Date: Sun, 07 Feb 2021 02:40:48 +0000
+Message-ID: <112057.r584934960@nixpkgs.nixlore.dev>
+In-Reply-To: <112057@nixpkgs.nixlore.dev>
+References: <112057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112252/commits/e0401c38d900ee8ede8e713b6b13b736ea6e5007
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112057#pullrequestreview-584934960
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index ec9cd7ca61ae..c55c1bc1c5d1 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "btrfs-progs";
--  version = "5.10";
-+  version = "5.10.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
--    sha256 = "sha256-5xoNbdUE86XZV/zpowKB62Hs+ZHIrzFf4AYaG5eh0CE=";
-+    sha256 = "sha256-E3nMcx/q5/RzrZ43yEW7+4czge9ns0Dxoi+8qaTaA0Q=";
-   };
- 
-   nativeBuildInputs = [
+The tests, the import check, the resulting executable all fail like this. This package needs work. @thoughtpolice
+```pytb
+[nix-shell:~/.cache/nixpkgs-review/pr-112057]$ ./results/python38Packages.gradient/bin/gradient 
+Traceback (most recent call last):
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/bin/.gradient-wrapped", line 6, in <module>
+    from gradient import main
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/__init__.py", line 4, in <module>
+    from .api_sdk import *
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/__init__.py", line 1, in <module>
+    from .clients import *
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/clients/__init__.py", line 1, in <module>
+    from .clusters import ClustersClient
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/clients/clusters.py", line 1, in <module>
+    from .base_client import BaseClient
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/clients/base_client.py", line 4, in <module>
+    from ..repositories.common import BaseRepository
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/repositories/__init__.py", line 1, in <module>
+    from .clusters import ListClusters
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/repositories/clusters.py", line 5, in <module>
+    from ..repositories.common import GetResource, ListResources
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/repositories/common.py", line 10, in <module>
+    from .. import serializers, sdk_exceptions
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/__init__.py", line 6, in <module>
+    from .experiment import BaseExperimentSchema, MultiNodeExperimentSchema, SingleNodeExperimentSchema, \
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/experiment.py", line 5, in <module>
+    from . import experiment_dataset
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/experiment_dataset.py", line 15, in <module>
+    class ExperimentDatasetSchema(BaseSchema):
+  File "/nix/store/jcv8wwi0ph78cfhkmwxy7wwr8bxwh9jp-python3.8-gradient-1.4.1/lib/python3.8/site-packages/gradient/api_sdk/serializers/experiment_dataset.py", line 26, in ExperimentDatasetSchema
+    tags = ma.fields.Nested(TagSchema, only="name", many=True, load_only=True)
+  File "/nix/store/2f7ynywwrw2isz3wp48n20y9wxnrbzmv-python3.8-marshmallow-3.9.1/lib/python3.8/site-packages/marshmallow/fields.py", line 489, in __init__
+    raise StringNotCollectionError('"only" should be a collection of strings.')
+marshmallow.exceptions.StringNotCollectionError: "only" should be a collection of strings.
+```
