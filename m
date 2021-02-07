@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fltk: build with cmake and fix license
-Date: Sun, 07 Feb 2021 15:44:45 +0000
-Message-ID: <112307.rc571636515@nixpkgs.nixlore.dev>
-In-Reply-To: <112307.patch.4847165a2d12@nixpkgs.nixlore.dev>
-References: <112307@nixpkgs.nixlore.dev> <112307.patch.4847165a2d12@nixpkgs.nixlore.dev>
+Date: Sun, 07 Feb 2021 15:46:05 +0000
+Message-ID: <112307.rc571636761@nixpkgs.nixlore.dev>
+In-Reply-To: <112307.rc571636515@nixpkgs.nixlore.dev>
+References: <112307@nixpkgs.nixlore.dev> <112307.rc571636515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112307#discussion_r571636515
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112307#discussion_r571636761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +    #preConfigure = "make clean";
 
-Can be removed
+Done, thanks!
