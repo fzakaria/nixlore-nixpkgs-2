@@ -1,17 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update vscode and vscode ms-python.python extension
-Date: Sun, 07 Feb 2021 22:50:36 +0000
-Message-ID: <112183.c774782639@nixpkgs.nixlore.dev>
-In-Reply-To: <112183@nixpkgs.nixlore.dev>
-References: <112183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.66.0.74 -> 8.68.0.100
+Date: Sun, 07 Feb 2021 22:53:06 +0000
+Message-ID: <112169.c774782955@nixpkgs.nixlore.dev>
+In-Reply-To: <112169@nixpkgs.nixlore.dev>
+References: <112169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112183#issuecomment-774782639
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112169#issuecomment-774782955
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, so I assume this is fine now that this has been merged?
-
-I don't quite follow.
+@SuperSandro2000: I'm not sure I understand why you took @mohe2015 work as you own. Your version has exactly the same content as @mohe2015's, however, only you user appear as the final author of the merged changeset. It seems wrong to me...
