@@ -1,24 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyopenuv: init at 2.0.1
-Date: Sun, 07 Feb 2021 14:53:39 +0000
-Message-ID: <112214.c774687543@nixpkgs.nixlore.dev>
-In-Reply-To: <112214@nixpkgs.nixlore.dev>
-References: <112214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
+Date: Sun, 07 Feb 2021 14:56:29 +0000
+Message-ID: <112148.rc571629410@nixpkgs.nixlore.dev>
+In-Reply-To: <112148.rc571628761@nixpkgs.nixlore.dev>
+References: <112148@nixpkgs.nixlore.dev> <112148.rc571628761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112214#issuecomment-774687543
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#discussion_r571629410
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
+> @@ -1,46 +1,60 @@
+> -{ lib, buildGoModule, fetchFromGitHub, go-bindata }:
+> -
+> +{ buildGoPackage, buildGoModule, fetchFromGitHub, lib }:
+> +
+> +let
+> +  # nixpkgs go-bindata causes issues with the waypoint-entrypoint
+> +  go-bindata = buildGoPackage rec {
+> +    pname = "go-bindata";
 
-Result of `nixpkgs-review pr 112214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.pyopenuv
-- python38Packages.pyopenuv
-- python39Packages.pyopenuv
+Yup its the same version. Ill rebase
