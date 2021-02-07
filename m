@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmic: 2.9.4 -> 2.9.5
-Date: Sun, 07 Feb 2021 08:53:22 +0000
-Message-ID: <112273.patch.07b50561d60f@nixpkgs.nixlore.dev>
-In-Reply-To: <112273@nixpkgs.nixlore.dev>
-References: <112273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wofi: 1.2.3 -> 1.2.4
+Date: Sun, 07 Feb 2021 08:57:12 +0000
+Message-ID: <112274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112273/commits/07b50561d60fa4aad7d295bf6e58e4cd7a77e0bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112274
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gmic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index 07d4d1dd303a..92956aa53e34 100644
---- a/pkgs/tools/graphics/gmic/default.nix
-+++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gmic";
--  version = "2.9.4";
-+  version = "2.9.5";
- 
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "https://gmic.eu/files/source/gmic_${version}.tar.gz";
--    sha256 = "1ixcdq16gmgh1brrb6mgdibypq9lvh8gnz86b5mmyxlnyi4fw2vr";
-+    sha256 = "sha256-KV/Ti6mPW+FASjug6q8Qfgra8L/TIyl/Y6JwANzQreE=";
-   };
- 
-   nativeBuildInputs = [
+Version bump.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112274
+base-commit: 8afeffa2b8b1788f0f24f27da0b4716d07618cdb
