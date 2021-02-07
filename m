@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: 2.12.7.2 -> 2.12.7.6
-Date: Sun, 07 Feb 2021 01:58:17 +0000
-Message-ID: <112107.merged.1612663097@nixpkgs.nixlore.dev>
-In-Reply-To: <112107@nixpkgs.nixlore.dev>
-References: <112107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.gusmobile: init at unstable-2020-03-17
+Date: Sun, 07 Feb 2021 02:02:24 +0000
+Message-ID: <112245.rc571516302@nixpkgs.nixlore.dev>
+In-Reply-To: <112245.patch.28bf8d8acc81@nixpkgs.nixlore.dev>
+References: <112245@nixpkgs.nixlore.dev> <112245.patch.28bf8d8acc81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112107
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112245#discussion_r571516302
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8709117c839db6a5b44a16b1a0f006b15ba52a5.
+> diff --git a/pkgs/development/python-modules/gusmobile/default.nix b/pkgs/development/python-modules/gusmobile/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  meta = with lib; {
+> +    homepage = "https://git.carcosa.net/jmcbray/gusmobile";
+> +    description = "A simple library for making Gemini protocol requests";
+> +    license = licenses.agpl3;
+> +    maintainers = [ jb55 ];
+> +  };
+> +
+> +}
+
+```suggestion
+  };
+}
+```
