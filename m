@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailutils: fix compilation on Darwin
-Date: Sun, 07 Feb 2021 02:16:21 +0000
-Message-ID: <112180.r584933798@nixpkgs.nixlore.dev>
-In-Reply-To: <112180@nixpkgs.nixlore.dev>
-References: <112180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tut: 0.0.14 -> 0.0.17
+Date: Sun, 07 Feb 2021 02:20:03 +0000
+Message-ID: <112089.c774577768@nixpkgs.nixlore.dev>
+In-Reply-To: <112089@nixpkgs.nixlore.dev>
+References: <112089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112180#pullrequestreview-584933798
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112089#issuecomment-774577768
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can we use buildGoModule here?
 
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+I'll give it a shot :smile:
