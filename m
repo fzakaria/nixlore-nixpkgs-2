@@ -1,29 +1,33 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viu: 1.2.1 -> 1.3.0
-Date: Sun, 07 Feb 2021 13:15:33 +0000
-Message-ID: <112287.r585013696@nixpkgs.nixlore.dev>
-In-Reply-To: <112287@nixpkgs.nixlore.dev>
-References: <112287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edir: init at 2.7.3
+Date: Sun, 07 Feb 2021 13:19:24 +0000
+Message-ID: <112290.rc571616410@nixpkgs.nixlore.dev>
+In-Reply-To: <112290.patch.6e4a887d09c7@nixpkgs.nixlore.dev>
+References: <112290@nixpkgs.nixlore.dev> <112290.patch.6e4a887d09c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112287#pullrequestreview-585013696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112290#discussion_r571616410
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/edir/default.nix b/pkgs/tools/misc/edir/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "06nsy9ikljc437368l38hsw75whacn3j6jwmdgg766q61pnifhkp";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Program to rename and remove files and directories using your editor";
+> +    homepage = "https://github.com/bulletmark/edir";
+> +    license = licenses.gpl3;
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112287#issuecomment-774669179)
-- [ ] all depending packages build
-- [x] tested on x86_64
+The [README](https://github.com/bulletmark/edir#license) says:
 
-```bash
-...ew/pr-112287-1]$ curl https://raw.githubusercontent.com/NixOS/nixos-artwork/master/logo/nixos-social-preview.png -o logo.png
-...ew/pr-112287-1]$ ./results/viu/bin/viu --height 100 /home/fab/nixpkgs/logo.png
-[...]
+> , either version 3 of the License, or any later version. 
+
+```suggestion
+    license = licenses.gpl3Plus;
 ```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
