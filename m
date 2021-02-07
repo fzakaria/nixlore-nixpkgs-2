@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/generic: throw when using stdenv.lib and disallowing aliases
-Date: Sun, 07 Feb 2021 03:30:26 +0000
-Message-ID: <111447.c774587075@nixpkgs.nixlore.dev>
-In-Reply-To: <111447@nixpkgs.nixlore.dev>
-References: <111447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system/boot: add includeDefaultModules option
+Date: Sun, 07 Feb 2021 08:53:19 +0000
+Message-ID: <111452.c774637277@nixpkgs.nixlore.dev>
+In-Reply-To: <111452@nixpkgs.nixlore.dev>
+References: <111452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111447#issuecomment-774587075
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111452#issuecomment-774637277
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been hot-fixed in #112255
+No problem, the comments are back. @rnhmjoj, please take another look.
