@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove go_bootstrap from all-packages.nix
-Date: Sun, 07 Feb 2021 09:49:00 +0000
-Message-ID: <110794.c774644435@nixpkgs.nixlore.dev>
-In-Reply-To: <110794@nixpkgs.nixlore.dev>
-References: <110794@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant service fails to restart on i686
+Date: Sun, 07 Feb 2021 12:28:12 +0000
+Message-ID: <110736.c774666416@nixpkgs.nixlore.dev>
+In-Reply-To: <110736@nixpkgs.nixlore.dev>
+References: <110736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110794#issuecomment-774644435
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110736#issuecomment-774666416
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I expect that we'll need to make some changes here soon anyway
+> I think the problem is you haven't specified either `wireless.userControlled.enable = true`
 
-Maybe someone can just implement the change suggested in this issue until someone gets around to make those further changes. Shouldn't be too much work and would allow us to close a bunch of issues.
+The user experiencing this problem reported that this fixed it, thanks.
