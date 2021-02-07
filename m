@@ -1,17 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] vscode-extensions: Update/add extensions
-Date: Sun, 07 Feb 2021 02:21:49 +0000
-Message-ID: <112230.c774577952@nixpkgs.nixlore.dev>
-In-Reply-To: <112230@nixpkgs.nixlore.dev>
-References: <112230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.helper: 2.4.2 -> 2.5.0
+Date: Sun, 07 Feb 2021 02:22:49 +0000
+Message-ID: <112058.merged.1612664569@nixpkgs.nixlore.dev>
+In-Reply-To: <112058@nixpkgs.nixlore.dev>
+References: <112058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112230#issuecomment-774577952
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112058
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To comply with the contributing guide each package update and addition needs to be its own commit. The formatting changes should also get their own commit.
-
-Understandable, I'll split it tomorrow :) and I guess I'll get rid of the formatting changes too.
+Merged into master as 2f5b03627ea53ebf105e6df0f6bf4b139c2d0db3.
