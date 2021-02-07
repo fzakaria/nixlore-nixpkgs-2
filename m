@@ -1,24 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbxplorer: 2.1.46 -> 2.1.49 & btcpayserver: 1.0.5.9 -> 1.0.6.8
-Date: Sun, 07 Feb 2021 20:56:55 +0000
-Message-ID: <112319.r585074600@nixpkgs.nixlore.dev>
-In-Reply-To: <112319@nixpkgs.nixlore.dev>
-References: <112319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sundials: 5.6.1 -> 5.7.0
+Date: Sun, 07 Feb 2021 20:57:21 +0000
+Message-ID: <112286.merged.1612731441@nixpkgs.nixlore.dev>
+In-Reply-To: <112286@nixpkgs.nixlore.dev>
+References: <112286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112319#pullrequestreview-585074600
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112286
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm getting the same `deps.nix` results when running `update.sh` for `nbxplorer` and `btcpayserver` (with the mentioned manual edit).
-
-The package builds and passes the nix-bitcoin VM test suite.
-You can run the tests with [this self-contained script](https://gist.github.com/c98d4a0a5d47db247a0ad5592b516b73).
-
-I've [reported the](https://github.com/btcpayserver/btcpayserver/issues/2262) `dotnet restore` bug.
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+Merged into master as 2dbbb65c85920c6bd9f534d81b6d687712d11df2.
