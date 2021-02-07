@@ -1,38 +1,35 @@
 From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wofi: 1.2.3 -> 1.2.4
-Date: Sun, 07 Feb 2021 08:57:13 +0000
-Message-ID: <112274.patch.f824cc129f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wofi: adjust license to gpl3Only
+Date: Sun, 07 Feb 2021 08:57:14 +0000
+Message-ID: <112274.patch.beae3ff5dd1a@nixpkgs.nixlore.dev>
 In-Reply-To: <112274@nixpkgs.nixlore.dev>
 References: <112274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112274/commits/f824cc129f66a080ed4739a1ceee3cb8ebb95138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112274/commits/beae3ff5dd1aa1af60aeb30cfc409caa4d1a30d0
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump.
+[1] does not have the "or any later version" suffix, so wofi is
+gpl3Only.
+
+[1]: https://hg.sr.ht/~scoopta/wofi/browse/COPYING.md?rev=tip
 ---
- pkgs/applications/misc/wofi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/wofi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/wofi/default.nix b/pkgs/applications/misc/wofi/default.nix
-index 7b9e38c87d17..f80e8191dc4b 100644
+index f80e8191dc4b..d8af28093b9e 100644
 --- a/pkgs/applications/misc/wofi/default.nix
 +++ b/pkgs/applications/misc/wofi/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wofi";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchhg {
-     url = "https://hg.sr.ht/~scoopta/wofi";
-     rev = "v${version}";
--    sha256 = "0glpb2gf5n78s01z3rn614ak8ibxhfr824gy6xlljbxclgds264i";
-+    sha256 = "1bnf078fg1kwslzwm1mjxwcqqq3bhk1dzymwfw9gk3brqbxrl75c";
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A launcher/menu program for wlroots based wayland compositors such as sway";
+     homepage = "https://hg.sr.ht/~scoopta/wofi";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ elyhaka ];
+     platforms = with platforms; linux;
    };
- 
-   nativeBuildInputs = [ pkg-config meson ninja wrapGAppsHook installShellFiles ];
