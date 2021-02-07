@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reckon: 0.6.0 -> 0.7.1
-Date: Sun, 07 Feb 2021 20:06:26 +0000
-Message-ID: <112292.merged.1612728386@nixpkgs.nixlore.dev>
-In-Reply-To: <112292@nixpkgs.nixlore.dev>
-References: <112292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.138.2 -> 0.138.4
+Date: Sun, 07 Feb 2021 20:07:43 +0000
+Message-ID: <112141.merged.1612728463@nixpkgs.nixlore.dev>
+In-Reply-To: <112141@nixpkgs.nixlore.dev>
+References: <112141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112141
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0dcfbcd3df802dfed06cd693dd003b378c14ff1.
+Merged into master as 6fea96cbd01942200bf824671bb90ac7369638a3.
