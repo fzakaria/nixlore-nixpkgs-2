@@ -1,15 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.mautrix: 0.8.11 -> 0.8.12
-Date: Sun, 07 Feb 2021 01:49:31 +0000
-Message-ID: <112090.merged.1612662571@nixpkgs.nixlore.dev>
-In-Reply-To: <112090@nixpkgs.nixlore.dev>
-References: <112090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-sampledatahelper: fix build
+Date: Sun, 07 Feb 2021 01:53:47 +0000
+Message-ID: <112135.r584932727@nixpkgs.nixlore.dev>
+In-Reply-To: <112135@nixpkgs.nixlore.dev>
+References: <112135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112135#pullrequestreview-584932727
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf046a17669e7752a6ccc4fdb5ce69bb3501db16.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
