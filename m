@@ -1,32 +1,36 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] python.pkgs.fiat: init at dolfin's version
-Date: Sun, 07 Feb 2021 04:40:42 +0000
-Message-ID: <112262.patch.39e6ac0dc876@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] python.pkgs.ufl: init at dolfin's version
+Date: Sun, 07 Feb 2021 04:40:43 +0000
+Message-ID: <112262.patch.92e8c1db7c2e@nixpkgs.nixlore.dev>
 In-Reply-To: <112262@nixpkgs.nixlore.dev>
 References: <112262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262/commits/39e6ac0dc87693907d9531db3107c1f7d732d1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112262/commits/92e8c1db7c2eb764e6082a8c3aa820ac934f369b
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python.pkgs.fiat: get licenses correct
+python.pkgs.ufl: get licenses correct
 
-python.pkgs.fiat: correct licenses
+python.pkgs.ufl: use with lib
+
+python.pkgs.ufl: correct licenses
+
+python.pkgs.ufl: add pythonImportsCheck
 ---
- .../python-modules/fiat/default.nix           | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/fiat/default.nix
+ .../python-modules/ufl/default.nix            | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ufl/default.nix
 
-diff --git a/pkgs/development/python-modules/fiat/default.nix b/pkgs/development/python-modules/fiat/default.nix
+diff --git a/pkgs/development/python-modules/ufl/default.nix b/pkgs/development/python-modules/ufl/default.nix
 new file mode 100644
-index 000000000000..f53fecbcfe29
+index 000000000000..7cd3a4b19308
 --- /dev/null
-+++ b/pkgs/development/python-modules/fiat/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/ufl/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, lib
 +, fetchurl
@@ -35,48 +39,42 @@ index 000000000000..f53fecbcfe29
 +}:
 +
 +python3Packages.buildPythonPackage rec {
-+  pname = "fiat";
++  pname = "ufl";
 +  inherit (dolfin) version;
 +
 +  src = fetchurl {
-+    url = "https://bitbucket.org/fenics-project/fiat/downloads/fiat-${version}.tar.gz";
-+    sha256 = "1sbi0fbr7w9g9ajr565g3njxrc3qydqjy3334vmz5xg0rd3106il";
++    url = "https://bitbucket.org/fenics-project/ufl/downloads/ufl-${version}.tar.gz";
++    sha256 = "04daxwg4y9c51sdgvwgmlc82nn0fjw7i2vzs15ckdc7dlazmcfi1";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [ numpy six sympy ];
++  propagatedBuildInputs = with python3Packages; [ numpy six ];
 +
 +  checkInputs = with python3Packages; [ pytest ];
 +
-+  preCheck = ''
-+    # Workaround pytest 4.6.3 issue.
-+    # See: https://bitbucket.org/fenics-project/fiat/pull-requests/59
-+    rm test/unit/test_quadrature.py
-+    rm test/unit/test_reference_element.py
-+    rm test/unit/test_fiat.py
-+  '';
-+
 +  checkPhase = ''
 +    runHook preCheck
-+    py.test test/unit/
++    py.test test/
 +    runHook postCheck
 +  '';
 +
++  pythonImportsCheck = [ "ufl" ];
++
 +  meta = with lib; {
-+    description = "Automatic generation of arbitrary order instances of the Lagrange elements on lines, triangles, and tetrahedra";
++    description = "A domain-specific language for finite element variational forms";
 +    homepage = "https://fenicsproject.org/";
 +    license = with licenses; [ lgpl3Plus ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f79a16e9d63..ce35f6951021 100644
+index ce35f6951021..aaf18299f16f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2369,6 +2369,8 @@ in {
+@@ -8405,6 +8405,8 @@ in {
+     inherit (pkgs.xorg) libX11 libXext;
+   };
  
-   ffmpeg-progress-yield = callPackage ../development/python-modules/ffmpeg-progress-yield { };
- 
-+  fiat = callPackage ../development/python-modules/fiat { };
++  ufl = callPackage ../development/python-modules/ufl { };
 +
-   fido2 = callPackage ../development/python-modules/fido2 { };
+   ufonormalizer = callPackage ../development/python-modules/ufonormalizer { };
  
-   filebrowser_safe = callPackage ../development/python-modules/filebrowser_safe { };
+   ufoprocessor = callPackage ../development/python-modules/ufoprocessor { };
