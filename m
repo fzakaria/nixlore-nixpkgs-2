@@ -1,27 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docutils: add licensing details
-Date: Sun, 07 Feb 2021 02:48:08 +0000
-Message-ID: <112009.rc571520611@nixpkgs.nixlore.dev>
-In-Reply-To: <112009.rc570894433@nixpkgs.nixlore.dev>
-References: <112009@nixpkgs.nixlore.dev> <112009.rc570894433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pixelmatch: init at 0.2.2
+Date: Sun, 07 Feb 2021 02:54:45 +0000
+Message-ID: <111958.r584935659@nixpkgs.nixlore.dev>
+In-Reply-To: <111958@nixpkgs.nixlore.dev>
+References: <111958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112009#discussion_r571520611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111958#pullrequestreview-584935659
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
-> @@ -29,9 +29,10 @@ buildPythonPackage rec {
-> [...]
->    '';
->  
-> -  meta = {
-> +  meta = with lib; {
->      description = "Python Documentation Utilities";
->      homepage = "http://docutils.sourceforge.net/";
-> -    maintainers = with lib.maintainers; [ AndersonTorres ];
-> +    license = with licenses; [ publicDomain bsd2 psfl gpl3Plus ];
+Approved.
 
-Please clarify.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
