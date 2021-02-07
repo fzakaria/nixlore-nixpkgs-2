@@ -1,37 +1,58 @@
-From: "guyonvarch" <guyonvarch@users.noreply.github.com>
+From: "Joris" <joris@guyonvarch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edir: init at 2.7.3
-Date: Sun, 07 Feb 2021 11:34:58 +0000
-Message-ID: <112290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edir: init at 2.7.3
+Date: Sun, 07 Feb 2021 11:34:59 +0000
+Message-ID: <112290.patch.6e4a887d09c7@nixpkgs.nixlore.dev>
+In-Reply-To: <112290@nixpkgs.nixlore.dev>
+References: <112290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112290/commits/6e4a887d09c765da35b6548fb084dabc6cad5a26
 X-GitHub-Login: guyonvarch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[edir](https://github.com/bulletmark/edir) is a command line utility to rename, remove, and copy filenames and directories using your text editor.
-
-I am using `edir` with a local derivation since some months ago.
-
-See [AUR](https://aur.archlinux.org/packages/edir/).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112290
-base-commit: ca1e41de74add2e34a81deb3dc6c423c619b4ab6
+ pkgs/tools/misc/edir/default.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/tools/misc/edir/default.nix
+
+diff --git a/pkgs/tools/misc/edir/default.nix b/pkgs/tools/misc/edir/default.nix
+new file mode 100644
+index 000000000000..7cd621be76a8
+--- /dev/null
++++ b/pkgs/tools/misc/edir/default.nix
+@@ -0,0 +1,19 @@
++{ lib, python3Packages }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "edir";
++  version = "2.7.3";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "06nsy9ikljc437368l38hsw75whacn3j6jwmdgg766q61pnifhkp";
++  };
++
++  meta = with lib; {
++    description = "Program to rename and remove files and directories using your editor";
++    homepage = "https://github.com/bulletmark/edir";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ guyonvarch ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1bf3fd5e4b93..9b3d72711708 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3738,6 +3738,8 @@ in
+ 
+   edid-generator = callPackage ../tools/misc/edid-generator { };
+ 
++  edir = callPackage ../tools/misc/edir { };
++
+   editres = callPackage ../tools/graphics/editres { };
+ 
+   edit = callPackage ../applications/editors/edit { };
