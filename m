@@ -1,15 +1,22 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.66.0.74 -> 8.68.0.100
-Date: Sun, 07 Feb 2021 23:44:12 +0000
-Message-ID: <112169.c774790300@nixpkgs.nixlore.dev>
-In-Reply-To: <112169@nixpkgs.nixlore.dev>
-References: <112169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: cleanup Adobe Flash Player
+Date: Sun, 07 Feb 2021 23:45:08 +0000
+Message-ID: <112335.c774790448@nixpkgs.nixlore.dev>
+In-Reply-To: <112335@nixpkgs.nixlore.dev>
+References: <112335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112169#issuecomment-774790300
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112335#issuecomment-774790448
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mohe2015: Ok, I see, it even had the "Merge pull request #112169 from mohe2015/skypeforlinux " summary + the original commit as a parent which I apparently failed to notice.
+Some things that I didn't think about earlier.
+
+ * Should the module get an `mkRemovedOptionModule`? 
+ * Should the packages removed be aliased with a throw?
+
+I'm not entirely sure whether we have a written policy about this. I personally think that any removed attribute should get aliased accordingly to the type of change. Same for modules.
+
+Anyone else having opinions for/against?
