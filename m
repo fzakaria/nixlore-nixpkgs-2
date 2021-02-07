@@ -1,19 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.3.1 -> 3.3.2 (security, CVE-2020-36242)
-Date: Sun, 07 Feb 2021 19:07:34 +0000
-Message-ID: <112321.c774737283@nixpkgs.nixlore.dev>
-In-Reply-To: <112321@nixpkgs.nixlore.dev>
-References: <112321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
+Date: Sun, 07 Feb 2021 19:28:30 +0000
+Message-ID: <112322.c774742687@nixpkgs.nixlore.dev>
+In-Reply-To: <112322@nixpkgs.nixlore.dev>
+References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112321#issuecomment-774737283
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-774742687
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 3.3.2 adds only one new commit with the small fix btw:
-https://github.com/pyca/cryptography/commit/82b6ce28389f0a317bc55ba2091a74b346db7cae#diff-b81ebda89021aab11aceb5d95cf253b81f9dcdf630468c0483af411cc5005662
+Result of `nixpkgs-review pr 112322` at 91acf595 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-So I guess we could merge this into `staging-next` to still get it into #112095 (cc @mweinelt).
-**Edit:** I rebased and force-pushed so that this PR can also be merged into `staging-next` (feel free to change the base/target branch via the GitHub UI).
+  1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- step-ca <https://gist.github.com/665f67d258d766fbb59f8dba67602052>
