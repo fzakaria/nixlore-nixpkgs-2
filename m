@@ -1,26 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.2.0 -> 0.2.1
-Date: Sun, 07 Feb 2021 17:01:24 +0000
-Message-ID: <112148.rc571646810@nixpkgs.nixlore.dev>
-In-Reply-To: <112148.rc571628761@nixpkgs.nixlore.dev>
-References: <112148@nixpkgs.nixlore.dev> <112148.rc571628761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbpst: drop
+Date: Sun, 07 Feb 2021 17:01:35 +0000
+Message-ID: <112127.merged.1612717295@nixpkgs.nixlore.dev>
+In-Reply-To: <112127@nixpkgs.nixlore.dev>
+References: <112127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112148#discussion_r571646810
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112127
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
-> @@ -1,46 +1,60 @@
-> -{ lib, buildGoModule, fetchFromGitHub, go-bindata }:
-> -
-> +{ buildGoPackage, buildGoModule, fetchFromGitHub, lib }:
-> +
-> +let
-> +  # nixpkgs go-bindata causes issues with the waypoint-entrypoint
-> +  go-bindata = buildGoPackage rec {
-> +    pname = "go-bindata";
-
-rebased
+Merged into master as 77ffc4c2413dc4e1d269e1ec65d4b005188f8536.
