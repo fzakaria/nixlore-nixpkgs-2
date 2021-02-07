@@ -1,27 +1,15 @@
-From: "f4814" <f4814@users.noreply.github.com>
+From: "novoxd" <novoxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/quake3-server: Init
-Date: Sun, 07 Feb 2021 12:45:05 +0000
-Message-ID: <111951.rc571611309@nixpkgs.nixlore.dev>
-In-Reply-To: <111951.rc571454686@nixpkgs.nixlore.dev>
-References: <111951@nixpkgs.nixlore.dev> <111951.rc571454686@nixpkgs.nixlore.dev>
+Subject: Re: vaapi + i915 is not working (again)
+Date: Sun, 07 Feb 2021 12:46:11 +0000
+Message-ID: <112031.c774668731@nixpkgs.nixlore.dev>
+In-Reply-To: <112031@nixpkgs.nixlore.dev>
+References: <112031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951#discussion_r571611309
-X-GitHub-Login: f4814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112031#issuecomment-774668731
+X-GitHub-Login: novoxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/quake3-server.nix b/nixos/modules/services/games/quake3-server.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +        '';
-> +      };
-> +
-> +      extraConfig = mkOption {
-> +        type = types.lines;
-> +        default = "";
-> +        description = ''
-> +          Extra configuration options.
-
-Finding documentation for such an old engine/game is pretty hard. You can use `cvarlist 1` via rcon to get a list of possible cvars. Maybe we could mention that?
+Anyway, with correct `LIBVA_DRIVER_NAME=i965` the result is the same. It expected to libs have `_video.so` postfix.
