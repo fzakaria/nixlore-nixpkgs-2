@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Sun, 07 Feb 2021 05:06:26 +0000
-Message-ID: <109561.c774598054@nixpkgs.nixlore.dev>
-In-Reply-To: <109561@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden_rs: 1.17.0 -> 1.18.0
+Date: Sun, 07 Feb 2021 07:25:22 +0000
+Message-ID: <109737.c774626406@nixpkgs.nixlore.dev>
+In-Reply-To: <109737@nixpkgs.nixlore.dev>
+References: <109737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-774598054
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109737#issuecomment-774626406
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is a server application, can you add systemd sandboxing to it? This might be better left as an upgrade to be made later, but it should be considered. See #93293 for similar sandboxing.
+1.19 is out now
