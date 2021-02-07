@@ -1,42 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cinnabar: 0.5.4 -> 0.5.6
-Date: Sun, 07 Feb 2021 20:30:33 +0000
-Message-ID: <112329.c774755210@nixpkgs.nixlore.dev>
-In-Reply-To: <112329@nixpkgs.nixlore.dev>
-References: <112329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfs-tools-ng: 1.0.1 -> 1.0.4
+Date: Sun, 07 Feb 2021 20:30:51 +0000
+Message-ID: <112328.merged.1612729851@nixpkgs.nixlore.dev>
+In-Reply-To: <112328@nixpkgs.nixlore.dev>
+References: <112328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112329#issuecomment-774755210
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112329` at 79768cc9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- git-cinnabar <https://gist.github.com/8673f427dafa7ecf7a840109d7c316a6>
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix:29:3:
-```
-   |
-29 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix:46:5:
-```
-   |
-46 |     license = licenses.gpl2;
-   |     ^
-```
+Merged into master as 4ab8d1f13d0c449342d79d8cc8c500229ac51570.
