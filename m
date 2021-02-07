@@ -1,15 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] pythonPackages.ddt: fix tests
-Date: Sun, 07 Feb 2021 02:41:27 +0000
-Message-ID: <112055.merged.1612665687@nixpkgs.nixlore.dev>
-In-Reply-To: <112055@nixpkgs.nixlore.dev>
-References: <112055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docutils: add licensing details
+Date: Sun, 07 Feb 2021 02:48:08 +0000
+Message-ID: <112009.rc571520611@nixpkgs.nixlore.dev>
+In-Reply-To: <112009.rc570894433@nixpkgs.nixlore.dev>
+References: <112009@nixpkgs.nixlore.dev> <112009.rc570894433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112009#discussion_r571520611
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as b22e3adee54e3c597c20c00f920080b4c1e176b5.
+> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+> @@ -29,9 +29,10 @@ buildPythonPackage rec {
+> [...]
+>    '';
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Python Documentation Utilities";
+>      homepage = "http://docutils.sourceforge.net/";
+> -    maintainers = with lib.maintainers; [ AndersonTorres ];
+> +    license = with licenses; [ publicDomain bsd2 psfl gpl3Plus ];
+
+Please clarify.
