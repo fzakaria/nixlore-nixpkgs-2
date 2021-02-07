@@ -1,15 +1,15 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] thunderbird, thunderbird-bin: 78.7.0 -> 78.7.1
-Date: Sun, 07 Feb 2021 21:54:43 +0000
-Message-ID: <112269.merged.1612734883@nixpkgs.nixlore.dev>
-In-Reply-To: <112269@nixpkgs.nixlore.dev>
-References: <112269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: patch libpci.so{,.3} path in glxtest
+Date: Sun, 07 Feb 2021 21:55:36 +0000
+Message-ID: <112311.merged.1612734936@nixpkgs.nixlore.dev>
+In-Reply-To: <112311@nixpkgs.nixlore.dev>
+References: <112311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112311
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 9d4e98b6f6a6bf5b8526db05723aeb6b2d73a108.
+Merged into master as fc402c15c460f939270bed9dbb200007aa6a9893.
