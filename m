@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-gc: add persistent and randomizeDelaySec options
-Date: Sun, 07 Feb 2021 07:52:09 +0000
-Message-ID: <107959.r584984760@nixpkgs.nixlore.dev>
-In-Reply-To: <107959@nixpkgs.nixlore.dev>
-References: <107959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
+Date: Sun, 07 Feb 2021 10:32:27 +0000
+Message-ID: <107784.c774650360@nixpkgs.nixlore.dev>
+In-Reply-To: <107784@nixpkgs.nixlore.dev>
+References: <107784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107959#pullrequestreview-584984760
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#issuecomment-774650360
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good. Please merge when evaluation is finished.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+ #105815 is merged. I have rebased on the `staging` and it works again. Ready to merge.
