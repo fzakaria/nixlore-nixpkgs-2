@@ -1,31 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squashfs-tools-ng: 1.0.1 -> 1.0.4
-Date: Sun, 07 Feb 2021 20:02:04 +0000
-Message-ID: <112328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squashfs-tools-ng: 1.0.1 -> 1.0.4
+Date: Sun, 07 Feb 2021 20:02:05 +0000
+Message-ID: <112328.patch.44b2f7d17d1f@nixpkgs.nixlore.dev>
+In-Reply-To: <112328@nixpkgs.nixlore.dev>
+References: <112328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112328/commits/44b2f7d17d1f9144a5d6e2858b5c9e01a71240d3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112328
-base-commit: e0d7cadb9963b97283400335a531d6a30be114ca
+ pkgs/tools/filesystems/squashfs-tools-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
+index 593004d552c1..322f57fdca92 100644
+--- a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
++++ b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "squashfs-tools-ng";
+-  version = "1.0.1";
++  version = "1.0.4";
+ 
+   src = fetchurl {
+     url = "https://infraroot.at/pub/squashfs/squashfs-tools-ng-${version}.tar.xz";
+-    sha256 = "120x2hlbhpm90bzxz70z764552ffrjpidmp1y6gafx70zp0hrks4";
++    sha256 = "04zvpws1nk3r2kr1k5in9di9fhn4zzciyndgnxnijmhiqpyrx072";
+   };
+ 
+   nativeBuildInputs = [ doxygen graphviz pkg-config perl ];
