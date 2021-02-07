@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fltk: build with cmake and fix license
-Date: Sun, 07 Feb 2021 16:13:58 +0000
-Message-ID: <112307.rc571640652@nixpkgs.nixlore.dev>
-In-Reply-To: <112307.patch.4847165a2d12@nixpkgs.nixlore.dev>
-References: <112307@nixpkgs.nixlore.dev> <112307.patch.4847165a2d12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontforge: 20200314 -> 20201107
+Date: Sun, 07 Feb 2021 16:14:29 +0000
+Message-ID: <112308.rc571640712@nixpkgs.nixlore.dev>
+In-Reply-To: <112308.patch.a1feb58b7fec@nixpkgs.nixlore.dev>
+References: <112308@nixpkgs.nixlore.dev> <112308.patch.a1feb58b7fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112307#discussion_r571640652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112308#discussion_r571640712
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
-> @@ -27,20 +17,33 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+> @@ -15,25 +15,13 @@ assert withGTK -> withGUI;
 > [...]
+>    };
 >  
-> -  enableParallelBuilding = true;
-> -
->    meta = with lib; {
->      description = "A C++ cross-platform lightweight GUI library";
->      homepage = "https://www.fltk.org";
->      platforms = platforms.linux ++ platforms.darwin;
->      license = licenses.gpl2;
+> -  patches = [
+> -    # Unreleased fix for https://github.com/fontforge/fontforge/issues/4229
+> -    # which is required to fix an uninterposated `${CMAKE_INSTALL_PREFIX}/lib`, see
+> -    # see https://github.com/nh2/static-haskell-nix/pull/98#issuecomment-665395399
+> -    # TODO: Remove https://github.com/fontforge/fontforge/pull/4232 is in a release.
+> -    (fetchpatch {
 
-gpl2Only or gpl2Plus?
+Please remove fetchpatch from inputs.
