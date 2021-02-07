@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.transmission-rpc: 0.11 -> 3.2.2
-Date: Sun, 07 Feb 2021 09:56:51 +0000
-Message-ID: <112237.c774645398@nixpkgs.nixlore.dev>
-In-Reply-To: <112237@nixpkgs.nixlore.dev>
-References: <112237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: makeWrapper buildInputs to nativeBuildInputs, makeWrapper: use proper shell when cross-compiling
+Date: Sun, 07 Feb 2021 10:03:35 +0000
+Message-ID: <112276.c774646268@nixpkgs.nixlore.dev>
+In-Reply-To: <112276@nixpkgs.nixlore.dev>
+References: <112276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112237#issuecomment-774645398
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112276#issuecomment-774646268
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in latest commit.
+This is being done manually. Many of the packages that I moved `makeWrapper` into `nativeBuildInputs` use it in the `installPhase`. So it should not actually affect the end result.
