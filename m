@@ -1,33 +1,63 @@
-From: "thelegy" <thelegy@users.noreply.github.com>
+From: "Jan Beinke" <git@janbeinke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests/snapserver: Add test of connection and buffer size setting
-Date: Sun, 07 Feb 2021 22:49:55 +0000
-Message-ID: <112344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests/snapserver: Add test of connection and buffer size setting
+Date: Sun, 07 Feb 2021 22:49:56 +0000
+Message-ID: <112344.patch.c4b5a703ab6e@nixpkgs.nixlore.dev>
+In-Reply-To: <112344@nixpkgs.nixlore.dev>
+References: <112344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112344/commits/c4b5a703ab6e280332e86f1fa09774af3d1a1592
 X-GitHub-Login: thelegy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-This addition will cover part of the issue, that was fixed in #112295 and @mweinelt asked to improve the tests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This addition will cover part of the issue, that was fixed in #112295
+and @mweinelt asked to improve the tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112344
-base-commit: 9de9838986488f3deabcb277f815f29e656f24aa
+ nixos/tests/snapcast.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/nixos/tests/snapcast.nix b/nixos/tests/snapcast.nix
+index 05d08d76cc05..2fef63625140 100644
+--- a/nixos/tests/snapcast.nix
++++ b/nixos/tests/snapcast.nix
+@@ -5,6 +5,7 @@ let
+   tcpPort = 10005;
+   httpPort = 10080;
+   tcpStreamPort = 10006;
++  bufferSize = 742;
+ in {
+   name = "snapcast";
+   meta = with pkgs.lib.maintainers; {
+@@ -18,6 +19,7 @@ in {
+         port = port;
+         tcp.port = tcpPort;
+         http.port = httpPort;
++        buffer = bufferSize;
+         streams = {
+           mpd = {
+             type = "pipe";
+@@ -35,6 +37,9 @@ in {
+         };
+       };
+     };
++    client = {
++      environment.systemPackages = [ pkgs.snapcast ];
++    };
+   };
+ 
+   testScript = ''
+@@ -61,5 +66,12 @@ in {
+         server.succeed(
+             "curl --fail http://localhost:${toString httpPort}/jsonrpc -d '{json.dumps(get_rpc_version)}'"
+         )
++
++    with subtest("test a connection"):
++        client.execute("systemd-run snapclient -h server -p ${toString port}")
++        server.wait_until_succeeds(
++            "journalctl -o cat -u snapserver.service | grep -q 'Hello from'"
++        )
++        client.wait_until_succeeds("journalctl -o cat -u run-\* | grep -q ${toString bufferSize}")
+   '';
+ })
