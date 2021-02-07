@@ -1,36 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "daizeng1984" <daizeng1984@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-esr: 78.7.0esr -> 78.7.1esr
-Date: Sun, 07 Feb 2021 22:26:24 +0000
-Message-ID: <112339.patch.33c49df90b8a@nixpkgs.nixlore.dev>
-In-Reply-To: <112339@nixpkgs.nixlore.dev>
-References: <112339@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tickrs:_fix_build_issue_for_darwin_(fatal_error:_'S?= =?utf-8?q?ecurity/Security.h=E2=80=A6?=
+Date: Sun, 07 Feb 2021 22:30:20 +0000
+Message-ID: <112340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112339/commits/33c49df90b8a632fa24591735ba03ba573ec10cf
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112340
+X-GitHub-Login: daizeng1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 093e65509b42cd3fdbaab43b0e6749b487ed292d)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+…' file not found)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 3ff9d5f745c5..01b4ff468e0f 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -33,10 +33,10 @@ rec {
- 
-   firefox-esr-78 = commonCP rec {
-     pname = "firefox-esr";
--    ffversion = "78.7.0esr";
-+    ffversion = "78.7.1esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "0606prndxfv9nvrpcnagwky04j4jhn1139gr72a0rydfagznsaqwy13gpzdf58ifycdln63052kchlh2dslz5m8hifp215ydcppv8xg";
-+      sha512 = "138dcfpdkp78yqgygac212vg5fm5ich2a82p7258ch8hk6bpvpdxbws4sdqwljs92x831dblcsshwkl06vh48899489gx87mdkqd0nm";
-     };
- 
-     meta = {
+###### Motivation for this change
+Fix Tickrs fails build on darwin
+https://github.com/NixOS/nixpkgs/issues/112338
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112340
+base-commit: 9de9838986488f3deabcb277f815f29e656f24aa
