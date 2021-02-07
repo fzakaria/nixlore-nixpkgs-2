@@ -1,17 +1,45 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Sun, 07 Feb 2021 20:12:50 +0000
-Message-ID: <109561.c774752517@nixpkgs.nixlore.dev>
+Date: Sun, 07 Feb 2021 20:41:20 +0000
+Message-ID: <109561.c774756922@nixpkgs.nixlore.dev>
 In-Reply-To: <109561@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-774752517
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-774756922
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Wulfsta I agree with you, but I think it's probably best in it's own PR. I would have to read up on the sandboxing and would like to get this in soon-ish.
-
-This is currently only blocked (I believe) by the sed substitution issue which I still haven't thought about/resolved.
+How do I set this up? This is my configuration:
+```nix
+  services.matrix-dendrite = {
+    enable = true;
+    httpPort = 8008;
+    settings.global.server_name = "60228.dev";
+  };
+```
+However, it just hangs:
+```
+Feb 07 15:37:12 leoservices systemd[1]: Starting Dendrite Matrix homeserver...
+Feb 07 15:37:12 leoservices matrix-dendrite-start[8042]: time="2021-02-07T20:37:12.096054550Z" level=info msg="Dendrite version 0.3.5" func="NewBaseDendrite\n\t" >
+Feb 07 15:37:12 leoservices matrix-dendrite-start[8042]: time="2021-02-07T20:37:12.112974947Z" level=info msg="Starting external Monolith listener on :8008" func=>
+Feb 07 15:38:42 leoservices systemd[1]: matrix-dendrite.service: start operation timed out. Terminating.
+Feb 07 15:38:42 leoservices systemd[1]: matrix-dendrite.service: Failed with result 'timeout'.
+Feb 07 15:38:42 leoservices systemd[1]: Failed to start Dendrite Matrix homeserver.
+Feb 07 15:38:42 leoservices systemd[1]: matrix-dendrite.service: Scheduled restart job, restart counter is at 7.
+Feb 07 15:38:42 leoservices systemd[1]: Stopped Dendrite Matrix homeserver.
+Feb 07 15:38:42 leoservices systemd[1]: Starting Dendrite Matrix homeserver...
+Feb 07 15:38:42 leoservices matrix-dendrite-start[8141]: time="2021-02-07T20:38:42.602952054Z" level=info msg="Dendrite version 0.3.5" func="NewBaseDendrite\n\t" >
+Feb 07 15:38:42 leoservices matrix-dendrite-start[8141]: time="2021-02-07T20:38:42.621508853Z" level=info msg="Starting external Monolith listener on :8008" func=>
+Feb 07 15:40:12 leoservices systemd[1]: matrix-dendrite.service: start operation timed out. Terminating.
+Feb 07 15:40:12 leoservices systemd[1]: matrix-dendrite.service: Failed with result 'timeout'.
+Feb 07 15:40:12 leoservices systemd[1]: Failed to start Dendrite Matrix homeserver.
+Feb 07 15:40:13 leoservices systemd[1]: matrix-dendrite.service: Scheduled restart job, restart counter is at 8.
+Feb 07 15:40:13 leoservices systemd[1]: Stopped Dendrite Matrix homeserver.
+Feb 07 15:40:13 leoservices systemd[1]: Starting Dendrite Matrix homeserver...
+Feb 07 15:40:13 leoservices matrix-dendrite-start[8247]: time="2021-02-07T20:40:13.096367083Z" level=info msg="Dendrite version 0.3.5" func="NewBaseDendrite\n\t" >
+Feb 07 15:40:13 leoservices matrix-dendrite-start[8247]: time="2021-02-07T20:40:13.118697969Z" level=info msg="Starting external Monolith listener on :8008" func=>
+```
+All requests made during this period result in a 404. I suppose this might be because I'm using this package and module on top of an older nixpkgs, but this seems like a pretty weird symptom if that's the root cause.
