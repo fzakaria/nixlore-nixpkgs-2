@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update vscode and vscode ms-python.python extension
-Date: Sun, 07 Feb 2021 23:01:35 +0000
-Message-ID: <112183.c774784145@nixpkgs.nixlore.dev>
-In-Reply-To: <112183@nixpkgs.nixlore.dev>
-References: <112183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: disable test_error_posted_as_event
+Date: Sun, 07 Feb 2021 23:02:37 +0000
+Message-ID: <112333.c774784325@nixpkgs.nixlore.dev>
+In-Reply-To: <112333@nixpkgs.nixlore.dev>
+References: <112333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112183#issuecomment-774784145
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112333#issuecomment-774784325
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just wanted to put it on your radar, but not merge it because I realized that I didn't know what I was doing w.r.t. packaging vscode. I'm happy to re-open if you prefer.
+Thanks a lot!
