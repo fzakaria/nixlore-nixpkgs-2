@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.0.28 -> 6.0.29
-Date: Sun, 07 Feb 2021 16:10:09 +0000
-Message-ID: <112294.merged.1612714209@nixpkgs.nixlore.dev>
-In-Reply-To: <112294@nixpkgs.nixlore.dev>
-References: <112294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: Fix buffer options not coercible to str
+Date: Sun, 07 Feb 2021 16:10:35 +0000
+Message-ID: <112295.merged.1612714235@nixpkgs.nixlore.dev>
+In-Reply-To: <112295@nixpkgs.nixlore.dev>
+References: <112295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112295
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a25070fd1116bb311d3929990dfb60374b1e9bb6.
+Merged into master as a64370c164a3ce1df5d2b0598be7a514c15ee9bd.
