@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python38Packages.pikepdf fails to build
+Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 2.2.0 -> 2.5.2
 Date: Sun, 07 Feb 2021 16:25:37 +0000
-Message-ID: <112291.closed.1612715137@nixpkgs.nixlore.dev>
-In-Reply-To: <112291@nixpkgs.nixlore.dev>
-References: <112291@nixpkgs.nixlore.dev>
+Message-ID: <112305.merged.1612715137@nixpkgs.nixlore.dev>
+In-Reply-To: <112305@nixpkgs.nixlore.dev>
+References: <112305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112305
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d7201401f12ec34ce0c9913e99781c7968a36dc5.
