@@ -1,31 +1,34 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] makeWrapper: use proper shell when cross-compiling
-Date: Sun, 07 Feb 2021 09:18:53 +0000
-Message-ID: <112276.patch.e89933197249@nixpkgs.nixlore.dev>
-In-Reply-To: <112276@nixpkgs.nixlore.dev>
-References: <112276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xknx: 0.16.2 -> 0.16.3
+Date: Sun, 07 Feb 2021 09:29:39 +0000
+Message-ID: <112277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112276/commits/e8993319724901f132dd4ed997f5383c4a482940
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112277
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 0.16.3.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c96dd1f95658..eeb85e3a105e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -514,7 +514,7 @@ in
- 
-   makeInitrd = callPackage ../build-support/kernel/make-initrd.nix; # Args intentionally left out
- 
--  makeWrapper = makeSetupHook { deps = [ dieHook ]; substitutions = { shell = pkgs.runtimeShell; }; }
-+  makeWrapper = makeSetupHook { deps = [ dieHook ]; substitutions = { shell = targetPackages.runtimeShell; }; }
-                               ../build-support/setup-hooks/make-wrapper.sh;
- 
-   makeModulesClosure = { kernel, firmware, rootModules, allowMissing ? false }:
+Change log:https://github.com/XKNX/xknx/releases/tag/0.16.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112277
+base-commit: f2c8ad694b15f8ae90c0f9033d4c17ea4c6effbe
