@@ -1,39 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] zulu: does not depend on libav
-Date: Mon, 08 Feb 2021 13:14:28 +0000
-Message-ID: <112396.patch.5d50670fda5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] keyfinder: 2.2 -> 2.4
+Date: Mon, 08 Feb 2021 13:14:29 +0000
+Message-ID: <112396.patch.dfd3f97c2fba@nixpkgs.nixlore.dev>
 In-Reply-To: <112396@nixpkgs.nixlore.dev>
 References: <112396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/5d50670fda5b55c1952f65eac369341efbda7a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/dfd3f97c2fba17610b15857d4d2110fc28bc2c17
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c478b944fd3075a2a15f78506aed3d1bc648d63)
+(cherry picked from commit 8484b0bdb8dbece62a96d904da0b257bc2373a0f)
 ---
- pkgs/development/compilers/zulu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/keyfinder/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
-index d91581f5b10f..d68beea1960e 100644
---- a/pkgs/development/compilers/zulu/default.nix
-+++ b/pkgs/development/compilers/zulu/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, unzip, makeWrapper, setJavaClassPath
--, zulu, glib, libxml2, libav_0_8, ffmpeg_3, libxslt, libGL, alsaLib
-+, zulu, glib, libxml2, ffmpeg_3, libxslt, libGL, alsaLib
- , fontconfig, freetype, gnome2, cairo, gdk-pixbuf, atk, xorg, zlib
- , swingSupport ? true }:
+diff --git a/pkgs/applications/audio/keyfinder/default.nix b/pkgs/applications/audio/keyfinder/default.nix
+index 710c1e807929..d819ab869538 100644
+--- a/pkgs/applications/audio/keyfinder/default.nix
++++ b/pkgs/applications/audio/keyfinder/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchFromGitHub, libav_0_8, libkeyfinder, qtbase, qtxmlpatterns, qmake, taglib }:
++{ stdenv, mkDerivation, fetchFromGitHub, libav_0_8, libkeyfinder, qtbase, qtxmlpatterns, qmake, taglib }:
  
-@@ -15,7 +15,7 @@ let
-   extension = if stdenv.isDarwin then "zip" else "tar.gz";
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "keyfinder";
+-  version = "2.2";
++  version = "2.4";
  
-   libraries = [
--    stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg_3 libxslt libGL
-+    stdenv.cc.libc glib libxml2 ffmpeg_3 libxslt libGL
-     xorg.libXxf86vm alsaLib fontconfig freetype gnome2.pango
-     gnome2.gtk cairo gdk-pixbuf atk zlib
-   ] ++ (lib.optionals swingSupport (with xorg; [
+   src = fetchFromGitHub {
+-    sha256 = "0vjszk1h8vj2qycgbffzy6k7amg75jlvlnzwaqhz9nll2pcvw0zl";
+-    rev = version;
++    sha256 = "11yhdwan7bz8nn8vxr54drckyrnlxynhx5s981i475bbccg8g7ls";
++    rev = "530034d6fe86d185f6a68b817f8db5f552f065d7"; # tag is missing
+     repo = "is_KeyFinder";
+     owner = "ibsh";
+   };
