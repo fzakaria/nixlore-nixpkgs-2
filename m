@@ -1,30 +1,38 @@
-From: "kevung" <kevung@users.noreply.github.com>
+From: =?utf-8?q?K=C3=A9vin_Unger?= <kevin.unger@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockatrice: 2.7.5 -> 2.8.0
-Date: Mon, 08 Feb 2021 13:42:00 +0000
-Message-ID: <112398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockatrice: 2.7.5 -> 2.8.0
+Date: Mon, 08 Feb 2021 13:42:01 +0000
+Message-ID: <112398.patch.bcc974f58ad6@nixpkgs.nixlore.dev>
+In-Reply-To: <112398@nixpkgs.nixlore.dev>
+References: <112398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112398/commits/bcc974f58ad608a5c61143d2beac7cd23be70c80
 X-GitHub-Login: kevung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update of Cockatrice to Release 2.8.0
-https://github.com/Cockatrice/Cockatrice/tree/2021-01-26-Release-2.8.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Launched Cockatrice after local install with nix-env -f . -iA cockatrice in a clone of nixpkgs
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112398
-base-commit: 9d8d0e66e09595e82121d4f5cf5083e8c1b29ee3
+ pkgs/games/cockatrice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
+index a657913aad76..cb51489de9c1 100644
+--- a/pkgs/games/cockatrice/default.nix
++++ b/pkgs/games/cockatrice/default.nix
+@@ -4,13 +4,13 @@
+ 
+ mkDerivation rec {
+   pname = "cockatrice";
+-  version = "2020-08-23-Release-2.7.5";
++  version = "2021-01-26-Release-2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Cockatrice";
+     repo = "Cockatrice";
+     rev = version;
+-    sha256 = "1yaxm7q0ja3rgx197hh8ynjc6ncc4hm0qdn9v7f0l4fbv0bdpv34";
++    sha256 = "0q8ffcklb2b7hcqhy3d2f9kz9aw22pp04pc9y4sslyqmf17pwnz9";
+   };
+ 
+   buildInputs = [
