@@ -1,84 +1,72 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixops: Fix build by disabling the libvirt backend if package marked as insecure
-Date: Mon, 08 Feb 2021 15:19:22 +0000
-Message-ID: <112407.patch.418af7d7aae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixops_1_6_1: Remove package
+Date: Mon, 08 Feb 2021 15:19:23 +0000
+Message-ID: <112407.patch.dc83b85804fd@nixpkgs.nixlore.dev>
 In-Reply-To: <112407@nixpkgs.nixlore.dev>
 References: <112407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112407/commits/418af7d7aae6ad5c15b8c31d0fc7052d7c5625ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112407/commits/dc83b85804fd10afd3c7fca5b384ad34efa3566f
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this change it's possible to override the libvirt package used if you absolutely need it.
+Even Nixops 1.7 is unmaintained at this point, let's remove this old cruft.
 ---
- .../python-modules/libvirt/5.9.0.nix          |  4 ++++
- .../package-management/nixops/generic.nix     |  5 ++--
- .../nixops/optional-virtd.patch               | 24 +++++++++++++++++++
- 3 files changed, 31 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/tools/package-management/nixops/optional-virtd.patch
+ .../nixops/nixops-v1_6_1.nix                  | 32 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 34 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nixops/nixops-v1_6_1.nix
 
-diff --git a/pkgs/development/python-modules/libvirt/5.9.0.nix b/pkgs/development/python-modules/libvirt/5.9.0.nix
-index bfc6b711ab20..9cbd042c55ae 100644
---- a/pkgs/development/python-modules/libvirt/5.9.0.nix
-+++ b/pkgs/development/python-modules/libvirt/5.9.0.nix
-@@ -18,6 +18,10 @@ buildPythonPackage rec {
-     nosetests
-   '';
+diff --git a/pkgs/tools/package-management/nixops/nixops-v1_6_1.nix b/pkgs/tools/package-management/nixops/nixops-v1_6_1.nix
+deleted file mode 100644
+index dc0c733ca7b1..000000000000
+--- a/pkgs/tools/package-management/nixops/nixops-v1_6_1.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ callPackage, newScope, pkgs, fetchurl }:
+-
+-callPackage ./generic.nix (rec {
+-  version = "1.6.1";
+-  src = fetchurl {
+-    url = "https://nixos.org/releases/nixops/nixops-${version}/nixops-${version}.tar.bz2";
+-    sha256 = "0lfx5fhyg3z6725ydsk0ibg5qqzp5s0x9nbdww02k8s307axiah3";
+-  };
+-  nixopsAzurePackages = with python2Packages; [
+-    azure-storage
+-    azure-mgmt-compute
+-    azure-mgmt-network
+-    azure-mgmt-resource
+-    azure-mgmt-storage
+-  ];
+-  # nixops is incompatible with the most recent versions of listed
+-  # azure-mgmt-* packages, therefore we are pinning them to
+-  # package-private versions, so that they don't get trampled by
+-  # updates.
+-  # see
+-  # https://github.com/NixOS/nixops/issues/1065
+-  python2Packages = pkgs.python2Packages.override {
+-    overrides = (self: super: let callPackage = newScope self; in {
+-      azure-mgmt-compute = callPackage ./azure-mgmt-compute { };
+-      azure-mgmt-network = callPackage ./azure-mgmt-network { };
+-      azure-mgmt-nspkg = callPackage ./azure-mgmt-nspkg { };
+-      azure-mgmt-resource = callPackage ./azure-mgmt-resource { };
+-      azure-mgmt-storage = callPackage ./azure-mgmt-storage { };
+-      azure-storage = callPackage ./azure-storage { };
+-    });
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74536a5f27c4..a96f2512a331 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28795,8 +28795,6 @@ in
  
-+  passthru = {
-+    inherit libvirt;
-+  };
-+
-   meta = with lib; {
-     homepage = "http://www.libvirt.org/";
-     description = "libvirt Python bindings";
-diff --git a/pkgs/tools/package-management/nixops/generic.nix b/pkgs/tools/package-management/nixops/generic.nix
-index 564256de35d1..57f64531a9b0 100644
---- a/pkgs/tools/package-management/nixops/generic.nix
-+++ b/pkgs/tools/package-management/nixops/generic.nix
-@@ -22,9 +22,10 @@ python2Packages.buildPythonApplication {
-       pysqlite
-       datadog
-       digital-ocean
--      libvirt
-       typing
--    ] ++ nixopsAzurePackages;
-+      ]
-+      ++ lib.optional (!libvirt.passthru.libvirt.meta.insecure or true) libvirt
-+      ++ nixopsAzurePackages;
+   nixops = callPackage ../tools/package-management/nixops { };
  
-   checkPhase =
-   # Ensure, that there are no (python) import errors
-diff --git a/pkgs/tools/package-management/nixops/optional-virtd.patch b/pkgs/tools/package-management/nixops/optional-virtd.patch
-new file mode 100644
-index 000000000000..3697fdde8f26
---- /dev/null
-+++ b/pkgs/tools/package-management/nixops/optional-virtd.patch
-@@ -0,0 +1,24 @@
-+diff --git a/nixops/backends/libvirtd.py b/nixops/backends/libvirtd.py
-+index bc5f4af7..edd1348b 100644
-+--- a/nixops/backends/libvirtd.py
-++++ b/nixops/backends/libvirtd.py
-+@@ -8,12 +8,18 @@ import shutil
-+ import string
-+ import subprocess
-+ import time
-+-import libvirt
-+ 
-+ from nixops.backends import MachineDefinition, MachineState
-+ import nixops.known_hosts
-+ import nixops.util
-+ 
-++try:
-++    import libvirt
-++except:
-++    class libvirt(object):
-++        def __getattribute__(self, name):
-++            raise ValueError("The libvirt backend has been disabled because of security issues.")
-++
-+ # to prevent libvirt errors from appearing on screen, see
-+ # https://www.redhat.com/archives/libvirt-users/2017-August/msg00011.html
-+ 
+-  nixops_1_6_1 = callPackage ../tools/package-management/nixops/nixops-v1_6_1.nix {};
+-
+   nixopsUnstable = lowPrio (callPackage ../applications/networking/cluster/nixops { });
+ 
+   nixops-dns = callPackage ../tools/package-management/nixops/nixops-dns.nix { };
