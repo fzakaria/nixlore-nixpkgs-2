@@ -1,21 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-02-01 -> 2021-02-08
-Date: Mon, 08 Feb 2021 13:01:09 +0000
-Message-ID: <112389.c775134074@nixpkgs.nixlore.dev>
-In-Reply-To: <112389@nixpkgs.nixlore.dev>
-References: <112389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsb: init at 1.2.0.9
+Date: Mon, 08 Feb 2021 13:01:37 +0000
+Message-ID: <112264.rc572028596@nixpkgs.nixlore.dev>
+In-Reply-To: <112264.rc571637070@nixpkgs.nixlore.dev>
+References: <112264@nixpkgs.nixlore.dev> <112264.rc571637070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112389#issuecomment-775134074
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112264#discussion_r572028596
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112389` at cad9457f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    "--enable-pkg-config-install"
+> +    "--enable-matrix-types=all"
+> +  ]
+> +  ++ lib.optionals (zlib != null) [ "--with-zlib=${zlib}/lib/libz.so" ]
+> +  ++ lib.optionals (memHierarchy != "") [ "--with-memhinfo=${memHierarchy}" ];
+> +
+> +  # Ensure C/Fortran code is position-independent.
+> +  CFLAGS = [ "-fPIC" "-Ofast" ];
 
-  3 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped <https://gist.github.com/19477f902a0bbe165afe9167f96ec853>
-- vscode-extensions.matklad.rust-analyzer <https://gist.github.com/ba34d2c0fa8498cbf167a9756a37e2e8>
+I didn't find one so I don't think so.
