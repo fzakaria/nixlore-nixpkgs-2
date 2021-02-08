@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] [nix-update-cpan] perlPackages.TermReadLineGnu: 1.36 -> 1.37
-Date: Mon, 08 Feb 2021 11:37:50 +0000
-Message-ID: <112386.patch.fb4dfa290eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] [nix-update-cpan] perlPackages.Test2Suite: 0.000138 -> 0.000139
+Date: Mon, 08 Feb 2021 11:37:51 +0000
+Message-ID: <112386.patch.5242dfbbf06a@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/fb4dfa290eab54c21ca2b49b780919a75d6e656f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/5242dfbbf06a7f5634733b08f2da44b6b2ce9ca0
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6f3936b14e46..cad4ebc21e08 100644
+index cad4ebc21e08..d4e72a1ac159 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19711,10 +19711,10 @@ let
+@@ -19965,10 +19965,10 @@ let
  
-   TermReadLineGnu = buildPerlPackage {
-     pname = "Term-ReadLine-Gnu";
--    version = "1.36";
-+    version = "1.37";
+   Test2Suite = buildPerlPackage {
+     pname = "Test2-Suite";
+-    version = "0.000138";
++    version = "0.000139";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HA/HAYASHI/Term-ReadLine-Gnu-1.36.tar.gz";
--      sha256 = "9a08f7a4013c9b865541c10dbba1210779eb9128b961250b746d26702bab6925";
-+      url = "mirror://cpan/authors/id/H/HA/HAYASHI/Term-ReadLine-Gnu-1.37.tar.gz";
-+      sha256 = "0y005ykkhjmhmyzcazy0azzlgv48p3kd7bjkwn77854wiacimlrv";
+-      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test2-Suite-0.000138.tar.gz";
+-      sha256 = "0x887d8y657k7072k5f5ly36f067ldafm27xbd9lh5nirvr2vxqc";
++      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test2-Suite-0.000139.tar.gz";
++      sha256 = "0hwp0w8qncb0rhf99j94w6fc91kszdn0y90psy4cnd7c2904g6sm";
      };
-     buildInputs = [ pkgs.readline pkgs.ncurses ];
-     NIX_CFLAGS_LINK = "-lreadline -lncursesw";
+     propagatedBuildInputs = [ ModulePluggable ScopeGuard SubInfo TermTable TestSimple13 ];
+     meta = {
