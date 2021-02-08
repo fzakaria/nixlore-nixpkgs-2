@@ -1,38 +1,35 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] qtwebengine: Increase build timeout to 24h
-Date: Mon, 08 Feb 2021 08:34:39 +0000
-Message-ID: <112373.patch.86001ec4cecc@nixpkgs.nixlore.dev>
-In-Reply-To: <112373@nixpkgs.nixlore.dev>
-References: <112373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: 0.4.4.6 -> 0.4.4.7
+Date: Mon, 08 Feb 2021 08:35:06 +0000
+Message-ID: <112374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112373/commits/86001ec4ceccb687c5895384320316b12d88a9fe
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112374
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default 10h timeout caused the cancellation of builds on
-aarch64-linux builders.
-Perhaps counterintuitively, this wastes resources because it
-requires a restart, but never completes.
+###### Motivation for this change
 
-https://hydra.nixos.org/build/136917190
-(cherry picked from commit 46a4d53063c7794933f581688e4229a0420af5c7)
+- version update: https://gitweb.torproject.org/tor.git/plain/ChangeLog?h=tor-0.4.4.7
+- contains fix to https://gitlab.torproject.org/tpo/core/tor/-/issues/40237
+- needs port to stable
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index b98b711c0f5d..582044a27e56 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -218,6 +218,8 @@ qtModule {
-     description = "A web engine based on the Chromium web browser";
-     maintainers = with maintainers; [ matthewbauer ];
-     platforms = platforms.unix;
-+    # This build takes a long time; particularly on slow architectures
-+    timeout = 24 * 3600;
-   };
- 
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/112374
+base-commit: e7aedc1e2589550f817d01092bd90c120df149d8
