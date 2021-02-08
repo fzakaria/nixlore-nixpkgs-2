@@ -1,33 +1,85 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.py-multihash: 1.0.0 -> 2.0.1
-Date: Mon, 08 Feb 2021 20:09:15 +0000
-Message-ID: <112433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-multihash: 1.0.0 -> 2.0.1
+Date: Mon, 08 Feb 2021 20:09:16 +0000
+Message-ID: <112433.patch.7a6d18c8e75d@nixpkgs.nixlore.dev>
+In-Reply-To: <112433@nixpkgs.nixlore.dev>
+References: <112433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112433/commits/7a6d18c8e75d573d57cfafa64f91b7cbd85e5899
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/multiformats/py-multihash/releases/tag/v2.0.1
-After marking it as not broken in #112410, I'm now updating it to the latest version.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The `variants` package is not in the list of requirements for py-multihash, so remove it.
+Switch to `pytestCheckHook` for the tests instead of using `pytest`.
+Also slightly change the Python version requirements check.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112433
-base-commit: 28430d1e51eeeea2a6d9acbb9d18b7417049c766
+ .../python-modules/py-multihash/default.nix   | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-multihash/default.nix b/pkgs/development/python-modules/py-multihash/default.nix
+index 1b49ffa15399..73307c75b8b8 100644
+--- a/pkgs/development/python-modules/py-multihash/default.nix
++++ b/pkgs/development/python-modules/py-multihash/default.nix
+@@ -1,49 +1,44 @@
+ { base58
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
+ , lib
+ , morphys
+-, pytest
+-, pytestcov
+-, pytestrunner
++, pytest-runner
++, pytestCheckHook
++, pythonOlder
+ , six
+-, variants
+ , varint
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "py-multihash";
+-  version = "1.0.0";
++  version = "2.0.1";
++  disabled = pythonOlder "3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "multiformats";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07qglrbgcb8sr9msqw2v7dqj9s4rs6nyvhdnx02i5w6xx5ibzi3z";
++    sha256 = "sha256-z1lmSypGCMFWJNzNgV9hx/IStyXbpd5jvrptFpewuOA=";
+   };
+ 
+   nativeBuildInputs = [
+-    pytestrunner
++    pytest-runner
+   ];
+ 
+   propagatedBuildInputs = [
+     base58
+     morphys
+     six
+-    variants
+     varint
+   ];
+ 
+   checkInputs = [
+-    pytest
+-    pytestcov
++    pytestCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "multihash" ];
+ 
+-  disabled = isPy27;
+-
+   meta = with lib; {
+     description = "Self describing hashes - for future proofing";
+     homepage = "https://github.com/multiformats/py-multihash";
