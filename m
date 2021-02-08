@@ -1,27 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nbsphinx: 0.8.0 -> 0.8.1
-Date: Mon, 08 Feb 2021 15:42:00 +0000
-Message-ID: <112056.c775238523@nixpkgs.nixlore.dev>
-In-Reply-To: <112056@nixpkgs.nixlore.dev>
-References: <112056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwm: cleanup
+Date: Mon, 08 Feb 2021 15:44:38 +0000
+Message-ID: <112299.c775240449@nixpkgs.nixlore.dev>
+In-Reply-To: <112299@nixpkgs.nixlore.dev>
+References: <112299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112056#issuecomment-775238523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#issuecomment-775240449
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Well is the plan to still delete `dwm-git` and go with just the overlay?
+Or is @ivankovnatsky happy to take over from xeji maintaining it in nixpkgs?
 
-Result of `nixpkgs-review pr 112056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-6 packages built:
-
-- python37Packages.nbconflux
-- python37Packages.nbsphinx
-- python38Packages.nbconflux
-- python38Packages.nbsphinx
-- python39Packages.nbconflux
-- python39Packages.nbsphinx
+Also if we're going to keep it in nixpkgs, it should really be an overlay of the original dwm. Especially now that they're identical excluding the modified name, different src, extra lines on the description, and the different maintainers
