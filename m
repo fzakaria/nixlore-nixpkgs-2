@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] [nix-update-cpan] perlPackages.TestLeakTrace: 0.16 -> 0.17
-Date: Mon, 08 Feb 2021 11:37:53 +0000
-Message-ID: <112386.patch.e714d20affc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] [nix-update-cpan] perlPackages.TestMockModule: 0.175.0 -> 0.176.0
+Date: Mon, 08 Feb 2021 11:37:54 +0000
+Message-ID: <112386.patch.c54341ca5b45@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/e714d20affc0261c0bf249c55791a1cb6dc01d77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/c54341ca5b45c4d50e7b1d44f362b8ce49d0f217
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f39809d8183a..cf0722bb8b76 100644
+index cf0722bb8b76..ef583ef70a5e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20516,10 +20516,10 @@ let
+@@ -20635,10 +20635,10 @@ let
  
-   TestLeakTrace = buildPerlPackage {
-     pname = "Test-LeakTrace";
--    version = "0.16";
-+    version = "0.17";
+   TestMockModule = buildPerlModule {
+     pname = "Test-MockModule";
+-    version = "0.175.0";
++    version = "0.176.0";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LE/LEEJO/Test-LeakTrace-0.16.tar.gz";
--      sha256 = "00z4hcjra5nk700f3fgpy8fs036d7ry7glpn8g3wh7jzj7nrw22z";
-+      url = "mirror://cpan/authors/id/L/LE/LEEJO/Test-LeakTrace-0.17.tar.gz";
-+      sha256 = "0w3r8q8k7swi20xrqg45q7a47jza0gprgvqf623aaplgjg968zbp";
+-      url = "mirror://cpan/authors/id/G/GF/GFRANKS/Test-MockModule-v0.175.0.tar.gz";
+-      sha256 = "1zpf8p04and7jj33pc919g2pfg0scaqwqq1cnk8wx0nx2gbq9ch7";
++      url = "mirror://cpan/authors/id/G/GF/GFRANKS/Test-MockModule-v0.176.0.tar.gz";
++      sha256 = "0vijjzzlfm58l4cp67h9jrx5vf1jsmdi2kg08pq85dkigijic7mp";
      };
-     meta = {
-       description = "Traces memory leaks";
+     propagatedBuildInputs = [ SUPER ];
+     buildInputs = [ TestWarnings ];
