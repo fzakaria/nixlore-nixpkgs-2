@@ -1,15 +1,20 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxr-loader: 1.0.13 -> 1.0.14
-Date: Mon, 08 Feb 2021 21:14:36 +0000
-Message-ID: <111797.merged.1612818876@nixpkgs.nixlore.dev>
-In-Reply-To: <111797@nixpkgs.nixlore.dev>
-References: <111797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: add execlog parser
+Date: Mon, 08 Feb 2021 21:57:47 +0000
+Message-ID: <111975.c775490564@nixpkgs.nixlore.dev>
+In-Reply-To: <111975@nixpkgs.nixlore.dev>
+References: <111975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111797
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111975#issuecomment-775490564
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 381cb085284972fbe981f5340c404ff9349b0e31.
+The only thing needed is that you add the `com_google_protobuf` to the `srcDepsSet`, just like `rules_java` for example.
+
+Then you only need to fix this error:
+```
+cp: cannot stat './bazel-src/bazel-bin/src/tools/execlog/parser': No such file or directory
+```
