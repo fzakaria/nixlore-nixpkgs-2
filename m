@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.24.1 -> 2.24.2
-Date: Sun, 07 Feb 2021 22:57:33 +0000
-Message-ID: <112021.merged.1612738653@nixpkgs.nixlore.dev>
-In-Reply-To: <112021@nixpkgs.nixlore.dev>
-References: <112021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.28.0 -> 1.29.0
+Date: Mon, 08 Feb 2021 01:03:22 +0000
+Message-ID: <111986.merged.1612746202@nixpkgs.nixlore.dev>
+In-Reply-To: <111986@nixpkgs.nixlore.dev>
+References: <111986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112021
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111986
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64c446d0ba379a47d8e5dbc235b8ae6c51dd6420.
+Merged into master as 1a474c9953f6f9b32d11efe417ac20bfa57004e5.
