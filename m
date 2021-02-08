@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] pythonPackages.bottle: add patch for CVE-2020-28473
-Date: Mon, 08 Feb 2021 01:25:55 +0000
-Message-ID: <111514.merged.1612747555@nixpkgs.nixlore.dev>
-In-Reply-To: <111514@nixpkgs.nixlore.dev>
-References: <111514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.emoji: 0.6.0 -> 1.2.0
+Date: Mon, 08 Feb 2021 01:27:17 +0000
+Message-ID: <111398.closed.1612747637@nixpkgs.nixlore.dev>
+In-Reply-To: <111398@nixpkgs.nixlore.dev>
+References: <111398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111398
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 848d03f6f273b21089b167306ffc9da1355636d8.
+Closed without merging.
