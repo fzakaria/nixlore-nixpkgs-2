@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MajesticMullet" <MajesticMullet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 96: tcpreplay-4.3.3: 2 advisories [7.5]
-Date: Thu, 04 Feb 2021 09:46:22 +0000
-Message-ID: <102902.closed.1612431982@nixpkgs.nixlore.dev>
-In-Reply-To: <102902@nixpkgs.nixlore.dev>
-References: <102902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.swagger-ui-py: init at 0.3.0
+Date: Mon, 08 Feb 2021 01:41:08 +0000
+Message-ID: <102996.c774814208@nixpkgs.nixlore.dev>
+In-Reply-To: <102996@nixpkgs.nixlore.dev>
+References: <102996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102996#issuecomment-774814208
+X-GitHub-Login: MajesticMullet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry it took so long - Conflicts should now be resolved and I've squashed my commits. @SuperSandro2000
