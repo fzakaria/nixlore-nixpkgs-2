@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-multihash: 1.0.0 -> 2.0.1
-Date: Mon, 08 Feb 2021 23:50:11 +0000
-Message-ID: <112433.r586027207@nixpkgs.nixlore.dev>
-In-Reply-To: <112433@nixpkgs.nixlore.dev>
-References: <112433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixops: Fix build by disabling the libvirt backend
+Date: Mon, 08 Feb 2021 23:52:22 +0000
+Message-ID: <112407.rc572459589@nixpkgs.nixlore.dev>
+In-Reply-To: <112407.rc572198992@nixpkgs.nixlore.dev>
+References: <112407@nixpkgs.nixlore.dev> <112407.rc572198992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112433#pullrequestreview-586027207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112407#discussion_r572459589
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/package-management/nixops/default.nix b/pkgs/tools/package-management/nixops/default.nix
+> @@ -1,16 +1,70 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/NixOS/nixops";
+> +    description = "NixOS cloud provisioning and deployment tool";
+> +    maintainers = with lib.maintainers; [ aminechikhaoui eelco rob domenkozar ];
+> +    platforms = lib.platforms.unix;
+> +    license = lib.licenses.lgpl3;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+NixOps 1.7 is going to be removed some time before 21.05 anyway.
