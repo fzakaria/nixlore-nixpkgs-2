@@ -1,36 +1,47 @@
-From: "tobkratz" <tobkratz@users.noreply.github.com>
+From: "litschi" <litschi@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitwarden_rs: 1.17.0 -> 1.19.0
-Date: Mon, 08 Feb 2021 19:41:41 +0000
-Message-ID: <112431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update Bitwarden_rs to 1.19.0
+Date: Mon, 08 Feb 2021 19:41:42 +0000
+Message-ID: <112431.patch.ff122dd13e4d@nixpkgs.nixlore.dev>
+In-Reply-To: <112431@nixpkgs.nixlore.dev>
+References: <112431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112431/commits/ff122dd13e4d42d6dc122c7f7fc8d32fc425eed5
 X-GitHub-Login: tobkratz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-since #109737 was closed due to new release, this is the updated Version.
-cc @msteen as maintainer
-cc @K900 @ryantm
+ pkgs/tools/security/bitwarden_rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/112431
-base-commit: 847726390bf02c73358163894df6f878bcc68350
+diff --git a/pkgs/tools/security/bitwarden_rs/default.nix b/pkgs/tools/security/bitwarden_rs/default.nix
+index 3b623cefd0de..8ca3b20b67f4 100644
+--- a/pkgs/tools/security/bitwarden_rs/default.nix
++++ b/pkgs/tools/security/bitwarden_rs/default.nix
+@@ -8,13 +8,13 @@ let
+ 
+ in rustPlatform.buildRustPackage rec {
+   pname = "bitwarden_rs";
+-  version = "1.17.0";
++  version = "1.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dani-garcia";
+     repo = pname;
+     rev = version;
+-    sha256 = "0hi29vy23a5r23pgzdssd2gvim8vw2vmykck5cl5phq11a3az31p";
++    sha256 = "1iww8fhh4indmgw1j35whqyakd4bppmiyjpcdf2qrzg52x5binh0";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -25,7 +25,7 @@ in rustPlatform.buildRustPackage rec {
+ 
+   RUSTC_BOOTSTRAP = 1;
+ 
+-  cargoSha256 = "0hv3k5l85nz4syzamranhi237fiwkjnda8v5ssnm2nsmcm7ih9k8";
++  cargoSha256 = "0ga7ahlszja8ilng8xsrwdy7zy6bbci4mf00lknladjhlw16wibf";
+   cargoBuildFlags = [ featuresFlag ];
+ 
+   checkPhase = ''
