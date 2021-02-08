@@ -1,27 +1,19 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsb: init at 1.2.0.9
-Date: Mon, 08 Feb 2021 02:23:42 +0000
-Message-ID: <112264.rc571746747@nixpkgs.nixlore.dev>
-In-Reply-To: <112264.rc571637240@nixpkgs.nixlore.dev>
-References: <112264@nixpkgs.nixlore.dev> <112264.rc571637240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 0verkill: init at 2011-01-13
+Date: Mon, 08 Feb 2021 02:25:04 +0000
+Message-ID: <112356.c774824821@nixpkgs.nixlore.dev>
+In-Reply-To: <112356@nixpkgs.nixlore.dev>
+References: <112356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112264#discussion_r571746747
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112356#issuecomment-774824821
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    "--enable-octave-testing"
-> +    "--enable-sparse-blas-interface"
-> +    "--enable-fortran-module-install"
-> +    "--enable-pkg-config-install"
-> +    "--enable-matrix-types=all"
-> +  ]
-> +  ++ lib.optionals (zlib != null) [ "--with-zlib=${zlib}/lib/libz.so" ]
-> +  ++ lib.optionals (memHierarchy != "") [ "--with-memhinfo=${memHierarchy}" ];
+Result of `nixpkgs-review pr 112356` at 18bf2d32 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm perfectly find with that. How about the `memHierarchy` one though? I feel that should be something very easy for the end-user to override. I'm just not sure how to best go about that.
+  1 package built:
+
+- _0verkill <https://gist.github.com/9b41d58923cc40c7252b216aaa95b0f7>
