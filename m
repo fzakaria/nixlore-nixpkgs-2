@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-multihash: mark not broken
-Date: Mon, 08 Feb 2021 16:01:54 +0000
-Message-ID: <112410.c775251725@nixpkgs.nixlore.dev>
-In-Reply-To: <112410@nixpkgs.nixlore.dev>
-References: <112410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry, mindustry-server: 123.1 -> 124.1
+Date: Mon, 08 Feb 2021 16:01:57 +0000
+Message-ID: <112392.r585655436@nixpkgs.nixlore.dev>
+In-Reply-To: <112392@nixpkgs.nixlore.dev>
+References: <112392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112410#issuecomment-775251725
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112392#pullrequestreview-585655436
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
+
+124.1 is out :D
+
+edit: I usually wait half a day or so before making a nixpkgs pr exactly because this keeps happening at every release
