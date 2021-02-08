@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] [nix-update-cpan] perlPackages.Gnome2VFS: 1.083 -> 1.084
-Date: Mon, 08 Feb 2021 11:36:55 +0000
-Message-ID: <112386.patch.0713eeaea9e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] [nix-update-cpan] perlPackages.Gnome2Wnck: 0.16 -> 0.18
+Date: Mon, 08 Feb 2021 11:36:56 +0000
+Message-ID: <112386.patch.bb664727ebae@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/0713eeaea9e16cef2d01b83d139bc555ba5daf87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/bb664727ebaea4f7bf9a155aa30215b2bea82953
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2f2ed2256a3f..bd54d43f8401 100644
+index bd54d43f8401..ce34eba88756 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8809,10 +8809,10 @@ let
+@@ -8823,10 +8823,10 @@ let
  
-   Gnome2VFS = buildPerlPackage {
-     pname = "Gnome2-VFS";
--    version = "1.083";
-+    version = "1.084";
+   Gnome2Wnck = buildPerlPackage {
+     pname = "Gnome2-Wnck";
+-    version = "0.16";
++    version = "0.18";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/X/XA/XAOC/Gnome2-VFS-1.083.tar.gz";
--      sha256 = "eca974669df4e7f21b4fcedb96c8a328422369c68b8c2cd99b9ce9cc5d7a7979";
-+      url = "mirror://cpan/authors/id/X/XA/XAOC/Gnome2-VFS-1.084.tar.gz";
-+      sha256 = "1k47fzprz1frpggsp1606yzhif1bvfgcg2g8p5yj6p5nqsaqr39w";
+-      url = "mirror://cpan/authors/id/T/TS/TSCH/Gnome2-Wnck-0.16.tar.gz";
+-      sha256 = "604a8ece88ac29f132d59b0caac27657ec31371c1606a4698a2160e88ac586e5";
++      url = "mirror://cpan/authors/id/X/XA/XAOC/Gnome2-Wnck-0.18.tar.gz";
++      sha256 = "0daaav23f41rzz4f1fk5jba9rdzxd4i0jfx7h0kizx6pnb4cxgj4";
      };
-     propagatedBuildInputs = [ pkgs.gnome2.gnome_vfs Glib ];
-     meta = {
+     buildInputs = [ pkgs.libwnck pkgs.glib pkgs.gtk2 ];
+     propagatedBuildInputs = [ Gtk2 ];
