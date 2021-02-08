@@ -1,41 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Louis Bettens" <lourkeur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] keyfinder: 2.2 -> 2.4
-Date: Mon, 08 Feb 2021 13:14:29 +0000
-Message-ID: <112396.patch.dfd3f97c2fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] oraclejdk8: remove dependency on libav (#111528)
+Date: Mon, 08 Feb 2021 13:14:30 +0000
+Message-ID: <112396.patch.f65b108aa06e@nixpkgs.nixlore.dev>
 In-Reply-To: <112396@nixpkgs.nixlore.dev>
 References: <112396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/dfd3f97c2fba17610b15857d4d2110fc28bc2c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/f65b108aa06eb9724075a3803c1567b7747111bb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8484b0bdb8dbece62a96d904da0b257bc2373a0f)
+(cherry picked from commit 5cbe469c62a51ad56feb2d84b1867952cb63bf67)
 ---
- pkgs/applications/audio/keyfinder/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/oraclejdk/jdk-linux-base.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/keyfinder/default.nix b/pkgs/applications/audio/keyfinder/default.nix
-index 710c1e807929..d819ab869538 100644
---- a/pkgs/applications/audio/keyfinder/default.nix
-+++ b/pkgs/applications/audio/keyfinder/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv, fetchFromGitHub, libav_0_8, libkeyfinder, qtbase, qtxmlpatterns, qmake, taglib }:
-+{ stdenv, mkDerivation, fetchFromGitHub, libav_0_8, libkeyfinder, qtbase, qtxmlpatterns, qmake, taglib }:
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+index 17030cf5bf1e..4e0b4a601c88 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+@@ -18,7 +18,6 @@
+ , config
+ , glib
+ , libxml2
+-, libav_0_8
+ , ffmpeg_3
+ , libxslt
+ , libGL
+@@ -171,8 +170,8 @@ let result = stdenv.mkDerivation rec {
+    * libXt is only needed on amd64
+    */
+   libraries =
+-    [stdenv.cc.libc glib libxml2 libav_0_8 ffmpeg_3 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
+-    (if swingSupport then [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc] else []);
++    [stdenv.cc.libc glib libxml2 ffmpeg_3 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
++    stdenv.lib.optionals swingSupport [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc];
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "keyfinder";
--  version = "2.2";
-+  version = "2.4";
+   rpath = stdenv.lib.strings.makeLibraryPath libraries;
  
-   src = fetchFromGitHub {
--    sha256 = "0vjszk1h8vj2qycgbffzy6k7amg75jlvlnzwaqhz9nll2pcvw0zl";
--    rev = version;
-+    sha256 = "11yhdwan7bz8nn8vxr54drckyrnlxynhx5s981i475bbccg8g7ls";
-+    rev = "530034d6fe86d185f6a68b817f8db5f552f065d7"; # tag is missing
-     repo = "is_KeyFinder";
-     owner = "ibsh";
-   };
