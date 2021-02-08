@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: 4.10 -> 4.11
-Date: Mon, 08 Feb 2021 15:21:04 +0000
-Message-ID: <112400.c775223544@nixpkgs.nixlore.dev>
-In-Reply-To: <112400@nixpkgs.nixlore.dev>
-References: <112400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2021-02-01 -> 2021-02-08
+Date: Mon, 08 Feb 2021 15:21:35 +0000
+Message-ID: <112389.merged.1612797695@nixpkgs.nixlore.dev>
+In-Reply-To: <112389@nixpkgs.nixlore.dev>
+References: <112389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112400#issuecomment-775223544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112389
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lxd
+Merged into master as 54aa06d0aaee2435aece69ab7bdc74820102016a.
