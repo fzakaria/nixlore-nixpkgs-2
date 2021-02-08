@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsb: init at 1.2.0.9
-Date: Mon, 08 Feb 2021 02:12:32 +0000
-Message-ID: <112264.rc571744433@nixpkgs.nixlore.dev>
-In-Reply-To: <112264.rc571637240@nixpkgs.nixlore.dev>
-References: <112264@nixpkgs.nixlore.dev> <112264.rc571637240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 6.15.4 -> 6.15.5
+Date: Mon, 08 Feb 2021 02:12:39 +0000
+Message-ID: <112178.c774821686@nixpkgs.nixlore.dev>
+In-Reply-To: <112178@nixpkgs.nixlore.dev>
+References: <112178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112264#discussion_r571744433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112178#issuecomment-774821686
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    "--enable-octave-testing"
-> +    "--enable-sparse-blas-interface"
-> +    "--enable-fortran-module-install"
-> +    "--enable-pkg-config-install"
-> +    "--enable-matrix-types=all"
-> +  ]
-> +  ++ lib.optionals (zlib != null) [ "--with-zlib=${zlib}/lib/libz.so" ]
-> +  ++ lib.optionals (memHierarchy != "") [ "--with-memhinfo=${memHierarchy}" ];
+Result of `nixpkgs-review pr 112178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Most packaged in nixpkgs are build with all features of have a full and minimal variant. I would prefer if we would just always include zlib to keep it simple.
+  1 package marked as broken and skipped:
+
+- bareos
+
+  1 package failed to build:
+
+- sambaFull (samba4Full)
+
+  9 packages built:
+
+- blockbook
+- ceph (ceph-dev)
+- ceph-client
+- haskellPackages.rocksdb-haskell-jprupp
+- libceph
+- qemu_full
+- rocksdb
+- rocksdb_lite
+- sortmerna
