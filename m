@@ -1,44 +1,74 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] maintainers: Add myself (nicoo) to the list
-Date: Mon, 08 Feb 2021 17:10:54 +0000
-Message-ID: <112413.patch.bcbe48355fff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] mat2: init at 0.12.0
+Date: Mon, 08 Feb 2021 17:10:55 +0000
+Message-ID: <112413.patch.72c6efc13ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <112413@nixpkgs.nixlore.dev>
 References: <112413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413/commits/bcbe48355fff89db5eab7a34c3ea4fc62cf3149a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413/commits/72c6efc13ebc28660e800d851dd1df03457bf3a1
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/tools/misc/mat2/default.nix | 37 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/misc/mat2/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d227e348b101..00889dde7cdd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6649,6 +6649,21 @@
-     githubId = 8214542;
-     name = "Nicolò Balzarotti";
-   };
-+  nicoo = {
-+    name = "nicoo";
-+    email = "nicoo@debian.org";
+diff --git a/pkgs/tools/misc/mat2/default.nix b/pkgs/tools/misc/mat2/default.nix
+new file mode 100644
+index 000000000000..3a2d7fad8b8a
+--- /dev/null
++++ b/pkgs/tools/misc/mat2/default.nix
+@@ -0,0 +1,37 @@
++{ python3Packages, fetchurl, lib, pkgs }:
 +
-+    github = "nicoo";
-+    githubId = 1155801;
-+    keys = [{
-+      longkeyid = "rsa4096/0xEC9D370872BC7A8C";
-+      fingerprint = "E44E 9EA5 4B8E 256A FB73  49D3 EC9D 3708 72BC 7A8C";
-+    }, {
-+      # TODO: Update after rollover
-+      longkeyid = "ed25519/0x0F63562823B906C5";
-+      fingerprint = "87F0 9D62 2010 10F0 6112  78E5 0F63 5628 23B9 06C5";
-+    }];
-+  };
-   NieDzejkob = {
-     email = "kuba@kadziolka.net";
-     github = "NieDzejkob";
++python3Packages.buildPythonPackage rec {
++	pname = "mat2";
++	version = "0.12.0";
++
++	srcs = fetchurl {
++		url = "${meta.homepage}/-/archive/${version}/${pname}-${version}.tar.gz";
++		sha256 = "185shmq35y2qj8ydy9l6v53flv536b8hrmv35b6ly22bczfs99yj";
++	};
++
++	propagatedBuildInputs =
++		with python3Packages; [
++			mutagen
++			pygobject3
++		] ++ [
++			pkgs.bubblewrap
++			pkgs.cairo
++			pkgs.exiftool
++			pkgs.ffmpeg
++			pkgs.librsvg
++			pkgs.poppler_gi
++			pkgs.gdk_pixbuf
++		];
++
++	# Test runner seems to have incorrect PATH
++	doCheck = false;
++
++	meta = with lib; {
++		homepage = "https://0xacab.org/jvoisin/${pname}";
++		description = "Metadata Anonymisation Toolkit — remove metadata from various media formats";
++
++		license = licenses.lgpl3Plus;
++		platforms = platforms.unix;
++		maintainers = with maintainers; [ nicoo ];
++	};
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74536a5f27c4..18a80f9bef5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29913,4 +29913,6 @@ in
+   lc3tools = callPackage ../development/tools/lc3tools {};
+ 
+   zktree = callPackage ../applications/misc/zktree {};
++
++  mat2 = callPackage ../tools/misc/mat2 {};
+ }
