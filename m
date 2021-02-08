@@ -1,33 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: 4.10 -> 4.11
-Date: Mon, 08 Feb 2021 15:23:28 +0000
-Message-ID: <112400.r585613816@nixpkgs.nixlore.dev>
-In-Reply-To: <112400@nixpkgs.nixlore.dev>
-References: <112400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 3.9.2 -> 3.9.3
+Date: Mon, 08 Feb 2021 15:23:38 +0000
+Message-ID: <112376.c775225373@nixpkgs.nixlore.dev>
+In-Reply-To: <112376@nixpkgs.nixlore.dev>
+References: <112376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112400#pullrequestreview-585613816
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112376#issuecomment-775225373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112400#issuecomment-775223544)
-- [ ] all depending packages build
-- [x] tested on x86_64
+Result of `nixpkgs-review pr 112376` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```bash
-...ew/pr-112400]$ ./results/lxd/bin/lxc --version
-4.11
-...ew/pr-112400]$ sudo ./results/lxd/bin/lxd
-WARN[02-08|16:22:09] AppArmor support has been disabled because of lack of kernel support 
-WARN[02-08|16:22:09]  - Couldn't find the CGroup CPU controller, CPU time limits will be ignored 
-WARN[02-08|16:22:09]  - Couldn't find the CGroup CPUacct controller, CPU accounting will not be available 
-[...]
-```
+1 package built:
 
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- kustomize
