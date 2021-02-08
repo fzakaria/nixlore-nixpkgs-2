@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] [nix-update-cpan] perlPackages.LinkEmbedder: 1.16 -> 1.17
-Date: Mon, 08 Feb 2021 11:37:15 +0000
-Message-ID: <112386.patch.655afc36d3c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] [nix-update-cpan] perlPackages.Logger: 0.037 -> 0.038
+Date: Mon, 08 Feb 2021 11:37:16 +0000
+Message-ID: <112386.patch.6414539f5752@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/655afc36d3c68d940c4615048320d89a5458769c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/6414539f5752c5910c5d44349614e58fc42c301d
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8ac0d8212fae..c23dc9153455 100644
+index c23dc9153455..bcc6d0190683 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11262,10 +11262,10 @@ let
+@@ -11719,10 +11719,10 @@ let
  
-   LinkEmbedder = buildPerlPackage {
-     pname = "LinkEmbedder";
--    version = "1.16";
-+    version = "1.17";
+   Logger = buildPerlPackage {
+     pname = "Log-ger";
+-    version = "0.037";
++    version = "0.038";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/LinkEmbedder-1.16.tar.gz";
--      sha256 = "0pm5h5rlfparfvsi3ygj53mwjg8lwhql5mj0macfvsvfnfvnnp6j";
-+      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/LinkEmbedder-1.17.tar.gz";
-+      sha256 = "10r1q2xfba59w818li5xaj6jlph9qla7vb99ir1ampq5n8g0s5i6";
+-      url = "mirror://cpan/authors/id/P/PE/PERLANCAR/Log-ger-0.037.tar.gz";
+-      sha256 = "0f5078g8lkyw09ijpz7dna5xw6yvpd0m283fdrw3s152xmr43qn2";
++      url = "mirror://cpan/authors/id/P/PE/PERLANCAR/Log-ger-0.038.tar.gz";
++      sha256 = "16kgbaly09j48ad44b7i0s66bx885vrb26j6141z5m15rh6zk3b0";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ Mojolicious ];
+     meta = {
+       homepage = "https://metacpan.org/release/Log-ger";
