@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.h3: 3.7.0 -> 3.7.1
-Date: Mon, 08 Feb 2021 23:43:48 +0000
-Message-ID: <112091.merged.1612827828@nixpkgs.nixlore.dev>
-In-Reply-To: <112091@nixpkgs.nixlore.dev>
-References: <112091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: specify hostname in X-Auth-Request-Redirect
+Date: Mon, 08 Feb 2021 23:46:31 +0000
+Message-ID: <112391.r586025587@nixpkgs.nixlore.dev>
+In-Reply-To: <112391@nixpkgs.nixlore.dev>
+References: <112391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112091
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112391#pullrequestreview-586025587
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28430d1e51eeeea2a6d9acbb9d18b7417049c766.
+Approved.
+
+Reviewed-by: mkaito <mkaito@users.noreply.github.com>
