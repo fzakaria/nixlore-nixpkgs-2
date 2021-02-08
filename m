@@ -1,22 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-subidy: init at 1.0.0
-Date: Mon, 08 Feb 2021 14:21:14 +0000
-Message-ID: <104772.c775183211@nixpkgs.nixlore.dev>
-In-Reply-To: <104772@nixpkgs.nixlore.dev>
-References: <104772@nixpkgs.nixlore.dev>
+Subject: Re: Python's ctypes broken on macOS Big Sur
+Date: Mon, 08 Feb 2021 14:54:57 +0000
+Message-ID: <105038.c775205761@nixpkgs.nixlore.dev>
+In-Reply-To: <105038@nixpkgs.nixlore.dev>
+References: <105038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#issuecomment-775183211
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-775205761
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Has this actually been resolved in any new release?
+I think 3.8.7 as well as 3.9.1 are currently both failing the find_library call for me on Big Sur (fine on Catalina)
 
-Result of `nixpkgs-review pr 104772` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+```
+# sw_vers
+ProductName:	macOS
+ProductVersion:	11.2
+BuildVersion:	20D64
+```
 
-1 package built:
+3.8.7:
+```
+nix/store/zlck50w2v1ypwk9yqkfy8mf4kmcs89c9-python3-3.8.7/bin/python3.8
+Python 3.8.7 (default, Feb  5 2021, 19:55:34) 
+[Clang 7.1.0 (tags/RELEASE_710/final)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ctypes.util import find_library; find_library("c")
+>>> 
+```
 
-- mopidy-subidy
+And 3.9:
+```
+nix/store/fk1lwfjvpzzh7d1sj8jyi832kzqczsmi-python3-3.9.1/bin/python3.9
+Python 3.9.1 (default, Feb  5 2021, 19:44:28) 
+[Clang 7.1.0 (tags/RELEASE_710/final)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ctypes.util import find_library; find_library("c")
+>>> 
+```
