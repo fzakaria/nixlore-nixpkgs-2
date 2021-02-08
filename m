@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchcvs: fix ssh wrapper failing due to missing /usr/bin/env
-Date: Mon, 08 Feb 2021 22:05:22 +0000
-Message-ID: <112421.merged.1612821922@nixpkgs.nixlore.dev>
-In-Reply-To: <112421@nixpkgs.nixlore.dev>
-References: <112421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomecast: fix missing pixbuf module
+Date: Mon, 08 Feb 2021 22:05:29 +0000
+Message-ID: <112325.c775494383@nixpkgs.nixlore.dev>
+In-Reply-To: <112325@nixpkgs.nixlore.dev>
+References: <112325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112421
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112325#issuecomment-775494383
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91fe7257d35ec7dcffa6309cc891b5f88a334163.
+@jtojnar Thanks, I didn't know that. I removed the current changes and force-pushed just a commit to set `strictDeps = false`.
