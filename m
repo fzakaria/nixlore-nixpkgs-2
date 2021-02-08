@@ -1,24 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinball: init at 0.3.20201218
-Date: Mon, 08 Feb 2021 16:46:44 +0000
-Message-ID: <111668.rc572199045@nixpkgs.nixlore.dev>
-In-Reply-To: <111668.rc572019188@nixpkgs.nixlore.dev>
-References: <111668@nixpkgs.nixlore.dev> <111668.rc572019188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vim: add lspkind-nvim, auto-session, compe-tabnine; fix minimap-vim duplicate tag
+Date: Mon, 08 Feb 2021 16:50:07 +0000
+Message-ID: <111954.c775284217@nixpkgs.nixlore.dev>
+In-Reply-To: <111954@nixpkgs.nixlore.dev>
+References: <111954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111668#discussion_r572199045
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111954#issuecomment-775284217
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26853,6 +26853,11 @@ in
->      boost = boost166;
->    };
->  
-> +  pinball = callPackage ../games/pinball {
-> +    autoreconfHook = with buildPackages;
-> +      autoreconfHook.override { automake = automake115x; };
+not related to your changes, but
+```
+https://github.com/NixOS/nixpkgs/pull/111954
 
-That would be incorrect, because automake115x has to come from buildPackages.
+1 package failed to build:
+vimPlugins.minimap-vim
+
+48 packages built:
+spacevim vimPlugins.YouCompleteMe vimPlugins.ale vimPlugins.aniseed vimPlugins.auto-session vimPlugins.chadtree vimPlugins.coc-explorer vimPlugins.compe-tabnine vimPlugins.conjure vimPlugins.defx-nvim vimPlugins.denite vimPlugins.deoplete-fish vimPlugins.deoplete-khard vimPlugins.deoplete-lsp vimPlugins.deoplete-nvim vimPlugins.deoplete-vim-lsp vimPlugins.fern-vim vimPlugins.galaxyline-nvim vimPlugins.gentoo-syntax vimPlugins.ghcid vimPlugins.gitgutter vimPlugins.gitsigns-nvim vimPlugins.lsp-status-nvim vimPlugins.lspkind-nvim vimPlugins.lspsaga-nvim vimPlugins.lualine-nvim vimPlugins.neoformat vimPlugins.nvim-compe vimPlugins.nvim-dap vimPlugins.nvim-lightbulb vimPlugins.nvim-lspconfig vimPlugins.nvim-lsputils vimPlugins.nvim-treesitter vimPlugins.nvim-ts-rainbow vimPlugins.oceanic-next vimPlugins.popfix vimPlugins.telescope-nvim vimPlugins.unite vimPlugins.vim-clap vimPlugins.vim-floaterm vimPlugins.vim-pencil vimPlugins.vim-plug vimPlugins.vim-smoothie vimPlugins.vim-snippets vimPlugins.vimspector vimPlugins.vimtex vimPlugins.vista-vim vimPlugins.zephyr-nvim
+```
