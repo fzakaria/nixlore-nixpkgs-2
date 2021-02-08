@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.3.2 -> 3.4.2
-Date: Mon, 08 Feb 2021 21:13:41 +0000
-Message-ID: <112402.c775465885@nixpkgs.nixlore.dev>
-In-Reply-To: <112402@nixpkgs.nixlore.dev>
-References: <112402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyvex: init at 9.0.5739, python3Packages.ailment: init at 9.0.5739
+Date: Mon, 08 Feb 2021 21:16:30 +0000
+Message-ID: <112435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112402#issuecomment-775465885
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112435
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About the rust code https://github.com/NixOS/nixpkgs/issues/83614.
+###### Motivation for this change
+- ailment: https://github.com/angr/ailment
+- pyvex: https://github.com/angr/pyvex
+
+Those are an `angr` dependencies #67413.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112435
+base-commit: 381cb085284972fbe981f5340c404ff9349b0e31
