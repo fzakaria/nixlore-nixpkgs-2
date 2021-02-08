@@ -1,47 +1,39 @@
 From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qemu: rename VERSION to QEMU_VERSION to avoid name clash
-Date: Mon, 08 Feb 2021 21:48:39 +0000
-Message-ID: <112440.patch.d29e8f0e5970@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qemu: only apply autoPatchelfHook on linux
+Date: Mon, 08 Feb 2021 21:48:40 +0000
+Message-ID: <112440.patch.251add14cf97@nixpkgs.nixlore.dev>
 In-Reply-To: <112440@nixpkgs.nixlore.dev>
 References: <112440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112440/commits/d29e8f0e5970b22bdeffbf5ac0c14f893ba8b2a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112440/commits/251add14cf97aa893e9934c225ee7412861bc655
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In libc++ starting with LLVM8 there's `<version>` include in `cstddef`:
+It fails on darwin due to missing `patchelf` and the missing ELFs:
 
-The following things also align:
-
-* QEMU has a file called `VERSION` in repo root
-* QEMU prepends repo root to include path in build
-* macOS has a case-insensetive filesystem
-
-All of this combined means that `VERSION` file is included as a header.
-
-Working around this be renaming `VERSION` -> `QEMU_VERSION` to resolve ambiguity.
-
-The problem really only appears on `aarch64-darwin`, since on `x86_64-darwin`
-there are no C++ files to compile. The workaround is harmless enough to apply.
+```
+/nix/store/...-auto-patchelf-hook/nix-support/setup-hook: line 220: -l: command not found
+```
 ---
- pkgs/applications/virtualization/qemu/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/virtualization/qemu/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 933d6c293ad1..1ceb238ddf99 100644
+index 1ceb238ddf99..92188c034d33 100644
 --- a/pkgs/applications/virtualization/qemu/default.nix
 +++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -108,6 +108,10 @@ stdenv.mkDerivation rec {
-     # this script isn't marked as executable b/c it's indirectly used by meson. Needed to patch its shebang
-     chmod +x ./scripts/shaderinclude.pl
-     patchShebangs .
-+    # avoid conflicts with libc++ include for <version>
-+    mv VERSION QEMU_VERSION
-+    substituteInPlace meson.build \
-+      --replace "'VERSION'" "'QEMU_VERSION'"
-   '' + optionalString stdenv.hostPlatform.isMusl ''
-     NIX_CFLAGS_COMPILE+=" -D_LINUX_SYSINFO_H"
-   '';
+@@ -50,8 +50,9 @@ stdenv.mkDerivation rec {
+     sha256 = "1g0pvx4qbirpcn9mni704y03n3lvkmw2c0rbcwvydyr8ns4xh66b";
+   };
+ 
+-  nativeBuildInputs = [ python python.pkgs.sphinx pkg-config flex bison meson ninja autoPatchelfHook ]
+-    ++ optionals gtkSupport [ wrapGAppsHook ];
++  nativeBuildInputs = [ python python.pkgs.sphinx pkg-config flex bison meson ninja ]
++    ++ optionals gtkSupport [ wrapGAppsHook ]
++    ++ optionals stdenv.isLinux [ autoPatchelfHook ];
+   buildInputs =
+     [ zlib glib perl pixman
+       vde2 texinfo makeWrapper lzo snappy
