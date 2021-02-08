@@ -1,17 +1,19 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS-20.09 AMI ignores user-data
-Date: Mon, 08 Feb 2021 09:38:19 +0000
-Message-ID: <112354.c775010454@nixpkgs.nixlore.dev>
-In-Reply-To: <112354@nixpkgs.nixlore.dev>
-References: <112354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anyio: 2.0.2 -> 2.1.0
+Date: Mon, 08 Feb 2021 09:38:59 +0000
+Message-ID: <112363.r585311085@nixpkgs.nixlore.dev>
+In-Reply-To: <112363@nixpkgs.nixlore.dev>
+References: <112363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112354#issuecomment-775010454
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112363#pullrequestreview-585311085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That AMI doesn't seem to be one of the official NixOS AMIs. The AMIs are listed in [nixos/modules/virtualisation/ec2-amis.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix#L338), which lists `ami-0a2cce52b42daccc8` (owned by `080433136561`).
+Approved.
 
-For comparison, the mentioned AMI is owned by `341718127296`.
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
