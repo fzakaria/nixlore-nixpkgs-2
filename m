@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode/vscodium: Add integration test
-Date: Mon, 08 Feb 2021 14:42:04 +0000
-Message-ID: <112394.c775197098@nixpkgs.nixlore.dev>
-In-Reply-To: <112394@nixpkgs.nixlore.dev>
-References: <112394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: 0.4.19 -> 0.5.0
+Date: Mon, 08 Feb 2021 14:42:20 +0000
+Message-ID: <112397.c775197292@nixpkgs.nixlore.dev>
+In-Reply-To: <112397@nixpkgs.nixlore.dev>
+References: <112397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112394#issuecomment-775197098
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112397#issuecomment-775197292
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Hi @marsam, could you merge this PR? Thank you very much!
