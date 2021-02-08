@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcutil: 0.9.9 -> 1.0.0
-Date: Mon, 08 Feb 2021 02:49:52 +0000
-Message-ID: <112117.merged.1612752592@nixpkgs.nixlore.dev>
-In-Reply-To: <112117@nixpkgs.nixlore.dev>
-References: <112117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 6.0.2 -> 6.3.2
+Date: Mon, 08 Feb 2021 02:52:58 +0000
+Message-ID: <112228.merged.1612752778@nixpkgs.nixlore.dev>
+In-Reply-To: <112228@nixpkgs.nixlore.dev>
+References: <112228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112117
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112228
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b1fd530850c207e15833d964a28e8785079be39.
+Merged into master as 83b9193c40067712b78ba3a454986aa22b383712.
