@@ -1,31 +1,32 @@
-From: =?utf-8?q?Paul_Lie=CC=81tar?= <paul@lietar.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix typo
-Date: Mon, 08 Feb 2021 13:59:06 +0000
-Message-ID: <112401.patch.56d622f706e9@nixpkgs.nixlore.dev>
-In-Reply-To: <112401@nixpkgs.nixlore.dev>
-References: <112401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockatrice: 2.7.5 -> 2.8.0
+Date: Mon, 08 Feb 2021 14:04:15 +0000
+Message-ID: <112398.c775172603@nixpkgs.nixlore.dev>
+In-Reply-To: <112398@nixpkgs.nixlore.dev>
+References: <112398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112401/commits/56d622f706e9c09331eadd08914464e779fe057d
-X-GitHub-Login: plietar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112398#issuecomment-775172603
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/newlib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 112398` at bcc974f5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
-index 85a8e728cd5f..f9e9d03ea462 100644
---- a/pkgs/development/misc/newlib/default.nix
-+++ b/pkgs/development/misc/newlib/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation ((if (with stdenv.targetPlatform; isOr1k || isVc4 || isXtens
- }) // {
-   src = with stdenv.targetPlatform;
-     if isXtensa then xtensa-src
--    else default-src;
-+    else normal-src;
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-   # newlib expects CC to build for build platform, not host platform
+  1 package built:
+
+- cockatrice <https://gist.github.com/a17122383dd2c3e9272dd188c0af24ba>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/games/cockatrice/default.nix:25:5:
+```
+   |
+25 |     license = lib.licenses.gpl2;
+   |     ^
+```
