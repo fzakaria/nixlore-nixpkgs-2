@@ -1,36 +1,38 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] [nix-update-cpan] perlPackages.CPANPLUS: 0.9908 -> 0.9910
-Date: Mon, 08 Feb 2021 11:36:35 +0000
-Message-ID: <112386.patch.fc58377368bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] [nix-update-cpan] perlPackages.CryptCBC: 2.33 -> 3.00
+Date: Mon, 08 Feb 2021 11:36:36 +0000
+Message-ID: <112386.patch.16d2a0bd49a0@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/fc58377368bb557cf2a2abfc1dd525afe51837cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/16d2a0bd49a07b7e2f2e3cb9dda99164ac9e5cc2
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8f9f95b10676..422b3f2eb210 100644
+index 422b3f2eb210..373718f0ee79 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3879,10 +3879,10 @@ let
+@@ -3932,11 +3932,12 @@ let
  
-   CPANPLUS = buildPerlPackage {
-     pname = "CPANPLUS";
--    version = "0.9908";
-+    version = "0.9910";
+   CryptCBC = buildPerlPackage {
+     pname = "Crypt-CBC";
+-    version = "2.33";
++    version = "3.00";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BI/BINGOS/CPANPLUS-0.9908.tar.gz";
--      sha256 = "1m4xas67fax947kahvg4jsnsr2r1i58c5g3f1bixh7krgnsarxjq";
-+      url = "mirror://cpan/authors/id/B/BI/BINGOS/CPANPLUS-0.9910.tar.gz";
-+      sha256 = "1jq31vvwq4ilqmkzvkdjraw9bl4wjd61bgvf1ss3qs6wwwz5858k";
+-      url = "mirror://cpan/authors/id/L/LD/LDS/Crypt-CBC-2.33.tar.gz";
+-      sha256 = "0ig698lmpjz7fslnznxm0609lvlnvf4f3s370082nzycnqhxww3a";
++      url = "mirror://cpan/authors/id/L/LD/LDS/Crypt-CBC-3.00.tar.gz";
++      sha256 = "1n0vnl27yw805xsfan4ma91g1pja0jmjfm61zz25aqgdr022vsgr";
      };
-     propagatedBuildInputs = [ ArchiveExtract ModulePluggable ObjectAccessor PackageConstants TermUI ];
-     meta = {
++    propagatedBuildInputs = [ CryptPBKDF2 ];
+   };
+ 
+   CryptCurve25519 = buildPerlPackage {
