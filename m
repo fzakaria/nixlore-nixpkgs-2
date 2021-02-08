@@ -1,17 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tobkratz" <tobkratz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: improve documentation for specialised fetchers
-Date: Mon, 08 Feb 2021 19:38:56 +0000
-Message-ID: <112425.c775393264@nixpkgs.nixlore.dev>
-In-Reply-To: <112425@nixpkgs.nixlore.dev>
-References: <112425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitwarden_rs: 1.17.0 -> 1.19.0
+Date: Mon, 08 Feb 2021 19:41:41 +0000
+Message-ID: <112431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112425#issuecomment-775393264
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112431
+X-GitHub-Login: tobkratz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another point that disappeared is that other hashing schemes are supported. But perhaps it is not worth documenting since `sha256` is recommended anyway.
+###### Motivation for this change
 
-Yeah, that was on purpose.  I think it was just noise.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+since #109737 was closed due to new release, this is the updated Version.
+cc @msteen as maintainer
+cc @K900 @ryantm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112431
+base-commit: 847726390bf02c73358163894df6f878bcc68350
