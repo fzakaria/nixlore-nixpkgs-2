@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] [nix-update-cpan] perlPackages.BusinessISBNData: 20191107 -> 20210112.002
-Date: Mon, 08 Feb 2021 11:36:22 +0000
-Message-ID: <112386.patch.8c5d9be1fec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] [nix-update-cpan] perlPackages.CacheFastMmap: 1.54 -> 1.56
+Date: Mon, 08 Feb 2021 11:36:23 +0000
+Message-ID: <112386.patch.afe6fef3abd5@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/8c5d9be1fec4453631050884b502fcaccd68583f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/afe6fef3abd52940fc6f0eed527bc8e68dc89dd8
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7895fff9f129..24061c7cddba 100644
+index 24061c7cddba..05da5d666a50 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1445,10 +1445,10 @@ let
+@@ -1525,10 +1525,10 @@ let
  
-   BusinessISBNData = buildPerlPackage {
-     pname = "Business-ISBN-Data";
--    version = "20191107";
-+    version = "20210112.002";
+   CacheFastMmap = buildPerlPackage {
+     pname = "Cache-FastMmap";
+-    version = "1.54";
++    version = "1.56";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BD/BDFOY/Business-ISBN-Data-20191107.tar.gz";
--      sha256 = "03faqnxx7qxgr2dcdra2iq60ziilpkas2ra41cs8klwky5j4yk44";
-+      url = "mirror://cpan/authors/id/B/BD/BDFOY/Business-ISBN-Data-20210112.002.tar.gz";
-+      sha256 = "153s0j0xravva95ybqzrrdbak396ac5x2lp8fid4s175m5lflpqy";
+-      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.54.tar.gz";
+-      sha256 = "0lkrsr582h714jpmh5dv4szz5f7rm466xqxbavj7l9w0p40f4him";
++      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.56.tar.gz";
++      sha256 = "0n91dd8i9pd6szvwx16rdwyk8kpxg55i0ds71zvfjxn8mh6szv4b";
      };
-     meta = {
-       description = "Data pack for Business::ISBN";
+     buildInputs = [ TestDeep ];
+   };
