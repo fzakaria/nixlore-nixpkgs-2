@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psmisc: 23.3 -> 23.4
-Date: Mon, 08 Feb 2021 06:59:44 +0000
-Message-ID: <112368.patch.bebd399724bc@nixpkgs.nixlore.dev>
-In-Reply-To: <112368@nixpkgs.nixlore.dev>
-References: <112368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libthai: fix cross compilation
+Date: Mon, 08 Feb 2021 07:08:26 +0000
+Message-ID: <112357.r585206146@nixpkgs.nixlore.dev>
+In-Reply-To: <112357@nixpkgs.nixlore.dev>
+References: <112357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112368/commits/bebd399724bc21225299a211e27fa02f2f4d5cf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112357#pullrequestreview-585206146
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/psmisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/psmisc/default.nix b/pkgs/os-specific/linux/psmisc/default.nix
-index 0902ce3d612a..4cf3e1f7dd1b 100644
---- a/pkgs/os-specific/linux/psmisc/default.nix
-+++ b/pkgs/os-specific/linux/psmisc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "psmisc";
--  version = "23.3";
-+  version = "23.4";
- 
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1132xvrldv0dar2mf221mv5kvajq0v6yrq8k3nl0wslnh5baa0r0";
-+    sha256 = "sha256-s7omgtsNooYqhr4JUTZ6WCtPaZVC1ujJGz6KxUBWIs8=";
-   };
- 
-   nativeBuildInputs = [ autoconf automake gettext ];
+Can confirm, had to do something similar a few days ago
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
