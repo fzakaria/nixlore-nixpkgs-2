@@ -1,41 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] sdrangel: use ffmpeg instead of libav
-Date: Mon, 08 Feb 2021 13:14:18 +0000
-Message-ID: <112396.patch.96e106e2516e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] musly: use ffmpeg instead of libav
+Date: Mon, 08 Feb 2021 13:14:19 +0000
+Message-ID: <112396.patch.e78c8c8747c2@nixpkgs.nixlore.dev>
 In-Reply-To: <112396@nixpkgs.nixlore.dev>
 References: <112396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/96e106e2516ea5603636bca23b6882804136eb5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/e78c8c8747c2000ad5c7ed799f8ce25986d06896
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7acbde998b1b38ca79c8f0cf687540b798d42516)
+(cherry picked from commit fc8a4420da46a996c6ad509751ba79fc173e0a2f)
 ---
- pkgs/applications/radio/sdrangel/default.nix | 4 ++--
+ pkgs/applications/audio/musly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index 6d0a19334dec..a0d8d3c72c3d 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -9,7 +9,7 @@ fftwFloat,
- glew,
- hackrf,
- lib,
--libav,
-+ffmpeg,
- libiio,
- libopus,
- libpulseaudio,
-@@ -51,7 +51,7 @@ in mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
-   buildInputs = [
--    glew opencv3 libusb-compat-0_1 boost libopus limesuite libav libiio libpulseaudio
-+    glew opencv3 libusb-compat-0_1 boost libopus limesuite ffmpeg libiio libpulseaudio
-     qtbase qtwebsockets qtmultimedia rtl-sdr airspy hackrf
-     fftwFloat codec2' cm256cc serialdv
-   ];
+diff --git a/pkgs/applications/audio/musly/default.nix b/pkgs/applications/audio/musly/default.nix
+index 7ef2b400b769..4ddfc7691001 100644
+--- a/pkgs/applications/audio/musly/default.nix
++++ b/pkgs/applications/audio/musly/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, eigen, libav }:
++{ stdenv, fetchFromGitHub, cmake, eigen, ffmpeg }:
+ stdenv.mkDerivation {
+   pname = "musly";
+   version = "unstable-2017-04-26";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+     sha256 = "1q42wvdwy2pac7bhfraqqj2czw7w2m33ms3ifjl8phm7d87i8825";
+   };
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ eigen (libav.override { vaapiSupport = stdenv.isLinux; }) ];
++  buildInputs = [ eigen ffmpeg ];
+   fixupPhase = if stdenv.isDarwin then ''
+     install_name_tool -change libmusly.dylib $out/lib/libmusly.dylib $out/bin/musly
+     install_name_tool -change libmusly_resample.dylib $out/lib/libmusly_resample.dylib $out/bin/musly
