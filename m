@@ -1,32 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockatrice: 2.7.5 -> 2.8.0
-Date: Mon, 08 Feb 2021 14:04:21 +0000
-Message-ID: <112398.c775172653@nixpkgs.nixlore.dev>
-In-Reply-To: <112398@nixpkgs.nixlore.dev>
-References: <112398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] satysfi: 0.0.5 -> 0.0.6
+Date: Mon, 08 Feb 2021 14:05:21 +0000
+Message-ID: <112399.c775173330@nixpkgs.nixlore.dev>
+In-Reply-To: <112399@nixpkgs.nixlore.dev>
+References: <112399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112398#issuecomment-775172653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112399#issuecomment-775173330
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112398` at bcc974f5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112399` at c0d9f38b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- cockatrice <https://gist.github.com/57d5ec88469440878b12556b29be8944>
+- satysfi <https://gist.github.com/cd3b4b5da71d831ab120d54df2a07f0b>
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/games/cockatrice/default.nix:25:5:
+Near pkgs/tools/typesetting/satysfi/default.nix:60:5:
 ```
    |
-25 |     license = lib.licenses.gpl2;
+60 |     installPhase = ''
    |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/typesetting/satysfi/default.nix:74:7:
+```
+   |
+74 |       license = licenses.lgpl3;
+   |       ^
 ```
