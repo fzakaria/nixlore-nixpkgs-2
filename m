@@ -1,19 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] *: sha256 = sha256-.. => hash = sha256-..
-Date: Mon, 08 Feb 2021 18:45:17 +0000
-Message-ID: <112388.c775360350@nixpkgs.nixlore.dev>
-In-Reply-To: <112388@nixpkgs.nixlore.dev>
-References: <112388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ppsspp: 1.10.3 -> 1.11
+Date: Mon, 08 Feb 2021 18:46:34 +0000
+Message-ID: <112427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112388#issuecomment-775360350
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112427
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyone can do `nix to-sri --type sha256 0f7xysk0cl48q7i28m25hasmrp30grgm3kah0s7xmkjgm33887pi` @SuperSandro2000
 
-Yea, but it's not a good user experience. At the very least I don't think we should be requesting changes to PR because they have a `sha256 = <base32 hash>;`.
+###### Motivation for this change
 
-Once 2.4 is stable, then the changes will mostly be `sha256` -> `hash`, as the sri hash will be default.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112427
+base-commit: 094362a35a9bab597961b85d6710c4ddb5078405
