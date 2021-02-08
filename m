@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] [nix-update-cpan] perlPackages.MojoPg: 4.22 -> 4.24
-Date: Mon, 08 Feb 2021 11:37:31 +0000
-Message-ID: <112386.patch.953599541caf@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] [nix-update-cpan] perlPackages.Moose: 2.2013 -> 2.2014
+Date: Mon, 08 Feb 2021 11:37:32 +0000
+Message-ID: <112386.patch.acdfce903540@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/953599541caf9e66d68f23624f5eaf51dc6e0b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/acdfce9035406ecaee313d3ac72d17443172b2e1
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 086b7838490d..3a4489d0936e 100644
+index 3a4489d0936e..8b04bfefbc04 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13750,10 +13750,10 @@ let
+@@ -13830,10 +13830,10 @@ let
  
-   MojoPg = buildPerlPackage {
-     pname = "Mojo-Pg";
--    version = "4.22";
-+    version = "4.24";
+   Moose = buildPerlPackage {
+     pname = "Moose";
+-    version = "2.2013";
++    version = "2.2014";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.22.tar.gz";
--      sha256 = "11s3f3km6i3in9wx9q4rkxgvj9rc6w8pdahrc19hi6zkxz3i87nr";
-+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.24.tar.gz";
-+      sha256 = "0xj8lcvr8g4dlinsky2dmrjg0n35fnk712f7gfwxr84xb0c17mb2";
+-      url = "mirror://cpan/authors/id/E/ET/ETHER/Moose-2.2013.tar.gz";
+-      sha256 = "df74dc78088921178edf72d827017d6c92737c986659f2dadc533ae24675e77c";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/Moose-2.2014.tar.gz";
++      sha256 = "0shidx0xvqx2h2ir8i7s2siv1r2g2dzb66z6kfz4669x2h8mrirk";
      };
-     propagatedBuildInputs = [ DBDPg Mojolicious SQLAbstract ];
-     buildInputs = [ TestDeep ];
+     buildInputs = [ CPANMetaCheck TestCleanNamespaces TestFatal TestRequires ];
+     propagatedBuildInputs = [ ClassLoadXS DevelGlobalDestruction DevelOverloadInfo DevelStackTrace EvalClosure ModuleRuntimeConflicts PackageDeprecationManager PackageStashXS SubExporter ];
