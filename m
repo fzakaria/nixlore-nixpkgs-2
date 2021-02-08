@@ -1,80 +1,63 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dottedmag" <dottedmag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_ocamlPackages.lwt:_5.3.0_=E2=86=92_5.4.0?=
-Date: Mon, 08 Feb 2021 08:06:12 +0000
-Message-ID: <112370.patch.9b7af9afbf5e@nixpkgs.nixlore.dev>
-In-Reply-To: <112370@nixpkgs.nixlore.dev>
-References: <112370@nixpkgs.nixlore.dev>
+Subject: libcrypt.so.1: support newer hash types via libxcrypt
+Date: Mon, 08 Feb 2021 08:17:41 +0000
+Message-ID: <112371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112370/commits/9b7af9afbf5efbfcced73146c7893b54c7f715e2
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112371
+X-GitHub-Login: dottedmag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/lwt-dllist/default.nix |  2 ++
- pkgs/development/ocaml-modules/lwt/default.nix       | 12 ++++++++----
- pkgs/development/ocaml-modules/lwt_log/default.nix   |  2 ++
- 3 files changed, 12 insertions(+), 4 deletions(-)
+This is more "intent to implement" rather than a bug report.
 
-diff --git a/pkgs/development/ocaml-modules/lwt-dllist/default.nix b/pkgs/development/ocaml-modules/lwt-dllist/default.nix
-index 59e13330e58f..28a6f5f43d7f 100644
---- a/pkgs/development/ocaml-modules/lwt-dllist/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt-dllist/default.nix
-@@ -4,6 +4,8 @@ buildDunePackage rec {
-   pname = "lwt-dllist";
-   version = "1.0.0";
- 
-+  useDune2 = true;
-+
-   minimumOCamlVersion = "4.03";
- 
-   src = fetchurl {
-diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index 83146ef9104b..ee0c3b5b00cc 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -1,21 +1,25 @@
- { lib, fetchzip, pkg-config, ncurses, libev, buildDunePackage, ocaml
--, cppo, ocaml-migrate-parsetree, ocplib-endian, result
-+, cppo, dune-configurator, ocaml-migrate-parsetree, ocplib-endian, result
- , mmap, seq
-+, ocaml-syntax-shims
- }:
- 
- let inherit (lib) optional versionAtLeast; in
- 
- buildDunePackage rec {
-   pname = "lwt";
--  version = "5.3.0";
-+  version = "5.4.0";
-+
-+  useDune2 = true;
- 
-   src = fetchzip {
-     url = "https://github.com/ocsigen/${pname}/archive/${version}.tar.gz";
--    sha256 = "15hgy3220m2b8imipa514n7l65m1h5lc6l1hanqwwvs7ghh2aqp2";
-+    sha256 = "1ay1zgadnw19r9hl2awfjr22n37l7rzxd9v73pjbahavwm2ay65d";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ cppo ocaml-migrate-parsetree ]
-+  buildInputs = [ cppo dune-configurator ocaml-migrate-parsetree ]
-+   ++ optional (!versionAtLeast ocaml.version "4.08") ocaml-syntax-shims
-    ++ optional (!versionAtLeast ocaml.version "4.07") ncurses;
-   propagatedBuildInputs = [ libev mmap ocplib-endian seq result ];
- 
-diff --git a/pkgs/development/ocaml-modules/lwt_log/default.nix b/pkgs/development/ocaml-modules/lwt_log/default.nix
-index 05a5a28dcd7b..9213e1af94f2 100644
---- a/pkgs/development/ocaml-modules/lwt_log/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt_log/default.nix
-@@ -4,6 +4,8 @@ buildDunePackage rec {
-   pname = "lwt_log";
-   version = "1.1.1";
- 
-+  useDune2 = true;
-+
-   minimumOCamlVersion = "4.02";
- 
-   src = fetchFromGitHub {
+**Describe the bug**
+
+glibc's libcrypt implementation supports a narrow range of hashes, and none of modern RAM-heavy ones.
+
+glibc maintaines [would like to spin this library off into a separate project](https://sourceware.org/git/?p=glibc.git;a=blob;f=NEWS;h=1ca12bc1a2f5e5a56ec5f38e623e269dd9f4f32e;hb=HEAD#l1462) and [drop libcrypt from the glibc altogether](https://sourceware.org/legacy-ml/libc-alpha/2017-08/msg01257.html).
+
+Some distributions have already switched to API- and ABI-compatible [libxcrypt](https://github.com/besser82/libxcrypt/):
+* [Fedora](https://fedoraproject.org/wiki/Changes/Replace_glibc_libcrypt_with_libxcrypt)
+* [Arch](https://archlinux.org/todo/libxcrypt-rebuild/)
+
+**Expected behaviour**
+
+All packages that use `libcrypt.so.1` can use strong hash types.
+
+**Action plan**
+
+- [x] Package `libxcrypt`.
+- [ ] Add a flag `withLibcrypt` (defaults to true) to `glibc` package that disables building and installing `libcrypt.so.1` and `crypt.h` if set to false.
+- [ ] One-by-one update packages that expect `libcrypt.so.1` in `glibc` by giving them a flag `useGlibcLibcrypt` (defaults to true).
+- [ ] Add a global setting `useGlibcLibcrypt` (defaults to true), and disable `withLibgcrypt` in `glibc` and `useGlibcLibgcrypt` in other packages it is set to false.
+- [ ] Wait until the dust settles.
+- [ ] Switch `useGibcLibcrypt` to default to false.
+- [ ] Wait until the dust settles.
+- [ ] Remove `withLibcrypt`, `useGlibcLibcrypt` from packages, make `useGlibcLibcrypt` no-op.
+
+**Known issues**
+
+I have stumbled upon the following problems while doing a PoC on the packages I regularly use (not the whole archive):
+- [ ] I have no idea how to make the global flag be respected
+- [x] ppp expects and checks `libcrypt` in `glibc`
+
+**Affected packages**
+
+Normally it would be easy to do a reverse-dependency search to see what relies on a particular library. However with a library bundled in `glibc` the tree of reverse dependencies is not particularly useful.
+
+I have `grep`ed the whole `nixos-unstable` and manually processed the results. Attached is the list of
+- Packages with files that link to `libcrypt.so.1` and actually use symbols from them (`+++`)
+- Packages with files that link to `libcrypt.so.1`, but don't actually use any symbols (`???`)
+- Packages with files that mention `libcrypt.so.1`, but don't link to it (mostly text) (`XXX`).
+
+This is a very rough list, the only way to get a definite list is by rebuilding the archive, however it should suffice as a starting point.
+
+[libcrypt-users.txt](https://github.com/NixOS/nixpkgs/files/5942116/libcrypt-users.txt)
+
+**Notify maintainers**
+@edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112371
