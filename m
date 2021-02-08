@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [staging] perlPackages: bulk update
-Date: Mon, 08 Feb 2021 23:02:01 +0000
-Message-ID: <112386.c775521142@nixpkgs.nixlore.dev>
-In-Reply-To: <112386@nixpkgs.nixlore.dev>
-References: <112386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mat2: Init at 0.12.0
+Date: Mon, 08 Feb 2021 23:08:09 +0000
+Message-ID: <112413.c775523900@nixpkgs.nixlore.dev>
+In-Reply-To: <112413@nixpkgs.nixlore.dev>
+References: <112413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386#issuecomment-775521142
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413#issuecomment-775523900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perlPackages.XSParseSublike perlPackages.Workflow perlPackages.URI perlPackages.TypeTiny perlPackages.Twiggy perlPackages.TreeSimpleVisitorFactory perlPackages.TreeSimple perlPackages.TreeDAGNode perlPackages.TieCycle perlPackages.TextTrim perlPackages.TestManifest perlPackages.TextCSV_XS perlPackages.TestOutput perlPackages.TestMockModule perlPackages.TestLeakTrace perlPackages.TestFile perlPackages.Test2Suite perlPackages.TermReadLineGnu perlPackages.TemplateTiny perlPackages.StringCRC32 perlPackages.SQLAbstract perlPackages.Specio perlPackages.SetObject perlPackages.RoleTiny perlPackages.RpcXML perlPackages.PodStrip perlPackages.PPIxRegexp perlPackages.PPIxQuoteLike perlPackages.PerlTidy perlPackages.PerlMagick perlPackages.perlldap perlPackages.PathTiny perlPackages.Paranoid perlPackages.NetSSLeay perlPackages.NetSFTPForeign perlPackages.NetHTTP perlPackages.Moose perlPackages.MojoPg perlPackages.Mojomysql perlPackages.MojoliciousPluginStatus perlPackages.MojoliciousPluginOpenAPI perlPackages.Mojolicious perlPackages.ModuleScanDeps perlPackages.MinionBackendmysql perlPackages.Minion perlPackages.MathGMPz perlPackages.MathBase85 perlPackages.MailAuthenticationResults perlPackages.MacPasteboard perlPackages.LWPProtocolHttps perlPackages.LWP perlPackages.LogLog4perl perlPackages.Logger perlPackages.LinkEmbedder perlPackages.libnet perlPackages.JSONValidator perlPackages.JSONParse perlPackages.JSONPP perlPackages.JSON perlPackages.JavaScriptMinifierXS perlPackages.IOTty perlPackages.IOSocketSSL perlPackages.IOInteractive perlPackages.IOCompress perlPackages.IOAIO perlPackages.IO perlPackages.HTTPMessage perlPackages.HTTPCookies perlPackages.Gtk2Unique perlPackages.Gtk2TrayIcon perlPackages.Gtk2GladeXML perlPackages.Graph perlPackages.GnuPGInterface perlPackages.Gnome2Wnck perlPackages.Gnome2VFS perlPackages.Gnome2Canvas perlPackages.Gnome2 perlPackages.FutureAsyncAwait perlPackages.Future perlPackages.FileLoadLines perlPackages.ExtUtilsMakeMaker perlPackages.ExtUtilsInstall perlPackages.EmailMIMEContentType perlPackages.DBIxSearchBuilder perlPackages.DBDCSV perlPackages.DevelPatchPerl perlPackages.DateTimeTimeZone perlPackages.DateTimeLocale perlPackages.DateTimeFormatW3CDTF perlPackages.DateTimeFormatStrptime perlPackages.DateTimeCalendarJulian perlPackages.CSSMinifierXS perlPackages.CryptPasswdMD5 perlPackages.CryptJWT perlPackages.CryptCBC perlPackages.CPANPLUS perlPackages.CPANPerlReleases perlPackages.Connector perlPackages.ConfigTiny perlPackages.ConfigMVP perlPackages.CompressRawZlib perlPackages.CompressRawBzip2 perlPackages.ClassObservable perlPackages.Catmandu perlPackages.CatalystViewCSV perlPackages.CarpAssertMore perlPackages.Cairo perlPackages.CacheFastMmap perlPackages.BusinessISBNData perlPackages.BusinessISBN perlPackages.ArrayCompare perlPackages.Appperlbrew perlPackages.Appcpm perlPackages.AppCLI perlPackages.AlienBuild perlPackages.TestDiagINC
+Draft generally means it is not done yet which could mean something is still broken or feedback is required to finish something. Most people appreciate it if they get some help and early feedback to align a package with the contributing guide before they go down the wrong path for to long. Also PRs undrafted after a while can easily get lost and forgotten by reviewers.
+
+Half of my points are required to get this PR accepted and I just wanted to give you some quick feedback on your work to get it merged fast and without doing to many review cycles.
