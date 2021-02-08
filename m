@@ -1,33 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libjack2: fix cross
-Date: Mon, 08 Feb 2021 15:01:11 +0000
-Message-ID: <112405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libjack2: fix cross
+Date: Mon, 08 Feb 2021 15:01:12 +0000
+Message-ID: <112405.patch.8b9ff564c767@nixpkgs.nixlore.dev>
+In-Reply-To: <112405@nixpkgs.nixlore.dev>
+References: <112405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112405/commits/8b9ff564c767fb2f4a9a8b81dc93a38d83154863
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @piegamesde.
+Always defaults to unprefixed pkg-config, even when cross-compiling.
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: https://github.com/NixOS/nixpkgs/issues/96548
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112405
-base-commit: 77c48c6f8a13f0280f14996e16771f26ac4a0db1
+ pkgs/misc/jackaudio/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+index 24d2b5e135cf..9dd973674412 100644
+--- a/pkgs/misc/jackaudio/default.nix
++++ b/pkgs/misc/jackaudio/default.nix
+@@ -48,6 +48,9 @@ stdenv.mkDerivation rec {
+         --replace /bin/bash ${bash}/bin/bash
+   '';
+ 
++  PKGCONFIG = "${stdenv.cc.targetPrefix}pkg-config";
++
++  dontAddWafCrossFlags = "true";
+   wafConfigureFlags = [
+     "--classic"
+     "--autostart=${if (optDbus != null) then "dbus" else "classic"}"
