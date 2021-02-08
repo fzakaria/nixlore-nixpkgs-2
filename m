@@ -1,24 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-multihash: 1.0.0 -> 2.0.1
-Date: Mon, 08 Feb 2021 21:40:16 +0000
-Message-ID: <112433.c775481464@nixpkgs.nixlore.dev>
-In-Reply-To: <112433@nixpkgs.nixlore.dev>
-References: <112433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promscale: 0.1.4 -> 0.2.0
+Date: Mon, 08 Feb 2021 21:40:45 +0000
+Message-ID: <112436.rc572393207@nixpkgs.nixlore.dev>
+In-Reply-To: <112436.patch.f5f512512e71@nixpkgs.nixlore.dev>
+References: <112436@nixpkgs.nixlore.dev> <112436.patch.f5f512512e71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112433#issuecomment-775481464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112436#discussion_r572393207
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/servers/monitoring/prometheus/promscale.nix b/pkgs/servers/monitoring/prometheus/promscale.nix
+> @@ -5,20 +5,29 @@
+> [...]
+> +      echo '${pname} smoke check passed'
+> +    else
+> +      echo '${pname} smoke check failed'
+> +      return 1
+> +    fi
+> +  '';
+>  
+>    meta = with stdenv.lib; {
 
-Result of `nixpkgs-review pr 112433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- python37Packages.py-multihash
-- python38Packages.py-multihash
-- python39Packages.py-multihash
+```suggestion
+  meta = with lib; {
+```
