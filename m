@@ -1,29 +1,21 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonnmotion: init at 3.0.1
-Date: Mon, 08 Feb 2021 20:28:36 +0000
-Message-ID: <112432.rc572348979@nixpkgs.nixlore.dev>
-In-Reply-To: <112432.rc572344248@nixpkgs.nixlore.dev>
-References: <112432@nixpkgs.nixlore.dev> <112432.rc572344248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-multihash: 1.0.0 -> 2.0.1
+Date: Mon, 08 Feb 2021 20:29:03 +0000
+Message-ID: <112433.c775430786@nixpkgs.nixlore.dev>
+In-Reply-To: <112433@nixpkgs.nixlore.dev>
+References: <112433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112432#discussion_r572348979
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112433#issuecomment-775430786
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/bonnmotion/default.nix b/pkgs/development/tools/misc/bonnmotion/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ unzip ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    ${bash}/bin/bash install
+Result of `nixpkgs-review pr 112433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This works.
+  3 packages built:
 
-@SuperSandro2000: Thanks for your review, would you like to take another look? Thanks!
+- python37Packages.py-multihash
+- python38Packages.py-multihash
+- python39Packages.py-multihash
