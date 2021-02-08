@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.apispec: 4.0.0 -> 4.2.0
-Date: Mon, 08 Feb 2021 06:26:03 +0000
-Message-ID: <112367.patch.b1e6db5ea973@nixpkgs.nixlore.dev>
-In-Reply-To: <112367@nixpkgs.nixlore.dev>
-References: <112367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] tor-browser-bundle-bin: 10.0.8 -> 10.0.9
+Date: Mon, 08 Feb 2021 06:49:38 +0000
+Message-ID: <112365.merged.1612766978@nixpkgs.nixlore.dev>
+In-Reply-To: <112365@nixpkgs.nixlore.dev>
+References: <112365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112367/commits/b1e6db5ea9731e0afcb597ce58c5b7c4c30888e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112365
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apispec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
-index 0dea059f76af..ac6eb0957778 100644
---- a/pkgs/development/python-modules/apispec/default.nix
-+++ b/pkgs/development/python-modules/apispec/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "apispec";
--  version = "4.0.0";
-+  version = "4.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "360e28e5e84a4d7023b16de2b897327fe3da63ddc8e01f9165b9113b7fe1c48a";
-+    sha256 = "fbbd069caa22c0270bc71a5330b46b5a4e1984d8345b9236ca02fbca23094647";
-   };
- 
-   checkInputs = [
+Merged into release-20.09 as 18a8ea7b4741a06f60c5061c8364c90ec28e89da.
