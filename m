@@ -1,15 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwm: cleanup
-Date: Mon, 08 Feb 2021 16:15:08 +0000
-Message-ID: <112299.c775260086@nixpkgs.nixlore.dev>
-In-Reply-To: <112299@nixpkgs.nixlore.dev>
-References: <112299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: 2.2.0 -> 2.4.0
+Date: Mon, 08 Feb 2021 16:18:31 +0000
+Message-ID: <112381.c775262504@nixpkgs.nixlore.dev>
+In-Reply-To: <112381@nixpkgs.nixlore.dev>
+References: <112381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#issuecomment-775260086
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112381#issuecomment-775262504
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries :+1:
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 112381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- http-prompt
+- httpie
