@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovito: init at 3.4.0
-Date: Mon, 08 Feb 2021 12:12:29 +0000
-Message-ID: <111396.c775102181@nixpkgs.nixlore.dev>
-In-Reply-To: <111396@nixpkgs.nixlore.dev>
-References: <111396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fonttools: 4.18.2 -> 4.19.1
+Date: Mon, 08 Feb 2021 12:31:38 +0000
+Message-ID: <111196.merged.1612787498@nixpkgs.nixlore.dev>
+In-Reply-To: <111196@nixpkgs.nixlore.dev>
+References: <111196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111396#issuecomment-775102181
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111196
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a duplicate of `pkgs/development/python-modules/ovito/default.nix`. We should remove one of them.
+Merged into master as 80d9064560bdf674b7782f1a7c3aa479423ac9ce.
