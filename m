@@ -1,24 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] systemd.services.*.startLimitBurst: minimal backport
-Date: Mon, 08 Feb 2021 11:29:06 +0000
-Message-ID: <112385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd.services.*.startLimitBurst: minimal backport
+Date: Mon, 08 Feb 2021 11:29:07 +0000
+Message-ID: <112385.patch.070c5f8c3429@nixpkgs.nixlore.dev>
+In-Reply-To: <112385@nixpkgs.nixlore.dev>
+References: <112385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112385/commits/070c5f8c342961a74867dd98497eebf6f5d59bbe
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This is a backport of the new option introduced in
 
-Allow external modules (flakes) to be compatible with both `master` and `release-20.09`.
+    https://github.com/NixOS/nixpkgs/pull/97512
 
-This does not affect existing configurations. (except for the NixOS manual I guess)
-
-###### Commit message
-
-This is a backport of the new option introduced in  https://github.com/NixOS/nixpkgs/pull/97512  except without the changes to existing services and deprecation
+except without the changes to existing services and deprecation
 warning.
 
 It is not a full backport because
@@ -29,24 +27,42 @@ It is not a full backport because
 
 and do not know how many users rely on the old (buggy) behavior.
 
-This commit does not rule out a full backport.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/systemd
-
+This commit should not rule out a full backport.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112385
-base-commit: ca5bd0e00d2b9df8b2e0acf9f7d6cec579be95fb
+ nixos/modules/system/boot/systemd-unit-options.nix | 9 +++++++++
+ nixos/modules/system/boot/systemd.nix              | 2 ++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index 5addc6f9ca44..faf1e60a42c2 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -219,6 +219,15 @@ in rec {
+        '';
+     };
+ 
++    startLimitBurst = mkOption {
++       type = types.int;
++       description = ''
++         Configure unit start rate limiting. Units which are started
++         more than startLimitBurst times within an interval time
++         interval are not permitted to start any more.
++       '';
++    };
++
+   };
+ 
+ 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 74d6957678f5..a8ff5614862b 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -243,6 +243,8 @@ let
+           OnFailure = toString config.onFailure; }
+         // optionalAttrs (options.startLimitIntervalSec.isDefined) {
+           StartLimitIntervalSec = toString config.startLimitIntervalSec;
++        } // optionalAttrs (options.startLimitBurst.isDefined) {
++          StartLimitBurst = toString config.startLimitBurst;
+         };
+     };
+   };
