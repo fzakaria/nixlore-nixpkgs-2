@@ -1,46 +1,47 @@
 From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qemu: do not force x86_64 cpu on darwin
-Date: Mon, 08 Feb 2021 21:48:38 +0000
-Message-ID: <112440.patch.bb475b01d290@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qemu: rename VERSION to QEMU_VERSION to avoid name clash
+Date: Mon, 08 Feb 2021 21:48:39 +0000
+Message-ID: <112440.patch.d29e8f0e5970@nixpkgs.nixlore.dev>
 In-Reply-To: <112440@nixpkgs.nixlore.dev>
 References: <112440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112440/commits/bb475b01d290dae4f844f632603f4b0fbe276643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112440/commits/d29e8f0e5970b22bdeffbf5ac0c14f893ba8b2a9
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change produces the following warning:
+In libc++ starting with LLVM8 there's `<version>` include in `cstddef`:
 
-```
-... configure: line 619: sysctl: command not found
-```
+The following things also align:
 
-It's benign and sysctl is only useful on MacOS X Leopard:
+* QEMU has a file called `VERSION` in repo root
+* QEMU prepends repo root to include path in build
+* macOS has a case-insensetive filesystem
 
-* https://github.com/qemu/qemu/blob/v5.2.0/configure#L615-L621
+All of this combined means that `VERSION` file is included as a header.
 
-Leopard is 13 years old and is not supported by Nix.
+Working around this be renaming `VERSION` -> `QEMU_VERSION` to resolve ambiguity.
 
-The sysctl check is removed in qemu master branch already.
-
-Plus aarch64-darwin is coming in #105026, so there's no reason to force x86_64.
+The problem really only appears on `aarch64-darwin`, since on `x86_64-darwin`
+there are no C++ files to compile. The workaround is harmless enough to apply.
 ---
- pkgs/applications/virtualization/qemu/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index d83c6d350e2e..933d6c293ad1 100644
+index 933d6c293ad1..1ceb238ddf99 100644
 --- a/pkgs/applications/virtualization/qemu/default.nix
 +++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -118,8 +118,6 @@ stdenv.mkDerivation rec {
-       "--enable-tools"
-       "--enable-guest-agent"
-     ]
--    # disable sysctl check on darwin.
--    ++ optional stdenv.isDarwin "--cpu=x86_64"
-     ++ optional numaSupport "--enable-numa"
-     ++ optional seccompSupport "--enable-seccomp"
-     ++ optional smartcardSupport "--enable-smartcard"
+@@ -108,6 +108,10 @@ stdenv.mkDerivation rec {
+     # this script isn't marked as executable b/c it's indirectly used by meson. Needed to patch its shebang
+     chmod +x ./scripts/shaderinclude.pl
+     patchShebangs .
++    # avoid conflicts with libc++ include for <version>
++    mv VERSION QEMU_VERSION
++    substituteInPlace meson.build \
++      --replace "'VERSION'" "'QEMU_VERSION'"
+   '' + optionalString stdenv.hostPlatform.isMusl ''
+     NIX_CFLAGS_COMPILE+=" -D_LINUX_SYSINFO_H"
+   '';
