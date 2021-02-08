@@ -1,35 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyvex: init at 9.0.5739, python3Packages.ailment: init at 9.0.5739
-Date: Mon, 08 Feb 2021 21:16:30 +0000
-Message-ID: <112435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyvex: init at 9.0.5739
+Date: Mon, 08 Feb 2021 21:16:31 +0000
+Message-ID: <112435.patch.a42abb58012a@nixpkgs.nixlore.dev>
+In-Reply-To: <112435@nixpkgs.nixlore.dev>
+References: <112435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112435/commits/a42abb58012a14022b67102271e693243ef55473
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- ailment: https://github.com/angr/ailment
-- pyvex: https://github.com/angr/pyvex
-
-Those are an `angr` dependencies #67413.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112435
-base-commit: 381cb085284972fbe981f5340c404ff9349b0e31
+ .../python-modules/pyvex/default.nix          | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyvex/default.nix
+
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+new file mode 100644
+index 000000000000..ddec4f0f2397
+--- /dev/null
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, archinfo
++, bitstring
++, fetchPypi
++, cffi
++, buildPythonPackage
++, future
++, pycparser
++}:
++
++buildPythonPackage rec {
++  pname = "pyvex";
++  version = "9.0.5739";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1jwxxw2kw7wkz7kh8m8vbavzw6m5k6xph7mazfn3k2qbsshh3lk3";
++  };
++
++  propagatedBuildInputs = [
++    archinfo
++    bitstring
++    cffi
++    future
++    pycparser
++  ];
++
++  # No tests are available on PyPI, GitHub release has tests
++  # Switch to GitHub release after all angr parts are present
++  doCheck = false;
++  pythonImportsCheck = [ "pyvex" ];
++
++  meta = with lib; {
++    description = "Python interface to libVEX and VEX IR";
++    homepage = "https://github.com/angr/pyvex";
++    license = with licenses; [ bsd2 gpl3Plus lgpl3Plus ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eafc426858f5..eddaf6831f15 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6520,6 +6520,8 @@ in {
+ 
+   pyvera = callPackage ../development/python-modules/pyvera { };
+ 
++  pyvex = callPackage ../development/python-modules/pyvex { };
++
+   pyviz-comms = callPackage ../development/python-modules/pyviz-comms { };
+ 
+   pyvips = callPackage ../development/python-modules/pyvips {
