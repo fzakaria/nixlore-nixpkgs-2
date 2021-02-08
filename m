@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aseq2json: init at 2018-04-28
-Date: Mon, 08 Feb 2021 23:00:09 +0000
-Message-ID: <112416.rc572437963@nixpkgs.nixlore.dev>
-In-Reply-To: <112416.patch.fbc669e12f62@nixpkgs.nixlore.dev>
-References: <112416@nixpkgs.nixlore.dev> <112416.patch.fbc669e12f62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] perlPackages: bulk update
+Date: Mon, 08 Feb 2021 23:02:01 +0000
+Message-ID: <112386.c775521142@nixpkgs.nixlore.dev>
+In-Reply-To: <112386@nixpkgs.nixlore.dev>
+References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112416#discussion_r572437963
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386#issuecomment-775521142
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/aseq2json/default.nix b/pkgs/os-specific/linux/aseq2json/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, lib, fetchFromGitHub, pkg-config, alsaLib, glib, json-glib }:
-> +
-> +let
-> +  repository = fetchFromGitHub {
-
-Removing that let in here and using sourceRoot makes the package more similar to other packages which saves headaches in the long run.
+@GrahamcOfBorg build perlPackages.XSParseSublike perlPackages.Workflow perlPackages.URI perlPackages.TypeTiny perlPackages.Twiggy perlPackages.TreeSimpleVisitorFactory perlPackages.TreeSimple perlPackages.TreeDAGNode perlPackages.TieCycle perlPackages.TextTrim perlPackages.TestManifest perlPackages.TextCSV_XS perlPackages.TestOutput perlPackages.TestMockModule perlPackages.TestLeakTrace perlPackages.TestFile perlPackages.Test2Suite perlPackages.TermReadLineGnu perlPackages.TemplateTiny perlPackages.StringCRC32 perlPackages.SQLAbstract perlPackages.Specio perlPackages.SetObject perlPackages.RoleTiny perlPackages.RpcXML perlPackages.PodStrip perlPackages.PPIxRegexp perlPackages.PPIxQuoteLike perlPackages.PerlTidy perlPackages.PerlMagick perlPackages.perlldap perlPackages.PathTiny perlPackages.Paranoid perlPackages.NetSSLeay perlPackages.NetSFTPForeign perlPackages.NetHTTP perlPackages.Moose perlPackages.MojoPg perlPackages.Mojomysql perlPackages.MojoliciousPluginStatus perlPackages.MojoliciousPluginOpenAPI perlPackages.Mojolicious perlPackages.ModuleScanDeps perlPackages.MinionBackendmysql perlPackages.Minion perlPackages.MathGMPz perlPackages.MathBase85 perlPackages.MailAuthenticationResults perlPackages.MacPasteboard perlPackages.LWPProtocolHttps perlPackages.LWP perlPackages.LogLog4perl perlPackages.Logger perlPackages.LinkEmbedder perlPackages.libnet perlPackages.JSONValidator perlPackages.JSONParse perlPackages.JSONPP perlPackages.JSON perlPackages.JavaScriptMinifierXS perlPackages.IOTty perlPackages.IOSocketSSL perlPackages.IOInteractive perlPackages.IOCompress perlPackages.IOAIO perlPackages.IO perlPackages.HTTPMessage perlPackages.HTTPCookies perlPackages.Gtk2Unique perlPackages.Gtk2TrayIcon perlPackages.Gtk2GladeXML perlPackages.Graph perlPackages.GnuPGInterface perlPackages.Gnome2Wnck perlPackages.Gnome2VFS perlPackages.Gnome2Canvas perlPackages.Gnome2 perlPackages.FutureAsyncAwait perlPackages.Future perlPackages.FileLoadLines perlPackages.ExtUtilsMakeMaker perlPackages.ExtUtilsInstall perlPackages.EmailMIMEContentType perlPackages.DBIxSearchBuilder perlPackages.DBDCSV perlPackages.DevelPatchPerl perlPackages.DateTimeTimeZone perlPackages.DateTimeLocale perlPackages.DateTimeFormatW3CDTF perlPackages.DateTimeFormatStrptime perlPackages.DateTimeCalendarJulian perlPackages.CSSMinifierXS perlPackages.CryptPasswdMD5 perlPackages.CryptJWT perlPackages.CryptCBC perlPackages.CPANPLUS perlPackages.CPANPerlReleases perlPackages.Connector perlPackages.ConfigTiny perlPackages.ConfigMVP perlPackages.CompressRawZlib perlPackages.CompressRawBzip2 perlPackages.ClassObservable perlPackages.Catmandu perlPackages.CatalystViewCSV perlPackages.CarpAssertMore perlPackages.Cairo perlPackages.CacheFastMmap perlPackages.BusinessISBNData perlPackages.BusinessISBN perlPackages.ArrayCompare perlPackages.Appperlbrew perlPackages.Appcpm perlPackages.AppCLI perlPackages.AlienBuild perlPackages.TestDiagINC
