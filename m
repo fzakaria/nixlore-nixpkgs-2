@@ -1,17 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] *: sha256 = sha256-.. => hash = sha256-..
-Date: Mon, 08 Feb 2021 16:45:55 +0000
-Message-ID: <112388.r585695323@nixpkgs.nixlore.dev>
-In-Reply-To: <112388@nixpkgs.nixlore.dev>
-References: <112388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixops: Fix build by disabling the libvirt backend
+Date: Mon, 08 Feb 2021 16:46:41 +0000
+Message-ID: <112407.rc572198992@nixpkgs.nixlore.dev>
+In-Reply-To: <112407.patch.3d6531e94f1e@nixpkgs.nixlore.dev>
+References: <112407@nixpkgs.nixlore.dev> <112407.patch.3d6531e94f1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112388#pullrequestreview-585695323
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112407#discussion_r572198992
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/package-management/nixops/default.nix b/pkgs/tools/package-management/nixops/default.nix
+> @@ -1,16 +1,70 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/NixOS/nixops";
+> +    description = "NixOS cloud provisioning and deployment tool";
+> +    maintainers = with lib.maintainers; [ aminechikhaoui eelco rob domenkozar ];
+> +    platforms = lib.platforms.unix;
+> +    license = lib.licenses.lgpl3;
 
-Hi! The [update script](https://github.com/stigtsp/nix-update-cpan) expects to find and update `sha256`. I suggest keeping `sha256` for the two derivations in `pkgs/top-level/perl-packages.nix` if that's ok?
+lgpl3Only or lgpl3Plus?
