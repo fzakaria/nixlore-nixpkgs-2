@@ -1,33 +1,24 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkvtoolnix: 51.0.0 -> 53.0.0
-Date: Mon, 08 Feb 2021 19:16:11 +0000
-Message-ID: <112384.c775378951@nixpkgs.nixlore.dev>
-In-Reply-To: <112384@nixpkgs.nixlore.dev>
-References: <112384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libpurecool: init at 0.6.4
+Date: Mon, 08 Feb 2021 19:23:58 +0000
+Message-ID: <112403.c775383856@nixpkgs.nixlore.dev>
+In-Reply-To: <112403@nixpkgs.nixlore.dev>
+References: <112403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112384#issuecomment-775378951
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112403#issuecomment-775383856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @ryantm any idea why would @r-ryantm stop updating this package? It used to work until recently.
-> 
-> Failed to build. Error msg:
-> 
-> ```
-> ** The internal version of the libEBML library is supposed to be used,
-> *** but it was not found in "lib/libebml. If this is a clone from the
-> *** git repository then submodules have to be initialized with the
-> *** following two commands:
-> ***
-> *** git submodule init
-> *** git submodule update
-> ```
-> 
-> More details at https://r.ryantm/log/
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-That's caused by mkvtoolnix now requiring libebml 1.4.1. Since Nixpkgs contains libebml 1.4.0, the mkvtoolnix configure script fails to find the library and attempts to fall back to the bundled copy, which it also fails to find.
+Result of `nixpkgs-review pr 112403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This PR also updates libebml to address this problem.
+3 packages built:
+
+- python37Packages.libpurecool
+- python38Packages.libpurecool
+- python39Packages.libpurecool
