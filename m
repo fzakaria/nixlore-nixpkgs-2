@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package neovide: a fancy rust neovim GUI
-Date: Mon, 08 Feb 2021 15:13:13 +0000
-Message-ID: <111972.c775218108@nixpkgs.nixlore.dev>
-In-Reply-To: <111972@nixpkgs.nixlore.dev>
-References: <111972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio: 3.3.1 -> 3.3.2
+Date: Mon, 08 Feb 2021 16:05:35 +0000
+Message-ID: <111853.r585659317@nixpkgs.nixlore.dev>
+In-Reply-To: <111853@nixpkgs.nixlore.dev>
+References: <111853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111972#issuecomment-775218108
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111853#pullrequestreview-585659317
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to remove this error by removing some platform dependant sdl2 commands in cargo.toml. Still blocked on a fontconfig error https://github.com/Kethku/neovide/issues/465
+Approved.
+
+Reviewed-by: bfortz <bfortz@users.noreply.github.com>
