@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] libav: mark as insecure
-Date: Mon, 08 Feb 2021 13:14:31 +0000
-Message-ID: <111330.c775141840@nixpkgs.nixlore.dev>
-In-Reply-To: <111330@nixpkgs.nixlore.dev>
-References: <111330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.spnego-http-auth-nginx-module: init at 16.04.2020
+Date: Mon, 08 Feb 2021 14:08:46 +0000
+Message-ID: <111357.c775175400@nixpkgs.nixlore.dev>
+In-Reply-To: <111357@nixpkgs.nixlore.dev>
+References: <111357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111330#issuecomment-775141840
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111357#issuecomment-775175400
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport: https://github.com/NixOS/nixpkgs/pull/112396
+Squashed - thanks for the review!
