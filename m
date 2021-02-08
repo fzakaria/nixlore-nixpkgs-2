@@ -1,19 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hal-hardware-analyzer: 3.1.9 -> 3.2.5
-Date: Mon, 08 Feb 2021 20:25:11 +0000
-Message-ID: <112414.r585891820@nixpkgs.nixlore.dev>
-In-Reply-To: <112414@nixpkgs.nixlore.dev>
-References: <112414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bonnmotion: init at 3.0.1
+Date: Mon, 08 Feb 2021 20:28:01 +0000
+Message-ID: <112432.rc572348668@nixpkgs.nixlore.dev>
+In-Reply-To: <112432.rc572344059@nixpkgs.nixlore.dev>
+References: <112432@nixpkgs.nixlore.dev> <112432.rc572344059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112414#pullrequestreview-585891820
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112432#discussion_r572348668
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/bonnmotion/default.nix b/pkgs/development/tools/misc/bonnmotion/default.nix
+> @@ -0,0 +1,52 @@
+> +{ stdenv, lib, fetchurl, substituteAll, unzip, bash, jre }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "bonnmotion";
+> +  version = "3.0.1";
+> +
+> +  src = fetchurl {
 
-WFM macos 10.14
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Thanks, I totally forgot `fetchzip` exists.
