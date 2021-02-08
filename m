@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] [nix-update-cpan] perlPackages.Appperlbrew: 0.89 -> 0.91
-Date: Mon, 08 Feb 2021 11:36:19 +0000
-Message-ID: <112386.patch.dc5cfc35be2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] [nix-update-cpan] perlPackages.ArrayCompare: 3.0.7 -> 3.0.8
+Date: Mon, 08 Feb 2021 11:36:20 +0000
+Message-ID: <112386.patch.36730ed97520@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/dc5cfc35be2a413cf2b977fd8e82738c6323e686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/36730ed97520d1edf6f3117e74a23eef954acf2c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ac6d30ff4a57..fc6accb30b65 100644
+index fc6accb30b65..6f5408ef8b5b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -683,10 +683,10 @@ let
+@@ -768,10 +768,10 @@ let
  
-   Appperlbrew = buildPerlModule {
-     pname = "App-perlbrew";
--    version = "0.89";
-+    version = "0.91";
+   ArrayCompare = buildPerlModule {
+     pname = "Array-Compare";
+-    version = "3.0.7";
++    version = "3.0.8";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GU/GUGOD/App-perlbrew-0.89.tar.gz";
--      sha256 = "00krymnsvz5qx7fkn4hpfqlgrqmbkbf45f9jr3vl4yqcyrsmiyhg";
-+      url = "mirror://cpan/authors/id/G/GU/GUGOD/App-perlbrew-0.91.tar.gz";
-+      sha256 = "1zldw78ylr38s1qlzxxh83yfjayhc8zf6k94wvnbpcblyixsf5z6";
+-      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Array-Compare-v3.0.7.tar.gz";
+-      sha256 = "1p2kv4p2p5i6a665ax4b8iq1wal4x0g259yv32cc2ypbk7v11qs4";
++      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/Array-Compare-v3.0.8.tar.gz";
++      sha256 = "0d6q8abjp6nnd5hm0g3svqy54vp5p5ir9sii4h6q8lq1j5g3nirh";
      };
-     buildInputs = [ pkgs.curl FileWhich IOAll ModuleBuildTiny PathClass TestException TestNoWarnings TestOutput TestSpec TestTempDirTiny ];
-     propagatedBuildInputs = [ CPANPerlReleases CaptureTiny DevelPatchPerl PodParser locallib ];
+ 
+     buildInputs = [ TestNoWarnings ];
