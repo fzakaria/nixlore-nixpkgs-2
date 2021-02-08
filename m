@@ -1,37 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nx-libs: 3.5.99.25 -> 3.5.99.26
-Date: Mon, 08 Feb 2021 00:03:30 +0000
-Message-ID: <112348.patch.d890c17a7e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <112348@nixpkgs.nixlore.dev>
-References: <112348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plexapi: 4.1.2 -> 4.3.1
+Date: Mon, 08 Feb 2021 00:03:34 +0000
+Message-ID: <112343.rc571722735@nixpkgs.nixlore.dev>
+In-Reply-To: <112343.patch.5dfaf2de502a@nixpkgs.nixlore.dev>
+References: <112343@nixpkgs.nixlore.dev> <112343.patch.5dfaf2de502a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112348/commits/d890c17a7e5bca74053e6125d239fde55136e2dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112343#discussion_r571722735
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/nx-libs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
+> @@ -1,21 +1,35 @@
+> [...]
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, requests
+> +, tqdm
+> +, websocket_client
+> +, pytestCheckHook
+> +, pillow
 
-diff --git a/pkgs/tools/X11/nx-libs/default.nix b/pkgs/tools/X11/nx-libs/default.nix
-index bb763962cebf..b92344bf9c4b 100644
---- a/pkgs/tools/X11/nx-libs/default.nix
-+++ b/pkgs/tools/X11/nx-libs/default.nix
-@@ -4,12 +4,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nx-libs";
--  version = "3.5.99.25";
-+  version = "3.5.99.26";
-   src = fetchFromGitHub {
-     owner = "ArcticaProject";
-     repo = "nx-libs";
-     rev = version;
--    sha256 = "01aqdwy0i4nxdyfa24bwnrqjz93q0idihdaqals2yjqpg160nwfc";
-+    sha256 = "sha256-qVOdD85sBMxKYx1cSLAGKeODsKKAm9UPBmYzPBbBOzQ=";
-   };
- 
-   nativeBuildInputs = [ autoconf automake libtool pkg-config which
+```suggestion
+```
+
+Since we don't run tests these two can be dropped.
