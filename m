@@ -1,40 +1,44 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mat2: Init at 0.12.0
-Date: Mon, 08 Feb 2021 17:10:53 +0000
-Message-ID: <112413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] maintainers: Add myself (nicoo) to the list
+Date: Mon, 08 Feb 2021 17:10:54 +0000
+Message-ID: <112413.patch.bcbe48355fff@nixpkgs.nixlore.dev>
+In-Reply-To: <112413@nixpkgs.nixlore.dev>
+References: <112413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413/commits/bcbe48355fff89db5eab7a34c3ea4fc62cf3149a
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`mat2` is a useful privacy tool.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-      Not applicable
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-      None (new pkg)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Things yet to do
-
-- [ ] Check upstream's signature on the release tarball
-- [ ] Run `mat2`'s testsuite
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112413
-base-commit: bad9c52b5c00bd96cd0acf57c7ff22909e0bfc11
+ maintainers/maintainer-list.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d227e348b101..00889dde7cdd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6649,6 +6649,21 @@
+     githubId = 8214542;
+     name = "Nicolò Balzarotti";
+   };
++  nicoo = {
++    name = "nicoo";
++    email = "nicoo@debian.org";
++
++    github = "nicoo";
++    githubId = 1155801;
++    keys = [{
++      longkeyid = "rsa4096/0xEC9D370872BC7A8C";
++      fingerprint = "E44E 9EA5 4B8E 256A FB73  49D3 EC9D 3708 72BC 7A8C";
++    }, {
++      # TODO: Update after rollover
++      longkeyid = "ed25519/0x0F63562823B906C5";
++      fingerprint = "87F0 9D62 2010 10F0 6112  78E5 0F63 5628 23B9 06C5";
++    }];
++  };
+   NieDzejkob = {
+     email = "kuba@kadziolka.net";
+     github = "NieDzejkob";
