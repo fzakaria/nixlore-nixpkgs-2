@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iconpack-jade: 1.24 -> 1.25
-Date: Mon, 08 Feb 2021 02:16:26 +0000
-Message-ID: <112355.c774822639@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 02:16:42 +0000
+Message-ID: <112355.c774822715@nixpkgs.nixlore.dev>
 In-Reply-To: <112355@nixpkgs.nixlore.dev>
 References: <112355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112355#issuecomment-774822639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112355#issuecomment-774822715
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112355` at 5e025b25 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112355` at 5e025b25 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- iconpack-jade <https://gist.github.com/f5eaf3b49930d6c93ec3f62ca96636d2>
+- iconpack-jade <https://gist.github.com/613821445d66a8c77e8fc51b379820d6>
 
   1 suggestion:
 
