@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymyq: 2.0.14 -> 3.0.0
-Date: Mon, 08 Feb 2021 15:37:51 +0000
-Message-ID: <112084.c775235641@nixpkgs.nixlore.dev>
-In-Reply-To: <112084@nixpkgs.nixlore.dev>
-References: <112084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] perlPackages: bulk update
+Date: Mon, 08 Feb 2021 15:37:55 +0000
+Message-ID: <112386.r585629776@nixpkgs.nixlore.dev>
+In-Reply-To: <112386@nixpkgs.nixlore.dev>
+References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112084#issuecomment-775235641
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386#pullrequestreview-585629776
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Approved.
 
-Result of `nixpkgs-review pr 112084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM, thanks @stigtsp for the updates!
 
-6 packages built:
-
-- python37Packages.pkce
-- python37Packages.pymyq
-- python38Packages.pkce
-- python38Packages.pymyq
-- python39Packages.pkce
-- python39Packages.pymyq
+Reviewed-by: zakame <zakame@users.noreply.github.com>
