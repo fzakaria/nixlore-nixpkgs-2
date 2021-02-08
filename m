@@ -1,78 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyvex: init at 9.0.5739
-Date: Mon, 08 Feb 2021 21:16:31 +0000
-Message-ID: <112435.patch.a42abb58012a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ailment: init at 9.0.5739
+Date: Mon, 08 Feb 2021 21:16:32 +0000
+Message-ID: <112435.patch.5f46918167e2@nixpkgs.nixlore.dev>
 In-Reply-To: <112435@nixpkgs.nixlore.dev>
 References: <112435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112435/commits/a42abb58012a14022b67102271e693243ef55473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112435/commits/5f46918167e261e2bb29ae11b0e7c50738287c22
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyvex/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyvex/default.nix
+ .../python-modules/ailment/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ailment/default.nix
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
 new file mode 100644
-index 000000000000..ddec4f0f2397
+index 000000000000..e23db23d151e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/ailment/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
-+, archinfo
-+, bitstring
-+, fetchPypi
-+, cffi
 +, buildPythonPackage
-+, future
-+, pycparser
++, fetchFromGitHub
++, pythonOlder
++, pyvex
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyvex";
++  pname = "ailment";
 +  version = "9.0.5739";
++  disabled = pythonOlder "3.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1jwxxw2kw7wkz7kh8m8vbavzw6m5k6xph7mazfn3k2qbsshh3lk3";
++  src = fetchFromGitHub {
++    owner = "angr";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1fjwksia6h7w7m5zhys65yr4zxvyfgp9hr1k5dn802p9kvz34bpc";
 +  };
 +
-+  propagatedBuildInputs = [
-+    archinfo
-+    bitstring
-+    cffi
-+    future
-+    pycparser
-+  ];
++  propagatedBuildInputs = [ pyvex ];
 +
-+  # No tests are available on PyPI, GitHub release has tests
-+  # Switch to GitHub release after all angr parts are present
++  # Tests depend on angr (possibly a circular dependency)
 +  doCheck = false;
-+  pythonImportsCheck = [ "pyvex" ];
++  #pythonImportsCheck = [ "ailment" ];
 +
 +  meta = with lib; {
-+    description = "Python interface to libVEX and VEX IR";
-+    homepage = "https://github.com/angr/pyvex";
-+    license = with licenses; [ bsd2 gpl3Plus lgpl3Plus ];
++    description = "The angr Intermediate Language";
++    homepage = "https://github.com/angr/ailment";
++    license = with licenses; [ bsd2 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eafc426858f5..eddaf6831f15 100644
+index eddaf6831f15..5129ce5c1bf9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6520,6 +6520,8 @@ in {
+@@ -204,6 +204,8 @@ in {
  
-   pyvera = callPackage ../development/python-modules/pyvera { };
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
  
-+  pyvex = callPackage ../development/python-modules/pyvex { };
++  ailment = callPackage ../development/python-modules/ailment { };
 +
-   pyviz-comms = callPackage ../development/python-modules/pyviz-comms { };
+   aiocoap = callPackage ../development/python-modules/aiocoap { };
  
-   pyvips = callPackage ../development/python-modules/pyvips {
+   aioconsole = callPackage ../development/python-modules/aioconsole { };
