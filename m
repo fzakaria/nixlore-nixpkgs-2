@@ -1,15 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.3.2 -> 3.4.2
-Date: Mon, 08 Feb 2021 18:10:35 +0000
-Message-ID: <112402.c775339008@nixpkgs.nixlore.dev>
-In-Reply-To: <112402@nixpkgs.nixlore.dev>
-References: <112402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firmwareLinuxNonfree: 2020-12-18 -> 2021-02-08
+Date: Mon, 08 Feb 2021 18:12:11 +0000
+Message-ID: <112419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112402#issuecomment-775339008
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112419
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.cryptography
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112419
+base-commit: 2c7411861566c2c06bd1a4ab57eac97bd56b7535
