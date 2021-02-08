@@ -1,27 +1,22 @@
-From: "zekestephens" <zekestephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mopidy-subidy: init at 1.0.0
-Date: Mon, 08 Feb 2021 14:03:11 +0000
-Message-ID: <104772.rc572069938@nixpkgs.nixlore.dev>
-In-Reply-To: <104772.rc572012330@nixpkgs.nixlore.dev>
-References: <104772@nixpkgs.nixlore.dev> <104772.rc572012330@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 14:21:14 +0000
+Message-ID: <104772.c775183211@nixpkgs.nixlore.dev>
+In-Reply-To: <104772@nixpkgs.nixlore.dev>
+References: <104772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#discussion_r572069938
-X-GitHub-Login: zekestephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#issuecomment-775183211
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/subidy.nix b/pkgs/applications/audio/mopidy/subidy.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Prior99";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "0c5ghhhrj5v3yp4zmll9ari6r5c6ha8c1izwqshvadn40b02q7xz";
-> +  };
-> +
-> +  propagatedBuildInputs = [ mopidy pythonPackages.py-sonic];
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Thanks for catching that. I've fixed it.
+Result of `nixpkgs-review pr 104772` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- mopidy-subidy
