@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] satysfi: 0.0.5 -> 0.0.6
-Date: Mon, 08 Feb 2021 14:05:21 +0000
-Message-ID: <112399.c775173330@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 14:05:43 +0000
+Message-ID: <112399.c775173569@nixpkgs.nixlore.dev>
 In-Reply-To: <112399@nixpkgs.nixlore.dev>
 References: <112399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112399#issuecomment-775173330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112399#issuecomment-775173569
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112399` at c0d9f38b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112399` at c0d9f38b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- satysfi <https://gist.github.com/cd3b4b5da71d831ab120d54df2a07f0b>
+- satysfi <https://gist.github.com/1131f614c89183d5aeefce3f2f247dce>
 
   2 suggestions:
 
