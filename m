@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixops: Fix build by disabling the libvirt backend
-Date: Mon, 08 Feb 2021 17:16:18 +0000
-Message-ID: <112407.merged.1612804578@nixpkgs.nixlore.dev>
-In-Reply-To: <112407@nixpkgs.nixlore.dev>
-References: <112407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan4: 0.4.8-1 -> 0.4.9-1
+Date: Mon, 08 Feb 2021 17:18:01 +0000
+Message-ID: <112408.merged.1612804681@nixpkgs.nixlore.dev>
+In-Reply-To: <112408@nixpkgs.nixlore.dev>
+References: <112408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112407
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112408
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e8fc135d4ee270e327be65d6ca46ae5cb46e9e6.
+Merged into master as 9e4ec271631e8f35c34480659a1c079e8aa991f0.
