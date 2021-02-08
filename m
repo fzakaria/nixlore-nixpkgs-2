@@ -1,51 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] satysfi: 0.0.5 -> 0.0.6
-Date: Mon, 08 Feb 2021 13:47:45 +0000
-Message-ID: <112399.patch.c0d9f38b75b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] satysfi: update license
+Date: Mon, 08 Feb 2021 13:47:46 +0000
+Message-ID: <112399.patch.81a0660e1ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <112399@nixpkgs.nixlore.dev>
 References: <112399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112399/commits/c0d9f38b75b177d194f840fbd5f6c79427161763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112399/commits/81a0660e1ab952eb6b9f299bfd89c788b6703eca
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/satysfi/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/typesetting/satysfi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
-index 03ce2eb5ee80..b175704f7102 100644
+index b175704f7102..73370eb011e4 100644
 --- a/pkgs/tools/typesetting/satysfi/default.nix
 +++ b/pkgs/tools/typesetting/satysfi/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchzip, fetchFromGitHub, ruby, dune_2, ocamlPackages
-+{ lib, stdenv, fetchFromGitHub, ruby, dune_2, ocamlPackages
- , ipaexfont, junicode, lmodern, lmmath
- }:
- let
-@@ -35,12 +35,12 @@ let
- in
-   stdenv.mkDerivation rec {
-     pname = "satysfi";
--    version = "0.0.5";
-+    version = "0.0.6";
-     src = fetchFromGitHub {
-       owner = "gfngfn";
-       repo = "SATySFi";
-       rev = "v${version}";
--      sha256 = "1y72by6d15bc6qb1lv1ch6cm1i74gyr0w127nnvs2s657snm0y1n";
-+      sha256 = "1wdmcz2b7v37msmsvjvbyj7x5a80qfws8a7w72q0g5959pw5fdxj";
-       fetchSubmodules = true;
-     };
- 
-@@ -70,6 +70,7 @@ in
-     meta = with lib; {
+@@ -71,7 +71,7 @@ in
        homepage = "https://github.com/gfngfn/SATySFi";
        description = "A statically-typed, functional typesetting system";
-+      changelog = "https://github.com/gfngfn/SATySFi/blob/v${version}/CHANGELOG.md";
-       license = licenses.lgpl3;
+       changelog = "https://github.com/gfngfn/SATySFi/blob/v${version}/CHANGELOG.md";
+-      license = licenses.lgpl3;
++      license = licenses.lgpl3Only;
        maintainers = [ maintainers.mt-caret maintainers.marsam ];
        platforms = platforms.all;
+     };
