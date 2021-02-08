@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fltk: build with cmake and fix license
-Date: Mon, 08 Feb 2021 02:01:39 +0000
-Message-ID: <112307.rc571742298@nixpkgs.nixlore.dev>
-In-Reply-To: <112307.rc571640652@nixpkgs.nixlore.dev>
-References: <112307@nixpkgs.nixlore.dev> <112307.rc571640652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 0verkill: init at 2011-01-13
+Date: Mon, 08 Feb 2021 02:09:48 +0000
+Message-ID: <112356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112307#discussion_r571742298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112356
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
-> @@ -27,20 +17,33 @@ stdenv.mkDerivation {
-> [...]
->  
-> -  enableParallelBuilding = true;
-> -
->    meta = with lib; {
->      description = "A C++ cross-platform lightweight GUI library";
->      homepage = "https://www.fltk.org";
->      platforms = platforms.linux ++ platforms.darwin;
->      license = licenses.gpl2;
+###### Motivation for this change
 
-Same package is topic enough for me and doing a PR just to update a license is pretty minor. Also in the time you discussed with me would have been enough to update the license.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112356
+base-commit: 8534368705255b0cc488f371d5fe5c0aa4d3469d
