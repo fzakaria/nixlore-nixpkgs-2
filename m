@@ -1,35 +1,65 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: use lib.cleanSource
-Date: Mon, 08 Feb 2021 18:23:18 +0000
-Message-ID: <112422.patch.32d3a96f8602@nixpkgs.nixlore.dev>
-In-Reply-To: <112422@nixpkgs.nixlore.dev>
-References: <112422@nixpkgs.nixlore.dev>
+Subject: Security: please update firejail to 0.9.64.4 to fix root privilege escalation in OverlayFS code (CVE-2021-26910)
+Date: Mon, 08 Feb 2021 18:23:49 +0000
+Message-ID: <112423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112422/commits/32d3a96f86022c73c5479b3c8e77546d615aa000
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112423
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, running "nix-build" in the doc directory would create a
-result symlink, so running "nix-build" again would produce a different
-derivation, and so on forever, because the result symlink would keep
-changing and wasn't ignored.
----
- doc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
 
-diff --git a/doc/default.nix b/doc/default.nix
-index 543a3874170b..25389fa2da7e 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -15,7 +15,7 @@ in pkgs.stdenv.mkDerivation {
-     xmlformat
-   ];
- 
--  src = ./.;
-+  src = lib.cleanSource ./.;
- 
-   makeFlags = [
-     "PANDOC_LUA_FILTERS_DIR=${pkgs.pandoc-lua-filters}/share/pandoc/filters"
+ https://seclists.org/oss-sec/2021/q1/121
+
+> Summary: A vulnerability resulting in root privilege escalation was discovered in Firejail's OverlayFS code,
+>
+> Versions affected: Firejail software versions starting with 0.9.30.
+> Long Term Support (LTS) Firejail branch is not affected by this bug.
+>
+> Workaround: Disable overlayfs feature at runtime. In a text editor open /etc/firejail/firejail.config file,
+> and set "overlayfs" entry to "no".
+>
+>       $ grep overlayfs /etc/firejail/firejail.config
+>       # Enable or disable overlayfs features, default enabled.
+>       overlayfs no
+>
+> Fix: The bug is fixed in Firejail version 0.9.64.4
+>
+> GitHub commit: (file configure.ac)
+> https://github.com/netblue30/firejail/commit/97d8a03cad19501f017587cc4e47d8418273834b
+>
+> Credit:  Security researcher Roman Fiedler analyzed the code and discovered the vulnerability.
+> Functional PoC exploit code was provided to Firejail development team.
+> A description of the problem is here on Roman's blog:
+>
+> https://unparalleled.eu/publications/2021/advisory-unpar-2021-0.txt
+> https://unparalleled.eu/blog/2021/20210208-rigged-race-against-firejail-for-local-root/
+
+**Notify maintainers**
+
+@7c6f434c
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.92-hardened1, NixOS, 20.09.2718.e4adbfbab8a (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09.2996.002c001ab6f"`
+ - channels(user): `"unstable-21.03pre267299.5ff6700bb82"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - firejail
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112423
