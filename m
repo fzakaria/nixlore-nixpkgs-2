@@ -1,28 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenv.x86_64-darwin fails on staging-next
-Date: Mon, 08 Feb 2021 18:00:03 +0000
-Message-ID: <112417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwm: cleanup
+Date: Mon, 08 Feb 2021 18:06:57 +0000
+Message-ID: <112299.rc572258835@nixpkgs.nixlore.dev>
+In-Reply-To: <112299.rc572178593@nixpkgs.nixlore.dev>
+References: <112299@nixpkgs.nixlore.dev> <112299.rc572178593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112417
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#discussion_r572258835
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `stdenv.x86_64-darwin` build is failing on staging-next (#112095) and I don't know what could cause this.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21670,11 +21670,6 @@ in
+>      patches = config.dwm.patches or [];
 
-The earliest hydra job this failed on is https://hydra.nixos.org/build/136505930.
-
-The log since then always looks like this:
-```
-output '/nix/store/hd0fxaykxgp3a8bc3ia17n18zsb06fbd-stdenv-darwin' is not allowed to refer to the following paths:
-  /nix/store/2q831bygr0ddkjk4bgix42ym9ha1jpmm-bootstrap-stage0-clang
-  /nix/store/6jysbyhc43sjvfiyh1bpvi1n3zbz212r-bootstrap-tools
-```
-
-Pinging people that touched the darwin stdenv in recent times:
-@thefloweringash @holymonson
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112417
+The patches = config.dwm.patches part?
+Do i also need to change the nixos module?
