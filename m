@@ -1,21 +1,18 @@
-From: "Rovanion" <Rovanion@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
-Date: Mon, 08 Feb 2021 13:59:56 +0000
-Message-ID: <112010.c775169966@nixpkgs.nixlore.dev>
-In-Reply-To: <112010@nixpkgs.nixlore.dev>
-References: <112010@nixpkgs.nixlore.dev>
+Subject: Re: *FlagsArray do not work as people expect them to
+Date: Mon, 08 Feb 2021 14:13:10 +0000
+Message-ID: <112054.c775177950@nixpkgs.nixlore.dev>
+In-Reply-To: <112054@nixpkgs.nixlore.dev>
+References: <112054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#issuecomment-775169966
-X-GitHub-Login: Rovanion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112054#issuecomment-775177950
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried adding:
+> Isn't it just a case to find implicit List's `toString` and replace it with `lib.escapeShellArgs` ?
+> `toString` works like `lib.concatStringsSep " "` but often used in places where `lib.escapeShellArgs` should be
 
-```
-checkInputs = [ slurm-full ];
-```
-
-or variations thereof in the package definition but to no avail. The thing I've been fighting with today is getting the test phase to output anything more informative than that it failed with an exit code 1. I'll return tomorrow and explore more.
+Adding explicit escaping will not work, Nix passes everything to Bash as a literal string so all the backslashes and quotes would just become literal parts of the first array item, AFAICT. See https://github.com/NixOS/nixpkgs/pull/112104#discussion_r571627614
