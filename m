@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.archinfo: 9.0.5610 -> 9.0.5739
-Date: Mon, 08 Feb 2021 18:06:58 +0000
-Message-ID: <112418.patch.d486293b0ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <112418@nixpkgs.nixlore.dev>
-References: <112418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.3.2 -> 3.4.2
+Date: Mon, 08 Feb 2021 18:10:35 +0000
+Message-ID: <112402.c775339008@nixpkgs.nixlore.dev>
+In-Reply-To: <112402@nixpkgs.nixlore.dev>
+References: <112402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112418/commits/d486293b0ac3738455cb2255fa432bfd2ec620c4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112402#issuecomment-775339008
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/archinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index 8cd0f20a7f26..79f21a2762c5 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "archinfo";
--  version = "9.0.5610";
-+  version = "9.0.5739";
- 
-   src = fetchFromGitHub {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-YlqCRLx8mqHXMKPCWqcGvHxRBGOxbwMZWPEDX/jEDdI=";
-+    sha256 = "sha256-6qjX0r2vLYgJdrKBVKedplfa1yhWv9tBvTu5BsViXBc=";
-   };
- 
-   checkInputs = [
+@GrahamcOfBorg build python3Packages.cryptography
