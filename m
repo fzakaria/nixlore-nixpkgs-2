@@ -1,17 +1,15 @@
-From: "ccellado" <ccellado@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
-Date: Sat, 06 Feb 2021 00:52:10 +0000
-Message-ID: <102225.r584797896@nixpkgs.nixlore.dev>
-In-Reply-To: <102225@nixpkgs.nixlore.dev>
-References: <102225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: 2.2.0 -> 2.3.0
+Date: Mon, 08 Feb 2021 10:37:30 +0000
+Message-ID: <102466.closed.1612780650@nixpkgs.nixlore.dev>
+In-Reply-To: <102466@nixpkgs.nixlore.dev>
+References: <102466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#pullrequestreview-584797896
-X-GitHub-Login: ccellado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ccellado <ccellado@users.noreply.github.com>
+Closed without merging.
