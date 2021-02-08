@@ -1,19 +1,24 @@
 From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomecast: fix missing pixbuf module
-Date: Mon, 08 Feb 2021 15:26:34 +0000
-Message-ID: <112325.c775227591@nixpkgs.nixlore.dev>
-In-Reply-To: <112325@nixpkgs.nixlore.dev>
-References: <112325@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 15:27:10 +0000
+Message-ID: <112325.rc572135933@nixpkgs.nixlore.dev>
+In-Reply-To: <112325.patch.bcc27ecc8b1d@nixpkgs.nixlore.dev>
+References: <112325@nixpkgs.nixlore.dev> <112325.patch.bcc27ecc8b1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112325#issuecomment-775227591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112325#discussion_r572135933
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112325` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/gnomecast/default.nix b/pkgs/applications/video/gnomecast/default.nix
+> @@ -17,7 +17,10 @@ buildPythonApplication rec {
+>    ];
+>  
+>    preFixup = ''
+> -    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ ffmpeg_3 ]})
+> +    gappsWrapperArgs+=( \
+> +      --set GDK_PIXBUF_MODULE_FILE ${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
 
-  1 package built:
-
-- gnomecast
+@andresilva why is the `.out` needed?
