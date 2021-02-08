@@ -1,31 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.anyio: 2.0.2 -> 2.1.0
-Date: Mon, 08 Feb 2021 03:26:01 +0000
-Message-ID: <112363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.anyio: 2.0.2 -> 2.1.0
+Date: Mon, 08 Feb 2021 03:26:02 +0000
+Message-ID: <112363.patch.8a453bcc31ec@nixpkgs.nixlore.dev>
+In-Reply-To: <112363@nixpkgs.nixlore.dev>
+References: <112363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112363/commits/8a453bcc31eca4a401c5584db2640e02d52c3a47
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112363
-base-commit: 83b9193c40067712b78ba3a454986aa22b383712
+ pkgs/development/python-modules/anyio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index f79bf23896fd..1c3c72a8e2c7 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "anyio";
+-  version = "2.0.2";
++  version = "2.1.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = pname;
+     rev = version;
+-    sha256 = "06nazfrm2sclp3lpgsn9wl8vmqxvx36s3gr2gnqz3zhjpf3glkxv";
++    sha256 = "0k5c4a7xcbiyah8rgrfh2hwj3l3a9al7rh2lyz9ip4rr1hwnqvaf";
+   };
+ 
+   propagatedBuildInputs = [
