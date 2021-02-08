@@ -1,34 +1,27 @@
-From: "Kira Bruneau" <kira.bruneau@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libthai: fix cross compilation
-Date: Mon, 08 Feb 2021 02:11:18 +0000
-Message-ID: <112357.patch.c8d50207dd59@nixpkgs.nixlore.dev>
-In-Reply-To: <112357@nixpkgs.nixlore.dev>
-References: <112357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsb: init at 1.2.0.9
+Date: Mon, 08 Feb 2021 02:12:32 +0000
+Message-ID: <112264.rc571744433@nixpkgs.nixlore.dev>
+In-Reply-To: <112264.rc571637240@nixpkgs.nixlore.dev>
+References: <112264@nixpkgs.nixlore.dev> <112264.rc571637240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112357/commits/c8d50207dd5945f9e6a250b7985655a24d2de24f
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112264#discussion_r571744433
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libthai uses trietool from libdatrie as a native build tool
----
- pkgs/development/libraries/libthai/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    "--enable-octave-testing"
+> +    "--enable-sparse-blas-interface"
+> +    "--enable-fortran-module-install"
+> +    "--enable-pkg-config-install"
+> +    "--enable-matrix-types=all"
+> +  ]
+> +  ++ lib.optionals (zlib != null) [ "--with-zlib=${zlib}/lib/libz.so" ]
+> +  ++ lib.optionals (memHierarchy != "") [ "--with-memhinfo=${memHierarchy}" ];
 
-diff --git a/pkgs/development/libraries/libthai/default.nix b/pkgs/development/libraries/libthai/default.nix
-index ad00906bb8cc..8b1f1b7c00a8 100644
---- a/pkgs/development/libraries/libthai/default.nix
-+++ b/pkgs/development/libraries/libthai/default.nix
-@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "04g93bgxrcnay9fglpq2lj9nr7x1xh06i60m7haip8as9dxs3q7z";
-   };
- 
--  nativeBuildInputs = [ installShellFiles pkg-config ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ installShellFiles libdatrie pkg-config ];
- 
-   buildInputs = [ libdatrie ];
- 
+Most packaged in nixpkgs are build with all features of have a full and minimal variant. I would prefer if we would just always include zlib to keep it simple.
