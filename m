@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/xdg/portal: fix loading portals from systemd service
-Date: Mon, 08 Feb 2021 02:42:41 +0000
-Message-ID: <110164.merged.1612752161@nixpkgs.nixlore.dev>
-In-Reply-To: <110164@nixpkgs.nixlore.dev>
-References: <110164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngircd: 26 -> 26.1
+Date: Mon, 08 Feb 2021 02:43:06 +0000
+Message-ID: <110136.merged.1612752186@nixpkgs.nixlore.dev>
+In-Reply-To: <110136@nixpkgs.nixlore.dev>
+References: <110136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110136
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 81623fc9517ff331cdef841f18c691a8ce649684.
+Merged into master as 3ef3b507e9d29af5c362a38e4e2f1fe3bdccb61e.
