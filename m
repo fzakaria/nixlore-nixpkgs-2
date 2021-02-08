@@ -1,32 +1,29 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] steam-run-native: use ffmpeg instead of libav
-Date: Mon, 08 Feb 2021 13:14:25 +0000
-Message-ID: <112396.patch.ce3a2d457552@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] graalvm*-ee: remove unused argument libav_0_8
+Date: Mon, 08 Feb 2021 13:14:26 +0000
+Message-ID: <112396.patch.87360c725653@nixpkgs.nixlore.dev>
 In-Reply-To: <112396@nixpkgs.nixlore.dev>
 References: <112396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/ce3a2d457552de05c84252f1069a62bbdb42f5e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/87360c72565381da179694821ada0b503262c204
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 83e82c1caffe00b7b19996217db2610c72841de6)
+(cherry picked from commit 3673ad819fe106d53eecbfd3dfabf2ef9ed00a4a)
 ---
- pkgs/games/steam/fhsenv.nix | 2 +-
+ pkgs/development/compilers/graalvm/enterprise-edition.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 87acb7a97188..8d85e6f2a2b7 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -156,7 +156,7 @@ in buildFHSUserEnv rec {
-     SDL2
-     libusb1
-     dbus-glib
--    libav
-+    ffmpeg
-     atk
-     # Only libraries are needed from those two
-     libudev0-shim
+diff --git a/pkgs/development/compilers/graalvm/enterprise-edition.nix b/pkgs/development/compilers/graalvm/enterprise-edition.nix
+index 89896c556efa..159161a79b43 100644
+--- a/pkgs/development/compilers/graalvm/enterprise-edition.nix
++++ b/pkgs/development/compilers/graalvm/enterprise-edition.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, requireFile, perl, unzip, glibc, zlib, bzip2, gdk-pixbuf, xorg, glib, fontconfig, freetype, cairo, pango, gtk3, gtk2, ffmpeg_3, libGL, atk, alsaLib, libav_0_8, setJavaClassPath }:
++{ stdenv, requireFile, perl, unzip, glibc, zlib, bzip2, gdk-pixbuf, xorg, glib, fontconfig, freetype, cairo, pango, gtk3, gtk2, ffmpeg_3, libGL, atk, alsaLib, setJavaClassPath }:
+ 
+ let
+   common = javaVersion:
