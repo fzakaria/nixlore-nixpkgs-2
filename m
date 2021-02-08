@@ -1,22 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Cinnamon v4.8
-Date: Mon, 08 Feb 2021 18:25:27 +0000
-Message-ID: <112147.rc572270782@nixpkgs.nixlore.dev>
-In-Reply-To: <112147.rc571660317@nixpkgs.nixlore.dev>
-References: <112147@nixpkgs.nixlore.dev> <112147.rc571660317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchFromBitbucket: remove hack for Mercurial
+Date: Mon, 08 Feb 2021 18:26:13 +0000
+Message-ID: <112424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112147#discussion_r572270782
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112424
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch b/pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch
-> @@ -0,0 +1,33 @@
-> +From f7e802959d7a5c217ed574cab30404fc769f174d Mon Sep 17 00:00:00 2001
-> +From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
-> +Date: Sat, 6 Feb 2021 14:26:26 +0100
-> +Subject: [PATCH] use sane install dir
+Bitbucket deleted all its Mercurial repositories, so presumably this
+doesn't do anything any more.
 
-it could also do something like `if (get_option('prefix') == '/usr/local')` or whatever
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112424
+base-commit: 094362a35a9bab597961b85d6710c4ddb5078405
