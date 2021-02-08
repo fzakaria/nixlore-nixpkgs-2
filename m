@@ -1,38 +1,38 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Small updates
-Date: Mon, 08 Feb 2021 01:27:35 +0000
-Message-ID: <112352.c774811260@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 01:27:48 +0000
+Message-ID: <112352.c774811311@nixpkgs.nixlore.dev>
 In-Reply-To: <112352@nixpkgs.nixlore.dev>
 References: <112352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112352#issuecomment-774811260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112352#issuecomment-774811311
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112352` at a865ec21 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112352` at a865ec21 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package failed to build:
 
-- lxpanel <https://gist.github.com/edae19bd229845006b9dcd4d984eceba>
+- lxpanel <https://gist.github.com/1bdcde744a12dc35e6ca857d62073e59>
 
   13 packages built:
 
-- jgmenu <https://gist.github.com/d093725da084f90fc4d50ec6f4521b18>
-- libfm <https://gist.github.com/6e9f1e914a998ba3ea715ab29ba02b67>
-- libfm-extra <https://gist.github.com/56062d2f6e3d754af5fe242541a5e5ee>
-- lxqt.libfm-qt <https://gist.github.com/effd9b6fc8db9953b39a910844641fff>
-- lxqt.lximage-qt <https://gist.github.com/fbd1e49cb0a5075e3dd74c27125507d3>
-- lxqt.lxqt-archiver <https://gist.github.com/55718e4d8d16492ed1286e9850d9c337>
-- lxqt.lxqt-panel <https://gist.github.com/9da4dd8b862ee8a5f57dd7a5ad63d86b>
-- lxqt.lxqt-qtplugin <https://gist.github.com/bb0a070cc5109a29ad280edfd2bfe173>
-- lxqt.lxqt-runner <https://gist.github.com/5c8110b97bb404358804a9ff90570606>
-- pcmanfm-qt <https://gist.github.com/90963b82b260642b36b7d6d7f111ca27> (lxqt.pcmanfm-qt)
-- menu-cache <https://gist.github.com/10277508d62d65887ce1f93849d63b14>
-- openbox-menu <https://gist.github.com/048bf1d84790b97594c0dc0211b280dc>
-- pcmanfm <https://gist.github.com/fd1408a4603fe245153a44f25857ff11>
+- jgmenu <https://gist.github.com/5ec2b83dd039125e7c87054d87d3acf7>
+- libfm <https://gist.github.com/8072511e54f276e30686041cad74b03d>
+- libfm-extra <https://gist.github.com/9115496b1f5e12d3d5a79b5a8cfbe2c5>
+- lxqt.libfm-qt <https://gist.github.com/8fa4506aed7bfb6fce7d585636344ae1>
+- lxqt.lximage-qt <https://gist.github.com/667523442d83aadbb6976a523d55d577>
+- lxqt.lxqt-archiver <https://gist.github.com/3ed8d659474b0aa8c10904b560e4a466>
+- lxqt.lxqt-panel <https://gist.github.com/e7b8257bb18e7e40c51d160b8861771b>
+- lxqt.lxqt-qtplugin <https://gist.github.com/680ee2de7615827e118e43707a4f1c38>
+- lxqt.lxqt-runner <https://gist.github.com/c64cc8f5782089a156436d48c4867ebc>
+- pcmanfm-qt <https://gist.github.com/a99c9302c92b740dc855447bb2746cae> (lxqt.pcmanfm-qt)
+- menu-cache <https://gist.github.com/3ef1a9ffb5f251d22640f56baf5ebeca>
+- openbox-menu <https://gist.github.com/5d701fbfc1272bbc2a54b81ae447c33f>
+- pcmanfm <https://gist.github.com/cee4ac5f92fba13bae24e4e5986cfaa5>
 
   9 suggestions:
 
