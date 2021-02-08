@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] [nix-update-cpan] perlPackages.IOSocketSSL: 2.068 -> 2.069
-Date: Mon, 08 Feb 2021 11:37:08 +0000
-Message-ID: <112386.patch.01ea5f60edfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] [nix-update-cpan] perlPackages.IOTty: 1.15 -> 1.16
+Date: Mon, 08 Feb 2021 11:37:09 +0000
+Message-ID: <112386.patch.14abc9676af2@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/01ea5f60edfbc961f0bf99eb27de7d348003fce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/14abc9676af271dcaae8affacd09415625506d17
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 55ce6e71aae8..30f1cbdd05d4 100644
+index 30f1cbdd05d4..3932ab2264c3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10463,10 +10463,10 @@ let
+@@ -10540,10 +10540,10 @@ let
  
-   IOSocketSSL = buildPerlPackage {
-     pname = "IO-Socket-SSL";
--    version = "2.068";
-+    version = "2.069";
+   IOTty = buildPerlPackage {
+     pname = "IO-Tty";
+-    version = "1.15";
++    version = "1.16";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SU/SULLR/IO-Socket-SSL-2.068.tar.gz";
--      sha256 = "4420fc0056f1827b4dd1245eacca0da56e2182b4ef6fc078f107dc43c3fb8ff9";
-+      url = "mirror://cpan/authors/id/S/SU/SULLR/IO-Socket-SSL-2.069.tar.gz";
-+      sha256 = "1397dqyrl53viaj5dmwhckjyzs95crr69ngjr54sn8labsp2qg6q";
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.15.tar.gz";
+-      sha256 = "06mmyr4fkkix1z0j8hnhrccn93isnabf3408kqavn2v2hw7wrya3";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.16.tar.gz";
++      sha256 = "1pcl281fd84hqc5lr48vk66xs223yzkz40zrbmlxr2kkf300j6lg";
      };
-     propagatedBuildInputs = [ MozillaCA NetSSLeay ];
-     # Fix path to default certificate store.
+     doCheck = !stdenv.isDarwin;  # openpty fails in the sandbox
+   };
