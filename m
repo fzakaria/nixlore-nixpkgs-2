@@ -1,31 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] LXDE small modifications
-Date: Mon, 08 Feb 2021 05:27:56 +0000
-Message-ID: <112366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libfm: reset GTK2 to default
+Date: Mon, 08 Feb 2021 05:27:57 +0000
+Message-ID: <112366.patch.9e532fa74982@nixpkgs.nixlore.dev>
+In-Reply-To: <112366@nixpkgs.nixlore.dev>
+References: <112366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112366/commits/9e532fa7498254dd6a4a42b355deba7f1e250fb8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112366
-base-commit: efd385f2d5e7ebdcf489509e78ddc7b9b60d70a4
+ pkgs/development/libraries/libfm/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libfm/default.nix b/pkgs/development/libraries/libfm/default.nix
+index 3e91c55743fe..255ddfa22ad7 100644
+--- a/pkgs/development/libraries/libfm/default.nix
++++ b/pkgs/development/libraries/libfm/default.nix
+@@ -8,8 +8,9 @@
+ , pkg-config
+ , vala
+ , extraOnly ? false
+-, withGtk3 ? true , gtk3, gtk2
++, withGtk3 ? false, gtk2, gtk3
+ }:
++
+ let
+     gtk = if withGtk3 then gtk3 else gtk2;
+     inherit (lib) optional;
