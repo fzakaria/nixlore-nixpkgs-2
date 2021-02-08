@@ -1,30 +1,32 @@
-From: "Renato Alves" <alves.rjc@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python37Packages.gtts: Add changelog link
-Date: Mon, 08 Feb 2021 10:31:34 +0000
-Message-ID: <112380.patch.051e4193b65a@nixpkgs.nixlore.dev>
-In-Reply-To: <112380@nixpkgs.nixlore.dev>
-References: <112380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpie: 2.2.0 -> 2.4.0
+Date: Mon, 08 Feb 2021 10:37:23 +0000
+Message-ID: <112381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112380/commits/051e4193b65a49cf8b20ab7479c474cf73431fba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gtts/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Replaces #102466
 
-diff --git a/pkgs/development/python-modules/gtts/default.nix b/pkgs/development/python-modules/gtts/default.nix
-index 55486ed7dd62..f3e8162b7147 100644
---- a/pkgs/development/python-modules/gtts/default.nix
-+++ b/pkgs/development/python-modules/gtts/default.nix
-@@ -47,6 +47,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A Python library and CLI tool to interface with Google Translate text-to-speech API";
-     homepage = "https://gtts.readthedocs.io";
-+    changelog = "https://gtts.readthedocs.io/en/latest/changelog.html";
-     license = licenses.mit;
-     maintainers = with maintainers; [ unode ];
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112381
+base-commit: e339437038816cc7bdca7411c90c3bc8322e2c33
