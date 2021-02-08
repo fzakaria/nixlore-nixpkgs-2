@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] LXDE small modifications
-Date: Mon, 08 Feb 2021 12:44:36 +0000
-Message-ID: <112366.rc572017997@nixpkgs.nixlore.dev>
-In-Reply-To: <112366.rc572008416@nixpkgs.nixlore.dev>
-References: <112366@nixpkgs.nixlore.dev> <112366.rc572008416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharness: Init at 1.1.0-dev
+Date: Mon, 08 Feb 2021 12:44:55 +0000
+Message-ID: <112309.merged.1612788295@nixpkgs.nixlore.dev>
+In-Reply-To: <112309@nixpkgs.nixlore.dev>
+References: <112309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112366#discussion_r572017997
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lxde/core/lxrandr/default.nix b/pkgs/desktops/lxde/core/lxrandr/default.nix
-> @@ -1,23 +1,37 @@
-> [...]
-> +    (if withGtk3 then gtk3 else gtk2)
-> +  ];
->  
->    meta = with lib; {
->      description = "Standard screen manager of LXDE";
->      homepage = "https://lxde.org/";
-> -    license = lib.licenses.gpl2;
-> +    license = licenses.gpl2;
-
-Oh, I almost forget.
+Merged into master as 3ed5570514429b1d32c59dc4a82e74a249d8818a.
