@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.archinfo: 9.0.5610 -> 9.0.5739
-Date: Mon, 08 Feb 2021 19:38:22 +0000
-Message-ID: <112418.merged.1612813102@nixpkgs.nixlore.dev>
-In-Reply-To: <112418@nixpkgs.nixlore.dev>
-References: <112418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: improve documentation for specialised fetchers
+Date: Mon, 08 Feb 2021 19:38:56 +0000
+Message-ID: <112425.c775393264@nixpkgs.nixlore.dev>
+In-Reply-To: <112425@nixpkgs.nixlore.dev>
+References: <112425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112418
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112425#issuecomment-775393264
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acce23fe6dd37e11e64db149b3cfdb0707a351f1.
+> Another point that disappeared is that other hashing schemes are supported. But perhaps it is not worth documenting since `sha256` is recommended anyway.
+
+Yeah, that was on purpose.  I think it was just noise.
