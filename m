@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiorecollect: init 1.0.2
-Date: Mon, 08 Feb 2021 15:38:59 +0000
-Message-ID: <112199.r585630836@nixpkgs.nixlore.dev>
-In-Reply-To: <112199@nixpkgs.nixlore.dev>
-References: <112199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] php: 7.3.27, 7.4.15
+Date: Mon, 08 Feb 2021 15:39:44 +0000
+Message-ID: <112406.c775236914@nixpkgs.nixlore.dev>
+In-Reply-To: <112406@nixpkgs.nixlore.dev>
+References: <112406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112199#pullrequestreview-585630836
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112406#issuecomment-775236914
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yes, because I was distracted and forgot about it…
