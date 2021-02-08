@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixops: Fix build by disabling the libvirt backend
-Date: Mon, 08 Feb 2021 17:55:37 +0000
-Message-ID: <112407.rc572251239@nixpkgs.nixlore.dev>
-In-Reply-To: <112407.rc572198992@nixpkgs.nixlore.dev>
-References: <112407@nixpkgs.nixlore.dev> <112407.rc572198992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwm: cleanup
+Date: Mon, 08 Feb 2021 17:55:46 +0000
+Message-ID: <112299.rc572251356@nixpkgs.nixlore.dev>
+In-Reply-To: <112299.rc572178593@nixpkgs.nixlore.dev>
+References: <112299@nixpkgs.nixlore.dev> <112299.rc572178593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112407#discussion_r572251239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#discussion_r572251356
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nixops/default.nix b/pkgs/tools/package-management/nixops/default.nix
-> @@ -1,16 +1,70 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/NixOS/nixops";
-> +    description = "NixOS cloud provisioning and deployment tool";
-> +    maintainers = with lib.maintainers; [ aminechikhaoui eelco rob domenkozar ];
-> +    platforms = lib.platforms.unix;
-> +    license = lib.licenses.lgpl3;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21670,11 +21670,6 @@ in
+>      patches = config.dwm.patches or [];
 
-If we don't do these drive by cleanups we never deprecate the old licenses.
+Get rid of that config reference.
