@@ -1,17 +1,34 @@
-From: "Ali-Piccioni" <Ali-Piccioni@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsemanage: fix build by disabling clobbered warning
-Date: Mon, 08 Feb 2021 13:17:06 +0000
-Message-ID: <112395.r585486877@nixpkgs.nixlore.dev>
-In-Reply-To: <112395@nixpkgs.nixlore.dev>
-References: <112395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipcat: 0.4.19 -> 0.5.0
+Date: Mon, 08 Feb 2021 13:30:33 +0000
+Message-ID: <112397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112395#pullrequestreview-585486877
-X-GitHub-Login: Ali-Piccioni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112397
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: Ali-Piccioni <Ali-Piccioni@users.noreply.github.com>
+Update `clipcat` to the latest release.
+https://github.com/xrelkd/clipcat/releases/tag/v0.5.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112397
+base-commit: efd385f2d5e7ebdcf489509e78ddc7b9b60d70a4
