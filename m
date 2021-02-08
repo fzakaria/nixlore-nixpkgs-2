@@ -1,33 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.docplex: 2.19.202 -> 2.20.204
-Date: Mon, 08 Feb 2021 09:16:57 +0000
-Message-ID: <112375.c774997334@nixpkgs.nixlore.dev>
-In-Reply-To: <112375@nixpkgs.nixlore.dev>
-References: <112375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kustomize: 3.9.2 -> 3.9.3
+Date: Mon, 08 Feb 2021 09:19:29 +0000
+Message-ID: <112376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112375#issuecomment-774997334
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112376
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112375` at fcdbbe1b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update package to the latest version.
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- python39Packages.qiskit
-- python39Packages.qiskit-aqua
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  4 packages failed to build:
+cc @carlosdagos @vdemeester @periklis @zaninime
 
-- python37Packages.qiskit
-- python37Packages.qiskit-aqua
-- python38Packages.qiskit
-- python38Packages.qiskit-aqua
-
-  3 packages built:
-
-- python37Packages.docplex <https://gist.github.com/0ec6d339b48a5108318d67f3c766e909>
-- python38Packages.docplex <https://gist.github.com/e112cf27c27f23ef2d1a7099d74c76c4>
-- python39Packages.docplex <https://gist.github.com/bdef813045deb1ff0c6fa24d8aebab65>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112376
+base-commit: 93498b15264bb796d4ff3a08971b96847cdd9391
