@@ -1,34 +1,38 @@
-From: "Slabity" <Slabity@users.noreply.github.com>
+From: "Tyler Slabinski" <tslabinski@slabity.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glpaper: unstable-2020-03-30 -> unstable-2020-10-11
-Date: Mon, 08 Feb 2021 04:30:47 +0000
-Message-ID: <112364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glpaper: unstable-2020-03-30 -> unstable-2020-10-11
+Date: Mon, 08 Feb 2021 04:30:48 +0000
+Message-ID: <112364.patch.1977cce2304e@nixpkgs.nixlore.dev>
+In-Reply-To: <112364@nixpkgs.nixlore.dev>
+References: <112364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112364/commits/1977cce2304ea49038d7489fe51fe6882c67a202
 X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates to most recent version.
-
-Previous version would segfault.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112364
-base-commit: 4d0f64b9e9c6056993e6fcf6e99fed5266a1beda
+ pkgs/development/tools/glpaper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/glpaper/default.nix b/pkgs/development/tools/glpaper/default.nix
+index 9ad85e840bad..6b7b13437cc6 100644
+--- a/pkgs/development/tools/glpaper/default.nix
++++ b/pkgs/development/tools/glpaper/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation {
+   name = "glpaper";
+-  version = "unstable-2020-03-30";
++  version = "unstable-2020-10-11";
+ 
+   src = fetchhg {
+     url = "https://hg.sr.ht/~scoopta/glpaper";
+-    rev = "a95db77088dfb5636a87f3743fc9b5eca70c1ae2";
+-    sha256 = "04y12910wvhy4aqx2sa63dy9l6nbs7b77yqpdhc96x2b3mgzgjfs";
++    rev = "9e7ec7cd270af330039c395345c7d23c04682267";
++    sha256 = "sha256-yBHRg6eg+PK/ixuM0MBty3RJY9qcemr3Dt+8SAitqnk=";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config ];
