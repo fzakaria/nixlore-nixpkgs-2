@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] [nix-update-cpan] perlPackages.JSONValidator: 4.10 -> 4.13
-Date: Mon, 08 Feb 2021 11:37:13 +0000
-Message-ID: <112386.patch.681919a5f82e@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] [nix-update-cpan] perlPackages.libnet: 3.12 -> 3.13
+Date: Mon, 08 Feb 2021 11:37:14 +0000
+Message-ID: <112386.patch.49f249efe68c@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/681919a5f82e9df42374dae73d95ea73ecf656b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/49f249efe68cdaac718e8bf8f8778cb7204ba4de
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4a5515207746..5c4f84c5e853 100644
+index 5c4f84c5e853..8ac0d8212fae 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10885,10 +10885,10 @@ let
+@@ -11044,10 +11044,10 @@ let
  
-   JSONValidator = buildPerlPackage {
-     pname = "JSON-Validator";
--    version = "4.10";
-+    version = "4.13";
+   libnet = buildPerlPackage {
+     pname = "libnet";
+-    version = "3.12";
++    version = "3.13";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.10.tar.gz";
--      sha256 = "15hgjldd85ada8anz5fdrlnixvwqahnvv3hprcvr9jgj3gvx0lww";
-+      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.13.tar.gz";
-+      sha256 = "0jrhpjscgwl2a07cgb0f5xwnbnhh3vp97fi0rwjnrfkhynl4av7l";
+-      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.12.tar.gz";
+-      sha256 = "1px35q9qchzd7rxqldj87vbrall8v31blidhmh0d25d5hyq9lw25";
++      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.13.tar.gz";
++      sha256 = "131lvfivairppp3zfwcfq8i3qidbky4kibxi1rl938ja5lgzndas";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ DataValidateDomain DataValidateIP Mojolicious NetIDNEncode YAMLLibYAML ];
+     meta = {
+       description = "Collection of network protocol modules";
