@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vscode-extensions.vadimcn.vscode-lldb: 1.5.3 -> 1.6.1 and refactor
-Date: Mon, 08 Feb 2021 15:30:31 +0000
-Message-ID: <101179.c775230408@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 16:10:05 +0000
+Message-ID: <101179.c775256546@nixpkgs.nixlore.dev>
 In-Reply-To: <101179@nixpkgs.nixlore.dev>
 References: <101179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101179#issuecomment-775230408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101179#issuecomment-775256546
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
