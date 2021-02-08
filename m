@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] [nix-update-cpan] perlPackages.MacPasteboard: 0.011 -> 0.012
-Date: Mon, 08 Feb 2021 11:37:20 +0000
-Message-ID: <112386.patch.95247fae0fea@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] [nix-update-cpan] perlPackages.MailAuthenticationResults: 1.20200824.1 -> 2.20210112
+Date: Mon, 08 Feb 2021 11:37:21 +0000
+Message-ID: <112386.patch.897a8487c0cb@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/95247fae0fea9b674d99a30b244c12af9e3bae0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/897a8487c0cb79400073ac427c88f845622056f5
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d5e4001e2289..a14e36e50a69 100644
+index a14e36e50a69..9baab977aab3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12041,10 +12041,10 @@ let
+@@ -12056,10 +12056,10 @@ let
  
-   MacPasteboard = buildPerlPackage {
-     pname = "Mac-Pasteboard";
--    version = "0.011";
-+    version = "0.012";
+   MailAuthenticationResults = buildPerlPackage {
+     pname = "Mail-AuthenticationResults";
+-    version = "1.20200824.1";
++    version = "2.20210112";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/W/WY/WYANT/Mac-Pasteboard-0.011.tar.gz";
--      sha256 = "1a82pacp6pph3y2agdihzr4vc0phx85mq5am9czc81g8n484b35x";
-+      url = "mirror://cpan/authors/id/W/WY/WYANT/Mac-Pasteboard-0.012.tar.gz";
-+      sha256 = "1xi0s5ziyy8ys03104fsdvmj9sl07lbds791z93a9vhfqq99wr0b";
+-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-1.20200824.1.tar.gz";
+-      sha256 = "16hyl631yk1d5g3jns0n4mkjawlzqnf003brnk6qc3mbkziaifik";
++      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-2.20210112.tar.gz";
++      sha256 = "07fqjpp77ig0i999zaxv177xxkkawzwdyqfhlny67p7jc2szq78j";
      };
-     meta = with lib; {
-       description = "Manipulate Mac OS X pasteboards";
+     buildInputs = [ TestException ];
+     meta = {
