@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 2.3.4 -> 2.3.5
-Date: Mon, 08 Feb 2021 20:57:12 +0000
-Message-ID: <112297.merged.1612817832@nixpkgs.nixlore.dev>
-In-Reply-To: <112297@nixpkgs.nixlore.dev>
-References: <112297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mat2: Init at 0.12.0
+Date: Mon, 08 Feb 2021 20:58:27 +0000
+Message-ID: <112413.c775457003@nixpkgs.nixlore.dev>
+In-Reply-To: <112413@nixpkgs.nixlore.dev>
+References: <112413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112297
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413#issuecomment-775457003
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98cc224405c150c136d000857b1d8291ddd219ae.
+@SuperSandro2000 This PR is marked “draft”.  Your input is not necessary at this point.
