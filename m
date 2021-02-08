@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc10: build is not deterministic
-Date: Mon, 08 Feb 2021 14:06:54 +0000
-Message-ID: <108475.c775174288@nixpkgs.nixlore.dev>
-In-Reply-To: <108475@nixpkgs.nixlore.dev>
-References: <108475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: add VOD-related modules from Kaltura
+Date: Mon, 08 Feb 2021 18:10:28 +0000
+Message-ID: <108406.c775338943@nixpkgs.nixlore.dev>
+In-Reply-To: <108406@nixpkgs.nixlore.dev>
+References: <108406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108475#issuecomment-775174288
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108406#issuecomment-775338943
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I run that twice on my machine, however, it produces the same output each time - so perhaps some characteristic of the build machine leaking through?
+cc @Mic92 @bhipple
