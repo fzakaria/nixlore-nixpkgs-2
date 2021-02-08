@@ -1,15 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.4.6 -> 0.4.4.7
-Date: Mon, 08 Feb 2021 11:05:46 +0000
-Message-ID: <112374.merged.1612782346@nixpkgs.nixlore.dev>
-In-Reply-To: <112374@nixpkgs.nixlore.dev>
-References: <112374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions80: fix xls, disable xmlrpc
+Date: Mon, 08 Feb 2021 11:06:21 +0000
+Message-ID: <112360.rc571959287@nixpkgs.nixlore.dev>
+In-Reply-To: <112360.patch.b8c532e0615b@nixpkgs.nixlore.dev>
+References: <112360@nixpkgs.nixlore.dev> <112360.patch.b8c532e0615b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112374
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112360#discussion_r571959287
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d57d47e94545845c53622b7088fad0f6a4b322cd.
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -506,8 +506,11 @@ lib.makeScope pkgs.newScope (self: with self; {
+>          configureFlags = [ "--enable-xmlreader" ]
+>            # Required to build on darwin.
+>            ++ lib.optional (lib.versionOlder php.version "7.4") [ "--with-libxml-dir=${libxml2.dev}" ]; }
+> -      { name = "xmlrpc";
+> +      {
+> +        name = "xmlrpc";
+
+Let's move name up just at it was before, that's how we do it for all other places in this file :)
