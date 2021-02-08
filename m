@@ -1,75 +1,33 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [20.09] libav: mark as insecure
-Date: Mon, 08 Feb 2021 13:48:42 +0000
-Message-ID: <112396.c775163021@nixpkgs.nixlore.dev>
-In-Reply-To: <112396@nixpkgs.nixlore.dev>
-References: <112396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd: 4.10 -> 4.11
+Date: Mon, 08 Feb 2021 13:53:57 +0000
+Message-ID: <112400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396#issuecomment-775163021
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112400
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112396` [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+###### Motivation for this change
+https://discuss.linuxcontainers.org/t/lxd-4-11-has-been-released/10135
 
-- keyfinder
+###### Things done
 
-  1 package failed to build:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- minetime
-
-  49 packages built:
-
-- Sylk
-- appimage-run
-- beets
-- deltachat-electron
-- devdocs-desktop
-- docear
-- electricsheep
-- electronplayer
-- gscan2pdf
-- guitarix
-- ib-controller
-- ib-tws
-- irccloud
-- javacard-devkit
-- joplin-desktop
-- jrePlugin (jre8Plugin)
-- keyfinder-cli
-- ledger-live-desktop
-- libgroove
-- marktext
-- molotov
-- musly
-- mycrypto
-- notable
-- obsidian
-- ocrmypdf
-- oraclejdk (oraclejdk8)
-- oraclejre (oraclejre8)
-- paperless
-- pdfsandwich
-- performous
-- plexamp
-- processing
-- runwayml
-- sdrangel
-- sqldeveloper
-- ssb-patchwork
-- standardnotes
-- station
-- steam-run-native
-- timeular
-- tusk
-- unityhub
-- unpaper
-- wootility
-- zettlr
-- zulip
-- zulu
-- zulu8
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112400
+base-commit: efd385f2d5e7ebdcf489509e78ddc7b9b60d70a4
