@@ -1,23 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus flow exporter
-Date: Mon, 08 Feb 2021 22:22:50 +0000
-Message-ID: <112442.c775503253@nixpkgs.nixlore.dev>
-In-Reply-To: <112442@nixpkgs.nixlore.dev>
-References: <112442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyvex: init at 9.0.5739, python3Packages.ailment: init at 9.0.5739
+Date: Mon, 08 Feb 2021 22:25:12 +0000
+Message-ID: <112435.c775504406@nixpkgs.nixlore.dev>
+In-Reply-To: <112435@nixpkgs.nixlore.dev>
+References: <112435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112442#issuecomment-775503253
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112435#issuecomment-775504406
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112442` at 3a344f43 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  1 package blacklisted:
+Result of `nixpkgs-review pr 112435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- tests.nixos-functions.nixos-test
+6 packages built:
 
-  1 package built:
-
-- prometheus-flow-exporter <https://gist.github.com/56a7f7bb0de9a38e6712247d0bc3bdec>
+- python37Packages.ailment
+- python37Packages.pyvex
+- python38Packages.ailment
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.pyvex
