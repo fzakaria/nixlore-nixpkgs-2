@@ -1,25 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-utils: 3.3 -> 3.4.1
-Date: Mon, 08 Feb 2021 18:50:10 +0000
-Message-ID: <112189.r585815765@nixpkgs.nixlore.dev>
-In-Reply-To: <112189@nixpkgs.nixlore.dev>
-References: <112189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomecast: fix missing pixbuf module
+Date: Mon, 08 Feb 2021 18:51:59 +0000
+Message-ID: <112325.rc572287791@nixpkgs.nixlore.dev>
+In-Reply-To: <112325.rc572135933@nixpkgs.nixlore.dev>
+References: <112325@nixpkgs.nixlore.dev> <112325.rc572135933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112189#pullrequestreview-585815765
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112325#discussion_r572287791
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/gnomecast/default.nix b/pkgs/applications/video/gnomecast/default.nix
+> @@ -17,7 +17,10 @@ buildPythonApplication rec {
+>    ];
+>  
+>    preFixup = ''
+> -    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ ffmpeg_3 ]})
+> +    gappsWrapperArgs+=( \
+> +      --set GDK_PIXBUF_MODULE_FILE ${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
 
-LGTM
-
-Result of nixpkgs-review pr 112189 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python37Packages.sqlite-utils
-- sqlite-utils (python38Packages.sqlite-utils)
-- python39Packages.sqlite-utils
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It isn't, good catch! I think I just copy pasted this line from elsewhere while trying to figure out the issue. Pushed a commit to remove the `.out`.
