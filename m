@@ -1,32 +1,32 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba4: mark enableGlusterFS as broken
-Date: Mon, 08 Feb 2021 02:27:29 +0000
-Message-ID: <112358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba4: mark broken when enableGlusterFS is true
+Date: Mon, 08 Feb 2021 02:27:30 +0000
+Message-ID: <112358.patch.1dc07455170c@nixpkgs.nixlore.dev>
+In-Reply-To: <112358@nixpkgs.nixlore.dev>
+References: <112358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112358/commits/1dc07455170c7cc93d107dd576208ee4f9ca7936
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I noticed this was broken while testing #112178
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112358
-base-commit: 83b9193c40067712b78ba3a454986aa22b383712
+ pkgs/servers/samba/4.x.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index c125732cafcd..0c422970d56a 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -158,7 +158,8 @@ stdenv.mkDerivation rec {
+     description = "The standard Windows interoperability suite of programs for Linux and Unix";
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin;
++    # N.B. enableGlusterFS does not build
++    broken = stdenv.isDarwin || enableGlusterFS;
+     maintainers = with maintainers; [ aneeshusa ];
+   };
+ }
