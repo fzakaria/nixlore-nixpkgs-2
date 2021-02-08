@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] [nix-update-cpan] perlPackages.MathBase85: 0.4 -> 0.5
-Date: Mon, 08 Feb 2021 11:37:22 +0000
-Message-ID: <112386.patch.850a76315bc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] [nix-update-cpan] perlPackages.MathGMPz: 0.48 -> 0.49
+Date: Mon, 08 Feb 2021 11:37:23 +0000
+Message-ID: <112386.patch.00d96ceea94b@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/850a76315bc56c9000686328527031c36b8ae122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/00d96ceea94b6a617b5864cd5531dda82fae9206
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9baab977aab3..bb7c83fa2516 100644
+index bb7c83fa2516..435024ee2493 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12253,10 +12253,10 @@ let
+@@ -12389,10 +12389,10 @@ let
  
-   MathBase85 = buildPerlPackage {
-     pname = "Math-Base85";
--    version = "0.4";
-+    version = "0.5";
+   MathGMPz = buildPerlPackage {
+     pname = "Math-GMPz";
+-    version = "0.48";
++    version = "0.49";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PT/PTC/Math-Base85-0.4.tar.gz";
--      sha256 = "03cbp5ls98zcj183wjzlzjcrhbc96mw3p1hagzy1yplj1xh5ia4y";
-+      url = "mirror://cpan/authors/id/P/PT/PTC/Math-Base85-0.5.tar.gz";
-+      sha256 = "1r9l5aklbzaxjl5jx6jwa048vyrbwzr91snqjarrg1qacpxzf18b";
+-      url = "mirror://cpan/authors/id/S/SI/SISYPHUS/Math-GMPz-0.48.tar.gz";
+-      sha256 = "f4459ed32fb9bb793e2504fd442c515fd468a4a34d2a1f98e46ca41e275c73cb";
++      url = "mirror://cpan/authors/id/S/SI/SISYPHUS/Math-GMPz-0.49.tar.gz";
++      sha256 = "0v0vhz07sikr1afv0j5ycnj422fc6rcgqcbrcimhi7vfhwrxqs8k";
      };
-     meta = {
-       description = "Perl extension for base 85 numbers, as referenced by RFC 1924";
+     buildInputs = [ pkgs.gmp ];
+     NIX_CFLAGS_LINK = "-L${pkgs.gmp.out}/lib -lgmp";
