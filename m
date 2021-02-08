@@ -1,36 +1,33 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer: 2021-02-01 -> 2021-02-08
-Date: Mon, 08 Feb 2021 12:27:05 +0000
-Message-ID: <112389.patch.cad9457febe9@nixpkgs.nixlore.dev>
-In-Reply-To: <112389@nixpkgs.nixlore.dev>
-References: <112389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hypervGuest: add Microsoft Synthetic Keyboard driver
+Date: Mon, 08 Feb 2021 12:28:15 +0000
+Message-ID: <112390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112389/commits/cad9457febe9606bf9a976701fcc039fe5b86994
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112390
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Ensure that the HyperV keyboard driver is available in the early stages of the boot process.
+This allows the user to enter a disk encryption passphrase or repair a boot problem in an interactive shell.
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index 85cf35b3568e..3a4bd8f81269 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -2,10 +2,10 @@
- 
- {
-   rust-analyzer-unwrapped = callPackage ./generic.nix rec {
--    rev = "2021-02-01";
-+    rev = "2021-02-08";
-     version = "unstable-${rev}";
--    sha256 = "sha256-bPv51Jp6zJRdNJehuR8LVaBw/hubSeHbI5BeMwqEn4M=";
--    cargoSha256 = "sha256-5g9wFQ6qlkJgSHLSLS0pad00XT7KflyGAq8/BknF9/M=";
-+    sha256 = "sha256-Idaaw6d0lvBUyZxpHKQ94aMtgM0zb0P8QRh+3pctX4k=";
-+    cargoSha256 = "sha256-J6Hia83biutScZt/BMO4/qXYi35/Ec9MeaHeDG8Lqmc=";
-   };
- 
-   rust-analyzer = callPackage ./wrapper.nix {} {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112390
+base-commit: 3137eb951ef7b985b3db331371816442dbec9da2
