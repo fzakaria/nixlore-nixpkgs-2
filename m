@@ -1,38 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] unpaper: use ffmpeg instead of libav
-Date: Mon, 08 Feb 2021 13:14:17 +0000
-Message-ID: <112396.patch.c3b6bf979c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] sdrangel: use ffmpeg instead of libav
+Date: Mon, 08 Feb 2021 13:14:18 +0000
+Message-ID: <112396.patch.96e106e2516e@nixpkgs.nixlore.dev>
 In-Reply-To: <112396@nixpkgs.nixlore.dev>
 References: <112396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/c3b6bf979c5bc4c94cb9ecb07ced47bd717ea879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/96e106e2516ea5603636bca23b6882804136eb5d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 276920469616b2494342f7e0ed7c272a4e5fcda9)
+(cherry picked from commit 7acbde998b1b38ca79c8f0cf687540b798d42516)
 ---
- pkgs/tools/graphics/unpaper/default.nix | 4 ++--
+ pkgs/applications/radio/sdrangel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/unpaper/default.nix b/pkgs/tools/graphics/unpaper/default.nix
-index f3e6f0d8b96f..057ce8f92866 100644
---- a/pkgs/tools/graphics/unpaper/default.nix
-+++ b/pkgs/tools/graphics/unpaper/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, libav, libxslt }:
-+{ stdenv, fetchurl, pkgconfig, ffmpeg, libxslt }:
+diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
+index 6d0a19334dec..a0d8d3c72c3d 100644
+--- a/pkgs/applications/radio/sdrangel/default.nix
++++ b/pkgs/applications/radio/sdrangel/default.nix
+@@ -9,7 +9,7 @@ fftwFloat,
+ glew,
+ hackrf,
+ lib,
+-libav,
++ffmpeg,
+ libiio,
+ libopus,
+ libpulseaudio,
+@@ -51,7 +51,7 @@ in mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "unpaper";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libav libxslt ];
-+  buildInputs = [ ffmpeg libxslt ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://www.flameeyes.eu/projects/unpaper";
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [
+-    glew opencv3 libusb-compat-0_1 boost libopus limesuite libav libiio libpulseaudio
++    glew opencv3 libusb-compat-0_1 boost libopus limesuite ffmpeg libiio libpulseaudio
+     qtbase qtwebsockets qtmultimedia rtl-sdr airspy hackrf
+     fftwFloat codec2' cm256cc serialdv
+   ];
