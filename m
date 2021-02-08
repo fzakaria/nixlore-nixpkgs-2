@@ -1,24 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden_rs: 1.17.0 -> 1.19.0
-Date: Mon, 08 Feb 2021 22:25:16 +0000
-Message-ID: <112431.c775504442@nixpkgs.nixlore.dev>
-In-Reply-To: <112431@nixpkgs.nixlore.dev>
-References: <112431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alerta: move to all-packages.nix and use buildPythonApplication
+Date: Mon, 08 Feb 2021 22:26:55 +0000
+Message-ID: <112125.rc572421556@nixpkgs.nixlore.dev>
+In-Reply-To: <112125.rc571946758@nixpkgs.nixlore.dev>
+References: <112125@nixpkgs.nixlore.dev> <112125.rc571946758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112431#issuecomment-775504442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112125#discussion_r572421556
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/servers/monitoring/alerta/client.nix b/pkgs/servers/monitoring/alerta/client.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  disabled = python3.pkgs.pythonOlder "3.6";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://alerta.io";
+> +    description = "Alerta Monitoring System command-line interface";
+> +    license = licenses.asl20;
 
-Result of `nixpkgs-review pr 112431` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- bitwarden_rs (bitwarden_rs-sqlite)
-- bitwarden_rs-mysql
-- bitwarden_rs-postgresql
+@svanderburg added it.
+There's even a NixOS module.
