@@ -1,28 +1,24 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.3.2 -> 3.4.2
-Date: Mon, 08 Feb 2021 19:12:50 +0000
-Message-ID: <112402.rc572300849@nixpkgs.nixlore.dev>
-In-Reply-To: <112402.rc572280599@nixpkgs.nixlore.dev>
-References: <112402@nixpkgs.nixlore.dev> <112402.rc572280599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomecast: fix missing pixbuf module
+Date: Mon, 08 Feb 2021 19:14:14 +0000
+Message-ID: <112325.rc572301761@nixpkgs.nixlore.dev>
+In-Reply-To: <112325.patch.bcc27ecc8b1d@nixpkgs.nixlore.dev>
+References: <112325@nixpkgs.nixlore.dev> <112325.patch.bcc27ecc8b1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112402#discussion_r572300849
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112325#discussion_r572301761
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -35,15 +34,13 @@ buildPythonPackage rec {
->      cffi
+> diff --git a/pkgs/applications/video/gnomecast/default.nix b/pkgs/applications/video/gnomecast/default.nix
+> @@ -17,7 +17,10 @@ buildPythonApplication rec {
 >    ];
 >  
-> -  buildInputs = [ openssl ]
-> +  buildInputs = [ openssl setuptools-rust ]
+>    preFixup = ''
+> -    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ ffmpeg_3 ]})
+> +    gappsWrapperArgs+=( \
+> +      --set GDK_PIXBUF_MODULE_FILE ${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
 
-I was actually never sure about this for `buildPythonPackage`. Is our manual outdated in this regard?
-
-Because e.g. https://nixos.org/manual/nixpkgs/unstable/#python ("15.20.1.2.2. Handling dependencies") states:
-> According to the manual, buildPythonPackage uses the arguments buildInputs and propagatedBuildInputs to specify dependencies. If something is exclusively a build-time dependency, then the dependency should be included in buildInputs, but if it is (also) a runtime dependency, then it should be added to propagatedBuildInputs. Test dependencies are considered build-time dependencies and passed to checkInputs.
-
-(I'm also not sure if "According to the manual" in the manual is an accidental self-reference :D)
+The `wrapGAppsHook` should do this automatically. The reason this does not work here is that `buildPythonApplication` sets `strictDeps = true` which does not work very well with setup hooks. I would suggest using `strictDeps = false`: https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection
