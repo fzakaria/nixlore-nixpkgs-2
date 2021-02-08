@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.typesystem: fix on python3.8 and python3.9
-Date: Mon, 08 Feb 2021 14:20:19 +0000
-Message-ID: <107659.c775182609@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 15:25:13 +0000
+Message-ID: <107659.c775226548@nixpkgs.nixlore.dev>
 In-Reply-To: <107659@nixpkgs.nixlore.dev>
 References: <107659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107659#issuecomment-775182609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107659#issuecomment-775226548
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
