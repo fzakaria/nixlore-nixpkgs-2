@@ -1,39 +1,57 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qemu: only apply autoPatchelfHook on linux
-Date: Mon, 08 Feb 2021 21:48:40 +0000
-Message-ID: <112440.patch.251add14cf97@nixpkgs.nixlore.dev>
-In-Reply-To: <112440@nixpkgs.nixlore.dev>
-References: <112440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mandoc: set HOMEBREWDIR on macOS
+Date: Mon, 08 Feb 2021 22:02:38 +0000
+Message-ID: <112441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112440/commits/251add14cf97aa893e9934c225ee7412861bc655
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112441
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails on darwin due to missing `patchelf` and the missing ELFs:
+makewhatis(8) from mandoc does some validation of man pages before
+indexing them. Among other things it checks if the realpath of the
+man page is below the directory that is to be indexed.
 
-```
-/nix/store/...-auto-patchelf-hook/nix-support/setup-hook: line 220: -l: command not found
-```
+For software installed with homebrew man pages under /usr/local/share/man
+will be symlinked to /usr/local/Cellar making makewhatis skipping them
+while indexing. Setting HOMEBREWDIR creates an exception for this case.
+
+Setting this in nixpkgs
+
+* doesn't hurt in any conceivable way
+* accounts for the rare use case that somebody uses homebrew and nix on
+  macOS and wants to index their man pages using makewhatis from
+  nixpkgs.
+
+As a side note: Yes HOMEBREWDIR could also be (ab)used to allow for
+makewhatis indexing man pages on NixOS (which symlink from
+/run/current-system/sw/share/man to somewhere in /nix/store). This could
+then be used to write an alternative module to documentation.man which
+uses mandoc instead of man-db.
+
+I'm very interested in this and currently trying to get a proper patch
+for the /nix/store situation into mandoc (ideally for Guix' /gnu/store
+as well). If that works out I'm planning to contribute a module for
+mandoc based man pages in NixOS.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/virtualization/qemu/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 1ceb238ddf99..92188c034d33 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -50,8 +50,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1g0pvx4qbirpcn9mni704y03n3lvkmw2c0rbcwvydyr8ns4xh66b";
-   };
- 
--  nativeBuildInputs = [ python python.pkgs.sphinx pkg-config flex bison meson ninja autoPatchelfHook ]
--    ++ optionals gtkSupport [ wrapGAppsHook ];
-+  nativeBuildInputs = [ python python.pkgs.sphinx pkg-config flex bison meson ninja ]
-+    ++ optionals gtkSupport [ wrapGAppsHook ]
-+    ++ optionals stdenv.isLinux [ autoPatchelfHook ];
-   buildInputs =
-     [ zlib glib perl pixman
-       vde2 texinfo makeWrapper lzo snappy
+GitHub: https://github.com/NixOS/nixpkgs/pull/112441
+base-commit: 80de6d8d8cff72ae12a970b9e59c32f1f98c8c22
