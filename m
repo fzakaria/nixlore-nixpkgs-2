@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cvxpy: 1.1.8 -> 1.1.10
-Date: Mon, 08 Feb 2021 08:32:41 +0000
-Message-ID: <112372.patch.a07d4a406e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <112372@nixpkgs.nixlore.dev>
-References: <112372@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [20.09] Staging
+Date: Mon, 08 Feb 2021 08:34:25 +0000
+Message-ID: <112373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112372/commits/a07d4a406e9d286822394a30c42d148029d86866
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112373
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cvxpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-index 1f5a2edc9895..a644bb4758e3 100644
---- a/pkgs/development/python-modules/cvxpy/default.nix
-+++ b/pkgs/development/python-modules/cvxpy/default.nix
-@@ -17,13 +17,13 @@
- 
- buildPythonPackage rec {
-   pname = "cvxpy";
--  version = "1.1.8";
-+  version = "1.1.10";
- 
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "444068d4eda9ffcd43578895174489d4cef36b28ba7ae8a96ab9ef9571d2b4ff";
-+    sha256 = "ecd0a8b89f799cea254928dea8792d9c69c37db0bd830b4cda629b2b2be52270";
-   };
- 
-   propagatedBuildInputs = [
+Gather and deliver staging changes.
+
+###### Things done
+
+  - [x] [base:staging](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+base%3Astaging-20.09)
+  - [x] [base:release](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+base%3Arelease-20.09) (if mass-rebuild)
+  - [x] [base: wrong branch](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+base%3Anixos-20.09)
+  - [x] let it build on hydra
+
+https://hydra.nixos.org/jobset/nixpkgs/staging-20.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112373
+base-commit: 2118cf551b9944cfdb929b8ea03556f097dd0381
