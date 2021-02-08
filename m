@@ -1,21 +1,15 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 3.12.8 -> 3.12.12
-Date: Mon, 08 Feb 2021 20:52:43 +0000
-Message-ID: <112240.r585912345@nixpkgs.nixlore.dev>
-In-Reply-To: <112240@nixpkgs.nixlore.dev>
-References: <112240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.h3: 3.7.0 -> 3.7.1
+Date: Mon, 08 Feb 2021 20:57:12 +0000
+Message-ID: <112091.c775456244@nixpkgs.nixlore.dev>
+In-Reply-To: <112091@nixpkgs.nixlore.dev>
+References: <112091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112240#pullrequestreview-585912345
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112091#issuecomment-775456244
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Tried it and it runs correctly.
-
-Reviewed-by: tex <tex@users.noreply.github.com>
+@GrahamcOfBorg build python3Packages.h3
