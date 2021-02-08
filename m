@@ -1,22 +1,17 @@
-From: "hypersw" <hypersw@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
-Date: Mon, 08 Feb 2021 20:35:53 +0000
-Message-ID: <108750.rc572353197@nixpkgs.nixlore.dev>
-In-Reply-To: <108750.rc572138099@nixpkgs.nixlore.dev>
-References: <108750@nixpkgs.nixlore.dev> <108750.rc572138099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treesitter grammars: look for scanner.c
+Date: Mon, 08 Feb 2021 20:58:38 +0000
+Message-ID: <108639.c775457111@nixpkgs.nixlore.dev>
+In-Reply-To: <108639@nixpkgs.nixlore.dev>
+References: <108639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#discussion_r572353197
-X-GitHub-Login: hypersw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108639#issuecomment-775457111
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-> @@ -1,29 +1,23 @@
->  { lib, stdenv, fetchFromGitHub, fetchpatch, makeWrapper, cmake, pkg-config, wxGTK30, glib, pcre, m4, bash,
-> -  xdg-utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin }:
-> +  xdg-utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin,
-
-Looks like it's optional? What would be the correct way to request an optional package here?
-`Cocoa ? []` ?
+@cole-h @SuperSandro2000 can we get this merged? The javascript parser is broken too, and probably other parsers are also broken
+I tested it locally and fixes the js and rust parsers
+closes #111526
