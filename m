@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonnmotion: init at 3.0.1
-Date: Mon, 08 Feb 2021 20:20:37 +0000
-Message-ID: <112432.rc572344248@nixpkgs.nixlore.dev>
-In-Reply-To: <112432.patch.8106651e6f15@nixpkgs.nixlore.dev>
-References: <112432@nixpkgs.nixlore.dev> <112432.patch.8106651e6f15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden_rs: 1.17.0 -> 1.19.0
+Date: Mon, 08 Feb 2021 20:21:41 +0000
+Message-ID: <112431.c775422756@nixpkgs.nixlore.dev>
+In-Reply-To: <112431@nixpkgs.nixlore.dev>
+References: <112431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112432#discussion_r572344248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112431#issuecomment-775422756
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/bonnmotion/default.nix b/pkgs/development/tools/misc/bonnmotion/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ unzip ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    ${bash}/bin/bash install
-
-```suggestion
-    ./install
-```
-can we do this?
+3 only: https://github.com/dani-garcia/bitwarden_rs/blob/master/Cargo.toml#L9
