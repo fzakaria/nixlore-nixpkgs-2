@@ -1,20 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage: reimplement as hooks
-Date: Mon, 08 Feb 2021 21:34:56 +0000
-Message-ID: <112438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
+Date: Mon, 08 Feb 2021 21:35:59 +0000
+Message-ID: <112434.rc572390411@nixpkgs.nixlore.dev>
+In-Reply-To: <112434.patch.b2ca9d14afc1@nixpkgs.nixlore.dev>
+References: <112434@nixpkgs.nixlore.dev> <112434.patch.b2ca9d14afc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112438
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r572390411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To support polyglot packages, it is important that all languages/frameworks are supported through hooks instead of language/framework-specific builders that do not compose.
+> diff --git a/pkgs/development/python-modules/pyxbe/default.nix b/pkgs/development/python-modules/pyxbe/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +, fetchFromGitHub
+> +, pytestCheckHook
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyxbe";
+> +  # https://github.com/mborgerson/pyxbe/issues/10
+> +  version = "20210208-unstable";
 
-`buildPythonPackage` is essentially just a list of hooks. Same nowadays for Qt's `mkDerivation`.
-
-This is important if we want to cleanly support maturin/setuptools-rust in Nixpkgs https://github.com/NixOS/nixpkgs/issues/83614.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112438
+There are releases https://github.com/mborgerson/pyxbe/releases.
