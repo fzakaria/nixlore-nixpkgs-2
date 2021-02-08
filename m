@@ -1,32 +1,17 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba4: mark broken when enableGlusterFS is true
-Date: Mon, 08 Feb 2021 02:27:30 +0000
-Message-ID: <112358.patch.1dc07455170c@nixpkgs.nixlore.dev>
-In-Reply-To: <112358@nixpkgs.nixlore.dev>
-References: <112358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 7.3.27, 7.4.15, 8.0.2
+Date: Mon, 08 Feb 2021 02:45:11 +0000
+Message-ID: <112174.c774829945@nixpkgs.nixlore.dev>
+In-Reply-To: <112174@nixpkgs.nixlore.dev>
+References: <112174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112358/commits/1dc07455170c7cc93d107dd576208ee4f9ca7936
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112174#issuecomment-774829945
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/samba/4.x.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> 5 packages failed to build and are new build failures:
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index c125732cafcd..0c422970d56a 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -158,7 +158,8 @@ stdenv.mkDerivation rec {
-     description = "The standard Windows interoperability suite of programs for Linux and Unix";
-     license = licenses.gpl3;
-     platforms = platforms.unix;
--    broken = stdenv.isDarwin;
-+    # N.B. enableGlusterFS does not build
-+    broken = stdenv.isDarwin || enableGlusterFS;
-     maintainers = with maintainers; [ aneeshusa ];
-   };
- }
+Idk (and idc) what your script is doing there, but these fail on master already.
