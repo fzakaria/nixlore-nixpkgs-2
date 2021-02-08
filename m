@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zekestephens" <zekestephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mopidy-subidy: init at 1.0.0
-Date: Mon, 08 Feb 2021 12:35:57 +0000
-Message-ID: <104772.rc572012330@nixpkgs.nixlore.dev>
-In-Reply-To: <104772.patch.d86726aebf4b@nixpkgs.nixlore.dev>
-References: <104772@nixpkgs.nixlore.dev> <104772.patch.d86726aebf4b@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 14:03:11 +0000
+Message-ID: <104772.rc572069938@nixpkgs.nixlore.dev>
+In-Reply-To: <104772.rc572012330@nixpkgs.nixlore.dev>
+References: <104772@nixpkgs.nixlore.dev> <104772.rc572012330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#discussion_r572012330
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#discussion_r572069938
+X-GitHub-Login: zekestephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ mopidy pythonPackages.py-sonic];
 
-```suggestion
-  propagatedBuildInputs = [ mopidy pythonPackages.py-sonic ];
-```
+Thanks for catching that. I've fixed it.
