@@ -1,35 +1,32 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.15.4 -> 6.15.5
-Date: Mon, 08 Feb 2021 02:12:39 +0000
-Message-ID: <112178.c774821686@nixpkgs.nixlore.dev>
-In-Reply-To: <112178@nixpkgs.nixlore.dev>
-References: <112178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iconpack-jade: 1.24 -> 1.25
+Date: Mon, 08 Feb 2021 02:16:26 +0000
+Message-ID: <112355.c774822639@nixpkgs.nixlore.dev>
+In-Reply-To: <112355@nixpkgs.nixlore.dev>
+References: <112355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112178#issuecomment-774821686
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112355#issuecomment-774822639
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112355` at 5e025b25 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  1 package built:
 
-- bareos
+- iconpack-jade <https://gist.github.com/f5eaf3b49930d6c93ec3f62ca96636d2>
 
-  1 package failed to build:
+  1 suggestion:
 
-- sambaFull (samba4Full)
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  9 packages built:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- blockbook
-- ceph (ceph-dev)
-- ceph-client
-- haskellPackages.rocksdb-haskell-jprupp
-- libceph
-- qemu_full
-- rocksdb
-- rocksdb_lite
-- sortmerna
+Near pkgs/data/icons/iconpack-jade/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
