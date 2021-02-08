@@ -1,15 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipe: 7.2.13 -> 7.2.23
-Date: Mon, 08 Feb 2021 00:08:34 +0000
-Message-ID: <112323.merged.1612742914@nixpkgs.nixlore.dev>
-In-Reply-To: <112323@nixpkgs.nixlore.dev>
-References: <112323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfireApplications,wayfirePlugins: recurseIntoAttrs
+Date: Mon, 08 Feb 2021 00:13:02 +0000
+Message-ID: <112345.c774794894@nixpkgs.nixlore.dev>
+In-Reply-To: <112345@nixpkgs.nixlore.dev>
+References: <112345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112345#issuecomment-774794894
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98dd79403749ed768591a14914721fd17a001824.
+```
+hash mismatch in fixed-output derivation '/nix/store/lbyaykpqg15k20v18qvmmzyar7vdd3w6-source':                                                                                                wanted: sha256:1b22gymqfn0c49nf39676q5bj25rxab874iayiq31cmn14r30dyg
+  got:    sha256:0xdjrmpdwag2d7bhqa2iall0rdsqpzfgix279lp2zy1ldw9gzg1n
+cannot build derivation '/nix/store/0851b7lkx5lr9vp1x4xlg70rd1w0ka89-wcm-0.6.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/2hza3f77vm7flg5m2p1vjrq0lpy64xq0-env.drv': 1 dependencies couldn't be built
+```
