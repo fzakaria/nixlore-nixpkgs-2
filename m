@@ -1,38 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] musly: use ffmpeg instead of libav
-Date: Mon, 08 Feb 2021 13:14:19 +0000
-Message-ID: <112396.patch.e78c8c8747c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] performous: use ffmpeg instead of libav
+Date: Mon, 08 Feb 2021 13:14:20 +0000
+Message-ID: <112396.patch.39c2c7145bc3@nixpkgs.nixlore.dev>
 In-Reply-To: <112396@nixpkgs.nixlore.dev>
 References: <112396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/e78c8c8747c2000ad5c7ed799f8ce25986d06896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112396/commits/39c2c7145bc398fb7813930d2ef7a83ed80b05d3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc8a4420da46a996c6ad509751ba79fc173e0a2f)
+(cherry picked from commit 872b7637100f5cb8e0b00215ab51fad5ef217bd5)
 ---
- pkgs/applications/audio/musly/default.nix | 4 ++--
+ pkgs/games/performous/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/musly/default.nix b/pkgs/applications/audio/musly/default.nix
-index 7ef2b400b769..4ddfc7691001 100644
---- a/pkgs/applications/audio/musly/default.nix
-+++ b/pkgs/applications/audio/musly/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, eigen, libav }:
-+{ stdenv, fetchFromGitHub, cmake, eigen, ffmpeg }:
- stdenv.mkDerivation {
-   pname = "musly";
-   version = "unstable-2017-04-26";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-     sha256 = "1q42wvdwy2pac7bhfraqqj2czw7w2m33ms3ifjl8phm7d87i8825";
-   };
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ eigen (libav.override { vaapiSupport = stdenv.isLinux; }) ];
-+  buildInputs = [ eigen ffmpeg ];
-   fixupPhase = if stdenv.isDarwin then ''
-     install_name_tool -change libmusly.dylib $out/lib/libmusly.dylib $out/bin/musly
-     install_name_tool -change libmusly_resample.dylib $out/lib/libmusly_resample.dylib $out/bin/musly
+diff --git a/pkgs/games/performous/default.nix b/pkgs/games/performous/default.nix
+index 96b07e9787e8..273b2bb117da 100644
+--- a/pkgs/games/performous/default.nix
++++ b/pkgs/games/performous/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, gettext
+ , glibmm, libxmlxx, pango, librsvg
+-, SDL2, glew, boost, libav, portaudio, epoxy
++, SDL2, glew, boost, ffmpeg, portaudio, epoxy
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glibmm libxmlxx pango librsvg
+-    SDL2 glew boost libav portaudio epoxy
++    SDL2 glew boost ffmpeg portaudio epoxy
+   ];
+ }
