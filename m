@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv.x86_64-darwin fails on staging-next
-Date: Mon, 08 Feb 2021 21:09:36 +0000
-Message-ID: <112417.c775463543@nixpkgs.nixlore.dev>
-In-Reply-To: <112417@nixpkgs.nixlore.dev>
-References: <112417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.3.2 -> 3.4.2
+Date: Mon, 08 Feb 2021 21:13:41 +0000
+Message-ID: <112402.c775465885@nixpkgs.nixlore.dev>
+In-Reply-To: <112402@nixpkgs.nixlore.dev>
+References: <112402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112417#issuecomment-775463543
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112402#issuecomment-775465885
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bisects to 2dcc858efc723e3865629ba140b28c5365069ed1 #94642. ~~Reverting 6e3f4c90790f112f6b6da54b9f1eb0e85310ee64 seems to fix the issue.~~
-
-cc @Mic92
+About the rust code https://github.com/NixOS/nixpkgs/issues/83614.
