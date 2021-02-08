@@ -1,36 +1,37 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] tor: 0.4.4.6 -> 0.4.4.7
-Date: Mon, 08 Feb 2021 11:08:48 +0000
-Message-ID: <112382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.4.4.6 -> 0.4.4.7
+Date: Mon, 08 Feb 2021 11:08:49 +0000
+Message-ID: <112382.patch.7f7ce6e3d2b2@nixpkgs.nixlore.dev>
+In-Reply-To: <112382@nixpkgs.nixlore.dev>
+References: <112382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112382/commits/7f7ce6e3d2b22d5453a0ab0d7f43e9e1383333a8
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-- backport of https://github.com/NixOS/nixpkgs/pull/112374
-- version update: https://gitweb.torproject.org/tor.git/plain/ChangeLog?h=tor-0.4.4.7
-- contains fix to https://gitlab.torproject.org/tpo/core/tor/-/issues/40237
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 56f764720f9e78ec13fac62a31d6917d50148df2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112382
-base-commit: 18a8ea7b4741a06f60c5061c8364c90ec28e89da
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index 04bf598d132a..c3ef85f20872 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tor";
+-  version = "0.4.4.6";
++  version = "0.4.4.7";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
+-    sha256 = "1p0zpqmbskygx0wmiijhprg8r45n2wqbbjl7kv4gbb83b0alq5az";
++    sha256 = "1vh5kdx7s74il8a6gr7jydbpv0an01nla4y2r8w7h33z2wk2jv9j";
+   };
+ 
+   outputs = [ "out" "geoip" ];
