@@ -1,27 +1,19 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Coin-or MIP and/or CyLP for mathematical optimization
-Date: Mon, 08 Feb 2021 01:33:59 +0000
-Message-ID: <112353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 3.4.0 -> 3.4.1
+Date: Mon, 08 Feb 2021 01:41:32 +0000
+Message-ID: <112257.c774814305@nixpkgs.nixlore.dev>
+In-Reply-To: <112257@nixpkgs.nixlore.dev>
+References: <112257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112353
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112257#issuecomment-774814305
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-I would love to be able to use the python `mip` and/or `cylp` package in nixos, from [Coin-Or](https://www.coin-or.org/). Both are packages for mathematical optimization.
+Result of `nixpkgs-review pr 112257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* `mip`: https://www.python-mip.com/ is a high-level python package for mixed-integer programs
-* `cylp`: https://github.com/coin-or/CyLP is a lower-level wrapper for the solvers.
+  1 package built:
 
-I spent some time today trying to package both projects here: https://github.com/rmcgibbo/nixpkgs/tree/cylp, but I got stuck. With `mip`, I hit an issue that it depends on Cbc but ships pre-compiled binaries of Cbc, and I couldn't get it to work with the nixpkgs version of Cbc. I also couldn't get the pre-compiled versions of Cbc to work because of glibc version number issues (not surprising).
-With cylp, it seemed to crash for me during testing with a segfault, and I wasn't able to figure out whether this was a nix issue or an upstream issue, and wasn't sure how to debug it.
-
-Any help would be appreciated.
-
-Both packages are available under the eclipse public license.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112353
+- darktable
