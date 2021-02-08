@@ -1,32 +1,38 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firejail: 0.9.64.2 -> 0.9.64.4
-Date: Mon, 08 Feb 2021 21:48:30 +0000
-Message-ID: <112439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firejail: 0.9.64.2 -> 0.9.64.4
+Date: Mon, 08 Feb 2021 21:48:31 +0000
+Message-ID: <112439.patch.75351261fc22@nixpkgs.nixlore.dev>
+In-Reply-To: <112439@nixpkgs.nixlore.dev>
+References: <112439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112439/commits/75351261fc220dc466621be0477882a535ca05a2
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [0.9.64.4](https://github.com/netblue30/firejail/releases/tag/0.9.64.4).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112439
-base-commit: 381cb085284972fbe981f5340c404ff9349b0e31
+ pkgs/os-specific/linux/firejail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+index 979f55cc3516..95998c694fb9 100644
+--- a/pkgs/os-specific/linux/firejail/default.nix
++++ b/pkgs/os-specific/linux/firejail/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "firejail";
+-  version = "0.9.64.2";
++  version = "0.9.64.4";
+ 
+   src = fetchFromGitHub {
+     owner = "netblue30";
+     repo = "firejail";
+     rev = version;
+-    sha256 = "1adizsb7pxr101bvvd359hxympnv36rnikp78npdr5dcvwddv3dv";
++    sha256 = "sha256-q/XL8cznHlUXdubUEptEAVma1jRUqFb5XcLAV0RVCzs=";
+   };
+ 
+   buildInputs = [ which ];
