@@ -1,20 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfireApplications,wayfirePlugins: recurseIntoAttrs
-Date: Mon, 08 Feb 2021 00:13:02 +0000
-Message-ID: <112345.c774794894@nixpkgs.nixlore.dev>
-In-Reply-To: <112345@nixpkgs.nixlore.dev>
-References: <112345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages.{stable,beta,canary,dev}: Fix LLDB debugger
+Date: Mon, 08 Feb 2021 00:14:50 +0000
+Message-ID: <112349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112345#issuecomment-774794894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112349
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-hash mismatch in fixed-output derivation '/nix/store/lbyaykpqg15k20v18qvmmzyar7vdd3w6-source':                                                                                                wanted: sha256:1b22gymqfn0c49nf39676q5bj25rxab874iayiq31cmn14r30dyg
-  got:    sha256:0xdjrmpdwag2d7bhqa2iall0rdsqpzfgix279lp2zy1ldw9gzg1n
-cannot build derivation '/nix/store/0851b7lkx5lr9vp1x4xlg70rd1w0ka89-wcm-0.6.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/2hza3f77vm7flg5m2p1vjrq0lpy64xq0-env.drv': 1 dependencies couldn't be built
-```
+
+###### Motivation for this change
+@PixelyIon encountered an issue with Android Studio's LLDB debugger not working on Nix, so together we fixed it.
+
+Fixes: #112266
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112349
+base-commit: f1c827d2235cae7807b820c0216e85e72ecdb7de
