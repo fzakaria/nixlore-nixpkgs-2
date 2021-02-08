@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fonttools: 4.18.2 -> 4.19.1
-Date: Mon, 08 Feb 2021 12:31:38 +0000
-Message-ID: <111196.merged.1612787498@nixpkgs.nixlore.dev>
-In-Reply-To: <111196@nixpkgs.nixlore.dev>
-References: <111196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.spnego-http-auth-nginx-module: init at 16.04.2020
+Date: Mon, 08 Feb 2021 12:49:09 +0000
+Message-ID: <111357.c775125783@nixpkgs.nixlore.dev>
+In-Reply-To: <111357@nixpkgs.nixlore.dev>
+References: <111357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111196
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111357#issuecomment-775125783
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80d9064560bdf674b7782f1a7c3aa479423ac9ce.
+@lbpdt can you consolidate the PR into one commit? - `git rebase -i HEAD~2`
