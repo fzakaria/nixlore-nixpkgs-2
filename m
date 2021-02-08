@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: libgit2-0.27.10: 2 advisories [9.8]
-Date: Sun, 07 Feb 2021 09:39:27 +0000
-Message-ID: <90855.closed.1612690767@nixpkgs.nixlore.dev>
-In-Reply-To: <90855@nixpkgs.nixlore.dev>
-References: <90855@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: libav-0.8.21: 16 advisories [9.8]
+Date: Mon, 08 Feb 2021 11:18:06 +0000
+Message-ID: <90839.closed.1612783086@nixpkgs.nixlore.dev>
+In-Reply-To: <90839@nixpkgs.nixlore.dev>
+References: <90839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90839
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
