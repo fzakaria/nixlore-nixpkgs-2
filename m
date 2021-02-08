@@ -1,35 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcmanfm: 1.3.1 -> 1.3.2
-Date: Mon, 08 Feb 2021 03:15:56 +0000
-Message-ID: <112361.patch.01d6a70116a9@nixpkgs.nixlore.dev>
-In-Reply-To: <112361@nixpkgs.nixlore.dev>
-References: <112361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.phonon-backend-vlc: 0.11.1 -> 0.11.2
+Date: Mon, 08 Feb 2021 03:18:04 +0000
+Message-ID: <112359.c774838264@nixpkgs.nixlore.dev>
+In-Reply-To: <112359@nixpkgs.nixlore.dev>
+References: <112359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112361/commits/01d6a70116a9e2cc5afd7e3b102ff713e3b56f26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112359#issuecomment-774838264
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pcmanfm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112359` at 1bfbe393 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/pcmanfm/default.nix b/pkgs/applications/misc/pcmanfm/default.nix
-index da1c79865a77..474fddb25201 100644
---- a/pkgs/applications/misc/pcmanfm/default.nix
-+++ b/pkgs/applications/misc/pcmanfm/default.nix
-@@ -7,10 +7,10 @@ let
-   inherit (lib) optional;
- in
- stdenv.mkDerivation rec {
--  name = "pcmanfm-1.3.1";
-+  name = "pcmanfm-1.3.2";
-   src = fetchurl {
-     url = "mirror://sourceforge/pcmanfm/${name}.tar.xz";
--    sha256 = "0mb8hg76x1z0szdyl0w7jpz0bdblc6a29is1vvnh79z37qxh8138";
-+    sha256 = "sha256-FMt7JHSTxMzmX7tZAmEeOtAKeocPvB5QrcUEKMUUDPc=";
-   };
- 
-   buildInputs = [ glib gtk libfm' libX11 pango gnome3.adwaita-icon-theme ];
+  4 packages built:
+
+- libsForQt5.phonon-backend-vlc <https://gist.github.com/6a1f4472bedda4948b3fcd48283d12a0> (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
+- libsForQt512.phonon-backend-vlc <https://gist.github.com/0412406da43cd0b09fac02bf1f6e239f>
+- libsForQt514.phonon-backend-vlc <https://gist.github.com/469b9da04788250cc9a5e6a10c1e9465>
+- minitube <https://gist.github.com/b9f26afc28e0254c8d65689ed8b02140>
+
+  1 suggestion:
+
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/development/libraries/qt-5/mkDerivation.nix:25:5:
+```
+   |
+25 |     enableParallelBuilding = args.enableParallelBuilding or true;
+   |     ^
+```
