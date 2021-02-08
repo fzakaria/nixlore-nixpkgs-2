@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] [nix-update-cpan] perlPackages.StringCRC32: 2 -> 2.100
-Date: Mon, 08 Feb 2021 11:37:48 +0000
-Message-ID: <112386.patch.7b08bd3c5e14@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] [nix-update-cpan] perlPackages.TemplateTiny: 1.12 -> 1.13
+Date: Mon, 08 Feb 2021 11:37:49 +0000
+Message-ID: <112386.patch.6350618b87db@nixpkgs.nixlore.dev>
 In-Reply-To: <112386@nixpkgs.nixlore.dev>
 References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/7b08bd3c5e14f297d14f3d9b04c19b93609edafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386/commits/6350618b87dbd254097cb5b64919dc8bbed2987e
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fada354d5bfb..cb56cf83e65a 100644
+index cb56cf83e65a..6f3936b14e46 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18769,10 +18769,10 @@ let
+@@ -19588,10 +19588,10 @@ let
  
-   StringCRC32 = buildPerlPackage {
-     pname = "String-CRC32";
--    version = "2";
-+    version = "2.100";
+   TemplateTiny = buildPerlPackage {
+     pname = "Template-Tiny";
+-    version = "1.12";
++    version = "1.13";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LE/LEEJO/String-CRC32-2.tar.gz";
--      sha256 = "0bfrpnkgfakd4apv366p63z4vzypzvhj3yyqaw9dg7zca2pgxdzd";
-+      url = "mirror://cpan/authors/id/L/LE/LEEJO/String-CRC32-2.100.tar.gz";
-+      sha256 = "04s7lwcpx980pfgi40ij11h7kqsq2psmhk2vscang2q65lxhj1lp";
+-      url = "mirror://cpan/authors/id/A/AD/ADAMK/Template-Tiny-1.12.tar.gz";
+-      sha256 = "073e062c630b51dfb725cd6485a329155cb72d5c596e8cb698eb67c4566f0a4a";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/Template-Tiny-1.13.tar.gz";
++      sha256 = "0zmzcp87bgairz9n71pmd7ypxh8q58fqy918d4a9firf7c4g6liv";
      };
-   };
- 
+     meta = {
+       description = "Template Toolkit reimplemented in as little code as possible";
