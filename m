@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ppsspp: 1.10.3 -> 1.11
-Date: Mon, 08 Feb 2021 19:09:34 +0000
-Message-ID: <112427.c775375142@nixpkgs.nixlore.dev>
+Date: Mon, 08 Feb 2021 19:10:16 +0000
+Message-ID: <112427.c775375546@nixpkgs.nixlore.dev>
 In-Reply-To: <112427@nixpkgs.nixlore.dev>
 References: <112427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112427#issuecomment-775375142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112427#issuecomment-775375546
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112427` at f7d56b34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112427` at f7d56b34 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- ppsspp <https://gist.github.com/c7a8e400682d79ff567e7d9bcad62204>
+- ppsspp <https://gist.github.com/da90a6696449ce0fced95a410da79cc5>
 
   1 suggestion:
 
