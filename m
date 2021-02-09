@@ -1,43 +1,61 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTest: fix meta.position
-Date: Tue, 09 Feb 2021 11:06:21 +0000
-Message-ID: <112504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTest: fix meta.position
+Date: Tue, 09 Feb 2021 11:06:22 +0000
+Message-ID: <112504.patch.cda907d8952d@nixpkgs.nixlore.dev>
+In-Reply-To: <112504@nixpkgs.nixlore.dev>
+References: <112504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112504/commits/cda907d8952db00945bef17f473dec2c4e66d0a5
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix `meta.position` for NixOS tests so we have position info in our tooling.
-
-Before:
-```
-nix-repl> nixosTests.networking.scripted.virtual.meta.position
-"[...]/nixos/lib/testing-python.nix:60"
-```
-After:
-```
-nix-repl> nixosTests.networking.scripted.virtual.meta.position
-"[...]/nixos/tests/networking.nix:478"
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112504
-base-commit: daf60d2c4deb83da2287dfda5b2788a57ebcc30a
+ nixos/lib/testing-python.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 6192be1cd053..2d80934ab956 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -55,7 +55,7 @@ rec {
+ 
+   # Run an automated test suite in the given virtual network.
+   # `driver' is the script that runs the network.
+-  runTests = driver:
++  runTests = { driver, pos }:
+     stdenv.mkDerivation {
+       name = "vm-test-run-${driver.testName}";
+ 
+@@ -69,6 +69,8 @@ rec {
+         '';
+ 
+       passthru = driver.passthru;
++
++      inherit pos;
+     };
+ 
+ 
+@@ -79,6 +81,11 @@ rec {
+       # Skip linting (mainly intended for faster dev cycles)
+     , skipLint ? false
+     , passthru ? {}
++    , # For meta.position
++      pos ? # position used in error messages and for meta.position
++        (if t.meta.description or null != null
++          then builtins.unsafeGetAttrPos "description" t.meta
++          else builtins.unsafeGetAttrPos "testScript" t)
+     , ...
+     } @ t:
+     let
+@@ -176,7 +183,7 @@ rec {
+       driver = mkDriver null;
+       driverInteractive = mkDriver pkgs.qemu;
+ 
+-      test = passMeta (runTests driver);
++      test = passMeta (runTests { inherit driver pos; });
+ 
+       nodeNames = builtins.attrNames driver.nodes;
+       invalidNodeNames = lib.filter
