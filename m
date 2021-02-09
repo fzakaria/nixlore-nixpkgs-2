@@ -1,27 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free42: init at 2.5.24a
-Date: Tue, 09 Feb 2021 08:10:16 +0000
-Message-ID: <112451.rc572670480@nixpkgs.nixlore.dev>
-In-Reply-To: <112451.patch.6da9a76256ea@nixpkgs.nixlore.dev>
-References: <112451@nixpkgs.nixlore.dev> <112451.patch.6da9a76256ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.linux-pam: Remove no longer necessary musl patches.
+Date: Tue, 09 Feb 2021 08:10:36 +0000
+Message-ID: <112453.rc572670675@nixpkgs.nixlore.dev>
+In-Reply-To: <112453.patch.da899edeecea@nixpkgs.nixlore.dev>
+References: <112453@nixpkgs.nixlore.dev> <112453.patch.da899edeecea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112451#discussion_r572670480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112453#discussion_r572670675
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  '';
-> +
-> +  dontConfigure = true;
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    make -C gtk cleaner
-> +    make -C gtk
+> diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+> @@ -11,17 +11,6 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-IB1AcwsRNbGzzeoJ8sKKxjTXMYHM0Bcs7d7jZJxXkvw=";
+>    };
+>  
+> -  patches = lib.optionals (stdenv.hostPlatform.libc == "musl") [
+> -    (fetchpatch {
 
-This is not using -j$NIX_BUILD_CORE.
+Please remove fetchpatch from inputs.
