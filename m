@@ -1,37 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] plantuml: 1.2021.0 -> 1.2021.1
-Date: Tue, 09 Feb 2021 09:58:47 +0000
-Message-ID: <112495.patch.0a23b3dd9403@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] prometheus-pushgateway: 1.3.1 -> 1.4.0
+Date: Tue, 09 Feb 2021 09:58:48 +0000
+Message-ID: <112495.patch.96270247aed6@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/0a23b3dd94032290c5c4165041443a12f6fe2db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/96270247aed6319e9e681a1dfcf4bd42ebdba0f5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
+ pkgs/servers/monitoring/prometheus/pushgateway.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index 0355c65ac6c1..eb267e6007a4 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
+diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
+index 6eb9b4eb580d..0bdb0680ae9d 100644
+--- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
++++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation rec {
--  version = "1.2021.0";
-+  version = "1.2021.1";
-   pname = "plantuml";
+ buildGoPackage rec {
+   pname = "pushgateway";
+-  version = "1.3.1";
++  version = "1.4.0";
+   rev = "v${version}";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
--    sha256 = "sha256-QERrsTB8GO+B8DZkl1Ruru9Bw+uL9ojQbJ321sbqIws=";
-+    sha256 = "sha256-FOM+hao1lx6EJMccbhLzvVVmCR3F/igHTGN1vhhdmdQ=";
+   goPackagePath = "github.com/prometheus/pushgateway";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "prometheus";
+     repo = "pushgateway";
+-    sha256 = "sha256-z8xM9rq7wKH7bwzjSmGh+2pO5Y10szmIH82ztRrOCNs=";
++    sha256 = "sha256-230JgG+TtAuopkkcUda+0hl8E6WXOtTUygWoyorLiEU=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   buildUser = "nix@nixpkgs";
