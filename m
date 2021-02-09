@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.py-multicodec: init at 0.2.1
-Date: Tue, 09 Feb 2021 14:04:07 +0000
-Message-ID: <112518.rc572908838@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 14:04:27 +0000
+Message-ID: <112518.rc572909100@nixpkgs.nixlore.dev>
 In-Reply-To: <112518.patch.a4cca84b0aeb@nixpkgs.nixlore.dev>
 References: <112518@nixpkgs.nixlore.dev> <112518.patch.a4cca84b0aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112518#discussion_r572908838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112518#discussion_r572909100
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,54 @@
 > [...]
 > +
-> +  checkInputs = [
-> +    pytestCheckHook
+> +  patches = [
+> +    # Error without this patch:
+> +    # Failed: [pytest] section in setup.cfg files is no longer supported, change to [tool:pytest] instead.
+> +    ./pytest.patch
 > +  ];
 > +
-> +  pythonImportsCheck = [ "multicodec" ];
-> +
-> +  meta = with pkgs.lib; {
+> +  dontConfigure = true;
 
-```suggestion
-  meta = with lib; {
-```
+Why do want this?
