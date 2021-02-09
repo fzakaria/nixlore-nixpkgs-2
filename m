@@ -1,53 +1,21 @@
-From: "tenarchits" <tenarchits@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Install of mercurial aborts with assertion failed (size_ < capacity_) in attr-set.hh
-Date: Tue, 09 Feb 2021 05:43:08 +0000
-Message-ID: <112465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.icmplib: 2.0.1 -> 2.0.2
+Date: Tue, 09 Feb 2021 05:43:36 +0000
+Message-ID: <112464.c775683075@nixpkgs.nixlore.dev>
+In-Reply-To: <112464@nixpkgs.nixlore.dev>
+References: <112464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112465
-X-GitHub-Login: tenarchits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112464#issuecomment-775683075
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Running `nix-env --install mercurial` on current Mac (M1 running x86 binaries) fails with
-```
-$ nix-env --install mercurial
-warning: there are multiple derivations named 'mercurial-5.6'; using the first one
-installing 'mercurial-5.6'
-Assertion failed: (size_ < capacity_), function push_back, file src/libexpr/attr-set.hh, line 54.
-Abort trap: 6
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env --install mercurial`
+Result of `nixpkgs-review pr 112464` at 5a34a4cf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Additional context**
-Several bugs reference this error message (https://github.com/NixOS/nix/issues/3140, https://github.com/NixOS/nixpkgs/issues/72034).  It appears that bug was fixed in Nix 2.3.4.  I am running 2.3.10 and still seeing the same error message.
+  3 packages built:
 
-**Notify maintainers**
-@edolstra
-
-**Metadata**
-````
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.3.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(archit): `"nixpkgs-21.03pre268211.8e364d26848"`
- - nixpkgs: `/Users/archit/.nix-defexpr/channels/nixpkgs`
-````
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: mercurial
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112465
+- python37Packages.icmplib <https://gist.github.com/626ca3cac10f4506a8e0e9d6bf29b452>
+- python38Packages.icmplib <https://gist.github.com/ac9dc4171ac14aead3fd056976776c09>
+- python39Packages.icmplib <https://gist.github.com/5606d5952172a38c3ce3966e52fe7354>
