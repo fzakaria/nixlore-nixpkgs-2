@@ -1,32 +1,32 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
-Date: Tue, 09 Feb 2021 14:25:26 +0000
-Message-ID: <112500.rc572926251@nixpkgs.nixlore.dev>
-In-Reply-To: <112500.rc572869081@nixpkgs.nixlore.dev>
-References: <112500@nixpkgs.nixlore.dev> <112500.rc572869081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] php.extensions.smbclient: init at 1.0.4
+Date: Tue, 09 Feb 2021 14:26:27 +0000
+Message-ID: <112525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#discussion_r572926251
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112525
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -237,6 +237,104 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +    repo = pname;
-> +    rev = "python-v${version}";
-> +    hash = "sha256-rQ2hRV52naEf6PvRsWVCTN7B1oXAQGmnpJw4iIdhamw=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit src sourceRoot;
-> +    name = "${pname}-${version}";
+###### Motivation for this change
+Due to some restructuring of the `php` ecosystem we can't do a straight `cherry-pick` backport of https://github.com/NixOS/nixpkgs/pull/111515.
 
-Two motivations:
+###### Things done
 
-1. `buildRustPackage` also passes `name`.
-2. When upgrading the package you only have to invalidate the `src` fetcher hash. Since the version bump changes `name`, `fetchCargoTarball` will rebuild the vendor tarball and then there will be a hash mismatch.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I guess the downside is that it goes against the idea of a fixed-output derivation (why rebuild the vendor tarball if the dependencies didn't change?).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112525
+base-commit: baefb5ca13dc3c53c7926bb92090265b25afee4e
