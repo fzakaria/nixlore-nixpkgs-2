@@ -1,19 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwm: cleanup
-Date: Tue, 09 Feb 2021 12:37:25 +0000
-Message-ID: <112299.rc572849558@nixpkgs.nixlore.dev>
-In-Reply-To: <112299.rc572178593@nixpkgs.nixlore.dev>
-References: <112299@nixpkgs.nixlore.dev> <112299.rc572178593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [20.09] Staging
+Date: Tue, 09 Feb 2021 12:39:45 +0000
+Message-ID: <112373.c775907733@nixpkgs.nixlore.dev>
+In-Reply-To: <112373@nixpkgs.nixlore.dev>
+References: <112373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#discussion_r572849558
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112373#issuecomment-775907733
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21670,11 +21670,6 @@ in
->      patches = config.dwm.patches or [];
-
-I have read the module, and it has no reference about configuring patches. Then it needs no modification at all.
+@roberth The breakage is not because of a minor `openblas` update but rather due to the fact that `openblas` now splits its outputs into `out` and `dev` (CC @jonringer, 7902256cfd1aeec4867e9f3f2fe30b05f6c151b1). Is that really a change that should be ported back to stable?
+In any case commit 8b02ff6b8eeb4896276c8777003736598a78d30d fixes the handling of `openblas` split outputs for `openmolcas`. If you cherry-pick that commit it should work again.
