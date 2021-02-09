@@ -1,20 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "afix-space" <afix-space@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] staticjinja: 1.0.3 -> 1.0.4
-Date: Tue, 09 Feb 2021 19:55:57 +0000
-Message-ID: <112568.c776201193@nixpkgs.nixlore.dev>
-In-Reply-To: <112568@nixpkgs.nixlore.dev>
-References: <112568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add/vim plugin shellcheck
+Date: Tue, 09 Feb 2021 19:56:08 +0000
+Message-ID: <112573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112568#issuecomment-776201193
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112573
+X-GitHub-Login: afix-space
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112568` at 80ea343b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+###### Motivation for this change
+It would be nice to add  itspriddle/vim-shellcheck.
+I'm not sure that's how it goes but if necessary here is my branch.
+Thanks
+@lovek323 @equirosa
 
-- python37Packages.staticjinja <https://gist.github.com/2ce8837e9204972d83ff322d63654bbc>
-- staticjinja <https://gist.github.com/ecf16a5db929161739af1d4bdd518d01> (python38Packages.staticjinja)
+###### Things done
+
+- [ X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112573
+base-commit: f2f7c0e3bc669d938c44de395f51245fbb101afb
