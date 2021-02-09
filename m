@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yq-go: 4.4.1 -> 4.5.0
-Date: Tue, 09 Feb 2021 19:37:50 +0000
-Message-ID: <112566.patch.2e430e091933@nixpkgs.nixlore.dev>
-In-Reply-To: <112566@nixpkgs.nixlore.dev>
-References: <112566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttwatch: 2020-02-05 -> 2020-06-24
+Date: Tue, 09 Feb 2021 19:38:03 +0000
+Message-ID: <112567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112566/commits/2e430e09193380fb676a50f19492e7e97420da59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112567
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yq-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
-index 878661e74ce0..0a300ca82e21 100644
---- a/pkgs/development/tools/yq-go/default.nix
-+++ b/pkgs/development/tools/yq-go/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "yq-go";
--  version = "4.4.1";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "mikefarah";
-     rev = "v${version}";
-     repo = "yq";
--    sha256 = "sha256-U1nMSwWKzPvyvxUx8J50AMB251ET4s9xcSrjGGjkYus=";
-+    sha256 = "sha256-ehr9mCUbwQQSLR0iYoiJ3Xvgu+7Ue9Xvru9kAUkPCuQ=";
-   };
- 
-   vendorSha256 = "sha256-CUELy6ajaoVzomY5lMen24DFJke3IyFzqWYyF7sws5g=";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112567
+base-commit: c010b091089819db407bb55dd79312460db7c399
