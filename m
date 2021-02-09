@@ -1,10 +1,12 @@
-From: "acorello" <acorello@users.noreply.github.com>
+From: "Alessandro Mecca" <protoboolean@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmus: add AudioUnit dependency
-Date: Tue, 09 Feb 2021 04:48:05 +0000
-Message-ID: <112461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmus: add AudioUnit dependency
+Date: Tue, 09 Feb 2021 04:48:06 +0000
+Message-ID: <112461.patch.f4a9a35ac855@nixpkgs.nixlore.dev>
+In-Reply-To: <112461@nixpkgs.nixlore.dev>
+References: <112461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112461/commits/f4a9a35ac855526377a07ff5d2431ef6313e3abc
 X-GitHub-Login: acorello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 AudioUnit is required on macOS.
 
-Error message running cmus:
-
-    Error: opening audio device: couldn't initialize required output plugin
-
-`./configuration` output before bugfix:
-
-    checking for COREAUDIO_LIBS (-framework CoreAudio -framework AudioUnit)... ld: framework not found AudioUnit
-
-after bugfix:
-
-    checking for COREAUDIO_LIBS (-framework CoreAudio -framework AudioUnit)... yes
-
-###### Motivation for this change
-
-Bugfix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [~] Tested execution of all binary files (usually in `./result/bin/`)
-   I tested `cmus` but not `cmus-remote`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See ./configuration output line:
+checking for COREAUDIO_LIBS (-framework CoreAudio -framework AudioUnit)... ld: framework not found AudioUnit
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112461
-base-commit: 50d34017c234ac075298658c77817499aa713d58
+ pkgs/applications/audio/cmus/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix          | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+index b00355cc9cdb..bfa8317c9f90 100644
+--- a/pkgs/applications/audio/cmus/default.nix
++++ b/pkgs/applications/audio/cmus/default.nix
+@@ -1,5 +1,5 @@
+ { config, lib, stdenv, fetchFromGitHub, runCommand, ncurses, pkg-config
+-, libiconv, CoreAudio
++, libiconv, CoreAudio, AudioUnit
+ 
+ , alsaSupport ? stdenv.isLinux, alsaLib ? null
+ # simple fallback for everyone else
+@@ -121,7 +121,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ ncurses ]
+     ++ lib.optional stdenv.cc.isClang clangGCC
+-    ++ lib.optionals stdenv.isDarwin [ libiconv CoreAudio ]
++    ++ lib.optionals stdenv.isDarwin [ libiconv CoreAudio AudioUnit ]
+     ++ flatten (concatMap (a: a.deps) opts);
+ 
+   makeFlags = [ "LD=$(CC)" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc17ba17f54d..2ef1c0b8876c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21432,7 +21432,7 @@ in
+   cmatrix = callPackage ../applications/misc/cmatrix { };
+ 
+   cmus = callPackage ../applications/audio/cmus {
+-    inherit (darwin.apple_sdk.frameworks) CoreAudio;
++    inherit (darwin.apple_sdk.frameworks) AudioUnit CoreAudio;
+     libjack = libjack2;
+     ffmpeg = ffmpeg_2;
+   };
