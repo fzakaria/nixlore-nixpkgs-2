@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2021.Q1.2 -> 2020.Q1.3
-Date: Tue, 09 Feb 2021 22:00:56 +0000
-Message-ID: <112528.rc573276008@nixpkgs.nixlore.dev>
-In-Reply-To: <112528.patch.476f38b7f3bf@nixpkgs.nixlore.dev>
-References: <112528@nixpkgs.nixlore.dev> <112528.patch.476f38b7f3bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podofo: 0.9.6 -> 0.9.7
+Date: Tue, 09 Feb 2021 22:04:40 +0000
+Message-ID: <112548.rc573279809@nixpkgs.nixlore.dev>
+In-Reply-To: <112548.patch.3b2773da443a@nixpkgs.nixlore.dev>
+References: <112548@nixpkgs.nixlore.dev> <112548.patch.3b2773da443a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112528#discussion_r573276008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112548#discussion_r573279809
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-> @@ -21,13 +21,13 @@ let
+> diff --git a/pkgs/development/libraries/podofo/default.nix b/pkgs/development/libraries/podofo/default.nix
+> @@ -3,23 +3,14 @@
+> [...]
+>      url = "mirror://sourceforge/podofo/${pname}-${version}.tar.gz";
+> -    sha256 = "0wj0y4zcmj4q79wrn3vv3xq4bb0vhhxs8yifafwy9f2sjm83c5p9";
+> +    sha256 = "1f0yvkx6nf99fp741w2y706d8bs9824x1z2gqm3rdy5fv8bfgwkw";
+>    };
 >  
->  in stdenv.mkDerivation rec {
->    pname = "amdvlk";
-> -  version = "2021.Q1.2";
-> +  version = "2021.Q1.3";
->  
->    src = fetchRepoProject {
+> -  patches = [
+> -    # https://sourceforge.net/p/podofo/tickets/24/
+> -    (fetchpatch {
 
-This could be switched to fetchFromGitHub.
+Please remove fetchpatch from inputs.
