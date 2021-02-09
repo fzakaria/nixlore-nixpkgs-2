@@ -1,49 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra: 0-unstable-2026-12-03 -> 0-unstable-2026-12-10
-Date: Sun, 13 Dec 2026 23:47:50 +0000
-Message-ID: <602123.patch.50758a1c3894@nixpkgs.nixlore.dev>
-In-Reply-To: <602123@nixpkgs.nixlore.dev>
-References: <602123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: add support for debuginfod
+Date: Tue, 09 Feb 2021 03:31:01 +0000
+Message-ID: <112455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602123/commits/50758a1c3894993b60d3ce2c2b3d9f90cd5b3c6d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112455
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/hydra/compare/df3b84be3b1fad4dc88c12b7bec7a182f66d85c5...2485b9e7dee7fc9664166f2c9bfb4887562eec97
----
- pkgs/by-name/hy/hydra/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index ebec0c9e97fe..71462c177231 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -27,13 +27,13 @@ let
-   # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
-   nixComponents = nixVersions.nixComponents_2_35;
- 
--  version = "0-unstable-2026-12-03";
-+  version = "0-unstable-2026-12-10";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "df3b84be3b1fad4dc88c12b7bec7a182f66d85c5";
--    hash = "sha256-2FsMcDzez/GxDLkmWVvynWxlTntfLUavG2OUD8/rf1Y=";
-+    rev = "2485b9e7dee7fc9664166f2c9bfb4887562eec97";
-+    hash = "sha256-IOWyiJfqYupzZaIsXkbpoJGVQnCg8oIOr5kmVrwCfqs=";
-   };
- 
-   # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.
-@@ -258,7 +258,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cargoDeps = rustPlatform.fetchCargoVendor {
-       inherit (finalAttrs) src;
-       name = "hydra-${finalAttrs.version}";
--      hash = "sha256-ARCmDCIEPfZhgL2NOHHdRr6x8q8UWAPvMxW1d5TKJ3E=";
-+      hash = "sha256-qcB65lpxY64LYLngMuZa81uH9tOmaZ0UlrGfMnoeW2M=";
-     };
-     nix = nixComponents.nix-cli;
-     tests = { inherit (nixosTests) hydra; };
+Adds support for gdb to grab debuginfo off a debuginfod
+
+see #112454
+
+gdb will issue requests like:
+```
+GET /buildid/d62d19ec82fe63de07f367941445bd9f658a5312/debuginfo HTTP/1.1
+Host: localhost:1234
+Accept: */*
+Accept-Encoding: deflate, gzip
+User-Agent: elfutils/0.180,Linux/x86_64,nixos/21.03.git.dfd114708a5
+```
+To the url specified in DEBUGINFOD_URLS environment variable.
+
+We can then defer that to nix-locate and nix-store like:
+```
+$ nix-locate d6/2d19ec82fe63de07f367941445bd9f658a5312.debug
+glibc.debug                                      79,104 x /nix/store/a91mg1lzassyjqk6sffl8181ci9bjg5z-glibc-2.32-35-debug/lib/debug/.build-id/d6/2d19ec82fe63de07f367941445bd9f658a5312.debug
+```
+That would download on-demand the debug symbols.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112455
+base-commit: be5900461963d38fc5eb0e12b40e7db112902b72
