@@ -1,31 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elm-format: 0.8.4 -> 0.8.5
-Date: Tue, 09 Feb 2021 08:49:18 +0000
-Message-ID: <112457.rc572695625@nixpkgs.nixlore.dev>
-In-Reply-To: <112457.patch.bdf0239c3f83@nixpkgs.nixlore.dev>
-References: <112457@nixpkgs.nixlore.dev> <112457.patch.bdf0239c3f83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: add AudioUnit dependency
+Date: Tue, 09 Feb 2021 08:51:22 +0000
+Message-ID: <112461.merged.1612860682@nixpkgs.nixlore.dev>
+In-Reply-To: <112461@nixpkgs.nixlore.dev>
+References: <112461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112457#discussion_r572695625
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112461
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-format.nix b/pkgs/development/compilers/elm/packages/elm-format.nix
-> @@ -1,40 +1,40 @@
-> [...]
->    license = lib.licenses.bsd3;
-> +  postPatch = ''
-> +    mkdir -p ./generated
-> +    cat <<EOHS > ./generated/Build_elm_format.hs
-> +    module Build_elm_format where
-> +
-> +    gitDescribe :: String
-> +    gitDescribe = "0.8.5"
-
-and then (with `rec`) refer to `version` attribute here:
-
-```suggestion
-    gitDescribe = ${version}
-```
+Merged into master as 1ae0f04962e7826acf19814789106102eb732c7b.
