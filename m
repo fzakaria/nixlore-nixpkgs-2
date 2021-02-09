@@ -1,52 +1,169 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildMix: fix: initial try
-Date: Tue, 09 Feb 2021 07:36:57 +0000
-Message-ID: <112477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] beam-modules: format with nixpkgs-fmt
+Date: Tue, 09 Feb 2021 07:36:58 +0000
+Message-ID: <112477.patch.f0b6a466e1ec@nixpkgs.nixlore.dev>
+In-Reply-To: <112477@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477/commits/f0b6a466e1ecc58694685fc453e78baf60ff5114
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-buildMix is broken
-More details on https://github.com/NixOS/nixpkgs/issues/105002
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Here are instructions on how to test.
-- clone the following repo https://github.com/happysalada/nix_demo
-- run `nix-build ./build.nix` in it.
-(I have added the instructions in the beam-section to the build.nix file).
-
-(upon your first try, nix will complain that the sha256 is empty, I'm just leaving this empty so that everybody can verify by themselves.)
-(please remember that in order to run the release you will need to set the env var RELEASE_TMP to a writable directory)
-
-Here are the questions I have that are open
-- by including the building of the js dependencies, the build does not seem to be a Fixed Output Derivation. By trying to add the following three lines at the end of the buildMix file
-```
-  outputHashAlgo = "sha256";
-  outputHashMode = "recursive";
-  outputHash = sha256;
-```
-it can be verified, that whatever sha256 output is given, the resulting hash will always be different.
-I have to say I'm a little puzzled as to why that is the case.
-.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112477
-base-commit: 5db7e33f1d642852764ce0f756b98cff09cad23f
+ pkgs/development/beam-modules/default.nix | 135 +++++++++++-----------
+ 1 file changed, 68 insertions(+), 67 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index 02877a954117..3dcdc8c28d23 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -3,7 +3,7 @@
+ let
+   inherit (lib) makeExtensible;
+ 
+-  lib' = pkgs.callPackage ./lib.nix {};
++  lib' = pkgs.callPackage ./lib.nix { };
+ 
+   # FIXME: add support for overrideScope
+   callPackageWithScope = scope: drv: args: lib.callPackageWith scope drv args;
+@@ -14,70 +14,71 @@ let
+       defaultScope = mkScope self;
+       callPackage = drv: args: callPackageWithScope defaultScope drv args;
+     in
+-      rec {
+-        inherit callPackage erlang;
+-        beamPackages = self;
+-
+-        rebar = callPackage ../tools/build-managers/rebar { };
+-        rebar3 = callPackage ../tools/build-managers/rebar3 { };
+-
+-        # rebar3 port compiler plugin is required by buildRebar3
+-        pc_1_6_0 = callPackage ./pc {};
+-        pc = pc_1_6_0;
+-
+-        fetchHex = callPackage ./fetch-hex.nix { };
+-
+-        fetchRebar3Deps = callPackage ./fetch-rebar-deps.nix { };
+-        rebar3Relx = callPackage ./rebar3-release.nix { };
+-
+-        buildRebar3 = callPackage ./build-rebar3.nix {};
+-        buildHex = callPackage ./build-hex.nix {};
+-        buildErlangMk = callPackage ./build-erlang-mk.nix {};
+-        fetchMixDeps = callPackage ./fetch-mix-deps.nix { };
+-        buildMix = callPackage ./build-mix.nix {};
+-
+-        # BEAM-based languages.
+-        elixir = elixir_1_11;
+-
+-        elixir_1_11 = lib'.callElixir ../interpreters/elixir/1.11.nix {
+-          inherit erlang;
+-          debugInfo = true;
+-        };
+-
+-        elixir_1_10 = lib'.callElixir ../interpreters/elixir/1.10.nix {
+-          inherit erlang;
+-          debugInfo = true;
+-        };
+-
+-        elixir_1_9 = lib'.callElixir ../interpreters/elixir/1.9.nix {
+-          inherit erlang;
+-          debugInfo = true;
+-        };
+-
+-        elixir_1_8 = lib'.callElixir ../interpreters/elixir/1.8.nix {
+-          inherit erlang;
+-          debugInfo = true;
+-        };
+-
+-        elixir_1_7 = lib'.callElixir ../interpreters/elixir/1.7.nix {
+-          inherit erlang;
+-          debugInfo = true;
+-        };
+-
+-        # Remove old versions of elixir, when the supports fades out:
+-        # https://hexdocs.pm/elixir/compatibility-and-deprecations.html
+-
+-        lfe = lfe_1_3;
+-        lfe_1_2 = lib'.callLFE ../interpreters/lfe/1.2.nix { inherit erlang buildRebar3 buildHex; };
+-        lfe_1_3 = lib'.callLFE ../interpreters/lfe/1.3.nix { inherit erlang buildRebar3 buildHex; };
+-
+-        # Non hex packages. Examples how to build Rebar/Mix packages with and
+-        # without helper functions buildRebar3 and buildMix.
+-        hex = callPackage ./hex {};
+-        webdriver = callPackage ./webdriver {};
+-        relxExe = callPackage ../tools/erlang/relx-exe {};
+-
+-        # An example of Erlang/C++ package.
+-        cuter = callPackage ../tools/erlang/cuter {};
++    rec {
++      inherit callPackage erlang;
++      beamPackages = self;
++
++      rebar = callPackage ../tools/build-managers/rebar { };
++      rebar3 = callPackage ../tools/build-managers/rebar3 { };
++
++      # rebar3 port compiler plugin is required by buildRebar3
++      pc_1_6_0 = callPackage ./pc { };
++      pc = pc_1_6_0;
++
++      fetchHex = callPackage ./fetch-hex.nix { };
++
++      fetchRebar3Deps = callPackage ./fetch-rebar-deps.nix { };
++      rebar3Relx = callPackage ./rebar3-release.nix { };
++
++      buildRebar3 = callPackage ./build-rebar3.nix { };
++      buildHex = callPackage ./build-hex.nix { };
++      buildErlangMk = callPackage ./build-erlang-mk.nix { };
++      fetchMixDeps = callPackage ./fetch-mix-deps.nix { };
++      buildMix = callPackage ./build-mix.nix { };
++
++      # BEAM-based languages.
++      elixir = elixir_1_11;
++
++      elixir_1_11 = lib'.callElixir ../interpreters/elixir/1.11.nix {
++        inherit erlang;
++        debugInfo = true;
+       };
+-in makeExtensible packages
++
++      elixir_1_10 = lib'.callElixir ../interpreters/elixir/1.10.nix {
++        inherit erlang;
++        debugInfo = true;
++      };
++
++      elixir_1_9 = lib'.callElixir ../interpreters/elixir/1.9.nix {
++        inherit erlang;
++        debugInfo = true;
++      };
++
++      elixir_1_8 = lib'.callElixir ../interpreters/elixir/1.8.nix {
++        inherit erlang;
++        debugInfo = true;
++      };
++
++      elixir_1_7 = lib'.callElixir ../interpreters/elixir/1.7.nix {
++        inherit erlang;
++        debugInfo = true;
++      };
++
++      # Remove old versions of elixir, when the supports fades out:
++      # https://hexdocs.pm/elixir/compatibility-and-deprecations.html
++
++      lfe = lfe_1_3;
++      lfe_1_2 = lib'.callLFE ../interpreters/lfe/1.2.nix { inherit erlang buildRebar3 buildHex; };
++      lfe_1_3 = lib'.callLFE ../interpreters/lfe/1.3.nix { inherit erlang buildRebar3 buildHex; };
++
++      # Non hex packages. Examples how to build Rebar/Mix packages with and
++      # without helper functions buildRebar3 and buildMix.
++      hex = callPackage ./hex { };
++      webdriver = callPackage ./webdriver { };
++      relxExe = callPackage ../tools/erlang/relx-exe { };
++
++      # An example of Erlang/C++ package.
++      cuter = callPackage ../tools/erlang/cuter { };
++    };
++in
++makeExtensible packages
