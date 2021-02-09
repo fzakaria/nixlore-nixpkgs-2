@@ -1,24 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysmt: init at 0.9.0, python3Packages.claripy: init at 9.0.5739
-Date: Tue, 09 Feb 2021 08:07:35 +0000
-Message-ID: <112481.c775750729@nixpkgs.nixlore.dev>
-In-Reply-To: <112481@nixpkgs.nixlore.dev>
-References: <112481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.19.3 -> 1.19.4
+Date: Tue, 09 Feb 2021 08:08:38 +0000
+Message-ID: <112485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112481#issuecomment-775750729
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112485
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112481` at dade516d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+###### Motivation for this change
+Update buildah to the latest release
 
-- python37Packages.claripy <https://gist.github.com/1d0b9b10fea99d4e30a81ff91950fc8e>
-- python37Packages.pysmt <https://gist.github.com/4bec6ea36f8e4b5dc1cf1daf87cd7044>
-- python38Packages.claripy <https://gist.github.com/d5b014b48023fbac01e68d569592cbc4>
-- python38Packages.pysmt <https://gist.github.com/0f5383782eccc82cc034daf19464158f>
-- python39Packages.claripy <https://gist.github.com/435f0b3a91142124aed140108b83a9bd>
-- python39Packages.pysmt <https://gist.github.com/d4f9fc7cf239dbf7d2468e34e56e2835>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/podman @Profpatsch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112485
+base-commit: a073dd54aa89a3a2e4c18ee4ab266f32738452d7
