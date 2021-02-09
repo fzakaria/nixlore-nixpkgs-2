@@ -1,21 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm-gps-map: 1.1.0 -> 1.2.0
-Date: Tue, 09 Feb 2021 14:36:16 +0000
-Message-ID: <112523.c775985939@nixpkgs.nixlore.dev>
-In-Reply-To: <112523@nixpkgs.nixlore.dev>
-References: <112523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imbalanced-learn: fix tests
+Date: Tue, 09 Feb 2021 14:55:54 +0000
+Message-ID: <112526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112523#issuecomment-775985939
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112526
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112523` at de970f5d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Fix tests in failing hydra package for compatibility with an new version of a dependency  (scikit-learn 0.24.1) with a patch.
 
-  3 packages built:
+###### Things done
 
-- darktable <https://gist.github.com/a8d5262185d42aa690477ee34dc7c1e5>
-- gramps <https://gist.github.com/4eacae92840728ef9e57f21ed3d171a4>
-- osm-gps-map <https://gist.github.com/b42cb02fe7b3684397e857bdd03ae7e0>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112526
+base-commit: 29a15e2c1f5ad64c235d78ba5e29a56fe520ad45
