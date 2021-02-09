@@ -1,32 +1,40 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "Michael Francis" <edude03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.powerline: fix build on darwin
-Date: Tue, 09 Feb 2021 21:06:38 +0000
-Message-ID: <112584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix powerline 2.8 to build on OSX
+Date: Tue, 09 Feb 2021 21:06:39 +0000
+Message-ID: <112584.patch.01cf96d087e9@nixpkgs.nixlore.dev>
+In-Reply-To: <112584@nixpkgs.nixlore.dev>
+References: <112584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112584/commits/01cf96d087e9e890acaa4d11bf21d9b52396bbfb
 X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding i3ipc causes powerline (and things that rely on it like vim-airline) to fail to build because i3ipc relies on i3 and i3 doesn't build (or run) on OSX.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112584
-base-commit: a6fa79639a8334087c06e2ca9446ba0a9ce730af
+ pkgs/development/python-modules/powerline/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/powerline/default.nix b/pkgs/development/python-modules/powerline/default.nix
+index 5834dd760369..27f598489c2b 100644
+--- a/pkgs/development/python-modules/powerline/default.nix
++++ b/pkgs/development/python-modules/powerline/default.nix
+@@ -8,6 +8,7 @@
+ , pygit2
+ , pyuv
+ , i3ipc
++, stdenv
+ }:
+ 
+ # TODO: bzr support is missing because nixpkgs switched to `breezy`
+@@ -29,8 +30,7 @@ buildPythonPackage rec {
+     hglib
+     pygit2
+     pyuv
+-    i3ipc
+-  ];
++  ] ++ lib.optionals (!stdenv.isDarwin) i3ipc;
+ 
+   # tests are travis-specific
+   doCheck = false;
