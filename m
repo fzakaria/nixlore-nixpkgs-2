@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spaceFM: Avoid segfault when running under Wayland
-Date: Tue, 09 Feb 2021 13:56:35 +0000
-Message-ID: <112520.c775955474@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 13:56:47 +0000
+Message-ID: <112520.c775955657@nixpkgs.nixlore.dev>
 In-Reply-To: <112520@nixpkgs.nixlore.dev>
 References: <112520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112520#issuecomment-775955474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112520#issuecomment-775955657
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112520` at 90e59946 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112520` at 90e59946 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- spaceFM <https://gist.github.com/743dcbbe283d47e0830aeae419863be0>
+- spaceFM <https://gist.github.com/4dcc63d385a6427d0998f451a576c69c>
 
   2 suggestions:
 
