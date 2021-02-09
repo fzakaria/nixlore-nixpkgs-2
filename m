@@ -1,37 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] calamares: 3.2.35.1 -> 3.2.36
-Date: Tue, 09 Feb 2021 09:58:51 +0000
-Message-ID: <112495.patch.9856c3a49dda@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] chezmoi: 1.8.10 -> 1.8.11
+Date: Tue, 09 Feb 2021 09:58:52 +0000
+Message-ID: <112495.patch.d141355ca59a@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/9856c3a49dda334f8413d18181616d2a0a3d8162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/d141355ca59a72374728a5e823e331312709796b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/calamares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/chezmoi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-index a671090460ea..e79774da9177 100644
---- a/pkgs/tools/misc/calamares/default.nix
-+++ b/pkgs/tools/misc/calamares/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
+index 48d8b7c89301..dc1a49a40bf2 100644
+--- a/pkgs/tools/misc/chezmoi/default.nix
++++ b/pkgs/tools/misc/chezmoi/default.nix
+@@ -2,16 +2,16 @@
  
- mkDerivation rec {
-   pname = "calamares";
--  version = "3.2.35.1";
-+  version = "3.2.36";
+ buildGoModule rec {
+   pname = "chezmoi";
+-  version = "1.8.10";
++  version = "1.8.11";
  
-   # release including submodule
-   src = fetchurl {
-     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "s2wnwcdrcJLG5NhugSkntBCYfPuv3T/9+PclbmK0BJ4=";
-+    sha256 = "sha256-pgA0mRglIBObNNUQIozNy6EvJQSmHRF+kN4EjqL4tt4=";
+   src = fetchFromGitHub {
+     owner = "twpayne";
+     repo = "chezmoi";
+     rev = "v${version}";
+-    sha256 = "sha256-S1bnzuOZGQLdVJUH+A29KxF84dj2OeLJ4XajfTDdjUY=";
++    sha256 = "sha256-aWq36wQFxAyORifi5/9MOnqmR5FRyDAQj1tVFqoiFvA=";
    };
  
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
+-  vendorSha256 = "sha256-X1h0EcUf8MWt929huNjt0WnhFqhVZu07JGi7c5hdXoY=";
++  vendorSha256 = "sha256-ASTPb8Va3Gl/VtmPJIdlnlU3OspAxzZ5iSHVcZOh8CY=";
+ 
+   doCheck = false;
+ 
