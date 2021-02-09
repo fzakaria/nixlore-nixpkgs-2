@@ -1,15 +1,19 @@
-From: "fdietze" <fdietze@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbstluftwm: Add option to specify package
-Date: Tue, 09 Feb 2021 09:53:19 +0000
-Message-ID: <111312.c775811083@nixpkgs.nixlore.dev>
-In-Reply-To: <111312@nixpkgs.nixlore.dev>
-References: <111312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.smbclient: init at 1.0.4
+Date: Tue, 09 Feb 2021 12:36:09 +0000
+Message-ID: <111515.rc572848810@nixpkgs.nixlore.dev>
+In-Reply-To: <111515.rc567618685@nixpkgs.nixlore.dev>
+References: <111515@nixpkgs.nixlore.dev> <111515.rc567618685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111312#issuecomment-775811083
-X-GitHub-Login: fdietze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111515#discussion_r572848810
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's squashed and ready to merge.
+> diff --git a/pkgs/development/php-packages/smbclient/default.nix b/pkgs/development/php-packages/smbclient/default.nix
+> @@ -0,0 +1,13 @@
+> +{ buildPecl, lib, pkgs }:
+
+Great. I'll write up a PR once I get a chance. Thanks!
