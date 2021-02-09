@@ -1,26 +1,21 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizinc, minizincide: 2.4.3 -> 2.5.3
-Date: Tue, 09 Feb 2021 14:35:54 +0000
-Message-ID: <112514.rc572935285@nixpkgs.nixlore.dev>
-In-Reply-To: <112514.rc572907014@nixpkgs.nixlore.dev>
-References: <112514@nixpkgs.nixlore.dev> <112514.rc572907014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm-gps-map: 1.1.0 -> 1.2.0
+Date: Tue, 09 Feb 2021 14:36:16 +0000
+Message-ID: <112523.c775985939@nixpkgs.nixlore.dev>
+In-Reply-To: <112523@nixpkgs.nixlore.dev>
+References: <112523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112514#discussion_r572935285
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112523#issuecomment-775985939
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
-> @@ -1,19 +1,20 @@
-> -{ lib, stdenv, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, makeWrapper, minizinc }:
-> +{ lib, mkDerivation, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, minizinc }:
->  let
-> -  version = "2.4.3";
-> +  version = "2.5.3";
->  in
-> -stdenv.mkDerivation {
-> +mkDerivation {
+Result of `nixpkgs-review pr 112523` at de970f5d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This change is what was required to make it work with Qt at all.
+  3 packages built:
+
+- darktable <https://gist.github.com/a8d5262185d42aa690477ee34dc7c1e5>
+- gramps <https://gist.github.com/4eacae92840728ef9e57f21ed3d171a4>
+- osm-gps-map <https://gist.github.com/b42cb02fe7b3684397e857bdd03ae7e0>
