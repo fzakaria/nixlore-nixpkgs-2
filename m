@@ -1,42 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] stripe-cli: 1.5.5 -> 1.5.8
-Date: Tue, 09 Feb 2021 09:59:06 +0000
-Message-ID: <112495.patch.96766b0bc2a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] svlint: 0.4.8 -> 0.4.16
+Date: Tue, 09 Feb 2021 09:59:07 +0000
+Message-ID: <112495.patch.a057b67019e2@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/96766b0bc2a89f66b6bc779f552efd3a2a8f139a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/a057b67019e262921449347f2db689d6bbde1b28
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/stripe-cli/default.nix | 6 +++---
+ pkgs/development/tools/analysis/svlint/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/stripe-cli/default.nix b/pkgs/tools/admin/stripe-cli/default.nix
-index 309bf4803fb6..2545a051080b 100644
---- a/pkgs/tools/admin/stripe-cli/default.nix
-+++ b/pkgs/tools/admin/stripe-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/analysis/svlint/default.nix b/pkgs/development/tools/analysis/svlint/default.nix
+index 51b363c6be33..3455d78b23f4 100644
+--- a/pkgs/development/tools/analysis/svlint/default.nix
++++ b/pkgs/development/tools/analysis/svlint/default.nix
+@@ -5,16 +5,16 @@
  
- buildGoModule rec {
-   pname = "stripe-cli";
--  version = "1.5.5";
-+  version = "1.5.8";
+ rustPlatform.buildRustPackage rec {
+   pname = "svlint";
+-  version = "0.4.8";
++  version = "0.4.16";
  
    src = fetchFromGitHub {
-     owner = "stripe";
-     repo = pname;
+     owner = "dalance";
+     repo = "svlint";
      rev = "v${version}";
--    sha256 = "0r0szzw3xl9cn5vcqgn6sc4wbk2j17r1rhg14qgix835lzp9wpdv";
-+    sha256 = "sha256-TE6+X2UEvHyUiPB61JA9JHCJTDOvHhyt5A44cgd2Meo=";
+-    sha256 = "1anbanvaikj8g5jcmjd165krzvjdwj1cl8f3vm1nmy997x8vxihf";
++    sha256 = "sha256-2PYHKJ141RWdUIDAKAFK6IzR4C41bHi/A8lDErSRLnU=";
    };
  
--  vendorSha256 = "05cyn9cgmijj6dl075slwm5qc6fj6m5sm414wqm50xz2fjs0400r";
-+  vendorSha256 = "sha256-GQACtHTid1Aq5iSQqks10hmGS+VUlwNoM1LG+liynhU=";
+-  cargoSha256 = "18xnqsrnf2gc9zny8ayzf1bah8mq1fy5k807cz039gqz36cvnma0";
++  cargoSha256 = "sha256-x5wU0Ld4ssRoNqo9graJhjlpel+VdVdkKZMjHFqZsrE=";
  
-   subPackages = [
-     "cmd/stripe"
+   meta = with lib; {
+     description = "SystemVerilog linter";
