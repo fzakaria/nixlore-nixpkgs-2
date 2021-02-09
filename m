@@ -1,31 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tizonia-openmax-il: init at 0.22.0
-Date: Tue, 09 Feb 2021 00:03:35 +0000
-Message-ID: <98217.rc572463918@nixpkgs.nixlore.dev>
-In-Reply-To: <98217.patch.19c7fc277d6d@nixpkgs.nixlore.dev>
-References: <98217@nixpkgs.nixlore.dev> <98217.patch.19c7fc277d6d@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 00:03:46 +0000
+Message-ID: <98217.rc572463984@nixpkgs.nixlore.dev>
+In-Reply-To: <98217.patch.64e753973f55@nixpkgs.nixlore.dev>
+References: <98217@nixpkgs.nixlore.dev> <98217.patch.64e753973f55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98217#discussion_r572463918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98217#discussion_r572463984
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tizonia-openmax-il/default.nix b/pkgs/applications/audio/tizonia-openmax-il/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/libraries/log4c/default.nix b/pkgs/development/libraries/log4c/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  buildInputs = [
-> +    SDL bash-completion boost curl.dev dbus.dev faad2 flac.dev lame libev
-> +    libfishsound libmad libmediainfo liboggz libopus libpulseaudio.dev
-> +    libsndfile libspotify libuuid.dev libvpx libzen log4c mpg123 opusfile
-> +    python3 sqlite.dev taglib
-> +  ];
+> +    url = "mirror://sourceforge/log4c/${pname}-${version}.tar.gz";
+> +    sha256 = "1sj8xpgfmw7ncxf91a8as3avapdxynxzdysjm07w8b7mj80h54ar";
+> +  };
+> +
+> +  hardeningDisable = [ "format" ];
+> +  enableParallelBuilding = true;
 > +
 > +  meta = with stdenv.lib; {
 
 ```suggestion
   meta = with lib; {
 ```
-
-stdenv.lib got recently deprecated.
