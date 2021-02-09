@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/availableKernelModules: add cherry hid
-Date: Tue, 09 Feb 2021 18:25:04 +0000
-Message-ID: <111595.c776144137@nixpkgs.nixlore.dev>
-In-Reply-To: <111595@nixpkgs.nixlore.dev>
-References: <111595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage1: chroot stage 2 init exists check so symlink resolve
+Date: Tue, 09 Feb 2021 18:56:54 +0000
+Message-ID: <111802.c776164219@nixpkgs.nixlore.dev>
+In-Reply-To: <111802@nixpkgs.nixlore.dev>
+References: <111802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111595#issuecomment-776144137
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111802#issuecomment-776164219
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no clue how `nixos-generate-config` works but I can certainly try to take a look. I will report back when I did try.
+@GrahamcOfBorg test installer
