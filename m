@@ -1,15 +1,17 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage1: chroot stage 2 init exists check so symlink resolve
-Date: Tue, 09 Feb 2021 14:48:46 +0000
-Message-ID: <111802.c775994604@nixpkgs.nixlore.dev>
-In-Reply-To: <111802@nixpkgs.nixlore.dev>
-References: <111802@nixpkgs.nixlore.dev>
+Subject: Re: Docker bypasses NixOS firewall exposing ports on the external interface
+Date: Tue, 09 Feb 2021 15:49:55 +0000
+Message-ID: <111852.c776040294@nixpkgs.nixlore.dev>
+In-Reply-To: <111852@nixpkgs.nixlore.dev>
+References: <111852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111802#issuecomment-775994604
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111852#issuecomment-776040294
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just following up on this to see if there is anything else I should be doing? Thanks! :+1:
+@siers Could you shed some light on why #40507 was closed?
+
+Thank you.
