@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.haskell-language-server: 0.8.0 -> 0.9.0
-Date: Tue, 09 Feb 2021 22:08:39 +0000
-Message-ID: <112409.c776277293@nixpkgs.nixlore.dev>
-In-Reply-To: <112409@nixpkgs.nixlore.dev>
-References: <112409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nomad: 0.12.9 -> 0.12.10, 1.0.2 -> 1.0.3, drop 0.11
+Date: Tue, 09 Feb 2021 22:13:23 +0000
+Message-ID: <112233.c776279689@nixpkgs.nixlore.dev>
+In-Reply-To: <112233@nixpkgs.nixlore.dev>
+References: <112233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112409#issuecomment-776277293
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112233#issuecomment-776279689
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti The Cabal 3.4 release breaks a lot of overrides. I have a commit in here to fix that. (Because it affects the hls builds for older versions.) Besides the question if this belongs in this PR, do you think pinning 3.2.1 this way is the right solution? There are tens of overrides in the configuration-ghc-*.nix files for older ghc versions where Cabal_3_2_1_0 is explicitely mentioned. I have no clue with which of these Cabal_3_4_0_0 would be compatible.
+I played a bit with the build of Nomad 1.0.3, everything looks good :+1: 
+
+Note this include the fix for CVE-2021-3283 that should be backported.
