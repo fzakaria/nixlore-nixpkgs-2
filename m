@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tizonia-openmax-il: init at 0.22.0
-Date: Tue, 09 Feb 2021 11:02:56 +0000
-Message-ID: <98217.rc572792013@nixpkgs.nixlore.dev>
-In-Reply-To: <98217.patch.19c7fc277d6d@nixpkgs.nixlore.dev>
-References: <98217@nixpkgs.nixlore.dev> <98217.patch.19c7fc277d6d@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 11:03:16 +0000
+Message-ID: <98217.rc572792226@nixpkgs.nixlore.dev>
+In-Reply-To: <98217.rc572463918@nixpkgs.nixlore.dev>
+References: <98217@nixpkgs.nixlore.dev> <98217.rc572463918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98217#discussion_r572792013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98217#discussion_r572792226
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/tizonia-openmax-il/default.nix b/pkgs/applications/audio/tizonia-openmax-il/default.nix
 > @@ -0,0 +1,52 @@
 > [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "059iml5l9d7izhvci1f6piwbprzfrk12315pkifhyzbyxcd5fny9";
-> +  };
+> +  buildInputs = [
+> +    SDL bash-completion boost curl.dev dbus.dev faad2 flac.dev lame libev
+> +    libfishsound libmad libmediainfo liboggz libopus libpulseaudio.dev
+> +    libsndfile libspotify libuuid.dev libvpx libzen log4c mpg123 opusfile
+> +    python3 sqlite.dev taglib
+> +  ];
 > +
-> +  preConfigure = ''
-> +    export BOOST_INCLUDEDIR="${stdenv.lib.getDev boost}/include";
-> +    export BOOST_LIBRARYDIR="${stdenv.lib.getLib boost}/lib";
+> +  meta = with stdenv.lib; {
 
-```suggestion
-    export BOOST_INCLUDEDIR="${lib.getDev boost}/include";
-    export BOOST_LIBRARYDIR="${lib.getLib boost}/lib";
-```
+ofborg does not allow any additions of stdenv.lib anymore.
