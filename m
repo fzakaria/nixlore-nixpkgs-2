@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] janet: 1.14.2 -> 1.15.0
-Date: Tue, 09 Feb 2021 11:20:03 +0000
-Message-ID: <112506.patch.9499144a0605@nixpkgs.nixlore.dev>
-In-Reply-To: <112506@nixpkgs.nixlore.dev>
-References: <112506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.minikerberos: 0.2.8 -> 0.2.9
+Date: Tue, 09 Feb 2021 11:21:30 +0000
+Message-ID: <112502.merged.1612869690@nixpkgs.nixlore.dev>
+In-Reply-To: <112502@nixpkgs.nixlore.dev>
+References: <112502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112506/commits/9499144a0605671b03605637175802b24a0c266f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112502
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/janet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
-index 8db532b4211f..ac1a52e1bba3 100644
---- a/pkgs/development/interpreters/janet/default.nix
-+++ b/pkgs/development/interpreters/janet/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "janet";
--  version = "1.14.2";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "janet-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8sIF+jvhRoKNfvPs/WjMZmysAeEjOKaiqi7bY0Bbcxw=";
-+    sha256 = "sha256-NLPmuS7HTPY8OfeppqVhrj4iVZix4orr1oYilcXaAqI=";
-   };
- 
-   nativeBuildInputs = [ meson ninja ];
+Merged into master as 1bc082c26d0839fac6bc5fa5ba60c6441cf07674.
