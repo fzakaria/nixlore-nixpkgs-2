@@ -1,33 +1,33 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "Even Brenden" <evenbrenden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retext: fix XDG desktop file
-Date: Tue, 09 Feb 2021 15:46:59 +0000
-Message-ID: <112530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retext: fix XDG desktop file
+Date: Tue, 09 Feb 2021 15:47:00 +0000
+Message-ID: <112530.patch.fc5e83194610@nixpkgs.nixlore.dev>
+In-Reply-To: <112530@nixpkgs.nixlore.dev>
+References: <112530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112530/commits/fc5e83194610f1f14af3b31f540582e8cd1abb0a
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-XDG desktop file had invalid executable and icon paths.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112530
-base-commit: efda7f094f0cf54322d8d6add2adaacd81fc0866
+ pkgs/applications/editors/retext/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/editors/retext/default.nix b/pkgs/applications/editors/retext/default.nix
+index c32e83157561..6d585c01329d 100644
+--- a/pkgs/applications/editors/retext/default.nix
++++ b/pkgs/applications/editors/retext/default.nix
+@@ -53,6 +53,10 @@ in python.pkgs.buildPythonApplication {
+         paths = map (path: "${path}/lib/aspell") enchantAspellDicts;
+       }}"
+     )
++
++    substituteInPlace $out/share/applications/me.mitya57.ReText.desktop \
++      --replace "Exec=ReText-${version}.data/scripts/retext %F" "Exec=$out/bin/retext %F" \
++      --replace "Icon=ReText-${version}.data/data/share/retext/icons/retext.svg" "Icon=$out/share/retext/icons/retext.svg"
+   '';
+ 
+   meta = with stdenv.lib; {
