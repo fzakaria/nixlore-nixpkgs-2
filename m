@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden_rs-vault: 2.17.1 -> 2.18.1b
-Date: Tue, 09 Feb 2021 07:09:27 +0000
-Message-ID: <112471.c775723705@nixpkgs.nixlore.dev>
-In-Reply-To: <112471@nixpkgs.nixlore.dev>
-References: <112471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bschaffl: 1.4.2 -> 1.4.4
+Date: Tue, 09 Feb 2021 07:21:54 +0000
+Message-ID: <112473.c775729699@nixpkgs.nixlore.dev>
+In-Reply-To: <112473@nixpkgs.nixlore.dev>
+References: <112473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112471#issuecomment-775723705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112473#issuecomment-775729699
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112471` at d63af470 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112473` at abd7ea54 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- bitwarden_rs-vault
+- bschaffl <https://gist.github.com/59f88d755da9f5d89f6e37451545d546>
 
   1 suggestion:
 
@@ -24,9 +24,9 @@ Result of `nixpkgs-review pr 112471` at d63af470 run on aarch64-linux [1](https:
 
 `gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/tools/security/bitwarden_rs/vault.nix:25:5:
+Near pkgs/applications/audio/bschaffl/default.nix:26:5:
 ```
    |
-25 |     license = licenses.gpl3;
+26 |     license = licenses.gpl3;
    |     ^
 ```
