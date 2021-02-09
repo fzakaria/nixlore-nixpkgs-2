@@ -1,15 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: Add auto-update support
-Date: Tue, 09 Feb 2021 12:03:09 +0000
-Message-ID: <112179.c775888941@nixpkgs.nixlore.dev>
-In-Reply-To: <112179@nixpkgs.nixlore.dev>
-References: <112179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwm: cleanup
+Date: Tue, 09 Feb 2021 12:37:25 +0000
+Message-ID: <112299.rc572849558@nixpkgs.nixlore.dev>
+In-Reply-To: <112299.rc572178593@nixpkgs.nixlore.dev>
+References: <112299@nixpkgs.nixlore.dev> <112299.rc572178593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112179#issuecomment-775888941
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#discussion_r572849558
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it can, we ought to add it to the default upgrade.nix script so people can use it as a single point to upgrade their packages.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21670,11 +21670,6 @@ in
+>      patches = config.dwm.patches or [];
+
+I have read the module, and it has no reference about configuring patches. Then it needs no modification at all.
