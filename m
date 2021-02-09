@@ -1,27 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.haskell-language-server: 0.8.0 -> 0.9.0
-Date: Tue, 09 Feb 2021 00:59:33 +0000
-Message-ID: <112409.rc572489272@nixpkgs.nixlore.dev>
-In-Reply-To: <112409.rc572157558@nixpkgs.nixlore.dev>
-References: <112409@nixpkgs.nixlore.dev> <112409.rc572157558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] systemd.services.*.startLimitBurst: minimal backport
+Date: Tue, 09 Feb 2021 01:00:24 +0000
+Message-ID: <112385.r586061492@nixpkgs.nixlore.dev>
+In-Reply-To: <112385@nixpkgs.nixlore.dev>
+References: <112385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112409#discussion_r572489272
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112385#pullrequestreview-586061492
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1410,10 +1410,14 @@ self: super: {
-> [...]
-> +  # 2021-02-08: Jailbreaking because of
-> +  # https://github.com/haskell/haskell-language-server/issues/1329
-> +  hls-tactics-plugin = doJailbreak super.hls-tactics-plugin;
-> +
-> +  # 2021-02-08: Overrides because nightly is to old for hls 0.9.0
-> +  lsp-test = doDistribute (dontCheck self.lsp-test_0_11_0_7);
-> +  haskell-lsp = doDistribute self.haskell-lsp_0_23_0_0;
-> +  haskell-lsp-types = doDistribute self.haskell-lsp-types_0_23_0_0;
+Approved.
 
-Oh, huh, I didn't realize this!
+This looks like the correct way to provide the desired backwards compatibility.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
