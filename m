@@ -1,35 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.icmplib: 2.0.1 -> 2.0.2
-Date: Tue, 09 Feb 2021 07:58:20 +0000
-Message-ID: <112464.r586263538@nixpkgs.nixlore.dev>
-In-Reply-To: <112464@nixpkgs.nixlore.dev>
-References: <112464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pkce: 1.0.2 -> 1.0.3
+Date: Tue, 09 Feb 2021 08:03:02 +0000
+Message-ID: <112483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112464#pullrequestreview-586263538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112483
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 1.0.3
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112464#issuecomment-775744461)
-- [ ] all depending packages build
-- [x] tested on x86_64
+Change log: https://github.com/RomeoDespres/pkce/releases/tag/1.0.3
 
-```bash
-...ew/pr-112464/results/python38Packages.icmplib/lib/python3.8/site-packages]$ python
-Python 3.7.9 (default, Aug 15 2020, 06:36:35) 
-[GCC 10.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from icmplib import ping
->>> result = ping("192.168.1.1", count=1, interval=1, timeout=2, privileged=False)
->>> print(result.__dict__)
-{'_address': '192.168.1.1', '_min_rtt': 0.562, '_avg_rtt': 0.562, '_max_rtt': 0.562, '_packets_sent': 1, '_packets_received': 1}
-[...]
-```
+###### Things done
 
-Looks good to me.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112483
+base-commit: a073dd54aa89a3a2e4c18ee4ab266f32738452d7
