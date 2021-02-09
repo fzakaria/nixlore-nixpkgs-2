@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytt: 0.30.0 -> 0.31.0
-Date: Tue, 09 Feb 2021 19:43:14 +0000
-Message-ID: <112569.patch.f49f6b8a28b5@nixpkgs.nixlore.dev>
-In-Reply-To: <112569@nixpkgs.nixlore.dev>
-References: <112569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xl2tpd: 1.3.15 -> 1.3.16
+Date: Tue, 09 Feb 2021 19:45:27 +0000
+Message-ID: <112560.c776195306@nixpkgs.nixlore.dev>
+In-Reply-To: <112560@nixpkgs.nixlore.dev>
+References: <112560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112569/commits/f49f6b8a28b5a0eda3206a0fc4b3561de7398279
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112560#issuecomment-776195306
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ytt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112560` at 14232284 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/ytt/default.nix b/pkgs/development/tools/ytt/default.nix
-index 67c8509fd70e..10804980041b 100644
---- a/pkgs/development/tools/ytt/default.nix
-+++ b/pkgs/development/tools/ytt/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "ytt";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "carvel-ytt";
-     rev = "v${version}";
--    sha256 = "0v9wp15aj4r7wif8i897zwj3c6bg41b95kk7vi3a3bzin814qn6l";
-+    sha256 = "sha256-GXnhI8nd4ciFd22989ypqGy5pozKJm+dzg8MaDDvuZg=";
-   };
- 
-   vendorSha256 = null;
+  2 packages built:
+
+- networkmanager-l2tp <https://gist.github.com/241d6375a0e4c7380dab04a87380a43d> (gnome3.networkmanager-l2tp)
+- xl2tpd <https://gist.github.com/a060719ff9cc25502e58d55010d655c5>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/xl2tpd/default.nix:26:5:
+```
+   |
+26 |     license = licenses.gpl2;
+   |     ^
+```
