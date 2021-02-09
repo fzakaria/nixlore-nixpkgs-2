@@ -1,17 +1,19 @@
-From: "boyd8444" <boyd8444@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia failed to build for linux-5.10.11
-Date: Tue, 09 Feb 2021 17:36:01 +0000
-Message-ID: <111727.c776111705@nixpkgs.nixlore.dev>
-In-Reply-To: <111727@nixpkgs.nixlore.dev>
-References: <111727@nixpkgs.nixlore.dev>
+Subject: Re: Package priority doesn't work in `{build,nativeBuild}Inputs` of `mkShell`
+Date: Tue, 09 Feb 2021 17:42:14 +0000
+Message-ID: <112029.c776115787@nixpkgs.nixlore.dev>
+In-Reply-To: <112029@nixpkgs.nixlore.dev>
+References: <112029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111727#issuecomment-776111705
-X-GitHub-Login: boyd8444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112029#issuecomment-776115787
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mudrii 
+From the Nixpkgs manual:
 
-Thanks! I was able to follow your referenced configuration.nix and now the rebuild succeeds.
+> The priority of the package, used by nix-env to resolve file name conflicts between packages. See the Nix manual page for nix-env for details. Example: "10" (a low-priority package). 
+
+Priority is not meant for how you're using it. The inputs ignore it, and add the items from the list in order to say `PATH`.
