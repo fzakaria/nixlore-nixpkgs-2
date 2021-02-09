@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-prezto not building on x86_64-darwin nix-pkgs unstable
-Date: Tue, 09 Feb 2021 02:19:58 +0000
-Message-ID: <112253.closed.1612837198@nixpkgs.nixlore.dev>
-In-Reply-To: <112253@nixpkgs.nixlore.dev>
-References: <112253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 2021.2.1 -> 2021.2.2
+Date: Tue, 09 Feb 2021 02:22:57 +0000
+Message-ID: <112446.merged.1612837377@nixpkgs.nixlore.dev>
+In-Reply-To: <112446@nixpkgs.nixlore.dev>
+References: <112446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112253
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112446
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1e6c110bc49a2415374e72cd9ae2f6987d29ee23.
