@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-theme: 2020-11-16 -> 2021-02-09
-Date: Tue, 09 Feb 2021 13:11:45 +0000
-Message-ID: <112513.c775924818@nixpkgs.nixlore.dev>
-In-Reply-To: <112513@nixpkgs.nixlore.dev>
-References: <112513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
+Date: Tue, 09 Feb 2021 13:12:05 +0000
+Message-ID: <112500.rc572871854@nixpkgs.nixlore.dev>
+In-Reply-To: <112500.patch.198dd7763522@nixpkgs.nixlore.dev>
+References: <112500@nixpkgs.nixlore.dev> <112500.patch.198dd7763522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112513#issuecomment-775924818
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#discussion_r572871854
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112513` at f2e995ed run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -237,6 +237,104 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    owner = "huggingface";
+> +    repo = pname;
+> +    rev = "python-v${version}";
+> +    hash = "sha256-rQ2hRV52naEf6PvRsWVCTN7B1oXAQGmnpJw4iIdhamw=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit src sourceRoot;
 
-  1 package built:
-
-- qogir-theme <https://gist.github.com/4018ac51372d3bd0cac1a1413c276d78>
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/data/themes/qogir/default.nix:18:3:
-```
-   |
-18 |   installPhase = ''
-   |   ^
-```
+It also seems that sourceRoot is unused.
