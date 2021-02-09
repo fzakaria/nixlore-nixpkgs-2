@@ -1,27 +1,33 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elm-format: 0.8.4 -> 0.8.5
-Date: Tue, 09 Feb 2021 09:14:08 +0000
-Message-ID: <112457.rc572713044@nixpkgs.nixlore.dev>
-In-Reply-To: <112457.rc572702906@nixpkgs.nixlore.dev>
-References: <112457@nixpkgs.nixlore.dev> <112457.rc572702906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tektoncd-cli: 0.15.0 -> 0.16.0
+Date: Tue, 09 Feb 2021 09:14:10 +0000
+Message-ID: <112490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112457#discussion_r572713044
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112490
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/avh4-lib.nix b/pkgs/development/compilers/elm/packages/avh4-lib.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  version = "0.0.0.1";
-> +  src = fetchgit {
-> +    url = "https://github.com/avh4/elm-format";
-> +    sha256 = "0bcjkcs1dy1csz0mpk7d4b5wf93fsj9p86x8fp42mb0pipdd0bh6";
-> +    rev = "80f15d85ee71e1663c9b53903f2b5b2aa444a3be";
-> +    fetchSubmodules = true;
-> +  };
-> +  postUnpack = "sourceRoot+=/avh4-lib; echo source root reset to $sourceRoot";
+###### Motivation for this change
 
-Ah thanks. I see that repository is now sort of monorepo containing few individual libraries :+1: Makes sense.
+Bump to `0.16.0`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112490
+base-commit: fd439109430066a67799aaecc535bd0150ac0d27
