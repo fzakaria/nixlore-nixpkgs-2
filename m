@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: 1.18.0 -> 1.19.0
-Date: Tue, 09 Feb 2021 20:37:56 +0000
-Message-ID: <112450.c776227275@nixpkgs.nixlore.dev>
-In-Reply-To: <112450@nixpkgs.nixlore.dev>
-References: <112450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.haskell-language-server: 0.8.0 -> 0.9.0
+Date: Tue, 09 Feb 2021 22:08:39 +0000
+Message-ID: <112409.c776277293@nixpkgs.nixlore.dev>
+In-Reply-To: <112409@nixpkgs.nixlore.dev>
+References: <112409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112450#issuecomment-776227275
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112409#issuecomment-776277293
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, no problem. The GitHub search really isn't that great...
-**Edit:** Oh and I can confirm that it doesn't show up on my search results either... Thanks for mentioning that :) The GH search can be so useless at times :o
-**Edit2:** Wow, the only sane way to find the other PR seems to be searching for "wayland 1.19.0" and even then it doesn't find the commit (the only commit that matches is "bemenu: init at 0.1.0" *facepalm*). This is bad...
+@peti The Cabal 3.4 release breaks a lot of overrides. I have a commit in here to fix that. (Because it affects the hls builds for older versions.) Besides the question if this belongs in this PR, do you think pinning 3.2.1 this way is the right solution? There are tens of overrides in the configuration-ghc-*.nix files for older ghc versions where Cabal_3_2_1_0 is explicitely mentioned. I have no clue with which of these Cabal_3_4_0_0 would be compatible.
