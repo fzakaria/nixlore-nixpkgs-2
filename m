@@ -1,21 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Security: please update connman to 1.39 or apply patches to fix CVE-2021-26675, CVE-2021-26676
-Date: Tue, 09 Feb 2021 14:35:13 +0000
-Message-ID: <112420.c775984539@nixpkgs.nixlore.dev>
-In-Reply-To: <112420@nixpkgs.nixlore.dev>
-References: <112420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free42: init at 2.5.24a
+Date: Tue, 09 Feb 2021 14:37:22 +0000
+Message-ID: <112451.merged.1612881442@nixpkgs.nixlore.dev>
+In-Reply-To: <112451@nixpkgs.nixlore.dev>
+References: <112451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112420#issuecomment-775984539
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112451
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure whether it's worth updating to 1.39 (that has just been released).
-
-Updating to the new version seems like a good idea if the changes are contained and no breaking changes are introduced.
-
-> Happy to submit a PR with either patches or updated version. I believe this should go in the 20.09 branch too, but I'm unsure about the PR process for that.
-
-See <https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes>
+Merged into master as 44c6d04822f6d718ee4b830f1b33976e3cb60d58.
