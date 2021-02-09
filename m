@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] php.extensions.smbclient: init at 1.0.4
-Date: Tue, 09 Feb 2021 15:29:01 +0000
-Message-ID: <112525.c776023901@nixpkgs.nixlore.dev>
-In-Reply-To: <112525@nixpkgs.nixlore.dev>
-References: <112525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox/wrapper: clean up plugin related code
+Date: Tue, 09 Feb 2021 15:30:48 +0000
+Message-ID: <112491.rc572985751@nixpkgs.nixlore.dev>
+In-Reply-To: <112491.rc572722140@nixpkgs.nixlore.dev>
+References: <112491@nixpkgs.nixlore.dev> <112491.rc572722140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112525#issuecomment-776023901
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112491#discussion_r572985751
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php73Extensions.smbclient php74Extensions.smbclient
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -164,7 +143,25 @@ let
+>        #                           #
+>        #############################
+>  
+> -    in stdenv.mkDerivation {
+> +      # TODO: remove this in the future
+
+After the next release sounds reasonable.
