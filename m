@@ -1,15 +1,15 @@
 From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] cdparanoia: cleanup, fix build on powerpc
-Date: Tue, 09 Feb 2021 18:49:08 +0000
-Message-ID: <106413.c776158932@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 20:43:28 +0000
+Message-ID: <106413.c776230389@nixpkgs.nixlore.dev>
 In-Reply-To: <106413@nixpkgs.nixlore.dev>
 References: <106413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106413#issuecomment-776158932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106413#issuecomment-776230389
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, done! And just to be sure, I also checked x86 -> aarch64, x86 -> powerpc, and powerpc -> x86 cross.
+~~Head commit was working but the merge commit was failing~~ (edit: not so sure about this, might have just gotten my git branches confused) on borg aarch64 because the configure snippet was being appended as args to `unset`. This is now a mass rebuild, so I'll target staging (after the next automatic master -> staging merge, so I don't cause a mass notification).
