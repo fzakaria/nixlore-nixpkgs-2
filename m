@@ -1,38 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] doppler: 3.21.0 -> 3.22.0
-Date: Tue, 09 Feb 2021 09:58:56 +0000
-Message-ID: <112495.patch.9002c3fa0f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] emplace: 0.4.3 -> 0.4.4
+Date: Tue, 09 Feb 2021 09:58:57 +0000
+Message-ID: <112495.patch.65fb91887536@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/9002c3fa0f34742923bae7721d73dd15fa233bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/65fb91887536dfbae95c25328164276f8644e6c9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/doppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/emplace/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
-index 08a83f8c9b2d..1222ade4ad70 100644
---- a/pkgs/tools/security/doppler/default.nix
-+++ b/pkgs/tools/security/doppler/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
+index 1497d09734f0..d70d7af30b0f 100644
+--- a/pkgs/tools/package-management/emplace/default.nix
++++ b/pkgs/tools/package-management/emplace/default.nix
+@@ -2,16 +2,16 @@
  
- buildGoModule rec {
-   pname = "doppler";
--  version = "3.21.0";
-+  version = "3.22.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "emplace";
+-  version = "0.4.3";
++  version = "0.4.4";
  
    src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    sha256 = "sha256-ll4PabDy5xnyi+cZdjvSySizRCxthRY7uHLzdYP6U5M=";
-+    sha256 = "sha256-Vx+f2IgCOdRxCVppkJNzVDBnsWjt4X96PyCJl9MmfWI=";
+     owner = "tversteeg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Qx989u2893Jv4/ZUdSqZk+q/FUjo0GDoVzeS63AO2HA=";
++    sha256 = "sha256-OKKAYZz2ytiuc/U4fOZepBDvupzQdWC0Wk3wDi+Ih6w=";
    };
  
-   vendorSha256 = "sha256-rQrlnIYYnRc+cqyiyJoh1YqxD61doyjte7ehrX4RDTI=";
+-  cargoSha256 = "sha256-s0RIEZw8FOdKqMXgDPNXmqp7V6flzE8eF1J/rSK+qKs=";
++  cargoSha256 = "sha256-jEplQ/r/XPvLIQrQAiR1Fde5yfE98UuqDazPcEgvo+w=";
+ 
+   meta = with lib; {
+     description = "Mirror installed software on multiple machines";
