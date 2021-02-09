@@ -1,39 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ttwatch: 2020-02-05 -> 2020-06-24
-Date: Tue, 09 Feb 2021 19:38:04 +0000
-Message-ID: <112567.patch.7a967e9d5745@nixpkgs.nixlore.dev>
-In-Reply-To: <112567@nixpkgs.nixlore.dev>
-References: <112567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] staticjinja: 1.0.3 -> 1.0.4
+Date: Tue, 09 Feb 2021 19:40:53 +0000
+Message-ID: <112568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112567/commits/7a967e9d57458dda016a135dbbea50160e9118a6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112568
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ttwatch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/ttwatch/default.nix b/pkgs/tools/misc/ttwatch/default.nix
-index 5e5413454106..ecfc40bdf6f3 100644
---- a/pkgs/tools/misc/ttwatch/default.nix
-+++ b/pkgs/tools/misc/ttwatch/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation {
-   pname = "ttwatch";
--  version = "2020-02-05";
-+  version = "2020-06-24";
- 
-   src = fetchFromGitHub {
-     owner = "ryanbinns";
-     repo = "ttwatch";
--    rev = "bfdf1372515574e1fb3871dc1039f8d8a5dbdada";
--    sha256 = "07nd4dbkchxy8js1h1f6pzn63pls2afww97wyiiw6zid43mpqyg4";
-+    rev = "260aff5869fd577d788d86b546399353d9ff72c1";
-+    sha256 = "0yd2hs9d03gfvwm1vywpg2qga6x5c74zrj665wf9aa8gmn96hv8r";
-   };
- 
-   nativeBuildInputs = [ cmake perl pkg-config ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112568
+base-commit: c010b091089819db407bb55dd79312460db7c399
