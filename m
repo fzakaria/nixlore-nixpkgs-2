@@ -1,36 +1,31 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] doc: remove mentions of flashplayer
-Date: Tue, 09 Feb 2021 09:59:38 +0000
-Message-ID: <112495.patch.6eb8979452f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] stdenv: remove mention of flashplayer (in comments)
+Date: Tue, 09 Feb 2021 09:59:39 +0000
+Message-ID: <112495.patch.129ec8a4a53e@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/6eb8979452f0df2bd560b09261ca4b82480e6a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/129ec8a4a53ef9f52dda3300b427ec11b1642693
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/using/configuration.xml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/using/configuration.xml b/doc/using/configuration.xml
-index 1e1df867e08e..2cd2615f54ae 100644
---- a/doc/using/configuration.xml
-+++ b/doc/using/configuration.xml
-@@ -138,11 +138,11 @@
- </programlisting>
-     </para>
-     <para>
--     For a more useful example, try the following. This configuration only allows unfree packages named flash player and visual studio code:
-+     For a more useful example, try the following. This configuration only allows unfree packages named roon-server and visual studio code:
- <programlisting>
- {
-   allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
--    "flashplayer"
-+    "roon-server"
-     "vscode"
-   ];
- }
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 160ca5d4e068..e170aae73700 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -66,7 +66,7 @@ let
+   # {pkgs, ...}:
+   # {
+   #   allowUnfree = false;
+-  #   allowUnfreePredicate = (x: pkgs.lib.hasPrefix "flashplayer-" x.name);
++  #   allowUnfreePredicate = (x: pkgs.lib.hasPrefix "vscode" x.name);
+   # }
+   allowUnfreePredicate = config.allowUnfreePredicate or (x: false);
+ 
