@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwl: init at 0.1
-Date: Tue, 09 Feb 2021 14:30:40 +0000
-Message-ID: <112509.rc572930821@nixpkgs.nixlore.dev>
-In-Reply-To: <112509.rc572849012@nixpkgs.nixlore.dev>
-References: <112509@nixpkgs.nixlore.dev> <112509.rc572849012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
+Date: Tue, 09 Feb 2021 14:31:33 +0000
+Message-ID: <112500.rc572931591@nixpkgs.nixlore.dev>
+In-Reply-To: <112500.rc572870047@nixpkgs.nixlore.dev>
+References: <112500@nixpkgs.nixlore.dev> <112500.rc572870047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112509#discussion_r572930821
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#discussion_r572931591
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+> @@ -0,0 +1,84 @@
 > [...]
-> +    libxkbcommon
-> +    wayland
-> +    wayland-protocols
-> +    wlroots
-> +  ] ++ lib.optionals enable-xwayland [ xwayland libX11 ];
-> +
-> +  # Allow users to set their own list of patches
-> +  inherit patches;
+> +      echo "ERROR: cargoSha256 is out of date"
+> +      echo
+> +      echo "Cargo.lock is not the same in $cargoDepsCopy"
+> +      echo
+> +      echo "To fix the issue:"
+> +      echo '1. Use "0000000000000000000000000000000000000000000000000000" as the cargoSha256 value'
+> +      echo "2. Build the derivation and wait for it to fail with a hash mismatch"
+> +      echo "3. Copy the 'got: sha256:' value back into the cargoSha256 field"
 
-I am not a fan of that practice. Not sure what the best way is here.
+Hmpf, good point. We could change `fetchCargoTarball` to take `cargoSha256`/`cargoHash` instead, but that would make the argument non-canonical for a fetcher.
