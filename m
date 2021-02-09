@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: 1.18.0 -> 1.19.0
-Date: Tue, 09 Feb 2021 08:09:40 +0000
-Message-ID: <112450.rc572670115@nixpkgs.nixlore.dev>
-In-Reply-To: <112450.patch.9b3c33bc44f3@nixpkgs.nixlore.dev>
-References: <112450@nixpkgs.nixlore.dev> <112450.patch.9b3c33bc44f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free42: init at 2.5.24a
+Date: Tue, 09 Feb 2021 08:10:16 +0000
+Message-ID: <112451.rc572670480@nixpkgs.nixlore.dev>
+In-Reply-To: <112451.patch.6da9a76256ea@nixpkgs.nixlore.dev>
+References: <112451@nixpkgs.nixlore.dev> <112451.patch.6da9a76256ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112450#discussion_r572670115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112451#discussion_r572670480
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-> @@ -28,19 +28,14 @@ let
+> diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
->      url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
-> -    sha256 = "0k995rn96xkplrapz5k648j651wc43kq817xk1x8280h16gsfxa6";
-> +    sha256 = "sha256-uszZAjANNUWBzVrTzEnapJIdVftBaliD4hh1D+8WbRU=";
->    };
->  
->    patches = [
-> -    # Fix documentation to be reproducible.
-> -    (fetchpatch {
+> +  '';
+> +
+> +  dontConfigure = true;
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make -C gtk cleaner
+> +    make -C gtk
 
-Please remove fetchpatch from inputs.
+This is not using -j$NIX_BUILD_CORE.
