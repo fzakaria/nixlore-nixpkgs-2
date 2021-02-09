@@ -1,33 +1,103 @@
-From: "jpas" <jpas@users.noreply.github.com>
+From: "Jarrod Pas" <jarrod@jarrodpas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] factorio: update all versions to 1.1.21
-Date: Tue, 09 Feb 2021 00:46:32 +0000
-Message-ID: <112447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] factorio: 1.1.19 -> 1.1.21
+Date: Tue, 09 Feb 2021 00:46:33 +0000
+Message-ID: <112447.patch.21bce9b36bdd@nixpkgs.nixlore.dev>
+In-Reply-To: <112447@nixpkgs.nixlore.dev>
+References: <112447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112447/commits/21bce9b36bdd62be05107a623eb32fb9b1ca88bd
 X-GitHub-Login: jpas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112447
-base-commit: 47901b544cdbf98c8a36c38af3b445d22ec280a2
+ pkgs/games/factorio/versions.json | 48 +++++++++++++++----------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index 4208df3acd05..a8f49d599548 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -2,56 +2,56 @@
+   "x86_64-linux": {
+     "alpha": {
+       "experimental": {
+-        "name": "factorio_alpha_x64-1.1.19.tar.xz",
++        "name": "factorio_alpha_x64-1.1.21.tar.xz",
+         "needsAuth": true,
+-        "sha256": "1ip855iaw2pzgijpnp7bazj7qm3zqr2599xzaf7wx8gcdviq1k5r",
++        "sha256": "0js252wmny46s5fss8b4l83cyy3l5lqsnx31x9n9wqc9akr9c9w7",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.19/alpha/linux64",
+-        "version": "1.1.19"
++        "url": "https://factorio.com/get-download/1.1.21/alpha/linux64",
++        "version": "1.1.21"
+       },
+       "stable": {
+-        "name": "factorio_alpha_x64-1.1.19.tar.xz",
++        "name": "factorio_alpha_x64-1.1.21.tar.xz",
+         "needsAuth": true,
+-        "sha256": "1ip855iaw2pzgijpnp7bazj7qm3zqr2599xzaf7wx8gcdviq1k5r",
++        "sha256": "0js252wmny46s5fss8b4l83cyy3l5lqsnx31x9n9wqc9akr9c9w7",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.19/alpha/linux64",
+-        "version": "1.1.19"
++        "url": "https://factorio.com/get-download/1.1.21/alpha/linux64",
++        "version": "1.1.21"
+       }
+     },
+     "demo": {
+       "experimental": {
+-        "name": "factorio_demo_x64-1.1.19.tar.xz",
++        "name": "factorio_demo_x64-1.1.21.tar.xz",
+         "needsAuth": false,
+-        "sha256": "1p9avwkdqpaw9insji9v711rylqn9kxg0gzd8s7hdrmci3ah0ifr",
++        "sha256": "1z049ckiff6sv9f6xym5akmmn3gh37z9mr2wf8a70ch7j1i4z3fn",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.19/demo/linux64",
+-        "version": "1.1.19"
++        "url": "https://factorio.com/get-download/1.1.21/demo/linux64",
++        "version": "1.1.21"
+       },
+       "stable": {
+-        "name": "factorio_demo_x64-1.1.19.tar.xz",
++        "name": "factorio_demo_x64-1.1.21.tar.xz",
+         "needsAuth": false,
+-        "sha256": "1p9avwkdqpaw9insji9v711rylqn9kxg0gzd8s7hdrmci3ah0ifr",
++        "sha256": "1z049ckiff6sv9f6xym5akmmn3gh37z9mr2wf8a70ch7j1i4z3fn",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.19/demo/linux64",
+-        "version": "1.1.19"
++        "url": "https://factorio.com/get-download/1.1.21/demo/linux64",
++        "version": "1.1.21"
+       }
+     },
+     "headless": {
+       "experimental": {
+-        "name": "factorio_headless_x64-1.1.19.tar.xz",
++        "name": "factorio_headless_x64-1.1.21.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0w0ir1dzx39vq1w09ikgw956q1ilq6n0cyi50arjhgcqcg44w1ks",
++        "sha256": "038342z429cavdp2q3mjczlprw83nca030mjlipjppr43bzg9db0",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.19/headless/linux64",
+-        "version": "1.1.19"
++        "url": "https://factorio.com/get-download/1.1.21/headless/linux64",
++        "version": "1.1.21"
+       },
+       "stable": {
+-        "name": "factorio_headless_x64-1.1.19.tar.xz",
++        "name": "factorio_headless_x64-1.1.21.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0w0ir1dzx39vq1w09ikgw956q1ilq6n0cyi50arjhgcqcg44w1ks",
++        "sha256": "038342z429cavdp2q3mjczlprw83nca030mjlipjppr43bzg9db0",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.19/headless/linux64",
+-        "version": "1.1.19"
++        "url": "https://factorio.com/get-download/1.1.21/headless/linux64",
++        "version": "1.1.21"
+       }
+     }
+   }
