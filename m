@@ -1,38 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.dpdgraph: init at 0.6.9 for Coq 8.13
-Date: Tue, 09 Feb 2021 07:36:39 +0000
-Message-ID: <112476.patch.ffa4ca3193ac@nixpkgs.nixlore.dev>
-In-Reply-To: <112476@nixpkgs.nixlore.dev>
-References: <112476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] buildMix: fix: initial try
+Date: Tue, 09 Feb 2021 07:36:57 +0000
+Message-ID: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112476/commits/ffa4ca3193ac4c4872147d427a0d65c646a2a0c6
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/dpdgraph/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+buildMix is broken
+More details on https://github.com/NixOS/nixpkgs/issues/105002
 
-diff --git a/pkgs/development/coq-modules/dpdgraph/default.nix b/pkgs/development/coq-modules/dpdgraph/default.nix
-index c6cc0d34ed1c..203b8bb1b2ba 100644
---- a/pkgs/development/coq-modules/dpdgraph/default.nix
-+++ b/pkgs/development/coq-modules/dpdgraph/default.nix
-@@ -9,6 +9,7 @@ mkCoqDerivation {
-   repo = "coq-dpdgraph";
-   inherit version;
-   defaultVersion = switch coq.coq-version [
-+    { case = "8.13"; out = "0.6.9"; }
-     { case = "8.12"; out = "0.6.8"; }
-     { case = "8.11"; out = "0.6.7"; }
-     { case = "8.10"; out = "0.6.6"; }
-@@ -19,6 +20,7 @@ mkCoqDerivation {
-     { case = "8.5";  out = "0.6"; }
-   ] null;
- 
-+  release."0.6.9".sha256 = "11mbydpcgk7y8pqzickbzx0ig7g9k9al71i9yfrcscd2xj8fwj8z";
-   release."0.6.8".sha256 = "1mj6sknsd53xfb387sp3kdwvl4wn80ck24bfzf3s6mgw1a12vyps";
-   release."0.6.7".sha256 = "01vpi7scvkl4ls1z2k2x9zd65wflzb667idj759859hlz3ps9z09";
-   release."0.6.6".sha256 = "1gjrm5zjzw4cisiwdr5b3iqa7s4cssa220xr0k96rwgk61rcjd8w";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Here are instructions on how to test.
+- clone the following repo https://github.com/happysalada/nix_demo
+- run `nix-build ./build.nix` in it.
+(I have added the instructions in the beam-section to the build.nix file).
+
+(upon your first try, nix will complain that the sha256 is empty, I'm just leaving this empty so that everybody can verify by themselves.)
+(please remember that in order to run the release you will need to set the env var RELEASE_TMP to a writable directory)
+
+Here are the questions I have that are open
+- by including the building of the js dependencies, the build does not seem to be a Fixed Output Derivation. By trying to add the following three lines at the end of the buildMix file
+```
+  outputHashAlgo = "sha256";
+  outputHashMode = "recursive";
+  outputHash = sha256;
+```
+it can be verified, that whatever sha256 output is given, the resulting hash will always be different.
+I have to say I'm a little puzzled as to why that is the case.
+.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112477
+base-commit: 5db7e33f1d642852764ce0f756b98cff09cad23f
