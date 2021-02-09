@@ -1,15 +1,16 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.23.10 -> 0.23.11
-Date: Tue, 09 Feb 2021 22:42:21 +0000
-Message-ID: <112532.c776293708@nixpkgs.nixlore.dev>
-In-Reply-To: <112532@nixpkgs.nixlore.dev>
-References: <112532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMix: fix: initial try
+Date: Tue, 09 Feb 2021 23:21:54 +0000
+Message-ID: <112477.c776311552@nixpkgs.nixlore.dev>
+In-Reply-To: <112477@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112532#issuecomment-776293708
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-776311552
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@hauleth you might be interested in this. Absolutely no worries if you don't have the time.
+Most of the stuff here is based off your stuff. Thanks again for a lot of gems!
