@@ -1,39 +1,15 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/build-support/cc-wrapper/cc-wrapper.sh
-Date: Tue, 09 Feb 2021 01:50:04 +0000
-Message-ID: <112449.patch.60c5cf9cea56@nixpkgs.nixlore.dev>
-In-Reply-To: <112449@nixpkgs.nixlore.dev>
-References: <112449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcmanfm: 1.3.1 -> 1.3.2
+Date: Tue, 09 Feb 2021 01:50:20 +0000
+Message-ID: <112361.merged.1612835420@nixpkgs.nixlore.dev>
+In-Reply-To: <112361@nixpkgs.nixlore.dev>
+References: <112361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112449/commits/60c5cf9cea56ffd607b48fe07ff1174ea6a13afc
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112361
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Matthew Bauer <mjbauer95@gmail.com>
----
- pkgs/build-support/cc-wrapper/cc-wrapper.sh | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index d26b284ed3f8..b3e42c838a5e 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -182,13 +182,10 @@ PATH="$path_backup"
- # Old bash workaround, see above.
- 
- if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
--    RESPONSE_FILE=$(mktemp)
--    printf "%q\n" \
-+    exec @prog@ "@<(printf "%q\n" \
-        ${extraBefore+"${extraBefore[@]}"} \
-        ${params+"${params[@]}"} \
--       ${extraAfter+"${extraAfter[@]}"} \
--       > "${RESPONSE_FILE}"
--    exec @prog@ "@${RESPONSE_FILE}"
-+       ${extraAfter+"${extraAfter[@]}"})"
- else
-     exec @prog@ \
-        ${extraBefore+"${extraBefore[@]}"} \
+Merged into master as 015eddd3013f94a171b4c405293f2a77db9ed037.
