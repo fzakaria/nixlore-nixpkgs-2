@@ -1,60 +1,36 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaceFM: Avoid segfault when running under Wayland
-Date: Tue, 09 Feb 2021 13:41:34 +0000
-Message-ID: <112520.patch.5937a4aff8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <112520@nixpkgs.nixlore.dev>
-References: <112520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: 0.8.0 -> 0.8.1
+Date: Tue, 09 Feb 2021 13:49:30 +0000
+Message-ID: <112516.c775950201@nixpkgs.nixlore.dev>
+In-Reply-To: <112516@nixpkgs.nixlore.dev>
+References: <112516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112520/commits/5937a4aff8cd96cfceff9e98ee108595a26dc696
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112516#issuecomment-775950201
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SpaceFM is a Gtk+ application that was written with only the X11 backend in
-mind. By explicitly allowing only the "x11" backend, it will not try to use
-the wayland backend when it is run under sway, for example.
+Result of `nixpkgs-review pr 112516` at 44f1a10a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes #107242
----
- pkgs/applications/misc/spacefm/default.nix    |  8 +++++++-
- pkgs/applications/misc/spacefm/x11-only.patch | 10 ++++++++++
- 2 files changed, 17 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/misc/spacefm/x11-only.patch
+  5 packages built:
 
-diff --git a/pkgs/applications/misc/spacefm/default.nix b/pkgs/applications/misc/spacefm/default.nix
-index e08240733d12..3d9f72048754 100644
---- a/pkgs/applications/misc/spacefm/default.nix
-+++ b/pkgs/applications/misc/spacefm/default.nix
-@@ -13,7 +13,13 @@ stdenv.mkDerivation rec {
-     sha256 = "089r6i40lxcwzp60553b18f130asspnzqldlpii53smz52kvpirx";
-   };
- 
--  patches = [ ./glibc-fix.patch ];
-+  patches = [
-+    # fix compilation error due to missing include
-+    ./glibc-fix.patch
-+
-+    # restrict GDK backends to only X11
-+    ./x11-only.patch
-+  ];
- 
-   configureFlags = [
-     "--with-bash-path=${pkgs.bash}/bin/bash"
-diff --git a/pkgs/applications/misc/spacefm/x11-only.patch b/pkgs/applications/misc/spacefm/x11-only.patch
-new file mode 100644
-index 000000000000..1b2f9f145824
---- /dev/null
-+++ b/pkgs/applications/misc/spacefm/x11-only.patch
-@@ -0,0 +1,10 @@
-+--- a/src/main.c	2021-02-09 13:54:32.847364236 +0100
-++++ b/src/main.c	2021-02-09 10:41:51.541203271 +0100
-+@@ -1350,6 +1351,7 @@
-+                 vfs_file_monitor_clean();
-+                 return 1;
-+             }
-++            gdk_set_allowed_backends("x11");
-+             gtk_init (&argc, &argv);
-+             int ret = custom_dialog_init( argc, argv );
-+             if ( ret != 0 )
+- hydra-unstable <https://gist.github.com/c23b5fe18e70b244f08b677858e1560d>
+- lowdown <https://gist.github.com/33a6e948e568b16f74120e49de938621>
+- nix-update <https://gist.github.com/f0d668869e7a4238fa58e1ffe3330519>
+- nixFlakes <https://gist.github.com/878fd210a5718d310de75251db9d948e> (nixUnstable)
+- nixpkgs-review <https://gist.github.com/190dca4bc5b300a8a03d3215ff4149a2>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/tools/typesetting/lowdown/default.nix:17:3:
+```
+   |
+17 |   configurePhase = ''
+   |   ^
+```
