@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] systemd.services.*.startLimitBurst: minimal backport
-Date: Tue, 09 Feb 2021 07:58:23 +0000
-Message-ID: <112385.merged.1612857503@nixpkgs.nixlore.dev>
-In-Reply-To: <112385@nixpkgs.nixlore.dev>
-References: <112385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: 0.9.64.2 -> 0.9.64.4
+Date: Tue, 09 Feb 2021 08:01:54 +0000
+Message-ID: <112439.c775748057@nixpkgs.nixlore.dev>
+In-Reply-To: <112439@nixpkgs.nixlore.dev>
+References: <112439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112385
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112439#issuecomment-775748057
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as c942cc9bbb461b35da990d8ac58c096b25da6fb2.
+CVE-2021-26910: https://unparalleled.eu/publications/2021/advisory-unpar-2021-0.txt
