@@ -1,39 +1,31 @@
-From: "Zhenya Vinogradov" <zhenyavinogradov@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nixos/oauth2_proxy_nginx: specify hostname in X-Auth-Request-Redirect
-Date: Tue, 09 Feb 2021 09:59:34 +0000
-Message-ID: <112495.patch.cc26d8592f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] satysfi: update license
+Date: Tue, 09 Feb 2021 09:59:35 +0000
+Message-ID: <112495.patch.81a0660e1ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/cc26d8592f6c6fb39b8ac8b4ad83a73df71675bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/81a0660e1ab952eb6b9f299bfd89c788b6703eca
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes redirection after signing in when you use a single oauth2_proxy
-instance for multiple domains.
-
-X-Auth-Request-Redirect header is used to decide which URL to redirect
-to after signing in. Specifying `request_uri` is enough in case you
-need to redirect to the same domain that serves oauth2 callback
-endpoint, but with multiple domains the you should include the scheme
-and the host.
 ---
- nixos/modules/services/security/oauth2_proxy_nginx.nix | 2 +-
+ pkgs/tools/typesetting/satysfi/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
-index be6734f439f3..553638ad4965 100644
---- a/nixos/modules/services/security/oauth2_proxy_nginx.nix
-+++ b/nixos/modules/services/security/oauth2_proxy_nginx.nix
-@@ -31,7 +31,7 @@ in
-         proxyPass = cfg.proxy;
-         extraConfig = ''
-           proxy_set_header X-Scheme                $scheme;
--          proxy_set_header X-Auth-Request-Redirect $request_uri;
-+          proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
-         '';
-       };
-       locations."/oauth2/auth" = {
+diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
+index b175704f7102..73370eb011e4 100644
+--- a/pkgs/tools/typesetting/satysfi/default.nix
++++ b/pkgs/tools/typesetting/satysfi/default.nix
+@@ -71,7 +71,7 @@ in
+       homepage = "https://github.com/gfngfn/SATySFi";
+       description = "A statically-typed, functional typesetting system";
+       changelog = "https://github.com/gfngfn/SATySFi/blob/v${version}/CHANGELOG.md";
+-      license = licenses.lgpl3;
++      license = licenses.lgpl3Only;
+       maintainers = [ maintainers.mt-caret maintainers.marsam ];
+       platforms = platforms.all;
+     };
