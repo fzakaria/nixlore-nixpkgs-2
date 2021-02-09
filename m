@@ -1,19 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwm: cleanup
-Date: Tue, 09 Feb 2021 14:28:15 +0000
-Message-ID: <112299.rc572928745@nixpkgs.nixlore.dev>
-In-Reply-To: <112299.rc572178593@nixpkgs.nixlore.dev>
-References: <112299@nixpkgs.nixlore.dev> <112299.rc572178593@nixpkgs.nixlore.dev>
+Subject: Re: Security: please update connman to 1.39 or apply patches to fix CVE-2021-26675, CVE-2021-26676
+Date: Tue, 09 Feb 2021 14:35:13 +0000
+Message-ID: <112420.c775984539@nixpkgs.nixlore.dev>
+In-Reply-To: <112420@nixpkgs.nixlore.dev>
+References: <112420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112299#discussion_r572928745
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112420#issuecomment-775984539
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21670,11 +21670,6 @@ in
->      patches = config.dwm.patches or [];
+> Not sure whether it's worth updating to 1.39 (that has just been released).
 
-Ok I've removed it. LMK if that's right
+Updating to the new version seems like a good idea if the changes are contained and no breaking changes are introduced.
+
+> Happy to submit a PR with either patches or updated version. I believe this should go in the 20.09 branch too, but I'm unsure about the PR process for that.
+
+See <https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes>
