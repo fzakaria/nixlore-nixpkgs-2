@@ -1,19 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maintainers/scripts/update.nix does not work with some packages
-Date: Tue, 09 Feb 2021 21:05:59 +0000
-Message-ID: <112583.c776243922@nixpkgs.nixlore.dev>
-In-Reply-To: <112583@nixpkgs.nixlore.dev>
-References: <112583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.powerline: fix build on darwin
+Date: Tue, 09 Feb 2021 21:06:38 +0000
+Message-ID: <112584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112583#issuecomment-776243922
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112584
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect this might be because packages are deduplicated based on the value of `updateScript`. If multiple packages use the same value, as will be more and more common now that we pass the updated attribute using an environment variable.
+###### Motivation for this change
+Adding i3ipc causes powerline (and things that rely on it like vim-airline) to fail to build because i3ipc relies on i3 and i3 doesn't build (or run) on OSX.
 
-Perhaps we should change the nubbing to `package.meta.position`:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/a6fa79639a8334087c06e2ca9446ba0a9ce730af/maintainers/scripts/update.nix#L50
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112584
+base-commit: a6fa79639a8334087c06e2ca9446ba0a9ce730af
