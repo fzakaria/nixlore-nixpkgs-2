@@ -1,40 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] prometheus-pushgateway: 1.3.1 -> 1.4.0
-Date: Tue, 09 Feb 2021 09:58:48 +0000
-Message-ID: <112495.patch.96270247aed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python37Packages.confluent-kafka: 1.5.0 -> 1.6.0
+Date: Tue, 09 Feb 2021 09:58:49 +0000
+Message-ID: <112495.patch.fd472b24d2d1@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/96270247aed6319e9e681a1dfcf4bd42ebdba0f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/fd472b24d2d1b3c4ab85245536b11e5d87441635
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/pushgateway.nix | 4 ++--
+ pkgs/development/python-modules/confluent-kafka/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-index 6eb9b4eb580d..0bdb0680ae9d 100644
---- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
-+++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/confluent-kafka/default.nix b/pkgs/development/python-modules/confluent-kafka/default.nix
+index cd2ddf9da69a..589753cd1cb5 100644
+--- a/pkgs/development/python-modules/confluent-kafka/default.nix
++++ b/pkgs/development/python-modules/confluent-kafka/default.nix
+@@ -1,12 +1,12 @@
+ { lib, buildPythonPackage, fetchPypi, isPy3k, rdkafka, requests, avro3k, avro, futures, enum34 }:
  
- buildGoPackage rec {
-   pname = "pushgateway";
--  version = "1.3.1";
-+  version = "1.4.0";
-   rev = "v${version}";
+ buildPythonPackage rec {
+-  version = "1.5.0";
++  version = "1.6.0";
+   pname = "confluent-kafka";
  
-   goPackagePath = "github.com/prometheus/pushgateway";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "prometheus";
-     repo = "pushgateway";
--    sha256 = "sha256-z8xM9rq7wKH7bwzjSmGh+2pO5Y10szmIH82ztRrOCNs=";
-+    sha256 = "sha256-230JgG+TtAuopkkcUda+0hl8E6WXOtTUygWoyorLiEU=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9ac812006000887f76c95b8a33a9f0b65845bf072fbc54a42a1acffd34e41120";
++    sha256 = "8a9caabdb02e87cd65c7f10f689ba3f1a15f8774de455e96fa5fc56eecfee63c";
    };
  
-   buildUser = "nix@nixpkgs";
+   buildInputs = [ rdkafka requests ] ++ (if isPy3k then [ avro3k ] else [ enum34 avro futures ]) ;
