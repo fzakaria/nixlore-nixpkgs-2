@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.smbclient: init at 1.0.4
-Date: Tue, 09 Feb 2021 14:32:38 +0000
-Message-ID: <111515.rc572932549@nixpkgs.nixlore.dev>
-In-Reply-To: <111515.rc567618685@nixpkgs.nixlore.dev>
-References: <111515@nixpkgs.nixlore.dev> <111515.rc567618685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/artifactory: init at 1.9.0
+Date: Tue, 09 Feb 2021 14:45:26 +0000
+Message-ID: <111364.c775992201@nixpkgs.nixlore.dev>
+In-Reply-To: <111364@nixpkgs.nixlore.dev>
+References: <111364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111515#discussion_r572932549
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111364#issuecomment-775992201
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/smbclient/default.nix b/pkgs/development/php-packages/smbclient/default.nix
-> @@ -0,0 +1,13 @@
-> +{ buildPecl, lib, pkgs }:
-
-Overwriting packages is not that easy when they are used indirectly.
+@GrahamcOfBorg test prometheus-exporters.artifactory
