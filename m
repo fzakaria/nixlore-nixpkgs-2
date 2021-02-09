@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] fasm: 1.73.25 -> 1.73.27
+Subject: [PATCH 2/2] just: 0.8.3 -> 0.8.4
 Date: Tue, 09 Feb 2021 09:58:35 +0000
-Message-ID: <112495.patch.0cc64a977169@nixpkgs.nixlore.dev>
-In-Reply-To: <112495@nixpkgs.nixlore.dev>
-References: <112495@nixpkgs.nixlore.dev>
+Message-ID: <112496.patch.3ce84d71af22@nixpkgs.nixlore.dev>
+In-Reply-To: <112496@nixpkgs.nixlore.dev>
+References: <112496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/0cc64a97716998655c65fcd089d38805a025ecee
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112496/commits/3ce84d71af22a864cf3877bb0b25989a72cbf2c2
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/fasm/bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/just/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/fasm/bin.nix b/pkgs/development/compilers/fasm/bin.nix
-index 8013b443162c..daadebf4c4dc 100644
---- a/pkgs/development/compilers/fasm/bin.nix
-+++ b/pkgs/development/compilers/fasm/bin.nix
-@@ -3,11 +3,11 @@
- stdenvNoCC.mkDerivation rec {
-   pname = "fasm-bin";
+diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+index bbf5c5ee5032..38439e62473f 100644
+--- a/pkgs/development/tools/just/default.nix
++++ b/pkgs/development/tools/just/default.nix
+@@ -2,16 +2,16 @@
  
--  version = "1.73.25";
-+  version = "1.73.27";
+ rustPlatform.buildRustPackage rec {
+   pname = "just";
+-  version = "0.8.3";
++  version = "0.8.4";
  
-   src = fetchurl {
-     url = "https://flatassembler.net/fasm-${version}.tgz";
--    sha256 = "0k3h61mfwslyb34kf4dnapfwl8jxlmrp4dv666wc057hkj047knn";
-+    sha256 = "sha256-aAFIN3+207ZmOFKID6oDUU1zJrWZV0LTOofiRPSM8LE=";
+   src = fetchFromGitHub {
+     owner = "casey";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "4B72VYQ+HBvhGQNl577DuZpvWNIvv/6fejRQtVKtFKY=";
++    sha256 = "sha256-K8jeX1/Wn6mbf48GIR2wRAwiwg1rxtbtCPjjH+4dPYw=";
    };
  
-   installPhase = ''
+-  cargoSha256 = "uOOpDRWPSoH49NTu82rDxxDR/2icoe4ECxVQb/J/45w=";
++  cargoSha256 = "sha256-a9SBeX3oesdoC5G+4dK2tbt+W7VA4jPqCM9tOAex4DI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
