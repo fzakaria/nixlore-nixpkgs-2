@@ -1,22 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-compute-config: Reintroduce fetch-ssh-keys
-Date: Tue, 09 Feb 2021 21:29:57 +0000
-Message-ID: <110784.rc573255163@nixpkgs.nixlore.dev>
-In-Reply-To: <110784.rc565496030@nixpkgs.nixlore.dev>
-References: <110784@nixpkgs.nixlore.dev> <110784.rc565496030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 11.0.9+11 -> 11.0.10+9
+Date: Tue, 09 Feb 2021 22:11:56 +0000
+Message-ID: <110821.c776278992@nixpkgs.nixlore.dev>
+In-Reply-To: <110821@nixpkgs.nixlore.dev>
+References: <110821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#discussion_r573255163
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110821#issuecomment-776278992
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
-> @@ -69,6 +69,69 @@ in
->    # GC has 1460 MTU
->    networking.interfaces.eth0.mtu = 1460;
->  
-> +  systemd.services.fetch-ssh-keys = {
-
-Then NixOps itself / people making use of that feature in NixOps could set it to true, but Google really promotes using oslogin over keys in metadata: https://cloud.google.com/compute/docs/instances/access-overview#managing_user_access
+@taku0 done. Rebased to staging branch and change PR destination to staging as well.
