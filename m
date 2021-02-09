@@ -1,32 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] power-profiles-daemon: pkgs.stdenv.lib -> pkgs.lib
-Date: Tue, 09 Feb 2021 11:25:36 +0000
-Message-ID: <112507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] power-profiles-daemon: pkgs.stdenv.lib -> pkgs.lib
+Date: Tue, 09 Feb 2021 11:25:37 +0000
+Message-ID: <112507.patch.e605e6205fda@nixpkgs.nixlore.dev>
+In-Reply-To: <112507@nixpkgs.nixlore.dev>
+References: <112507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112507/commits/e605e6205fda7ec0e5e39ba7b405dca3ad1750da
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#108938
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112507
-base-commit: 1bc082c26d0839fac6bc5fa5ba60c6441cf07674
+ nixos/tests/power-profiles-daemon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/power-profiles-daemon.nix b/nixos/tests/power-profiles-daemon.nix
+index 422008316f07..e073677bee9d 100644
+--- a/nixos/tests/power-profiles-daemon.nix
++++ b/nixos/tests/power-profiles-daemon.nix
+@@ -2,7 +2,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+ 
+ {
+   name = "power-profiles-daemon";
+-  meta = with pkgs.stdenv.lib.maintainers; {
++  meta = with pkgs.lib.maintainers; {
+     maintainers = [ mvnetbiz ];
+   };
+   machine = { pkgs, ... }: {
