@@ -1,19 +1,24 @@
-From: "asfishman" <asfishman@users.noreply.github.com>
+From: "hypersw" <hypersw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segger-ozone: init at 3.22a
-Date: Tue, 09 Feb 2021 05:45:25 +0000
-Message-ID: <108868.c775683986@nixpkgs.nixlore.dev>
-In-Reply-To: <108868@nixpkgs.nixlore.dev>
-References: <108868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] far2l: 2019-12-14 -> 2020-12-30
+Date: Tue, 09 Feb 2021 16:48:23 +0000
+Message-ID: <108750.rc573051199@nixpkgs.nixlore.dev>
+In-Reply-To: <108750.rc572444473@nixpkgs.nixlore.dev>
+References: <108750@nixpkgs.nixlore.dev> <108750.rc572444473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108868#issuecomment-775683986
-X-GitHub-Login: asfishman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108750#discussion_r573051199
+X-GitHub-Login: hypersw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting the following error:
-```
-$ ./result/Ozone
-./result/Ozone: error while loading shared libraries: libjlinkarm.so.6: cannot open shared object file: No such file or directory
-```
+> diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+> @@ -1,29 +1,23 @@
+>  { lib, stdenv, fetchFromGitHub, fetchpatch, makeWrapper, cmake, pkg-config, wxGTK30, glib, pcre, m4, bash,
+> -  xdg-utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, darwin }:
+> +  xdg-utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick, Cocoa?[],
+> +  libuchardet, spdlog, xercesc, fmt, openssl, libssh, samba, neon, libnfs, libarchive }:
+
+OK.
+
+Based on what I know about Nix, it should be possible to spawn a nix-shell environment which mocks itself as a proper Darwin and try building in that mode on my machine, is this so?
