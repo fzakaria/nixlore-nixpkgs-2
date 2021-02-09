@@ -1,38 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ishan9299" <ishan9299@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassowary: 0.12.0 -> 0.12.1
-Date: Tue, 09 Feb 2021 07:46:10 +0000
-Message-ID: <112479.patch.08e8994d7235@nixpkgs.nixlore.dev>
-In-Reply-To: <112479@nixpkgs.nixlore.dev>
-References: <112479@nixpkgs.nixlore.dev>
+Subject: cmake-gui doesn't launch.
+Date: Tue, 09 Feb 2021 07:49:07 +0000
+Message-ID: <112480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112479/commits/08e8994d723568ecd799e865142c44d609d4f08a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112480
+X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cassowary/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+cmake-gui doesn't launch it shows an error like:-
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-diff --git a/pkgs/tools/networking/cassowary/default.nix b/pkgs/tools/networking/cassowary/default.nix
-index 7d9a07badbb3..b918516f926c 100644
---- a/pkgs/tools/networking/cassowary/default.nix
-+++ b/pkgs/tools/networking/cassowary/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cassowary";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "rogerwelin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HRshuMnRPMzatOYYI//yEtjC46kORGXaAWJJjLHW2+k=";
-+    sha256 = "sha256-1so9EMry7U6GfpxgqLpcqC+ZaWAn4qAsnyDZvo0FAZY=";
-   };
- 
-   vendorSha256 = "sha256-d8JPsHBGkZ/MeoHTCLxi6JeNomER/0veWjqmqGal8eE=";
+fish: “cmake-gui” terminated by signal SIGABRT (Abort)
+```
+**Notify maintainers**
+
+@r-ryantm
+@vcunat
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+  /nix/store/3h27w2frml5vyim2sgadgc6z3bas19gv-nix-info
+copying path '/nix/store/3h27w2frml5vyim2sgadgc6z3bas19gv-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.14, NixOS, 21.03.20210209.50d3401 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+- cmake
+- cmakeWithGui
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112480
