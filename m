@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Tue, 09 Feb 2021 14:49:16 +0000
-Message-ID: <110615.c775994958@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabula-java: Init at 1.04
+Date: Tue, 09 Feb 2021 15:35:21 +0000
+Message-ID: <110905.c776028491@nixpkgs.nixlore.dev>
+In-Reply-To: <110905@nixpkgs.nixlore.dev>
+References: <110905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-775994958
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110905#issuecomment-776028491
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more nitpick (sorry!): Can we use `media-session` instead of `pwms`? Might be a bit easier to discover since `services.pipewire.media-session` sort of matches `/etc/pipewire/media-session.d/`
+I was confused because I'm already in the maintainers file [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L4088), but I used the wrong name. I'll fix that.
