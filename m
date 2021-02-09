@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plr: init at 8.4.1
-Date: Wed, 03 Feb 2021 10:40:41 +0000
-Message-ID: <91155.merged.1612348841@nixpkgs.nixlore.dev>
-In-Reply-To: <91155@nixpkgs.nixlore.dev>
-References: <91155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianoteq.{stage-trial,standard-trial,stage-6,stage-7}: init at 7.3.0
+Date: Tue, 09 Feb 2021 00:24:41 +0000
+Message-ID: <91254.rc572471857@nixpkgs.nixlore.dev>
+In-Reply-To: <91254.patch.3fbc8ee27308@nixpkgs.nixlore.dev>
+References: <91254@nixpkgs.nixlore.dev> <91254.patch.3fbc8ee27308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91254#discussion_r572471857
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4760649e60054797709f1d03a3d1431ed8d2d5b7.
+> diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
+> @@ -0,0 +1,146 @@
+> +{ pkgs ? (import <nixpkgs> {}) }:
+> +with pkgs;
+
+```suggestion
+{ ... }:
+```
+
+please specify the packages explicitly.
