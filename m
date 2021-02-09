@@ -1,25 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
-Date: Tue, 09 Feb 2021 11:12:41 +0000
-Message-ID: <112500.rc572798019@nixpkgs.nixlore.dev>
-In-Reply-To: <112500.rc572788163@nixpkgs.nixlore.dev>
-References: <112500@nixpkgs.nixlore.dev> <112500.rc572788163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2021.02.05-15.32.53 -> 2021.02.07-22.51.26
+Date: Tue, 09 Feb 2021 11:12:50 +0000
+Message-ID: <112484.r586432877@nixpkgs.nixlore.dev>
+In-Reply-To: <112484@nixpkgs.nixlore.dev>
+References: <112484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#discussion_r572798019
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112484#pullrequestreview-586432877
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
-> @@ -60,19 +61,22 @@ in rustPlatform.buildRustPackage rec {
->      hash = "sha256-rQ2hRV52naEf6PvRsWVCTN7B1oXAQGmnpJw4iIdhamw=";
->    };
->  
-> -  cargoSha256 = "sha256-BoHIN/519Top1NUBjpB/oEMqi86Omt3zTQcXFWqrek0=";
-> +  cargoDeps = fetchCargoTarball {
-> +    inherit src sourceRoot;
-> +    sha256 = "sha256-BUiF89lw/QCbifGVD50VpKUl/U+0Kz/508nSaCAdi2k=";
+Approved.
 
-Added `name`, so that only the hash in `fetchFromGitHub` needs to be invalidated.
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
