@@ -1,31 +1,44 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayland: 1.18.0 -> 1.19.0
-Date: Tue, 09 Feb 2021 01:59:57 +0000
-Message-ID: <112450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayland: 1.18.0 -> 1.19.0
+Date: Tue, 09 Feb 2021 01:59:58 +0000
+Message-ID: <112450.patch.9b3c33bc44f3@nixpkgs.nixlore.dev>
+In-Reply-To: <112450@nixpkgs.nixlore.dev>
+References: <112450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112450/commits/9b3c33bc44f388b673f53ea31fe3e168e026cc77
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112450
-base-commit: 8ddfdfdb0c3c271956b69ece5f95b23c8e50d89a
+ pkgs/development/libraries/wayland/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index 7ec8936267bb..0fba60c21088 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -28,19 +28,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "wayland";
+-  version = "1.18.0";
++  version = "1.19.0";
+ 
+   src = fetchurl {
+     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "0k995rn96xkplrapz5k648j651wc43kq817xk1x8280h16gsfxa6";
++    sha256 = "sha256-uszZAjANNUWBzVrTzEnapJIdVftBaliD4hh1D+8WbRU=";
+   };
+ 
+   patches = [
+-    # Fix documentation to be reproducible.
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/wayland/wayland/-/commit/e53e0edf0f892670f3e8c5dd527b3bb22335d32d.patch";
+-      sha256 = "15sbhi86m9k72lsj56p7zr20ph2b0y4svl639snsbafn2ir1zdb2";
+-    })
+     (substituteAll {
+       src = ./0001-add-placeholder-for-nm.patch;
+       nm = "${stdenv.cc.targetPrefix}nm";
