@@ -1,152 +1,90 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] squeezelite: 1.9.6.1196 -> 1.9.9.1401
-Date: Tue, 09 Feb 2021 13:24:04 +0000
-Message-ID: <112517.patch.cfbab142df73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/squeezelite: add support for PulseAudio version
+Date: Tue, 09 Feb 2021 13:24:05 +0000
+Message-ID: <112517.patch.e89a7c629d81@nixpkgs.nixlore.dev>
 In-Reply-To: <112517@nixpkgs.nixlore.dev>
 References: <112517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112517/commits/cfbab142df73e1c56e98aa65c58d4ecbadba08c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112517/commits/e89a7c629d81157a5abb56c28a8f676c03f57e91
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regular update as well as adding support for pulseaudio in addition to
-the regular ALSA backend.
 ---
- .../audio/squeezelite/default.nix             | 78 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 51 insertions(+), 31 deletions(-)
+ nixos/modules/services/audio/squeezelite.nix | 38 +++++++++-----------
+ 1 file changed, 17 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
-index 31fe69b00de5..5fc0d6f4200f 100644
---- a/pkgs/applications/audio/squeezelite/default.nix
-+++ b/pkgs/applications/audio/squeezelite/default.nix
-@@ -1,39 +1,50 @@
--{ lib, stdenv, fetchFromGitHub
--, alsa-lib, flac, libmad, libvorbis, mpg123
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, alsa-lib
-+, flac
-+, libmad
-+, libpulseaudio
-+, libvorbis
-+, mpg123
-+, audioBackend ? "alsa"
- , dsdSupport ? true
--, faad2Support ? true, faad2
--, ffmpegSupport ? true, ffmpeg
--, opusSupport ? true, opusfile
--, resampleSupport ? true, soxr
--, sslSupport ? true, openssl
-+, faad2Support ? true
-+, faad2
-+, ffmpegSupport ? true
-+, ffmpeg
-+, opusSupport ? true
-+, opusfile
-+, resampleSupport ? true
-+, soxr
-+, sslSupport ? true
-+, openssl
- }:
+diff --git a/nixos/modules/services/audio/squeezelite.nix b/nixos/modules/services/audio/squeezelite.nix
+index 05506f5bcc7a..36295e21c60f 100644
+--- a/nixos/modules/services/audio/squeezelite.nix
++++ b/nixos/modules/services/audio/squeezelite.nix
+@@ -1,50 +1,46 @@
+ { config, lib, pkgs, ... }:
  
+-with lib;
+-
  let
--  concatStringsSep = lib.concatStringsSep;
--  optional = lib.optional;
--  opts = [ "-DLINKALL" ]
--    ++ optional dsdSupport "-DDSD"
--    ++ optional (!faad2Support) "-DNO_FAAD"
--    ++ optional ffmpegSupport "-DFFMPEG"
--    ++ optional opusSupport "-DOPUS"
--    ++ optional resampleSupport "-DRESAMPLE"
--    ++ optional sslSupport "-DUSE_SSL";
-+  inherit (lib) optional optionalString;
- 
--in stdenv.mkDerivation {
--  pname = "squeezelite";
-+  pulseSupport = audioBackend == "pulse";
- 
-+  binName = "squeezelite${optionalString pulseSupport "-pulse"}";
++  inherit (lib) mkEnableOption mkIf mkOption optionalString types;
 +
+   dataDir = "/var/lib/squeezelite";
+   cfg = config.services.squeezelite;
++  pkg = if cfg.pulseAudio then pkgs.squeezelite-pulse else pkgs.squeezelite;
++  bin = "${pkg}/bin/${pkg.pname}";
+ 
+-in {
 +in
-+stdenv.mkDerivation {
-+  # the nixos module uses the pname as the binary name
-+  pname = binName;
-   # versions are specified in `squeezelite.h`
-   # see https://github.com/ralph-irving/squeezelite/issues/29
--  version = "1.9.6.1196";
-+  version = "1.9.9.1401";
++{
  
-   src = fetchFromGitHub {
--    owner  = "ralph-irving";
--    repo   = "squeezelite";
--    rev    = "2b508464dce2cbdb2a3089c58df2a6fbc36328c0";
--    sha256 = "024ypr1da2r079k3hgiifzd3d3wcfprhbl5zdm40zm0c7frzmr8i";
-+    owner = "ralph-irving";
-+    repo = "squeezelite";
-+    rev = "894df3ea80f66a27a9ae5fab918acf62a6798b8b";
-+    hash = "sha256-LIi+9vb0+56AGvVrLx4gQaUkUNjIi6PmqrLViLT1DSU=";
+   ###### interface
+ 
+-  options = {
+-
+-    services.squeezelite= {
++  options.services.squeezelite = {
++    enable = mkEnableOption "Squeezelite, a software Squeezebox emulator";
+ 
+-      enable = mkEnableOption "Squeezelite, a software Squeezebox emulator";
+-
+-      extraArguments = mkOption {
+-        default = "";
+-        type = types.str;
+-        description = ''
+-          Additional command line arguments to pass to Squeezelite.
+-        '';
+-      };
++    pulseAudio = mkEnableOption "pulseaudio support";
+ 
++    extraArguments = mkOption {
++      default = "";
++      type = types.str;
++      description = ''
++        Additional command line arguments to pass to Squeezelite.
++      '';
+     };
+-
    };
  
--  buildInputs = [ alsa-lib flac libmad libvorbis mpg123 ]
-+  buildInputs = [ flac libmad libvorbis mpg123 ]
-+    ++ lib.singleton (if pulseSupport then libpulseaudio else alsa-lib)
-     ++ optional faad2Support faad2
-     ++ optional ffmpegSupport ffmpeg
-     ++ optional opusSupport opusfile
-@@ -47,15 +58,22 @@ in stdenv.mkDerivation {
-       --replace "<opusfile.h>" "<opus/opusfile.h>"
-   '';
  
--  preBuild = ''
--    export OPTS="${concatStringsSep " " opts}"
--  '';
-+  EXECUTABLE = binName;
-+
-+  OPTS = [ "-DLINKALL" ]
-+    ++ optional dsdSupport "-DDSD"
-+    ++ optional (!faad2Support) "-DNO_FAAD"
-+    ++ optional ffmpegSupport "-DFFMPEG"
-+    ++ optional opusSupport "-DOPUS"
-+    ++ optional pulseSupport "-DPULSEAUDIO"
-+    ++ optional resampleSupport "-DRESAMPLE"
-+    ++ optional sslSupport "-DUSE_SSL";
+   ###### implementation
  
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm755 -t $out/bin                   squeezelite
--    install -Dm644 -t $out/share/doc/squeezelite *.txt *.md
-+    install -Dm555 -t $out/bin                   ${binName}
-+    install -Dm444 -t $out/share/doc/squeezelite *.txt *.md
- 
-     runHook postInstall
-   '';
-@@ -63,7 +81,7 @@ in stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Lightweight headless squeezebox client emulator";
-     homepage = "https://github.com/ralph-irving/squeezelite";
--    license = with licenses; [ gpl3 ] ++ optional dsdSupport bsd2;
-+    license = with licenses; [ gpl3Plus ] ++ optional dsdSupport bsd2;
-     maintainers = with maintainers; [ samdoshi ];
-     platforms = platforms.linux;
+   config = mkIf cfg.enable {
+-
+-    systemd.services.squeezelite= {
++    systemd.services.squeezelite = {
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" "sound.target" ];
+       description = "Software Squeezebox emulator";
+       serviceConfig = {
+         DynamicUser = true;
+-        ExecStart = "${pkgs.squeezelite}/bin/squeezelite -N ${dataDir}/player-name ${cfg.extraArguments}";
++        ExecStart = "${bin} -N ${dataDir}/player-name ${cfg.extraArguments}";
+         StateDirectory = builtins.baseNameOf dataDir;
+         SupplementaryGroups = "audio";
+       };
+     };
+-
    };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 62a3006dd704..7365258a2440 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29051,7 +29051,9 @@ with pkgs;
- 
-   psst = callPackage ../applications/audio/psst { };
- 
--  squeezelite = callPackage ../applications/audio/squeezelite { };
-+  squeezelite = callPackage ../applications/audio/squeezelite { audioBackend = "alsa"; };
-+
-+  squeezelite-pulse = callPackage ../applications/audio/squeezelite { audioBackend = "pulse"; };
- 
-   ltunify = callPackage ../tools/misc/ltunify { };
- 
+-
+ }
