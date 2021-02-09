@@ -1,20 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: default = {} for submodule not respected
-Date: Tue, 09 Feb 2021 14:18:45 +0000
-Message-ID: <112494.c775973144@nixpkgs.nixlore.dev>
-In-Reply-To: <112494@nixpkgs.nixlore.dev>
-References: <112494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lowdown: run pre/postConfigure hooks
+Date: Tue, 09 Feb 2021 14:19:09 +0000
+Message-ID: <112524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112494#issuecomment-775973144
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112524
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably best solved by attacking the use case directly, by implementing "optional" options that do not appear in `config` when they're not set. This feature is also desirable for RFC42 options.
+###### Motivation for this change
 
-In your example specifically, the `foo` option should be optional with such a new feature.
+Make overriding work as expected.
 
-I don't think we can change the module system such that a single setting always ends up in `config` unmodified. We have too many uses of value-altering types, including `submodule` and `coercedTo` which is useful for compatibility with out-of-tree modules (including user configurations). The `mkOption` `apply` parameter and - to some degree - value merging would not make much sense either if this was a goal.
-So, I agree it should be documented that values change when they go through the module system.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112524
+base-commit: 0af36cd9248e5b7d06663ee202d4a5199fd71e7d
