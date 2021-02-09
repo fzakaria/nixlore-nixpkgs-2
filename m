@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 0.155.0 -> 0.155.1
-Date: Tue, 09 Feb 2021 14:28:46 +0000
-Message-ID: <112499.merged.1612880926@nixpkgs.nixlore.dev>
-In-Reply-To: <112499@nixpkgs.nixlore.dev>
-References: <112499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwl: init at 0.1
+Date: Tue, 09 Feb 2021 14:30:40 +0000
+Message-ID: <112509.rc572930821@nixpkgs.nixlore.dev>
+In-Reply-To: <112509.rc572849012@nixpkgs.nixlore.dev>
+References: <112509@nixpkgs.nixlore.dev> <112509.rc572849012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112499
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112509#discussion_r572930821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df3263414a3e88b9f16a18f5fe01b316ca9c3c0d.
+> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    libxkbcommon
+> +    wayland
+> +    wayland-protocols
+> +    wlroots
+> +  ] ++ lib.optionals enable-xwayland [ xwayland libX11 ];
+> +
+> +  # Allow users to set their own list of patches
+> +  inherit patches;
+
+I am not a fan of that practice. Not sure what the best way is here.
