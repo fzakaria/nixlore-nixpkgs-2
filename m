@@ -1,36 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] lighttpd: 1.4.58 -> 1.4.59
-Date: Tue, 09 Feb 2021 09:58:40 +0000
-Message-ID: <112495.patch.08fdd0321753@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] logcheck: 1.3.20 -> 1.3.22
+Date: Tue, 09 Feb 2021 09:58:41 +0000
+Message-ID: <112495.patch.ad41cccf90f0@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/08fdd03217532673881ccb534809659a26273638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/ad41cccf90f0b1fc7bf397006a4e45b17cc78fec
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/lighttpd/default.nix | 4 ++--
+ pkgs/tools/system/logcheck/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index afc7c5c7453a..be631dd341e9 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -15,11 +15,11 @@ assert enableWebDAV -> libuuid != null;
- assert enableExtendedAttrs -> attr != null;
+diff --git a/pkgs/tools/system/logcheck/default.nix b/pkgs/tools/system/logcheck/default.nix
+index bdf2a4bcd302..6fd66b40e15e 100644
+--- a/pkgs/tools/system/logcheck/default.nix
++++ b/pkgs/tools/system/logcheck/default.nix
+@@ -2,12 +2,12 @@
  
  stdenv.mkDerivation rec {
--  name = "lighttpd-1.4.58";
-+  name = "lighttpd-1.4.59";
+   pname = "logcheck";
+-  version = "1.3.20";
++  version = "1.3.22";
+   _name    = "logcheck_${version}";
  
    src = fetchurl {
-     url = "https://download.lighttpd.net/lighttpd/releases-1.4.x/${name}.tar.xz";
--    sha256 = "sha256-Jn/v/aE6GQ69znsVFy2L4W2pgAhFfzD93s1ygy0SbQ4=";
-+    sha256 = "sha256-+5U9snPa7wjttuICVWyuij0H7tYIHJa9mQPblX0QhNU=";
+     url = "mirror://debian/pool/main/l/logcheck/${_name}.tar.xz";
+-    sha256 = "1rmkvxhcwr9gb6z4dlgr6rrx5l70hshlxdggs6qx0w1ljcmx1dlz";
++    sha256 = "sha256-e7XeRNlFsexlVskK2OnLTmNV/ES2xWU+/+AElexV6E4=";
    };
  
-   postPatch = ''
+   prePatch = ''
