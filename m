@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asysocks: 0.0.11 -> 0.1.0
-Date: Tue, 09 Feb 2021 09:41:25 +0000
-Message-ID: <112489.merged.1612863685@nixpkgs.nixlore.dev>
-In-Reply-To: <112489@nixpkgs.nixlore.dev>
-References: <112489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agate: 2.3.0 -> 2.4.1
+Date: Tue, 09 Feb 2021 09:41:32 +0000
+Message-ID: <112468.c775803393@nixpkgs.nixlore.dev>
+In-Reply-To: <112468@nixpkgs.nixlore.dev>
+References: <112468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112489
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112468#issuecomment-775803393
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3944d78fbc105bdc79575254a5cb956a8fc5fba.
+Had some troubles with `nixpkgs-review` failing for some reason but I did a nix-build of these changes in a container and it worked well
