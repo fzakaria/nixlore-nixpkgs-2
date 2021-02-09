@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: serve unknown MIME-Types as binary
-Date: Tue, 09 Feb 2021 00:44:47 +0000
-Message-ID: <111302.merged.1612831487@nixpkgs.nixlore.dev>
-In-Reply-To: <111302@nixpkgs.nixlore.dev>
-References: <111302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-prezto: install to right place
+Date: Tue, 09 Feb 2021 01:18:15 +0000
+Message-ID: <111264.c775580368@nixpkgs.nixlore.dev>
+In-Reply-To: <111264@nixpkgs.nixlore.dev>
+References: <111264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111302
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111264#issuecomment-775580368
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47901b544cdbf98c8a36c38af3b445d22ec280a2.
+The build phase is completely needed, otherwise you can't source anything at all.
+
+Was this tested at all before merging?
