@@ -1,15 +1,23 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imbalanced-learn: fix tests
-Date: Tue, 09 Feb 2021 15:52:51 +0000
-Message-ID: <112526.c776042468@nixpkgs.nixlore.dev>
-In-Reply-To: <112526@nixpkgs.nixlore.dev>
-References: <112526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceFM: Avoid segfault when running under Wayland
+Date: Tue, 09 Feb 2021 15:54:50 +0000
+Message-ID: <112520.rc573006816@nixpkgs.nixlore.dev>
+In-Reply-To: <112520.rc572910362@nixpkgs.nixlore.dev>
+References: <112520@nixpkgs.nixlore.dev> <112520.rc572910362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112526#issuecomment-776042468
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112520#discussion_r573006816
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My own robot has shamed me into setting myself as a maintainer :)
+> diff --git a/pkgs/applications/misc/spacefm/default.nix b/pkgs/applications/misc/spacefm/default.nix
+> @@ -4,7 +4,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "spacefm";
+> -  version = "1.0.6";
+> +  version = "1.0.6-1";
+
+You mean `version = "unstable"`?
