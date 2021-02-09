@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] metabase: 0.37.5 -> 0.37.8
-Date: Tue, 09 Feb 2021 09:58:42 +0000
-Message-ID: <112495.patch.ec7c5b9aa08d@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] libngspice: 33 -> 34
+Date: Tue, 09 Feb 2021 09:58:43 +0000
+Message-ID: <112495.patch.80b5e32b196f@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/ec7c5b9aa08d134220a4de70907f50a71f2efb27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/80b5e32b196f73aab1b84b771f5e25ff7f457764
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/metabase/default.nix | 4 ++--
+ pkgs/development/libraries/libngspice/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index 0e1b207a755a..48b5a7195b5b 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/libraries/libngspice/default.nix b/pkgs/development/libraries/libngspice/default.nix
+index 72fbcd1ab084..2f8aab830da0 100644
+--- a/pkgs/development/libraries/libngspice/default.nix
++++ b/pkgs/development/libraries/libngspice/default.nix
+@@ -4,11 +4,11 @@
+ # the ngspice derivation.
  stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.37.5";
-+  version = "0.37.8";
+   pname = "libngspice";
+-  version = "33";
++  version = "34";
  
    src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    sha256 = "1wvq5nx3y28w8wn6wyy650gc32hgkx7inbcylrdirhagzqhcm8z6";
-+    sha256 = "sha256-T3isJcnDUvN4TCd9tZA1p46pamhdPSwIKKAOr6+1F30=";
+     url = "mirror://sourceforge/ngspice/ngspice-${version}.tar.gz";
+-    sha256 = "1wa1hmpn13spmxqgbb1m7vgy32mwvjqwrxhymzll8z65q5nbd7dr";
++    sha256 = "sha256-ImP//GaUdUlyr3By7wHP5irHkIANrWUbwpC/yueb17U=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ flex bison ];
