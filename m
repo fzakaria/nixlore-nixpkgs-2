@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_keeweb:_1.16.5_=E2=86=92_1.16.7?=
-Date: Tue, 09 Feb 2021 10:50:10 +0000
-Message-ID: <112498.merged.1612867810@nixpkgs.nixlore.dev>
-In-Reply-To: <112498@nixpkgs.nixlore.dev>
-References: <112498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
+Date: Tue, 09 Feb 2021 10:52:59 +0000
+Message-ID: <112500.rc572785276@nixpkgs.nixlore.dev>
+In-Reply-To: <112500.patch.d083f412fa51@nixpkgs.nixlore.dev>
+References: <112500@nixpkgs.nixlore.dev> <112500.patch.d083f412fa51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#discussion_r572785276
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d3fdaed598dc40585a60908c86ac516838cf40a.
+> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+> @@ -0,0 +1,84 @@
+> [...]
+> +    fi
+> +
+> +    config="$(pwd)/$cargoDepsCopy/.cargo/config";
+> +    if [[ ! -e $config ]]; then
+> +      config=@defaultConfig@
+> +    fi;
+> +
+> +    tmp_config=`mktemp`
+
+```suggestion
+    tmp_config=$(mktemp)
+```
