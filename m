@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgproxy: 2.15.0 -> 2.16.0
-Date: Tue, 09 Feb 2021 11:01:37 +0000
-Message-ID: <112501.patch.d858bd54466d@nixpkgs.nixlore.dev>
-In-Reply-To: <112501@nixpkgs.nixlore.dev>
-References: <112501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
+Date: Tue, 09 Feb 2021 11:02:05 +0000
+Message-ID: <112500.rc572791495@nixpkgs.nixlore.dev>
+In-Reply-To: <112500.rc572786631@nixpkgs.nixlore.dev>
+References: <112500@nixpkgs.nixlore.dev> <112500.rc572786631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112501/commits/d858bd54466dc60a814fe5619248da8669a9d46b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#discussion_r572791495
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/imgproxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+> @@ -60,19 +61,22 @@ in rustPlatform.buildRustPackage rec {
+> [...]
+> +    sha256 = "sha256-BUiF89lw/QCbifGVD50VpKUl/U+0Kz/508nSaCAdi2k=";
+> +  };
+>  
+>    sourceRoot = "source/bindings/python";
+>  
+>    nativeBuildInputs = [
+> -    pipInstallHook
+> +    cargo
 
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-index 5197b1d3dffe..cf83b2946aeb 100644
---- a/pkgs/servers/imgproxy/default.nix
-+++ b/pkgs/servers/imgproxy/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "imgproxy";
--  version = "2.15.0";
-+  version = "2.16.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    sha256 = "0p6vy5b6dhv23qnn6sk99hn0j5wiwqpaprsg5jgm2wxb0w2bfz0w";
-+    sha256 = "sha256-HUWDwUt/yHgwzqtQKsQ3DrBAfL8PBqGhFLMwS7ix5qE=";
-     rev = "v${version}";
-   };
- 
--  vendorSha256 = "0jrp778cjr8k8sbal0yn1zy7s9sj534q9i90qv4c29fxd9xw7qgp";
-+  vendorSha256 = "sha256-A03Qdwxv/uUKI4Lfmatqwu1RDH9vKU63Y+x25AdfZXs=";
- 
-   doCheck = false;
- 
+I thought of that first too, but then force a rust/cargo version, and I think we should avoid that.
