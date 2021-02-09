@@ -1,45 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskwarrior-tui: 0.9.10 -> 0.9.12
-Date: Tue, 09 Feb 2021 16:54:37 +0000
-Message-ID: <112536.patch.4cf0fb07a65a@nixpkgs.nixlore.dev>
-In-Reply-To: <112536@nixpkgs.nixlore.dev>
-References: <112536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] firejail: 0.9.62 -> 0.9.64.4
+Date: Tue, 09 Feb 2021 16:57:04 +0000
+Message-ID: <112537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112536/commits/4cf0fb07a65a76583bc164404454738e56e1ef29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112537
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/taskwarrior-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
-index 530d60c76313..ac17713b4000 100644
---- a/pkgs/applications/misc/taskwarrior-tui/default.nix
-+++ b/pkgs/applications/misc/taskwarrior-tui/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "taskwarrior-tui";
--  version = "0.9.10";
-+  version = "0.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "kdheepak";
-     repo = "taskwarrior-tui";
-     rev = "v${version}";
--    sha256 = "sha256-NQzZhWoLeDF7iTgIljbVi0ULAe7DeIn45Cu6bgFCfKQ=";
-+    sha256 = "sha256-JyOqDvI4QMwwqgPAsjXQysPr6ODtJQXWi6M7oVWvd7Y=";
-   };
- 
-   # Because there's a test that requires terminal access
-   doCheck = false;
- 
--  cargoSha256 = "sha256-9qfqQ7zFw+EwY7o35Y6RhBJ8h5eXnTAsdbqo/w0zO5w=";
-+  cargoSha256 = "sha256-iLLFm+YFgQDM0mhk3Q+7dLR5F9QI1AaZZ6QkmAEYogM=";
- 
-   meta = with lib; {
-     description = "A terminal user interface for taskwarrior ";
+Backport of #112439
+
+Fixed CVE-2021-26910 #112423
+
+Cc: @NixOS/nixos-release-managers @mweinelt
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112537
+base-commit: baefb5ca13dc3c53c7926bb92090265b25afee4e
