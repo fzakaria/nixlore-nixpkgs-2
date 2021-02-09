@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: remove hardcoded certificate path for curl
-Date: Tue, 09 Feb 2021 23:20:49 +0000
-Message-ID: <112580.c776311076@nixpkgs.nixlore.dev>
-In-Reply-To: <112580@nixpkgs.nixlore.dev>
-References: <112580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulseeffects: 4.8.4 -> 5.0.0, pulseeffects-legacy: init at 4.8.4
+Date: Tue, 09 Feb 2021 23:22:29 +0000
+Message-ID: <112591.c776311764@nixpkgs.nixlore.dev>
+In-Reply-To: <112591@nixpkgs.nixlore.dev>
+References: <112591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112580#issuecomment-776311076
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112591#issuecomment-776311764
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haha, no worries, I'm on Japanese Standard time, it just happens to be my morning.
-
-Interesting that you went with that dependency and not with
-https://github.com/pma/amqp (it seems to be updated and the most popular for Elixir)
-I have never used amqp so far, so I am not aware of the tradeoffs you might have experienced.
+Does this still need `gst-plugins-good` now that it switched from `pulsesrc` to `pipewiresrc`? Could you try to remove it, test pulseeffects and check the output in the terminal for any messages about missing GStreamer elements?
