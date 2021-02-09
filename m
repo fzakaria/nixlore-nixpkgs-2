@@ -1,19 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
-Date: Tue, 09 Feb 2021 11:58:51 +0000
-Message-ID: <112500.r586468323@nixpkgs.nixlore.dev>
-In-Reply-To: <112500@nixpkgs.nixlore.dev>
-References: <112500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 1.14.2 -> 1.15.0
+Date: Tue, 09 Feb 2021 11:59:05 +0000
+Message-ID: <112506.r586468521@nixpkgs.nixlore.dev>
+In-Reply-To: <112506@nixpkgs.nixlore.dev>
+References: <112506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#pullrequestreview-586468323
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112506#pullrequestreview-586468521
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I like the idea. Can we however also document that in the nixpkgs rust documentation?
+LGTM. Works as expected,
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
