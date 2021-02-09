@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] websocketd: 0.3.1 -> 0.4.1
-Date: Tue, 09 Feb 2021 18:44:32 +0000
-Message-ID: <112554.patch.5a5cb6f28691@nixpkgs.nixlore.dev>
-In-Reply-To: <112554@nixpkgs.nixlore.dev>
-References: <112554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eiskaltdcpp: 2.2.10 -> 2.4.1
+Date: Tue, 09 Feb 2021 18:47:30 +0000
+Message-ID: <112555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112554/commits/5a5cb6f2869143e1117e2693a98db76231bca9ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112555
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/websocketd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+#33248
 
-diff --git a/pkgs/applications/networking/websocketd/default.nix b/pkgs/applications/networking/websocketd/default.nix
-index c287abb0de24..636443c9b858 100644
---- a/pkgs/applications/networking/websocketd/default.nix
-+++ b/pkgs/applications/networking/websocketd/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "websocketd";
--  version = "0.3.1";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "joewalnes";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1qc4yi4kwy7bfi3fb17w58ff0i95yi6m4syldh8j79930syr5y8q";
-+    sha256 = "sha256-cp4iBSQ6Cd0+NPZ2i79Mulg1z17u//OCm3yoArbZEHs=";
-   };
- 
--  vendorSha256 = "05k31z4h3b327mh940zh52im4xfk7kf5phb8b7xp4l9bgckhz4lb";
-+  vendorSha256 = "sha256-i5IPJ3srUXL7WWjBW9w803VSoyjwA5JgPWKsAckPYxY=";
- 
-   doCheck = false;
- 
+I only started the GUI, not the other two binaries and I'm not part of(?) any hubs, so I can't test it much, but it seems to run just fine.
+If anyone actually still uses this, please test.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112555
+base-commit: 4287f5adfa8cc4be5031d1dcef1ac0cde47a7ae5
