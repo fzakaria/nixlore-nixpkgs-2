@@ -1,22 +1,22 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aseq2json: init at 2018-04-28
-Date: Tue, 09 Feb 2021 08:33:08 +0000
-Message-ID: <112416.rc572684782@nixpkgs.nixlore.dev>
-In-Reply-To: <112416.rc572437963@nixpkgs.nixlore.dev>
-References: <112416@nixpkgs.nixlore.dev> <112416.rc572437963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sccache: 0.2.14 -> 0.2.15
+Date: Tue, 09 Feb 2021 08:47:12 +0000
+Message-ID: <112412.c775771567@nixpkgs.nixlore.dev>
+In-Reply-To: <112412@nixpkgs.nixlore.dev>
+References: <112412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112416#discussion_r572684782
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112412#issuecomment-775771567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/aseq2json/default.nix b/pkgs/os-specific/linux/aseq2json/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, lib, fetchFromGitHub, pkg-config, alsaLib, glib, json-glib }:
-> +
-> +let
-> +  repository = fetchFromGitHub {
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-That makes it a lot cleaner, thanks!
+Result of `nixpkgs-review pr 112412` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- sccache
