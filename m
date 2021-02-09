@@ -1,54 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim-shellcheck: init at 2019-07-25
-Date: Tue, 09 Feb 2021 19:56:10 +0000
-Message-ID: <112573.patch.aba9537923aa@nixpkgs.nixlore.dev>
-In-Reply-To: <112573@nixpkgs.nixlore.dev>
-References: <112573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roon-server: 100700710 -> 100800753
+Date: Tue, 09 Feb 2021 19:58:22 +0000
+Message-ID: <112574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112573/commits/aba9537923aab537eee351723a751e734a9c32bf
-X-GitHub-Login: afix-space
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112574
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+https://community.roonlabs.com/t/roon-1-8-is-live/140805/1
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 87d6b1adff0e..2d35ea3371c4 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -7325,6 +7325,18 @@ let
-     meta.homepage = "https://github.com/tpope/vim-sexp-mappings-for-regular-people/";
-   };
- 
-+  vim-shellcheck = buildVimPluginFrom2Nix {
-+    pname = "vim-shellcheck";
-+    version = "2019-07-25";
-+    src = fetchFromGitHub {
-+      owner = "itspriddle";
-+      repo = "vim-shellcheck";
-+      rev = "4346419ac57ef341a15aa39c827c0848f17c6faf";
-+      sha256 = "0j28nqmfjxzhwylp2r1mp5v39fws5jvn7k9maam97mi3j66a9jz5";
-+    };
-+    meta.homepage = "https://github.com/itspriddle/vim-shellcheck/";
-+  };
-+
-   vim-signature = buildVimPluginFrom2Nix {
-     pname = "vim-signature";
-     version = "2018-07-06";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 815d12d0861a..6487a064ed73 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -187,6 +187,7 @@ itchyny/lightline.vim
- itchyny/thumbnail.vim
- itchyny/vim-cursorword
- itchyny/vim-gitbranch
-+itspriddle/vim-shellcheck
- ivanov/vim-ipython
- jackguo380/vim-lsp-cxx-highlight
- jacoborus/tender.vim
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112574
+base-commit: c010b091089819db407bb55dd79312460db7c399
