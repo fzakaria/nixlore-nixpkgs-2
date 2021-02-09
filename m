@@ -1,15 +1,30 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] etebase-server: init at 0.7.0
-Date: Fri, 05 Feb 2021 21:37:34 +0000
-Message-ID: <104003.merged.1612561054@nixpkgs.nixlore.dev>
-In-Reply-To: <104003@nixpkgs.nixlore.dev>
-References: <104003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jstest-gtk: init at master
+Date: Tue, 09 Feb 2021 00:22:17 +0000
+Message-ID: <103687.rc572471031@nixpkgs.nixlore.dev>
+In-Reply-To: <103687.patch.307d94e0e03c@nixpkgs.nixlore.dev>
+References: <103687@nixpkgs.nixlore.dev> <103687.patch.307d94e0e03c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104003
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103687#discussion_r572471031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e248519cb943b5d73b858050cf7ddba95254e400.
+> diff --git a/pkgs/tools/misc/jstest-gtk/default.nix b/pkgs/tools/misc/jstest-gtk/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    rev = "62f6e2d7d44620e503149510c428df9e004c9f3b";
+> +    sha256 = "0icbbhrj5aqljhiavdy3hic60vp0zzfzyg0d6vpjaqkbzd5pv9d8";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkg-config ];
+> +  buildInputs = [ gtkmm3 libsigcxx xorg.libX11 ];
+> +
+> +  meta = with stdenv.lib; {
+
+```suggestion
+  meta = with lib; {
+```
+stdenv.lib got recently deprecated.
