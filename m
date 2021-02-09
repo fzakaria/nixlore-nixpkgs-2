@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] okteta: 0.26.4 -> 0.26.5
-Date: Tue, 09 Feb 2021 09:58:45 +0000
-Message-ID: <112495.patch.5cd325c344d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] osinfo-db-tools: 1.8.0 -> 1.9.0
+Date: Tue, 09 Feb 2021 09:58:46 +0000
+Message-ID: <112495.patch.486ce11fa862@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/5cd325c344d4c4f9f097768d765de203556fc1ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/486ce11fa8624da806649700a15102e0ef23b3a5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/okteta/default.nix | 4 ++--
+ pkgs/tools/misc/osinfo-db-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/okteta/default.nix b/pkgs/applications/editors/okteta/default.nix
-index b2011c5d8e65..296a1eb2ad89 100644
---- a/pkgs/applications/editors/okteta/default.nix
-+++ b/pkgs/applications/editors/okteta/default.nix
+diff --git a/pkgs/tools/misc/osinfo-db-tools/default.nix b/pkgs/tools/misc/osinfo-db-tools/default.nix
+index e7a5d38a9161..cb3e8bd057ad 100644
+--- a/pkgs/tools/misc/osinfo-db-tools/default.nix
++++ b/pkgs/tools/misc/osinfo-db-tools/default.nix
 @@ -4,11 +4,11 @@
  
- mkDerivation rec {
-   pname = "okteta";
--  version = "0.26.4";
-+  version = "0.26.5";
+ stdenv.mkDerivation rec {
+   pname = "osinfo-db-tools";
+-  version = "1.8.0";
++  version = "1.9.0";
  
    src = fetchurl {
-     url = "mirror://kde/stable/okteta/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "00qgzm5mqx0j8f0fznhnw76l9pjyw3lxirvy8ssq59nqqjbb08pg";
-+    sha256 = "sha256-n8ft//c+ewWDr1QLDAUvkiHKPxHqP8NgTCvO2wnCmpc=";
+     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
+-    sha256 = "038q3gzdbkfkhpicj0755mw1q4gbvn57pslpw8n2dp3lds9im0g9";
++    sha256 = "sha256-JV8ch4us7HDDAg/1qcsPa9hhygAJ8kYI31729i1SQ8A=";
    };
  
-   nativeBuildInputs = [ qtscript extra-cmake-modules kdoctools ];
+   nativeBuildInputs = [ meson ninja pkg-config gettext perl python3 ];
