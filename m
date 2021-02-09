@@ -1,86 +1,33 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS: default = {} for submodule not respected
-Date: Tue, 09 Feb 2021 09:55:44 +0000
-Message-ID: <112494@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Merge staging-next into staging
+Date: Tue, 09 Feb 2021 09:58:19 +0000
+Message-ID: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112494
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Setting a submodule default value to `{}` does not actually result in an empty set. Setting no default value leads to the option being *not defined*, but using `default = {};` fills the set with attributes declared in its options.
+###### Motivation for this change
 
-**To Reproduce**
-Minimal example configuration:
-```nix
-# config.nix
-{ ... }:
-let
-  extension = { lib, ... }: {
-    options = with lib; with types; {
-      users.users = mkOption {
-        type = attrsOf (submodule {
-          options.foo = mkOption {
-            description = "a foo extension for users";
-            default = {};
-            type = submodule {
-              options = { bar = mkOption { type = str; }; };
-            };
-          };
-        });
-      };
-    };
-  };
-in
-{
-  imports = [ extension ];
+https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-775698465
 
-  users.users = {
-    extended = {
-      foo = { bar = "baz"; };
-    };
-    vanilla = {};
-  };
-}
-```
-```shell
-$ nix repl -E 'import <nixpkgs/nixos> { configuration = ./config.nix; }'
-nix-repl> config.users.users.extended.foo
-{ bar = "baz"; }
-nix-repl> config.users.users.vanilla.foo
-{ bar = «error: The option `users.users.vanilla.foo.bar' is used but not defined.»; }
-```
-**Expected behavior**
-```shell
-$ nix repl -E 'import <nixpkgs/nixos> { configuration = ./config.nix; }'
-nix-repl> config.users.users.extended.foo
-{ bar = "baz"; }
-nix-repl> config.users.users.vanilla.foo
-{ }
-```
-**Additional context**
+###### Things done
 
-My use case is to extend `users.users.<name>` with a new submodule option (here `foo`), which should only be acted upon if a value is actually set. Following the NixOS manual there is no indication that `default = {}` will still populate the set. Not setting `default` does not help either, because there is no (obvious) way to check if a value has been set, since the `not defined` exception will trigger on evaluation.
-
-Sure, the workaround is to just wrap the submodule in a `nullOr` type and `default = null`
-```nix
-mkOption {
-  description = "a foo extension for users";
-  default = null;
-  type = nullOr (submodule {
-    options = { bar = mkOption { type = str; }; };
-  });
-}
-```
-and check for `null` in the implementation.
-
-This should at least be documented (which it is now, here...), but I'd much prefer that the behavior of `default = {}` was less surprising. I'd submit a PR but I'd need some hand holding to dig through `/lib/modules.nix`, because so far I could not find how exactly it comes that the default empty set is not the final value.
-
-**Notify maintainers**
-@Infinisil @danbst
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112494
+GitHub: https://github.com/NixOS/nixpkgs/pull/112495
+base-commit: 031fc22851a92b4affb4bd0d837e6cd1230e9bc8
