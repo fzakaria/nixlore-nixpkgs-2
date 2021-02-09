@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #112246 from r-ryantm/auto-update/aws-checksums
-Date: Tue, 09 Feb 2021 09:59:59 +0000
-Message-ID: <112495.patch.4d0f64b9e9c6@nixpkgs.nixlore.dev>
-In-Reply-To: <112495@nixpkgs.nixlore.dev>
-References: <112495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] just: 0.8.3 -> 0.8.4
+Date: Tue, 09 Feb 2021 10:00:35 +0000
+Message-ID: <112496.c775815426@nixpkgs.nixlore.dev>
+In-Reply-To: <112496@nixpkgs.nixlore.dev>
+References: <112496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/4d0f64b9e9c6056993e6fcf6e99fed5266a1beda
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112496#issuecomment-775815426
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4d0f64b9e9c6056993e6fcf6e99fed5266a1beda is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 112496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- just
