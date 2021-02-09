@@ -1,42 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] go-swagger: 0.26.0 -> 0.26.1
-Date: Tue, 09 Feb 2021 09:58:59 +0000
-Message-ID: <112495.patch.2118f68aefe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] grafana-agent: 0.11.0 -> 0.12.0
+Date: Tue, 09 Feb 2021 09:59:00 +0000
+Message-ID: <112495.patch.7cb90ef9bbc6@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/2118f68aefe0fdf3ae53644b69d04ed3478680df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/7cb90ef9bbc617548d39841ce97d82278a9853d8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go-swagger/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/monitoring/grafana-agent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/go-swagger/default.nix b/pkgs/development/tools/go-swagger/default.nix
-index 1515dae3391d..94f9b6d8ebe8 100644
---- a/pkgs/development/tools/go-swagger/default.nix
-+++ b/pkgs/development/tools/go-swagger/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+index 520aedf2c3f5..1d5715176cae 100644
+--- a/pkgs/servers/monitoring/grafana-agent/default.nix
++++ b/pkgs/servers/monitoring/grafana-agent/default.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "go-swagger";
--  version = "0.26.0";
-+  version = "0.26.1";
+   pname = "grafana-agent";
+-  version = "0.11.0";
++  version = "0.12.0";
  
    src = fetchFromGitHub {
-     owner = "go-swagger";
-     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-mBBjZRjaD1m6sIKR1/MRAKW25bGVNihxBwQMbw/lby4=";
-+    sha256 = "sha256-gA7YpzroIP26u/kmbwlcYkWVfeJ8YDEAl0H9GGQrXA8=";
+     owner = "grafana";
+     repo = "agent";
+-    sha256 = "092ry9gq9fpkkgsdymfwzdxz982pp0ljf2gs6mp419ivvllzwhiv";
++    sha256 = "sha256-kWl6wkyN/ytnct2MseZ5FQgOL2WeGJDFPPGJxkdcDX8=";
    };
  
--  vendorSha256 = "sha256-Am0ypcViUcAcf96qv5qE7K3FvQuQs1XlpIqZf2upWyc=";
-+  vendorSha256 = "sha256-eRcE6ai7076HqTWRJ8zKoV6/PJRgUpKvKF+0T7MgLQE=";
- 
-   doCheck = false;
- 
+   vendorSha256 = null;
