@@ -1,68 +1,114 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.cryptography: 3.3.2 -> 3.4.2
-Date: Tue, 09 Feb 2021 10:47:25 +0000
-Message-ID: <112500.patch.da73f94622f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doc: describe cargoSetupHook in the Rust section
+Date: Tue, 09 Feb 2021 10:47:26 +0000
+Message-ID: <112500.patch.198dd7763522@nixpkgs.nixlore.dev>
 In-Reply-To: <112500@nixpkgs.nixlore.dev>
 References: <112500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500/commits/da73f94622f309b13230c50c0ec93c22c705c4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500/commits/198dd776352220e1f3e50c0714874425adaeaa77
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backwards incompatible changes: Support for Python 2 has been removed.
-Note: This isn't a problem for Nixpkgs because
-pythonPackages.cryptography is frozen at version 3.3.2.
-
-Other important packaging changes: "Cryptography now incorporates Rust
-code. Users building cryptography themselves will need to have the Rust
-toolchain installed. Users who use an officially produced wheel will not
-need to make any changes. The minimum supported Rust version is 1.45.0."
 ---
- .../python-modules/cryptography/default.nix   | 26 +++++++++++++------
- .../python-modules/cryptography/vectors.nix   |  2 +-
- 2 files changed, 19 insertions(+), 9 deletions(-)
+ doc/languages-frameworks/rust.section.md | 98 ++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index eb4eba0f5879..d64f4a9792bf 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -2,8 +2,8 @@
- , buildPythonPackage
- , fetchPypi
- , fetchpatch
--, isPy27
--, ipaddress
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 8f6db28ab4d6..e9850111376d 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -237,6 +237,104 @@ rustPlatform.buildRustPackage rec {
+ }
+ ```
+ 
++## Compiling non-Rust packages that include Rust code
++
++Several non-Rust packages incorporate Rust code for performance- or
++security-sensitive parts. `rustPlatform` exposes several functions and
++hooks that can be used to integrate Cargo in non-Rust packages.
++
++### Vendoring of dependencies
++
++Since network access is not allowed in sandboxed builds, Rust crate
++dependencies need to be retrieved using a fetcher. `rustPlatform`
++provides the `fetchCargoTarball` fetcher, which vendors all
++dependencies of a crate. This fetcher can be used jointly with
++`cargoSetupHook` to vendor dependencies in derivations that do not use
++`buildRustPackage`.
++
++In the following partial example, `fetchCargoTarball` and
++`cargoSetupHook` are used to vendor dependencies in the Python
++`tokenizers` derivation. The `tokenizers` Python package is in the
++`source/bindings/python` directory of the project's source archive. We
++use `fetchCargoTarball` to retrieve the dependencies specified in
++`source/bidings/Cargo.{lock,toml}`. The resulting path is assigned to
++the `cargoDeps` attribute, which is used by `cargoSetupHook` to
++configure Cargo.
++
++```nix
++{ fetchFromGitHub
++, buildPythonPackage
 +, rustPlatform
 +, setuptools-rust
- , openssl
- , cryptography_vectors
- , darwin
-@@ -13,27 +13,38 @@
- , isPyPy
- , cffi
- , pytest
-+, pytest-subtests
- , pretend
- , iso8601
- , pytz
- , hypothesis
--, enum34
- }:
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "3.3.2"; # Also update the hash in vectors.nix
++}:
++
++buildPythonPackage rec {
++  pname = "tokenizers";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "huggingface";
++    repo = pname;
++    rev = "python-v${version}";
++    hash = "sha256-rQ2hRV52naEf6PvRsWVCTN7B1oXAQGmnpJw4iIdhamw=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src sourceRoot;
++    name = "${pname}-${version}";
++    hash = "sha256-BoHIN/519Top1NUBjpB/oEMqi86Omt3zTQcXFWqrek0=";
++  };
++
++  sourceRoot = "source/bindings/python";
++
++  nativeBuildInputs = [ setuptools-rust ] ++ (with rustPlatform; [
++    cargoSetupHook
++    rust.cargo
++    rust.rustc
++  ]);
++
++  # ...
++}
++```
++
++In some projects, the Rust crate is not in the main source directory
++of the projects. In such cases, the `cargoRoot` attribute can be used
++to specify the crate's directory relative to `sourceRoot`. In the
++following example, the crate is in `src/rust`, as specified in the
++`cargoRoot` attribute. Note that we also need to specify the correct
++path for `fetchCargoTarball`.
++
++```nix
++
++{ buildPythonPackage
++, fetchPypi
++, rustPlatform
++, setuptools-rust
++, openssl
++}:
++
++buildPythonPackage rec {
++  pname = "cryptography";
 +  version = "3.4.2"; # Also update the hash in vectors.nix
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1vcvw4lkw1spiq322pm1256kail8nck6bbgpdxx3pqa905wd6q2s";
++
++  src = fetchPypi {
++    inherit pname version;
 +    sha256 = "1i1mx5y9hkyfi9jrrkcw804hmkcglxi6rmf7vin7jfnbr2bf4q64";
-   };
- 
++  };
++
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
 +    sourceRoot = "${pname}-${version}/${cargoRoot}";
@@ -72,44 +118,10 @@ index eb4eba0f5879..d64f4a9792bf 100644
 +
 +  cargoRoot = "src/rust";
 +
-   outputs = [ "out" "dev" ];
++  # ...
++}
++```
++
+ ## Compiling Rust crates using Nix instead of Cargo
  
-   nativeBuildInputs = lib.optionals (!isPyPy) [
-     cffi
--  ];
-+    rustPlatform.cargoSetupHook
-+    setuptools-rust
-+  ] ++ (with rustPlatform; [ rust.cargo rust.rustc ]);
- 
-   buildInputs = [ openssl ]
-              ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-@@ -42,8 +53,6 @@ buildPythonPackage rec {
-     six
-   ] ++ lib.optionals (!isPyPy) [
-     cffi
--  ] ++ lib.optionals isPy27 [
--    ipaddress enum34
-   ];
- 
-   checkInputs = [
-@@ -52,6 +61,7 @@ buildPythonPackage rec {
-     iso8601
-     pretend
-     pytest
-+    pytest-subtests
-     pytz
-   ];
- 
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index f9b7c525237a..16151a841242 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -7,7 +7,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1yhaps0f3h2yjb6lmz953z1l1d84y9swk4k3gj9nqyk4vbx5m7cc";
-+    sha256 = "0i888rrfn7116lj7f2nr4amd2z45sk6866zizjfpsn5wh2713cls";
-   };
- 
-   # No tests included
+ ### Simple operation
