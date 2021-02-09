@@ -1,23 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: run pre/postConfigure hooks
-Date: Tue, 09 Feb 2021 15:03:07 +0000
-Message-ID: <112524.c776005168@nixpkgs.nixlore.dev>
-In-Reply-To: <112524@nixpkgs.nixlore.dev>
-References: <112524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] montserrat: 1.0 -> 7.210
+Date: Tue, 09 Feb 2021 15:08:40 +0000
+Message-ID: <112527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112524#issuecomment-776005168
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112527
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112524` at 798f9f2a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages built:
+- Bump version to `7.210`
+- nixpkgs-fmt
 
-- hydra-unstable <https://gist.github.com/c425d6b63e6d13986b31fe32eb5a801b>
-- lowdown <https://gist.github.com/0a9bd692fbafdb566bee578c56c3983e>
-- nix-update <https://gist.github.com/911b290c0b0fd641383fdc5e4c3fbc3e>
-- nixFlakes <https://gist.github.com/0cbd561c55da15cd4841128a3afc271c> (nixUnstable)
-- nixpkgs-review <https://gist.github.com/036eb16c0c99cd843c6dccd20eda9cdd>
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112527
+base-commit: 8199872bba4fdb836c093b58ee4092266fec5592
