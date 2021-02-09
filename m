@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Slabity" <Slabity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-checksums: 0.1.10 -> 0.1.11
-Date: Tue, 09 Feb 2021 01:07:50 +0000
-Message-ID: <112246.merged.1612832870@nixpkgs.nixlore.dev>
-In-Reply-To: <112246@nixpkgs.nixlore.dev>
-References: <112246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpaper: unstable-2020-03-30 -> unstable-2020-10-11
+Date: Tue, 09 Feb 2021 01:08:26 +0000
+Message-ID: <112364.c775576435@nixpkgs.nixlore.dev>
+In-Reply-To: <112364@nixpkgs.nixlore.dev>
+References: <112364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112246
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112364#issuecomment-775576435
+X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d0f64b9e9c6056993e6fcf6e99fed5266a1beda.
+> Please change the commit message to read `glpaper: unstable-2020-03-30 -> newVersion` and update the `version` in the package to be `unstable-date-of-the-commit`.
+
+Done. Changed version and commit to `unstable-2020-10-11`
