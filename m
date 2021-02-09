@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2021.2.1 -> 2021.2.2
-Date: Tue, 09 Feb 2021 02:13:43 +0000
-Message-ID: <112446.c775603237@nixpkgs.nixlore.dev>
-In-Reply-To: <112446@nixpkgs.nixlore.dev>
-References: <112446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-prezto: make zshrc aware of where zsh-prezto is installed
+Date: Tue, 09 Feb 2021 02:16:04 +0000
+Message-ID: <112448.merged.1612836964@nixpkgs.nixlore.dev>
+In-Reply-To: <112448@nixpkgs.nixlore.dev>
+References: <112448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112446#issuecomment-775603237
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112448
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test home-assistant
+Merged into master as f34aeeab8cf46b894f2a5c63a13c9b0637a1b6d6.
