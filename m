@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yad: 7.2 -> 7.3
-Date: Tue, 09 Feb 2021 19:27:03 +0000
-Message-ID: <112564.patch.18a0bb1447c0@nixpkgs.nixlore.dev>
-In-Reply-To: <112564@nixpkgs.nixlore.dev>
-References: <112564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.transformers: 4.2.2 -> 4.3.2
+Date: Tue, 09 Feb 2021 19:36:47 +0000
+Message-ID: <112565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112564/commits/18a0bb1447c0be7b0ed5e8fa18077a124af9a7f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112565
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
-index 84d4833d63e4..29f1ed6d3d0e 100644
---- a/pkgs/tools/misc/yad/default.nix
-+++ b/pkgs/tools/misc/yad/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yad";
--  version = "7.2";
-+  version = "7.3";
- 
-   src = fetchFromGitHub {
-     owner = "v1cont";
-     repo = "yad";
-     rev = "v${version}";
--    sha256 = "0ih97hrcra2bg8q19b8819hip1p424z1vj61cl1ym5p477rp37yx";
-+    sha256 = "sha256-3y3QLqUWBSJ9BLI8gd0LQ9SxNhcj5dXpz8Y2Hi2iCwU=";
-   };
- 
-   configureFlags = [
+Changelog:
+
+https://github.com/huggingface/transformers/releases/tag/v4.3.0
+https://github.com/huggingface/transformers/releases/tag/v4.3.1
+https://github.com/huggingface/transformers/releases/tag/v4.3.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112565
+base-commit: c010b091089819db407bb55dd79312460db7c399
