@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stgit: 0.23 -> 1.0
-Date: Tue, 09 Feb 2021 16:34:25 +0000
-Message-ID: <112533.patch.8abf248dd3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <112533@nixpkgs.nixlore.dev>
-References: <112533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluetooth: add support for disabling plugins
+Date: Tue, 09 Feb 2021 16:39:31 +0000
+Message-ID: <112493.rc573043583@nixpkgs.nixlore.dev>
+In-Reply-To: <112493.patch.fe109b7b2998@nixpkgs.nixlore.dev>
+References: <112493@nixpkgs.nixlore.dev> <112493.patch.fe109b7b2998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112533/commits/8abf248dd3b171044e13df0c54a064f402a07290
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112493#discussion_r573043583
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/stgit/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+> @@ -38,88 +59,78 @@ in {
+> [...]
+> +      ++ optional cfg.hsphfpd.enable pkgs.hsphfpd;
+> +    systemd.packages = [ package ];
+>  
+>      systemd.services = {
+> -      bluetooth = {
+> +      bluetooth =
+> +        let
+> +          # `man bluetoothd` will refer to main.conf in the nix store but bluez will in fact load the configuration file at /etc/bluetooth/main.conf so force it here to avoid any ambiguity and things suddenly breaking if/when the bluez derivation is changed.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-index 4ee92c1d5e6a..10ff4390c424 100644
---- a/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "stgit";
--  version = "0.23";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ctmarinas";
-     repo = "stgit";
-     rev = "v${version}";
--    sha256 = "1r9y8qnl6kdvq61788pnfhhgyv2xrnyrizbhy4qz4l1bpqkwfr2r";
-+    sha256 = "0nc388hi362rks9q60yvs2gbbf9v6qp031c0linv29wdqvavwva1";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+269 characters, is that the autoformatter? seems excessive.
