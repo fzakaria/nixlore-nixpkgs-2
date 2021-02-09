@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openlp: init at 2.4.6
-Date: Tue, 09 Feb 2021 19:35:25 +0000
-Message-ID: <91291.rc573180017@nixpkgs.nixlore.dev>
-In-Reply-To: <91291.patch.80f006170db3@nixpkgs.nixlore.dev>
-References: <91291@nixpkgs.nixlore.dev> <91291.patch.80f006170db3@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 20:29:08 +0000
+Message-ID: <91291.rc573213848@nixpkgs.nixlore.dev>
+In-Reply-To: <91291.rc573180017@nixpkgs.nixlore.dev>
+References: <91291@nixpkgs.nixlore.dev> <91291.rc573180017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#discussion_r573180017
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#discussion_r573213848
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  openlp = libsForQt5.callPackage ../applications/misc/openlp { };
 > +  openlpFull = openlp.override {
 
-different name attribute is needed as well for nix-env
+I fixed it.
