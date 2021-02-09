@@ -1,35 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] pcmanfm: 1.3.1 -> 1.3.2
-Date: Tue, 09 Feb 2021 09:59:30 +0000
-Message-ID: <112495.patch.01d6a70116a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] satysfi: 0.0.5 -> 0.0.6
+Date: Tue, 09 Feb 2021 09:59:31 +0000
+Message-ID: <112495.patch.c0d9f38b75b1@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/01d6a70116a9e2cc5afd7e3b102ff713e3b56f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/c0d9f38b75b177d194f840fbd5f6c79427161763
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pcmanfm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/typesetting/satysfi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/pcmanfm/default.nix b/pkgs/applications/misc/pcmanfm/default.nix
-index da1c79865a77..474fddb25201 100644
---- a/pkgs/applications/misc/pcmanfm/default.nix
-+++ b/pkgs/applications/misc/pcmanfm/default.nix
-@@ -7,10 +7,10 @@ let
-   inherit (lib) optional;
+diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
+index 03ce2eb5ee80..b175704f7102 100644
+--- a/pkgs/tools/typesetting/satysfi/default.nix
++++ b/pkgs/tools/typesetting/satysfi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchzip, fetchFromGitHub, ruby, dune_2, ocamlPackages
++{ lib, stdenv, fetchFromGitHub, ruby, dune_2, ocamlPackages
+ , ipaexfont, junicode, lmodern, lmmath
+ }:
+ let
+@@ -35,12 +35,12 @@ let
  in
- stdenv.mkDerivation rec {
--  name = "pcmanfm-1.3.1";
-+  name = "pcmanfm-1.3.2";
-   src = fetchurl {
-     url = "mirror://sourceforge/pcmanfm/${name}.tar.xz";
--    sha256 = "0mb8hg76x1z0szdyl0w7jpz0bdblc6a29is1vvnh79z37qxh8138";
-+    sha256 = "sha256-FMt7JHSTxMzmX7tZAmEeOtAKeocPvB5QrcUEKMUUDPc=";
-   };
+   stdenv.mkDerivation rec {
+     pname = "satysfi";
+-    version = "0.0.5";
++    version = "0.0.6";
+     src = fetchFromGitHub {
+       owner = "gfngfn";
+       repo = "SATySFi";
+       rev = "v${version}";
+-      sha256 = "1y72by6d15bc6qb1lv1ch6cm1i74gyr0w127nnvs2s657snm0y1n";
++      sha256 = "1wdmcz2b7v37msmsvjvbyj7x5a80qfws8a7w72q0g5959pw5fdxj";
+       fetchSubmodules = true;
+     };
  
-   buildInputs = [ glib gtk libfm' libX11 pango gnome3.adwaita-icon-theme ];
+@@ -70,6 +70,7 @@ in
+     meta = with lib; {
+       homepage = "https://github.com/gfngfn/SATySFi";
+       description = "A statically-typed, functional typesetting system";
++      changelog = "https://github.com/gfngfn/SATySFi/blob/v${version}/CHANGELOG.md";
+       license = licenses.lgpl3;
+       maintainers = [ maintainers.mt-caret maintainers.marsam ];
+       platforms = platforms.all;
