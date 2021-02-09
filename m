@@ -1,31 +1,80 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] satysfi: update license
-Date: Tue, 09 Feb 2021 09:59:35 +0000
-Message-ID: <112495.patch.81a0660e1ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] firefox: remove flash support
+Date: Tue, 09 Feb 2021 09:59:36 +0000
+Message-ID: <112495.patch.76dc1086dc3f@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/81a0660e1ab952eb6b9f299bfd89c788b6703eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/76dc1086dc3f4fe74b7c3866c5768730d39c2a88
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/satysfi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/browsers/firefox/wrapper.nix   | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
-index b175704f7102..73370eb011e4 100644
---- a/pkgs/tools/typesetting/satysfi/default.nix
-+++ b/pkgs/tools/typesetting/satysfi/default.nix
-@@ -71,7 +71,7 @@ in
-       homepage = "https://github.com/gfngfn/SATySFi";
-       description = "A statically-typed, functional typesetting system";
-       changelog = "https://github.com/gfngfn/SATySFi/blob/v${version}/CHANGELOG.md";
--      license = licenses.lgpl3;
-+      license = licenses.lgpl3Only;
-       maintainers = [ maintainers.mt-caret maintainers.marsam ];
-       platforms = platforms.all;
-     };
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 31cfe0247ee4..96a4e15adf87 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -2,7 +2,6 @@
+ , replace, fetchurl, zip, unzip, jq, xdg-utils, writeText
+ 
+ ## various stuff that can be plugged in
+-, flashplayer, hal-flash
+ , ffmpeg, xorg, alsaLib, libpulseaudio, libcanberra-gtk2, libglvnd, libnotify
+ , gnome3/*.gnome-shell*/
+ , browserpass, chrome-gnome-shell, uget-integrator, plasma5Packages, bukubrow, pipewire
+@@ -47,28 +46,31 @@ let
+     assert forceWayland -> (browser ? gtk3); # Can only use the wayland backend if gtk3 is being used
+ 
+     let
+-      enableAdobeFlash = cfg.enableAdobeFlash or false;
+       ffmpegSupport = browser.ffmpegSupport or false;
+       gssSupport = browser.gssSupport or false;
+       alsaSupport = browser.alsaSupport or false;
+       pipewireSupport = browser.pipewireSupport or false;
+ 
++      # FIXME: This should probably be an assertion now?
+       plugins =
+         let
+           removed = lib.filter (a: builtins.hasAttr a cfg) [
+-            "enableVLC"
++            "enableAdobeFlash"
++            "enableAdobeReader"
++            "enableBluejeans"
+             "enableDjvu"
++            "enableFriBIDPlugin"
++            "enableGoogleTalkPlugin"
+             "enableMPlayer"
+-            "jre"
++            "enableVLC"
+             "icedtea"
+-            "enableGoogleTalkPlugin"
+-            "enableFriBIDPlugin"
+-            "enableBluejeans"
+-            "enableAdobeReader"
++            "jre"
+           ];
+-        in if removed != []
+-           then throw "Your configuration mentions ${lib.concatMapStringsSep ", " (p: browserName + "." + p) removed}. All plugin related options, except for the adobe flash player, have been removed, since Firefox from version 52 onwards no longer supports npapi plugins (see https://support.mozilla.org/en-US/kb/npapi-plugins)."
+-           else lib.optional enableAdobeFlash flashplayer;
++        in if removed != [] then
++          throw "Your configuration mentions ${lib.concatMapStringsSep ", " (p: browserName + "." + p) removed}. All plugin related options have been removed, since Firefox from version 52 onwards no longer supports npapi plugins (see https://support.mozilla.org/en-US/kb/npapi-plugins)."
++        else
++          []
++        ;
+ 
+       nativeMessagingHosts =
+         ([ ]
+@@ -88,7 +90,6 @@ let
+             ++ lib.optional useGlvnd libglvnd
+             ++ lib.optionals (cfg.enableQuakeLive or false)
+             (with xorg; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib ])
+-            ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash
+             ++ lib.optional (config.pulseaudio or true) libpulseaudio
+             ++ lib.optional alsaSupport alsaLib
+             ++ pkcs11Modules;
