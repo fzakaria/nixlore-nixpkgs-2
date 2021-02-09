@@ -1,56 +1,32 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ceph: bluestore doesn't work
-Date: Tue, 09 Feb 2021 21:50:43 +0000
-Message-ID: <112589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-cacher-ng: 3.5 -> 3.6
+Date: Tue, 09 Feb 2021 22:00:38 +0000
+Message-ID: <112588.c776272351@nixpkgs.nixlore.dev>
+In-Reply-To: <112588@nixpkgs.nixlore.dev>
+References: <112588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112589
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112588#issuecomment-776272351
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Using ceph-volume to create a new bluestore-backed OSD doesn't work.
+Result of `nixpkgs-review pr 112588` at 73bb0589 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ceph-volume lvm create --data /dev/sda --bluestore --no-systemd
+  1 package built:
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+- apt-cacher-ng <https://gist.github.com/816bd36868232f27efe80ee20b3efa84>
 
-A new Bluestore OSD (on LVM) is successfully provisioned.
+  1 suggestion:
 
-Switching RocksDB to the Ceph-bundled copy rather than the OS version makes it work. I note that the Ceph NixOS test uses filestore instead.
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-@adevress @alexanderkjeldaas @johanot @krav
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.89, NixOS, 21.03pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - nixpkgs: `/home/lukegb/depot/third_party/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: ceph
-# a list of nixos modules affected by the problem
-module: ceph
+Near pkgs/servers/http/apt-cacher-ng/default.nix:31:5:
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112589
+   |
+31 |     license = licenses.gpl2;
+   |     ^
+```
