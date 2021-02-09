@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [20.09] Staging
-Date: Tue, 09 Feb 2021 08:07:31 +0000
-Message-ID: <112373.c775750697@nixpkgs.nixlore.dev>
-In-Reply-To: <112373@nixpkgs.nixlore.dev>
-References: <112373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: 1.18.0 -> 1.19.0
+Date: Tue, 09 Feb 2021 08:09:40 +0000
+Message-ID: <112450.rc572670115@nixpkgs.nixlore.dev>
+In-Reply-To: <112450.patch.9b3c33bc44f3@nixpkgs.nixlore.dev>
+References: <112450@nixpkgs.nixlore.dev> <112450.patch.9b3c33bc44f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112373#issuecomment-775750697
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112450#discussion_r572670115
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nomeata openmolcas [fails](https://hydra.nixos.org/build/136649617/nixlog/1). This seems to be caused by the openblas update. Could you have a look?
+> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+> @@ -28,19 +28,14 @@ let
+> [...]
+>      url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
+> -    sha256 = "0k995rn96xkplrapz5k648j651wc43kq817xk1x8280h16gsfxa6";
+> +    sha256 = "sha256-uszZAjANNUWBzVrTzEnapJIdVftBaliD4hh1D+8WbRU=";
+>    };
+>  
+>    patches = [
+> -    # Fix documentation to be reproducible.
+> -    (fetchpatch {
+
+Please remove fetchpatch from inputs.
