@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Zhenya Vinogradov" <zhenyavinogradov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] psmisc: 23.3 -> 23.4
-Date: Tue, 09 Feb 2021 09:59:33 +0000
-Message-ID: <112495.patch.bebd399724bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] nixos/oauth2_proxy_nginx: specify hostname in X-Auth-Request-Redirect
+Date: Tue, 09 Feb 2021 09:59:34 +0000
+Message-ID: <112495.patch.cc26d8592f6c@nixpkgs.nixlore.dev>
 In-Reply-To: <112495@nixpkgs.nixlore.dev>
 References: <112495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/bebd399724bc21225299a211e27fa02f2f4d5cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112495/commits/cc26d8592f6c6fb39b8ac8b4ad83a73df71675bc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/psmisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes redirection after signing in when you use a single oauth2_proxy
+instance for multiple domains.
 
-diff --git a/pkgs/os-specific/linux/psmisc/default.nix b/pkgs/os-specific/linux/psmisc/default.nix
-index 0902ce3d612a..4cf3e1f7dd1b 100644
---- a/pkgs/os-specific/linux/psmisc/default.nix
-+++ b/pkgs/os-specific/linux/psmisc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "psmisc";
--  version = "23.3";
-+  version = "23.4";
- 
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1132xvrldv0dar2mf221mv5kvajq0v6yrq8k3nl0wslnh5baa0r0";
-+    sha256 = "sha256-s7omgtsNooYqhr4JUTZ6WCtPaZVC1ujJGz6KxUBWIs8=";
-   };
- 
-   nativeBuildInputs = [ autoconf automake gettext ];
+X-Auth-Request-Redirect header is used to decide which URL to redirect
+to after signing in. Specifying `request_uri` is enough in case you
+need to redirect to the same domain that serves oauth2 callback
+endpoint, but with multiple domains the you should include the scheme
+and the host.
+---
+ nixos/modules/services/security/oauth2_proxy_nginx.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+index be6734f439f3..553638ad4965 100644
+--- a/nixos/modules/services/security/oauth2_proxy_nginx.nix
++++ b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+@@ -31,7 +31,7 @@ in
+         proxyPass = cfg.proxy;
+         extraConfig = ''
+           proxy_set_header X-Scheme                $scheme;
+-          proxy_set_header X-Auth-Request-Redirect $request_uri;
++          proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
+         '';
+       };
+       locations."/oauth2/auth" = {
