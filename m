@@ -1,27 +1,23 @@
-From: "jorsn" <jorsn@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openlp: init at 2.4.6
-Date: Tue, 09 Feb 2021 19:16:40 +0000
-Message-ID: <91291.rc573162821@nixpkgs.nixlore.dev>
-In-Reply-To: <91291.rc572466785@nixpkgs.nixlore.dev>
-References: <91291@nixpkgs.nixlore.dev> <91291.rc572466785@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 19:35:25 +0000
+Message-ID: <91291.rc573180017@nixpkgs.nixlore.dev>
+In-Reply-To: <91291.patch.80f006170db3@nixpkgs.nixlore.dev>
+References: <91291@nixpkgs.nixlore.dev> <91291.patch.80f006170db3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#discussion_r573162821
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#discussion_r573180017
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openlp/default.nix b/pkgs/applications/misc/openlp/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +# qt deps
-> +, qtbase, qttools, qtmultimedia
-> +
-> +# optional deps
-> +, pdfSupport ? false, mupdf ? null, ghostscript ? null
-> +, presentationSupport ? false, libreoffice-unwrapped ? null, enableVlc ? false
-> +, gstreamerSupport ? false, gst_all_1 ? null, gstPlugins ? (gst: [
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27479,6 +27479,14 @@ in
+>  
+>    octopus = callPackage ../applications/science/chemistry/octopus { };
+>  
+> +  openlp = libsForQt5.callPackage ../applications/misc/openlp { };
+> +  openlpFull = openlp.override {
 
-I removed ghostscript and all `null`s, and added a real check for a non-empty gstPlugin list in 660a3abb0850535093bff14b1c8bca56a6ef8cb1. I also renamed `enableVlc` to `vlcSupport` to be consistent.
+different name attribute is needed as well for nix-env
