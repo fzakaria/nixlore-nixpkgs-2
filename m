@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zef: 0.9.4 -> 0.11.4
-Date: Tue, 09 Feb 2021 20:41:03 +0000
-Message-ID: <112578.patch.26488dcb0709@nixpkgs.nixlore.dev>
-In-Reply-To: <112578@nixpkgs.nixlore.dev>
-References: <112578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smlpkg: init at 0.1.5
+Date: Tue, 09 Feb 2021 20:44:13 +0000
+Message-ID: <112558.c776230865@nixpkgs.nixlore.dev>
+In-Reply-To: <112558@nixpkgs.nixlore.dev>
+References: <112558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112578/commits/26488dcb0709e86650a5edce2e99cc63a4c424c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112558#issuecomment-776230865
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/zef.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112558` at 0e0f98fd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
-index 860ffc0aea0a..5eccebf02452 100644
---- a/pkgs/development/interpreters/rakudo/zef.nix
-+++ b/pkgs/development/interpreters/rakudo/zef.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zef";
--  version = "0.9.4";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "ugexe";
-     repo = "zef";
-     rev = "v${version}";
--    sha256 = "0h3lbznzxqmsv2816vr6y244sfdchj13yhbav86zy2m79p8b5lgq";
-+    sha256 = "sha256-wccVMEUAfTWs/8hnrT7nrxfYPHyNl+lXt+KUDkyplto=";
-   };
- 
-   buildInputs = [ rakudo makeWrapper ];
+  1 package failed to build:
+
+- smlpkg
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/tools/package-management/smlpkg/default.nix:30:3:
+```
+   |
+30 |   checkPhase = ''
+   |   ^
+```
