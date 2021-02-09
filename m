@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.3.2 -> 3.4.2
-Date: Tue, 09 Feb 2021 18:21:32 +0000
-Message-ID: <112402.rc573126091@nixpkgs.nixlore.dev>
-In-Reply-To: <112402.rc572280599@nixpkgs.nixlore.dev>
-References: <112402@nixpkgs.nixlore.dev> <112402.rc572280599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blinkstick: 1.1.8 -> 1.2.0
+Date: Tue, 09 Feb 2021 19:07:40 +0000
+Message-ID: <112279.rc573157321@nixpkgs.nixlore.dev>
+In-Reply-To: <112279.rc571638657@nixpkgs.nixlore.dev>
+References: <112279@nixpkgs.nixlore.dev> <112279.rc571638657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112402#discussion_r573126091
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112279#discussion_r573157321
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -35,15 +34,13 @@ buildPythonPackage rec {
->      cffi
->    ];
+> diff --git a/pkgs/development/python-modules/blinkstick/default.nix b/pkgs/development/python-modules/blinkstick/default.nix
+> @@ -2,29 +2,29 @@
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "3edf4b83a3fa1a7bd953b452b76542d54285ff6f1145b6e19f9b5438120fa408";
+> +    sha256 = "0rdk3i81s6byw23za0bxvkh7sj5l16qxxgc2c53qjg3klc24wcm9";
+>    };
 >  
-> -  buildInputs = [ openssl ]
-> +  buildInputs = [ openssl setuptools-rust ]
+> -  patches = [
+> -    (fetchpatch {
 
-nativeBuildInputs
+Thanks for the hint. Removed.
