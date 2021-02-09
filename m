@@ -1,17 +1,27 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
-Date: Tue, 09 Feb 2021 10:57:36 +0000
-Message-ID: <112500.c775854738@nixpkgs.nixlore.dev>
-In-Reply-To: <112500@nixpkgs.nixlore.dev>
-References: <112500@nixpkgs.nixlore.dev>
+Date: Tue, 09 Feb 2021 11:00:09 +0000
+Message-ID: <112500.rc572790317@nixpkgs.nixlore.dev>
+In-Reply-To: <112500.rc572786631@nixpkgs.nixlore.dev>
+References: <112500@nixpkgs.nixlore.dev> <112500.rc572786631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#issuecomment-775854738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#discussion_r572790317
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The hook is cargo/rust version dependent, not? Maybe then keep it as a part of `rustPlatform` so we don't mix rust/cargo versions in a build.
+> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+> @@ -60,19 +61,22 @@ in rustPlatform.buildRustPackage rec {
+> [...]
+> +    sha256 = "sha256-BUiF89lw/QCbifGVD50VpKUl/U+0Kz/508nSaCAdi2k=";
+> +  };
+>  
+>    sourceRoot = "source/bindings/python";
+>  
+>    nativeBuildInputs = [
+> -    pipInstallHook
+> +    cargo
 
-It should be, the hook is defined in `make-rust-platform.nix`, and uses rust/cargo from the Rust platform. Or did you mean in the `tokenizers` derivation (let it take `rustPlatform` as an argument)?
+They are not required here for the hook. They are required by the actual build, so they should probably be propagated native inputs from `setuptools-rust`.
