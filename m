@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
-Date: Tue, 09 Feb 2021 23:32:58 +0000
-Message-ID: <112434.c776316584@nixpkgs.nixlore.dev>
-In-Reply-To: <112434@nixpkgs.nixlore.dev>
-References: <112434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nomad: 0.12.9 -> 0.12.10, 1.0.2 -> 1.0.3, drop 0.11
+Date: Tue, 09 Feb 2021 23:44:12 +0000
+Message-ID: <112233.merged.1612914252@nixpkgs.nixlore.dev>
+In-Reply-To: <112233@nixpkgs.nixlore.dev>
+References: <112233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#issuecomment-776316584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- python37Packages.angr
-- python37Packages.cle
-- python37Packages.pyxbe
-- python38Packages.angr
-- python38Packages.cle
-- python38Packages.pyxbe
-- python39Packages.angr
-- python39Packages.cle
-- python39Packages.pyxbe
+Merged into master as 8d7a505faf9976a80551c20159abc729caea189d.
