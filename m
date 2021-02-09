@@ -1,38 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metal: 2.1.1 -> 2.1.2
-Date: Tue, 09 Feb 2021 12:43:28 +0000
-Message-ID: <112512.patch.9bfdb4b17ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <112512@nixpkgs.nixlore.dev>
-References: <112512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwl: init at 0.1
+Date: Tue, 09 Feb 2021 12:44:29 +0000
+Message-ID: <112509.c775910029@nixpkgs.nixlore.dev>
+In-Reply-To: <112509@nixpkgs.nixlore.dev>
+References: <112509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112512/commits/9bfdb4b17ff893bfaaca576f2b3131f8339bcbac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112509#issuecomment-775910029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/metal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/libraries/metal/default.nix b/pkgs/development/libraries/metal/default.nix
-index 18b1f116b876..b98ae8e217c7 100644
---- a/pkgs/development/libraries/metal/default.nix
-+++ b/pkgs/development/libraries/metal/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, cmake }:
- stdenv.mkDerivation rec {
-   pname = "metal";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "brunocodutra";
-     repo = "metal";
-     rev = "v${version}";
--    sha256 = "07n1aqyaixbd66l24km5ip3pkmidkx9m3saygf7cfp6vvbgmi42l";
-+    sha256 = "sha256-1I+EZtIz/2y4+dJGBONhTlUQGHgRdvXc1ZAOC9pmStw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Result of `nixpkgs-review pr 112509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and already failed to build on hydra master:
+
+- dwl: log https://termbin.com/5lae <https://termbin.com/5lae>
