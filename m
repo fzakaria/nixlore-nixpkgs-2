@@ -1,74 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pysmt: init at 0.9.0
-Date: Tue, 09 Feb 2021 07:52:59 +0000
-Message-ID: <112481.patch.1c7c55a94d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.claripy: init at 9.0.5739
+Date: Tue, 09 Feb 2021 07:53:00 +0000
+Message-ID: <112481.patch.dade516d2407@nixpkgs.nixlore.dev>
 In-Reply-To: <112481@nixpkgs.nixlore.dev>
 References: <112481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112481/commits/1c7c55a94d506d559f44b2a7fc5e9631f931d810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112481/commits/dade516d240775102bfd7e79194f824cbc112060
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysmt/default.nix          | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysmt/default.nix
+ .../python-modules/claripy/default.nix        | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/claripy/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmt/default.nix b/pkgs/development/python-modules/pysmt/default.nix
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
 new file mode 100644
-index 000000000000..ce5b6b8673a0
+index 000000000000..1812ddff9520
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysmt/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
++, cachetools
++, decorator
 +, fetchFromGitHub
++, future
 +, nose
++, pysmt
++, pythonOlder
 +, pytestCheckHook
-+, six
++, z3
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysmt";
-+  version = "0.9.0";
++  pname = "claripy";
++  version = "9.0.5739";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = pname;
++    owner = "angr";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "051j36kpz11ik9bhvp5jgxzc3h7f18i1pf5ssdhjwyabr0n0zra3";
++    sha256 = "1aym01f99zwb9w8qwy8gz631ka7g6akzdld0m4ykc5ip0rq70mki";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  # Use upstream z3 implementation
++  postPatch = ''
++    substituteInPlace setup.py --replace "z3-solver>=4.8.5.0" ""
++  '';
++
++  propagatedBuildInputs = [
++    cachetools
++    decorator
++    future
++    pysmt
++    z3
++  ];
 +
 +  checkInputs = [
 +    nose
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "pysmt" ];
++  pythonImportsCheck = [ "claripy" ];
 +
 +  meta = with lib; {
-+    description = "Python library for SMT formulae manipulation and solving";
-+    homepage = "https://github.com/pysmt/pysmt";
-+    license = with licenses; [ asl20 ];
++    description = "Python abstraction layer for constraint solvers";
++    homepage = "https://github.com/angr/claripy";
++    license = with licenses; [ bsd2 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f14264d6efc9..74f05d7e1972 100644
+index 74f05d7e1972..a59186039baa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5947,6 +5947,8 @@ in {
+@@ -1281,6 +1281,8 @@ in {
  
-   pysmi = callPackage ../development/python-modules/pysmi { };
+   class-registry = callPackage ../development/python-modules/class-registry { };
  
-+  pysmt = callPackage ../development/python-modules/pysmt { };
++  claripy =  callPackage ../development/python-modules/claripy { };
 +
-   pysnmp = callPackage ../development/python-modules/pysnmp { };
+   cld2-cffi = callPackage ../development/python-modules/cld2-cffi { };
  
-   pysnooper = callPackage ../development/python-modules/pysnooper { };
+   cleo = callPackage ../development/python-modules/cleo { };
