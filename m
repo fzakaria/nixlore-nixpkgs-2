@@ -1,31 +1,72 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] widelands: 20 -> 21
-Date: Tue, 09 Feb 2021 19:47:35 +0000
-Message-ID: <112571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] widelands: 20 -> 21
+Date: Tue, 09 Feb 2021 19:47:36 +0000
+Message-ID: <112571.patch.f56f5cc78b93@nixpkgs.nixlore.dev>
+In-Reply-To: <112571@nixpkgs.nixlore.dev>
+References: <112571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112571/commits/f56f5cc78b938a6965496e0e43074daa11e344c1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112571
-base-commit: c010b091089819db407bb55dd79312460db7c399
+ pkgs/games/widelands/default.nix | 12 ++++--------
+ pkgs/top-level/all-packages.nix  |  4 +---
+ 2 files changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/games/widelands/default.nix b/pkgs/games/widelands/default.nix
+index ba7ce241b868..8b96dcc04e2e 100644
+--- a/pkgs/games/widelands/default.nix
++++ b/pkgs/games/widelands/default.nix
+@@ -5,7 +5,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "widelands";
+-  version = "20";
++  version = "21";
+ 
+   meta = with lib; {
+     description = "RTS with multiple-goods economy";
+@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   src = fetchurl {
+-    url = "https://launchpad.net/widelands/build${version}/build${version}/+download/widelands-build${version}.tar.bz2";
+-    sha256 = "1cmwfwk7j6yi2pwmm4rm57s23sdzasqf53nx6567sdagqyc4sn9q";
++    url = "https://launchpad.net/widelands/build${version}/build${version}/+download/widelands-build${version}-source.tar.gz";
++    sha256 = "sha256-YB4OTG+Rs/sOzizRuD7PsCNEobkZT7tw7z9w4GmU41c=";
+   };
+ 
+   preConfigure = ''
+@@ -45,12 +45,8 @@ stdenv.mkDerivation rec {
+     SDL2 SDL2_image SDL2_mixer SDL2_net SDL2_ttf
+   ];
+ 
+-  prePatch = ''
+-    substituteInPlace ./debian/org.widelands.widelands.desktop --replace "/usr/share/games/widelands/data/" "$out/share/widelands/"
+-  '';
+-
+   postInstall = ''
+     mkdir -p "$out/share/applications/"
+-    cp -v "../debian/org.widelands.widelands.desktop" "$out/share/applications/"
++    cp -v "../xdg/org.widelands.Widelands.desktop" "$out/share/applications/"
+   '';
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5fb8b0cd463b..fb34fdd23902 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27265,9 +27265,7 @@ in
+ 
+   wesnoth-dev = wesnoth;
+ 
+-  widelands = callPackage ../games/widelands {
+-    lua = lua5_2;
+-  };
++  widelands = callPackage ../games/widelands { };
+ 
+   worldofgoo = callPackage ../games/worldofgoo { };
+ 
