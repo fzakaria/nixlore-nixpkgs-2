@@ -1,31 +1,17 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] power-profiles-daemon: pkgs.stdenv.lib -> pkgs.lib
-Date: Tue, 09 Feb 2021 11:25:37 +0000
-Message-ID: <112507.patch.e605e6205fda@nixpkgs.nixlore.dev>
-In-Reply-To: <112507@nixpkgs.nixlore.dev>
-References: <112507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.8.2 -> 1.8.3
+Date: Tue, 09 Feb 2021 11:30:21 +0000
+Message-ID: <112505.r586446778@nixpkgs.nixlore.dev>
+In-Reply-To: <112505@nixpkgs.nixlore.dev>
+References: <112505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112507/commits/e605e6205fda7ec0e5e39ba7b405dca3ad1750da
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112505#pullrequestreview-586446778
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/power-profiles-daemon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/tests/power-profiles-daemon.nix b/nixos/tests/power-profiles-daemon.nix
-index 422008316f07..e073677bee9d 100644
---- a/nixos/tests/power-profiles-daemon.nix
-+++ b/nixos/tests/power-profiles-daemon.nix
-@@ -2,7 +2,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
- 
- {
-   name = "power-profiles-daemon";
--  meta = with pkgs.stdenv.lib.maintainers; {
-+  meta = with pkgs.lib.maintainers; {
-     maintainers = [ mvnetbiz ];
-   };
-   machine = { pkgs, ... }: {
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
