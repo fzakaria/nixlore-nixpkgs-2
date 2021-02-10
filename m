@@ -1,230 +1,234 @@
 From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] whitebophir: 1.8.0 -> 1.9.0
-Date: Wed, 10 Feb 2021 22:39:37 +0000
-Message-ID: <112689.patch.e93028f53772@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] whitebophir: 1.9.0 -> 1.9.1
+Date: Wed, 10 Feb 2021 22:39:38 +0000
+Message-ID: <112689.patch.4fa699d6df42@nixpkgs.nixlore.dev>
 In-Reply-To: <112689@nixpkgs.nixlore.dev>
 References: <112689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112689/commits/e93028f5377274c17301eb676373687f3428dd78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112689/commits/4fa699d6df425d3198921e0f0f372eb8a4a8f152
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../whitebophir/node-packages-generated.nix   | 88 +++++++++----------
+ pkgs/servers/web-apps/whitebophir/default.nix |  3 +-
+ .../whitebophir/node-packages-generated.nix   | 68 +++++++++----------
  .../web-apps/whitebophir/node-packages.json   |  2 +-
- 2 files changed, 45 insertions(+), 45 deletions(-)
+ 3 files changed, 36 insertions(+), 37 deletions(-)
 
+diff --git a/pkgs/servers/web-apps/whitebophir/default.nix b/pkgs/servers/web-apps/whitebophir/default.nix
+index a1d8e9c00617..7373724a0180 100644
+--- a/pkgs/servers/web-apps/whitebophir/default.nix
++++ b/pkgs/servers/web-apps/whitebophir/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , pkgs
+ , lib
+-, fetchurl
+ , nodejs
+ , runtimeShell
+ }:
+@@ -28,7 +27,7 @@ let
+ 
+     meta = with lib; {
+       description = "Online collaborative whiteboard that is simple, free, easy to use and to deploy";
+-      license = licenses.agpl3;
++      license = licenses.agpl3Plus;
+       homepage = "https://github.com/lovasoa/whitebophir";
+       maintainers = with maintainers; [ iblech ];
+       platforms = platforms.unix;
 diff --git a/pkgs/servers/web-apps/whitebophir/node-packages-generated.nix b/pkgs/servers/web-apps/whitebophir/node-packages-generated.nix
-index 6e7724c487af..1583eb3543bb 100644
+index 1583eb3543bb..cdbb8c4a3451 100644
 --- a/pkgs/servers/web-apps/whitebophir/node-packages-generated.nix
 +++ b/pkgs/servers/web-apps/whitebophir/node-packages-generated.nix
-@@ -130,22 +130,22 @@ let
-         sha512 = "y7mImlc/rNkvCRmg8gC3/lj87S7pTUIJ6QGjwHR9WQJcFs+ZMTOaoPrkdFA/YdbuqVEmEbb5RdhVxMkAcgOnpg==";
+@@ -103,13 +103,13 @@ let
+         sha512 = "OIobPtY5vtwe5IM0B0J3KmewYB/NTcbgiW9yRdWzMA1TeFSd8LfuficICYuzUZt25Kh/eIw4g37ArhS1WH/6Iw==";
        };
      };
--    "@types/cors-2.8.9" = {
-+    "@types/cors-2.8.10" = {
-       name = "_at_types_slash_cors";
-       packageName = "@types/cors";
--      version = "2.8.9";
-+      version = "2.8.10";
+-    "@juggle/resize-observer-3.2.0" = {
++    "@juggle/resize-observer-3.3.0" = {
+       name = "_at_juggle_slash_resize-observer";
+       packageName = "@juggle/resize-observer";
+-      version = "3.2.0";
++      version = "3.3.0";
        src = fetchurl {
--        url = "https://registry.npmjs.org/@types/cors/-/cors-2.8.9.tgz";
--        sha512 = "zurD1ibz21BRlAOIKP8yhrxlqKx6L9VCwkB5kMiP6nZAhoF5MvC7qS1qPA7nRcr1GJolfkQC7/EAL4hdYejLtg==";
-+        url = "https://registry.npmjs.org/@types/cors/-/cors-2.8.10.tgz";
-+        sha512 = "C7srjHiVG3Ey1nR6d511dtDkCEjxuN9W1HWAEjGq8kpcwmNM6JJkpC0xvabM7BXTG2wDq8Eu33iH9aQKa7IvLQ==";
+-        url = "https://registry.npmjs.org/@juggle/resize-observer/-/resize-observer-3.2.0.tgz";
+-        sha512 = "fsLxt0CHx2HCV9EL8lDoVkwHffsA0snUpddYjdLyXcG5E41xaamn9ZyQqOE9TUJdrRlH8/hjIf+UdOdDeKCUgg==";
++        url = "https://registry.npmjs.org/@juggle/resize-observer/-/resize-observer-3.3.0.tgz";
++        sha512 = "P1v2nvK7z2gOLVM/bveIRLG9L99uEahTGgTltyF03zixZAjI9YmKLj5Z9MpS9wBIUt5WDoQORT2lXvLOIF89iA==";
        };
      };
--    "@types/node-14.14.25" = {
-+    "@types/node-14.14.31" = {
-       name = "_at_types_slash_node";
-       packageName = "@types/node";
--      version = "14.14.25";
-+      version = "14.14.31";
+     "@types/component-emitter-1.2.10" = {
+@@ -202,13 +202,13 @@ let
+         sha1 = "0cd90a561093f35d0a99256c22b7069433fad117";
+       };
+     };
+-    "async-mutex-0.3.0" = {
++    "async-mutex-0.3.1" = {
+       name = "async-mutex";
+       packageName = "async-mutex";
+-      version = "0.3.0";
++      version = "0.3.1";
        src = fetchurl {
--        url = "https://registry.npmjs.org/@types/node/-/node-14.14.25.tgz";
--        sha512 = "EPpXLOVqDvisVxtlbvzfyqSsFeQxltFbluZNRndIb8tr9KiBnYNLzrc1N3pyKUCww2RNrfHDViqDWWE1LCJQtQ==";
-+        url = "https://registry.npmjs.org/@types/node/-/node-14.14.31.tgz";
-+        sha512 = "vFHy/ezP5qI0rFgJ7aQnjDXwAMrG0KqqIH7tQG5PPv3BWBayOPIQNBjVc/P6hhdZfMx51REc6tfDNXHUio893g==";
+-        url = "https://registry.npmjs.org/async-mutex/-/async-mutex-0.3.0.tgz";
+-        sha512 = "6VIpUM7s37EMXvnO3TvujgaS6gx4yJby13BhxovMYSap7nrbS0gJ1UzGcjD+HElNSdTz/+IlAIqj7H48N0ZlyQ==";
++        url = "https://registry.npmjs.org/async-mutex/-/async-mutex-0.3.1.tgz";
++        sha512 = "vRfQwcqBnJTLzVQo72Sf7KIUbcSUP5hNchx6udI1U6LuPQpfePgdjJzlCe76yFZ8pxlLjn9lwcl/Ya0TSOv0Tw==";
        };
      };
-     "@webcomponents/template-1.4.4" = {
-@@ -553,13 +553,13 @@ let
-         sha512 = "nTnJ528pbqxYanhpDYsi4Rd8MAeaBA67+RZ10CM1m3bTAVFEDcd5AuA4a6W5YkGZ1iNXHzZz8T6TBKLeBuNriQ==";
+     "audio-context-polyfill-1.0.0" = {
+@@ -760,13 +760,13 @@ let
+         sha512 = "vVqVZQyf3WLx2Shd0qJ9xuvqgAyKPLAiqITEtqW0oIUjzo3PePDd6fW9iFz30ef7Ysp/oiWqbhszeGWW2T6Gzw==";
        };
      };
--    "handlebars-4.7.6" = {
-+    "handlebars-4.7.7" = {
-       name = "handlebars";
-       packageName = "handlebars";
--      version = "4.7.6";
-+      version = "4.7.7";
+-    "mnemonist-0.38.1" = {
++    "mnemonist-0.38.3" = {
+       name = "mnemonist";
+       packageName = "mnemonist";
+-      version = "0.38.1";
++      version = "0.38.3";
        src = fetchurl {
--        url = "https://registry.npmjs.org/handlebars/-/handlebars-4.7.6.tgz";
--        sha512 = "1f2BACcBfiwAfStCKZNrUCgqNZkGsAT7UM3kkYtXuLo0KnaVfjKOyf7PRzB6++aK9STyT1Pd2ZCPe3EGOXleXA==";
-+        url = "https://registry.npmjs.org/handlebars/-/handlebars-4.7.7.tgz";
-+        sha512 = "aAcXm5OAfE/8IXkcZvCepKU3VzW1/39Fb5ZuqMtgI/hT8X2YgoMvBY5dLhq/cpOvw7Lk1nK/UF71aLG/ZnVYRA==";
+-        url = "https://registry.npmjs.org/mnemonist/-/mnemonist-0.38.1.tgz";
+-        sha512 = "I674bCCj9p87Re+gv15ynDrP14XjcmLR7tBO22l3UoxQLniyIXdD9vid2sSxYkyOr0fZwJTA+dXRvrwANgdnyg==";
++        url = "https://registry.npmjs.org/mnemonist/-/mnemonist-0.38.3.tgz";
++        sha512 = "2K9QYubXx/NAjv4VLq1d1Ly8pWNC5L3BrixtdkyTegXWJIqY+zLNDhhX/A+ZwWt70tB1S8H4BE8FLYEFyNoOBw==";
        };
      };
-     "html5shiv-3.7.3" = {
-@@ -715,22 +715,22 @@ let
-         sha512 = "x0Vn8spI+wuJ1O6S7gnbaQg8Pxh4NNHb7KSINmEWKiPE4RKOplvijn+NkmYmmRgP68mc70j2EbeTFRsrswaQeg==";
+     "ms-2.0.0" = {
+@@ -1021,13 +1021,13 @@ let
+         sha512 = "JvdAWfbXeIGaZ9cILp38HntZSFSo3mWg6xGcJJsd+d4aRMOqauag1C63dJfDw7OaMYwEbHMOxEZ1lqVRYP2OAw==";
        };
      };
--    "mime-db-1.45.0" = {
-+    "mime-db-1.46.0" = {
-       name = "mime-db";
-       packageName = "mime-db";
--      version = "1.45.0";
-+      version = "1.46.0";
+-    "socket.io-3.1.1" = {
++    "socket.io-3.1.2" = {
+       name = "socket.io";
+       packageName = "socket.io";
+-      version = "3.1.1";
++      version = "3.1.2";
        src = fetchurl {
--        url = "https://registry.npmjs.org/mime-db/-/mime-db-1.45.0.tgz";
--        sha512 = "CkqLUxUk15hofLoLyljJSrukZi8mAtgd+yE5uO4tqRZsdsAJKv0O+rFMhVDRJgozy+yG6md5KwuXhD4ocIoP+w==";
-+        url = "https://registry.npmjs.org/mime-db/-/mime-db-1.46.0.tgz";
-+        sha512 = "svXaP8UQRZ5K7or+ZmfNhg2xX3yKDMUzqadsSqi4NCH/KomcH75MAMYAGVlvXn4+b/xOPhS3I2uHKRUzvjY7BQ==";
+-        url = "https://registry.npmjs.org/socket.io/-/socket.io-3.1.1.tgz";
+-        sha512 = "7cBWdsDC7bbyEF6WbBqffjizc/H4YF1wLdZoOzuYfo2uMNSFjJKuQ36t0H40o9B20DO6p+mSytEd92oP4S15bA==";
++        url = "https://registry.npmjs.org/socket.io/-/socket.io-3.1.2.tgz";
++        sha512 = "JubKZnTQ4Z8G4IZWtaAZSiRP3I/inpy8c/Bsx2jrwGrTbKeVU5xd6qkKMHpChYeM3dWZSO0QACiGK+obhBNwYw==";
        };
      };
--    "mime-types-2.1.28" = {
-+    "mime-types-2.1.29" = {
-       name = "mime-types";
-       packageName = "mime-types";
--      version = "2.1.28";
-+      version = "2.1.29";
-       src = fetchurl {
--        url = "https://registry.npmjs.org/mime-types/-/mime-types-2.1.28.tgz";
--        sha512 = "0TO2yJ5YHYr7M2zzT7gDU1tbwHxEUWBCLt0lscSNpcdAfFyJOVEpRYNS7EXVcTLNj/25QO8gulHC5JtTzSE2UQ==";
-+        url = "https://registry.npmjs.org/mime-types/-/mime-types-2.1.29.tgz";
-+        sha512 = "Y/jMt/S5sR9OaqteJtslsFZKWOIIqMACsJSiHghlCAyhf7jfVYjKBmLiX8OgpWeW+fjJ2b+Az69aPFPkUOY6xQ==";
-       };
-     };
-     "minimatch-3.0.4" = {
+     "socket.io-adapter-2.1.0" = {
 @@ -1156,13 +1156,13 @@ let
          sha1 = "29c5733148057bb4e1f75df35b7a9cb72e6a59dd";
        };
      };
--    "uglify-js-3.12.7" = {
-+    "uglify-js-3.12.8" = {
+-    "uglify-js-3.12.8" = {
++    "uglify-js-3.13.0" = {
        name = "uglify-js";
        packageName = "uglify-js";
--      version = "3.12.7";
-+      version = "3.12.8";
+-      version = "3.12.8";
++      version = "3.13.0";
        src = fetchurl {
--        url = "https://registry.npmjs.org/uglify-js/-/uglify-js-3.12.7.tgz";
--        sha512 = "SIZhkoh+U/wjW+BHGhVwE9nt8tWJspncloBcFapkpGRwNPqcH8pzX36BXe3TPBjzHWPMUZotpCigak/udWNr1Q==";
-+        url = "https://registry.npmjs.org/uglify-js/-/uglify-js-3.12.8.tgz";
-+        sha512 = "fvBeuXOsvqjecUtF/l1dwsrrf5y2BCUk9AOJGzGcm6tE7vegku5u/YvqjyDaAGr422PLoLnrxg3EnRvTqsdC1w==";
+-        url = "https://registry.npmjs.org/uglify-js/-/uglify-js-3.12.8.tgz";
+-        sha512 = "fvBeuXOsvqjecUtF/l1dwsrrf5y2BCUk9AOJGzGcm6tE7vegku5u/YvqjyDaAGr422PLoLnrxg3EnRvTqsdC1w==";
++        url = "https://registry.npmjs.org/uglify-js/-/uglify-js-3.13.0.tgz";
++        sha512 = "TWYSWa9T2pPN4DIJYbU9oAjQx+5qdV5RUDxwARg8fmJZrD/V27Zj0JngW5xg1DFz42G0uDYl2XhzF6alSzD62w==";
        };
      };
      "uglify-to-browserify-1.0.2" = {
-@@ -1219,22 +1219,22 @@ let
+@@ -1219,13 +1219,13 @@ let
          sha512 = "TOMFWtQdxzjWp8qx4DAraTWTsdhxVSiWa6NkPFSaPtZ1diKUxTn4yTix73A1euG1WbSOMMPcY51cnjTIHrGtDA==";
        };
      };
--    "whatwg-fetch-3.5.0" = {
-+    "whatwg-fetch-3.6.1" = {
+-    "whatwg-fetch-3.6.1" = {
++    "whatwg-fetch-3.6.2" = {
        name = "whatwg-fetch";
        packageName = "whatwg-fetch";
--      version = "3.5.0";
-+      version = "3.6.1";
+-      version = "3.6.1";
++      version = "3.6.2";
        src = fetchurl {
--        url = "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.5.0.tgz";
--        sha512 = "jXkLtsR42xhXg7akoDKvKWE40eJeI+2KZqcp2h3NsOrRnDvtWX36KcKl30dy+hxECivdk2BVUHVNrPtoMBUx6A==";
-+        url = "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.1.tgz";
-+        sha512 = "IEmN/ZfmMw6G1hgZpVd0LuZXOQDisrMOZrzYd5x3RAK4bMPlJohKUZWZ9t/QsTvH0dV9TbPDcc2OSuIDcihnHA==";
+-        url = "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.1.tgz";
+-        sha512 = "IEmN/ZfmMw6G1hgZpVd0LuZXOQDisrMOZrzYd5x3RAK4bMPlJohKUZWZ9t/QsTvH0dV9TbPDcc2OSuIDcihnHA==";
++        url = "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.2.tgz";
++        sha512 = "bJlen0FcuU/0EMLrdbJ7zOnW6ITZLrZMIarMUVmdKtsGvZna8vxKYaexICWPfZ8qwf9fzNq+UEIZrnSaApt6RA==";
        };
      };
--    "wicg-inert-3.1.0" = {
-+    "wicg-inert-3.1.1" = {
-       name = "wicg-inert";
-       packageName = "wicg-inert";
--      version = "3.1.0";
-+      version = "3.1.1";
-       src = fetchurl {
--        url = "https://registry.npmjs.org/wicg-inert/-/wicg-inert-3.1.0.tgz";
--        sha512 = "P0ZiWaN9SxOkJbYtF/PIwmIRO8UTqTJtyl33QTQlHfAb6h15T0Dp5m7WTJ8N6UWIoj+KU5M0a8EtfRZLlHiP0Q==";
-+        url = "https://registry.npmjs.org/wicg-inert/-/wicg-inert-3.1.1.tgz";
-+        sha512 = "PhBaNh8ur9Xm4Ggy4umelwNIP6pPP1bv3EaWaKqfb/QNme2rdLjm7wIInvV4WhxVHhzA4Spgw9qNSqWtB/ca2A==";
-       };
-     };
-     "window-size-0.1.0" = {
+     "wicg-inert-3.1.1" = {
 @@ -1312,14 +1312,14 @@ let
    };
  in
  {
--  "whitebophir-git+https://github.com/lovasoa/whitebophir.git#v1.8.0" = nodeEnv.buildNodePackage {
-+  "whitebophir-git+https://github.com/lovasoa/whitebophir.git#v1.9.0" = nodeEnv.buildNodePackage {
+-  "whitebophir-git+https://github.com/lovasoa/whitebophir.git#v1.9.0" = nodeEnv.buildNodePackage {
++  "whitebophir-git+https://github.com/lovasoa/whitebophir.git#v1.9.1" = nodeEnv.buildNodePackage {
      name = "whitebophir";
      packageName = "whitebophir";
--    version = "1.8.0";
-+    version = "1.9.0";
+-    version = "1.9.0";
++    version = "1.9.1";
      src = fetchgit {
        url = "https://github.com/lovasoa/whitebophir.git";
--      rev = "f3bc809c70af2e398b911c50643e6b903d4cb4af";
--      sha256 = "2c5edbf759998b348dfbdbab7790d72f3765d55009d724aafbe70895d453f335";
-+      rev = "0d5b9ad9e3c38e45e0d3ca282cb58e8adcbd90cd";
-+      sha256 = "b733d12d2ec6eb97015c61d97bb6597344cf63db5216329e45f81ba27192be52";
+-      rev = "0d5b9ad9e3c38e45e0d3ca282cb58e8adcbd90cd";
+-      sha256 = "b733d12d2ec6eb97015c61d97bb6597344cf63db5216329e45f81ba27192be52";
++      rev = "626397d43f14c3579d6434ac76fc373b994f1741";
++      sha256 = "3c3d74b7c011e1d0f2781210de996fc0ecc35b29b93c74a27eb436902d0489fe";
      };
      dependencies = [
        sources."@financial-times/polyfill-useragent-normaliser-1.9.0"
-@@ -1336,8 +1336,8 @@ in
-       sources."@juggle/resize-observer-3.2.0"
+@@ -1333,7 +1333,7 @@ in
+       sources."@formatjs/intl-numberformat-6.1.3"
+       sources."@formatjs/intl-pluralrules-4.0.5"
+       sources."@formatjs/intl-relativetimeformat-8.0.3"
+-      sources."@juggle/resize-observer-3.2.0"
++      sources."@juggle/resize-observer-3.3.0"
        sources."@types/component-emitter-1.2.10"
        sources."@types/cookie-0.4.0"
--      sources."@types/cors-2.8.9"
--      sources."@types/node-14.14.25"
-+      sources."@types/cors-2.8.10"
-+      sources."@types/node-14.14.31"
-       sources."@webcomponents/template-1.4.4"
-       sources."Base64-1.1.0"
-       sources."abort-controller-3.0.0"
-@@ -1390,7 +1390,7 @@ in
-       sources."fs.realpath-1.0.0"
-       sources."glob-7.1.6"
-       sources."graceful-fs-4.2.6"
--      sources."handlebars-4.7.6"
-+      sources."handlebars-4.7.7"
-       sources."html5shiv-3.7.3"
-       sources."http-errors-1.7.3"
-       sources."inflight-1.0.6"
-@@ -1408,8 +1408,8 @@ in
-       sources."lru-cache-6.0.0"
-       sources."merge2-1.4.1"
-       sources."mime-1.6.0"
--      sources."mime-db-1.45.0"
--      sources."mime-types-2.1.28"
-+      sources."mime-db-1.46.0"
-+      sources."mime-types-2.1.29"
+       sources."@types/cors-2.8.10"
+@@ -1344,7 +1344,7 @@ in
+       sources."accept-language-parser-1.5.0"
+       sources."accepts-1.3.7"
+       sources."align-text-0.1.4"
+-      sources."async-mutex-0.3.0"
++      sources."async-mutex-0.3.1"
+       sources."audio-context-polyfill-1.0.0"
+       sources."balanced-match-1.0.0"
+       sources."base64-arraybuffer-0.1.4"
+@@ -1413,7 +1413,7 @@ in
        sources."minimatch-3.0.4"
        sources."minimist-1.2.5"
        sources."mkdirp-1.0.4"
-@@ -1476,15 +1476,15 @@ in
+-      sources."mnemonist-0.38.1"
++      sources."mnemonist-0.38.3"
+       sources."ms-2.1.3"
+       sources."mutationobserver-shim-0.3.7"
+       sources."negotiator-0.6.2"
+@@ -1453,7 +1453,7 @@ in
+       })
+       sources."serve-static-1.14.1"
+       sources."setprototypeof-1.1.1"
+-      (sources."socket.io-3.1.1" // {
++      (sources."socket.io-3.1.2" // {
+         dependencies = [
+           sources."debug-4.3.2"
+           sources."ms-2.1.2"
+@@ -1476,14 +1476,14 @@ in
        sources."toidentifier-1.0.0"
        sources."toposort-2.0.2"
        sources."tslib-2.1.0"
--      sources."uglify-js-3.12.7"
-+      sources."uglify-js-3.12.8"
+-      sources."uglify-js-3.12.8"
++      sources."uglify-js-3.13.0"
        sources."uglify-to-browserify-1.0.2"
        sources."unorm-1.6.0"
        sources."usertiming-0.1.8"
        sources."util-deprecate-1.0.2"
        sources."vary-1.1.2"
        sources."web-animations-js-2.3.2"
--      sources."whatwg-fetch-3.5.0"
--      sources."wicg-inert-3.1.0"
-+      sources."whatwg-fetch-3.6.1"
-+      sources."wicg-inert-3.1.1"
+-      sources."whatwg-fetch-3.6.1"
++      sources."whatwg-fetch-3.6.2"
+       sources."wicg-inert-3.1.1"
        sources."window-size-0.1.0"
        sources."wordwrap-1.0.0"
-       sources."wrappy-1.0.2"
 diff --git a/pkgs/servers/web-apps/whitebophir/node-packages.json b/pkgs/servers/web-apps/whitebophir/node-packages.json
-index 9d165de5592b..5da5892a011f 100644
+index 5da5892a011f..7ba8afd1513c 100644
 --- a/pkgs/servers/web-apps/whitebophir/node-packages.json
 +++ b/pkgs/servers/web-apps/whitebophir/node-packages.json
 @@ -1,3 +1,3 @@
  [
--  { "whitebophir": "git+https://github.com/lovasoa/whitebophir.git#v1.8.0" }
-+  { "whitebophir": "git+https://github.com/lovasoa/whitebophir.git#v1.9.0" }
+-  { "whitebophir": "git+https://github.com/lovasoa/whitebophir.git#v1.9.0" }
++  { "whitebophir": "git+https://github.com/lovasoa/whitebophir.git#v1.9.1" }
  ]
