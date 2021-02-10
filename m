@@ -1,125 +1,91 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] yambar: init at 1.6.1
-Date: Wed, 10 Feb 2021 15:29:22 +0000
-Message-ID: <112662.patch.6a7e9f3e11c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] wbg: init at unstable-2020-08-01
+Date: Wed, 10 Feb 2021 15:29:23 +0000
+Message-ID: <112662.patch.c2e7f9ad61f6@nixpkgs.nixlore.dev>
 In-Reply-To: <112662@nixpkgs.nixlore.dev>
 References: <112662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112662/commits/6a7e9f3e11c4072b88b5f7088db469237b06f3f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112662/commits/c2e7f9ad61f616d8e3f6f7f42d3e5fa126bbae58
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/yambar/default.nix | 86 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/applications/misc/yambar/default.nix
+ pkgs/applications/misc/wbg/default.nix | 52 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/misc/wbg/default.nix
 
-diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
+diff --git a/pkgs/applications/misc/wbg/default.nix b/pkgs/applications/misc/wbg/default.nix
 new file mode 100644
-index 000000000000..47d02a0cec93
+index 000000000000..4f385ef21740
 --- /dev/null
-+++ b/pkgs/applications/misc/yambar/default.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/applications/misc/wbg/default.nix
+@@ -0,0 +1,52 @@
 +{ stdenv
 +, lib
 +, fetchgit
-+, pkg-config
 +, meson
 +, ninja
++, pkg-config
++, git
 +, scdoc
-+, alsaLib
++, cairo
 +, fcft
-+, json_c
-+, libmpdclient
-+, libxcb
-+, libyaml
++, libpng
++, librsvg
++, libxkbcommon
 +, pixman
 +, tllist
-+, udev
 +, wayland
 +, wayland-protocols
-+, xcbutil
-+, xcbutilcursor
-+, xcbutilerrors
-+, xcbutilwm
++, wlroots
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "yambar";
-+  version = "1.6.1";
++  pname = "wbg";
++  version = "unstable-2020-08-01";
 +
 +  src = fetchgit {
-+    url = "https://codeberg.org/dnkl/yambar.git";
-+    rev = version;
-+    sha256 = "p47tFsEWsYNe6IVV65xGG211u6Vm2biRf4pmUDylBOQ=";
++    url = "https://codeberg.org/dnkl/wbg";
++    rev = "1b05bd80d0f40e3ba1e977002d0653f532649269";
++    sha256 = "0i1j7aqvj0vl2ww5cvffqci1kjqjn0sw6sp2j0ljblaif6qk9asc";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config meson ninja scdoc ];
++  nativeBuildInputs = [ pkg-config meson ninja scdoc git ];
 +  buildInputs = [
-+    alsaLib
++    cairo
 +    fcft
-+    json_c
-+    libmpdclient
-+    libxcb
-+    libyaml
++    libpng
++    librsvg
++    libxkbcommon
 +    pixman
 +    tllist
-+    udev
 +    wayland
 +    wayland-protocols
-+    xcbutil
-+    xcbutilcursor
-+    xcbutilerrors
-+    xcbutilwm
++    wlroots
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://codeberg.org/dnkl/yambar";
-+    description = "Modular status panel for X11 and Wayland";
-+    longDescription = ''
-+      yambar is a lightweight and configurable status panel (bar, for short) for
-+      X11 and Wayland, that goes to great lengths to be both CPU and battery
-+      efficient - polling is only done when absolutely necessary.
-+
-+      It has a number of modules that provide information in the form of
-+      tags. For example, the clock module has a date tag that contains the
-+      current date.
-+
-+      The modules do not know how to present the information though. This is
-+      instead done by particles. And the user, you, decides which particles (and
-+      thus how to present the data) to use.
-+
-+      Furthermore, each particle can have a decoration - a background color or a
-+      graphical underline, for example.
-+
-+      There is no support for images or icons. use an icon font (e.g. Font
-+      Awesome, or Material Icons) if you want a graphical representation.
-+
-+      There are a number of modules and particles builtin. More can be added as
-+      plugins. You can even write your own!
-+
-+      To summarize: a bar displays information provided by modules, using
-+      particles and decorations. How is configured by you.
-+    '';
-+    license = licenses.mit;
++    description = "Wallpaper application for Wayland compositors";
++    homepage = "https://codeberg.org/dnkl/wbg";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = with platforms; unix;
++    platforms = with platforms; linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ccd532c2e674..66d10e7b82ad 100644
+index 66d10e7b82ad..8d3c711359a8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23849,6 +23849,8 @@ in
-     i3GapsSupport = false;
-   };
+@@ -22790,6 +22790,8 @@ in
  
-+  yambar = callPackage ../applications/misc/yambar { };
+   waybar = callPackage ../applications/misc/waybar {};
+ 
++  wbg = callPackage ../applications/misc/wbg { };
 +
-   polyphone = libsForQt514.callPackage ../applications/audio/polyphone { };
+   hikari = callPackage ../applications/window-managers/hikari { };
  
-   portfolio = callPackage ../applications/office/portfolio {
+   i3 = callPackage ../applications/window-managers/i3 {
