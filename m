@@ -1,28 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Wed, 10 Feb 2021 12:07:27 +0000
-Message-ID: <112477.rc573675609@nixpkgs.nixlore.dev>
-In-Reply-To: <112477.rc573560378@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev> <112477.rc573560378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceFM: Avoid segfault when running under Wayland
+Date: Wed, 10 Feb 2021 12:39:28 +0000
+Message-ID: <112520.rc573694514@nixpkgs.nixlore.dev>
+In-Reply-To: <112520.patch.5937a4aff8cd@nixpkgs.nixlore.dev>
+References: <112520@nixpkgs.nixlore.dev> <112520.patch.5937a4aff8cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r573675609
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112520#discussion_r573694514
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-> @@ -1,100 +1,69 @@
-> [...]
-> +      postUnpack = ''
-> +        export HEX_HOME="$TMPDIR/hex"
-> +        export MIX_HOME="$TMPDIR/mix"
-> +        export MIX_DEPS_PATH="$TMPDIR/deps"
->  
-> +        # Rebar
-> +        mix local.rebar rebar "${rebar}/bin/rebar"
-> +        mix local.rebar rebar3 "${rebar3}/bin/rebar3"
+> diff --git a/pkgs/applications/misc/spacefm/x11-only.patch b/pkgs/applications/misc/spacefm/x11-only.patch
+> @@ -0,0 +1,10 @@
+> +--- a/src/main.c	2021-02-09 13:54:32.847364236 +0100
+> ++++ b/src/main.c	2021-02-09 10:41:51.541203271 +0100
+> +@@ -1350,6 +1351,7 @@
+> +                 vfs_file_monitor_clean();
+> +                 return 1;
+> +             }
+> ++            gdk_set_allowed_backends("x11");
 
-For reference, it is the case, here is the code
- https://github.com/elixir-lang/elixir/blob/v1.11.3/lib/mix/lib/mix/tasks/local.rebar.ex#L68
+In case this project is still maintained it might be useful to send this upstream independently of this pr.
