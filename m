@@ -1,21 +1,23 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $SOURCE_DATE_EPOCH is always 1 if `src=` points to a local directory
-Date: Wed, 10 Feb 2021 16:10:32 +0000
-Message-ID: <112595.c776821625@nixpkgs.nixlore.dev>
-In-Reply-To: <112595@nixpkgs.nixlore.dev>
-References: <112595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Small updates
+Date: Wed, 10 Feb 2021 16:27:13 +0000
+Message-ID: <112662.rc573876115@nixpkgs.nixlore.dev>
+In-Reply-To: <112662.rc573833045@nixpkgs.nixlore.dev>
+References: <112662@nixpkgs.nixlore.dev> <112662.rc573833045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112595#issuecomment-776821625
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112662#discussion_r573876115
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks similar to #25485
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17916,7 +17916,8 @@ in
+>    inherit (callPackages ../servers/mpd { })
+>      mpd mpd-small mpdWithFeatures;
+>  
+> -  mpd_clientlib = callPackage ../servers/mpd/clientlib.nix { };
+> +  mpd_clientlib = libmpdclient;
 
-In some sense, yes (web server headers used in example too).
-
-But that issues is about no timestamps in derivation output, while this is about timestamp losing in
-(`src` directory) -> (Nix Store) -> (`$NIX_BUILD_TOP`) path,
-where the intermediate (Nix Store) is not really necessary and, even if used, might preserve timestamps.
+I will redo all these references in a future "treewide".
