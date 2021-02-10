@@ -1,63 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.ansiwrap: switch to pytestCheckHook
-Date: Wed, 10 Feb 2021 21:42:46 +0000
-Message-ID: <112684.patch.827bad2edc1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.asteval: init at 0.9.21
+Date: Wed, 10 Feb 2021 21:42:47 +0000
+Message-ID: <112684.patch.4582127fcd68@nixpkgs.nixlore.dev>
 In-Reply-To: <112684@nixpkgs.nixlore.dev>
 References: <112684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684/commits/827bad2edc1b442410dabb5998bc882f3b1eac12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684/commits/4582127fcd682c420f13cf18dfcbc1d241fe0d8c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansiwrap/default.nix       | 22 +++++++------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ .../python-modules/asteval/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asteval/default.nix
 
-diff --git a/pkgs/development/python-modules/ansiwrap/default.nix b/pkgs/development/python-modules/ansiwrap/default.nix
-index 1af39e970bcd..1d0aef1ee5d3 100644
---- a/pkgs/development/python-modules/ansiwrap/default.nix
-+++ b/pkgs/development/python-modules/ansiwrap/default.nix
-@@ -1,11 +1,10 @@
- { lib
--, buildPythonPackage
--, fetchPypi
--, tox
--, pytest
- , ansicolors
+diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
+new file mode 100644
+index 000000000000..c66a5468873e
+--- /dev/null
++++ b/pkgs/development/python-modules/asteval/default.nix
+@@ -0,0 +1,30 @@
++{ lib
 +, buildPythonPackage
- , coverage
--, pytestcov
-+, fetchPypi
-+, pytest-cov
++, fetchFromGitHub
 +, pytestCheckHook
- , textwrap3
- }:
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "asteval";
++  version = "0.9.21";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "newville";
++    repo = pname;
++    rev = version;
++    sha256 = "1bhdj7zybsqghgd7qx50il7nwfg79qx9wg03n0z96jgq5gydqd9w";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "asteval" ];
++
++  meta = with lib; {
++    description = "AST evaluator of Python expression using ast module";
++    homepage = "https://github.com/newville/asteval";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 08b8cb846756..1977fd251289 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -461,6 +461,8 @@ in {
  
-@@ -20,20 +19,15 @@ buildPythonPackage rec {
-   };
+   aspy-yaml = callPackage ../development/python-modules/aspy.yaml { };
  
-   checkInputs = [
--    tox
--    pytest
-     ansicolors
-     coverage
--    pytestcov
-+    pytest-cov
-+    pytestCheckHook
-   ];
++  asteval = callPackage ../development/python-modules/asteval { };
++
+   astor = callPackage ../development/python-modules/astor { };
  
--  propagatedBuildInputs = [
--    textwrap3
--  ];
-+  propagatedBuildInputs = [ textwrap3 ];
- 
--  checkPhase = ''
--    pytest
--  '';
-+  pythonImportsCheck = [ "ansiwrap" ];
- 
-   meta = with lib; {
-     description = "Textwrap, but savvy to ANSI colors and styles";
+   astral = callPackage ../development/python-modules/astral { };
