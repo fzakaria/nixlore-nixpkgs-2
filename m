@@ -1,17 +1,27 @@
-From: "Rovanion" <Rovanion@users.noreply.github.com>
+From: "f4814" <f4814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
-Date: Wed, 10 Feb 2021 09:59:25 +0000
-Message-ID: <112010.c776591775@nixpkgs.nixlore.dev>
-In-Reply-To: <112010@nixpkgs.nixlore.dev>
-References: <112010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/quake3-server: Init
+Date: Wed, 10 Feb 2021 11:13:30 +0000
+Message-ID: <111951.rc573643272@nixpkgs.nixlore.dev>
+In-Reply-To: <111951.rc571455422@nixpkgs.nixlore.dev>
+References: <111951@nixpkgs.nixlore.dev> <111951.rc571455422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#issuecomment-776591775
-X-GitHub-Login: Rovanion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951#discussion_r573643272
+X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Figured out why the tests were failing. Turns out that they need a working Slurm controller configured to run. So I disabled the tests. Also removed the requested line and file about transitive dependencies.
+> diff --git a/nixos/modules/services/games/quake3-server.nix b/nixos/modules/services/games/quake3-server.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +        type = types.lines;
+> +        default = "";
+> +        description = ''
+> +          Extra configuration options.
+> +        '';
+> +      };
+> +
+> +      baseq3 = mkOption {
 
-If there is a way to make a service with a specific config available during the test phase I could try that.
+Well, the copy in `/tmp` can be deleted after it has been added to the nix store. Also I guess that most deployments of this will be headless servers, where you can `nix-store --add-fixed ...` the files on your desktop and then `nix-copy-closure` the created nix store path to the server.
