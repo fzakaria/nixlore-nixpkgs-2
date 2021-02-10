@@ -1,43 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 2.0.7 -> 2.0.8
-Date: Wed, 10 Feb 2021 01:01:04 +0000
-Message-ID: <112604.c776354117@nixpkgs.nixlore.dev>
-In-Reply-To: <112604@nixpkgs.nixlore.dev>
-References: <112604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compsize: 1.4 -> 1.5
+Date: Wed, 10 Feb 2021 01:16:02 +0000
+Message-ID: <112605.c776359326@nixpkgs.nixlore.dev>
+In-Reply-To: <112605@nixpkgs.nixlore.dev>
+References: <112605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112604#issuecomment-776354117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112605#issuecomment-776359326
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112604` at 0d011086 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112605` at 2ed94d81 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- dune-release <https://gist.github.com/ea40e1845efff1dd1b9a37d585cd3ce8>
-- opam <https://gist.github.com/f90d77186a4a20e884c1a37a08583b69>
-- opam-installer <https://gist.github.com/b2dbc935cdd800f645c70a6605da6c8f>
+- compsize <https://gist.github.com/0c30a07e69ee0091abf3cea75cb9f5dc>
 
   2 suggestions:
 
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Package is missing a license
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/tools/ocaml/opam/default.nix:113:3:
-```
-    |
-113 |   meta = with lib; {
-    |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/tools/ocaml/opam/default.nix:85:15:
+Near pkgs/os-specific/linux/compsize/default.nix:16:3:
 ```
    |
-85 |   patches = [ ./opam-shebangs.patch ];
-   |               ^
+16 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/compsize/default.nix:26:5:
+```
+   |
+26 |     license     = licenses.gpl2;
+   |     ^
 ```
