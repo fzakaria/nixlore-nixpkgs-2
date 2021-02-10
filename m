@@ -1,28 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscryptctl: init at 1.0.0
-Date: Wed, 10 Feb 2021 13:21:34 +0000
-Message-ID: <112651.rc573720585@nixpkgs.nixlore.dev>
-In-Reply-To: <112651.patch.713db34635ae@nixpkgs.nixlore.dev>
-References: <112651@nixpkgs.nixlore.dev> <112651.patch.713db34635ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.53.0 -> 1.53.1
+Date: Wed, 10 Feb 2021 13:28:32 +0000
+Message-ID: <112602.c776705704@nixpkgs.nixlore.dev>
+In-Reply-To: <112602@nixpkgs.nixlore.dev>
+References: <112602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112651#discussion_r573720585
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112602#issuecomment-776705704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fscryptctl/legacy.nix b/pkgs/os-specific/linux/fscryptctl/legacy.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +      As fscryptctl is intended for advanced users, you should read the kernel
-> +      documentation for filesystem encryption before using fscryptctl.
-> +    '';
-> +    inherit (src.meta) homepage;
-> +    license = licenses.asl20;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ primeos ];
-> +    knownVulnerabilities = [ ''
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I used `knownVulnerabilities` because #109407 isn't ready yet and "the v1 encryption policies can be insecure".
-This is a bit of a stretch but IMO it's still the best approach.
+Result of `nixpkgs-review pr 112602` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- vscode
+- vscode-with-extensions
