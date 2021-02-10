@@ -1,39 +1,34 @@
-From: "Jacob Vallejo" <jake@jahkeup.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ena: 2.3.0 -> 2.4.1
-Date: Wed, 10 Feb 2021 17:32:58 +0000
-Message-ID: <112666.patch.66f023743e56@nixpkgs.nixlore.dev>
-In-Reply-To: <112666@nixpkgs.nixlore.dev>
-References: <112666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages: set JAVA_HOME in wrapper to bundled version
+Date: Wed, 10 Feb 2021 17:36:52 +0000
+Message-ID: <112667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112666/commits/66f023743e56d8d163361a674c7c6cd7c369fdef
-X-GitHub-Login: jahkeup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112667
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ena/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
-index dc17f7f16965..56f2cd5cf282 100644
---- a/pkgs/os-specific/linux/ena/default.nix
-+++ b/pkgs/os-specific/linux/ena/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, kernel }:
- 
- stdenv.mkDerivation rec {
--  version = "2.3.0";
-+  version = "2.4.1";
-   name = "ena-${version}-${kernel.version}";
- 
-   src = fetchFromGitHub {
-     owner = "amzn";
-     repo = "amzn-drivers";
-     rev = "ena_linux_${version}";
--    sha256 = "sha256-ho6yKCgYo3p50leQUCmzNO/3wqzSzs27Eash3AWBaiE=";
-+    sha256 = "0f3i878g11yfw6n68p3qf125jsnggy706jhc8sc0z1xgap6qgh09";
-   };
- 
-   hardeningDisable = [ "pic" ];
+Flutter applications will not build in a --pure environment without this set.
+I also moved all the --set arguments to the top of the call.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112667
+base-commit: b49e5d4a7a72f992c67d7fce0c4ef5ca15cfbc66
