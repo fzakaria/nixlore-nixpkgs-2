@@ -1,35 +1,23 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.FutureAsyncAwait: 0.47 -> 0.48
-Date: Wed, 10 Feb 2021 08:31:50 +0000
-Message-ID: <112630.patch.8d553802c754@nixpkgs.nixlore.dev>
-In-Reply-To: <112630@nixpkgs.nixlore.dev>
-References: <112630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] mumble: 1.3.3 -> 1.3.4
+Date: Wed, 10 Feb 2021 08:36:58 +0000
+Message-ID: <112624.c776537979@nixpkgs.nixlore.dev>
+In-Reply-To: <112624@nixpkgs.nixlore.dev>
+References: <112624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112630/commits/8d553802c7545af9b0ea763a8660fbeaba946042
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112624#issuecomment-776537979
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think the tagged commit might've been adjusted, since https://logs.nix.ci/?key=nixos/nixpkgs.112624&attempt_id=9fa09a89-7bcd-4d57-b929-4bdb620b248f is showing a hash mismatch:
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f11bd450ef36..f0ca4bdbaeca 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8480,10 +8480,10 @@ let
- 
-   FutureAsyncAwait = buildPerlModule rec {
-     pname = "Future-AsyncAwait";
--    version = "0.47";
-+    version = "0.48";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/P/PE/PEVANS/Future-AsyncAwait-${version}.tar.gz";
--      sha256 = "1ja85hzzl36sjikcyavjqy4m41f2yyrsr1ipypzi5mlw7clhmdi3";
-+      sha256 = "077jnf5a07x0p30iqcw3kh53xh3dplhb0jyyyq9b4c79ira3ds6r";
-     };
-     buildInputs = [ TestRefcount ];
-     propagatedBuildInputs = [ Future XSParseSublike ];
+```
+hash mismatch in fixed-output derivation '/nix/store/bq62a2rrp4sxpviajd5nv4fwy3s5979k-source':
+  wanted: sha256:0sc3wv2lqgk62wyy7gqs87kg79v3lambh0h7wpg5x1vfvsh0c6jf
+  got:    sha256:1s36jgf820csf3gwy6yafy9w6v4q3pl5cg71g56l4nr92i52yfly
+```
+
+@ofborg eval
