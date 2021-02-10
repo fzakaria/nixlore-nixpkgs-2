@@ -1,43 +1,50 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] cudatoolkit_11, cudnn_cudatoolkit_11: 11.1 -> 11.2
-Date: Wed, 10 Feb 2021 12:35:21 +0000
-Message-ID: <112648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] cudatoolkit_11_2: init at 11.2.1
+Date: Wed, 10 Feb 2021 12:35:22 +0000
+Message-ID: <112648.patch.8e7955e5bf11@nixpkgs.nixlore.dev>
+In-Reply-To: <112648@nixpkgs.nixlore.dev>
+References: <112648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112648/commits/8e7955e5bf11815b56c6975fe990fcb3a6a4dd09
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR bundles a lot of updates and a fix:
-
-- Add `cudatoolkit_11_2` (11.2.1)
-- The cudatoolkit_11_1 top-level attribute was missing, add it.
-- cudnn_cudatoolkit_11_0: 8.0.2 -> 8.1.0
-- Add cudnn_cudatoolkit_11_1 and cudnn_cudatoolkit_11_1,
-  which also use CDNN 8.1.0.
-- Switch the cudatoolkit_11 and cudnn_cudatoolkit_11 aliases to 11_2 versions.
-
-This PR and #112636 prepare for updating PyTorch to support the latest
-GPUs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112648
-base-commit: 17c6edb8da51d11cc75a057c0504185d486e5243
+ pkgs/development/compilers/cudatoolkit/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                    | 3 ++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+index b3b7b305fba6..5d33ea785804 100644
+--- a/pkgs/development/compilers/cudatoolkit/default.nix
++++ b/pkgs/development/compilers/cudatoolkit/default.nix
+@@ -153,5 +153,12 @@ in rec {
+     gcc = gcc9;
+   };
+ 
++  cudatoolkit_11_2 = common {
++    version = "11.2.1";
++    url = "https://developer.download.nvidia.com/compute/cuda/11.2.1/local_installers/cuda_11.2.1_460.32.03_linux.run";
++    sha256 = "sha256-HamMuJfMX1inRFpKZspPaSaGdwbLOvWKZpzc2Nw9F8g=";
++    gcc = gcc9;
++  };
++
+   cudatoolkit_11 = cudatoolkit_11_1;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b0952fbe1135..050a4fcb7278 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3401,7 +3401,8 @@ in
+     cudatoolkit_10_1
+     cudatoolkit_10_2
+     cudatoolkit_11
+-    cudatoolkit_11_0;
++    cudatoolkit_11_0
++    cudatoolkit_11_2;
+ 
+   cudatoolkit = cudatoolkit_10;
+ 
