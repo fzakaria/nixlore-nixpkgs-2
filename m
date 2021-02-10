@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $SOURCE_DATE_EPOCH is always 1 if `src=` points to a local directory
-Date: Wed, 10 Feb 2021 05:11:14 +0000
-Message-ID: <112595.c776446570@nixpkgs.nixlore.dev>
-In-Reply-To: <112595@nixpkgs.nixlore.dev>
-References: <112595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nmigen: update to current git HEAD
+Date: Wed, 10 Feb 2021 05:16:15 +0000
+Message-ID: <112614.c776448299@nixpkgs.nixlore.dev>
+In-Reply-To: <112614@nixpkgs.nixlore.dev>
+References: <112614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112595#issuecomment-776446570
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614#issuecomment-776448299
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks similar to #25485
+/marvin opt-in
+/status needs_reviewer
