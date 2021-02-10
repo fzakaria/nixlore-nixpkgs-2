@@ -1,39 +1,15 @@
-From: "jdnixx" <jdnixx@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/libinput: change mouse device defaults
-Date: Tue, 09 Feb 2021 23:45:32 +0000
-Message-ID: <110350.c776322043@nixpkgs.nixlore.dev>
-In-Reply-To: <110350@nixpkgs.nixlore.dev>
-References: <110350@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Wed, 10 Feb 2021 10:33:08 +0000
+Message-ID: <110184.c776612022@nixpkgs.nixlore.dev>
+In-Reply-To: <110184@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350#issuecomment-776322043
-X-GitHub-Login: jdnixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#issuecomment-776612022
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Now, the touchpad is still fine but the mouse does this weird thing where after a few seconds of inactivity, upon moving it it seems to be totally disabled for ~2s before finally waking up and functioning again.
-> 
-> Looks like USB power saving. Do you use powertop, TLP or something like this? They have USB power savings enabled at a pretty aggressive mode.
-> 
-> > the extra side buttons (everything besides left/right/middle,scroll/back/forward) doesn't work.
-> 
-> This may be related to PR #108909. But like the PR said, you need to configure your mouse separately. If you want exactly same behavior between mouse and touchpad, you can have something like this in your config:
-> 
-> ```nix
-> let
->   libinputConfig = {
->     naturalScrolling = true;
->     ...
->   };
-> in {
->   xserver.libinput.touchpad = libinputConfig // { accelProfile = "adaptative"; };
->   xserver.libinput.mouse = libinputConfig // { accelProfile = "flat"; };
-> }
-> ```
-> 
-> If this doesn't work them it is probably not #108909, maybe some other PR for libinput or something else.
-> 
-> P.S.: this PR can't be at fault since it is not merged.
-
-Lol my bad, you're absolutely right I didn't even notice. Think I just searched the issues and clicked the first thing with libinput in the title, "that has to be it"... haha thank you anyway. That was helpful, powertop was indeed the culprit with the sleeping thing; still investigating the buttons but I'm still a newb to nix the language and coincidentally always wondered how to merge options like that.
+I've added the updates to irmin 2.4.0, carton 0.2.0 and git 2.3.0 in here as well. As separate commits because this may help reviewing, but I can also squash the updates together if you want.
