@@ -1,32 +1,35 @@
-From: "0xKDI" <0xKDI@users.noreply.github.com>
+From: "qq" <0qqw0qqw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zsh-autopair: init at 1.0
-Date: Wed, 10 Feb 2021 15:25:10 +0000
-Message-ID: <112661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mantainers: add _0qq
+Date: Wed, 10 Feb 2021 15:25:11 +0000
+Message-ID: <112661.patch.245e2b0f5824@nixpkgs.nixlore.dev>
+In-Reply-To: <112661@nixpkgs.nixlore.dev>
+References: <112661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112661/commits/245e2b0f58243213dfa2143f004a9d1449ce67f5
 X-GitHub-Login: 0xKDI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A plugin that auto-closes, deletes and skips over matching delimiters in zsh intelligently
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112661
-base-commit: ae099bf6d16d647c88f4885ea4f984a0a65d59bf
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8875791c29db..4496daaaf22b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -48,6 +48,12 @@
+     See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
+ */
+ {
++  _0qq = {
++    email = "0qqw0qqw@gmail.com";
++    github = "0qq";
++    githubId = 64707304;
++    name = "Dmitry Kulikov";
++  };
+   _0x4A6F = {
+     email = "mail-maintainer@0x4A6F.dev";
+     name = "Joachim Ernst";
