@@ -1,33 +1,43 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: specify provided hash as refspec in `git fetch` invocation
-Date: Wed, 10 Feb 2021 12:28:26 +0000
-Message-ID: <112645.c776673496@nixpkgs.nixlore.dev>
-In-Reply-To: <112645@nixpkgs.nixlore.dev>
-References: <112645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] cudatoolkit_11, cudnn_cudatoolkit_11: 11.1 -> 11.2
+Date: Wed, 10 Feb 2021 12:35:21 +0000
+Message-ID: <112648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112645#issuecomment-776673496
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112648
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112645` at 3ad5ec5a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+This PR bundles a lot of updates and a fix:
 
-- haskellPackages.update-nix-fetchgit <https://gist.github.com/c7dc13f21a1a4fac6423642964a470c4>
-- update-nix-fetchgit <https://gist.github.com/6316f33f73635c4b90d1295d07dbfa03>
+- Add `cudatoolkit_11_2` (11.2.1)
+- The cudatoolkit_11_1 top-level attribute was missing, add it.
+- cudnn_cudatoolkit_11_0: 8.0.2 -> 8.1.0
+- Add cudnn_cudatoolkit_11_1 and cudnn_cudatoolkit_11_1,
+  which also use CDNN 8.1.0.
+- Switch the cudatoolkit_11 and cudnn_cudatoolkit_11 aliases to 11_2 versions.
 
-  10 packages built:
+This PR and #112636 prepare for updating PyTorch to support the latest
+GPUs.
 
-- bundix <https://gist.github.com/de37bc8ad7cc547d1491efe075652b73>
-- cabal2nix
-- crate2nix <https://gist.github.com/13d61f6edb2d7fc52ee88eda2dd0eb67>
-- crystal2nix <https://gist.github.com/f397227a6a2f3e73078e24440c82a9fc>
-- dep2nix <https://gist.github.com/9db76375a13702f9016131d6585eef7c>
-- go2nix <https://gist.github.com/103a42f7a7500bafe84ff8c6285126af>
-- nix-prefetch-git <https://gist.github.com/38cb0805ad36a1e9210fe46ef461d3ee>
-- nix-prefetch-scripts <https://gist.github.com/a49b31c42cd3202296217c2ba46bce57>
-- nix-update-source <https://gist.github.com/f0f77d5aa10220f4a2d7f601545f26e8>
-- vgo2nix <https://gist.github.com/59f0512cc6bfb613a2b8a5c2731e1bc5>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112648
+base-commit: 17c6edb8da51d11cc75a057c0504185d486e5243
