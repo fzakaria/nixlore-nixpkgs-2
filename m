@@ -1,35 +1,63 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piston-cli: init at 1.2.1
-Date: Wed, 10 Feb 2021 00:33:25 +0000
-Message-ID: <112603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piston-cli: init at 1.2.1
+Date: Wed, 10 Feb 2021 00:33:26 +0000
+Message-ID: <112603.patch.1ddc68333b70@nixpkgs.nixlore.dev>
+In-Reply-To: <112603@nixpkgs.nixlore.dev>
+References: <112603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112603/commits/1ddc68333b70771ff74ded7e0c4a9bdba94e97ee
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding package
-
-###### Things done
-
-Adding package
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112603
-base-commit: 66e66b9d481386f4c7a6b998f32ce794af0182ae
+ pkgs/tools/misc/piston-cli/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/piston-cli/default.nix
+
+diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
+new file mode 100644
+index 000000000000..bf9c7c9096cd
+--- /dev/null
++++ b/pkgs/tools/misc/piston-cli/default.nix
+@@ -0,0 +1,24 @@
++{ lib, python3Packages }:
++
++python3Packages.buildPythonPackage rec {
++  pname = "piston-cli";
++  version = "1.2.1";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "bf0hhKb+6+07HhrkFrsWCnUQfsQWOdK/dPTlt9iZTno=";
++  };
++
++  propagatedBuildInputs = with python3Packages; [ rich prompt_toolkit requests pygments ];
++
++  checkPhase = ''
++    $out/bin/piston --help > /dev/null
++  '';
++
++  meta = with lib; {
++    description = "Piston api tool";
++    homepage = "https://github.com/Shivansh-007/piston-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c08d3f328c1b..1f268b5abad4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24337,6 +24337,8 @@ in
+ 
+   pistol = callPackage ../tools/misc/pistol { };
+ 
++  piston-cli = callPackage ../tools/misc/piston-cli { };
++
+   plater = libsForQt5.callPackage ../applications/misc/plater { };
+ 
+   plexamp = callPackage ../applications/audio/plexamp { };
