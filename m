@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uvloop: 0.14.0 -> 0.15.0
-Date: Wed, 10 Feb 2021 20:37:49 +0000
-Message-ID: <112657.c777016997@nixpkgs.nixlore.dev>
-In-Reply-To: <112657@nixpkgs.nixlore.dev>
-References: <112657@nixpkgs.nixlore.dev>
+Subject: Re: $SOURCE_DATE_EPOCH is always 1 if `src=` points to a local directory
+Date: Wed, 10 Feb 2021 20:44:25 +0000
+Message-ID: <112595.c777022684@nixpkgs.nixlore.dev>
+In-Reply-To: <112595@nixpkgs.nixlore.dev>
+References: <112595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112657#issuecomment-777016997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112595#issuecomment-777022684
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comments in #111079 addressed.
+The `fetchurl` creates a "flat" fixed-hash store path with a single file, and the dates are recovered from the data in that file by tar/unzip during the `unpackPhase`. The `fetchgit` creates a "recursive" fixed-hash store path (aka a directory) and the metadata for its files is stripped from the filesystem, so it is already gone by the time when the SOURCE_DATE_EPOCH logic kicks in.
