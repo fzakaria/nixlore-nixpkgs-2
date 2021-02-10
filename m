@@ -1,26 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Small updates
-Date: Wed, 10 Feb 2021 16:04:54 +0000
-Message-ID: <112662.c776817588@nixpkgs.nixlore.dev>
-In-Reply-To: <112662@nixpkgs.nixlore.dev>
-References: <112662@nixpkgs.nixlore.dev>
+Subject: Re: $SOURCE_DATE_EPOCH is always 1 if `src=` points to a local directory
+Date: Wed, 10 Feb 2021 16:10:32 +0000
+Message-ID: <112595.c776821625@nixpkgs.nixlore.dev>
+In-Reply-To: <112595@nixpkgs.nixlore.dev>
+References: <112595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112662#issuecomment-776817588
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112595#issuecomment-776821625
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112662` at c2e7f9ad run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Looks similar to #25485
 
-  8 packages built:
+In some sense, yes (web server headers used in example too).
 
-- fcft <https://gist.github.com/2454552b1cafc040a8d8f27238b7d5a5>
-- foot <https://gist.github.com/ce7c905cbd1319c6c892b9215a59c600>
-- fuzzel <https://gist.github.com/a6ff8709df62048a68d3bc91339f54f7>
-- libmpdclient
-- lnch <https://gist.github.com/f8032b8e606f8380c3df1d4bb2c4f9a7>
-- tllist <https://gist.github.com/975cae7fdc8acbe30bba92d8a7ff83db>
-- wbg <https://gist.github.com/9fc07e25bc19a0cae18c62e822bd1173>
-- yambar <https://gist.github.com/d68cd679b4eff2f1fb2db3dbaf48b34d>
+But that issues is about no timestamps in derivation output, while this is about timestamp losing in
+(`src` directory) -> (Nix Store) -> (`$NIX_BUILD_TOP`) path,
+where the intermediate (Nix Store) is not really necessary and, even if used, might preserve timestamps.
