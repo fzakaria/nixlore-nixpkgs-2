@@ -1,13 +1,13 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Wed, 10 Feb 2021 18:50:30 +0000
-Message-ID: <109561.rc573987974@nixpkgs.nixlore.dev>
+Date: Wed, 10 Feb 2021 20:18:55 +0000
+Message-ID: <109561.rc574048373@nixpkgs.nixlore.dev>
 In-Reply-To: <109561.rc563367700@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev> <109561.rc563367700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r573987974
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r574048373
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +              Whether to disable user registration to the server
 > +              without the shared secret.
 
-@Infinisil I think the only issue I can find is with \, but generally those aren't used in passwords anyways. @Wulfsta I don't think that solves the current issue.
+I guess the only way to use that function would be to write up a `start-dendrite.nix` that overwrites the `shellHook` of `mkShell` and then:
+```
+...
+settings.client_api.registration_shared_secret = "@nixos_registration_secret@";
+...
+script = ''
+  nix-shell /path/to/start-dendrite.nix
+''
+...
+```
+Not sure that would be the best solution for this, but it was interesting to think about. Using nix might also be a problem in the case that the key gets written to the store.
