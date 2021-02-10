@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-glib: fix build issue on clang 11
-Date: Wed, 10 Feb 2021 06:55:16 +0000
-Message-ID: <112615.c776489823@nixpkgs.nixlore.dev>
-In-Reply-To: <112615@nixpkgs.nixlore.dev>
-References: <112615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: 1.3.3 -> 1.3.4
+Date: Wed, 10 Feb 2021 06:56:08 +0000
+Message-ID: <112619.c776490231@nixpkgs.nixlore.dev>
+In-Reply-To: <112619@nixpkgs.nixlore.dev>
+References: <112619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112615#issuecomment-776489823
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112619#issuecomment-776490231
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase staging
+https://github.com/mumble-voip/mumble/issues/4743
