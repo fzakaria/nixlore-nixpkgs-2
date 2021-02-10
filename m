@@ -1,40 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.qiskit: 0.23.1 -> 0.23.5
-Date: Wed, 10 Feb 2021 07:57:32 +0000
-Message-ID: <112625.patch.ae088f4fdadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.intelhex: 2.2.1 -> 2.3.0
+Date: Wed, 10 Feb 2021 07:57:33 +0000
+Message-ID: <112625.patch.37b8fe30f267@nixpkgs.nixlore.dev>
 In-Reply-To: <112625@nixpkgs.nixlore.dev>
 References: <112625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625/commits/ae088f4fdadb00107ab71f3e5b145314d6dcab39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625/commits/37b8fe30f2672b08e433c903b2c67e0afd6be742
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/intelhex/default.nix        | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-index 7c79d517ce5d..3c7a00442020 100644
---- a/pkgs/development/python-modules/qiskit/default.nix
-+++ b/pkgs/development/python-modules/qiskit/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/intelhex/default.nix b/pkgs/development/python-modules/intelhex/default.nix
+index 0634e9190242..e5b0cc6fbc74 100644
+--- a/pkgs/development/python-modules/intelhex/default.nix
++++ b/pkgs/development/python-modules/intelhex/default.nix
+@@ -1,25 +1,23 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
++, pytestCheckHook
+ }:
+ 
  buildPythonPackage rec {
-   pname = "qiskit";
-   # NOTE: This version denotes a specific set of subpackages. See https://qiskit.org/documentation/release_notes.html#version-history
--  version = "0.23.1";
-+  version = "0.23.5";
+   pname = "intelhex";
+-  version = "2.2.1";
++  version = "2.3.0";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "qiskit";
-     repo = "qiskit";
-     rev = version;
--    sha256 = "0x4cqx1wqqj7h5g3vdag694qjzsmvhpw25yrlcs70mh5ywdp28x1";
-+    sha256 = "sha256-qtMFztAeqNz0FSgQnOOrvAdPcbUCAal7KrVmpNvvBiY=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ckqjbxd8gwcg98gfzpn4vq1qxzfvq3rdbrr1hikj1nmw08qb780";
++    sha256 = "sha256-iStzYacZ9JRSN9qMz3VOlRPbMvViiFJ4WuoQjc0lAJM=";
    };
  
-   propagatedBuildInputs = [
+-  patches = [
+-    # patch the tests to check for the correct version string (2.2.1)
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/bialix/intelhex/pull/26.patch";
+-      sha256 = "1f3f2cyf9ipb9zdifmjs8rqhg028dhy91vabxxn3l7br657s8r2l";
+-    })
+-  ];
++  checkInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "intelhex/test.py" ];
++
++  pythonImportsCheck = [ "intelhex" ];
+ 
+   meta = {
+     homepage = "https://github.com/bialix/intelhex";
