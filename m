@@ -1,20 +1,19 @@
-From: "lechner" <lechner@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 4.5.0 -> 4.6.0
-Date: Wed, 10 Feb 2021 19:10:19 +0000
-Message-ID: <111687.c776943464@nixpkgs.nixlore.dev>
-In-Reply-To: <111687@nixpkgs.nixlore.dev>
-References: <111687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Readd "Apple IST CA 2" to certificates
+Date: Wed, 10 Feb 2021 20:13:43 +0000
+Message-ID: <111699.c776994158@nixpkgs.nixlore.dev>
+In-Reply-To: <111699@nixpkgs.nixlore.dev>
+References: <111699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111687#issuecomment-776943464
-X-GitHub-Login: lechner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111699#issuecomment-776994158
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @mcmtroffaes,
+This will be fixed by apple on March 29:
 
-The build path issue was brought to upstream's attention when I forwarded [this patch](https://salsa.debian.org/lechner/wolfssl/-/blob/debian/master/debian/patches/no-build-path-in-library.patch).
+https://developer.apple.com/news/?id=7gx0a2lp
 
-Kind regards
-Felix Lechner
+we shouldn't have to do anything in NixOS.
