@@ -1,27 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libburn: 1.5.2.pl01 -> 1.5.4
-Date: Wed, 10 Feb 2021 12:19:16 +0000
-Message-ID: <112643.c776669110@nixpkgs.nixlore.dev>
-In-Reply-To: <112643@nixpkgs.nixlore.dev>
-References: <112643@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] nextcloud does not start
+Date: Wed, 10 Feb 2021 12:22:02 +0000
+Message-ID: <112640.c776670475@nixpkgs.nixlore.dev>
+In-Reply-To: <112640@nixpkgs.nixlore.dev>
+References: <112640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112643#issuecomment-776669110
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112640#issuecomment-776670475
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112643` at 6106f129 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Okay,
+so the issue was that nextcloud was started as `bob`, because bob had user ID `1001`, which apparently was taken from nextcloud.
+Because `bob` is first in `/etc/passwd`, nextcloud was started as `bob`, and auth to the DB failed.
 
-  9 packages built:
+I'll close this now because it was fixed (see below) and open an issue about UID hell in nixos.
 
-- brasero
-- brasero-original <https://gist.github.com/11b041772435e3744648d5565e625c49>
-- libburn <https://gist.github.com/ec0a6698f111010b05a8dbe748c1b466>
-- libisoburn <https://gist.github.com/48614b8945d9a415d45d7b8bcfcdfce7>
-- libsForQt5.k3b <https://gist.github.com/e0e86ed6a5613a901b644d2a2f8999a3> (libsForQt515.k3b ,plasma5Packages.k3b)
-- libsForQt512.k3b <https://gist.github.com/73f277999bf42decf764a635888bced0>
-- libsForQt514.k3b <https://gist.github.com/4f1aa35010b60d01e95a18624c10914e>
-- sound-juicer <https://gist.github.com/66ed277c2c5de2563c6f197c0fcf92ff>
-- xfce.xfburn <https://gist.github.com/8b08c5b103594a26b4e1123183491b6a>
+
+---
+
+The fix was:
+
+* set `mutableUsers = false` in configuration
+* give `bob` a new UID (1050 in my case)
+* `systemctl stop phpfpm-nextcloud`
+* deploy the system
+* `systemctl stop phpfpm-nextcloud`
+* `usermod -u 1050 bob` (which takes some time) on the running system
+* `systemctl start phpfpm-nextcloud`
+
+And hope it all works now.
