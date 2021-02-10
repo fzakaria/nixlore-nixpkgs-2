@@ -1,19 +1,47 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-cpufreq: 1.5.3 -> 1.6.1
-Date: Wed, 10 Feb 2021 14:34:50 +0000
-Message-ID: <112600.rc573775693@nixpkgs.nixlore.dev>
-In-Reply-To: <112600.patch.5a021b9ce6db@nixpkgs.nixlore.dev>
-References: <112600@nixpkgs.nixlore.dev> <112600.patch.5a021b9ce6db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Wed, 10 Feb 2021 14:36:59 +0000
+Message-ID: <112652.c776750708@nixpkgs.nixlore.dev>
+In-Reply-To: <112652@nixpkgs.nixlore.dev>
+References: <112652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112600#discussion_r573775693
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112652#issuecomment-776750708
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/auto-cpufreq/prevent-install-and-copy.patch b/pkgs/tools/system/auto-cpufreq/prevent-install-and-copy.patch
-> @@ -1,162 +0,0 @@
-> -diff --git a/auto_cpufreq/core.py b/auto_cpufreq/core.py
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Use the updated patch in my previous comment.
+Result of `nixpkgs-review pr 112652` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+26 packages built:
+
+- spacevim
+- vimPlugins.Coqtail
+- vimPlugins.nerdtree (vimPlugins.The_NERD_tree)
+- vimPlugins.UltiSnips (vimPlugins.ultisnips)
+- vimPlugins.chadtree
+- vimPlugins.compe-tabnine
+- vimPlugins.denite (vimPlugins.denite-nvim)
+- vimPlugins.deol-nvim
+- vimPlugins.git-messenger-vim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.nvim-compe
+- vimPlugins.packer-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.sql-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.vim-autoformat
+- vimPlugins.vim-go
+- vimPlugins.vim-snippets
+- vimPlugins.vim-which-key
+- vimPlugins.vimtex
