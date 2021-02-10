@@ -1,12 +1,12 @@
 From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] symbiyosys: fix the interpreter of the `sby` binary.
-Date: Wed, 10 Feb 2021 05:07:05 +0000
-Message-ID: <112614.patch.6f1319a4d6da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nmigen: 2020-04-02 -> 2021-02-09
+Date: Wed, 10 Feb 2021 05:07:06 +0000
+Message-ID: <112614.patch.6a865bf06096@nixpkgs.nixlore.dev>
 In-Reply-To: <112614@nixpkgs.nixlore.dev>
 References: <112614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614/commits/6f1319a4d6dac91cc91b77a149828cd0989e0144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614/commits/6a865bf06096c423156eab9d64749333eb62fe0e
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Anderson <dave@natulte.net>
 ---
- pkgs/applications/science/logic/symbiyosys/default.nix | 3 +++
- pkgs/development/python-modules/nmigen/default.nix     | 7 -------
- 2 files changed, 3 insertions(+), 7 deletions(-)
+ .../python-modules/nmigen/default.nix          | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
-index 1f2ad4634de2..118bb8ecd206 100644
---- a/pkgs/applications/science/logic/symbiyosys/default.nix
-+++ b/pkgs/applications/science/logic/symbiyosys/default.nix
-@@ -31,6 +31,9 @@ stdenv.mkDerivation {
- 
-     substituteInPlace sbysrc/sby_core.py \
-       --replace '##yosys-program-prefix##' '"${yosys}/bin/"'
-+
-+    substituteInPlace sbysrc/sby.py \
-+      --replace '/usr/bin/env python3' '${python3}/bin/python'
-   '';
- 
-   buildPhase = "true";
 diff --git a/pkgs/development/python-modules/nmigen/default.nix b/pkgs/development/python-modules/nmigen/default.nix
-index 4a2327bf9288..ca898b988c71 100644
+index ca898b988c71..1e38a087bce4 100644
 --- a/pkgs/development/python-modules/nmigen/default.nix
 +++ b/pkgs/development/python-modules/nmigen/default.nix
-@@ -38,13 +38,6 @@ buildPythonPackage rec {
-     export SETUPTOOLS_SCM_PRETEND_VERSION="${realVersion}"
-   '';
+@@ -6,6 +6,8 @@
+ , setuptools_scm
+ , pyvcd
+ , jinja2
++, importlib-resources
++, importlib-metadata
  
--  # Fail b/c can't find sby (symbiyosys) executable, which should be on path.
--  disabledTests = [
--    "test_distance"
--    "test_reversible"
--    "FIFOFormalCase"
--  ];
--
-   meta = with lib; {
-     description = "A refreshed Python toolbox for building complex digital hardware";
-     homepage = "https://nmigen.info/nmigen";
+ # for tests
+ , pytestCheckHook
+@@ -16,21 +18,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "nmigen";
+-  version = "unstable-2020-04-02";
++  version = "unstable-2021-02-09";
+   # python setup.py --version
+-  realVersion = "0.2.dev49+g${lib.substring 0 7 src.rev}";
++  realVersion = "0.3.dev243+g${lib.substring 0 7 src.rev}";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "nmigen";
+     repo = "nmigen";
+-    rev = "c79caead33fff14e2dec42b7e21d571a02526876";
+-    sha256 = "sha256-3+mxHyg0a92/BfyePtKT5Hsk+ra+fQzTjCJ2Ech44/s=";
++    rev = "f7c2b9419f9de450be76a0e9cf681931295df65f";
++    sha256 = "0cjs9wgmxa76xqmjhsw4fsb2mhgvd85jgs2mrjxqp6fwp8rlgnl1";
+   };
+ 
+   nativeBuildInputs = [ setuptools_scm ];
+ 
+-  propagatedBuildInputs = [ setuptools pyvcd jinja2 ];
++  propagatedBuildInputs = [
++    setuptools
++    pyvcd
++    jinja2
++  ] ++
++    lib.optional (pythonOlder "3.9") importlib-resources ++
++    lib.optional (pythonOlder "3.8") importlib-metadata;
+ 
+   checkInputs = [ pytestCheckHook yosys symbiyosys yices ];
+ 
