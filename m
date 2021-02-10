@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.powerline: fix build on darwin
-Date: Wed, 10 Feb 2021 08:39:15 +0000
-Message-ID: <112584.merged.1612946355@nixpkgs.nixlore.dev>
-In-Reply-To: <112584@nixpkgs.nixlore.dev>
-References: <112584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] mumble: 1.3.3 -> 1.3.4
+Date: Wed, 10 Feb 2021 08:40:44 +0000
+Message-ID: <112624.c776540090@nixpkgs.nixlore.dev>
+In-Reply-To: <112624@nixpkgs.nixlore.dev>
+References: <112624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112624#issuecomment-776540090
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9f73376574eb8830ddfd7fd516c50295b044b6.
+Right. I think this happend here: https://github.com/mumble-voip/mumble/commit/c0b5be7134673fa1c4c434b72552c200bca37b8d
