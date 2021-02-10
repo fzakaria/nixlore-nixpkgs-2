@@ -1,15 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: use remote $PATH in buildHostCmd
-Date: Wed, 10 Feb 2021 11:21:01 +0000
-Message-ID: <107684.c776639538@nixpkgs.nixlore.dev>
+Date: Wed, 10 Feb 2021 13:34:44 +0000
+Message-ID: <107684.c776709157@nixpkgs.nixlore.dev>
 In-Reply-To: <107684@nixpkgs.nixlore.dev>
 References: <107684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107684#issuecomment-776639538
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107684#issuecomment-776709157
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm @lopsided98 @grahamc You've been working on that code in the past ~1 year, can anyone take a quick look?
+Good catch, but I don't think that the solution is working as expected. Did you test this?
+```console
+$ BAR=3 env FOO='$BAR' bash -c 'echo $FOO'
+$BAR
+```
