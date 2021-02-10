@@ -1,23 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] whitebophir: 1.7.0 -> 1.9.1
-Date: Wed, 10 Feb 2021 22:55:40 +0000
-Message-ID: <112689.c777090302@nixpkgs.nixlore.dev>
-In-Reply-To: <112689@nixpkgs.nixlore.dev>
-References: <112689@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_json-glib:_1.4.4_=E2=86=92_1.6.2?=
+Date: Wed, 10 Feb 2021 22:58:16 +0000
+Message-ID: <112686.c777091561@nixpkgs.nixlore.dev>
+In-Reply-To: <112686@nixpkgs.nixlore.dev>
+References: <112686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112689#issuecomment-777090302
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112686#issuecomment-777091561
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112689` at b4816631 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hmm, weird. Maybe something `gh` does?
 
-  1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- whitebophir <https://gist.github.com/6ef8c02e785f3610267551a8321a1ecd>
+**Edit:** yeah, looks like it inserts BOM: https://github.com/cli/cli/blob/fc3f5174190a2224a787f683bf02104f161e84b5/pkg/surveyext/editor_manual.go#L30-L38
