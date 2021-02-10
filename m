@@ -1,12 +1,12 @@
 From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] google-compute-config: Reintroduce fetch-ssh-keys
-Date: Wed, 10 Feb 2021 18:19:51 +0000
-Message-ID: <110784.rc573965531@nixpkgs.nixlore.dev>
-In-Reply-To: <110784.rc565494675@nixpkgs.nixlore.dev>
-References: <110784@nixpkgs.nixlore.dev> <110784.rc565494675@nixpkgs.nixlore.dev>
+Date: Wed, 10 Feb 2021 18:24:14 +0000
+Message-ID: <110784.rc573968483@nixpkgs.nixlore.dev>
+In-Reply-To: <110784.rc565497278@nixpkgs.nixlore.dev>
+References: <110784@nixpkgs.nixlore.dev> <110784.rc565497278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#discussion_r573965531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#discussion_r573968483
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
 > @@ -69,6 +69,69 @@ in
 > [...]
-> +    wantedBy = [ "sshd.service" ];
-> +    before = [ "sshd.service" ];
-> +    after = [ "network-online.target" ];
-> +    wants = [ "network-online.target" ];
+> +      in ''
+> +        # When dealing with cryptographic keys, we want to keep things private.
+> +        umask 077
+> +        mkdir -m 0700 -p /root/.ssh
 > +
-> +    script =
-> +      let
-> +        wget = "${pkgs.wget}/bin/wget --retry-connrefused -t 15 --waitretry=10 --header='Metadata-Flavor: Google'";
+> +        echo "Obtaining SSH keys..."
+> +        AUTH_KEYS=$(${mktemp})
+> +        ${wget} -O $AUTH_KEYS http://metadata.google.internal/computeMetadata/v1/instance/attributes/sshKeys
 
-According to https://cloud.google.com/compute/docs/storing-retrieving-metadata#querying, you're supposed to fetch it manually. The cloud sdk doesn't seem to have any nice helpers for this either :/
+No, this metadata is added by the gce nixops plugin, which doesn't yet support oslogin.
