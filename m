@@ -1,31 +1,31 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Improve todo
-Date: Wed, 10 Feb 2021 09:40:24 +0000
-Message-ID: <112637.patch.696294ea9fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <112637@nixpkgs.nixlore.dev>
-References: <112637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garble: init at 2020-01-07
+Date: Wed, 10 Feb 2021 09:40:26 +0000
+Message-ID: <112631.rc573580027@nixpkgs.nixlore.dev>
+In-Reply-To: <112631.patch.599132aff2ae@nixpkgs.nixlore.dev>
+References: <112631@nixpkgs.nixlore.dev> <112631.patch.599132aff2ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112637/commits/696294ea9fdd23278d05d146e52bcfcd9e9723fd
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112631#discussion_r573580027
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../continuous-integration/hercules-ci-agent/common.nix         | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/go/garble.nix b/pkgs/build-support/go/garble.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +, fetchFromGitHub
+> +, lib
+> +, ...
+> +}:
+> +buildGoModule rec {
+> +  pname = "garble";
+> +  version = "20200107";
+> +  src = fetchFromGitHub {
 
-diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-index 3df057b10279..9f9b86ee61cb 100644
---- a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-+++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-@@ -88,7 +88,7 @@ let
-     };
-   };
- 
--  # TODO (2022) remove
-+  # TODO (roberth, >=2022) remove
-   checkNix =
-     if !cfg.checkNix
-     then ""
+```suggestion
+  version = "20200107";
+
+  src = fetchFromGitHub {
+```
