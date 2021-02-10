@@ -1,34 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: 1.3.3 -> 1.3.4
-Date: Wed, 10 Feb 2021 07:06:33 +0000
-Message-ID: <112619.c776495256@nixpkgs.nixlore.dev>
-In-Reply-To: <112619@nixpkgs.nixlore.dev>
-References: <112619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.protobuf: remove no longer useful NIX_CFLAGS_COMPILE
+Date: Wed, 10 Feb 2021 07:07:14 +0000
+Message-ID: <112622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112619#issuecomment-776495256
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112622
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112619` at 3ec826f4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built:
+* It builds fine on `x86_64-darwin`
+* It allows builds on `aarch64-darwin` (#105026)
+* There are no Python versions older than 2.7
 
-- ioquake3 <https://gist.github.com/69188d1af21c81358c2dbbf89e65726a>
-- mumble <https://gist.github.com/683a950d4f4d3e24ac1beef114623118>
-- mumble_overlay <https://gist.github.com/1e18025e0efe47cadff90d13f038ae35>
-- murmur <https://gist.github.com/5f35b04095face5b1ed16829b3f7b5d0>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-`patches` should be a list.
-Near pkgs/applications/networking/mumble/default.nix:25:5:
-```
-   |
-25 |     patches = (source.patches or [])
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112622
+base-commit: ea26e0fbf52818b5c57d96135e59a67578bf4d21
