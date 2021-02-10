@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.2.3 -> 2.2.4
-Date: Wed, 10 Feb 2021 20:06:37 +0000
-Message-ID: <112429.merged.1612987597@nixpkgs.nixlore.dev>
-In-Reply-To: <112429@nixpkgs.nixlore.dev>
-References: <112429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cinnabar: 0.5.4 -> 0.5.6
+Date: Wed, 10 Feb 2021 20:15:44 +0000
+Message-ID: <112329.merged.1612988144@nixpkgs.nixlore.dev>
+In-Reply-To: <112329@nixpkgs.nixlore.dev>
+References: <112329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112329
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a17a002127f93dfe3d0f0091e80efcc8a791387.
+Merged into master as 26f6af373ec1b867d751b56fb802f14010c8351b.
