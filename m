@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions80: fix xls, disable xmlrpc
-Date: Wed, 10 Feb 2021 09:35:21 +0000
-Message-ID: <112360.merged.1612949721@nixpkgs.nixlore.dev>
-In-Reply-To: <112360@nixpkgs.nixlore.dev>
-References: <112360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] perlPackages: bulk update
+Date: Wed, 10 Feb 2021 09:47:47 +0000
+Message-ID: <112386.c776584114@nixpkgs.nixlore.dev>
+In-Reply-To: <112386@nixpkgs.nixlore.dev>
+References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112360
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386#issuecomment-776584114
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 173edd9547c65c31e1a5c8c26fe4d5799e01ef47.
+can you do the macOS testing yourself or do we need to find someone?
