@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oil: 0.8.6 -> 0.8.7
-Date: Wed, 10 Feb 2021 20:00:13 +0000
-Message-ID: <112676.patch.d27bff278e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <112676@nixpkgs.nixlore.dev>
-References: <112676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: specify provided hash as refspec in `git fetch` invocation
+Date: Wed, 10 Feb 2021 20:28:58 +0000
+Message-ID: <112645.c777008203@nixpkgs.nixlore.dev>
+In-Reply-To: <112645@nixpkgs.nixlore.dev>
+References: <112645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112676/commits/d27bff278e5b6137328cf103d8a2d549554d7281
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112645#issuecomment-777008203
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, looks like they force pushed to the `ccan` repo so the [commit](https://github.com/jmesmon/ccan/commit/1cebc0895d236bfc5cd6797d03e02c55c773ddf1) referenced in [illum 0.5](https://github.com/jmesmon/illum/tree/v0.5) is no longer in any branch.
 
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index d633faea1cb5..0c508d0e29df 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "oil";
--  version = "0.8.6";
-+  version = "0.8.7";
- 
-   src = fetchurl {
-     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
--    sha256 = "sha256-fX1miI8yXzn/T9cbbZ/7E6/tLs3RXsX3PgfC7sBxIjU=";
-+    sha256 = "sha256-KcXu1u/MvvbCLb5a7D09NvfJPaeo0c8Z/Czuk7XR23M=";
-   };
- 
-   postPatch = ''
+I am surprised the commit is actually obtainable using Git, I heard that only commits pointed to by a ref can be fetched. But `git fetch https://github.com/jmesmon/ccan 1cebc0895d236bfc5cd6797d03e02c55c773ddf1` does in fact seem to work.
+
+As my knowledge of how fetching in Git works comes from a hearsay that turned out to not be true, I am not sure I am a best person to review this. The only counterargument I see is that since the commit is not anchored by any ref and it might become garbage collected, so we might want to avoid relying on it.
