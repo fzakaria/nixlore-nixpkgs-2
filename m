@@ -1,38 +1,35 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.protobuf: remove no longer useful NIX_CFLAGS_COMPILE
-Date: Wed, 10 Feb 2021 07:07:15 +0000
-Message-ID: <112622.patch.631aeb11cfca@nixpkgs.nixlore.dev>
-In-Reply-To: <112622@nixpkgs.nixlore.dev>
-References: <112622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: 1.3.3 -> 1.3.4
+Date: Wed, 10 Feb 2021 07:09:37 +0000
+Message-ID: <112619.c776496809@nixpkgs.nixlore.dev>
+In-Reply-To: <112619@nixpkgs.nixlore.dev>
+References: <112619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112622/commits/631aeb11cfca961c9fe40067fb85ce6b1d2498f7
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112619#issuecomment-776496809
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* It builds fine on `x86_64-darwin`
-* It allows builds on `aarch64-darwin` (#105026)
-* There are no Python versions older than 2.7
----
- pkgs/development/python-modules/protobuf/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+Result of `nixpkgs-review pr 112619` at 3ec826f4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-index e7bbdd6ccdf8..aa4d00892dd8 100644
---- a/pkgs/development/python-modules/protobuf/default.nix
-+++ b/pkgs/development/python-modules/protobuf/default.nix
-@@ -20,12 +20,6 @@ buildPythonPackage {
-   inherit disabled;
-   doCheck = doCheck && !isPy27; # setuptools>=41.4 no longer collects correctly on python2
- 
--  NIX_CFLAGS_COMPILE = toString (
--    # work around python distutils compiling C++ with $CC
--    lib.optional stdenv.isDarwin "-I${libcxx}/include/c++/v1"
--    ++ lib.optional (lib.versionOlder protobuf.version "2.7.0") "-std=c++98"
--  );
--
-   outputs = [ "out" "dev" ];
- 
-   propagatedBuildInputs = [ six ] ++ lib.optionals isPy27 [ google-apputils ];
+  5 packages built:
+
+- ioquake3 <https://gist.github.com/627cd3589c25f6fc82b4a89037a9af67>
+- mumble <https://gist.github.com/cd61789b372f8d840851fb9dccc6d25e>
+- mumble_overlay <https://gist.github.com/2960aef492a760b3e81d14f200e1f833>
+- murmur <https://gist.github.com/e9ee4343f91e4e2086d04b25d6b5a499>
+- quake3demo
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+`patches` should be a list.
+Near pkgs/applications/networking/mumble/default.nix:25:5:
+```
+   |
+25 |     patches = (source.patches or [])
+   |     ^
+```
