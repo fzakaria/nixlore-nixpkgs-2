@@ -1,27 +1,19 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/nebula: add basic module
-Date: Wed, 10 Feb 2021 01:46:37 +0000
-Message-ID: <111518.rc573382300@nixpkgs.nixlore.dev>
-In-Reply-To: <111518.patch.064e0af80b57@nixpkgs.nixlore.dev>
-References: <111518@nixpkgs.nixlore.dev> <111518.patch.064e0af80b57@nixpkgs.nixlore.dev>
+Date: Wed, 10 Feb 2021 01:52:10 +0000
+Message-ID: <111518.r587171036@nixpkgs.nixlore.dev>
+In-Reply-To: <111518@nixpkgs.nixlore.dev>
+References: <111518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518#discussion_r573382300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518#pullrequestreview-587171036
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +
-> +      # Create the service user and its group.
-> +      users.users."nebula" = {
-> +        name = "nebula";
-> +        group = "nebula";
-> +        description = "Nebula service user";
-> +        isSystemUser = true;
-> +        packages = [ cfg.package ];
+I left a few comments on your module. I'm not sure if you're familiar with our RFC process or not, but recently [RFC 42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) was approved and provides guidance to module authors. I thought you might want to give it a quick look.
 
-What purpose does this serve?
+I went ahead and [implemented some basic ideas from this RFC into your code](https://github.com/NixOS/nixpkgs/compare/master...aanderse:nixos/nebula?expand=1) so you could see one possible way your module would look if you were to use some of the ideas from this RFC.
+
+Let me know if you have any questions or need a hand.
