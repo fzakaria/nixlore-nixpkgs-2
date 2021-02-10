@@ -1,23 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FireyFly" <FireyFly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $SOURCE_DATE_EPOCH is always 1 if `src=` points to a local directory
-Date: Wed, 10 Feb 2021 20:56:59 +0000
-Message-ID: <112595.c777030426@nixpkgs.nixlore.dev>
-In-Reply-To: <112595@nixpkgs.nixlore.dev>
-References: <112595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: specify provided hash as refspec in `git fetch` invocation
+Date: Wed, 10 Feb 2021 20:57:24 +0000
+Message-ID: <112645.c777030677@nixpkgs.nixlore.dev>
+In-Reply-To: <112645@nixpkgs.nixlore.dev>
+References: <112645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112595#issuecomment-777030426
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112645#issuecomment-777030677
+X-GitHub-Login: FireyFly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > the whole `tarballDir` might be implemented in C++ as `builtins.tarballDir`
-> > 
-> > 
-> > I guess you could do that. But then you would need your server to serve files from inside that tarball?
-> 
-> No, why?
-> `fetchurl`'ed tarballs are unpacked on `unpackPhase`, `fetchgit`'ed are copied.
+Ah gotcha, thanks for checking either way. I figured you might have some input since I saw you'd edited the script a bit before.
 
-If you unpack them, move them to $out then Nix will just remove timestamps again.
+Good point about the risk that the commit might get GC'd if it's part of the repo but not pointed to by any ref, hmm...
