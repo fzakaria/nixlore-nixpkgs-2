@@ -1,32 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marvin: 21.1.0 -> 21.2.0
-Date: Wed, 10 Feb 2021 14:55:38 +0000
-Message-ID: <112655.c776763302@nixpkgs.nixlore.dev>
-In-Reply-To: <112655@nixpkgs.nixlore.dev>
-References: <112655@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Kernels: 2021-02-10
+Date: Wed, 10 Feb 2021 14:58:32 +0000
+Message-ID: <112659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112655#issuecomment-776763302
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112659
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112655` at be145107 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Updates
 
-  1 package built:
+###### Things done
 
-- marvin <https://gist.github.com/d4f77e4853bf03bd6abff053aab47dd3>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/science/chemistry/marvin/default.nix:21:3:
-```
-   |
-21 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112659
+base-commit: e4cf0e7a45cc32c1f37a3c58e13440f4281fef91
