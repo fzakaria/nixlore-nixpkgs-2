@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.{stable,beta,canary,dev}: Fix LLDB debugger
-Date: Wed, 10 Feb 2021 00:22:18 +0000
-Message-ID: <112349.merged.1612916538@nixpkgs.nixlore.dev>
-In-Reply-To: <112349@nixpkgs.nixlore.dev>
-References: <112349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild, nixos-install: backport to 20.09: pass through impure flag
+Date: Wed, 10 Feb 2021 06:15:08 +0000
+Message-ID: <112128.c776472458@nixpkgs.nixlore.dev>
+In-Reply-To: <112128@nixpkgs.nixlore.dev>
+References: <112128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112349
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112128#issuecomment-776472458
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b9e31e3c51da88e6676094e974aa633e8bd7ad2.
+@GrahamcOfBorg test installer
