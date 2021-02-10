@@ -1,56 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.intelhex: 2.2.1 -> 2.3.0
-Date: Wed, 10 Feb 2021 07:57:33 +0000
-Message-ID: <112625.patch.37b8fe30f267@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python3Packages.solo-python: 0.0.26 -> 0.0.27
+Date: Wed, 10 Feb 2021 07:57:34 +0000
+Message-ID: <112625.patch.746c3368eeef@nixpkgs.nixlore.dev>
 In-Reply-To: <112625@nixpkgs.nixlore.dev>
 References: <112625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625/commits/37b8fe30f2672b08e433c903b2c67e0afd6be742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625/commits/746c3368eeef4a1786945b996a4a6d39f94626ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/intelhex/default.nix        | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../python-modules/solo-python/default.nix    | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/intelhex/default.nix b/pkgs/development/python-modules/intelhex/default.nix
-index 0634e9190242..e5b0cc6fbc74 100644
---- a/pkgs/development/python-modules/intelhex/default.nix
-+++ b/pkgs/development/python-modules/intelhex/default.nix
-@@ -1,25 +1,23 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, fetchpatch
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
+index 0ce6e338e61f..72546642009f 100644
+--- a/pkgs/development/python-modules/solo-python/default.nix
++++ b/pkgs/development/python-modules/solo-python/default.nix
+@@ -1,9 +1,20 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, click, ecdsa, fido2, intelhex, pyserial, pyusb, requests}:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, click
++, cryptography
++, ecdsa
++, fido2
++, intelhex
++, pyserial
++, pyusb
++, requests
++}:
  
- buildPythonPackage rec {
-   pname = "intelhex";
--  version = "2.2.1";
-+  version = "2.3.0";
+  buildPythonPackage rec {
+   pname = "solo-python";
+-  version = "0.0.26";
++  version = "0.0.27";
+   format = "flit";
+   disabled = pythonOlder "3.6"; # only python>=3.6 is supported
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ckqjbxd8gwcg98gfzpn4vq1qxzfvq3rdbrr1hikj1nmw08qb780";
-+    sha256 = "sha256-iStzYacZ9JRSN9qMz3VOlRPbMvViiFJ4WuoQjc0lAJM=";
+@@ -11,7 +22,7 @@
+     owner = "solokeys";
+     repo = pname;
+     rev = version;
+-    sha256 = "05rwqrhr1as6zqhg63d6wga7l42jm2azbav5w6ih8mx5zbxf61yz";
++    sha256 = "sha256-OCiKa6mnqJGoNCC4KqI+hMw22tzhdN63x9/KujNJqcE=";
    };
  
--  patches = [
--    # patch the tests to check for the correct version string (2.2.1)
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/bialix/intelhex/pull/26.patch";
--      sha256 = "1f3f2cyf9ipb9zdifmjs8rqhg028dhy91vabxxn3l7br657s8r2l";
--    })
--  ];
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [ "intelhex/test.py" ];
-+
-+  pythonImportsCheck = [ "intelhex" ];
+   # replaced pinned fido, with unrestricted fido version
+@@ -21,6 +32,7 @@
  
-   meta = {
-     homepage = "https://github.com/bialix/intelhex";
+   propagatedBuildInputs = [
+     click
++    cryptography
+     ecdsa
+     fido2
+     intelhex
