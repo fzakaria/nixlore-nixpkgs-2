@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/nebula: add basic module
-Date: Wed, 10 Feb 2021 01:53:18 +0000
-Message-ID: <111518.c776374031@nixpkgs.nixlore.dev>
-In-Reply-To: <111518@nixpkgs.nixlore.dev>
-References: <111518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starlette: fix build
+Date: Wed, 10 Feb 2021 15:05:12 +0000
+Message-ID: <111079.c776769964@nixpkgs.nixlore.dev>
+In-Reply-To: <111079@nixpkgs.nixlore.dev>
+References: <111079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518#issuecomment-776374031
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111079#issuecomment-776769964
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some of the checkboxes in the PR template seem like they're nixpkgs-specific. If anybody could provide guidance on which ones are relevant to a nixos module-only change, that would be appreciated.
-
-It is just a guide really. The NixOS tests are relevant. If you write a module and include a NixOS test you get bonus points.
+@fabaff Can you please update this pull request?
