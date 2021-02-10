@@ -1,89 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uvloop: 0.14.0 -> 0.15.0
-Date: Wed, 10 Feb 2021 15:12:33 +0000
-Message-ID: <112657.c776774895@nixpkgs.nixlore.dev>
-In-Reply-To: <112657@nixpkgs.nixlore.dev>
-References: <112657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/vscodium: Fix race condition
+Date: Wed, 10 Feb 2021 15:12:42 +0000
+Message-ID: <112660.c776774994@nixpkgs.nixlore.dev>
+In-Reply-To: <112660@nixpkgs.nixlore.dev>
+References: <112660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112657#issuecomment-776774895
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112660#issuecomment-776774994
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- python38Packages.fastapi
-- python38Packages.starlette
-- python39Packages.starlette
-
-  63 packages built:
-
-- aiodnsbrute
-- datasette (python38Packages.datasette)
-- google-music-scripts
-- home-assistant
-- mtprotoproxy
-- python37Packages.PyRMVtransport
-- python37Packages.aioextensions
-- python37Packages.aiorun
-- python37Packages.anyio
-- python37Packages.asyncpg
-- python37Packages.axis
-- python37Packages.databases
-- python37Packages.datasette
-- python37Packages.entrance
-- python37Packages.entrance-with-router-features
-- python37Packages.fastapi
-- python37Packages.google-music
-- python37Packages.httpcore
-- python37Packages.httpx
-- python37Packages.ircrobots
-- python37Packages.orm
-- python37Packages.pproxy
-- python37Packages.qiskit
-- python37Packages.qiskit-ibmq-provider
-- python37Packages.respx
-- python37Packages.sanic
-- python37Packages.sanic-auth
-- python37Packages.starlette
-- python37Packages.uvicorn
-- python37Packages.uvloop
-- python38Packages.PyRMVtransport
-- python38Packages.aioextensions
-- python38Packages.aiorun
-- python38Packages.anyio
-- python38Packages.asyncpg
-- python38Packages.axis
-- python38Packages.databases
-- python38Packages.entrance
-- python38Packages.entrance-with-router-features
-- python38Packages.google-music
-- python38Packages.httpcore
-- python38Packages.httpx
-- python38Packages.ircrobots
-- python38Packages.orm
-- python38Packages.pproxy
-- python38Packages.qiskit
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.respx
-- python38Packages.sanic
-- python38Packages.sanic-auth
-- python38Packages.uvicorn
-- python38Packages.uvloop
-- python39Packages.aioextensions
-- python39Packages.aiorun
-- python39Packages.asyncpg
-- python39Packages.databases
-- python39Packages.httpcore
-- python39Packages.orm
-- python39Packages.pproxy
-- python39Packages.uvicorn
-- python39Packages.uvloop
-- sourcehut.listssrht
-- theharvester
-
-The starlette breakage will be fixed in #111079.
+Weird. Still failing on aarch64. Let me have a look.
