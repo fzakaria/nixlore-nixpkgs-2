@@ -1,15 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] connman: 1.38 -> 1.39
-Date: Wed, 10 Feb 2021 00:23:22 +0000
-Message-ID: <112598.merged.1612916602@nixpkgs.nixlore.dev>
-In-Reply-To: <112598@nixpkgs.nixlore.dev>
-References: <112598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zef: 0.9.4 -> 0.11.4
+Date: Wed, 10 Feb 2021 00:31:48 +0000
+Message-ID: <112578.c776342593@nixpkgs.nixlore.dev>
+In-Reply-To: <112578@nixpkgs.nixlore.dev>
+References: <112578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112598
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112578#issuecomment-776342593
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f66fa46f0f7f7fc93fa15c121a1268b53333550.
+Result of `nixpkgs-review pr 112578` at 26488dcb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zef <https://gist.github.com/50a7e4fbd69cb565fba5a952c6666a22>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/interpreters/rakudo/zef.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
