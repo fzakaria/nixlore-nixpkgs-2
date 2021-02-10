@@ -1,15 +1,29 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaks: 20190914.0 -> 20201014.0
-Date: Wed, 10 Feb 2021 18:01:06 +0000
-Message-ID: <112258.merged.1612980066@nixpkgs.nixlore.dev>
-In-Reply-To: <112258@nixpkgs.nixlore.dev>
-References: <112258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [20.09] Staging
+Date: Wed, 10 Feb 2021 18:33:00 +0000
+Message-ID: <112373.c776920896@nixpkgs.nixlore.dev>
+In-Reply-To: <112373@nixpkgs.nixlore.dev>
+References: <112373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112258
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112373#issuecomment-776920896
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e3d5e7faabbbf802bb91ef9e2b7ef7bbf0d06c2.
+pytorch is now failing on wendy and ike with
+
+```
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: torch
+/nix/store/ncs78c8ip7h8ckbj2a6i5iq3xkxsj9jn-python-imports-check-hook.sh/nix-support/setup-hook: line 9: 44826 Illegal instruction     (core dumped) /nix/store/33abxyajzdaggfbcrxzzpslc4582r84l-python3-3.7.9/bin/python3.7 -c 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ["pythonImportsCheck"].split()))'
+```
+
+This might be caused by the openblas update, because it is a library of highly optimized procedures which may cause a bug like this. On the other hand, it can be triggered by unreproducible builds like
+
+> Using -march=native enables all instruction subsets supported by the local machine (hence the result might not run on different machines)
+
+which could happen anywhere.
+
+Unless someone has any better ideas we'll have to revert the openblas update.
