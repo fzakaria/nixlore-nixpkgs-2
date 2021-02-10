@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] podofo: 0.9.6 -> 0.9.7
-Date: Tue, 09 Feb 2021 23:56:37 +0000
-Message-ID: <112548.rc573338255@nixpkgs.nixlore.dev>
-In-Reply-To: <112548.patch.55bce00cea5a@nixpkgs.nixlore.dev>
-References: <112548@nixpkgs.nixlore.dev> <112548.patch.55bce00cea5a@nixpkgs.nixlore.dev>
+Date: Wed, 10 Feb 2021 00:12:53 +0000
+Message-ID: <112548.rc573344435@nixpkgs.nixlore.dev>
+In-Reply-To: <112548.rc573338255@nixpkgs.nixlore.dev>
+References: <112548@nixpkgs.nixlore.dev> <112548.rc573338255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112548#discussion_r573338255
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112548#discussion_r573344435
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [
 
-cc maintainers @erictapen @Kiwi
+Thanks for pinging, the fix LGTM!
