@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: unstable-2020-12-28 -> unstable-2021-02-09
-Date: Wed, 10 Feb 2021 15:40:08 +0000
-Message-ID: <112608.merged.1612971608@nixpkgs.nixlore.dev>
-In-Reply-To: <112608@nixpkgs.nixlore.dev>
-References: <112608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-autopair: init at 1.0
+Date: Wed, 10 Feb 2021 15:40:46 +0000
+Message-ID: <112661.c776800516@nixpkgs.nixlore.dev>
+In-Reply-To: <112661@nixpkgs.nixlore.dev>
+References: <112661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112608
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112661#issuecomment-776800516
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b0a46ed0224e07535a9b6003aa8fd97546b644f.
+Result of `nixpkgs-review pr 112661` at cfb6e6a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zsh-autopair <https://gist.github.com/aefb05a714bb72b815354511f7c26fc6>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/shells/zsh/zsh-autopair/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
