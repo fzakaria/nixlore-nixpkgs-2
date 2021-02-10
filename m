@@ -1,25 +1,25 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] montserrat: 1.0 -> 7.210
-Date: Wed, 10 Feb 2021 08:34:15 +0000
-Message-ID: <112527.rc573535717@nixpkgs.nixlore.dev>
-In-Reply-To: <112527.rc573532263@nixpkgs.nixlore.dev>
-References: <112527@nixpkgs.nixlore.dev> <112527.rc573532263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2021.Q1.2 -> 2020.Q1.3
+Date: Wed, 10 Feb 2021 08:36:15 +0000
+Message-ID: <112528.rc573536989@nixpkgs.nixlore.dev>
+In-Reply-To: <112528.rc573276008@nixpkgs.nixlore.dev>
+References: <112528@nixpkgs.nixlore.dev> <112528.rc573276008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112527#discussion_r573535717
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112528#discussion_r573536989
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/montserrat/default.nix b/pkgs/data/fonts/montserrat/default.nix
-> @@ -1,29 +1,28 @@
-> -# Originally packaged for ArchLinux.
-> -#
-> -# https://aur.archlinux.org/packages/ttf-montserrat/
-> +{ stdenv, lib, fetchFromGitHub }:
+> diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
+> @@ -21,13 +21,13 @@ let
 >  
-> -{ lib, fetchzip }:
-> +stdenv.mkDerivation rec {
+>  in stdenv.mkDerivation rec {
+>    pname = "amdvlk";
+> -  version = "2021.Q1.2";
+> +  version = "2021.Q1.3";
+>  
+>    src = fetchRepoProject {
 
-Ok ill re-jig it
+`fetchRepoProject` refers to [Google’s `repo` tool](https://gerrit.googlesource.com/git-repo/), which fetches a bunch of git repos according to an xml description from another git repository (which is [here](https://github.com/GPUOpen-Drivers/AMDVLK/blob/master/default.xml) in the amdvlk repository that is referred in this package).
