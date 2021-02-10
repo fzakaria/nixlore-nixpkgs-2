@@ -1,34 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hatasmota: 0.2.7 -> 0.2.8
-Date: Wed, 10 Feb 2021 22:09:52 +0000
-Message-ID: <112688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hatasmota: 0.2.7 -> 0.2.8
+Date: Wed, 10 Feb 2021 22:09:53 +0000
+Message-ID: <112688.patch.65239e45a3c3@nixpkgs.nixlore.dev>
+In-Reply-To: <112688@nixpkgs.nixlore.dev>
+References: <112688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112688/commits/65239e45a3c313ed82d585deedd17f42d9317653
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.8
-
-Change log: https://github.com/emontnemery/hatasmota/releases/tag/0.2.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112688
-base-commit: e4cf0e7a45cc32c1f37a3c58e13440f4281fef91
+ pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
+index 44665c1177d2..daa181a9cfc5 100644
+--- a/pkgs/development/python-modules/hatasmota/default.nix
++++ b/pkgs/development/python-modules/hatasmota/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "hatasmota";
+-  version = "0.2.7";
++  version = "0.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "emontnemery";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-QOireN6uRIa7UBKsE63r6yT+mzfs8uOGzzDcNahELws=";
++    sha256 = "sha256-DuVpo+g5VS7bkj/DZi0vNOAPjPkzfIA5I2BD5KJ/rNQ=";
+   };
+ 
+   propagatedBuildInputs = [
