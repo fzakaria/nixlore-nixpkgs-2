@@ -1,63 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python3Packages.solo-python: 0.0.26 -> 0.0.27
-Date: Wed, 10 Feb 2021 07:57:34 +0000
-Message-ID: <112625.patch.746c3368eeef@nixpkgs.nixlore.dev>
-In-Reply-To: <112625@nixpkgs.nixlore.dev>
-References: <112625@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xpdf:_4.02_=E2=86=92_4.03?=
+Date: Wed, 10 Feb 2021 08:12:17 +0000
+Message-ID: <112587.c776525332@nixpkgs.nixlore.dev>
+In-Reply-To: <112587@nixpkgs.nixlore.dev>
+References: <112587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625/commits/746c3368eeef4a1786945b996a4a6d39f94626ee
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112587#issuecomment-776525332
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/solo-python/default.nix    | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
-index 0ce6e338e61f..72546642009f 100644
---- a/pkgs/development/python-modules/solo-python/default.nix
-+++ b/pkgs/development/python-modules/solo-python/default.nix
-@@ -1,9 +1,20 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
--, click, ecdsa, fido2, intelhex, pyserial, pyusb, requests}:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, click
-+, cryptography
-+, ecdsa
-+, fido2
-+, intelhex
-+, pyserial
-+, pyusb
-+, requests
-+}:
- 
-  buildPythonPackage rec {
-   pname = "solo-python";
--  version = "0.0.26";
-+  version = "0.0.27";
-   format = "flit";
-   disabled = pythonOlder "3.6"; # only python>=3.6 is supported
- 
-@@ -11,7 +22,7 @@
-     owner = "solokeys";
-     repo = pname;
-     rev = version;
--    sha256 = "05rwqrhr1as6zqhg63d6wga7l42jm2azbav5w6ih8mx5zbxf61yz";
-+    sha256 = "sha256-OCiKa6mnqJGoNCC4KqI+hMw22tzhdN63x9/KujNJqcE=";
-   };
- 
-   # replaced pinned fido, with unrestricted fido version
-@@ -21,6 +32,7 @@
- 
-   propagatedBuildInputs = [
-     click
-+    cryptography
-     ecdsa
-     fido2
-     intelhex
+Result of `nixpkgs-review pr 112587` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- invoice2data
+- xpdf
+
+2 packages built:
+
+- libxpdf
+- pdf2xml
