@@ -1,40 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.qiskit-terra: 0.16.1 -> 0.16.4
-Date: Wed, 10 Feb 2021 07:57:26 +0000
-Message-ID: <112625.patch.a98a01449045@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.qiskit-ignis: 0.5.1 -> 0.5.2
+Date: Wed, 10 Feb 2021 07:57:27 +0000
+Message-ID: <112625.patch.ead3df8c338e@nixpkgs.nixlore.dev>
 In-Reply-To: <112625@nixpkgs.nixlore.dev>
 References: <112625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625/commits/a98a01449045212ab3b822d1f158cb280985f63a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625/commits/ead3df8c338e0fd8725887046768579f2a9be617
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit-terra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/qiskit-ignis/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-index 89d39b718cdf..ff51e82e351e 100644
---- a/pkgs/development/python-modules/qiskit-terra/default.nix
-+++ b/pkgs/development/python-modules/qiskit-terra/default.nix
-@@ -56,7 +56,7 @@ in
+diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
+index b5295dbd0411..fd0747bd8ac8 100644
+--- a/pkgs/development/python-modules/qiskit-ignis/default.nix
++++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
+@@ -24,7 +24,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-terra";
--  version = "0.16.1";
-+  version = "0.16.4";
+   pname = "qiskit-ignis";
+-  version = "0.5.1";
++  version = "0.5.2";
  
    disabled = pythonOlder "3.6";
  
-@@ -64,7 +64,7 @@ buildPythonPackage rec {
+@@ -33,11 +33,11 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = pname;
+     repo = "qiskit-ignis";
      rev = version;
--    sha256 = "0007glsbrvq9swamvz8r76z9nzh46b388y0ds1dypczxpwlp9xcq";
-+    sha256 = "sha256-/rWlPfpAHoMedKG42jfUYt0Ezq7i+9dkyPllavkg4cc=";
+-    sha256 = "17kplmi17axcbbgw35dzfr3d5bzfymxfni9sf6v14223c5674p4y";
++    sha256 = "sha256-Kl3tnoamZrCxwoDdu8betG6Lf3CC3D8R2TYiq8Zl3Aw=";
    };
  
-   nativeBuildInputs = [ cython ];
+   # hacky, fix https://github.com/Qiskit/qiskit-ignis/issues/532.
+-  # TODO: remove on qiskit-ignis v0.5.1
++  # TODO: remove on qiskit-ignis v0.5.2
+   postPatch = ''
+     substituteInPlace qiskit/ignis/mitigation/expval/base_meas_mitigator.py --replace "plt.axes" "'plt.axes'"
+   '';
