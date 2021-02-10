@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/hercules-ci-agent: maintenance
-Date: Wed, 10 Feb 2021 10:02:45 +0000
-Message-ID: <112637.merged.1612951365@nixpkgs.nixlore.dev>
-In-Reply-To: <112637@nixpkgs.nixlore.dev>
-References: <112637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.FutureAsyncAwait: 0.47 -> 0.48
+Date: Wed, 10 Feb 2021 10:06:58 +0000
+Message-ID: <112630.c776596287@nixpkgs.nixlore.dev>
+In-Reply-To: <112630@nixpkgs.nixlore.dev>
+References: <112630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112637
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112630#issuecomment-776596287
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 075e1f7ee453fb696aeb9c3aa6aed187d3f85d05.
+Thanks @Mic92 and @stigtsp :tada:
+
+(Oops, I forgot this was already in the bulk update...)
