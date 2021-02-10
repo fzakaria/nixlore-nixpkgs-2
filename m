@@ -1,38 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] jrnl: 1.9.8 -> 2.7
-Date: Wed, 10 Feb 2021 21:42:45 +0000
-Message-ID: <112684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.ansiwrap: switch to pytestCheckHook
+Date: Wed, 10 Feb 2021 21:42:46 +0000
+Message-ID: <112684.patch.827bad2edc1b@nixpkgs.nixlore.dev>
+In-Reply-To: <112684@nixpkgs.nixlore.dev>
+References: <112684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684/commits/827bad2edc1b442410dabb5998bc882f3b1eac12
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.7
-
-Change log: https://github.com/jrnl-org/jrnl/releases/tag/v2.7
-
-Also, enabled tests and migrate `ansiwrap` to `pytestCheckHook`.
-
-[`asteval`](https://github.com/newville/asteval) is a new dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112684
-base-commit: 2a774f30295a93d0ab3d68afcec65e32ece4fca8
+ .../python-modules/ansiwrap/default.nix       | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansiwrap/default.nix b/pkgs/development/python-modules/ansiwrap/default.nix
+index 1af39e970bcd..1d0aef1ee5d3 100644
+--- a/pkgs/development/python-modules/ansiwrap/default.nix
++++ b/pkgs/development/python-modules/ansiwrap/default.nix
+@@ -1,11 +1,10 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, tox
+-, pytest
+ , ansicolors
++, buildPythonPackage
+ , coverage
+-, pytestcov
++, fetchPypi
++, pytest-cov
++, pytestCheckHook
+ , textwrap3
+ }:
+ 
+@@ -20,20 +19,15 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [
+-    tox
+-    pytest
+     ansicolors
+     coverage
+-    pytestcov
++    pytest-cov
++    pytestCheckHook
+   ];
+ 
+-  propagatedBuildInputs = [
+-    textwrap3
+-  ];
++  propagatedBuildInputs = [ textwrap3 ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
++  pythonImportsCheck = [ "ansiwrap" ];
+ 
+   meta = with lib; {
+     description = "Textwrap, but savvy to ANSI colors and styles";
