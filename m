@@ -1,43 +1,52 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nmigen: update to current git HEAD
-Date: Wed, 10 Feb 2021 05:07:04 +0000
-Message-ID: <112614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] symbiyosys: fix the interpreter of the `sby` binary.
+Date: Wed, 10 Feb 2021 05:07:05 +0000
+Message-ID: <112614.patch.6f1319a4d6da@nixpkgs.nixlore.dev>
+In-Reply-To: <112614@nixpkgs.nixlore.dev>
+References: <112614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614/commits/6f1319a4d6dac91cc91b77a149828cd0989e0144
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The nmigen ecosystem is quite old in Nix. This PR updates the packages to the current git HEAD. While I was in there, I also fixed Symbiyosys, which had a broken interpreter line that caused some nmigen unit tests to be disabled.
-
-I'm presenting these 4 commits as a single PR because 3 of them are trivial "update this python package" changes, and the 4th is a reasonably trivial bugfix to enable the other 3 commits.
-
-Tested:
-
-```
-nix-build -A python38Packages.nmigen -A python38Packages.nmigen-boards -A python38Packages.nmigen-soc -A symbiyosys
-```
-
-Ran the `sby` binary to confirm that it now works (but also, the re-enabled nmigen tests now pass).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: David Anderson <dave@natulte.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112614
-base-commit: 638a41a82559dc6e52860fdedcc1e8713db56dd2
+ pkgs/applications/science/logic/symbiyosys/default.nix | 3 +++
+ pkgs/development/python-modules/nmigen/default.nix     | 7 -------
+ 2 files changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
+index 1f2ad4634de2..118bb8ecd206 100644
+--- a/pkgs/applications/science/logic/symbiyosys/default.nix
++++ b/pkgs/applications/science/logic/symbiyosys/default.nix
+@@ -31,6 +31,9 @@ stdenv.mkDerivation {
+ 
+     substituteInPlace sbysrc/sby_core.py \
+       --replace '##yosys-program-prefix##' '"${yosys}/bin/"'
++
++    substituteInPlace sbysrc/sby.py \
++      --replace '/usr/bin/env python3' '${python3}/bin/python'
+   '';
+ 
+   buildPhase = "true";
+diff --git a/pkgs/development/python-modules/nmigen/default.nix b/pkgs/development/python-modules/nmigen/default.nix
+index 4a2327bf9288..ca898b988c71 100644
+--- a/pkgs/development/python-modules/nmigen/default.nix
++++ b/pkgs/development/python-modules/nmigen/default.nix
+@@ -38,13 +38,6 @@ buildPythonPackage rec {
+     export SETUPTOOLS_SCM_PRETEND_VERSION="${realVersion}"
+   '';
+ 
+-  # Fail b/c can't find sby (symbiyosys) executable, which should be on path.
+-  disabledTests = [
+-    "test_distance"
+-    "test_reversible"
+-    "FIFOFormalCase"
+-  ];
+-
+   meta = with lib; {
+     description = "A refreshed Python toolbox for building complex digital hardware";
+     homepage = "https://nmigen.info/nmigen";
