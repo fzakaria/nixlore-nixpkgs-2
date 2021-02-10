@@ -1,20 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.53.0 -> 1.53.1
-Date: Wed, 10 Feb 2021 00:35:42 +0000
-Message-ID: <112602.c776344155@nixpkgs.nixlore.dev>
-In-Reply-To: <112602@nixpkgs.nixlore.dev>
-References: <112602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add/vim plugin shellcheck
+Date: Wed, 10 Feb 2021 00:36:44 +0000
+Message-ID: <112573.c776344646@nixpkgs.nixlore.dev>
+In-Reply-To: <112573@nixpkgs.nixlore.dev>
+References: <112573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112602#issuecomment-776344155
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112573#issuecomment-776344646
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112602` at 99526ee8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > Maybe I shouldn't run the update script ?
+> 
+> You need to run it but you can exclude to commit the updates.
 
-  2 packages built:
-
-- vscode <https://gist.github.com/c36c737d0bdc959c4c48a6819b5db35f>
-- vscode-with-extensions
+IIRC the manual implicitly states that one should update all plugins and committing before adding a new plugin. So maybe the update should be left as it is?
