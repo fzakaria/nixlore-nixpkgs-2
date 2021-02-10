@@ -1,40 +1,29 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/hercules-ci-agent: Improve concurrentTasks option doc
-Date: Wed, 10 Feb 2021 09:40:22 +0000
-Message-ID: <112637.patch.0c2295775102@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/hercules-ci-agent: Add myself to meta.maintainers
+Date: Wed, 10 Feb 2021 09:40:23 +0000
+Message-ID: <112637.patch.460ba46a4a2d@nixpkgs.nixlore.dev>
 In-Reply-To: <112637@nixpkgs.nixlore.dev>
 References: <112637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112637/commits/0c2295775102edcb4296b5f5a14a5e2b4edf5dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112637/commits/460ba46a4a2d69bebf5ed67ee7ab864b4fa411f2
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hercules-ci-agent/common.nix                       | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../continuous-integration/hercules-ci-agent/default.nix        | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-index 522d4ddac317..3df057b10279 100644
---- a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-+++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-@@ -35,10 +35,14 @@ let
-       };
-       concurrentTasks = mkOption {
-         description = ''
--          Number of tasks to perform simultaneously, such as evaluations, derivations.
-+          Number of tasks to perform simultaneously.
+diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
+index 3ac207d759a9..e8a42e59de0d 100644
+--- a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
++++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
+@@ -80,4 +80,6 @@ in
  
--          You must have a total capacity across agents of at least 2 concurrent tasks on <literal>x86_64-linux</literal>
--          to allow for import from derivation.
-+          A task is a single derivation build or an evaluation.
-+          At minimum, you need 2 concurrent tasks for <literal>x86_64-linux</literal>
-+          in your cluster, to allow for import from derivation.
+     users.groups.hercules-ci-agent = { };
+   };
 +
-+          <literal>concurrentTasks</literal> can be around the CPU core count or lower if memory is
-+          the bottleneck.
-         '';
-         type = types.int;
-         default = 4;
++  meta.maintainers = [ lib.maintainers.roberth ];
+ }
