@@ -1,39 +1,28 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Wed, 10 Feb 2021 21:51:02 +0000
-Message-ID: <109561.rc574102737@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.rc563367700@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.rc563367700@nixpkgs.nixlore.dev>
+Subject: Re: location.provider = "geoclue2" / services.geoclue2 is hitting daily limit exceeted
+Date: Wed, 10 Feb 2021 22:30:03 +0000
+Message-ID: <110031.c777078988@nixpkgs.nixlore.dev>
+In-Reply-To: <110031@nixpkgs.nixlore.dev>
+References: <110031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r574102737
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110031#issuecomment-777078988
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,171 @@
-> [...]
-> +        };
-> +        options.client_api = {
-> +          registration_disabled = lib.mkOption {
-> +            type = lib.types.bool;
-> +            default = true;
-> +            description = ''
-> +              Whether to disable user registration to the server
-> +              without the shared secret.
+I got a response from them.
 
-How about using environmental variables and `envsubst`? That should handle most escaping issues, apart from maybe YAML's literals, which you could handle with `jq` since YAML is a superset of JSON.
+> We've approved your request on January 20, 2021 for an MLS key as a Public Interest Project (GeoClue on NixOS). Your new key is:
+>
+>5c28d1f4-9511-47ff-b11a-2bef80fc177c
+>
+> Please review the Developer Terms of Service:
+>
+> https://location.services.mozilla.com/terms
+>
+> Thank you for your patience,
+> The MLS Team
 
-I haven't tested this, but maybe something like this?
-
-```
-settings.client_api.registration_shared_secret = "$REGISTRATION_SHARED_SECRET";
-```
-```
-REGISTRATION_SHARED_SECRET="$(cat "$secret_path" | jq -aR . )"
-envsubst -i "$input_config"  -o "$output_config"
-```
-
-You can see an example of this in commit https://github.com/NixOS/nixpkgs/commit/533560de5ba1d245a150433de9f4212721443379.
+What we need to do is... :grin: Do the same thing as arch has done with patching https://github.com/archlinux/svntogit-packages/blob/packages/geoclue/trunk/PKGBUILD, which will make the API key **configurable**. We'd then have to change the module, maybe add options and change the default and example values. And also we need to add a comment to the geoclue expression that changes to the configuration need to be monitored and the nixos module should be updated (same as NetworkManager).
