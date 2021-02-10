@@ -1,31 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudatoolkit_11, cudnn_cudatoolkit_11: 11.1 -> 11.2
-Date: Wed, 10 Feb 2021 12:54:49 +0000
-Message-ID: <112648.c776686950@nixpkgs.nixlore.dev>
-In-Reply-To: <112648@nixpkgs.nixlore.dev>
-References: <112648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fscryptctl: init at 1.0.0
+Date: Wed, 10 Feb 2021 13:18:39 +0000
+Message-ID: <112651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112648#issuecomment-776686950
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112651
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112648` at f1db117b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Release notes: https://github.com/google/fscryptctl/releases/tag/v1.0.0
 
-  1 package marked as broken and skipped:
+fscryptctl-experimental will remain at version 0.1.0 to ensure a smooth
+transition.
 
-- python39Packages.tensorflowWithCuda
+###### Motivation for this change
 
-  9 packages failed to build:
+###### Things done
 
-- colmapWithCuda
-- cudatoolkit_11 (cudaPackages.cudatoolkit_11 ,cudatoolkit_11_2)
-- cudatoolkit_11_1 <https://gist.github.com/2f91dc9d24cf32a7afea338d9ea1a74d>
-- cudnn_cudatoolkit_11 (cudnn_cudatoolkit_11_2)
-- cudnn_cudatoolkit_11_0
-- cudnn_cudatoolkit_11_1
-- nccl_cudatoolkit_11
-- python37Packages.tensorflowWithCuda
-- python38Packages.tensorflowWithCuda
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112651
+base-commit: 17c6edb8da51d11cc75a057c0504185d486e5243
