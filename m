@@ -1,37 +1,127 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/hercules-ci-agent: maintenance
-Date: Wed, 10 Feb 2021 09:40:20 +0000
-Message-ID: <112637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/hercules-ci-agent: Format with nixpkgs-fmt
+Date: Wed, 10 Feb 2021 09:40:21 +0000
+Message-ID: <112637.patch.fbabab7b169d@nixpkgs.nixlore.dev>
+In-Reply-To: <112637@nixpkgs.nixlore.dev>
+References: <112637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112637/commits/fbabab7b169dbe5ae9656b6e681b27d4af70931e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add small improvements and keep the files in sync.
-
-To summarize the interesting bit: NixOS modules support declaring `meta.maintainers` too.
-
-This is an uninteresting PR by the maintainer (me) that I will merge after ofborg succeeds. Please review something else :heart:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112637
-base-commit: 56818ad47ba2253a084041eb43efbc202807f396
+ .../hercules-ci-agent/common.nix              | 48 +++++++++----------
+ .../hercules-ci-agent/default.nix             |  6 +--
+ 2 files changed, 26 insertions(+), 28 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
+index 24884655c660..522d4ddac317 100644
+--- a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
++++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
+@@ -7,7 +7,6 @@ Platform-specific code is in the respective default.nix files.
+  */
+ 
+ { config, lib, options, pkgs, ... }:
+-
+ let
+   inherit (lib)
+     filterAttrs
+@@ -22,7 +21,7 @@ let
+   cfg =
+     config.services.hercules-ci-agent;
+ 
+-  format = pkgs.formats.toml {};
++  format = pkgs.formats.toml { };
+ 
+   settingsModule = { config, ... }: {
+     freeformType = format.type;
+@@ -91,32 +90,33 @@ let
+     then ""
+     else if lib.versionAtLeast config.nix.package.version "2.3.10"
+     then ""
+-    else pkgs.stdenv.mkDerivation {
+-      name = "hercules-ci-check-system-nix-src";
+-      inherit (config.nix.package) src patches;
+-      configurePhase = ":";
+-      buildPhase = ''
+-        echo "Checking in-memory pathInfoCache expiry"
+-        if ! grep 'PathInfoCacheValue' src/libstore/store-api.hh >/dev/null; then
+-          cat 1>&2 <<EOF
+-
+-          You are deploying Hercules CI Agent on a system with an incompatible
+-          nix-daemon. Please make sure nix.package is set to a Nix version of at
+-          least 2.3.10 or a master version more recent than Mar 12, 2020.
+-        EOF
+-          exit 1
+-        fi
+-      '';
+-      installPhase = "touch $out";
+-    };
++    else
++      pkgs.stdenv.mkDerivation {
++        name = "hercules-ci-check-system-nix-src";
++        inherit (config.nix.package) src patches;
++        configurePhase = ":";
++        buildPhase = ''
++          echo "Checking in-memory pathInfoCache expiry"
++          if ! grep 'PathInfoCacheValue' src/libstore/store-api.hh >/dev/null; then
++            cat 1>&2 <<EOF
++
++            You are deploying Hercules CI Agent on a system with an incompatible
++            nix-daemon. Please make sure nix.package is set to a Nix version of at
++            least 2.3.10 or a master version more recent than Mar 12, 2020.
++          EOF
++            exit 1
++          fi
++        '';
++        installPhase = "touch $out";
++      };
+ 
+ in
+ {
+   imports = [
+-    (mkRenamedOptionModule ["services" "hercules-ci-agent" "extraOptions"] ["services" "hercules-ci-agent" "settings"])
+-    (mkRenamedOptionModule ["services" "hercules-ci-agent" "baseDirectory"] ["services" "hercules-ci-agent" "settings" "baseDirectory"])
+-    (mkRenamedOptionModule ["services" "hercules-ci-agent" "concurrentTasks"] ["services" "hercules-ci-agent" "settings" "concurrentTasks"])
+-    (mkRemovedOptionModule ["services" "hercules-ci-agent" "patchNix"] "Nix versions packaged in this version of Nixpkgs don't need a patched nix-daemon to work correctly in Hercules CI Agent clusters.")
++    (mkRenamedOptionModule [ "services" "hercules-ci-agent" "extraOptions" ] [ "services" "hercules-ci-agent" "settings" ])
++    (mkRenamedOptionModule [ "services" "hercules-ci-agent" "baseDirectory" ] [ "services" "hercules-ci-agent" "settings" "baseDirectory" ])
++    (mkRenamedOptionModule [ "services" "hercules-ci-agent" "concurrentTasks" ] [ "services" "hercules-ci-agent" "settings" "concurrentTasks" ])
++    (mkRemovedOptionModule [ "services" "hercules-ci-agent" "patchNix" ] "Nix versions packaged in this version of Nixpkgs don't need a patched nix-daemon to work correctly in Hercules CI Agent clusters.")
+   ];
+ 
+   options.services.hercules-ci-agent = {
+diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
+index 79d1ce580545..3ac207d759a9 100644
+--- a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
++++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
+@@ -7,9 +7,7 @@ Code that is shared with nix-darwin goes in common.nix.
+  */
+ 
+ { pkgs, config, lib, ... }:
+-
+ let
+-
+   inherit (lib) mkIf mkDefault;
+ 
+   cfg = config.services.hercules-ci-agent;
+@@ -21,7 +19,7 @@ in
+ {
+   imports = [
+     ./common.nix
+-    (lib.mkRenamedOptionModule ["services" "hercules-ci-agent" "user"] ["systemd" "services" "hercules-ci-agent" "serviceConfig" "User"])
++    (lib.mkRenamedOptionModule [ "services" "hercules-ci-agent" "user" ] [ "systemd" "services" "hercules-ci-agent" "serviceConfig" "User" ])
+   ];
+ 
+   config = mkIf cfg.enable {
+@@ -80,6 +78,6 @@ in
+       isSystemUser = true;
+     };
+ 
+-    users.groups.hercules-ci-agent = {};
++    users.groups.hercules-ci-agent = { };
+   };
+ }
