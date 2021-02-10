@@ -1,29 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imbalanced-learn: fix tests
-Date: Wed, 10 Feb 2021 09:18:14 +0000
-Message-ID: <112526.c776563238@nixpkgs.nixlore.dev>
-In-Reply-To: <112526@nixpkgs.nixlore.dev>
-References: <112526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMix: fix: initial try
+Date: Wed, 10 Feb 2021 09:25:38 +0000
+Message-ID: <112477.rc573569440@nixpkgs.nixlore.dev>
+In-Reply-To: <112477.rc573560378@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev> <112477.rc573560378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112526#issuecomment-776563238
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r573569440
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+> @@ -1,100 +1,69 @@
+> [...]
+> +      postUnpack = ''
+> +        export HEX_HOME="$TMPDIR/hex"
+> +        export MIX_HOME="$TMPDIR/mix"
+> +        export MIX_DEPS_PATH="$TMPDIR/deps"
+>  
+> +        # Rebar
+> +        mix local.rebar rebar "${rebar}/bin/rebar"
+> +        mix local.rebar rebar3 "${rebar3}/bin/rebar3"
 
-Result of `nixpkgs-review pr 112526` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build and are new build failures:
-
-- python37Packages.imbalanced-learn: log was empty
-- python38Packages.imbalanced-learn: log was empty
-
-probably sandbox error
-```
-error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nixbuilder for '/nix/store/cx4rks4ldj0hp6yppk6dxpirs86m32qy-python3.7-scikit-learn-0.24.1.drv' failed with exit code 139; last 10 log lines:                                                       File "/nix/store/iggdm3cw03g0i92lfx848zvwsfn07hf0-python3.7-pytest-6.1.2/lib/python3.7/site-packages/_pytest/main.py", line 257 in wrap_session                                             File "/nix/store/iggdm3cw03g0i92lfx848zvwsfn07hf0-python3.7-pytest-6.1.2/lib/python3.7/site-packages/_pytest/main.py", line 306 in pytest_cmdline_main                                      File "/nix/store/1q5g02ampmn9mcj7lm9s9fdshnjh036i-python3.7-pluggy-0.13.1/lib/python3.7/site-packages/pluggy/callers.py", line 187 in _multicall                                            File "/nix/store/1q5g02ampmn9mcj7lm9s9fdshnjh036i-python3.7-pluggy-0.13.1/lib/python3.7/site-packages/pluggy/manager.py", line 87 in <lambda>                                               File "/nix/store/1q5g02ampmn9mcj7lm9s9fdshnjh036i-python3.7-pluggy-0.13.1/lib/python3.7/site-packages/pluggy/manager.py", line 93 in _hookexec                                              File "/nix/store/1q5g02ampmn9mcj7lm9s9fdshnjh036i-python3.7-pluggy-0.13.1/lib/python3.7/site-packages/pluggy/hooks.py", line 286 in __call__                                                File "/nix/store/iggdm3cw03g0i92lfx848zvwsfn07hf0-python3.7-pytest-6.1.2/lib/python3.7/site-packages/_pytest/config/__init__.py", line 165 in main                                          File "/nix/store/iggdm3cw03g0i92lfx848zvwsfn07hf0-python3.7-pytest-6.1.2/lib/python3.7/site-packages/_pytest/config/__init__.py", line 187 in console_main                                  File "/nix/store/iggdm3cw03g0i92lfx848zvwsfn07hf0-python3.7-pytest-6.1.2/bin/.pytest-wrapped", line 9 in <module>                                                                         /nix/store/nxnzafl96xx78qz905p5jp6irc9ck942-stdenv-darwin/setup: line 1317:  7299 Segmentation fault: 11  HOME=$TMPDIR OMP_NUM_THREADS=1 pytest -k "not test_feature_importance_regression" --pyargs sklearn                                                                                                                                                                          error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix1 dependencies of derivation '/nix/store/i4jndyvi4v7w1rl9gg2hgj5z594s9ll6-python3.7-imbalanced-learn-0.7.0.drv' failed to build                                                             error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nixbuilder for '/nix/store/gl6nc9ai1j3grpp9vcqrd0zljca7vcjz-python3.8-scikit-learn-0.24.1.drv' failed with exit code 139; last 10 log lines:                                                       File "/nix/store/mqsczizas92m72vc21zxp792amk5yq5m-python3.8-pytest-6.1.2/lib/python3.8/site-packages/_pytest/main.py", line 257 in wrap_session                                             File "/nix/store/mqsczizas92m72vc21zxp792amk5yq5m-python3.8-pytest-6.1.2/lib/python3.8/site-packages/_pytest/main.py", line 306 in pytest_cmdline_main                                      File "/nix/store/c3gvw5marhc3h9f1dkj1931pgqr6yddh-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall                                            File "/nix/store/c3gvw5marhc3h9f1dkj1931pgqr6yddh-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>                                               File "/nix/store/c3gvw5marhc3h9f1dkj1931pgqr6yddh-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec                                              File "/nix/store/c3gvw5marhc3h9f1dkj1931pgqr6yddh-python3.8-pluggy-0.13.1/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__                                                File "/nix/store/mqsczizas92m72vc21zxp792amk5yq5m-python3.8-pytest-6.1.2/lib/python3.8/site-packages/_pytest/config/__init__.py", line 164 in main                                          File "/nix/store/mqsczizas92m72vc21zxp792amk5yq5m-python3.8-pytest-6.1.2/lib/python3.8/site-packages/_pytest/config/__init__.py", line 187 in console_main                                  File "/nix/store/mqsczizas92m72vc21zxp792amk5yq5m-python3.8-pytest-6.1.2/bin/.pytest-wrapped", line 9 in <module>                                                                         /nix/store/nxnzafl96xx78qz905p5jp6irc9ck942-stdenv-darwin/setup: line 1317:  9755 Segmentation fault: 11  HOME=$TMPDIR OMP_NUM_THREADS=1 pytest -k "not test_feature_importance_regression" --pyargs sklearn
-error: --- Error ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix1 dependencies of derivation '/nix/store/yyc4cw3730jj0lj5w9rcp5wk1dm260d6-python3.8-imbalanced-learn-0.7.0.drv' failed to build
-```
+You're probably right, it does say `creating` when going through these.
+Thanks for the feedback!
