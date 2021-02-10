@@ -1,15 +1,15 @@
-From: "ishan9299" <ishan9299@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia prime offload does not seem to work with wayland
-Date: Tue, 09 Feb 2021 17:38:09 +0000
-Message-ID: <90152.c776113101@nixpkgs.nixlore.dev>
-In-Reply-To: <90152@nixpkgs.nixlore.dev>
-References: <90152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ejabberd: 20.03 -> 20.04
+Date: Wed, 10 Feb 2021 04:11:26 +0000
+Message-ID: <90462.closed.1612930286@nixpkgs.nixlore.dev>
+In-Reply-To: <90462@nixpkgs.nixlore.dev>
+References: <90462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90152#issuecomment-776113101
-X-GitHub-Login: ishan9299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90462
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Alderaeney I know lightdm fixes it. Just pasted the output if it helps.
+Closed without merging.
