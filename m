@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizinc, minizincide: 2.4.3 -> 2.5.3
-Date: Wed, 10 Feb 2021 13:39:11 +0000
-Message-ID: <112514.merged.1612964351@nixpkgs.nixlore.dev>
-In-Reply-To: <112514@nixpkgs.nixlore.dev>
-References: <112514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metal: 2.1.1 -> 2.1.2
+Date: Wed, 10 Feb 2021 14:38:31 +0000
+Message-ID: <112512.merged.1612967911@nixpkgs.nixlore.dev>
+In-Reply-To: <112512@nixpkgs.nixlore.dev>
+References: <112512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112512
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b12406efc3138ba79076000259d19d9b90cf6b9d.
+Merged into master as 4c3cc78df09e8a8b0b93ac5a73dc5ed93de11eb0.
