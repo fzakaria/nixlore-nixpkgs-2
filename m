@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: remove hardcoded certificate path for curl
-Date: Wed, 10 Feb 2021 16:32:46 +0000
-Message-ID: <112580.c776838633@nixpkgs.nixlore.dev>
-In-Reply-To: <112580@nixpkgs.nixlore.dev>
-References: <112580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Sylk: 3.0.0 -> 3.0.1
+Date: Wed, 10 Feb 2021 16:34:51 +0000
+Message-ID: <112664.c776840165@nixpkgs.nixlore.dev>
+In-Reply-To: <112664@nixpkgs.nixlore.dev>
+References: <112664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112580#issuecomment-776838633
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112664#issuecomment-776840165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#42415 seems relevant /cc @LnL7
+Please base your branches off the current master.
