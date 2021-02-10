@@ -1,15 +1,26 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] php.extensions.smbclient: init at 1.0.4
-Date: Wed, 10 Feb 2021 09:37:06 +0000
-Message-ID: <112525.merged.1612949826@nixpkgs.nixlore.dev>
-In-Reply-To: <112525@nixpkgs.nixlore.dev>
-References: <112525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc, minizincide: 2.4.3 -> 2.5.3
+Date: Wed, 10 Feb 2021 09:42:49 +0000
+Message-ID: <112514.rc573581712@nixpkgs.nixlore.dev>
+In-Reply-To: <112514.rc572907014@nixpkgs.nixlore.dev>
+References: <112514@nixpkgs.nixlore.dev> <112514.rc572907014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112525
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112514#discussion_r573581712
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 50b5738d6974785514c07b5b87f91641ca3f802d.
+> diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
+> @@ -1,19 +1,20 @@
+> -{ lib, stdenv, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, makeWrapper, minizinc }:
+> +{ lib, mkDerivation, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, minizinc }:
+>  let
+> -  version = "2.4.3";
+> +  version = "2.5.3";
+>  in
+> -stdenv.mkDerivation {
+> +mkDerivation {
+
+Oh, yeah. It is required for QT.
