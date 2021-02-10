@@ -1,49 +1,37 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] nextcloud does not start
-Date: Wed, 10 Feb 2021 11:34:26 +0000
-Message-ID: <112640.c776646683@nixpkgs.nixlore.dev>
-In-Reply-To: <112640@nixpkgs.nixlore.dev>
-References: <112640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.vsphere: 1.18.3 -> 1.24.3
+Date: Wed, 10 Feb 2021 11:35:31 +0000
+Message-ID: <112642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112640#issuecomment-776646683
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112642
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-{ pkgs, lib, ... }:
-{
-  services.nextcloud = {
-    enable = true;
-    hostName = "REDACTED";
+###### Motivation for this change
 
-    https = true;
+Update terraform vsphere provider with latest changes.
 
-    config = {
-      dbtype    = "pgsql";
-      dbuser    = "nextcloud";
-      dbhost    = "/run/postgresql"; # used for unix auth
-      dbname    = "nextcloud";
-      adminpass = "REDACTED";
-      adminuser = "REDACTED";
-    };
+We define the provider source address using the terraform registry.
 
-    #autoUpdateApps = true;
-    maxUploadSize  = "512M"; # default
+This is a breaking change as reference in user required_providers will have to change from `nixpkgs/vsphere` to `hashicorp/vsphere`.
 
-    caching.redis = true;
+###### Things done
 
-    package = pkgs.nextcloud20;
-  };
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  # ensure that postgres is running *before* running the setup
-  systemd.services."nextcloud-setup" = {
-    requires = ["postgresql.service" "redis.service"];
-    after = ["postgresql.service" "redis.service"];
-  };
-
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112642
+base-commit: 17c6edb8da51d11cc75a057c0504185d486e5243
