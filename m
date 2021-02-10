@@ -1,30 +1,33 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildFHSUserEnv: add an option to remove /run/current-system/sw/bin
-Date: Wed, 10 Feb 2021 12:40:13 +0000
-Message-ID: <112649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hound: unstable-2018-11-02 -> unstable-2021-01-26
+Date: Wed, 10 Feb 2021 12:43:01 +0000
+Message-ID: <112650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112649
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-buildFHSUserEnv can be used to create FHS-like environments with `/bin` paths etc.
-But, glibc/env remain nix-patched with `/run/current-system/sw/bin` preceding `/bin/sh` as default search path
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glibc/fix_path_attribute_in_getconf.patch#L6
-And since `/run` is mounted to FHS-env it becomes impossible to force custom executables to take precedence over ones from `/run` (setting explicit `PATH=...` works only as long as nobody resets it in FHS env life)
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c#L21
+###### Motivation for this change
 
-**To Reproduce**
-1. build FHS env
-2. check that `/run/current-system/sw/bin` does not point to environment defined by FHS
-3. check that default search path doesn't treat /bin as first priority
-(may add concrete sample commands later)
+###### Things done
 
-**Expected behavior**
-It should be possible to say define custom bash in FHS env such that it is always used rather than nixpkgs bash (the only exception is calling into nixpkgs paths of course).
+Tested search and works like a charm.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112649
+GitHub: https://github.com/NixOS/nixpkgs/pull/112650
+base-commit: 17c6edb8da51d11cc75a057c0504185d486e5243
