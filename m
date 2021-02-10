@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_json-glib:_1.4.4_=E2=86=92_1.6.2?=
-Date: Wed, 10 Feb 2021 22:58:16 +0000
-Message-ID: <112686.c777091561@nixpkgs.nixlore.dev>
-In-Reply-To: <112686@nixpkgs.nixlore.dev>
-References: <112686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uvloop: 0.14.0 -> 0.15.0
+Date: Wed, 10 Feb 2021 23:12:43 +0000
+Message-ID: <112657.c777099341@nixpkgs.nixlore.dev>
+In-Reply-To: <112657@nixpkgs.nixlore.dev>
+References: <112657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112686#issuecomment-777091561
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112657#issuecomment-777099341
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, weird. Maybe something `gh` does?
+> 16 packages failed to build and are new build failures:
 
-**Edit:** yeah, looks like it inserts BOM: https://github.com/cli/cli/blob/fc3f5174190a2224a787f683bf02104f161e84b5/pkg/surveyext/editor_manual.go#L30-L38
+Can you please check these aren't broken on master before claiming they are *new*? None of these look related to uvloop. @SuperSandro2000
