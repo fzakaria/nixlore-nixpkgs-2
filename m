@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcyaml: init at 1.1.0
-Date: Wed, 10 Feb 2021 14:00:01 +0000
-Message-ID: <98872.merged.1612965601@nixpkgs.nixlore.dev>
-In-Reply-To: <98872@nixpkgs.nixlore.dev>
-References: <98872@nixpkgs.nixlore.dev>
+Subject: Re: CDuce
+Date: Wed, 10 Feb 2021 22:32:51 +0000
+Message-ID: <98602.c777080284@nixpkgs.nixlore.dev>
+In-Reply-To: <98602@nixpkgs.nixlore.dev>
+References: <98602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98872
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98602#issuecomment-777080284
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc0da25d94f300f9098d3c8bae2106c7997805e4.
+CDuce has been packaged for Debian, Ubuntu, Mandriva, and Fedora: http://www.cduce.org/download.html
+
+ulex has been packaged for the AUR: https://aur.archlinux.org/packages/ulex/
