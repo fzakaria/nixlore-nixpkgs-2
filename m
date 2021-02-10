@@ -1,23 +1,35 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $SOURCE_DATE_EPOCH is always 1 if `src=` points to a local directory
-Date: Wed, 10 Feb 2021 21:00:22 +0000
-Message-ID: <112595.c777032469@nixpkgs.nixlore.dev>
-In-Reply-To: <112595@nixpkgs.nixlore.dev>
-References: <112595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] sleuthkit: 4.6.5 -> 4.10.1
+Date: Wed, 10 Feb 2021 21:00:59 +0000
+Message-ID: <112678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112595#issuecomment-777032469
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112678
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > No, why?
-> > `fetchurl`'ed tarballs are unpacked on `unpackPhase`, `fetchgit`'ed are copied.
-> 
-> If unpack them, move them to $out then Nix will just remove timestamps again.
+###### Motivation for this change
 
-They moved not to `$out`, but to `$NIX_BUILD_TOP` to run `patchPhase`, `configurePhase`, etc.
+Fixes CVE-2020-10232 and CVE-2020-10233.
 
-Imagine the world like our, but `fetchFromGitHub` does not unpack tarballs and `fetchgit` makes tarballs after `git clone` (let keep `src=./dev/dir` case aside for a while as it might require some C++ coding).
-Then all `fetch*` are consistent.
+(cherry picked from commit 5703cbdb453f7b48b80dc35d87ac3814d034edc3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112678
+base-commit: 58d0c93436c73a9ef99643d59bb7195b4b22c0ab
