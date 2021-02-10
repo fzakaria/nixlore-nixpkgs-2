@@ -1,15 +1,22 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio: 26.0.2 -> 26.1.2
-Date: Wed, 10 Feb 2021 13:29:07 +0000
-Message-ID: <111029.c776706022@nixpkgs.nixlore.dev>
-In-Reply-To: <111029@nixpkgs.nixlore.dev>
-References: <111029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabula-java: Init at 1.04
+Date: Wed, 10 Feb 2021 13:37:29 +0000
+Message-ID: <110905.c776710721@nixpkgs.nixlore.dev>
+In-Reply-To: <110905@nixpkgs.nixlore.dev>
+References: <110905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111029#issuecomment-776706022
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110905#issuecomment-776710721
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lambdadog Did you check that the browser plugin still works? I see that you removed the use of `refs/tags/${version}` as the rev, but I think that has the unfortunate effect of not pulling submodules, which in turn means that the browser plugin does not work.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110905` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- tabula-java
