@@ -1,33 +1,39 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "Ron B" <me@ronthecookie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blockbench-electron: init at 3.7.5
-Date: Wed, 10 Feb 2021 21:06:17 +0000
-Message-ID: <112679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ronthecookie
+Date: Wed, 10 Feb 2021 21:06:18 +0000
+Message-ID: <112679.patch.f8714c2596c1@nixpkgs.nixlore.dev>
+In-Reply-To: <112679@nixpkgs.nixlore.dev>
+References: <112679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112679/commits/f8714c2596c125d4f683e78cdd947cfad9a1fd16
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Models need to be edited. :P
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112679
-base-commit: a247da234c35719787a89e2656ef1bfa052989e0
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8875791c29db..936f060ebbfc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8015,6 +8015,16 @@
+     githubId = 1312525;
+     name = "Rongcui Dong";
+   };
++  ronthecookie = {
++    name = "Ron B";
++    email = "me@ronthecookie.me";
++    github = "ronthecookie";
++    githubId = 2526321;
++    keys = [{
++      longkeyid = "rsa2048/0x6F5B32DE5E5FA80C";
++      fingerprint = "4B2C DDA5 FA35 642D 956D  7294 6F5B 32DE 5E5F A80C";
++    }];
++  };
+   roosemberth = {
+     email = "roosembert.palacios+nixpkgs@gmail.com";
+     github = "roosemberth";
