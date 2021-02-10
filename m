@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 6.1.16 -> 6.1.18
-Date: Wed, 10 Feb 2021 13:02:49 +0000
-Message-ID: <110550.c776691181@nixpkgs.nixlore.dev>
-In-Reply-To: <110550@nixpkgs.nixlore.dev>
-References: <110550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.7 -> 1.7.8
+Date: Wed, 10 Feb 2021 17:55:02 +0000
+Message-ID: <110374.c776897463@nixpkgs.nixlore.dev>
+In-Reply-To: <110374@nixpkgs.nixlore.dev>
+References: <110374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110550#issuecomment-776691181
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110374#issuecomment-776897463
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jfroche sure, please file a PR against `release-20.09` (with `git cherry-pick -x` as per our `CONTRIBUTING.md`) and highlight me on it :-)
+`haxe` `4.0.x` and `4.1.x` need `extlib` `1.7.7` but `haxe` `4.2.0` needs `extlib` `1.7.8`
+it seems that we need both
