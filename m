@@ -1,46 +1,27 @@
-From: "upkeep-bot" <foo@bar.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.52.1 -> 1.53.1
-Date: Wed, 10 Feb 2021 12:12:48 +0000
-Message-ID: <112646.patch.14a56bb64682@nixpkgs.nixlore.dev>
-In-Reply-To: <112646@nixpkgs.nixlore.dev>
-References: <112646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libburn: 1.5.2.pl01 -> 1.5.4
+Date: Wed, 10 Feb 2021 12:19:16 +0000
+Message-ID: <112643.c776669110@nixpkgs.nixlore.dev>
+In-Reply-To: <112643@nixpkgs.nixlore.dev>
+References: <112643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112646/commits/14a56bb64682d8e72a59de0d3ab73393cf2a8cb0
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112643#issuecomment-776669110
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 112643` at 6106f129 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 7034dc76868e..154024e53d7e 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -13,10 +13,10 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1ckg279vvg8h1n8ippa9vlyw4vk3frinb6fvvi47zggs31168m7b";
--    x86_64-darwin = "168g34v2b8r1pdbnqrs0c0k9aa60n5rspixziywnq7m61i23nlgd";
--    aarch64-linux = "1cd4sg6k7sqmj3yzmprq1rz928bvc3zrch8agfd8zfap1d6nfaal";
--    armv7l-linux = "0f8z4lws027dyqhcrkzm9rvifwid5m0icprg0xk01l7y18n3q923";
-+    x86_64-linux = "0yxcs2j5pv5abh1338mp262gc42grf1fqpjj4gqif9pxw6bnghxn";
-+    x86_64-darwin = "1g3ldwjgy7kwkabl67sbmpj7ysgjd65gb9b853z212lkkq43lia1";
-+    aarch64-linux = "1i4ppsjm6fciddaqkigla1z8dk160mzqd6ni70qid5ll29wpr5vn";
-+    armv7l-linux = "1pkx34bcpr2wm2a9kkwrsxxl5zxaw3v3ijg5kbq2nfg9p9sqh2fc";
-   }.${system};
- 
-   sourceRoot = {
-@@ -33,7 +33,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.52.1";
-+    version = "1.53.1";
-     pname = "vscodium";
- 
-     executableName = "codium";
+  9 packages built:
+
+- brasero
+- brasero-original <https://gist.github.com/11b041772435e3744648d5565e625c49>
+- libburn <https://gist.github.com/ec0a6698f111010b05a8dbe748c1b466>
+- libisoburn <https://gist.github.com/48614b8945d9a415d45d7b8bcfcdfce7>
+- libsForQt5.k3b <https://gist.github.com/e0e86ed6a5613a901b644d2a2f8999a3> (libsForQt515.k3b ,plasma5Packages.k3b)
+- libsForQt512.k3b <https://gist.github.com/73f277999bf42decf764a635888bced0>
+- libsForQt514.k3b <https://gist.github.com/4f1aa35010b60d01e95a18624c10914e>
+- sound-juicer <https://gist.github.com/66ed277c2c5de2563c6f197c0fcf92ff>
+- xfce.xfburn <https://gist.github.com/8b08c5b103594a26b4e1123183491b6a>
