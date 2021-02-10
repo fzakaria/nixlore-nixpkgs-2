@@ -1,49 +1,33 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/kmscon: services.kmscon.enable does not affect
-Date: Wed, 10 Feb 2021 05:52:32 +0000
-Message-ID: <112616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haproxy: use default clang
+Date: Wed, 10 Feb 2021 06:04:04 +0000
+Message-ID: <112617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112616
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112617
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When `services.kmscon.enable = true;`, the system is expected to use kmscon instead of getty. However, `getty@tty1.service` is activated even if such configuration is deployed. Executing `systemctl start kmsconvt@tty1.service` manually launches kmscon as expected. I confirmed that `services.kmscon.hwRender = true;` does not change the behavior.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Append `services.kmscon.enable = true;` to the system configuration.
-2. Execute `nixos-rebuild boot`.
-3. Reboot the system.
+It's been nearly two years and it builds fine for me on clang11.
 
-**Expected behavior**
-The console is provided by kmscon instead of getty.
+###### Things done
 
-**Notify maintainers**
-I am the current maintainer of kmscon package, though I have never modified NixOS kmscon module. Any suggestions are highly appreciated.
-@xaverdh and @peterhoeg, as authors of non-treewide commits to the module.
-
-**Metadata**
-- system: `"x86_64-linux"`
-- host os: `Linux 5.4.95, NixOS, 21.03pre268835.8c8731330b5 (Okapi)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.3.10`
-- channels(root): `"nixos-21.03pre268835.8c8731330b5"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - nixpkgs.kmscon
-# a list of nixos modules affected by the problem
-module:
-  - services.kmscon
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112616
+GitHub: https://github.com/NixOS/nixpkgs/pull/112617
+base-commit: 63f533d42901388dd6eb1f5953d236314ed523b0
