@@ -1,62 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "atlaua" <atlaua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.pyfakefs: 4.3.2 -> 4.3.3
-Date: Wed, 10 Feb 2021 19:11:44 +0000
-Message-ID: <112625.c776944275@nixpkgs.nixlore.dev>
-In-Reply-To: <112625@nixpkgs.nixlore.dev>
-References: <112625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.nbxmpp: Fix dependency specs
+Date: Wed, 10 Feb 2021 19:19:07 +0000
+Message-ID: <112673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112625#issuecomment-776944275
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112673
+X-GitHub-Login: atlaua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+These deps are actually needed at runtime, not just for the test suite.
 
-  44 packages built:
+This presumably hasn't been noticed until now because gajim, the only
+consumer of nbxmpp, already depends on all three of these packages
+anyway.
 
-- aws-adfs (python38Packages.aws-adfs)
-- blackmagic
-- gen-oath-safe
-- nrfutil
-- pubs
-- python37Packages.aws-adfs
-- python37Packages.docplex
-- python37Packages.fido2
-- python37Packages.intelhex
-- python37Packages.ledgerwallet
-- python37Packages.pyfakefs
-- python37Packages.pyu2f
-- python37Packages.qiskit
-- python37Packages.qiskit-aer
-- python37Packages.qiskit-aqua
-- python37Packages.qiskit-ibmq-provider
-- python37Packages.qiskit-ignis
-- python37Packages.qiskit-terra
-- python37Packages.solo-python
-- python38Packages.docplex
-- python38Packages.fido2
-- python38Packages.intelhex
-- python38Packages.ledgerwallet
-- python38Packages.pyfakefs
-- python38Packages.pyu2f
-- python38Packages.qiskit
-- python38Packages.qiskit-aer
-- python38Packages.qiskit-aqua
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.qiskit-ignis
-- python38Packages.qiskit-terra
-- python38Packages.solo-python
-- python39Packages.aws-adfs
-- python39Packages.docplex
-- python39Packages.fido2
-- python39Packages.intelhex
-- python39Packages.ledgerwallet
-- python39Packages.pyfakefs
-- python39Packages.pyu2f
-- python39Packages.solo-python
-- tinyprog
-- yubikey-manager
-- yubikey-manager-qt
-- yubioath-desktop
+However, gajim only depends on libsoup transitively through gupnp-igd, and
+thus fails to build if the dependency on that is disabled by passing
+enableUPnP = false.
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112673
+base-commit: dd65c8b2a7c936f2456c4d2c7a2dc6789bc3f177
