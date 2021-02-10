@@ -1,24 +1,53 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "wiltaylor" <wiltaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libisofs: 1.5.2 -> 1.5.4
-Date: Wed, 10 Feb 2021 11:49:25 +0000
-Message-ID: <112641.c776653911@nixpkgs.nixlore.dev>
-In-Reply-To: <112641@nixpkgs.nixlore.dev>
-References: <112641@nixpkgs.nixlore.dev>
+Subject: PCIUtils out of date pci.ids
+Date: Wed, 10 Feb 2021 11:50:33 +0000
+Message-ID: <112644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112641#issuecomment-776653911
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112644
+X-GitHub-Login: wiltaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112641` at 23313bac run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+pciutils is using a really old pci.ids file which doesn't include any definitions for AMD Radeon 6800 XT cards.
 
-  6 packages built:
+When running `lspci | grep VGA` you get the following output
 
-- brasero
-- brasero-original <https://gist.github.com/0901da90f478c830b1287e1deca638d8>
-- libisoburn <https://gist.github.com/ecedbeb3d5732336a80930b9164dbf91>
-- libisofs <https://gist.github.com/6aa4c992314add67a899527705491fe6>
-- sound-juicer <https://gist.github.com/ad1f24e3c64bd97c484319e3c6460880>
-- xfce.xfburn <https://gist.github.com/0af3389ae461a83bc6107ac294604d49>
+```
+0b:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Device 73bf (rev c1)
+```
+
+If you get a newer version of the file from https://pci-ids.ucw.cz/v2.2/pci.ids which update-pciids script in package normally updates (but is disabled in nix package). You get the following:
+
+```
+0b:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Navi 21 [Radeon RX 6800/6800 XT / 6900 XT] (rev c1)
+```
+
+**Notify maintainers**
+@vcunat
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.13, NixOS, 21.03.20210208.8c87313 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - channels(root): `"nixos-20.09.1500.edb26126d98"`
+ - channels(wil): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- pciutils
+- hwdata
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112644
