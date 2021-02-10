@@ -1,23 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.linux-pam: Remove no longer necessary musl patches.
-Date: Wed, 10 Feb 2021 22:06:29 +0000
-Message-ID: <112453.rc574111311@nixpkgs.nixlore.dev>
-In-Reply-To: <112453.rc572670675@nixpkgs.nixlore.dev>
-References: <112453@nixpkgs.nixlore.dev> <112453.rc572670675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan4: 0.4.8-1 -> 0.4.9-1
+Date: Wed, 10 Feb 2021 22:25:37 +0000
+Message-ID: <112408.c777076983@nixpkgs.nixlore.dev>
+In-Reply-To: <112408@nixpkgs.nixlore.dev>
+References: <112408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112453#discussion_r574111311
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112408#issuecomment-777076983
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-> @@ -11,17 +11,6 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-IB1AcwsRNbGzzeoJ8sKKxjTXMYHM0Bcs7d7jZJxXkvw=";
->    };
->  
-> -  patches = lib.optionals (stdenv.hostPlatform.libc == "musl") [
-> -    (fetchpatch {
-
-Done.
+Backported to 20.09 in 2394284537b89471c87065b040d3dedd8b5907fe.
