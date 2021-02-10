@@ -1,63 +1,20 @@
-From: "Ethan Edwards" <ethan@ethancedwards.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piston-cli: init at 1.2.1
-Date: Wed, 10 Feb 2021 00:33:26 +0000
-Message-ID: <112603.patch.1ddc68333b70@nixpkgs.nixlore.dev>
-In-Reply-To: <112603@nixpkgs.nixlore.dev>
-References: <112603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.53.0 -> 1.53.1
+Date: Wed, 10 Feb 2021 00:35:38 +0000
+Message-ID: <112602.c776344139@nixpkgs.nixlore.dev>
+In-Reply-To: <112602@nixpkgs.nixlore.dev>
+References: <112602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112603/commits/1ddc68333b70771ff74ded7e0c4a9bdba94e97ee
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112602#issuecomment-776344139
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/piston-cli/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/misc/piston-cli/default.nix
+Result of `nixpkgs-review pr 112602` at 99526ee8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
-new file mode 100644
-index 000000000000..bf9c7c9096cd
---- /dev/null
-+++ b/pkgs/tools/misc/piston-cli/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, python3Packages }:
-+
-+python3Packages.buildPythonPackage rec {
-+  pname = "piston-cli";
-+  version = "1.2.1";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "bf0hhKb+6+07HhrkFrsWCnUQfsQWOdK/dPTlt9iZTno=";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [ rich prompt_toolkit requests pygments ];
-+
-+  checkPhase = ''
-+    $out/bin/piston --help > /dev/null
-+  '';
-+
-+  meta = with lib; {
-+    description = "Piston api tool";
-+    homepage = "https://github.com/Shivansh-007/piston-cli";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ethancedwards8 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c08d3f328c1b..1f268b5abad4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24337,6 +24337,8 @@ in
- 
-   pistol = callPackage ../tools/misc/pistol { };
- 
-+  piston-cli = callPackage ../tools/misc/piston-cli { };
-+
-   plater = libsForQt5.callPackage ../applications/misc/plater { };
- 
-   plexamp = callPackage ../applications/audio/plexamp { };
+  2 packages built:
+
+- vscode <https://gist.github.com/a91284b8f38688952de93efb350c745d>
+- vscode-with-extensions
