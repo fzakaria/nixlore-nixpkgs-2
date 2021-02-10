@@ -1,34 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "meutraa" <paul@lost.host>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidStudioPackages: set JAVA_HOME in wrapper to bundled version
-Date: Wed, 10 Feb 2021 17:36:52 +0000
-Message-ID: <112667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidStudioPackages: set JAVA_HOME in wrapper to bundled version
+Date: Wed, 10 Feb 2021 17:36:53 +0000
+Message-ID: <112667.patch.337aecf983b7@nixpkgs.nixlore.dev>
+In-Reply-To: <112667@nixpkgs.nixlore.dev>
+References: <112667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112667/commits/337aecf983b75e16aaa23d260d78443cb79778c7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Flutter applications will not build in a --pure environment without this set.
-I also moved all the --set arguments to the top of the call.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112667
-base-commit: b49e5d4a7a72f992c67d7fce0c4ef5ca15cfbc66
+ pkgs/applications/editors/android-studio/common.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index b760e83f8eea..1c3c4aade5ff 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -73,6 +73,9 @@ let
+       cp -r . $out
+       wrapProgram $out/bin/studio.sh \
+         --set ANDROID_EMULATOR_USE_SYSTEM_LIBS 1 \
++        --set JAVA_HOME "$out/jre" \
++        --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb" \
++        --set FONTCONFIG_FILE ${fontsConf} \
+         --prefix PATH : "${lib.makeBinPath [
+ 
+           # Checked in studio.sh
+@@ -139,9 +142,7 @@ let
+           gnome_vfs
+           glib
+           GConf
+-        ]}" \
+-        --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb" \
+-        --set FONTCONFIG_FILE ${fontsConf}
++        ]}"
+ 
+       # AS launches LLDBFrontend with a custom LD_LIBRARY_PATH
+       wrapProgram $out/bin/lldb/bin/LLDBFrontend --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
