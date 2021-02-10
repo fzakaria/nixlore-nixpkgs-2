@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinelerra: unbreak the build (make compatible with gcc10)
-Date: Wed, 10 Feb 2021 21:48:23 +0000
-Message-ID: <112680.c777058291@nixpkgs.nixlore.dev>
-In-Reply-To: <112680@nixpkgs.nixlore.dev>
-References: <112680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-glib: fix build issue on clang 11
+Date: Wed, 10 Feb 2021 21:58:41 +0000
+Message-ID: <112615.c777063668@nixpkgs.nixlore.dev>
+In-Reply-To: <112615@nixpkgs.nixlore.dev>
+References: <112615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112680#issuecomment-777058291
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112615#issuecomment-777063668
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh! I didn't know that and just trusted the current build description without rechecking. I will take a look!
+I can do 1.6 bump.
