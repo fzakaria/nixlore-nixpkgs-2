@@ -1,19 +1,19 @@
-From: "aaschmid" <aaschmid@users.noreply.github.com>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: add osxkeychainSupport option
-Date: Wed, 10 Feb 2021 18:34:36 +0000
-Message-ID: <112503.c776921845@nixpkgs.nixlore.dev>
-In-Reply-To: <112503@nixpkgs.nixlore.dev>
-References: <112503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squeezelite: 1.9.6.1196 -> 1.9.8.1344
+Date: Wed, 10 Feb 2021 18:37:44 +0000
+Message-ID: <112517.c776923629@nixpkgs.nixlore.dev>
+In-Reply-To: <112517@nixpkgs.nixlore.dev>
+References: <112517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112503#issuecomment-776921845
-X-GitHub-Login: aaschmid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112517#issuecomment-776923629
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the changes @primeos, I like them and adjusted my code.
+Wonderful. I've tested both `squeezelite` and `squeezelite-pulse` and checked that `squeezelite-pulse` was correctly using `pulseaudio` too.
 
-With your tip I could also test creating a derivation without `osxkeychain` helper which worked properly in a nix-shell with `nix-shell -I nixpkgs=$(pwd) -p "git.override { osxkeychainSupport = false; }"`.
+I'm afraid I've never used the module either...
 
-The changes in my last commit hasn't forced a new build as the derivations have not changed :-)
+But otherwise this looks good to merge to me.
