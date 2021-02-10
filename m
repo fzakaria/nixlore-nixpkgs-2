@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/uptermd: init
-Date: Wed, 10 Feb 2021 22:34:49 +0000
-Message-ID: <112682.rc574126627@nixpkgs.nixlore.dev>
-In-Reply-To: <112682.patch.18ffb9690cec@nixpkgs.nixlore.dev>
-References: <112682@nixpkgs.nixlore.dev> <112682.patch.18ffb9690cec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jrnl: 1.9.8 -> 2.7
+Date: Wed, 10 Feb 2021 22:35:52 +0000
+Message-ID: <112684.rc574127232@nixpkgs.nixlore.dev>
+In-Reply-To: <112684.patch.3efd6fe92245@nixpkgs.nixlore.dev>
+References: <112684@nixpkgs.nixlore.dev> <112684.patch.3efd6fe92245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112682#discussion_r574126627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684#discussion_r574127232
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/uptermd.nix b/nixos/modules/services/networking/uptermd.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +          Port the server will listen on.
-> +        '';
-> +      };
-> +
-> +      listenAddress = mkOption {
-> +        type = types.str;
-> +        default = "127.0.0.1";
-> +        example = "[::]";
+> diff --git a/pkgs/applications/misc/jrnl/default.nix b/pkgs/applications/misc/jrnl/default.nix
+> @@ -1,30 +1,44 @@
+>  { lib
+> +, fetchFromGitHub
+>  , python3
+>  }:
+>  
+>  with python3.pkgs;
 
-Can't we listen on ipv4 and ipv6?
+Maybe we can move this to the place it is needed.
