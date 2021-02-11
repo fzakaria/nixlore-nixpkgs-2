@@ -1,31 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.btchip: add pythonImportsCheck
-Date: Thu, 11 Feb 2021 02:57:26 +0000
-Message-ID: <112706.patch.30452cb98789@nixpkgs.nixlore.dev>
-In-Reply-To: <112706@nixpkgs.nixlore.dev>
-References: <112706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry2nix: 1.15.2 -> 1.15.3
+Date: Thu, 11 Feb 2021 02:58:58 +0000
+Message-ID: <112707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112706/commits/30452cb98789cc9c24eb9abd1f2ee0d34c131e76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112707
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/btchip/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/btchip/default.nix b/pkgs/development/python-modules/btchip/default.nix
-index 6ef01fa89e96..e34b58907ea8 100644
---- a/pkgs/development/python-modules/btchip/default.nix
-+++ b/pkgs/development/python-modules/btchip/default.nix
-@@ -14,6 +14,8 @@ buildPythonPackage rec {
-   # tests requires hardware
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "btchip.btchip" ];
-+
-   meta = with lib; {
-     description = "Python communication library for Ledger Hardware Wallet products";
-     homepage = "https://github.com/LedgerHQ/btchip-python";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112707
+base-commit: 638a41a82559dc6e52860fdedcc1e8713db56dd2
