@@ -1,45 +1,21 @@
-From: "jorsn" <jorsn@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package auctex fails to be fetched
-Date: Thu, 11 Feb 2021 17:55:58 +0000
-Message-ID: <110796.c777677962@nixpkgs.nixlore.dev>
-In-Reply-To: <110796@nixpkgs.nixlore.dev>
-References: <110796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: add disableNagMessage
+Date: Thu, 11 Feb 2021 17:57:15 +0000
+Message-ID: <110633.c777678830@nixpkgs.nixlore.dev>
+In-Reply-To: <110633@nixpkgs.nixlore.dev>
+References: <110633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110796#issuecomment-777677962
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110633#issuecomment-777678830
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This nix function adds the archive link to an ELPA package:
+> > If the user by default is presented with the citation notice, it is fine.
+> 
+> So I guess this goes against disabling the nag message by default, per the author’s (@ole-tange) request.
 
-```nix
-lzip:
-# ELPA keeps old versions only lzip-compressed.
-# The current version is only available uncompressed.
-# So we add the archive link to the packages.
-pkg: pkg.overrideAttrs (old: {
-  src = old.src.overrideAttrs (sold: {
-    # The compressed archive appends a '.lz' to the url.
-    # We try the archive url first, since a package is probably
-    # current for a short time.
-    urls = builtins.concatMap (url: ["${url}.lz" url]) sold.urls;
-    downloadToTemp = true;
-    postFetch = ''
-      ${lzip}/bin/lzip -d $downloadedFile -c > $out || cp $downloadedFile $out
-    '';
-  });
-})
-```
+My impression is that this patch is in accordance to the author's request. By default, the package will present the citation message. Only by specifically installing parallel-full and overriding the default `willCite` option will the message be silenced. This is a similar level of action as a script to run `touch ~/.parallel/will-cite` or to alias parallel. This would only be done by someone who is already familiar with the requests and understands what that option means. It is also similar to our policy with config.allowUnfree or CUDA support in various packages.
 
-The question is: Where should this go? @ttuegel @adisbladis 
-
-1. The definition of `buildElpa`?
-2. An extra fetcher `fetchElpa`?
-3. Shall [emacs2nix](https:/ttuegel/emacs2nix) generate modified fetchurl args directly?
-4. Anything better?
-
-**Edit:**
-
-An alternative could theoretically be to not use the elpa archive but add archive.org links, as for the printer drivers. This way, the archive tars don't need to be decompressed, removing the `lzip` dependency.
+I also want to note that I do not particularly believe this proposal is necessary [I am starting to think it would be convenient in certain automation scenarios], but it is a compromise between various positions.
