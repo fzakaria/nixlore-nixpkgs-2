@@ -1,28 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.precis-i18n: 1.0.0 -> 1.0.2
-Date: Thu, 11 Feb 2021 15:50:34 +0000
-Message-ID: <112783.c777594007@nixpkgs.nixlore.dev>
-In-Reply-To: <112783@nixpkgs.nixlore.dev>
-References: <112783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jrnl: 1.9.8 -> 2.7
+Date: Thu, 11 Feb 2021 15:50:57 +0000
+Message-ID: <112684.rc574611918@nixpkgs.nixlore.dev>
+In-Reply-To: <112684.rc574127232@nixpkgs.nixlore.dev>
+References: <112684@nixpkgs.nixlore.dev> <112684.rc574127232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112783#issuecomment-777594007
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684#discussion_r574611918
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/misc/jrnl/default.nix b/pkgs/applications/misc/jrnl/default.nix
+> @@ -1,30 +1,44 @@
+>  { lib
+> +, fetchFromGitHub
+>  , python3
+>  }:
+>  
+>  with python3.pkgs;
 
-Result of `nixpkgs-review pr 112783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-7 packages built:
-
-- gajim
-- python37Packages.nbxmpp
-- python37Packages.precis-i18n
-- python38Packages.nbxmpp
-- python38Packages.precis-i18n
-- python39Packages.nbxmpp
-- python39Packages.precis-i18n
+Changed. Thanks for the feedback.
