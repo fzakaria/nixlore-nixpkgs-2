@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm-ostree: 2020.8 -> 2021.1
-Date: Thu, 11 Feb 2021 09:07:16 +0000
-Message-ID: <111828.merged.1613034436@nixpkgs.nixlore.dev>
-In-Reply-To: <111828@nixpkgs.nixlore.dev>
-References: <111828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 4.5.0 -> 4.6.0
+Date: Thu, 11 Feb 2021 09:13:20 +0000
+Message-ID: <111687.c777299503@nixpkgs.nixlore.dev>
+In-Reply-To: <111687@nixpkgs.nixlore.dev>
+References: <111687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111828
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111687#issuecomment-777299503
+X-GitHub-Login: mcmtroffaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c81739f1b9a4c0ea2303ca7b81fbb8fc1ceba151.
+Lovely, thanks for following this up with upstream @lechner. I see upstream already has a [patch](https://github.com/wolfSSL/wolfssl/pull/3745) too. I'll need to keep in mind here to use the new ``--enable-reproducible-builds`` flag for a next release, so nixpkgs can get rid of the configure hack.
