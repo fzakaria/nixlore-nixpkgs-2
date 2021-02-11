@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ecl: 20.4.24 -> 21.2.1, enable Darwin
-Date: Thu, 11 Feb 2021 15:54:26 +0000
-Message-ID: <112718.rc574614926@nixpkgs.nixlore.dev>
-In-Reply-To: <112718.patch.5b6566881403@nixpkgs.nixlore.dev>
-References: <112718@nixpkgs.nixlore.dev> <112718.patch.5b6566881403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: fix typo in platforms.nix
+Date: Thu, 11 Feb 2021 15:57:33 +0000
+Message-ID: <112733.r588713482@nixpkgs.nixlore.dev>
+In-Reply-To: <112733@nixpkgs.nixlore.dev>
+References: <112733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112718#discussion_r574614926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112733#pullrequestreview-588713482
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
-> @@ -36,38 +36,12 @@ stdenv.mkDerivation {
-> [...]
-> -    (fetchurl {
-> -      name = "ECL_WITH_LISP_FPE.patch";
-> -      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/ecl/patches/ECL_WITH_LISP_FPE.patch?h=9.2";
-> -      sha256 = "0b194613avcmzr1k9gq725z41wdkg5rsa0q21kdw050iqpprcj1c";
-> -    })
-> -
->      # https://gitlab.com/embeddable-common-lisp/ecl/-/merge_requests/1
->      (fetchurl {
+Approved.
 
-Patches should use fetchpatch not fetchurl.
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
