@@ -1,19 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2021.2.1 -> 2021.2.2
-Date: Thu, 11 Feb 2021 14:44:45 +0000
-Message-ID: <112779.c777512073@nixpkgs.nixlore.dev>
-In-Reply-To: <112779@nixpkgs.nixlore.dev>
-References: <112779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
+Date: Thu, 11 Feb 2021 14:44:49 +0000
+Message-ID: <112755.rc574556909@nixpkgs.nixlore.dev>
+In-Reply-To: <112755.rc574424417@nixpkgs.nixlore.dev>
+References: <112755@nixpkgs.nixlore.dev> <112755.rc574424417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112779#issuecomment-777512073
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r574556909
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112779` at 6c39020a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+> @@ -13,35 +13,39 @@ buildGoModule rec {
+> [...]
+> +  ];
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> -  buildPhase = ''
+> -    make bin/tkn
+> +  checkPhase = ''
+> +    make test-unit
 
-  1 package built:
-
-- cloudflared <https://gist.github.com/6c2801d1a073247147ecc65396a30dbd>
+:+1: If these files are removed from https://github.com/tektoncd/cli at some point we can drop the line
