@@ -1,29 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.msldap: 0.3.24 -> 0.3.25
-Date: Thu, 11 Feb 2021 10:59:53 +0000
-Message-ID: <112751.r588440321@nixpkgs.nixlore.dev>
-In-Reply-To: <112751@nixpkgs.nixlore.dev>
-References: <112751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgformatter: 4.4 -> 5.0
+Date: Thu, 11 Feb 2021 11:03:08 +0000
+Message-ID: <112752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112751#pullrequestreview-588440321
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112752
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112751#issuecomment-777363529)
-- [ ] all depending packages build
-- [x] tested on x86_64
+###### Motivation for this change
 
-```bash
-...ew/pr-112751/results/python38Packages.msldap/bin]$ ./msldap
-usage: msldap [-h] [-v] [-n] url [commands [commands ...]]
-msldap: error: the following arguments are required: url, commands
-```
+https://github.com/darold/pgFormatter/releases/tag/v5.0
 
-Looks good to me.
+###### Things done
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112752
+base-commit: 3155a9e966ab674f8f228ae0d0f8b7f2de8a3bd5
