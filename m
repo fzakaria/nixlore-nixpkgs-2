@@ -1,20 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.myfitnesspal: 1.16.1 -> 1.16.4
-Date: Thu, 11 Feb 2021 10:01:51 +0000
-Message-ID: <112741.c777328926@nixpkgs.nixlore.dev>
-In-Reply-To: <112741@nixpkgs.nixlore.dev>
-References: <112741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qemu-vm: add virtualisation.fileSystems to allow extra vm mounts
+Date: Thu, 11 Feb 2021 10:03:34 +0000
+Message-ID: <112746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112741#issuecomment-777328926
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112746
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112741` at 7f5c5d40 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+Resolves #112742
 
-- python37Packages.myfitnesspal <https://gist.github.com/1fb7bfa7872827235f69b1fa5ed6cd9d>
-- python38Packages.myfitnesspal <https://gist.github.com/a0b9c931ca8a68715ad33f899a9b3685>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112746
+base-commit: 971a85d2c11f65a0e87e8232b23cabc4090a7db3
