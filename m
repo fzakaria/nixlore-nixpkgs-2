@@ -1,37 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
-Date: Thu, 11 Feb 2021 15:00:47 +0000
-Message-ID: <112764.rc574570000@nixpkgs.nixlore.dev>
-In-Reply-To: <112764.patch.92da5f209c8a@nixpkgs.nixlore.dev>
-References: <112764@nixpkgs.nixlore.dev> <112764.patch.92da5f209c8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] virtualbox: 6.1.16 -> 6.1.18
+Date: Thu, 11 Feb 2021 15:00:49 +0000
+Message-ID: <112744.c777541043@nixpkgs.nixlore.dev>
+In-Reply-To: <112744@nixpkgs.nixlore.dev>
+References: <112744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764#discussion_r574570000
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112744#issuecomment-777541043
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -60,7 +60,8 @@ let
->  
->    cargoDeps = if cargoVendorDir == null
->      then fetchCargoTarball ({
-> -        inherit name src srcs sourceRoot unpackPhase cargoUpdateHook;
-> +        inherit src srcs sourceRoot unpackPhase cargoUpdateHook;
-> +        name = args.pname;
+> > @jfroche Can you also cherry pick [5e56f17](https://github.com/NixOS/nixpkgs/commit/5e56f17907262ba681754c4f527f552515cc0f16) to unbreak VirtualBox on Linux 5.10. I've tested that this works (compiled and running VBox on 5.10 right now).
+> 
+> Cherry picked your commit but I am wondering now if we should instead revert [4e5e460](https://github.com/NixOS/nixpkgs/commit/4e5e46061e5ea38beb08446ee0779e6fc7b16fe7) ?
 
-Not every package will have a pname, we can fall back to the `name` if it isn't set:
-
- ```suggestion
-         name = args.pname or args.name;
-```
-
-Example:
-
-```
-nix-repl> args = { name = "foo"; }
-
-nix-repl> args.pname or args.name  
-"foo"
-```
+I've seen it. It also marks other packages as broken. I only wanted to unbreak the VBox changes.
