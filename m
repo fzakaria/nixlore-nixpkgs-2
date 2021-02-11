@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patchShebangs: performance/readability optimization
-Date: Tue, 09 Feb 2021 01:50:07 +0000
-Message-ID: <94642.c775593828@nixpkgs.nixlore.dev>
-In-Reply-To: <94642@nixpkgs.nixlore.dev>
-References: <94642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 6.1.10 -> 6.1.12
+Date: Thu, 11 Feb 2021 09:43:47 +0000
+Message-ID: <94594.c777317866@nixpkgs.nixlore.dev>
+In-Reply-To: <94594@nixpkgs.nixlore.dev>
+References: <94594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642#issuecomment-775593828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94594#issuecomment-777317866
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have reverted this patch in staging-next as it apparently caused the `stdenv.x86_64-darwin` build to fail.
+I'm just taking the liberty of closing this stale MR to avoid confusing people. :)
