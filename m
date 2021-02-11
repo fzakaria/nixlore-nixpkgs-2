@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gron: 0.6.0 -> 0.6.1
-Date: Thu, 11 Feb 2021 16:15:35 +0000
-Message-ID: <112791.rc574632263@nixpkgs.nixlore.dev>
-In-Reply-To: <112791.patch.aa79516e0ac8@nixpkgs.nixlore.dev>
-References: <112791@nixpkgs.nixlore.dev> <112791.patch.aa79516e0ac8@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 16:17:23 +0000
+Message-ID: <112791.rc574633785@nixpkgs.nixlore.dev>
+In-Reply-To: <112791.rc574632263@nixpkgs.nixlore.dev>
+References: <112791@nixpkgs.nixlore.dev> <112791.rc574632263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112791#discussion_r574632263
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112791#discussion_r574633785
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >  buildGoPackage rec {
 
-Can we use buildGoModule here?
+I tried and it has some dependency problem, so since it's a minor version and the declared dependencies are exactly the same as the previous version I just bumped the version for now.
