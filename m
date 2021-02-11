@@ -1,105 +1,79 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] rustPlatform.maturinBuildHook: init
-Date: Thu, 11 Feb 2021 19:01:06 +0000
-Message-ID: <112804.patch.160cf8708669@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.retworkx: switch to buildPythonPackage + cargo hooks
+Date: Thu, 11 Feb 2021 19:01:07 +0000
+Message-ID: <112804.patch.a24453fe94f1@nixpkgs.nixlore.dev>
 In-Reply-To: <112804@nixpkgs.nixlore.dev>
 References: <112804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804/commits/160cf87086694f6d2007e7d427a6dee089266e93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804/commits/a24453fe94f19d7e7d5fca6d5d3dc6aac635019b
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This build hook can be used to build Python packages using maturin.
 ---
- pkgs/build-support/rust/hooks/default.nix     | 11 ++++++
- .../rust/hooks/maturin-build-hook.sh          | 39 +++++++++++++++++++
- .../compilers/rust/make-rust-platform.nix     |  2 +-
- 3 files changed, 51 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/build-support/rust/hooks/maturin-build-hook.sh
+ .../python-modules/retworkx/default.nix       | 29 +++++++------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-index e33d5813a13d..d4b2cc156059 100644
---- a/pkgs/build-support/rust/hooks/default.nix
-+++ b/pkgs/build-support/rust/hooks/default.nix
-@@ -4,6 +4,7 @@
- , diffutils
- , lib
- , makeSetupHook
-+, maturin
- , rust
- , stdenv
- , target ? rust.toRustTargetSpec stdenv.hostPlatform
-@@ -62,4 +63,14 @@ in {
-         '';
-       };
-     } ./cargo-setup-hook.sh) {};
+diff --git a/pkgs/development/python-modules/retworkx/default.nix b/pkgs/development/python-modules/retworkx/default.nix
+index 02a3ef64c573..8cce139facba 100644
+--- a/pkgs/development/python-modules/retworkx/default.nix
++++ b/pkgs/development/python-modules/retworkx/default.nix
+@@ -1,16 +1,14 @@
+ { lib
++, buildPythonPackage
+ , rustPlatform
+-, python
+ , fetchFromGitHub
+-, pipInstallHook
+-, maturin
+-, pip
 +
-+  maturinBuildHook = callPackage ({ }:
-+    makeSetupHook {
-+      name = "maturin-build-hook.sh";
-+      deps = [ cargo maturin ];
-+      substitutions = {
-+        inherit ccForBuild ccForHost cxxForBuild cxxForHost
-+          rustBuildPlatform rustTargetPlatform rustTargetPlatformSpec;
-+      };
-+    } ./maturin-build-hook.sh) {};
- }
-diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-new file mode 100644
-index 000000000000..7e2599d92240
---- /dev/null
-+++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-@@ -0,0 +1,39 @@
-+maturinBuildHook() {
-+    echo "Executing maturinBuildHook"
-+
-+    runHook preBuild
-+
-+    if [ ! -z "${buildAndTestSubdir-}" ]; then
-+        pushd "${buildAndTestSubdir}"
-+    fi
-+
-+    (
-+    set -x
-+    env \
-+      "CC_@rustBuildPlatform@=@ccForBuild@" \
-+      "CXX_@rustBuildPlatform@=@cxxForBuild@" \
-+      "CC_@rustTargetPlatform@=@ccForHost@" \
-+      "CXX_@rustTargetPlatform@=@cxxForHost@" \
-+      maturin build \
-+        --cargo-extra-args="-j $NIX_BUILD_CORES --frozen" \
-+        --target @rustTargetPlatformSpec@ \
-+        --manylinux off \
-+        --strip \
-+        --release \
-+        ${maturinBuildFlags-}
-+    )
-+
-+    runHook postBuild
-+
-+    if [ ! -z "${buildAndTestSubdir-}" ]; then
-+        popd
-+    fi
-+
-+    # Move the wheel to dist/ so that regular Python tooling can find it.
-+    mkdir -p dist
-+    mv target/wheels/*.whl dist/
-+
-+    echo "Finished maturinBuildHook"
-+}
-+
-+buildPhase=maturinBuildHook
-diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
-index 728f459d887a..1ea97b48c447 100644
---- a/pkgs/development/compilers/rust/make-rust-platform.nix
-+++ b/pkgs/development/compilers/rust/make-rust-platform.nix
-@@ -26,5 +26,5 @@ rec {
-   # Hooks
-   inherit (callPackage ../../../build-support/rust/hooks {
-     inherit cargo;
--  }) cargoBuildHook cargoSetupHook;
-+  }) cargoBuildHook cargoSetupHook maturinBuildHook;
- }
+   # Check inputs
+ , pytestCheckHook
+ , numpy
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++buildPythonPackage rec {
+   pname = "retworkx";
+   version = "0.6.0";
+ 
+@@ -21,11 +19,15 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "11n30ldg3y3y6qxg3hbj837pnbwjkqw3nxq6frds647mmmprrd20";
+   };
+ 
+-  cargoSha256 = "1vg4yf0k6yypqf9z46zz818mz7fdrgxj7zl6zjf7pnm2r8mq3qw5";
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-heOBK8qi2nuc/Ib+I/vLzZ1fUUD/G/KTw9d7M4Hz5O0=";
++  };
+ 
+-  propagatedBuildInputs = [ python ];
++  format = "pyproject";
+ 
+-  nativeBuildInputs = [ pipInstallHook maturin pip ];
++  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
+ 
+   # Needed b/c need to check AFTER python wheel is installed (using Rust Build, not buildPythonPackage)
+   doCheck = false;
+@@ -33,17 +35,6 @@ rustPlatform.buildRustPackage rec {
+ 
+   installCheckInputs = [ pytestCheckHook numpy ];
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-    maturin build --release --manylinux off --strip
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    install -Dm644 -t dist target/wheels/*.whl
+-    pipInstallPhase
+-  '';
+-
+   preCheck = ''
+     export TESTDIR=$(mktemp -d)
+     cp -r tests/ $TESTDIR
