@@ -1,79 +1,103 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.retworkx: switch to buildPythonPackage + cargo hooks
-Date: Thu, 11 Feb 2021 19:01:07 +0000
-Message-ID: <112804.patch.a24453fe94f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.wasmer: switch to buildPythonPackage + cargo hooks
+Date: Thu, 11 Feb 2021 19:01:08 +0000
+Message-ID: <112804.patch.73bf3bdd8933@nixpkgs.nixlore.dev>
 In-Reply-To: <112804@nixpkgs.nixlore.dev>
 References: <112804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804/commits/a24453fe94f19d7e7d5fca6d5d3dc6aac635019b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804/commits/73bf3bdd893323d3c0424fc2d2b25ce75db6c15d
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/retworkx/default.nix       | 29 +++++++------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ .../python-modules/wasmer/default.nix         | 63 +++++--------------
+ 1 file changed, 17 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/development/python-modules/retworkx/default.nix b/pkgs/development/python-modules/retworkx/default.nix
-index 02a3ef64c573..8cce139facba 100644
---- a/pkgs/development/python-modules/retworkx/default.nix
-+++ b/pkgs/development/python-modules/retworkx/default.nix
-@@ -1,16 +1,14 @@
+diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
+index 62c8a2a06b71..28c9b8b5c166 100644
+--- a/pkgs/development/python-modules/wasmer/default.nix
++++ b/pkgs/development/python-modules/wasmer/default.nix
+@@ -1,63 +1,34 @@
  { lib
-+, buildPythonPackage
  , rustPlatform
--, python
  , fetchFromGitHub
--, pipInstallHook
 -, maturin
--, pip
-+
-   # Check inputs
- , pytestCheckHook
- , numpy
+ , buildPythonPackage
+-, isPy38
+-, python
  }:
+ let
+   pname = "wasmer";
+   version = "1.0.0";
++in buildPythonPackage rec {
++  inherit pname version;
  
--rustPlatform.buildRustPackage rec {
-+buildPythonPackage rec {
-   pname = "retworkx";
-   version = "0.6.0";
+-  wheel = rustPlatform.buildRustPackage rec {
+-    inherit pname version;
+-
+-    src = fetchFromGitHub {
+-      owner = "wasmerio";
+-      repo = "wasmer-python";
+-      rev = version;
+-      hash = "sha256-I1GfjLaPYMIHKh2m/5IQepUsJNiVUEJg49wyuuzUYtY=";
+-    };
+-
+-    cargoHash = "sha256-txOOia1C4W+nsXuXp4EytEn82CFfSmiOYwRLC4WPImc=";
+-
+-    nativeBuildInputs = [ maturin python ];
+-
+-    preBuild = ''
+-      cd packages/api
+-    '';
+-
+-    buildPhase = ''
+-      runHook preBuild
+-      maturin build --release --manylinux off --strip
+-      runHook postBuild
+-    '';
+-
+-    postBuild = ''
+-      cd ../..
+-    '';
+-
+-    doCheck = false;
++  src = fetchFromGitHub {
++    owner = "wasmerio";
++    repo = "wasmer-python";
++    rev = version;
++    hash = "sha256-I1GfjLaPYMIHKh2m/5IQepUsJNiVUEJg49wyuuzUYtY=";
++  };
  
-@@ -21,11 +19,15 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "11n30ldg3y3y6qxg3hbj837pnbwjkqw3nxq6frds647mmmprrd20";
-   };
- 
--  cargoSha256 = "1vg4yf0k6yypqf9z46zz818mz7fdrgxj7zl6zjf7pnm2r8mq3qw5";
+-    installPhase = ''
+-      runHook preInstall
+-      install -Dm644 -t $out target/wheels/*.whl
+-      runHook postInstall
+-    '';
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
 +    name = "${pname}-${version}";
-+    hash = "sha256-heOBK8qi2nuc/Ib+I/vLzZ1fUUD/G/KTw9d7M4Hz5O0=";
-+  };
++    hash = "sha256-txOOia1C4W+nsXuXp4EytEn82CFfSmiOYwRLC4WPImc=";
+   };
  
--  propagatedBuildInputs = [ python ];
+-in
+-buildPythonPackage rec {
+-  inherit pname version;
 +  format = "pyproject";
- 
--  nativeBuildInputs = [ pipInstallHook maturin pip ];
++
 +  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
  
-   # Needed b/c need to check AFTER python wheel is installed (using Rust Build, not buildPythonPackage)
-   doCheck = false;
-@@ -33,17 +35,6 @@ rustPlatform.buildRustPackage rec {
+-  format = "wheel";
+-  src = wheel;
++  buildAndTestSubdir = "packages/api";
  
-   installCheckInputs = [ pytestCheckHook numpy ];
+-  unpackPhase = ''
+-    mkdir -p dist
+-    cp $src/*.whl dist
+-  '';
++  doCheck = false;
  
--  buildPhase = ''
--    runHook preBuild
--    maturin build --release --manylinux off --strip
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    install -Dm644 -t dist target/wheels/*.whl
--    pipInstallPhase
--  '';
--
-   preCheck = ''
-     export TESTDIR=$(mktemp -d)
-     cp -r tests/ $TESTDIR
+   pythonImportsCheck = [ "wasmer" ];
+ 
