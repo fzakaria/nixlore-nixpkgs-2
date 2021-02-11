@@ -1,27 +1,32 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
-Date: Thu, 11 Feb 2021 17:16:15 +0000
-Message-ID: <112755.rc574680643@nixpkgs.nixlore.dev>
-In-Reply-To: <112755.rc574424417@nixpkgs.nixlore.dev>
-References: <112755@nixpkgs.nixlore.dev> <112755.rc574424417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sourcetrail: fix darwin build
+Date: Thu, 11 Feb 2021 17:23:20 +0000
+Message-ID: <112795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r574680643
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112795
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-> @@ -13,35 +13,39 @@ buildGoModule rec {
-> [...]
-> +  ];
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> -  buildPhase = ''
-> -    make bin/tkn
-> +  checkPhase = ''
-> +    make test-unit
+###### Motivation for this change
+Fix sourcetrail on darwin.
 
-@vdemeester Not sure where else to ask but is it possible to change the release note of a merged tektoncd/cli PR before release?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112795
+base-commit: 987955680f3063126c96961d4e1f68cb00f3ad57
