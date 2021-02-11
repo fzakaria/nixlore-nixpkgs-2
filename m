@@ -1,15 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libevdev: 1.10.0 -> 1.11.0
-Date: Thu, 11 Feb 2021 08:51:05 +0000
-Message-ID: <111959.merged.1613033465@nixpkgs.nixlore.dev>
-In-Reply-To: <111959@nixpkgs.nixlore.dev>
-References: <111959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm-ostree: 2020.8 -> 2021.1
+Date: Thu, 11 Feb 2021 09:07:01 +0000
+Message-ID: <111828.r588350580@nixpkgs.nixlore.dev>
+In-Reply-To: <111828@nixpkgs.nixlore.dev>
+References: <111828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111828#pullrequestreview-588350580
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b7749b41d3b6a64112065d292deafa8d2d9d2de3.
+Approved.
+
+Release notes look okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
