@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update Haskell package set to Stackage Nightly 2021-02-02 (plus other fixes)
-Date: Thu, 11 Feb 2021 13:16:13 +0000
-Message-ID: <111678.c777448711@nixpkgs.nixlore.dev>
-In-Reply-To: <111678@nixpkgs.nixlore.dev>
-References: <111678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.4.1 -> 0.4.4
+Date: Thu, 11 Feb 2021 14:13:21 +0000
+Message-ID: <112043.rc574531833@nixpkgs.nixlore.dev>
+In-Reply-To: <112043.rc571112103@nixpkgs.nixlore.dev>
+References: <112043@nixpkgs.nixlore.dev> <112043.rc571112103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111678#issuecomment-777448711
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112043#discussion_r574531833
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Have you already opened a new PR?
+> diff --git a/pkgs/development/python-modules/pywizlight/default.nix b/pkgs/development/python-modules/pywizlight/default.nix
+> @@ -7,27 +7,28 @@
+> [...]
+>  
+>    propagatedBuildInputs = [
+>      asyncio-dgram
+>      click
+>    ];
+>  
+> -  # no tests are present
+> +  # Tests requires network features (socketserver on localhost)
+
+Some are failing...the test of the discovery feature and two tests for the timeout are not passing.
