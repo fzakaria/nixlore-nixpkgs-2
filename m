@@ -1,60 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: reduce to two xdist job runners
-Date: Thu, 11 Feb 2021 13:21:09 +0000
-Message-ID: <112772.patch.df1b15ce54fd@nixpkgs.nixlore.dev>
-In-Reply-To: <112772@nixpkgs.nixlore.dev>
-References: <112772@nixpkgs.nixlore.dev>
+Subject: Re: NixOS doesn't detect UID/GID collisions
+Date: Thu, 11 Feb 2021 13:26:47 +0000
+Message-ID: <112647.c777455870@nixpkgs.nixlore.dev>
+In-Reply-To: <112647@nixpkgs.nixlore.dev>
+References: <112647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112772/commits/df1b15ce54fd2d047b5330ded0e923d156ab78f2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112647#issuecomment-777455870
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This more closely replicates home-assistants upstream test environment
-which runs on GitHub Actions, which according to its specifications¹
-provides a 2-core CPU and `-n auto` would scale with the locally
-available thread count.
+On 11-02-2021 00:22:06, xaverdh wrote:
+> So what would the expected behavior be, should `update-user-groups` emit a warning?
 
-This is another possible reason for the amount of race conditions
-(`RuntimeError: Event loop is closed`) we were seeing, since moving to
-parallel testing using xdist.
+No, it should break my build entirely.
 
-Reenable a few tests, that are likely to be caused by those race
-conditions.
-
-[1] https://docs.github.com/en/actions/reference/specifications-for-github-hosted-runners
----
- pkgs/servers/home-assistant/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index ae4f402947b5..fae857fda5dc 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -181,7 +181,8 @@ in with py.pkgs; buildPythonApplication rec {
-   ];
- 
-   pytestFlagsArray = [
--    "-n auto"
-+    # limit amout of runners to reduce race conditions
-+    "-n 2"
-     # assign tests grouped by file to workers
-     "--dist loadfile"
-     # don't bulk test all components
-@@ -199,14 +200,6 @@ in with py.pkgs; buildPythonApplication rec {
-     # keyring.errors.NoKeyringError: No recommended backend was available.
-     "test_secrets_from_unrelated_fails"
-     "test_secrets_credstash"
--    # system_log/test_init.py: assert 0 == 1 where 0 = len([])
--    "test_error_posted_as_event"
--    # ssdp/test_init.py: RuntimeError: Event loop is closed
--    "test_scan_match_st"
--    # sun/test_init.py: RuntimeError: Event loop is closed
--    "test_setting_rising"
--    # sun/test_trigger.py: RuntimeError Event loop is closed
--    "test_sunset_trigger"
-   ];
- 
-   preCheck = ''
+To not break backwards-compatibility, tho, I would argue that a warning for now,
+and as soon as the next nixos release is made, this should be turned into a hard
+error.
