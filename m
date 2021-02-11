@@ -1,33 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iconpack-obsidian: 4.14 -> 4.15
-Date: Thu, 11 Feb 2021 19:18:16 +0000
-Message-ID: <112806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iconpack-obsidian: 4.14 -> 4.15
+Date: Thu, 11 Feb 2021 19:18:17 +0000
+Message-ID: <112806.patch.223060feaa2c@nixpkgs.nixlore.dev>
+In-Reply-To: <112806@nixpkgs.nixlore.dev>
+References: <112806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112806/commits/223060feaa2cda5234d808fd01074561fe1a6cd4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.15](https://github.com/madmaxms/iconpack-obsidian/releases/tag/v4.15)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112806
-base-commit: c871fa4f3887e87fd4e6b27011d67d6fa769fc88
+ pkgs/data/icons/iconpack-obsidian/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/icons/iconpack-obsidian/default.nix b/pkgs/data/icons/iconpack-obsidian/default.nix
+index ae3bf79d79aa..13b314e1ae05 100644
+--- a/pkgs/data/icons/iconpack-obsidian/default.nix
++++ b/pkgs/data/icons/iconpack-obsidian/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iconpack-obsidian";
+-  version = "4.14";
++  version = "4.15";
+ 
+   src = fetchFromGitHub {
+     owner = "madmaxms";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1rhs8k88gh6673flr22cb3gbbw37wyzhd6jyysx6qgjjsnjvl2h8";
++    sha256 = "1f32isq1xyn9b6p1nx5rssqgg9gw0jp9ld19860xk29fspmlfb8n";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Gnome icon pack based upon Faenza";
+     homepage = "https://github.com/madmaxms/iconpack-obsidian";
+-    license = licenses.lgpl3;
++    license = licenses.gpl3Only;
+     # darwin cannot deal with file names differing only in case
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
