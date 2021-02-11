@@ -1,27 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfpgaloader: init at 0.2.1
-Date: Thu, 11 Feb 2021 01:02:03 +0000
-Message-ID: <112618.rc574191894@nixpkgs.nixlore.dev>
-In-Reply-To: <112618.rc573576316@nixpkgs.nixlore.dev>
-References: <112618@nixpkgs.nixlore.dev> <112618.rc573576316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nmigen: update to current git HEAD
+Date: Thu, 11 Feb 2021 01:04:23 +0000
+Message-ID: <112614.rc574192637@nixpkgs.nixlore.dev>
+In-Reply-To: <112614.rc573574455@nixpkgs.nixlore.dev>
+References: <112614@nixpkgs.nixlore.dev> <112614.rc573574455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112618#discussion_r574191894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614#discussion_r574192637
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/openfpgaloader/default.nix b/pkgs/development/tools/misc/openfpgaloader/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    sha256 = "0j87mlghbanh6c7lrxv0x3p6zgd0wrkcs9b8jf6ifh7b3ivcfg82";
-> +  };
+> diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
+> @@ -31,6 +31,9 @@ stdenv.mkDerivation {
+>  
+>      substituteInPlace sbysrc/sby_core.py \
+>        --replace '##yosys-program-prefix##' '"${yosys}/bin/"'
 > +
-> +  nativeBuildInputs = [ cmake pkg-config ];
-> +
-> +  buildInputs = [
-> +    libftdi1
-> +    udev
+> +    substituteInPlace sbysrc/sby.py \
 
-You have libudev in inputs and use udev here. I think you forgot to update your inputs. ofborg is right that aliases should no longer be used.
+I was just asking incase you forgot about patchShebang.
