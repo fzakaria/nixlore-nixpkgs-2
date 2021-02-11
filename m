@@ -1,51 +1,48 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] ncmpc: mpd_clientlib -> libmpdclient
-Date: Thu, 11 Feb 2021 13:37:40 +0000
-Message-ID: <112774.patch.942c12eadc6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] ncmpcpp: mpd_clientlib -> libmpdclient
+Date: Thu, 11 Feb 2021 13:37:41 +0000
+Message-ID: <112774.patch.2dbe4b7f6fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <112774@nixpkgs.nixlore.dev>
 References: <112774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112774/commits/942c12eadc6b48ea35d211c4f708d029fce9df09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112774/commits/2dbe4b7f6fd36027ecf8bc29345e132e071088c1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ncmpc/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/ncmpcpp/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/ncmpc/default.nix b/pkgs/applications/audio/ncmpc/default.nix
-index 866511692463..a4a32be41dbb 100644
---- a/pkgs/applications/audio/ncmpc/default.nix
-+++ b/pkgs/applications/audio/ncmpc/default.nix
-@@ -1,7 +1,15 @@
--{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, glib, ncurses
--, mpd_clientlib, gettext, boost
--, pcreSupport ? false
--, pcre ? null
+diff --git a/pkgs/applications/audio/ncmpcpp/default.nix b/pkgs/applications/audio/ncmpcpp/default.nix
+index f6560a7abcfb..c0fa2722878f 100644
+--- a/pkgs/applications/audio/ncmpcpp/default.nix
++++ b/pkgs/applications/audio/ncmpcpp/default.nix
+@@ -1,5 +1,14 @@
+-{ lib, stdenv, fetchurl, boost, mpd_clientlib, ncurses, pkg-config, readline
+-, libiconv, icu, curl
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, glib
-+, ncurses
-+, libmpdclient
-+, gettext
++, fetchurl
 +, boost
-+, pcreSupport ? false, pcre ? null
- }:
++, libmpdclient
++, ncurses
++, pkg-config
++, readline
++, libiconv
++, icu
++, curl
+ , outputsSupport ? true # outputs screen
+ , visualizerSupport ? false, fftw ? null # visualizer screen
+ , clockSupport ? true # clock screen
+@@ -27,7 +36,7 @@ stdenv.mkDerivation rec {
  
- with lib;
-@@ -19,7 +27,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Qu41TL8KSKC9L25D6Z8bEbJUJQ9QI08grTGZ+0qGdUQ=";
-   };
+   nativeBuildInputs = [ pkg-config ];
  
--  buildInputs = [ glib ncurses mpd_clientlib boost ]
-+  buildInputs = [ glib ncurses libmpdclient boost ]
-     ++ optional pcreSupport pcre;
-   nativeBuildInputs = [ meson ninja pkg-config gettext ];
+-  buildInputs = [ boost mpd_clientlib ncurses readline libiconv icu curl ]
++  buildInputs = [ boost libmpdclient ncurses readline libiconv icu curl ]
+     ++ optional visualizerSupport fftw
+     ++ optional taglibSupport taglib;
  
