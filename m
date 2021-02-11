@@ -1,27 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.starlette: fix build
-Date: Thu, 11 Feb 2021 01:46:20 +0000
-Message-ID: <111079.rc574205851@nixpkgs.nixlore.dev>
-In-Reply-To: <111079.rc574128036@nixpkgs.nixlore.dev>
-References: <111079@nixpkgs.nixlore.dev> <111079.rc574128036@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 01:48:03 +0000
+Message-ID: <111079.c777156385@nixpkgs.nixlore.dev>
+In-Reply-To: <111079@nixpkgs.nixlore.dev>
+References: <111079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111079#discussion_r574205851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111079#issuecomment-777156385
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-> @@ -46,12 +45,14 @@ buildPythonPackage rec {
-> [...]
->      pytestCheckHook
->      typing-extensions
->    ];
->  
-> -  pytestFlagsArray = [ "--ignore=tests/test_graphql.py" ];
-> -
-> +  disabledTestFiles = [ "tests/test_graphql.py" ];
-> +  # https://github.com/encode/starlette/issues/1131
-
-I updated the package to 0.14.2 and dropped the disable.
+@GrahamcOfBorg build python3Packages.fastapi
