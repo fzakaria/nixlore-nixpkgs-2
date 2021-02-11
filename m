@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
-Date: Thu, 11 Feb 2021 18:15:39 +0000
-Message-ID: <112010.c777690103@nixpkgs.nixlore.dev>
-In-Reply-To: <112010@nixpkgs.nixlore.dev>
-References: <112010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzel: 1.5.0 -> 1.5.1
+Date: Thu, 11 Feb 2021 22:54:29 +0000
+Message-ID: <111605.c777846862@nixpkgs.nixlore.dev>
+In-Reply-To: <111605@nixpkgs.nixlore.dev>
+References: <111605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#issuecomment-777690103
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111605#issuecomment-777846862
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have tried figuring out what the nixos test infrastructure is today and have come to the conclusion that it is a set of system integration tests run after the package builds are complete, rather than something which augments the checkPhase. Am I correct in this understanding?
-> 
-> Put in other words: It will not make a Slurm cluster be available during the checkPhase. Rather, its something that can be added instead of the checkPhase.
-
-Correct.
+I checked out the commit `nixos-unstable` is at currently and fuzzel builds fine and seems to work without any problems it seems to me. What issue are you experiencing?
