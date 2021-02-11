@@ -1,23 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spaceFM: Avoid segfault when running under Wayland
-Date: Thu, 11 Feb 2021 07:01:27 +0000
-Message-ID: <112520.rc574282687@nixpkgs.nixlore.dev>
-In-Reply-To: <112520.rc573584547@nixpkgs.nixlore.dev>
-References: <112520@nixpkgs.nixlore.dev> <112520.rc573584547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squeezelite: 1.9.6.1196 -> 1.9.8.1344
+Date: Thu, 11 Feb 2021 07:06:21 +0000
+Message-ID: <112517.c777242807@nixpkgs.nixlore.dev>
+In-Reply-To: <112517@nixpkgs.nixlore.dev>
+References: <112517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112520#discussion_r574282687
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112517#issuecomment-777242807
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/spacefm/default.nix b/pkgs/applications/misc/spacefm/default.nix
-> @@ -4,7 +4,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "spacefm";
-> -  version = "1.0.6";
-> +  version = "1.0.6-unstable-2021-02-09";
-
-BTW, I have removed the version change from the commit.
+The module needs fixing (and tests added), so let's keep this as a draft for now.
