@@ -1,15 +1,15 @@
-From: "kamentomov" <kamentomov@users.noreply.github.com>
+From: "NeoTheFox" <NeoTheFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] implement fscrypt for PAM
-Date: Thu, 11 Feb 2021 09:22:11 +0000
-Message-ID: <101604.r588362205@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 09:37:01 +0000
+Message-ID: <101604.c777313809@nixpkgs.nixlore.dev>
 In-Reply-To: <101604@nixpkgs.nixlore.dev>
 References: <101604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#pullrequestreview-588362205
-X-GitHub-Login: kamentomov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#issuecomment-777313809
+X-GitHub-Login: NeoTheFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeoTheFox I would like to add some changes to this Pull Request (already tested). Alternateively I can comment here about them. If you prefer the former could you please grant me access to your repo? You need to check the box in the pull request that says “Allow edits from maintainers.”
+The box was checked! I'm ok with any changes as long as fscrypt gets implemented
