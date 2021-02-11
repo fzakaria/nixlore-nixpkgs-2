@@ -1,21 +1,17 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
-Date: Thu, 11 Feb 2021 18:31:04 +0000
-Message-ID: <112764.c777699061@nixpkgs.nixlore.dev>
-In-Reply-To: <112764@nixpkgs.nixlore.dev>
-References: <112764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2021.2.2 -> 2021.2.3
+Date: Thu, 11 Feb 2021 18:33:26 +0000
+Message-ID: <112772.r588866585@nixpkgs.nixlore.dev>
+In-Reply-To: <112772@nixpkgs.nixlore.dev>
+References: <112772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764#issuecomment-777699061
-X-GitHub-Login: limeytexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112772#pullrequestreview-588866585
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> More specifically to this PR: this PR should also update the `cargoSha256` of every existing derivation that uses `buildRustPackage`, right?
+Approved.
 
-Yes, thanks for highlighting - I'll update the PR accordingly.  :+1: 
-
-> Out-of-tree users might get also unhappy because their packages break and checksums are incompatible between unstable and stable, so we need to do this carefully.
-
-I was chatting with @grahamc about this and we weren't exactly sure what you meant - @Mic92 what specific/extra steps would you recommend? Thanks!
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
