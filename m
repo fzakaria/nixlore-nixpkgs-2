@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.nbxmpp: Fix dependency specs
-Date: Thu, 11 Feb 2021 15:43:57 +0000
-Message-ID: <112673.merged.1613058237@nixpkgs.nixlore.dev>
-In-Reply-To: <112673@nixpkgs.nixlore.dev>
-References: <112673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.precis-i18n: 1.0.0 -> 1.0.2
+Date: Thu, 11 Feb 2021 15:50:34 +0000
+Message-ID: <112783.c777594007@nixpkgs.nixlore.dev>
+In-Reply-To: <112783@nixpkgs.nixlore.dev>
+References: <112783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112783#issuecomment-777594007
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a774f30295a93d0ab3d68afcec65e32ece4fca8.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 112783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+7 packages built:
+
+- gajim
+- python37Packages.nbxmpp
+- python37Packages.precis-i18n
+- python38Packages.nbxmpp
+- python38Packages.precis-i18n
+- python39Packages.nbxmpp
+- python39Packages.precis-i18n
