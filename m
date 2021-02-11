@@ -1,50 +1,29 @@
-From: "Sascha Grunert" <mail@saschagrunert.de>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: add criu support
-Date: Thu, 11 Feb 2021 12:59:48 +0000
-Message-ID: <112769.patch.c2ef7b1cbf5c@nixpkgs.nixlore.dev>
-In-Reply-To: <112769@nixpkgs.nixlore.dev>
-References: <112769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry2nix: 1.15.3 -> 1.15.4
+Date: Thu, 11 Feb 2021 13:03:20 +0000
+Message-ID: <112770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112769/commits/c2ef7b1cbf5c25ca14efa3aabb3b076528f46b0a
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112770
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the criu dependency allows using the feature, too:
+###### Things done
 
-```
-> ./result/bin/crun --version
-crun version 0.17
-commit: 0.17
-spec: 1.0.0
-+SYSTEMD +SELINUX +APPARMOR +CAP +SECCOMP +EBPF +CRIU +YAJL
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Signed-off-by: Sascha Grunert <mail@saschagrunert.de>
 ---
- pkgs/applications/virtualization/crun/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
-index 143d2fdcea3e..3d73ccbf48a2 100644
---- a/pkgs/applications/virtualization/crun/default.nix
-+++ b/pkgs/applications/virtualization/crun/default.nix
-@@ -10,6 +10,7 @@
- , systemd
- , yajl
- , nixosTests
-+, criu
- }:
- 
- let
-@@ -47,7 +48,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook go-md2man pkg-config python3 ];
- 
--  buildInputs = [ libcap libseccomp systemd yajl ];
-+  buildInputs = [ criu libcap libseccomp systemd yajl ];
- 
-   enableParallelBuilding = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/112770
+base-commit: 65aeed59c52c572eccdf9237ce45d9fb0fd18b91
