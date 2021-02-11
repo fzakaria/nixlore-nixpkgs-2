@@ -1,22 +1,34 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS doesn't detect UID/GID collisions
-Date: Thu, 11 Feb 2021 13:26:47 +0000
-Message-ID: <112647.c777455870@nixpkgs.nixlore.dev>
-In-Reply-To: <112647@nixpkgs.nixlore.dev>
-References: <112647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
+Date: Thu, 11 Feb 2021 13:27:04 +0000
+Message-ID: <112755.rc574498607@nixpkgs.nixlore.dev>
+In-Reply-To: <112755.rc574424417@nixpkgs.nixlore.dev>
+References: <112755@nixpkgs.nixlore.dev> <112755.rc574424417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112647#issuecomment-777455870
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r574498607
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 11-02-2021 00:22:06, xaverdh wrote:
-> So what would the expected behavior be, should `update-user-groups` emit a warning?
+> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+> @@ -13,35 +13,39 @@ buildGoModule rec {
+> [...]
+> +  ];
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> -  buildPhase = ''
+> -    make bin/tkn
+> +  checkPhase = ''
+> +    make test-unit
 
-No, it should break my build entirely.
+Leaving `checkPhase` to `buildGoModule` said no tests found as it only looks in `cmd/tkn`
 
-To not break backwards-compatibility, tho, I would argue that a warning for now,
-and as soon as the next nixos release is made, this should be turned into a hard
-error.
+```
+running tests
+?       github.com/tektoncd/cli/cmd/tkn [no test files]
+```
+
+I'll try some different `subPackages` options
