@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: 0.46.1 -> 0.46.2
-Date: Thu, 11 Feb 2021 22:49:26 +0000
-Message-ID: <112811.merged.1613083766@nixpkgs.nixlore.dev>
-In-Reply-To: <112811@nixpkgs.nixlore.dev>
-References: <112811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starlette: 0.13.8 -> 0.14.2
+Date: Thu, 11 Feb 2021 22:51:05 +0000
+Message-ID: <112701.c777845268@nixpkgs.nixlore.dev>
+In-Reply-To: <112701@nixpkgs.nixlore.dev>
+References: <112701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112701#issuecomment-777845268
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a5563c5252b320a496bb3e53f564b73517850b4.
+Because fastapi is the only consumer of starlette, I'd say we wait for feedback from fastapi maintainers.
