@@ -1,17 +1,34 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] virtualbox: 6.1.16 -> 6.1.18
-Date: Thu, 11 Feb 2021 12:28:45 +0000
-Message-ID: <112744.c777418735@nixpkgs.nixlore.dev>
-In-Reply-To: <112744@nixpkgs.nixlore.dev>
-References: <112744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gkrellm: add desktop file, maintainer; other fixups
+Date: Thu, 11 Feb 2021 12:28:46 +0000
+Message-ID: <112767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112744#issuecomment-777418735
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112767
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jfroche Can you also cherry pick [5e56f17](https://github.com/NixOS/nixpkgs/commit/5e56f17907262ba681754c4f527f552515cc0f16) to unbreak VirtualBox on Linux 5.10. I've tested that this works (compiled and running VBox on 5.10 right now).
+###### Motivation for this change
 
-Cherry picked your commit but I am wondering now if we should instead revert 4e5e46061e5ea38beb08446ee0779e6fc7b16fe7 ?
+GKrellm has a GUI, so it should have a desktop file too.  It doesn't ship with one, so let's create one.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - Net +2648 bytes.
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112767
+base-commit: 859d5405086477cf1433922d853bde1b6f4a8642
