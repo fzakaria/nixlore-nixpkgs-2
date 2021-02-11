@@ -1,17 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: fix cross compilation
-Date: Thu, 11 Feb 2021 03:53:01 +0000
-Message-ID: <112695.c777187734@nixpkgs.nixlore.dev>
-In-Reply-To: <112695@nixpkgs.nixlore.dev>
-References: <112695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chef-dk: 4.7.73 -> 4.13.3
+Date: Thu, 11 Feb 2021 03:58:59 +0000
+Message-ID: <112714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112695#issuecomment-777187734
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112714
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it actually fails on CI due to missing gobject-introspection.
+###### Motivation for this change
 
-Also I merged https://github.com/NixOS/nixpkgs/pull/111259, which fixes the [introspection error](https://github.com/harfbuzz/harfbuzz/commit/2604201ae0f4f4e5b659d7af00684cb38d79c502). Though it probably still will not work without https://github.com/NixOS/nixpkgs/pull/88222.
+4.7.73 is over a year old at this point. 4.13.3 is the latest version: https://rubygems.org/gems/chef-dk/versions.
+
+###### Things done
+
+* Change gem version in `Gemfile` and `default.nix`
+* `bundle update`
+* `bundix -l`
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112714
+base-commit: 30cbff78204753101f9f2c2791aa0d2f481c0d45
