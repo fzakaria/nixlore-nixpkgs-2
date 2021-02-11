@@ -1,17 +1,27 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: 0.46.1 -> 0.46.2
-Date: Thu, 11 Feb 2021 19:45:08 +0000
-Message-ID: <112811.r588924276@nixpkgs.nixlore.dev>
-In-Reply-To: <112811@nixpkgs.nixlore.dev>
-References: <112811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildRustPackage: factor out setting up cargoBuildHook, add maturinBuildHook
+Date: Thu, 11 Feb 2021 19:46:14 +0000
+Message-ID: <112804.rc574780262@nixpkgs.nixlore.dev>
+In-Reply-To: <112804.rc574773192@nixpkgs.nixlore.dev>
+References: <112804@nixpkgs.nixlore.dev> <112804.rc574773192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112811#pullrequestreview-588924276
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804#discussion_r574780262
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
+> @@ -1,63 +1,32 @@
+> [...]
+> +    name = "${pname}-${version}";
+> +    hash = "sha256-txOOia1C4W+nsXuXp4EytEn82CFfSmiOYwRLC4WPImc=";
+>    };
+>  
+> -in
+> -buildPythonPackage rec {
+> -  inherit pname version;
+> +  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Thanks! The other packages are in pyproject format as well, so I updated them as well.
