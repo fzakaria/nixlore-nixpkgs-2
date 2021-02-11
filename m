@@ -1,21 +1,29 @@
-From: "erosennin" <erosennin@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prosody: fix broken tests
-Date: Thu, 11 Feb 2021 20:28:30 +0000
-Message-ID: <112801.c777768370@nixpkgs.nixlore.dev>
-In-Reply-To: <112801@nixpkgs.nixlore.dev>
-References: <112801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blockbench-electron: init at 3.7.5
+Date: Thu, 11 Feb 2021 20:31:09 +0000
+Message-ID: <112679.rc574806953@nixpkgs.nixlore.dev>
+In-Reply-To: <112679.patch.c48b1b395655@nixpkgs.nixlore.dev>
+References: <112679@nixpkgs.nixlore.dev> <112679.patch.c48b1b395655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112801#issuecomment-777768370
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112679#discussion_r574806953
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it seems like we now want to use the `join_muc_wait`
+> diff --git a/pkgs/applications/graphics/blockbench-electron/default.nix b/pkgs/applications/graphics/blockbench-electron/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc ]}"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A boxy 3D model editor powered by Electron";
+> +    homepage = "https://blockbench.net/";
+> +    license = licenses.gpl3Only;
+> +    maintainers = [ lib.maintainers.ronthecookie ];
 
-That was my first thought, but `join_muc_wait()` is not in the [released version](https://lab.louiz.org/poezio/slixmpp/-/blob/slix-1.7.0/slixmpp/plugins/xep_0045/muc.py) yet. Seems like there is no easy way to wait for actually joining the chat with silxmpp 1.7.0. Perhaps we should return to it later after 1.8.0 is released.
-
-> The CthonTest class is run asynchronously. I did not find a way to exit with the appropriate exitcode, hence the grep.
-
-Hmmm, you are right. I removed the grep mainly because it hid all logging messages and tracebacks and made the test so hard to debug. Added a workaround instead. Also made sure that the script does not hang indefinitely if an error happens.
+```suggestion
+    maintainers = [ maintainers.ronthecookie ];
+```
