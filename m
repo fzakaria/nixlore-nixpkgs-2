@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uvloop: 0.14.0 -> 0.15.0
-Date: Thu, 11 Feb 2021 01:10:48 +0000
-Message-ID: <112657.c777146032@nixpkgs.nixlore.dev>
-In-Reply-To: <112657@nixpkgs.nixlore.dev>
-References: <112657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfpgaloader: init at 0.2.1
+Date: Thu, 11 Feb 2021 01:12:00 +0000
+Message-ID: <112618.rc574195114@nixpkgs.nixlore.dev>
+In-Reply-To: <112618.rc573576316@nixpkgs.nixlore.dev>
+References: <112618@nixpkgs.nixlore.dev> <112618.rc573576316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112657#issuecomment-777146032
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112618#discussion_r574195114
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please check these aren't broken on master before claiming they are _new_?
+> diff --git a/pkgs/development/tools/misc/openfpgaloader/default.nix b/pkgs/development/tools/misc/openfpgaloader/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    sha256 = "0j87mlghbanh6c7lrxv0x3p6zgd0wrkcs9b8jf6ifh7b3ivcfg82";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkg-config ];
+> +
+> +  buildInputs = [
+> +    libftdi1
+> +    udev
 
-I am not checking them by hand. The automated check was broken for quite some while but I thought I fixed them. Maybe I didn't deploy it yet to darwin. Investigating.
+Oops, fixed.
