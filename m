@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc8104: add ghc-8.10.4
-Date: Thu, 11 Feb 2021 11:15:06 +0000
-Message-ID: <112726.merged.1613042106@nixpkgs.nixlore.dev>
-In-Reply-To: <112726@nixpkgs.nixlore.dev>
-References: <112726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
+Date: Thu, 11 Feb 2021 11:15:16 +0000
+Message-ID: <112755.c777374050@nixpkgs.nixlore.dev>
+In-Reply-To: <112755@nixpkgs.nixlore.dev>
+References: <112755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112726
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#issuecomment-777374050
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as fbb5915e2d07263b3a68871f3759b3f85fb98763.
+Result of `nixpkgs-review pr 112755` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tektoncd-cli
