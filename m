@@ -1,148 +1,165 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] polybar: mpd_clientlib -> libmpdclient
-Date: Thu, 11 Feb 2021 13:37:44 +0000
-Message-ID: <112774.patch.9ac26e0f9c94@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] waybar: mpd_clientlib -> libmpdclient
+Date: Thu, 11 Feb 2021 13:37:45 +0000
+Message-ID: <112774.patch.a6b8246c91a1@nixpkgs.nixlore.dev>
 In-Reply-To: <112774@nixpkgs.nixlore.dev>
 References: <112774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112774/commits/9ac26e0f9c94d1f7167fc60bf87d1fb9cea91a5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112774/commits/a6b8246c91a196d809c10b9a2edde388ff5ae3ee
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/polybar/default.nix | 86 +++++++++++++++-------
- 1 file changed, 60 insertions(+), 26 deletions(-)
+ pkgs/applications/misc/waybar/default.nix | 121 ++++++++++++----------
+ 1 file changed, 68 insertions(+), 53 deletions(-)
 
-diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-index c79da21ad63a..b01b5af7dedc 100644
---- a/pkgs/applications/misc/polybar/default.nix
-+++ b/pkgs/applications/misc/polybar/default.nix
-@@ -1,13 +1,29 @@
--{ cairo, cmake, fetchFromGitHub, libXdmcp, libpthreadstubs, libxcb, pcre, pkg-config
--, python3, lib, stdenv, xcbproto, xcbutil, xcbutilcursor, xcbutilimage
--, xcbutilrenderutil, xcbutilwm, xcbutilxrm, makeWrapper
-+{ cairo
-+, cmake
-+, fetchFromGitHub
-+, libXdmcp
-+, libpthreadstubs
-+, libxcb
-+, pcre
-+, pkg-config
-+, python3
-+, lib
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 8dd18de5d895..0cbe325f62af 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -1,5 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, meson, pkg-config, ninja, wrapGAppsHook
+-, wayland, wlroots, gtkmm3, libsigcxx, jsoncpp, fmt, scdoc, spdlog, gtk-layer-shell
++{ lib
 +, stdenv
-+, xcbproto
-+, xcbutil
-+, xcbutilcursor
-+, xcbutilimage
-+, xcbutilrenderutil
-+, xcbutilwm
-+, xcbutilxrm
-+, makeWrapper
- , removeReferencesTo
++, fetchFromGitHub
++, meson
++, pkg-config
++, ninja
++, wrapGAppsHook
++, wayland
++, wlroots
++, gtkmm3
++, libsigcxx
++, jsoncpp
++, fmt
++, scdoc
++, spdlog
++, gtk-layer-shell
+ , howard-hinnant-date, cmake
+ , traySupport  ? true,  libdbusmenu-gtk3
+ , pulseSupport ? true,  libpulseaudio
+@@ -7,68 +21,69 @@
+ , nlSupport    ? true,  libnl
+ , udevSupport  ? true,  udev
+ , swaySupport  ? true,  sway
+-, mpdSupport   ? true,  mpd_clientlib
++, mpdSupport   ? true,  libmpdclient
+ , withMediaPlayer ? false, glib, gobject-introspection, python3, python38Packages, playerctl
+ }:
+-  stdenv.mkDerivation rec {
+-    pname = "waybar";
+-    version = "0.9.5";
  
- # optional packages-- override the variables ending in 'Support' to enable or
- # disable modules
- , alsaSupport   ? true,  alsaLib       ? null
- , githubSupport ? false, curl          ? null
--, mpdSupport    ? false, mpd_clientlib ? null
-+, mpdSupport    ? false, libmpdclient ? null
- , pulseSupport  ? false, libpulseaudio ? null
- , iwSupport     ? false, wirelesstools ? null
- , nlSupport     ? true,  libnl         ? null
-@@ -16,7 +32,7 @@
+-    src = fetchFromGitHub {
+-      owner = "Alexays";
+-      repo = "Waybar";
+-      rev = version;
+-      sha256 = "1kzrgqaclfk6gcwhknxn28xl74gm5swipgn8kk8avacb4nsw1l9q";
+-    };
++stdenv.mkDerivation rec {
++  pname = "waybar";
++  version = "0.9.5";
  
- assert alsaSupport   -> alsaLib       != null;
- assert githubSupport -> curl          != null;
--assert mpdSupport    -> mpd_clientlib != null;
-+assert mpdSupport    -> libmpdclient != null;
- assert pulseSupport  -> libpulseaudio != null;
+-    nativeBuildInputs = [
+-      meson ninja pkg-config scdoc wrapGAppsHook cmake
+-    ] ++ lib.optional withMediaPlayer gobject-introspection;
++  src = fetchFromGitHub {
++    owner = "Alexays";
++    repo = "Waybar";
++    rev = version;
++    sha256 = "1kzrgqaclfk6gcwhknxn28xl74gm5swipgn8kk8avacb4nsw1l9q";
++  };
  
- assert iwSupport     -> ! nlSupport && wirelesstools != null;
-@@ -37,26 +53,24 @@ stdenv.mkDerivation rec {
-       fetchSubmodules = true;
-     };
+-    propagatedBuildInputs = lib.optionals withMediaPlayer [
+-      glib
+-      playerctl
+-      python38Packages.pygobject3
+-    ];
+-    strictDeps = false;
++  nativeBuildInputs = [
++    meson ninja pkg-config scdoc wrapGAppsHook cmake
++  ] ++ lib.optional withMediaPlayer gobject-introspection;
+ 
+-    buildInputs = with lib;
+-      [ wayland wlroots gtkmm3 libsigcxx jsoncpp fmt spdlog gtk-layer-shell howard-hinnant-date ]
+-      ++ optional  traySupport  libdbusmenu-gtk3
+-      ++ optional  pulseSupport libpulseaudio
+-      ++ optional  sndioSupport sndio
+-      ++ optional  nlSupport    libnl
+-      ++ optional  udevSupport  udev
+-      ++ optional  swaySupport  sway
+-      ++ optional  mpdSupport   mpd_clientlib;
++  propagatedBuildInputs = lib.optionals withMediaPlayer [
++    glib
++    playerctl
++    python38Packages.pygobject3
++  ];
++  strictDeps = false;
+ 
+-    mesonFlags = (lib.mapAttrsToList
+-      (option: enable: "-D${option}=${if enable then "enabled" else "disabled"}")
+-      {
+-        dbusmenu-gtk = traySupport;
+-        pulseaudio = pulseSupport;
+-        sndio = sndioSupport;
+-        libnl = nlSupport;
+-        libudev = udevSupport;
+-        mpd = mpdSupport;
+-      }
+-    ) ++ [
+-      "-Dout=${placeholder "out"}"
+-      "-Dsystemd=disabled"
+-    ];
++  buildInputs = with lib;
++    [ wayland wlroots gtkmm3 libsigcxx jsoncpp fmt spdlog gtk-layer-shell howard-hinnant-date ]
++    ++ optional  traySupport  libdbusmenu-gtk3
++    ++ optional  pulseSupport libpulseaudio
++    ++ optional  sndioSupport sndio
++    ++ optional  nlSupport    libnl
++    ++ optional  udevSupport  udev
++    ++ optional  swaySupport  sway
++    ++ optional  mpdSupport   libmpdclient;
+ 
+-    preFixup = lib.optional withMediaPlayer ''
++  mesonFlags = (lib.mapAttrsToList
++    (option: enable: "-D${option}=${if enable then "enabled" else "disabled"}")
++    {
++      dbusmenu-gtk = traySupport;
++      pulseaudio = pulseSupport;
++      sndio = sndioSupport;
++      libnl = nlSupport;
++      libudev = udevSupport;
++      mpd = mpdSupport;
++    }
++  ) ++ [
++    "-Dout=${placeholder "out"}"
++    "-Dsystemd=disabled"
++  ];
++
++  preFixup = lib.optional withMediaPlayer ''
+       cp $src/resources/custom_modules/mediaplayer.py $out/bin/waybar-mediaplayer.py
+ 
+       wrapProgram $out/bin/waybar-mediaplayer.py \
+         --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
+     '';
  
 -    meta = with lib; {
--      homepage = "https://polybar.github.io/";
--      description = "A fast and easy-to-use tool for creating status bars";
--      longDescription = ''
--        Polybar aims to help users build beautiful and highly customizable
--        status bars for their desktop environment, without the need of
--        having a black belt in shell scripting.
--      '';
+-      description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
 -      license = licenses.mit;
--      maintainers = with maintainers; [ afldcr Br1ght0ne ];
--      platforms = platforms.linux;
+-      maintainers = with maintainers; [ FlorianFranzen minijackson synthetica ];
+-      platforms = platforms.unix;
+-      homepage = "https://github.com/alexays/waybar";
 -    };
--
-     buildInputs = [
--      cairo libXdmcp libpthreadstubs libxcb pcre python3 xcbproto xcbutil
--      xcbutilcursor xcbutilimage xcbutilrenderutil xcbutilwm xcbutilxrm
-+      cairo
-+      libXdmcp
-+      libpthreadstubs
-+      libxcb
-+      pcre
-+      python3
-+      xcbproto
-+      xcbutil
-+      xcbutilcursor
-+      xcbutilimage
-+      xcbutilrenderutil
-+      xcbutilwm
-+      xcbutilxrm
- 
-       (if alsaSupport   then alsaLib       else null)
-       (if githubSupport then curl          else null)
--      (if mpdSupport    then mpd_clientlib else null)
-+      (if mpdSupport    then libmpdclient  else null)
-       (if pulseSupport  then libpulseaudio else null)
- 
-       (if iwSupport     then wirelesstools else null)
-@@ -69,16 +83,36 @@ stdenv.mkDerivation rec {
-       (if i3Support || i3GapsSupport then makeWrapper else null)
-     ];
- 
--    postInstall = if (i3Support || i3GapsSupport) then ''
--      wrapProgram $out/bin/polybar \
--        --prefix PATH : "${if i3Support then i3 else i3-gaps}/bin"
--    '' else "";
-+    postInstall = if i3Support
-+                  then ''wrapProgram $out/bin/polybar \
-+                           --prefix PATH : "${i3}/bin"
-+                       ''
-+                  else if i3GapsSupport
-+                  then ''wrapProgram $out/bin/polybar \
-+                           --prefix PATH : "${i3-gaps}/bin"
-+                       ''
-+                  else '''';
- 
-     nativeBuildInputs = [
--      cmake pkg-config removeReferencesTo
-+      cmake
-+      pkg-config
-+      removeReferencesTo
-     ];
- 
-     postFixup = ''
-         remove-references-to -t ${stdenv.cc} $out/bin/polybar
-     '';
-+
-+    meta = with lib; {
-+      homepage = "https://polybar.github.io/";
-+      description = "A fast and easy-to-use tool for creating status bars";
-+      longDescription = ''
-+        Polybar aims to help users build beautiful and highly customizable
-+        status bars for their desktop environment, without the need of
-+        having a black belt in shell scripting.
-+      '';
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ afldcr Br1ght0ne ];
-+      platforms = platforms.linux;
-+    };
- }
+-  }
++  meta = with lib; {
++    description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
++    license = licenses.mit;
++    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica ];
++    platforms = platforms.unix;
++    homepage = "https://github.com/alexays/waybar";
++  };
++}
