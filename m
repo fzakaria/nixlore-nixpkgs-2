@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddccontrol: 0.4.4 -> 0.5.1
-Date: Thu, 11 Feb 2021 07:27:27 +0000
-Message-ID: <109770.r588291487@nixpkgs.nixlore.dev>
-In-Reply-To: <109770@nixpkgs.nixlore.dev>
-References: <109770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
+Date: Thu, 11 Feb 2021 07:36:59 +0000
+Message-ID: <109561.r588268273@nixpkgs.nixlore.dev>
+In-Reply-To: <109561@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109770#pullrequestreview-588291487
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#pullrequestreview-588268273
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look okay, removed some no longer necessary fixes.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@mjlbach I left some more comments for the recent configuration changes. Otherwise this is looking great!
