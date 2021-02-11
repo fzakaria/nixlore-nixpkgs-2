@@ -1,27 +1,27 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Thu, 11 Feb 2021 22:58:57 +0000
-Message-ID: <112477.rc574884450@nixpkgs.nixlore.dev>
-In-Reply-To: <112477.rc574683361@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev> <112477.rc574683361@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 23:04:10 +0000
+Message-ID: <112477.rc574886693@nixpkgs.nixlore.dev>
+In-Reply-To: <112477.rc574688042@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev> <112477.rc574688042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r574884450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r574886693
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-> @@ -1,100 +1,70 @@
-> [...]
-> +        export HEX_HOME="$TMPDIR/hex"
-> +        export MIX_HOME="$TMPDIR/mix"
-> +        export MIX_DEPS_PATH="$TMPDIR/deps"
+> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+> @@ -79,6 +124,72 @@ mkShell {
+>  }
+>  ```
 >  
-> +        # Rebar
-> +        # the api with `mix local.rebar rebar path` makes a copy of the binary
-> +        export MIX_REBAR "${rebar}/bin/rebar"
-> +        export MIX_REBAR3 "${rebar3}/bin/rebar3"
+> -#### Building in a Shell (for Mix Projects) {#building-in-a-shell}
+> +#### Elixir - Phoenix project
+> +
+> +Here is an example shell.nix
 
-you're right, I pushed a little too late last night. Let me fix that real quick so that at least it's testable. I'll take care of the other comments afterwards. Thanks a lot for all the comments! Super helpful!
+I'm thinking i should have a look at @cw789 's repo on nix_elixir_demo, he has a lot of stuff in there relating to shell and making the environment work.
+https://github.com/cw789/elixir_nix_example
+I agree with you, it would be way better to define a shell that can be passed through.
