@@ -1,36 +1,42 @@
-From: "thelegy" <thelegy@users.noreply.github.com>
+From: "Jan Beinke" <git@janbeinke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-lib: allow mkIf in unitOption
-Date: Thu, 11 Feb 2021 21:30:38 +0000
-Message-ID: <112819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-lib: allow mkIf in unitOption
+Date: Thu, 11 Feb 2021 21:30:39 +0000
+Message-ID: <112819.patch.97718a358437@nixpkgs.nixlore.dev>
+In-Reply-To: <112819@nixpkgs.nixlore.dev>
+References: <112819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112819/commits/97718a3584377f9bce2f2b653c1b927c5d0f9286
 X-GitHub-Login: thelegy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`unitOption` is only used inside of `attrsOf` wich is perfectly capable of handling the attrsets from `mkIf`, though the checkUnitConfig test forbids it. This commit weakens that restriction to allow the usage of `mkIf` inside of `systemd.services.<name>.serviceConfig.<something>` etc.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/marvin opt-in
-/status needs_reviewer
-
+`unitOption` is only used inside of `attrsOf` wich is perfectly capable of
+handling the attrsets from `mkIf`, though the checkUnitConfig test
+forbids it. This commit weakens that restriction to allow the usage of
+`mkIf` inside of `systemd.services.<name>.serviceConfig.<something>`
+etc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112819
-base-commit: 26fa07898578070730cdb9062387abf69815dbe2
+ nixos/modules/system/boot/systemd-lib.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd-lib.nix b/nixos/modules/system/boot/systemd-lib.nix
+index fa109394fedb..2dbf15031a08 100644
+--- a/nixos/modules/system/boot/systemd-lib.nix
++++ b/nixos/modules/system/boot/systemd-lib.nix
+@@ -92,10 +92,12 @@ in rec {
+ 
+   checkUnitConfig = group: checks: attrs: let
+     # We're applied at the top-level type (attrsOf unitOption), so the actual
+-    # unit options might contain attributes from mkOverride that we need to
++    # unit options might contain attributes from mkOverride and mkIf that we need to
+     # convert into single values before checking them.
+     defs = mapAttrs (const (v:
+-      if v._type or "" == "override" then v.content else v
++      if v._type or "" == "override" then v.content
++      else if v._type or "" == "if" then v.content
++      else v
+     )) attrs;
+     errors = concatMap (c: c group defs) checks;
+   in if errors == [] then true
