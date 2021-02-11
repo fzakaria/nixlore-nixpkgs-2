@@ -1,20 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aws: 3.20.0 -> 3.27.0
-Date: Thu, 11 Feb 2021 16:18:03 +0000
-Message-ID: <112789.c777613237@nixpkgs.nixlore.dev>
-In-Reply-To: <112789@nixpkgs.nixlore.dev>
-References: <112789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.12.2 -> 1.13.0
+Date: Thu, 11 Feb 2021 16:18:28 +0000
+Message-ID: <112780.r588736590@nixpkgs.nixlore.dev>
+In-Reply-To: <112780@nixpkgs.nixlore.dev>
+References: <112780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112789#issuecomment-777613237
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112780#pullrequestreview-588736590
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- terraform-full
-- terraform-providers.aws
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
