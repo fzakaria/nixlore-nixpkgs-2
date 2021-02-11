@@ -1,21 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: 85.0.1 -> 85.0.2
-Date: Thu, 11 Feb 2021 03:11:08 +0000
-Message-ID: <112702.c777178130@nixpkgs.nixlore.dev>
-In-Reply-To: <112702@nixpkgs.nixlore.dev>
-References: <112702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_auto_failover: 1.4.1 -> 1.4.2
+Date: Thu, 11 Feb 2021 03:11:55 +0000
+Message-ID: <112703.c777178293@nixpkgs.nixlore.dev>
+In-Reply-To: <112703@nixpkgs.nixlore.dev>
+References: <112703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112702#issuecomment-777178130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112703#issuecomment-777178293
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112702` at c76ad6f1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112703` at 115e9de6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages failed to build:
+  1 package built:
 
-- adoptopenjdk-icedtea-web
-- xulrunner <https://gist.github.com/a05e709d7c407715703fae72cb73eaba> (firefox-unwrapped)
-- slimerjs
+- postgresqlPackages.pg_auto_failover <https://gist.github.com/b6e523170071e55cf2d12c8d9dd4801b> (postgresql11Packages.pg_auto_failover)
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
