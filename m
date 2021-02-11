@@ -1,42 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gkrellm: add desktop file, maintainer; other fixups
-Date: Thu, 11 Feb 2021 12:49:33 +0000
-Message-ID: <112767.c777431785@nixpkgs.nixlore.dev>
-In-Reply-To: <112767@nixpkgs.nixlore.dev>
-References: <112767@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage() requires change of cargoDeps checksum when version changes
+Date: Thu, 11 Feb 2021 12:55:11 +0000
+Message-ID: <112763.c777435294@nixpkgs.nixlore.dev>
+In-Reply-To: <112763@nixpkgs.nixlore.dev>
+References: <112763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112767#issuecomment-777431785
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112763#issuecomment-777435294
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112767` at e63f8b2a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gkrellm <https://gist.github.com/80befa2445bbf824cc97df5926b52d9a>
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/misc/gkrellm/default.nix:61:5:
-```
-   |
-61 |     maintainers = [ ];
-   |     ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/misc/gkrellm/default.nix:35:3:
-```
-   |
-35 |   patchPhase = ''
-   |   ^
-```
+Duplicate of #85703
