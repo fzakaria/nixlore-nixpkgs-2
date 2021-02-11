@@ -1,31 +1,67 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rlwrap: 0.43 -> 0.45
-Date: Thu, 11 Feb 2021 22:37:22 +0000
-Message-ID: <112828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rlwrap: 0.43 -> 0.45
+Date: Thu, 11 Feb 2021 22:37:23 +0000
+Message-ID: <112828.patch.71007f170d78@nixpkgs.nixlore.dev>
+In-Reply-To: <112828@nixpkgs.nixlore.dev>
+References: <112828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112828/commits/71007f170d78ef5283ce3d0e31a3b1c180da0fcf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112828
-base-commit: 26fa07898578070730cdb9062387abf69815dbe2
+ pkgs/tools/misc/rlwrap/default.nix | 32 +++++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/misc/rlwrap/default.nix b/pkgs/tools/misc/rlwrap/default.nix
+index ac1431d3a1be..a78d6f143a12 100644
+--- a/pkgs/tools/misc/rlwrap/default.nix
++++ b/pkgs/tools/misc/rlwrap/default.nix
+@@ -1,26 +1,30 @@
+-{ lib, stdenv, fetchurl, readline }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, perl, readline }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rlwrap";
+-  version = "0.43";
++  version = "0.45";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/hanslub42/rlwrap/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0bzb7ylk2770iv59v2d0gypb21y2xn87m299s9rqm6rdi2vx11lf";
++  src = fetchFromGitHub {
++    owner = "hanslub42";
++    repo = "rlwrap";
++    rev = "v${version}";
++    sha256 = "1ppkjdnxrxh99g4xaiaglm5bmp24006rfahci0cn1g7zwilkjy8s";
+   };
+ 
+-  buildInputs = [ readline ];
+-
+-  # Be high-bit-friendly
+-  preBuild = ''
+-    sed -i src/readline.c -e "s@[*]p [<] ' '@(*p >= 0) \\&\\& (*p < ' ')@"
++  postPatch = ''
++    substituteInPlace src/readline.c \
++      --replace "if(*p >= 0 && *p < ' ')" "if(*p >= 0 && (*p >= 0) && (*p < ' '))"
+   '';
+ 
+-  meta = {
++  nativeBuildInputs = [ autoreconfHook perl ];
++
++  buildInputs = [ readline ];
++
++  meta = with lib; {
+     description = "Readline wrapper for console programs";
+     homepage = "https://github.com/hanslub42/rlwrap";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+ }
