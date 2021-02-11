@@ -1,22 +1,27 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squeezelite: 1.9.6.1196 -> 1.9.8.1344
-Date: Thu, 11 Feb 2021 14:57:57 +0000
-Message-ID: <112517.c777534940@nixpkgs.nixlore.dev>
-In-Reply-To: <112517@nixpkgs.nixlore.dev>
-References: <112517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMix: fix: initial try
+Date: Thu, 11 Feb 2021 17:19:53 +0000
+Message-ID: <112477.rc574683361@nixpkgs.nixlore.dev>
+In-Reply-To: <112477.patch.481832b32db4@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev> <112477.patch.481832b32db4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112517#issuecomment-777534940
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r574683361
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about leaving the module as it was, i.e. only using the ALSA version?
+> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+> @@ -1,100 +1,70 @@
+> [...]
+> +        export HEX_HOME="$TMPDIR/hex"
+> +        export MIX_HOME="$TMPDIR/mix"
+> +        export MIX_DEPS_PATH="$TMPDIR/deps"
+>  
+> +        # Rebar
+> +        # the api with `mix local.rebar rebar path` makes a copy of the binary
+> +        export MIX_REBAR "${rebar}/bin/rebar"
+> +        export MIX_REBAR3 "${rebar3}/bin/rebar3"
 
-Given that PulseAudio isn't really supposed to be run system wide anyway([1][1], [2][2]), I think it's better to merge updates and introduce the PulseAudio pkg for those that want to use it.
-
-The PulseAudio version of the module would make much more sense run as user service if anyone wants to make one.
-
-[1]: https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/WhatIsWrongWithSystemWide/
-[2]: https://github.com/NixOS/nixpkgs/blob/a58a0b5098f0c2a389ee70eb69422a052982d990/nixos/modules/config/pulseaudio.nix#L108
+Isn't it `export MIX_REBAR="${rebar}/bin/rebar"` (missing `=`). I personally would put it in the attribute set, I think it could be useful if people override other phases. Not sure about which usecases, and if it could be applied to the other variables.
