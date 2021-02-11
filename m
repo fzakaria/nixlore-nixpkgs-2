@@ -1,23 +1,35 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nmigen: update to current git HEAD
-Date: Thu, 11 Feb 2021 01:13:55 +0000
-Message-ID: <112614.rc574195646@nixpkgs.nixlore.dev>
-In-Reply-To: <112614.rc573574455@nixpkgs.nixlore.dev>
-References: <112614@nixpkgs.nixlore.dev> <112614.rc573574455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gimpPlugins.fourier: fix loading
+Date: Thu, 11 Feb 2021 01:17:20 +0000
+Message-ID: <112700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614#discussion_r574195646
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112700
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
-> @@ -31,6 +31,9 @@ stdenv.mkDerivation {
->  
->      substituteInPlace sbysrc/sby_core.py \
->        --replace '##yosys-program-prefix##' '"${yosys}/bin/"'
-> +
-> +    substituteInPlace sbysrc/sby.py \
+###### Motivation for this change
 
-I definitely forgot about it! But lucky for me, it looks like I also can't use it :P
+Fixes: https://github.com/NixOS/nixpkgs/issues/112545
+
+cc @jsravn
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112700
+base-commit: d5c9a8b98997fb503e2a4c6989c25757fdc0b0ce
