@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimpPlugins.fourier: fix loading
-Date: Thu, 11 Feb 2021 02:11:49 +0000
-Message-ID: <112700.merged.1613009509@nixpkgs.nixlore.dev>
-In-Reply-To: <112700@nixpkgs.nixlore.dev>
-References: <112700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uvloop: 0.14.0 -> 0.15.0
+Date: Thu, 11 Feb 2021 02:12:53 +0000
+Message-ID: <112657.c777163690@nixpkgs.nixlore.dev>
+In-Reply-To: <112657@nixpkgs.nixlore.dev>
+References: <112657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112700
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112657#issuecomment-777163690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c854e56a9f8fb7146e4c1e6caa810524e357c919.
+Since the uvloop package builds on x86_64-darwin and the build failures seem mostly unrelated I think this is fine.
