@@ -1,25 +1,17 @@
-From: "tenarchits" <tenarchits@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install of mercurial aborts with assertion failed (size_ < capacity_) in attr-set.hh
-Date: Thu, 11 Feb 2021 20:30:11 +0000
-Message-ID: <112465.c777769308@nixpkgs.nixlore.dev>
-In-Reply-To: <112465@nixpkgs.nixlore.dev>
-References: <112465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMix: fix: initial try
+Date: Thu, 11 Feb 2021 20:41:51 +0000
+Message-ID: <112477.c777775465@nixpkgs.nixlore.dev>
+In-Reply-To: <112477@nixpkgs.nixlore.dev>
+References: <112477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112465#issuecomment-777769308
-X-GitHub-Login: tenarchits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-777775465
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switching to nixpkgs-20.09 solves the problem.
-````
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.3.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(archit): `"nixpkgs-20.09pre245857.41fe9fd6277, nixpkgs-20.09-darwin-20.09-darwin"`
- - nixpkgs: `/Users/archit/.nix-defexpr/channels/nixpkgs`
-````
+Also, if we are changing the meaning of `buildMix`, like @cw789 said, shouldn't we be using mix releases? I think they weren't actually part of Mix when `buildMix` was created, so it might make more sense now.
+
+Also, I have a question that is maybe out of scope for this PR, but might be nice to keep in mind. It seems to me that configuration of Mix projects are given at build time. Does that mean that for future NixOS services of Mix applications, rebuilding your system will mean you will have to rebuild every configured Mix applications? Is there a way around it?
