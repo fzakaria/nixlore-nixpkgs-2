@@ -1,36 +1,32 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "Jens Nolte" <git@queezle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.net-mqtt: remove from broken packages
-Date: Thu, 11 Feb 2021 18:24:38 +0000
-Message-ID: <112799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.net-mqtt: unmark as broken
+Date: Thu, 11 Feb 2021 18:24:39 +0000
+Message-ID: <112799.patch.d226a1dee220@nixpkgs.nixlore.dev>
+In-Reply-To: <112799@nixpkgs.nixlore.dev>
+References: <112799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112799/commits/d226a1dee2206f9a688ad19ff1cdac29cebd9d60
 X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`haskellPackages.net-mqtt` had a release that bumped dependency version bounds (0.7.1.0) and is no longer broken.
-
-I have built net-mqtt using `haskell.lib.unmarkBroken` (Is this sufficient or should I regenerate `hackage-packages.nix`? If yes, how?).
-
-I have not tested `net-mqtt-lens` and `net-mqtt-rpc`, I assume they were only broken because of their direct dependency on `net-mqtt`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112799
-base-commit: 16864efdfe9b8dc4bfcd6aa744047ba2b5165abe
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 3dcadefccc3c..d660997ff5cc 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8286,9 +8286,6 @@ broken-packages:
+   - nested-sequence
+   - NestedFunctor
+   - nestedmap
+-  - net-mqtt
+-  - net-mqtt-lens
+-  - net-mqtt-rpc
+   - net-spider
+   - net-spider-cli
+   - net-spider-pangraph
