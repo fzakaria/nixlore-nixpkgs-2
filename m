@@ -1,19 +1,28 @@
-From: "kamushadenes" <kamushadenes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
-Date: Wed, 10 Feb 2021 20:35:05 +0000
-Message-ID: <104915.c777011723@nixpkgs.nixlore.dev>
-In-Reply-To: <104915@nixpkgs.nixlore.dev>
-References: <104915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
+Date: Thu, 11 Feb 2021 01:02:59 +0000
+Message-ID: <104694.rc574192165@nixpkgs.nixlore.dev>
+In-Reply-To: <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
+References: <104694@nixpkgs.nixlore.dev> <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915#issuecomment-777011723
-X-GitHub-Login: kamushadenes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r574192165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @grahamc , thanks for this PR.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3314,6 +3314,10 @@ in {
+>  
+>    kitchen = callPackage ../development/python-modules/kitchen { };
+>  
+> +  kivy = callPackage ../development/python-modules/kivy { inherit (pkgs) mesa; };
 
-Is there anything I can help with to get this out of the draft stage?
+```suggestion
+  kivy = callPackage ../development/python-modules/kivy {
+    inherit (pkgs) mesa;
+  };
+```
 
-I also have a XPS 9300, so I can help with any testing.
+This is more common across nixpkgs.
