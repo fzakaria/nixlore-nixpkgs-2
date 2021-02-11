@@ -1,15 +1,23 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildRustPackage: factor out setting up .cargo/config to cargoSetupHook
-Date: Thu, 11 Feb 2021 05:58:50 +0000
-Message-ID: <112500.c777220183@nixpkgs.nixlore.dev>
-In-Reply-To: <112500@nixpkgs.nixlore.dev>
-References: <112500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceFM: Avoid segfault when running under Wayland
+Date: Thu, 11 Feb 2021 07:01:27 +0000
+Message-ID: <112520.rc574282687@nixpkgs.nixlore.dev>
+In-Reply-To: <112520.rc573584547@nixpkgs.nixlore.dev>
+References: <112520@nixpkgs.nixlore.dev> <112520.rc573584547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112500#issuecomment-777220183
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112520#discussion_r574282687
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this ready to merge?
+> diff --git a/pkgs/applications/misc/spacefm/default.nix b/pkgs/applications/misc/spacefm/default.nix
+> @@ -4,7 +4,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "spacefm";
+> -  version = "1.0.6";
+> +  version = "1.0.6-unstable-2021-02-09";
+
+BTW, I have removed the version change from the commit.
