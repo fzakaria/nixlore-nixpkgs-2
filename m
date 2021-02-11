@@ -1,17 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage() requires change of cargoDeps checksum when version changes
-Date: Thu, 11 Feb 2021 13:53:43 +0000
-Message-ID: <112763.c777474033@nixpkgs.nixlore.dev>
-In-Reply-To: <112763@nixpkgs.nixlore.dev>
-References: <112763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
+Date: Thu, 11 Feb 2021 13:58:17 +0000
+Message-ID: <112755.rc574520386@nixpkgs.nixlore.dev>
+In-Reply-To: <112755.rc574424417@nixpkgs.nixlore.dev>
+References: <112755@nixpkgs.nixlore.dev> <112755.rc574424417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112763#issuecomment-777474033
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r574520386
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we not also catch this with
+> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+> @@ -13,35 +13,39 @@ buildGoModule rec {
+> [...]
+> +  ];
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> -  buildPhase = ''
+> -    make bin/tkn
+> +  checkPhase = ''
+> +    make test-unit
 
-Indeed, we would.
+That worked, all tests passed. I'll commit and push. LMK if there's a cleaner way to do this :)
