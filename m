@@ -1,27 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildRustPackage: factor out setting up cargoBuildHook, add maturinBuildHook
-Date: Thu, 11 Feb 2021 19:46:14 +0000
-Message-ID: <112804.rc574780262@nixpkgs.nixlore.dev>
-In-Reply-To: <112804.rc574773192@nixpkgs.nixlore.dev>
-References: <112804@nixpkgs.nixlore.dev> <112804.rc574773192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: 4.2.2 -> 4.3.0
+Date: Thu, 11 Feb 2021 19:47:40 +0000
+Message-ID: <112653.merged.1613072860@nixpkgs.nixlore.dev>
+In-Reply-To: <112653@nixpkgs.nixlore.dev>
+References: <112653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804#discussion_r574780262
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112653
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
-> @@ -1,63 +1,32 @@
-> [...]
-> +    name = "${pname}-${version}";
-> +    hash = "sha256-txOOia1C4W+nsXuXp4EytEn82CFfSmiOYwRLC4WPImc=";
->    };
->  
-> -in
-> -buildPythonPackage rec {
-> -  inherit pname version;
-> +  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
-
-Thanks! The other packages are in pyproject format as well, so I updated them as well.
+Merged into master as eecfe5a096fa701a6483a248adb67d6b91a318b4.
