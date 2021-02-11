@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Rovanion" <Rovanion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.4.1 -> 0.4.4
-Date: Thu, 11 Feb 2021 14:19:51 +0000
-Message-ID: <112043.merged.1613053191@nixpkgs.nixlore.dev>
-In-Reply-To: <112043@nixpkgs.nixlore.dev>
-References: <112043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus: Added package prometheus-slurm-exporter
+Date: Thu, 11 Feb 2021 15:38:40 +0000
+Message-ID: <112010.c777584812@nixpkgs.nixlore.dev>
+In-Reply-To: <112010@nixpkgs.nixlore.dev>
+References: <112010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112043
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112010#issuecomment-777584812
+X-GitHub-Login: Rovanion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a58a0b5098f0c2a389ee70eb69422a052982d990.
+I have tried figuring out what the nixos test infrastructure is today and have come to the conclusion that it is a set of system integration tests run after the package builds are complete, rather than something which augments the checkPhase. Am I correct in this understanding?
+
+Put in other words: It will not make a Slurm cluster be available during the checkPhase. Rather, its something that can be added instead of the checkPhase.
