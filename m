@@ -1,30 +1,28 @@
-From: "toonn" <toonn@toonn.io>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] bitlbee-facebook: Remove broad "with lib"
-Date: Thu, 11 Feb 2021 11:59:41 +0000
-Message-ID: <112760.patch.fa07ee60e9c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Update pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
+Date: Thu, 11 Feb 2021 11:59:42 +0000
+Message-ID: <112760.patch.049747374276@nixpkgs.nixlore.dev>
 In-Reply-To: <112760@nixpkgs.nixlore.dev>
 References: <112760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112760/commits/fa07ee60e9c065d5e52fef80c8a9c9a802c38ac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112760/commits/049747374276e078336fae52cda05b9801e9b152
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../networking/instant-messengers/bitlbee-facebook/default.nix   | 1 -
- 1 file changed, 1 deletion(-)
+ .../networking/instant-messengers/bitlbee-facebook/default.nix  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-index ca04ed851e37..7d594e401861 100644
+index 7d594e401861..95bf8c026627 100644
 --- a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-@@ -1,6 +1,5 @@
- { lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, glib, json-glib }:
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, glib, json-glib }:
++{ lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, json-glib }:
  
--with lib;
  stdenv.mkDerivation rec {
    pname = "bitlbee-facebook";
-   version = "1.2.1";
