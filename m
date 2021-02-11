@@ -1,17 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 1.12.2 -> 1.13.0
-Date: Thu, 11 Feb 2021 16:18:28 +0000
-Message-ID: <112780.r588736590@nixpkgs.nixlore.dev>
-In-Reply-To: <112780@nixpkgs.nixlore.dev>
-References: <112780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aws: 3.20.0 -> 3.27.0
+Date: Thu, 11 Feb 2021 16:18:49 +0000
+Message-ID: <112789.merged.1613060329@nixpkgs.nixlore.dev>
+In-Reply-To: <112789@nixpkgs.nixlore.dev>
+References: <112789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112780#pullrequestreview-588736590
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112789
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+Merged into master as 8868d8faad83987478045a5aeb62a43407569499.
