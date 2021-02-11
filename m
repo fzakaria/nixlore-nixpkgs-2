@@ -1,28 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Update pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-Date: Thu, 11 Feb 2021 11:59:42 +0000
-Message-ID: <112760.patch.049747374276@nixpkgs.nixlore.dev>
-In-Reply-To: <112760@nixpkgs.nixlore.dev>
-References: <112760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.vivid: Mark unbroken & disable tests
+Date: Thu, 11 Feb 2021 11:59:51 +0000
+Message-ID: <112761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112760/commits/049747374276e078336fae52cda05b9801e9b152
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112761
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/bitlbee-facebook/default.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-index 7d594e401861..95bf8c026627 100644
---- a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, glib, json-glib }:
-+{ lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, json-glib }:
- 
- stdenv.mkDerivation rec {
-   pname = "bitlbee-facebook";
+Reenable `vivid` and dependencies
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112761
+base-commit: fbb5915e2d07263b3a68871f3759b3f85fb98763
