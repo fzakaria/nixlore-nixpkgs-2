@@ -1,19 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libaom: disable runtime cpu detection on darwin
-Date: Thu, 11 Feb 2021 12:27:20 +0000
-Message-ID: <112685.c777417832@nixpkgs.nixlore.dev>
-In-Reply-To: <112685@nixpkgs.nixlore.dev>
-References: <112685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vim: add nvim-peekup
+Date: Thu, 11 Feb 2021 12:27:26 +0000
+Message-ID: <112765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112685#issuecomment-777417832
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112765
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's also not implemented on Darwin, so no reason to keep it enabled there.
+###### Motivation for this change
 
-I don't disagree but is there a reason to disable it (does it e.g. cause some issues)? And it would be nice if we could add a brief comment in the source-code to explain/document why we're disabling it for Darwin.
+###### Things done
 
-Otherwise it LGTM.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112765
+base-commit: 65aeed59c52c572eccdf9237ce45d9fb0fd18b91
