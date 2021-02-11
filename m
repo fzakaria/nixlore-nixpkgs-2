@@ -1,10 +1,12 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/boot: add /var/lib/nixos to pathsNeededForBoot
-Date: Thu, 11 Feb 2021 22:00:15 +0000
-Message-ID: <112823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/boot: add /var/lib/nixos to pathsNeededForBoot
+Date: Thu, 11 Feb 2021 22:00:16 +0000
+Message-ID: <112823.patch.ededd308a832@nixpkgs.nixlore.dev>
+In-Reply-To: <112823@nixpkgs.nixlore.dev>
+References: <112823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112823/commits/ededd308a83218db2e69bb3a94df79414c30eb6d
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,20 @@ script for storing uid/gid mappings. If this has its own mountpoint
 into persistent storage), the mappings are written to /var/lib, /var,
 or /. These may be backed by a tmpfs or (otherwise ephemeral storage),
 resulting in the mappings not persisting between reboots.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112823
-base-commit: 26fa07898578070730cdb9062387abf69815dbe2
+ nixos/lib/utils.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+index c9dfdbed99a3..9c8294b20e5d 100644
+--- a/nixos/lib/utils.nix
++++ b/nixos/lib/utils.nix
+@@ -10,7 +10,7 @@ rec {
+   # Check whenever fileSystem is needed for boot.  NOTE: Make sure
+   # pathsNeededForBoot is closed under the parent relationship, i.e. if /a/b/c
+   # is in the list, put /a and /a/b in as well.
+-  pathsNeededForBoot = [ "/" "/nix" "/nix/store" "/var" "/var/log" "/var/lib" "/etc" ];
++  pathsNeededForBoot = [ "/" "/nix" "/nix/store" "/var" "/var/log" "/var/lib" "/var/lib/nixos" "/etc" ];
+   fsNeededForBoot = fs: fs.neededForBoot || elem fs.mountPoint pathsNeededForBoot;
+ 
+   # Check whenever `b` depends on `a` as a fileSystem
