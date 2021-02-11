@@ -1,36 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu-vm: add virtualisation.fileSystems to allow extra vm mounts
-Date: Thu, 11 Feb 2021 10:04:08 +0000
-Message-ID: <112746.c777330405@nixpkgs.nixlore.dev>
-In-Reply-To: <112746@nixpkgs.nixlore.dev>
-References: <112746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc8104: add ghc-8.10.4
+Date: Thu, 11 Feb 2021 10:19:00 +0000
+Message-ID: <112726.c777339469@nixpkgs.nixlore.dev>
+In-Reply-To: <112726@nixpkgs.nixlore.dev>
+References: <112726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112746#issuecomment-777330405
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112726#issuecomment-777339469
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-testable with
+I can‘t judge this file by the looks of it, but if it’s just a copy I guess it’s fine.^^
 
-```
-(import ./nixos {
-  configuration = ({ ... }: {
-    users.users.root.password = "";
-
-    services.getty.autologinUser = "root";
-
-    virtualisation.qemu.options = [
-      "-virtfs local,path=/home,security_model=none,mount_tag=testmount"
-    ];
-
-    virtualisation.fileSystems."/testmount" =
-      { device = "testmount";
-        fsType = "9p";
-        options = [ "trans=virtio" "version=9p2000.L" ];
-        neededForBoot = true;
-      };
-  });
-}).vm
-```
+When do we bump the default compiler? Maybe if we do it today the package set will be build until merge tomorrow?
