@@ -1,22 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.vivid: Mark unbroken & disable tests
-Date: Thu, 11 Feb 2021 14:33:37 +0000
-Message-ID: <112761.rc574547998@nixpkgs.nixlore.dev>
-In-Reply-To: <112761.rc574465788@nixpkgs.nixlore.dev>
-References: <112761@nixpkgs.nixlore.dev> <112761.rc574465788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2021.2.2 -> 2021.2.3
+Date: Thu, 11 Feb 2021 14:35:42 +0000
+Message-ID: <112772.c777505050@nixpkgs.nixlore.dev>
+In-Reply-To: <112772@nixpkgs.nixlore.dev>
+References: <112772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112761#discussion_r574547998
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112772#issuecomment-777505050
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1572,4 +1572,7 @@ self: super: {
->    # This is fixed on lens master. Remove this override on assert fail.
->    lens = assert super.lens.version == "4.19.2"; doJailbreak (dontCheck super.lens);
->  
-> +  # Test suite fails, upstream not reachable for simple fix (not responsive on github)
-
-https://we.lurk.org/hyperkitty/list/haskell-art@we.lurk.org/thread/VSSEFYAQBLRBLZ7WNIWZWQEVG6YH6ZDC/
+Did the latter nixpkgs-review comment include the latest force-push? @fabaff
