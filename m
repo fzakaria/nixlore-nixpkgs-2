@@ -1,99 +1,68 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] mpdcron: mpd_clientlib -> libmpdclient
-Date: Thu, 11 Feb 2021 13:37:47 +0000
-Message-ID: <112774.patch.f14da185ef0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] mpdscribble: mpd_clientlib -> libmpdclient
+Date: Thu, 11 Feb 2021 13:37:48 +0000
+Message-ID: <112774.patch.def34bb17051@nixpkgs.nixlore.dev>
 In-Reply-To: <112774@nixpkgs.nixlore.dev>
 References: <112774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112774/commits/f14da185ef0a8d4ba9adbfec348c8220d0df2624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112774/commits/def34bb17051f4cc39baca207012d719fab4b759
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/mpdcron/default.nix | 54 ++++++++++++++++++++--------
- 1 file changed, 40 insertions(+), 14 deletions(-)
+ pkgs/tools/misc/mpdscribble/default.nix | 30 +++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/audio/mpdcron/default.nix b/pkgs/tools/audio/mpdcron/default.nix
-index 1fa0d155a3d1..afb1c9a3dcda 100644
---- a/pkgs/tools/audio/mpdcron/default.nix
-+++ b/pkgs/tools/audio/mpdcron/default.nix
-@@ -1,5 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, glib, libdaemon
--, mpd_clientlib, curl, sqlite, bundlerEnv, libnotify, pandoc }:
+diff --git a/pkgs/tools/misc/mpdscribble/default.nix b/pkgs/tools/misc/mpdscribble/default.nix
+index 182e844eb84a..fce376bb32ed 100644
+--- a/pkgs/tools/misc/mpdscribble/default.nix
++++ b/pkgs/tools/misc/mpdscribble/default.nix
+@@ -1,22 +1,38 @@
+-{ lib, stdenv, fetchurl, meson, ninja, pkg-config, boost, libgcrypt, systemd, mpd_clientlib, curl }:
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, autoconf
-+, automake
-+, libtool
++, fetchurl
 +, pkg-config
-+, glib
-+, libdaemon
-+, libmpdclient
++, meson
++, ninja
++, boost
 +, curl
-+, sqlite
-+, bundlerEnv
-+, libnotify
-+, pandoc
++, libgcrypt
++, libmpdclient
++, systemd
 +}:
  
- let
-   gemEnv = bundlerEnv {
-@@ -7,8 +21,8 @@ let
-     gemdir = ./.;
-   };
- in stdenv.mkDerivation {
--  version = "20161228";
-   pname = "mpdcron";
-+  version = "20161228";
+ stdenv.mkDerivation rec {
+   pname = "mpdscribble";
+   version = "0.23";
  
-   src = fetchFromGitHub {
-     owner = "alip";
-@@ -17,21 +31,33 @@ in stdenv.mkDerivation {
-     sha256 = "0vdksf6lcgmizqr5mqp0bbci259k0dj7gpmhx32md41jlmw5skaw";
+   src = fetchurl {
+-    url =
+-    "https://www.musicpd.org/download/mpdscribble/${version}/mpdscribble-${version}.tar.xz";
++    url = "https://www.musicpd.org/download/mpdscribble/${version}/mpdscribble-${version}.tar.xz";
+     sha256 = "0s66zqscb44p88cl3kcv5jkjcqsskcnrv7xgrjhzrchf2kcpwf53";
    };
  
--  meta = with lib; {
--    description = "A cron like daemon for mpd";
--    homepage    = "http://alip.github.io/mpdcron/";
--    license     = licenses.gpl2;
--    platforms   = platforms.unix;
--    maintainers = with maintainers; [ lovek323 manveru ];
--  };
--
--  buildInputs =
--    [ autoconf automake libtool pkg-config glib libdaemon pandoc
--      mpd_clientlib curl sqlite gemEnv.wrappedRuby libnotify ];
+-  nativeBuildInputs = [ meson ninja pkg-config ];
+-  buildInputs = [ mpd_clientlib curl boost libgcrypt systemd ];
++  nativeBuildInputs = [ pkg-config meson ninja ];
 +  buildInputs = [
-+    autoconf
-+    automake
-+    libtool
-+    pkg-config
-+    glib
-+    libdaemon
-+    pandoc
 +    libmpdclient
 +    curl
-+    sqlite
-+    gemEnv.wrappedRuby
-+    libnotify
++    boost
++    libgcrypt
++    systemd
 +  ];
  
-   preConfigure = ''
-     ./autogen.sh
-   '';
- 
-   configureFlags = [ "--enable-gmodule" "--with-standard-modules=all" ];
-+
-+  meta = with lib; {
-+    description = "A cron like daemon for mpd";
-+    homepage    = "http://alip.github.io/mpdcron/";
-+    license     = licenses.gpl2Plus;
-+    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ lovek323 manveru ];
-+  };
- }
-+# TODO: autoreconfHook this
+   meta = with lib; {
+-    description = "A Music Player Daemon (MPD) client which submits information about tracks being played to a scrobbler (e.g. last.fm)";
++    description = "A MPD client which submits info about tracks being played to a scrobbler";
+     homepage = "https://www.musicpd.org/clients/mpdscribble/";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = [ maintainers.sohalt ];
+     platforms = platforms.linux;
+   };
