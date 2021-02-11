@@ -1,41 +1,34 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "atlaua" <atlaua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cht-sh: unstable-2020-08-06 -> unstable-2021-01-31
-Date: Thu, 11 Feb 2021 14:53:58 +0000
-Message-ID: <112782.patch.f090b4763f17@nixpkgs.nixlore.dev>
-In-Reply-To: <112782@nixpkgs.nixlore.dev>
-References: <112782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.precis-i18n: 1.0.0 -> 1.0.2
+Date: Thu, 11 Feb 2021 14:59:31 +0000
+Message-ID: <112783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112782/commits/f090b4763f17d2212cad0be5748fee29bb597467
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112783
+X-GitHub-Login: atlaua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cht.sh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+1.0.0 is 3 years old and fails to build against python 3.9.
 
-diff --git a/pkgs/tools/misc/cht.sh/default.nix b/pkgs/tools/misc/cht.sh/default.nix
-index 83961516f60d..67249d76454b 100644
---- a/pkgs/tools/misc/cht.sh/default.nix
-+++ b/pkgs/tools/misc/cht.sh/default.nix
-@@ -10,15 +10,15 @@
- 
- stdenv.mkDerivation {
-   pname = "cht.sh";
--  version = "unstable-2020-08-06";
-+  version = "unstable-2021-01-31";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-   src = fetchFromGitHub {
-     owner = "chubin";
-     repo = "cheat.sh";
--    rev = "9f99bec1f0293e84d6d8a990a1940c1422e3b0ce";
--    sha256 = "1n4lgzsgg4502zh113d7pb1hw6bykqx6vpfp8j08z7y5clmdiwa6";
-+    rev = "01e579176981356fb90d4aa58fea2d6c273a45a5";
-+    sha256 = "0d98v67ajsc80i962myh0j4ph7bn3csk8y9jf8b5rfqd1zg737hb";
-   };
- 
-   # Fix ".cht.sh-wrapped" in the help message
+Fetch from github rather than pypi; the pypi release lacks supporting
+files that are required to run the test suite.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112783
+base-commit: a58a0b5098f0c2a389ee70eb69422a052982d990
