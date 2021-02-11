@@ -1,103 +1,88 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.wasmer: switch to buildPythonPackage + cargo hooks
-Date: Thu, 11 Feb 2021 19:01:08 +0000
-Message-ID: <112804.patch.73bf3bdd8933@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.adblock: switch to buildPythonPackage + cargo hooks
+Date: Thu, 11 Feb 2021 19:01:09 +0000
+Message-ID: <112804.patch.15c32ae8b1cc@nixpkgs.nixlore.dev>
 In-Reply-To: <112804@nixpkgs.nixlore.dev>
 References: <112804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804/commits/73bf3bdd893323d3c0424fc2d2b25ce75db6c15d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112804/commits/15c32ae8b1cceaead1194ae1bc0b732212955b66
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wasmer/default.nix         | 63 +++++--------------
- 1 file changed, 17 insertions(+), 46 deletions(-)
+ .../python-modules/adblock/default.nix        | 33 ++++++++-----------
+ 1 file changed, 13 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
-index 62c8a2a06b71..28c9b8b5c166 100644
---- a/pkgs/development/python-modules/wasmer/default.nix
-+++ b/pkgs/development/python-modules/wasmer/default.nix
-@@ -1,63 +1,34 @@
- { lib
- , rustPlatform
+diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
+index de6d72a61ecf..c608f48fdf92 100644
+--- a/pkgs/development/python-modules/adblock/default.nix
++++ b/pkgs/development/python-modules/adblock/default.nix
+@@ -1,10 +1,9 @@
+ { stdenv
+ , lib
+-, rustPlatform
  , fetchFromGitHub
+-, pipInstallHook
++, buildPythonPackage
++, rustPlatform
+ , pythonImportsCheckHook
 -, maturin
- , buildPythonPackage
--, isPy38
--, python
+ , pkg-config
+ , openssl
+ , publicsuffix-list
+@@ -13,7 +12,7 @@
+ , Security
  }:
- let
-   pname = "wasmer";
-   version = "1.0.0";
-+in buildPythonPackage rec {
-+  inherit pname version;
  
--  wheel = rustPlatform.buildRustPackage rec {
--    inherit pname version;
--
--    src = fetchFromGitHub {
--      owner = "wasmerio";
--      repo = "wasmer-python";
--      rev = version;
--      hash = "sha256-I1GfjLaPYMIHKh2m/5IQepUsJNiVUEJg49wyuuzUYtY=";
--    };
--
--    cargoHash = "sha256-txOOia1C4W+nsXuXp4EytEn82CFfSmiOYwRLC4WPImc=";
--
--    nativeBuildInputs = [ maturin python ];
--
--    preBuild = ''
--      cd packages/api
--    '';
--
--    buildPhase = ''
--      runHook preBuild
--      maturin build --release --manylinux off --strip
--      runHook postBuild
--    '';
--
--    postBuild = ''
--      cd ../..
--    '';
--
--    doCheck = false;
-+  src = fetchFromGitHub {
-+    owner = "wasmerio";
-+    repo = "wasmer-python";
-+    rev = version;
-+    hash = "sha256-I1GfjLaPYMIHKh2m/5IQepUsJNiVUEJg49wyuuzUYtY=";
-+  };
+-rustPlatform.buildRustPackage rec {
++buildPythonPackage rec {
+   pname = "adblock";
+   version = "0.4.0";
+   disabled = isPy27;
+@@ -25,33 +24,27 @@ rustPlatform.buildRustPackage rec {
+     rev = version;
+     sha256 = "10d6ks2fyzbizq3kb69q478idj0h86k6ygjb6wl3zq3mf65ma4zg";
+   };
+-  format = "pyproject";
  
--    installPhase = ''
--      runHook preInstall
--      install -Dm644 -t $out target/wheels/*.whl
--      runHook postInstall
--    '';
+-  cargoSha256 = "0di05j942rrm2crpdpp9czhh65fmidyrvdp2n3pipgnagy7nchc0";
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
 +    name = "${pname}-${version}";
-+    hash = "sha256-txOOia1C4W+nsXuXp4EytEn82CFfSmiOYwRLC4WPImc=";
-   };
++    hash = "sha256-gEFmj3/KvhvvsOK2nX2L1RUD4Wfp3nYzEzVnQZIsIDY=";
++  };
  
--in
--buildPythonPackage rec {
--  inherit pname version;
+-  nativeBuildInputs = [ pipInstallHook maturin pkg-config pythonImportsCheckHook ];
 +  format = "pyproject";
 +
-+  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
++  nativeBuildInputs = [ pkg-config pythonImportsCheckHook ]
++    ++ (with rustPlatform; [ cargoSetupHook maturinBuildHook ]);
  
--  format = "wheel";
--  src = wheel;
-+  buildAndTestSubdir = "packages/api";
+   buildInputs = [ openssl ]
+     ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
  
--  unpackPhase = ''
--    mkdir -p dist
--    cp $src/*.whl dist
+   PSL_PATH = "${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat";
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-    maturin build --release --manylinux off --strip
+-    runHook postBuild
 -  '';
-+  doCheck = false;
+-
+   # There are no rust tests
+   doCheck = false;
+-  pythonImportsCheck = [ "adblock" ];
  
-   pythonImportsCheck = [ "wasmer" ];
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm644 -t dist target/wheels/*.whl
+-    pipInstallPhase
+-    runHook postInstall
+-  '';
++  pythonImportsCheck = [ "adblock" ];
  
+   passthru.meta = with lib; {
+     description = "Python wrapper for Brave's adblocking library, which is written in Rust";
