@@ -1,28 +1,24 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vim: add nvim-peekup
-Date: Thu, 11 Feb 2021 12:30:13 +0000
-Message-ID: <112765.c777419707@nixpkgs.nixlore.dev>
-In-Reply-To: <112765@nixpkgs.nixlore.dev>
-References: <112765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.vivid: Mark unbroken & disable tests
+Date: Thu, 11 Feb 2021 12:33:58 +0000
+Message-ID: <112761.rc574465788@nixpkgs.nixlore.dev>
+In-Reply-To: <112761.patch.66d03eea4558@nixpkgs.nixlore.dev>
+References: <112761@nixpkgs.nixlore.dev> <112761.patch.66d03eea4558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112765#issuecomment-777419707
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112761#discussion_r574465788
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112765` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1572,4 +1572,7 @@ self: super: {
+>    # This is fixed on lens master. Remove this override on assert fail.
+>    lens = assert super.lens.version == "4.19.2"; doJailbreak (dontCheck super.lens);
+>  
+> +  # Test suite fails, upstream not reachable for simple fix (not responsive on github)
 
-  10 packages built:
+Could you link a PR here where you've tried communicating with them?
 
-- spacevim
-- vimPlugins.nerdtree (vimPlugins.The_NERD_tree)
-- vimPlugins.denite (vimPlugins.denite-nvim)
-- vimPlugins.git-messenger-vim
-- vimPlugins.gitgutter (vimPlugins.vim-gitgutter)
-- vimPlugins.lspsaga-nvim
-- vimPlugins.minimap-vim
-- vimPlugins.nvim-compe
-- vimPlugins.nvim-peekup
-- vimPlugins.nvim-treesitter
+Hopefully they'll become responsive sometime in the future.
