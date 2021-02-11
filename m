@@ -1,41 +1,38 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-magic: 0.4.18 -> 0.4.20
-Date: Thu, 11 Feb 2021 17:02:30 +0000
-Message-ID: <112786.rc574670357@nixpkgs.nixlore.dev>
-In-Reply-To: <112786.rc574629859@nixpkgs.nixlore.dev>
-References: <112786@nixpkgs.nixlore.dev> <112786.rc574629859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] diffoscope: 163 -> 166
+Date: Thu, 11 Feb 2021 17:05:12 +0000
+Message-ID: <112794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112786#discussion_r574670357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112794
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6331,7 +6331,9 @@ in {
->  
->    python-lzo = callPackage ../development/python-modules/python-lzo { inherit (pkgs) lzo; };
->  
-> -  python_magic = callPackage ../development/python-modules/python-magic { };
-> +  python-magic = callPackage ../development/python-modules/python-magic { };
-> +  python_magic = self.python-magic; # Old attr, 2021-02-10
+###### Motivation for this change
+Update to lasted upstream release 166
 
-Is used by those packages:
+Change log: https://diffoscope.org/news/diffoscope-166-released/
 
-```
-pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
-pkgs/development/python-modules/alot/default.nix
-pkgs/development/python-modules/androguard/default.nix
-pkgs/development/python-modules/beancount/default.nix
-pkgs/development/python-modules/django-versatileimagefield/default.nix
-pkgs/development/python-modules/mocket/default.nix
-pkgs/development/python-modules/pushbullet/default.nix
-pkgs/development/python-modules/pysnow/default.nix
-pkgs/development/python-modules/relatorio/default.nix
-pkgs/development/python-modules/thumbor/default.nix
-pkgs/servers/mautrix-telegram/default.nix
-pkgs/servers/pinnwand/steck.nix
-pkgs/tools/misc/diffoscope/default.nix
-pkgs/tools/networking/s3cmd/default.nix
-```
+Switch to `installManPage` and `pytestCheckHook` (this allows to remove a patch and use `disabledTests`).
+
+This package will be affected by #112786.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112794
+base-commit: 987955680f3063126c96961d4e1f68cb00f3ad57
