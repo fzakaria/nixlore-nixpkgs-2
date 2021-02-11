@@ -1,37 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.numcodecs: 0.7.2 -> 0.7.3
-Date: Thu, 11 Feb 2021 08:14:17 +0000
-Message-ID: <112732.patch.ff54dee9f5b2@nixpkgs.nixlore.dev>
-In-Reply-To: <112732@nixpkgs.nixlore.dev>
-References: <112732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.perfplot: 0.8.4 -> 0.8.9
+Date: Thu, 11 Feb 2021 08:14:23 +0000
+Message-ID: <112731.c777268206@nixpkgs.nixlore.dev>
+In-Reply-To: <112731@nixpkgs.nixlore.dev>
+References: <112731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112732/commits/ff54dee9f5b2bb8f8522b856d49228c13274bcd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112731#issuecomment-777268206
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numcodecs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112731` at 1fb75a60 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-index 3857e80bbd39..89471207c944 100644
---- a/pkgs/development/python-modules/numcodecs/default.nix
-+++ b/pkgs/development/python-modules/numcodecs/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "numcodecs";
--  version = "0.7.2";
-+  version = "0.7.3";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4a038064d5604e6181a64db668d7b700d9ae87e4041984c04cbf0042469664b0";
-+    sha256 = "022b12ad83eb623ec53f154859d49f6ec43b15c36052fa864eaf2d9ee786dd85";
-   };
- 
-   nativeBuildInputs = [
+  2 packages built:
+
+- python37Packages.perfplot <https://gist.github.com/c4a66d8d158d6c6508f9619acf94469f>
+- python38Packages.perfplot <https://gist.github.com/6dfcf4977108c94f09f9617d1a34ea8f>
