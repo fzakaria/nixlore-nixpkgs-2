@@ -1,29 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains: updates
-Date: Thu, 11 Feb 2021 19:53:59 +0000
-Message-ID: <112809.c777749499@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 19:56:27 +0000
+Message-ID: <112809.c777750866@nixpkgs.nixlore.dev>
 In-Reply-To: <112809@nixpkgs.nixlore.dev>
 References: <112809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112809#issuecomment-777749499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112809#issuecomment-777750866
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112809` at eb65cec6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112809` at eb65cec6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages failed to build:
+  2 packages failed to build:
 
-- jetbrains.clion <https://gist.github.com/9d7f65485496aa48359c7dd60e304deb>
-- jetbrains.datagrip <https://gist.github.com/d172e6bad9388cbf94919893778732b2>
-- jetbrains.goland <https://gist.github.com/5dd986c00c575b8223464f9aec05d6ee>
-- jetbrains.mps <https://gist.github.com/13ae5f78d57dc012c388be9334e6d912>
-- jetbrains.phpstorm <https://gist.github.com/091fc7ecd4fe85ccdc8267653fe92236>
-- jetbrains.pycharm-community <https://gist.github.com/8e055dae42a4ec485a1e43be9e7059b8>
-- jetbrains.pycharm-professional <https://gist.github.com/acef5657904454ba8dbf41499288701b>
-- jetbrains.ruby-mine <https://gist.github.com/b4921f25c70bc375f7b35c365c778ff6>
+- jetbrains.pycharm-professional <https://gist.github.com/81c9f5ff409d0a5fbb5f9aa84cbe9281>
+- jetbrains.ruby-mine <https://gist.github.com/426f23c4ea499f0646f40827f0b1a54a>
+
+  6 packages built:
+
+- jetbrains.clion <https://gist.github.com/8ea68a59e057b850151674cc36ec62ef>
+- jetbrains.datagrip <https://gist.github.com/72e9189e71a58ec2277c5a8198ce53d3>
+- jetbrains.goland <https://gist.github.com/798469d2daf88adb271d6f5cbbb2053e>
+- jetbrains.mps <https://gist.github.com/12aef38c7adcb7a5820c6f3e3fc06b41>
+- jetbrains.phpstorm <https://gist.github.com/62f84c80ca4c6e81104bc243106b7940>
+- jetbrains.pycharm-community <https://gist.github.com/191865d86826a31cbfd31731418e815f>
 
   3 suggestions:
 
