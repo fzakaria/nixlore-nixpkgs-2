@@ -1,40 +1,68 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python37Packages.marshmallow-sqlalchemy: 0.24.1 -> 0.24.2
-Date: Thu, 11 Feb 2021 11:08:35 +0000
-Message-ID: <112754.patch.f3d2fb42b8eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.marshmallow-sqlalchemy: enable tests
+Date: Thu, 11 Feb 2021 11:08:36 +0000
+Message-ID: <112754.patch.0f4fecced88d@nixpkgs.nixlore.dev>
 In-Reply-To: <112754@nixpkgs.nixlore.dev>
 References: <112754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112754/commits/f3d2fb42b8eb91de6c9c87fccbf75e233566ce71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112754/commits/0f4fecced88d78fb6558e67f854d00ff08652417
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marshmallow-sqlalchemy/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../marshmallow-sqlalchemy/default.nix        | 32 +++++++++++++------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
-index 4bf670082b61..e25e1992f56a 100644
+index e25e1992f56a..ba10c89e1405 100644
 --- a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
 +++ b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
-@@ -4,7 +4,7 @@
+@@ -1,23 +1,35 @@
+-{ lib, buildPythonPackage, fetchPypi,
+-  marshmallow, sqlalchemy
++{ lib
++, buildPythonPackage
++, fetchPypi
++, marshmallow
++, sqlalchemy
++, pytest-lazy-fixture
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
    pname = "marshmallow-sqlalchemy";
--  version = "0.24.1";
-+  version = "0.24.2";
+   version = "0.24.2";
  
-   meta = {
-     homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
- 
+-  meta = {
+-    homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
+-    description = "SQLAlchemy integration with marshmallow ";
+-    license = lib.licenses.mit;
+-  };
+-
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d051cf013c075c43e1ee5c4b01f8fab6dd6b140dab6825be45875f674a0d289c";
-+    sha256 = "ee3ead3b83de6608c6850ff60515691b0dc556ca226680f8a82b9f785cdb71b1";
+     sha256 = "ee3ead3b83de6608c6850ff60515691b0dc556ca226680f8a82b9f785cdb71b1";
    };
  
-   propagatedBuildInputs = [ marshmallow sqlalchemy ];
+-  propagatedBuildInputs = [ marshmallow sqlalchemy ];
++  propagatedBuildInputs = [
++    marshmallow
++    sqlalchemy
++  ];
++
++  checkInputs = [
++    pytest-lazy-fixture
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
++    description = "SQLAlchemy integration with marshmallow ";
++    license = licenses.mit;
++  };
+ 
+-  doCheck = false;
+ }
