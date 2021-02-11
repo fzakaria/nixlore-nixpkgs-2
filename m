@@ -1,44 +1,38 @@
-From: "V" <v@anomalous.eu>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/localtime: make localtimed a system user
-Date: Thu, 11 Feb 2021 21:55:03 +0000
-Message-ID: <112822.patch.026869192540@nixpkgs.nixlore.dev>
-In-Reply-To: <112822@nixpkgs.nixlore.dev>
-References: <112822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/boot: add /var/lib/nixos to pathsNeededForBoot
+Date: Thu, 11 Feb 2021 22:00:15 +0000
+Message-ID: <112823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112822/commits/026869192540e0b9acbb6b49fe72ed1a276482ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112823
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, a user is created in the 1000-29999 range. This is incorrect,
-as localtimed is a system service and not a user.
----
- nixos/modules/services/system/localtime.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+/var/lib/nixos is used by update-users-groups.pl in the activation
+script for storing uid/gid mappings. If this has its own mountpoint
+(as is the case in some setups with fine-grained bind mounts pointing
+into persistent storage), the mappings are written to /var/lib, /var,
+or /. These may be backed by a tmpfs or (otherwise ephemeral storage),
+resulting in the mappings not persisting between reboots.
 
-diff --git a/nixos/modules/services/system/localtime.nix b/nixos/modules/services/system/localtime.nix
-index 8f8e2e2e9339..bb99e5e36ff8 100644
---- a/nixos/modules/services/system/localtime.nix
-+++ b/nixos/modules/services/system/localtime.nix
-@@ -29,15 +29,14 @@ in {
-       };
-     };
- 
--    # We use the 'out' output, since localtime has its 'bin' output
--    # first, so that is what we get if we use the derivation bare.
-     # Install the polkit rules.
--    environment.systemPackages = [ pkgs.localtime.out ];
-+    environment.systemPackages = [ pkgs.localtime ];
-     # Install the systemd unit.
--    systemd.packages = [ pkgs.localtime.out ];
-+    systemd.packages = [ pkgs.localtime ];
- 
-     users.users.localtimed = {
--      description = "Taskserver user";
-+      description = "localtime daemon";
-+      isSystemUser = true;
-     };
- 
-     systemd.services.localtime = {
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112823
+base-commit: 26fa07898578070730cdb9062387abf69815dbe2
