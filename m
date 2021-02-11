@@ -1,27 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Thu, 11 Feb 2021 08:52:19 +0000
-Message-ID: <109561.rc574331127@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.rc574270841@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.rc574270841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddccontrol: 0.4.4 -> 0.5.1
+Date: Thu, 11 Feb 2021 10:02:01 +0000
+Message-ID: <109770.merged.1613037721@nixpkgs.nixlore.dev>
+In-Reply-To: <109770@nixpkgs.nixlore.dev>
+References: <109770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r574331127
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109770
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,208 @@
-> [...]
-> +      script = lib.concatStringsSep "\n" (
-> +        lib.optionals (cfg.registrationSecretFile != null) [
-> +          "eval export $(cat ${cfg.registrationSecretFile} | ${pkgs.jq}/bin/jq -aR . )"
-> +        ] ++ [
-> +          ''
-> +            configFile=$(mktemp)
-> +            ${pkgs.envsubst}/bin/envsubst -i ${configurationYaml} -o "$configFile"
-> +            ${dendriteServerCmd}
-
-Do I still need to do this with the changes I made?
+Merged into master as 8909b5de82884f3b13d5ff23abb0e565ed005ea4.
