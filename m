@@ -1,21 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.nunavut: 1.0.1 -> 1.0.2
-Date: Thu, 11 Feb 2021 12:06:16 +0000
-Message-ID: <112759.c777404266@nixpkgs.nixlore.dev>
-In-Reply-To: <112759@nixpkgs.nixlore.dev>
-References: <112759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] virtualbox: 6.1.16 -> 6.1.18
+Date: Thu, 11 Feb 2021 12:09:15 +0000
+Message-ID: <112762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112759#issuecomment-777404266
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112762
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112759` at 57a55807 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+release-20.09 currently carries a VirtualBox 6.1.16 marked broken due to incompatibility with Linux 5.10. I've backported the version upgrade and marked the relevant packages as unbroken.
 
-- python37Packages.nunavut <https://gist.github.com/d4b7d6fed6cfc1c9c8b4064afdadf180>
-- python38Packages.nunavut <https://gist.github.com/93b7ada7b2f23d1c569b977a0a1a961e>
-- python39Packages.nunavut <https://gist.github.com/6cefc450af1f58366384a6c10302e6b4>
+This the backport of #110550.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112762
+base-commit: 2394284537b89471c87065b040d3dedd8b5907fe
