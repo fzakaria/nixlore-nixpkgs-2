@@ -1,65 +1,31 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
-Date: Thu, 11 Feb 2021 14:05:00 +0000
-Message-ID: <112755.rc574525399@nixpkgs.nixlore.dev>
-In-Reply-To: <112755.rc574424417@nixpkgs.nixlore.dev>
-References: <112755@nixpkgs.nixlore.dev> <112755.rc574424417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] maturin: replace name by pname
+Date: Thu, 11 Feb 2021 14:05:26 +0000
+Message-ID: <112775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r574525399
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112775
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-> @@ -13,35 +13,39 @@ buildGoModule rec {
-> [...]
-> +  ];
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> -  buildPhase = ''
-> -    make bin/tkn
-> +  checkPhase = ''
-> +    make test-unit
+###### Motivation for this change
 
-Would it be worth `rm -rf` all the .go files in VENDOR-LICENSE in https://github.com/tektoncd/cli?
-Should I post a bug report in https://github.com/google/go-license?
-Or is including the .go files a requirement of the license? Looks like it's all just MPL-2.0 License though.
+###### Things done
 
-```
-λ find ./third_party/VENDOR-LICENSE -type f -name "*.go"
-./third_party/VENDOR-LICENSE/github.com/hashicorp/errwrap/errwrap.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/errwrap/errwrap_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/2q_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/2q.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/simplelru/lru.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/simplelru/lru_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/simplelru/lru_interface.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/lru.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/arc.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/doc.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/lru_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/golang-lru/arc_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/multierror_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/sort_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/prefix.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/flatten_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/append.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/group.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/multierror.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/format_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/sort.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/prefix_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/flatten.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/append_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/format.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-multierror/group_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-version/version_collection_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-version/constraint.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-version/version_collection.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-version/constraint_test.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-version/version.go
-./third_party/VENDOR-LICENSE/github.com/hashicorp/go-version/version_test.go
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112775
+base-commit: 27f172ebd13f5df63563be91408c59c322e8b4dc
