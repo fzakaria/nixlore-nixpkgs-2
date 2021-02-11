@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] laminar: 0.8 -> 1.0
-Date: Thu, 11 Feb 2021 13:19:54 +0000
-Message-ID: <108334.rc574493958@nixpkgs.nixlore.dev>
-In-Reply-To: <108334.patch.4e10c05d1f58@nixpkgs.nixlore.dev>
-References: <108334@nixpkgs.nixlore.dev> <108334.patch.4e10c05d1f58@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 13:32:53 +0000
+Message-ID: <108334.rc574502552@nixpkgs.nixlore.dev>
+In-Reply-To: <108334.rc574493958@nixpkgs.nixlore.dev>
+References: <108334@nixpkgs.nixlore.dev> <108334.rc574493958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108334#discussion_r574493958
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108334#discussion_r574502552
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rm -rf $out/lib # remove upstream systemd units
 > +    rm -rf $out/etc # remove upstream config file
 
-I am find with removing the files if they provide no value. Do we have proper manpages for the configuration or is the configuration file a good example?
+That configuration file contains decent documentation for the variables, but it’s completely redundant to the man page `man laminard`.
