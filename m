@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.19.3 -> 3.19.4
-Date: Thu, 11 Feb 2021 09:26:17 +0000
-Message-ID: <111869.merged.1613035577@nixpkgs.nixlore.dev>
-In-Reply-To: <111869@nixpkgs.nixlore.dev>
-References: <111869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gvfs: 1.46.1 -> 1.46.2
+Date: Thu, 11 Feb 2021 09:44:57 +0000
+Message-ID: <111934.merged.1613036697@nixpkgs.nixlore.dev>
+In-Reply-To: <111934@nixpkgs.nixlore.dev>
+References: <111934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111934
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1bfa7816573b3c8fdfaa5e785320b931d283748d.
+Merged into master as ddebd054e384cdd8e2b2be8c49a7a8b134ce7c88.
