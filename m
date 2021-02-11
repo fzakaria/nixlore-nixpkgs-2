@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rbrewer123" <rbrewer123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-qt: 1.1.4 -> 1.2.0
-Date: Thu, 11 Feb 2021 07:04:27 +0000
-Message-ID: <108674.r588282444@nixpkgs.nixlore.dev>
-In-Reply-To: <108674@nixpkgs.nixlore.dev>
-References: <108674@nixpkgs.nixlore.dev>
+Subject: Re: ZTS: ZFS Test Suite
+Date: Thu, 11 Feb 2021 20:22:44 +0000
+Message-ID: <108649.c777765022@nixpkgs.nixlore.dev>
+In-Reply-To: <108649@nixpkgs.nixlore.dev>
+References: <108649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108674#pullrequestreview-588282444
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108649#issuecomment-777765022
+X-GitHub-Login: rbrewer123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks like hash has not been changed. Also supports Darwin now.
+@Mindavi thanks for doing this, I'd like to run it on my system. Where would I go to learn more about doing that? Also, I'd like to run it against the zfsUstable version. Any tips?
