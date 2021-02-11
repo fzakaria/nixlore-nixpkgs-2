@@ -1,32 +1,33 @@
-From: "Jens Nolte" <git@queezle.net>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.net-mqtt: unmark as broken
-Date: Thu, 11 Feb 2021 18:24:39 +0000
-Message-ID: <112799.patch.d226a1dee220@nixpkgs.nixlore.dev>
-In-Reply-To: <112799@nixpkgs.nixlore.dev>
-References: <112799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xplayer: init at 2.4.0
+Date: Thu, 11 Feb 2021 18:27:44 +0000
+Message-ID: <112800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112799/commits/d226a1dee2206f9a688ad19ff1cdac29cebd9d60
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112800
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-hackage2nix.yaml | 3 ---
- 1 file changed, 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 3dcadefccc3c..d660997ff5cc 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8286,9 +8286,6 @@ broken-packages:
-   - nested-sequence
-   - NestedFunctor
-   - nestedmap
--  - net-mqtt
--  - net-mqtt-lens
--  - net-mqtt-rpc
-   - net-spider
-   - net-spider-cli
-   - net-spider-pangraph
+Satisfies part of the package request #109578
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112800
+base-commit: 16864efdfe9b8dc4bfcd6aa744047ba2b5165abe
