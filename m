@@ -1,12 +1,12 @@
 From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ecl: 20.4.24 -> 21.2.1, enable Darwin
-Date: Thu, 11 Feb 2021 20:54:28 +0000
-Message-ID: <112718.rc574819905@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 21:05:40 +0000
+Message-ID: <112718.rc574826213@nixpkgs.nixlore.dev>
 In-Reply-To: <112718.rc574614926@nixpkgs.nixlore.dev>
 References: <112718@nixpkgs.nixlore.dev> <112718.rc574614926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112718#discussion_r574819905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112718#discussion_r574826213
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      # https://gitlab.com/embeddable-common-lisp/ecl/-/merge_requests/1
 >      (fetchurl {
 
-Sure, I can potentially clean up that pre-existing stylistic mistake along the way.
+Done
