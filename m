@@ -1,24 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jrnl: 1.9.8 -> 2.7
-Date: Thu, 11 Feb 2021 15:50:57 +0000
-Message-ID: <112684.rc574611918@nixpkgs.nixlore.dev>
-In-Reply-To: <112684.rc574127232@nixpkgs.nixlore.dev>
-References: <112684@nixpkgs.nixlore.dev> <112684.rc574127232@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 15:52:11 +0000
+Message-ID: <112684.c777595102@nixpkgs.nixlore.dev>
+In-Reply-To: <112684@nixpkgs.nixlore.dev>
+References: <112684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684#discussion_r574611918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112684#issuecomment-777595102
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jrnl/default.nix b/pkgs/applications/misc/jrnl/default.nix
-> @@ -1,30 +1,44 @@
->  { lib
-> +, fetchFromGitHub
->  , python3
->  }:
->  
->  with python3.pkgs;
+Result of `nixpkgs-review pr 112684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changed. Thanks for the feedback.
+  11 packages built:
+
+- av-98
+- jrnl
+- python37Packages.ansiwrap
+- python37Packages.asteval
+- python37Packages.papermill
+- python38Packages.ansiwrap
+- python38Packages.asteval
+- python38Packages.papermill
+- python39Packages.ansiwrap
+- python39Packages.asteval
+- python39Packages.papermill
