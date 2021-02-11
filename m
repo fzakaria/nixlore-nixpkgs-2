@@ -1,32 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "erosennin" <erosennin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfpm: 2.2.3 -> 2.2.4
-Date: Thu, 11 Feb 2021 20:27:30 +0000
-Message-ID: <112814.c777767848@nixpkgs.nixlore.dev>
-In-Reply-To: <112814@nixpkgs.nixlore.dev>
-References: <112814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prosody: fix broken tests
+Date: Thu, 11 Feb 2021 20:28:30 +0000
+Message-ID: <112801.c777768370@nixpkgs.nixlore.dev>
+In-Reply-To: <112801@nixpkgs.nixlore.dev>
+References: <112801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112814#issuecomment-777767848
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112801#issuecomment-777768370
+X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112814` at 7c60ab16 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> it seems like we now want to use the `join_muc_wait`
 
-  1 package built:
+That was my first thought, but `join_muc_wait()` is not in the [released version](https://lab.louiz.org/poezio/slixmpp/-/blob/slix-1.7.0/slixmpp/plugins/xep_0045/muc.py) yet. Seems like there is no easy way to wait for actually joining the chat with silxmpp 1.7.0. Perhaps we should return to it later after 1.8.0 is released.
 
-- nfpm <https://gist.github.com/365e60a7d1abe2f6d0b129001fc6850e>
+> The CthonTest class is run asynchronously. I did not find a way to exit with the appropriate exitcode, hence the grep.
 
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/tools/package-management/nfpm/default.nix:18:3:
-```
-   |
-18 |   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
-   |   ^
-```
+Hmmm, you are right. I removed the grep mainly because it hid all logging messages and tracebacks and made the test so hard to debug. Added a workaround instead. Also made sure that the script does not hang indefinitely if an error happens.
