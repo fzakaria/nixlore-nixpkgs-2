@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 2.0.7 -> 2.0.8
-Date: Thu, 11 Feb 2021 02:30:53 +0000
-Message-ID: <112604.merged.1613010653@nixpkgs.nixlore.dev>
-In-Reply-To: <112604@nixpkgs.nixlore.dev>
-References: <112604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nmigen: update to current git HEAD
+Date: Thu, 11 Feb 2021 02:33:17 +0000
+Message-ID: <112614.r588214513@nixpkgs.nixlore.dev>
+In-Reply-To: <112614@nixpkgs.nixlore.dev>
+References: <112614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112604
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112614#pullrequestreview-588214513
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 638a41a82559dc6e52860fdedcc1e8713db56dd2.
+@danderson please resolve the merge conflict.
+
+If there are no new build failures or anything else pops up while building this is good to go.
