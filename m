@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage() requires change of cargoDeps checksum when version changes
-Date: Thu, 11 Feb 2021 13:04:56 +0000
-Message-ID: <112763.c777441513@nixpkgs.nixlore.dev>
-In-Reply-To: <112763@nixpkgs.nixlore.dev>
-References: <112763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starlette: 0.13.8 -> 0.14.2
+Date: Thu, 11 Feb 2021 13:05:08 +0000
+Message-ID: <112701.c777441645@nixpkgs.nixlore.dev>
+In-Reply-To: <112701@nixpkgs.nixlore.dev>
+References: <112701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112763#issuecomment-777441513
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112701#issuecomment-777441645
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * Benefit: you cannot accidentally forget to update `cargoSha256`, since the output changes with the version bump.
+> Sorry about that
 
-Do we not also catch this with https://github.com/NixOS/nixpkgs/blob/65aeed59c52c572eccdf9237ce45d9fb0fd18b91/pkgs/build-support/rust/default.nix#L172 ?
+Not actually your fault, the fixes arrived on master three minutes after this pull request was opened. I was merely stating the fact, that they didn't (couldn't) take that into account.
