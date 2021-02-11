@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blockbench-electron: init at 3.7.5
-Date: Thu, 11 Feb 2021 08:17:58 +0000
-Message-ID: <112679.rc574312807@nixpkgs.nixlore.dev>
-In-Reply-To: <112679.patch.c48b1b395655@nixpkgs.nixlore.dev>
-References: <112679@nixpkgs.nixlore.dev> <112679.patch.c48b1b395655@nixpkgs.nixlore.dev>
+Date: Thu, 11 Feb 2021 08:20:20 +0000
+Message-ID: <112679.rc574313922@nixpkgs.nixlore.dev>
+In-Reply-To: <112679.rc574312807@nixpkgs.nixlore.dev>
+References: <112679@nixpkgs.nixlore.dev> <112679.rc574312807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112679#discussion_r574312807
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112679#discussion_r574313922
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl3Only;
 > +    maintainers = [ "ronthecookie" ];
 
-This must be a part of the maintainers set. If you want to be a maintainer, you must add yourself to [maintainer-list.nix](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix).
+Oh, oops - ~~is it okay to add myself in the same PR or is that bad?~~ I'll add myself once everything else is good so I don't have to fight git more.
