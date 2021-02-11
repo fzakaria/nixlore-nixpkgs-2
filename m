@@ -1,23 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "0xKDI" <0xKDI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libaom: disable runtime cpu detection on darwin
-Date: Thu, 11 Feb 2021 17:35:51 +0000
-Message-ID: <112685.r588815794@nixpkgs.nixlore.dev>
-In-Reply-To: <112685@nixpkgs.nixlore.dev>
-References: <112685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-system-clipboard: init at 0.7.0
+Date: Thu, 11 Feb 2021 17:35:58 +0000
+Message-ID: <112796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112685#pullrequestreview-588815794
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112796
+X-GitHub-Login: 0xKDI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-> It causes compilation to fail on `aarch64-darwin`
+A plugin that adds key bindings support for ZLE (Zsh Line Editor) clipboard operations for vi emulation keymaps
+###### Things done
 
-Ok, thanks, I wasn't aware of that. This is of course more than enough reason to disable it. I just like to document why we're disabling it so that if someone tries to enable it in the future they know why it was disabled and what needs to be testet.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Edit:** Oh and of course thanks for your fix!
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112796
+base-commit: 987955680f3063126c96961d4e1f68cb00f3ad57
