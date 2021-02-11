@@ -1,24 +1,15 @@
-From: "emanuelserpa" <emanuelserpa@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Authy
-Date: Thu, 11 Feb 2021 00:06:45 +0000
-Message-ID: <112697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinelerra: unbreak the build (make compatible with gcc10)
+Date: Thu, 11 Feb 2021 00:12:05 +0000
+Message-ID: <112680.c777126044@nixpkgs.nixlore.dev>
+In-Reply-To: <112680@nixpkgs.nixlore.dev>
+References: <112680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112697
-X-GitHub-Login: emanuelserpa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112680#issuecomment-777126044
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Authy is a very popular 2fa client known by its sync capabilities.
-
-**Metadata**
-
-* homepage URL: https://authy.com
-* source URL: https://api.snapcraft.io/api/v1/snaps/download/H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_5.snap
-* license: proprietary
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112697
+Okay, fair. :-) In the new force push, I moved pkg-config and some other seemingly safe autoconf-related inputs over to `nativeBuildInputs`. The binary still starts.
