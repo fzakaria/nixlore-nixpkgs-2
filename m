@@ -1,21 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ecl: 20.4.24 -> 21.2.1, enable Darwin
-Date: Thu, 11 Feb 2021 06:08:17 +0000
-Message-ID: <112718.c777223287@nixpkgs.nixlore.dev>
-In-Reply-To: <112718@nixpkgs.nixlore.dev>
-References: <112718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos rpi bootloader: install files for raspberry pi 4 (rpi4)
+Date: Thu, 11 Feb 2021 06:12:16 +0000
+Message-ID: <112677.c777224700@nixpkgs.nixlore.dev>
+In-Reply-To: <112677@nixpkgs.nixlore.dev>
+References: <112677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112718#issuecomment-777223287
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112677#issuecomment-777224700
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112718` at 8628c902 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Alright, I've now tested this by:
+* removing all other pi-related commits from my nixpkgs
+* cherry-picking this commit (27b6d45)
+* re-deploying my rpi4 system
+* sshing in, `cd /boot; rm -rf *`
+* `sudo /run/current-system/bin/switch-to-configuration switch`
+* `sudo reboot`
 
-  3 packages built:
+And the system came back correctly. This rpi4 system boot config looks like this:
 
-- ecl <https://gist.github.com/b822bf24cc652b510ec161f57b1c58e5>
-- eql <https://gist.github.com/12c1199bfa10fb5068b50a107ba75120>
-- maxima-ecl <https://gist.github.com/3cd2e7d95118f5a6b5be0ac5c8a8b073>
+```nix
+    boot = {
+      loader.grub.enable = false;
+      loader.raspberryPi.enable = true;
+      loader.raspberryPi.version = 4;
+      loader.raspberryPi.uboot.enable = true;
+      loader.raspberryPi.uboot.configurationLimit = 5;
+      # ...
+    };
+```
