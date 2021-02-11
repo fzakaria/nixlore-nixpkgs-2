@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brscan4: 0.4.8-1 -> 0.4.9-1
-Date: Wed, 10 Feb 2021 22:25:37 +0000
-Message-ID: <112408.c777076983@nixpkgs.nixlore.dev>
-In-Reply-To: <112408@nixpkgs.nixlore.dev>
-References: <112408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: disable universal build for libpcap on darwin
+Date: Thu, 11 Feb 2021 00:50:41 +0000
+Message-ID: <112181.c777139911@nixpkgs.nixlore.dev>
+In-Reply-To: <112181@nixpkgs.nixlore.dev>
+References: <112181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112408#issuecomment-777076983
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112181#issuecomment-777139911
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 20.09 in 2394284537b89471c87065b040d3dedd8b5907fe.
+@SuperSandro2000, @thefloweringash, any chance you can have a look?
+
+There's not a whole lot of activity on @fpletz's page.
