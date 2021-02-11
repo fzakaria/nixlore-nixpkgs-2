@@ -1,34 +1,57 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "Bryan Gardiner" <bog@khumba.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frozen-bubble: add desktop file
-Date: Thu, 11 Feb 2021 04:49:06 +0000
-Message-ID: <112716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frozen-bubble: add desktop file
+Date: Thu, 11 Feb 2021 04:49:07 +0000
+Message-ID: <112716.patch.976ac59e4119@nixpkgs.nixlore.dev>
+In-Reply-To: <112716@nixpkgs.nixlore.dev>
+References: <112716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112716/commits/976ac59e41195655e7602a2802ba44a735a9ebc0
 X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-GUI games should have desktop files!  Frozen Bubble doesn't ship a desktop file, so we write our own.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - Net +552 bytes.
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112716
-base-commit: 7184e58a7fd7bd05b1f4a947495a72ef61e5a324
+ pkgs/games/frozen-bubble/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/frozen-bubble/default.nix b/pkgs/games/frozen-bubble/default.nix
+index 6883acb6014c..f9dd3fd61592 100644
+--- a/pkgs/games/frozen-bubble/default.nix
++++ b/pkgs/games/frozen-bubble/default.nix
+@@ -1,5 +1,6 @@
+-{ lib, fetchurl, perlPackages, pkg-config, SDL, SDL_mixer, SDL_Pango, glib }:
+-
++{ lib, fetchurl, perlPackages, pkg-config, SDL, SDL_mixer, SDL_Pango, glib
++, copyDesktopItems, makeDesktopItem
++}:
+ perlPackages.buildPerlModule {
+   pname = "frozen-bubble";
+   version = "2.212";
+@@ -10,13 +11,24 @@ perlPackages.buildPerlModule {
+   };
+   patches = [ ./fix-compilation.patch ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ copyDesktopItems pkg-config ];
+ 
+   buildInputs =  [ glib SDL SDL_mixer SDL_Pango perlPackages.SDL perlPackages.FileSlurp ];
+   propagatedBuildInputs = with perlPackages; [ AlienSDL CompressBzip2 FileShareDir FileWhich IPCSystemSimple LocaleMaketextLexicon ];
+ 
+   perlPreHook = "export LD=$CC";
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "frozen-bubble";
++      exec = "frozen-bubble";
++      desktopName = "Frozen Bubble";
++      genericName = "Frozen Bubble";
++      comment = "Arcade/reflex colour matching game";
++      categories = "Game;";
++    })
++  ];
++
+   meta = {
+     description = "Puzzle with Bubbles";
+     license = lib.licenses.gpl2;
