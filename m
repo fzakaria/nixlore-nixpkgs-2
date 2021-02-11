@@ -1,159 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.svelte-language-server: init at 0.12.9
-Date: Thu, 11 Feb 2021 23:47:47 +0000
-Message-ID: <112826.c777871267@nixpkgs.nixlore.dev>
-In-Reply-To: <112826@nixpkgs.nixlore.dev>
-References: <112826@nixpkgs.nixlore.dev>
+Subject: etebase-server customIni option is broken
+Date: Thu, 11 Feb 2021 23:50:14 +0000
+Message-ID: <112834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112826#issuecomment-777871267
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112834
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+**Describe the bug**
+using the `services.etebase-server.customIni` option doesn't override the default config properly; rather, it just sets `ETEBASE_EASY_CONFIG_PATH` in the etebase-server.service unit file to the value of `customIni` verbatim.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. enable etebase-server and set customIni to anything
+2. watch as the service file fails instantly
 
-Result of `nixpkgs-review pr 112826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Expected behavior**
+etebase-server working;
+more specifically:
+for the contents of customIni to be added to a file in /nix/store and for ETEBASE_EASY_CONFIG_PATH to be set to the path of that file
 
-1 package blacklisted:
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+![image](https://user-images.githubusercontent.com/12738442/107713622-a640e900-6c99-11eb-8647-2d4711b5b81e.png)
+![image](https://user-images.githubusercontent.com/12738442/107713658-bf499a00-6c99-11eb-9396-ce3df7f41110.png)
 
-- tests.nixos-functions.nixos-test
+**Additional context**
 
-  1 package failed to build and are new build failure:
+**Notify maintainers**
 
-- netlify-cli: log https://termbin.com/wuhy <https://termbin.com/wuhy>
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.13, NixOS, 21.03.20210210.758b29b (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - channels(root): `"nixos-21.03pre269213.3d5946bfbec, nixpkgs-21.03pre268853.d9c6f13e13f"`
+ - channels(tatsuya): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-57 packages built:
-
-- antora
-- bitwarden-cli
-- castnow
-- create-cycle-app
-- epgstation
-- fast-cli
-- flood
-- imgbrd-grabber
-- joplin
-- lessc
-- mastodon-bot
-- mirakurun
-- pm2
-- postcss-cli
-- pulp
-- python37Packages.batchspawner
-- python37Packages.dockerspawner
-- python37Packages.jupyterhub
-- python37Packages.jupyterhub-ldapauthenticator
-- python37Packages.jupyterhub-systemdspawner
-- python37Packages.jupyterhub-tmpauthenticator
-- python37Packages.oauthenticator
-- python38Packages.batchspawner
-- python38Packages.dockerspawner
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python38Packages.oauthenticator
-- python39Packages.batchspawner
-- python39Packages.dockerspawner
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.oauthenticator
-- redoc-cli
-- sloc
-- styx
-- thelounge
-- vimPlugins.YouCompleteMe
-- vimPlugins.coc-git
-- vimPlugins.coc-html
-- vimPlugins.coc-json
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-rust-analyzer
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tslint
-- vimPlugins.coc-tsserver
-- vimPlugins.coc-vetur
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.vadimcn.vscode-lldb
-- wasm-text-gen
-- yaml-language-server
-- ycmd
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-python37Packages.jupyterhub:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-substituteStream(): WARNING: pattern ''npm', 'run', 'lessc', '--'' doesn't match anything in file 'setup.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
 
-python38Packages.jupyterhub:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern ''npm', 'run', 'lessc', '--'' doesn't match anything in file 'setup.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
-
-python39Packages.jupyterhub:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern ''npm', 'run', 'lessc', '--'' doesn't match anything in file 'setup.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
-
-ycmd:
-
-Please consider this feature to be alpha.
-
-A substituteInPlace with an unmatched pattern got detected:
-```
-substituteStream(): WARNING: pattern '/nix/store/vm8blz7g2azjzlj2cgfridjk2mmgr5r1-ycmd-2020-02-22/lib/ycmd/ycmd/__main__.py' doesn't match anything in file '/nix/store/vm8blz7g2azjzlj2cgfridjk2mmgr5r1-ycmd-2020-02-22/lib/ycmd/ycmd/__main__.py'
-```
-Please check the offending substituteInPlace for typos or changes in source.
-warning: unclear-gpl
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/tools/misc/ycmd/default.nix:96:5:
-```
-   |
-96 |     license = licenses.gpl3;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-warning: missing-phase-hooks
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/tools/misc/ycmd/default.nix:26:3:
-```
-   |
-26 |   buildPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
-warning: missing-phase-hooks
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/misc/ycmd/default.nix:43:3:
-```
-   |
-43 |   installPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112834
