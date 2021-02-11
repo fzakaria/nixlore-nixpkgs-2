@@ -1,31 +1,31 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] maturin: replace name by pname
-Date: Thu, 11 Feb 2021 14:05:26 +0000
-Message-ID: <112775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maturin: replace name by pname
+Date: Thu, 11 Feb 2021 14:05:27 +0000
+Message-ID: <112775.patch.ab81a6cb45e2@nixpkgs.nixlore.dev>
+In-Reply-To: <112775@nixpkgs.nixlore.dev>
+References: <112775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112775/commits/ab81a6cb45e2995ed47e4b6656358a423d7ab792
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112775
-base-commit: 27f172ebd13f5df63563be91408c59c322e8b4dc
+ pkgs/development/tools/rust/maturin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
+index d40145f163b2..fec5ead5d42b 100644
+--- a/pkgs/development/tools/rust/maturin/default.nix
++++ b/pkgs/development/tools/rust/maturin/default.nix
+@@ -4,7 +4,7 @@
+ let
+   inherit (darwin.apple_sdk.frameworks) Security;
+ in rustPlatform.buildRustPackage rec {
+-  name = "maturin-${version}";
++  pname = "maturin";
+   version = "0.9.0";
+ 
+   src = fetchFromGitHub {
