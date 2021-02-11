@@ -1,32 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_auto_failover: 1.4.1 -> 1.4.2
-Date: Thu, 11 Feb 2021 03:11:55 +0000
-Message-ID: <112703.c777178293@nixpkgs.nixlore.dev>
-In-Reply-To: <112703@nixpkgs.nixlore.dev>
-References: <112703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grpc: 1.34.1 -> 1.35.0
+Date: Thu, 11 Feb 2021 03:22:41 +0000
+Message-ID: <112708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112703#issuecomment-777178293
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112708
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112703` at 115e9de6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://github.com/grpc/grpc/releases/tag/v1.35.0
 
-  1 package built:
+###### Things done
 
-- postgresqlPackages.pg_auto_failover <https://gist.github.com/b6e523170071e55cf2d12c8d9dd4801b> (postgresql11Packages.pg_auto_failover)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112708
+base-commit: caffc13ce41e50a060f55512955a9830a2f5c9f2
