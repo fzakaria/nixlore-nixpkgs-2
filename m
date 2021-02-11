@@ -1,27 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
-Date: Thu, 11 Feb 2021 13:58:17 +0000
-Message-ID: <112755.rc574520386@nixpkgs.nixlore.dev>
-In-Reply-To: <112755.rc574424417@nixpkgs.nixlore.dev>
-References: <112755@nixpkgs.nixlore.dev> <112755.rc574424417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
+Date: Thu, 11 Feb 2021 14:03:23 +0000
+Message-ID: <112764.c777480911@nixpkgs.nixlore.dev>
+In-Reply-To: <112764@nixpkgs.nixlore.dev>
+References: <112764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r574520386
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764#issuecomment-777480911
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-> @@ -13,35 +13,39 @@ buildGoModule rec {
-> [...]
-> +  ];
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> -  buildPhase = ''
-> -    make bin/tkn
-> +  checkPhase = ''
-> +    make test-unit
+> I am actually in favor of this given that we have
+> 
+> https://github.com/NixOS/nixpkgs/blob/65aeed59c52c572eccdf9237ce45d9fb0fd18b91/pkgs/build-support/rust/default.nix#L172
+> 
+> to catch user error. Across different packages makes more sense to have it.
 
-That worked, all tests passed. I'll commit and push. LMK if there's a cleaner way to do this :)
+If we make such a breaking change, maybe we should remove dependence on `pname` as well?
