@@ -1,27 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
-Date: Thu, 11 Feb 2021 20:38:21 +0000
-Message-ID: <112755.rc574810870@nixpkgs.nixlore.dev>
-In-Reply-To: <112755.rc574790057@nixpkgs.nixlore.dev>
-References: <112755@nixpkgs.nixlore.dev> <112755.rc574790057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iconpack-obsidian: 4.14 -> 4.15
+Date: Thu, 11 Feb 2021 20:39:28 +0000
+Message-ID: <112806.merged.1613075968@nixpkgs.nixlore.dev>
+In-Reply-To: <112806@nixpkgs.nixlore.dev>
+References: <112806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r574810870
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-> @@ -13,35 +13,47 @@ buildGoModule rec {
-> [...]
-> +    # Change the golden files to match our desired version
-> +    sed -i "s/dev/${version}/" pkg/cmd/version/testdata/TestGetVersions-*.golden
->    '';
->  
->    installPhase = ''
-> -    install bin/tkn -Dt $out/bin
-> +    # Only install tkn
-> +    install -D $GOPATH/bin/tkn $out/bin/tkn
-
-I think we should use `subPackages` and use postInstall to install completions and man pages rather than overriding the installPhase IMO.
+Merged into master as eee95f7660f816be0c5d45bc9b3e137338a602cb.
