@@ -1,31 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffoscope: 163 -> 166
-Date: Thu, 11 Feb 2021 17:25:00 +0000
-Message-ID: <112794.c777658785@nixpkgs.nixlore.dev>
-In-Reply-To: <112794@nixpkgs.nixlore.dev>
-References: <112794@nixpkgs.nixlore.dev>
+Subject: Re: NixOS doesn't detect UID/GID collisions
+Date: Thu, 11 Feb 2021 17:26:43 +0000
+Message-ID: <112647.c777659880@nixpkgs.nixlore.dev>
+In-Reply-To: <112647@nixpkgs.nixlore.dev>
+References: <112647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112794#issuecomment-777658785
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112647#issuecomment-777659880
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112794` at 363b42dc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I feel like we're running a bit in circles here... :o
+I thought my edits in https://github.com/NixOS/nixpkgs/issues/112647#issuecomment-776897039 would explain what could be done during the evaluation, build, or activation phase (but tbh only linking to the relevant source-code places was likely too lazy of me).
 
-  1 package built:
+> I think the issue is that this can only be detected at run time
 
-- diffoscope <https://gist.github.com/d7bc047a92e8ca4fea1ffbf0793bbc76>
+No, AFAIK this is only true for some cases that are hopefully pretty uncommon (useradd/groupadd, s. https://github.com/NixOS/nixpkgs/issues/112647#issuecomment-776897039).
 
-  1 suggestion:
+> Failing on generation activation does not look like a good idea because then affecting a new user imperatively can make previous generation unbootable.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+That's a good point. And additionally I assume that errors in activation scripts should never occur because that could put the system in an "unknown/undefined" state (if only some of the activation steps where executed).
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/misc/diffoscope/default.nix:29:5:
-```
-   |
-29 |     ./ignore_links.patch
-   |     ^
-```
+> I guess the best way would be to disallow services without UID configuration.
+> This way, the admin _must_ provide a UID for each service they configure.
+
+Forcing everyone to manually assign all UIDs and GIDs sounds like a bad idea to me (though we could make this optional if that isn't already possible by e.g. setting/overriding the default UID/GID values). And it would still be error prone (currently collisions should only occur if the admin assigns a UID/GID that's already in use, so IMO there might be no or only very minor advantages depending on some implementation details).
