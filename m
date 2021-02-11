@@ -1,86 +1,21 @@
-From: "Andrey Golovizin" <ag@sologoc.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prosody: fix broken tests
-Date: Thu, 11 Feb 2021 18:29:40 +0000
-Message-ID: <112801.patch.3fd5a416769f@nixpkgs.nixlore.dev>
-In-Reply-To: <112801@nixpkgs.nixlore.dev>
-References: <112801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
+Date: Thu, 11 Feb 2021 18:31:04 +0000
+Message-ID: <112764.c777699061@nixpkgs.nixlore.dev>
+In-Reply-To: <112764@nixpkgs.nixlore.dev>
+References: <112764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112801/commits/3fd5a416769fe53a72de49161c8bea4f2b3ea194
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764#issuecomment-777699061
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/xmpp/prosody.nix          |  2 +-
- nixos/tests/xmpp/xmpp-sendmessage.nix | 26 ++++++++++++++++++++++++--
- 2 files changed, 25 insertions(+), 3 deletions(-)
+> More specifically to this PR: this PR should also update the `cargoSha256` of every existing derivation that uses `buildRustPackage`, right?
 
-diff --git a/nixos/tests/xmpp/prosody.nix b/nixos/tests/xmpp/prosody.nix
-index e7755e24bab4..2eb06d88287f 100644
---- a/nixos/tests/xmpp/prosody.nix
-+++ b/nixos/tests/xmpp/prosody.nix
-@@ -85,7 +85,7 @@ in import ../make-test-python.nix {
-     server.succeed('prosodyctl status | grep "Prosody is running"')
- 
-     server.succeed("create-prosody-users")
--    client.succeed('send-message 2>&1 | grep "XMPP SCRIPT TEST SUCCESS"')
-+    client.succeed("send-message")
-     server.succeed("delete-prosody-users")
-   '';
- }
-diff --git a/nixos/tests/xmpp/xmpp-sendmessage.nix b/nixos/tests/xmpp/xmpp-sendmessage.nix
-index 30945e68300a..47a77f524c6a 100644
---- a/nixos/tests/xmpp/xmpp-sendmessage.nix
-+++ b/nixos/tests/xmpp/xmpp-sendmessage.nix
-@@ -23,8 +23,26 @@ class CthonTest(ClientXMPP):
-     def __init__(self, jid, password):
-         ClientXMPP.__init__(self, jid, password)
-         self.add_event_handler("session_start", self.session_start)
-+        self.test_succeeded = False
- 
-     async def session_start(self, event):
-+        try:
-+            # Exceptions in event handlers are printed to stderr but not
-+            # propagated, they do not make the script terminate with a non-zero
-+            # exit code. We use the `test_succeeded` flag as a workaround and
-+            # check it later at the end of the script to exit with a proper
-+            # exit code.
-+            # Additionally, this flag ensures that this event handler has been
-+            # actually run by ClientXMPP, which may well not be the case.
-+            await self.test_xmpp_server()
-+            self.test_succeeded = True
-+        finally:
-+            # Even if an exception happens in `test_xmpp_server()`, we still
-+            # need to disconnect explicitly, otherwise the process will hang
-+            # forever.
-+            self.disconnect(wait=True)
-+
-+    async def test_xmpp_server(self):
-         log = logging.getLogger(__name__)
-         self.send_presence()
-         self.get_roster()
-@@ -42,11 +60,12 @@ class CthonTest(ClientXMPP):
-             log.error("ERROR: Cannot run upload command. XEP_0363 seems broken")
-             sys.exit(1)
-         log.info('Upload success!')
-+
-         # Test MUC
--        self.plugin['xep_0045'].join_muc('testMucRoom', 'cthon98', wait=True)
-+        # TODO: use join_muc_wait() after slixmpp 1.8.0 is released.
-+        self.plugin['xep_0045'].join_muc('testMucRoom', 'cthon98')
-         log.info('MUC join success!')
-         log.info('XMPP SCRIPT TEST SUCCESS')
--        self.disconnect(wait=True)
- 
- 
- if __name__ == '__main__':
-@@ -62,4 +81,7 @@ if __name__ == '__main__':
-     ct.register_plugin('xep_0045')
-     ct.connect(("server", 5222))
-     ct.process(forever=False)
-+
-+    if not ct.test_succeeded:
-+        sys.exit(1)
- ''
+Yes, thanks for highlighting - I'll update the PR accordingly.  :+1: 
+
+> Out-of-tree users might get also unhappy because their packages break and checksums are incompatible between unstable and stable, so we need to do this carefully.
+
+I was chatting with @grahamc about this and we weren't exactly sure what you meant - @Mic92 what specific/extra steps would you recommend? Thanks!
