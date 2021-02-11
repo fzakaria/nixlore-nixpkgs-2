@@ -1,30 +1,29 @@
 From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage() requires change of cargoDeps checksum when version changes
-Date: Thu, 11 Feb 2021 12:16:54 +0000
-Message-ID: <112763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
+Date: Thu, 11 Feb 2021 12:26:37 +0000
+Message-ID: <112764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When using `buildRustPackage()` a change of `version` causes the resulting `cargoDeps` path to change which then requires that the expression's `cargoHash` / `cargoSha256` checksum be similarly updated. This in turn prevents the use of differing `version` strings with the one Nix expression.
+Using the requesting package's `name` as an input to `fetchCargoTarball()`
+has the effect of changing the resulting path of `cargoDeps` when version
+numbers change, which in turn leads to a mismatched `cargoSha256` checksum.
+Replacing this `name` input with `pname` ensures that differing versions
+of the same package will use the same `cargoDeps`. This is useful as it
+preserves the ability to change or override the version number for a
+package build without requiring a change of checksum.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. clone https://github.com/limeytexan/flox-rust-testing
-2. from within the clone, invoke: `nix-build`
-3. then invoke it a second time overriding the `version` string: `nix-build --argstr version "1.1.1"`
+Addresses #112763
 
-**Expected behavior**
-In the above example I would have expected to be able to use the same Nix expression for the same package built with different version strings, but instead find that we must update the Nix expression `cargoDeps` checksum in order to build it when versions change.
-
-**Screenshots**
+###### Motivation for this change
+With this patch in place the reproducer shown in #112763 works as expected:
 ```
-[brantley@clubsoda:~/src/flox-rust-testing]$ cat default.nix
+[brantley@clubsoda:~/src/flox-rust-testing]$ cat default.nix 
 { version ? "1.0.0" }:
 
 with import <nixpkgs> { };
@@ -33,46 +32,31 @@ rustPlatform.buildRustPackage rec {
   pname = "flox-rust-testing";
   inherit version;
   src = lib.cleanSource ./.;
-  cargoSha256 = "0h62pbl5ybyxlk587vala3jp0k0hlpxg6v7x2988w6ga9b04g40g";
+  cargoSha256 = "109c8q10fib9rihy6lxbcmfjc28ys5yjzkla7z9xa2x1vxylp1r4";
 }
 
-[brantley@clubsoda:~/src/flox-rust-testing]$ nix-build
-/nix/store/35m20jw97hwkbxavpbm5ynsfg39pgb2v-flox-rust-testing-1.0.0
+[brantley@clubsoda:~/src/flox-rust-testing]$ nix-build -I nixpkgs=/tmp/nixpkgs
+/nix/store/qf9d57qgwwqv40sya69063978lhb8akd-flox-rust-testing-1.0.0
 
-[brantley@clubsoda:~/src/flox-rust-testing]$ nix-build --argstr version "1.1.1"
-these derivations will be built:
-  /nix/store/pcpdaxffc32c6z1nydvpy3zq0kmkadwl-flox-rust-testing-1.1.1-vendor.tar.gz.drv
-  /nix/store/yvykisjidzwzq843nh2h5jsc63cs6lan-flox-rust-testing-1.1.1.drv
-building '/nix/store/pcpdaxffc32c6z1nydvpy3zq0kmkadwl-flox-rust-testing-1.1.1-vendor.tar.gz.drv'...
-unpacking sources
-unpacking source archive /nix/store/x0zl5kzch507ab5l9db9v1wg7l17m9pf-source
-source root is source
-patching sources
-building
-To use vendored sources, add this to your .cargo/config.toml for this project:
-
-installing
-hash mismatch in fixed-output derivation '/nix/store/n242bpzr8w7xpjvbx7c4awlirppzqkx3-flox-rust-testing-1.1.1-vendor.tar.gz':
-  wanted: sha256:0h62pbl5ybyxlk587vala3jp0k0hlpxg6v7x2988w6ga9b04g40g
-  got:    sha256:1bq33r6k6nq0rf4dwv89hcbmv5gpq1azryf1lh2ykp9f2yfcd7cd
-cannot build derivation '/nix/store/yvykisjidzwzq843nh2h5jsc63cs6lan-flox-rust-testing-1.1.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/yvykisjidzwzq843nh2h5jsc63cs6lan-flox-rust-testing-1.1.1.drv' failed
+[brantley@clubsoda:~/src/flox-rust-testing]$ nix-build -I nixpkgs=/tmp/nixpkgs --argstr version "1.2.3"
+/nix/store/vvb6iln3n73l5fy3ykil992r9j1qp3dv-flox-rust-testing-1.2.3
 
 [brantley@clubsoda:~/src/flox-rust-testing]$ 
 ```
-**Additional context**
-This problem can be fixed by updating the arguments to `fetchCargoTarball()` to use `args.pname` instead of `name`. I will submit a PR with this change momentarily.
+###### Things done
 
-@Infinisil also reports that the suggested fix is in keeping with how other source fetchers use the name source for the derivation to avoid similar problems.
-
-This issue was originally raised as [a topic on the flox discourse forum](https://discourse.floxdev.com/t/mismatch-cargosha256-hash-between-manual-build-and-flox-ci/118/7).
-
-**Notify maintainers**
-
-It's not exactly straightforward to identify maintainers for this builder but a few guesses:
-* from `rustc.meta.maintainers`: @madjar @cstrahan @globin @havvy
-* from `git blame` of the `fetchCargoTarball` invocation: @alyssais @shlevy @danieldk @Ekleog @Mic92
-* generally interested: @grahamc @Infinisil
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112763
+GitHub: https://github.com/NixOS/nixpkgs/pull/112764
+base-commit: bb7ac64f10f6bd73660a79654b4b546840f2bf5b
