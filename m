@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdjson: 0.8.1 -> 0.8.2
-Date: Thu, 11 Feb 2021 23:09:53 +0000
-Message-ID: <112830.patch.35b2cc5cabe3@nixpkgs.nixlore.dev>
-In-Reply-To: <112830@nixpkgs.nixlore.dev>
-References: <112830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: fix cross compilation
+Date: Thu, 11 Feb 2021 23:17:26 +0000
+Message-ID: <112695.c777859292@nixpkgs.nixlore.dev>
+In-Reply-To: <112695@nixpkgs.nixlore.dev>
+References: <112695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112830/commits/35b2cc5cabe33bf7be4b49a4cfc6baaf9c2077be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112695#issuecomment-777859292
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/simdjson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Would building without gi, on cross and adding it to `buildInputs` work?
 
-diff --git a/pkgs/development/libraries/simdjson/default.nix b/pkgs/development/libraries/simdjson/default.nix
-index 448270183a5f..37ea3b65728f 100644
---- a/pkgs/development/libraries/simdjson/default.nix
-+++ b/pkgs/development/libraries/simdjson/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "simdjson";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "simdjson";
-     repo = "simdjson";
-     rev = "v${version}";
--    sha256 = "1x5f8b5s67kf9sjx04rp81q0f3dlnqfngn3h0lrfnphipald5fji";
-+    sha256 = "sha256-azRuLB03NvW+brw7A/kbgkjoDUlk1p7Ch4zZD55QiMQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Yep, it works. I closed this because I was kind of reluctant to keep inputs conditional on cross compilation after you mentioned that they removed the error for cross builds, but I can re-open this and submit the fix.
+
+Then hopefully after #88222 is complete we can remove the `isCross` conditional.
