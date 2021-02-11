@@ -1,15 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddccontrol-db: 20180908 -> 20201221
-Date: Thu, 11 Feb 2021 09:58:22 +0000
-Message-ID: <106944.merged.1613037502@nixpkgs.nixlore.dev>
-In-Reply-To: <106944@nixpkgs.nixlore.dev>
-References: <106944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes-helm: support plugins
+Date: Thu, 11 Feb 2021 20:24:38 +0000
+Message-ID: <106901.c777766264@nixpkgs.nixlore.dev>
+In-Reply-To: <106901@nixpkgs.nixlore.dev>
+References: <106901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106944
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106901#issuecomment-777766264
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cf1f67aa1bfe89998a0d754d5ccdbd4d1be8c56.
+helm plugin list on this project
+ ```
+  myHelm = final.wrapHelm final.kubernetes-helm-unwrapped {
+    plugins = with final.kubernetes-helmPlugins; [ helm-s3 helm-secrets helm-diff ];
+  };
+```
+returns:
+```
+NAME   	VERSION	DESCRIPTION                                                                                
+diff   	3.1.3  	Preview helm upgrade changes as a diff                                                     
+s3     	0.10.0 	The plugin allows to use s3 protocol to upload, fetch charts and to work with repositori...
+secrets	3.4.1  	This plugin provides secrets values encryption for Helm charts secure storing   
+```
+
+I think it's already useful and maybe we can do changes incrementally and do the tests later on..
