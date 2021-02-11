@@ -1,15 +1,33 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos rpi bootloader: install files for raspberry pi 4 (rpi4)
-Date: Thu, 11 Feb 2021 03:47:16 +0000
-Message-ID: <112677.c777186398@nixpkgs.nixlore.dev>
-In-Reply-To: <112677@nixpkgs.nixlore.dev>
-References: <112677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] twitch-chat-downloader: init at 3.2.1
+Date: Thu, 11 Feb 2021 03:48:24 +0000
+Message-ID: <112712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112677#issuecomment-777186398
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112712
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other note, my firmware is a bit ahead of what we have in nixpkgs, but the note on it requests that I update the rpi foundation kernel do, which I'm not trying to do right now. I'm hoping this doesn't matter...
+###### Motivation for this change
+
+init https://github.com/PetterKraabol/Twitch-Chat-Downloader
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112712
+base-commit: 1d7e0a4777022557b6cb4dfb312a0c992d832957
