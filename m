@@ -1,31 +1,61 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.jam-mode: init at 0.3
-Date: Fri, 12 Feb 2021 10:36:32 +0000
-Message-ID: <112880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.jam-mode: init at 0.3
+Date: Fri, 12 Feb 2021 10:36:33 +0000
+Message-ID: <112880.patch.01348aae1ead@nixpkgs.nixlore.dev>
+In-Reply-To: <112880@nixpkgs.nixlore.dev>
+References: <112880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112880/commits/01348aae1eadc50f2f99b7dfc170d9e9cface55a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112880
-base-commit: 5ea8bde3e7384026259365d1e31e0b5aaa4c6b9d
+ .../editors/emacs-modes/jam-mode/default.nix  | 22 +++++++++++++++++++
+ .../editors/emacs-modes/manual-packages.nix   |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs-modes/jam-mode/default.nix
+
+diff --git a/pkgs/applications/editors/emacs-modes/jam-mode/default.nix b/pkgs/applications/editors/emacs-modes/jam-mode/default.nix
+new file mode 100644
+index 000000000000..0fd698ad2c16
+--- /dev/null
++++ b/pkgs/applications/editors/emacs-modes/jam-mode/default.nix
+@@ -0,0 +1,22 @@
++{ trivialBuild, lib, fetchurl }:
++
++trivialBuild rec {
++  pname = "jam-mode";
++  version = "0.3";
++
++  src = fetchurl {
++    url = "https://dev.gentoo.org/~ulm/distfiles/jam-mode-${version}.el.xz";
++    sha256 = "1jchgiy2rgvnb3swr6ar72yas6pj4inpgpcq78q01q6snflmi2fh";
++  };
++
++  unpackPhase = ''
++    xz -cd $src > jam-mode.el
++  '';
++
++  meta = with lib; {
++    description = "An Emacs major mode for editing Jam files";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ qyliss ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+index 1ff64fe28134..5f7d602264f0 100644
+--- a/pkgs/applications/editors/emacs-modes/manual-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+@@ -111,6 +111,8 @@
+ 
+   helm-words = callPackage ./helm-words { };
+ 
++  jam-mode = callPackage ./jam-mode { };
++
+   org-mac-link =
+     callPackage ./org-mac-link { };
+ 
