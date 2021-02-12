@@ -1,30 +1,34 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] haskellPackages.hadolint: add comment explaining override
-Date: Fri, 12 Feb 2021 19:40:24 +0000
-Message-ID: <112936.patch.36b42af29a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] haskellPackages.Agda: Remove outdated patch
+Date: Fri, 12 Feb 2021 19:40:25 +0000
+Message-ID: <112936.patch.92c790582b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <112936@nixpkgs.nixlore.dev>
 References: <112936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112936/commits/36b42af29a7d0b782cea6e5e595266a8c050b13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112936/commits/92c790582b5b17efaa9746cb48df2f4a40dee197
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../haskell-modules/configuration-ghc-8.10.x.nix           | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cc212814b4a0..21aa86ee5a4f 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -809,5 +809,7 @@ self: super: builtins.intersectAttrs super {
-   # tests depend on a specific version of solc
-   hevm = dontCheck (doJailbreak super.hevm);
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index c162740b8d78..60d3f4232464 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -92,11 +92,4 @@ self: super: {
  
-+  # hadolint enables static linking by default in the cabal file, so we have to explicitly disable it.
-+  # https://github.com/hadolint/hadolint/commit/e1305042c62d52c2af4d77cdce5d62f6a0a3ce7b
-   hadolint = disableCabalFlag super.hadolint "static";
+   # Break out of "Cabal < 3.2" constraint.
+   stylish-haskell = doJailbreak super.stylish-haskell;
+-
+-  # Agda 2.6.1.2 only declares a transformers dependency for ghc < 8.10.3.
+-  # https://github.com/agda/agda/issues/5109
+-  Agda = appendPatch super.Agda (pkgs.fetchpatch {
+-    url = "https://github.com/agda/agda/commit/76278c23d447b49f59fac581ca4ac605792aabbc.patch";
+-    sha256 = "1g34g8a09j73h89pk4cdmri0nb0qg664hkff45amcr9kyz14a9f3";
+-  });
  }
