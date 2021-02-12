@@ -1,32 +1,33 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mastodon: set environment for mastodon-init-dirs
-Date: Fri, 12 Feb 2021 16:27:00 +0000
-Message-ID: <112917.patch.23ef16bcbf4e@nixpkgs.nixlore.dev>
-In-Reply-To: <112917@nixpkgs.nixlore.dev>
-References: <112917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trezor-suite: init at 21.2.2
+Date: Fri, 12 Feb 2021 16:29:26 +0000
+Message-ID: <112918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112917/commits/23ef16bcbf4ecb4189720b5246f3bdd1c98ac195
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112918
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mastodon-init-dirs should have the same environment as the other
-services, as it also calls rake. Especially RAILS_ENV was missing.
----
- nixos/modules/services/web-apps/mastodon.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 47da8b9867a3..92b1be963bf7 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -367,6 +367,7 @@ in {
-       '' else "") + ''
-         EOF
-       '';
-+      environment = env;
-       serviceConfig = {
-         Type = "oneshot";
-         User = cfg.user;
+- package Trezor Suite - https://suite.trezor.io
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112918
+base-commit: a7e625d01774a42367251ff2a8425f5c11ff0af5
