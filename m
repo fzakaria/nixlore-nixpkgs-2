@@ -1,41 +1,43 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bambootracker: fix Darwin build
-Date: Fri, 12 Feb 2021 08:49:11 +0000
-Message-ID: <112874.patch.bf65a2d07b13@nixpkgs.nixlore.dev>
-In-Reply-To: <112874@nixpkgs.nixlore.dev>
-References: <112874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-bbye: init at 2018-03-03
+Date: Fri, 12 Feb 2021 08:49:37 +0000
+Message-ID: <112870.c778062981@nixpkgs.nixlore.dev>
+In-Reply-To: <112870@nixpkgs.nixlore.dev>
+References: <112870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112874/commits/bf65a2d07b13b93040fad0bb7ddfd2266412fdb7
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112870#issuecomment-778062981
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bambootracker/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 112870` at 9cdd7aed run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
-index 272f93f20994..0029b2a499f4 100644
---- a/pkgs/applications/audio/bambootracker/default.nix
-+++ b/pkgs/applications/audio/bambootracker/default.nix
-@@ -1,5 +1,6 @@
- { mkDerivation
- , lib
-+, stdenv
- , fetchFromGitHub
- , qmake
- , pkg-config
-@@ -20,6 +21,11 @@ mkDerivation rec {
-     sha256 = "0iddqfw951dw9xpl4w7310sl4z544507ppb12i8g4fzvlxfw2ifc";
-   };
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace BambooTracker/BambooTracker.pro \
-+      --replace '# Temporary known-error downgrades here' 'CPP_WARNING_FLAGS += -Wno-missing-braces'
-+  '';
-+
-   nativeBuildInputs = [ qmake qttools pkg-config ];
- 
-   buildInputs = [ qtbase rtaudio rtmidi ];
+  2 packages built:
+
+- spacevim <https://gist.github.com/a42e74445c0ffa57e261e379779a939b>
+- vimPlugins.vim-clap <https://gist.github.com/1d1f7a27013c4575c9a35ecbc77cef71>
+
+  2 suggestions:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license
+
+Near pkgs/misc/vim-plugins/overrides.nix:741:5:
+```
+    |
+741 |     meta.platforms = lib.platforms.all;
+    |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/vim-plugins/overrides.nix:741:5:
+```
+    |
+741 |     meta.platforms = lib.platforms.all;
+    |     ^
+```
