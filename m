@@ -1,47 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/28] git-extras: use fetchFromGitHub
-Date: Fri, 12 Feb 2021 04:41:59 +0000
-Message-ID: <112855.patch.ac6988b57711@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/28] cod: strip and remove debug symbols
+Date: Fri, 12 Feb 2021 04:42:00 +0000
+Message-ID: <112855.patch.e1beea4c380c@nixpkgs.nixlore.dev>
 In-Reply-To: <112855@nixpkgs.nixlore.dev>
 References: <112855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/ac6988b577115bbdddace7f240c0a93d6b03fe85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/e1beea4c380c653a710f91546ffe90c2b01c9a3f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-extras/default.nix               | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/cod/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-index 3f6ea7972bac..f2291882b2b8 100644
---- a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-@@ -1,11 +1,13 @@
--{ lib, stdenv, fetchzip, unixtools, which }:
-+{ lib, stdenv, fetchFromGitHub, unixtools, which }:
+diff --git a/pkgs/tools/misc/cod/default.nix b/pkgs/tools/misc/cod/default.nix
+index 6dad6173ed4b..dfad9569d2a0 100644
+--- a/pkgs/tools/misc/cod/default.nix
++++ b/pkgs/tools/misc/cod/default.nix
+@@ -13,7 +13,7 @@ buildGoModule rec {
  
- stdenv.mkDerivation rec {
-   pname = "git-extras";
-   version = "6.1.0";
+   vendorSha256 = "1arllkiz1hk12hq5b2zpg3f8i9lxl66mil5sdv8gnhflmb37vbv3";
  
--  src = fetchzip {
--    url = "https://github.com/tj/git-extras/archive/${version}.tar.gz";
-+  src = fetchFromGitHub {
-+    owner = "tj";
-+    repo = "git-extras";
-+    rev = version;
-     sha256 = "12ff9rhgqd71xm72r385hx0h8g75hz0ag0adzqcwfa54k0lhrrrz";
-   };
+-  buildFlagsArray = [ "-ldflags=-X main.GitSha=${src.rev}" ];
++  buildFlagsArray = [ "-ldflags=-s -w -X main.GitSha=${src.rev}" ];
  
-@@ -29,6 +31,6 @@ stdenv.mkDerivation rec {
-     description = "GIT utilities -- repo summary, repl, changelog population, author commit percentages and more";
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = [ maintainers.spwhitt maintainers.cko ];
-+    maintainers = with maintainers; [ spwhitt cko ];
-   };
- }
+   doCheck = false;
+ 
