@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holo-build: init at 1.6.1
-Date: Fri, 12 Feb 2021 15:54:35 +0000
-Message-ID: <112913.c778277764@nixpkgs.nixlore.dev>
-In-Reply-To: <112913@nixpkgs.nixlore.dev>
-References: <112913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mastodon,nixos/mastodon: init at 3.3.0
+Date: Fri, 12 Feb 2021 16:00:21 +0000
+Message-ID: <112898.merged.1613145621@nixpkgs.nixlore.dev>
+In-Reply-To: <112898@nixpkgs.nixlore.dev>
+References: <112898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112913#issuecomment-778277764
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112898
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112913` at 06ef1605 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- holo-build <https://gist.github.com/0e52c66f1f8d8fe21feee0836515f67f>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/tools/package-management/holo-build/default.nix:28:3:
-```
-   |
-28 |   buildFlagsArray = [ "-ldflags=-s -w -X github.com/holocm/holo-build/src/holo-build/common.version=${version}" ];
-   |   ^
-```
+Merged into master as 706c4d3fb7d236e6d895c4e305c72ef5ea3825ce.
