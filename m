@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dbus: support dbus-broker
-Date: Fri, 12 Feb 2021 15:28:53 +0000
-Message-ID: <112879.c778262538@nixpkgs.nixlore.dev>
-In-Reply-To: <112879@nixpkgs.nixlore.dev>
-References: <112879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.0.2 -> 2.0.3
+Date: Fri, 12 Feb 2021 15:30:51 +0000
+Message-ID: <112910.c778263726@nixpkgs.nixlore.dev>
+In-Reply-To: <112910@nixpkgs.nixlore.dev>
+References: <112910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112879#issuecomment-778262538
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112910#issuecomment-778263726
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When testing this I see a lot of `Ignoring duplicate name` messages in the system logs. I assume these were silently ignored by `dbus` and `dbus-broker` is just more verbose about them?
+@jonringer I'm using `kernelAtLeast` and `kernelOlder` now to mark ZFS broken on unsupported kernels (supported are 3.10 to 5.10).  What do you think?
