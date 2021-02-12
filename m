@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Progress Quest
-Date: Fri, 12 Feb 2021 05:36:04 +0000
-Message-ID: <95501.c777985469@nixpkgs.nixlore.dev>
-In-Reply-To: <95501@nixpkgs.nixlore.dev>
-References: <95501@nixpkgs.nixlore.dev>
+Subject: Re: xdg user directories not working by default
+Date: Fri, 12 Feb 2021 05:36:07 +0000
+Message-ID: <95276.c777985506@nixpkgs.nixlore.dev>
+In-Reply-To: <95276@nixpkgs.nixlore.dev>
+References: <95276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95501#issuecomment-777985469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95276#issuecomment-777985506
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
