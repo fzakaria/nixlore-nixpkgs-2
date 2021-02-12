@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: mpd_clientlib -> libmpdclient
-Date: Fri, 12 Feb 2021 12:37:28 +0000
-Message-ID: <112774.c778171164@nixpkgs.nixlore.dev>
-In-Reply-To: <112774@nixpkgs.nixlore.dev>
-References: <112774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.fixtures: fix build
+Date: Fri, 12 Feb 2021 12:38:02 +0000
+Message-ID: <112854.c778171424@nixpkgs.nixlore.dev>
+In-Reply-To: <112854@nixpkgs.nixlore.dev>
+References: <112854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112774#issuecomment-778171164
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112854#issuecomment-778171424
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rebuilds are maybe because the ordering changes a bit. But the results are essentially the same.
+@GrahamcOfBorg build python39Packages.pyopnsense
