@@ -1,50 +1,32 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/postgresql, nixos/molly-brown, nixos/nginx: fix description and comment
-Date: Fri, 12 Feb 2021 08:25:10 +0000
-Message-ID: <112869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/postgresql: fix description of ensureUsers.ensurePermissions
+Date: Fri, 12 Feb 2021 08:25:11 +0000
+Message-ID: <112869.patch.bfb402b9b057@nixpkgs.nixlore.dev>
+In-Reply-To: <112869@nixpkgs.nixlore.dev>
+References: <112869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112869/commits/bfb402b9b0576bf821a2928ffbf9e9536f727f1e
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Documentation cosmetics.
-
-###### Things done
-* nixos/postgresql: fix description of ensureUsers.ensurePermissions
-
-    `attrName` and `attrValue` are now in correct order.
-
-* nixos/molly-brown: fix description of certPath
-    `allowKeysForGroup` is no longer available so this drops
-
-    ```
-    security.acme.certs."example.com".allowKeysForGroup = true;
-    ```
-    line. `SupplementaryGroups` should be enough for
-    allowing access to certificates.
-
-* nixos/nginx: fix comment about acme postRun not running as root
-
-    As of 67a5d66 this is no longer true, since acme postRun runs as root.
-    The idea of the service is good so reword a comment a bit.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`attrName` and `attrValue` are now in correct order.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112869
-base-commit: edf3a8376e51458cb44fa282a372fec9517761c3
+ nixos/modules/services/databases/postgresql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index f582b0592774..0b1c7c68705f 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -148,7 +148,7 @@ in
+                 For more information on how to specify the target
+                 and on which privileges exist, see the
+                 <link xlink:href="https://www.postgresql.org/docs/current/sql-grant.html">GRANT syntax</link>.
+-                The attributes are used as <code>GRANT ''${attrName} ON ''${attrValue}</code>.
++                The attributes are used as <code>GRANT ''${attrValue} ON ''${attrName}</code>.
+               '';
+               example = literalExample ''
+                 {
