@@ -1,32 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mastodon,nixos/mastodon: init at 3.3.0
-Date: Fri, 12 Feb 2021 13:41:59 +0000
-Message-ID: <112898.rc575230472@nixpkgs.nixlore.dev>
-In-Reply-To: <112898.patch.0640c215635b@nixpkgs.nixlore.dev>
-References: <112898@nixpkgs.nixlore.dev> <112898.patch.0640c215635b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: cleanup
+Date: Fri, 12 Feb 2021 13:42:21 +0000
+Message-ID: <112755.rc575230745@nixpkgs.nixlore.dev>
+In-Reply-To: <112755.rc574790057@nixpkgs.nixlore.dev>
+References: <112755@nixpkgs.nixlore.dev> <112755.rc574790057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112898#discussion_r575230472
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112755#discussion_r575230745
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mastodon/update.nix b/pkgs/servers/mastodon/update.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+> @@ -13,35 +13,47 @@ buildGoModule rec {
 > [...]
-> +  '';
-> +  phases = [ "installPhase" ];
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  buildInputs = [ yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq ];
-> +
-> +  meta = {
-> +    maintainers = with stdenv.lib.maintainers; [ happy-river ];
+> +    # Change the golden files to match our desired version
+> +    sed -i "s/dev/${version}/" pkg/cmd/version/testdata/TestGetVersions-*.golden
+>    '';
+>  
+>    installPhase = ''
+> -    install bin/tkn -Dt $out/bin
+> +    # Only install tkn
+> +    install -D $GOPATH/bin/tkn $out/bin/tkn
 
-```suggestion
-  meta = with lib; {
-    maintainers = with maintainers; [ happy-river ];
-```
-
-stdenv.lib is deprecated and no longer allowed.
+Ok I'm excluding `third_party` & `cmd/docs` so now I don't need to rm third_party or get rid of cmd/docs result
