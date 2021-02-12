@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.0.0 -> 29.0.1
-Date: Fri, 12 Feb 2021 23:38:24 +0000
-Message-ID: <112722.merged.1613173104@nixpkgs.nixlore.dev>
-In-Reply-To: <112722@nixpkgs.nixlore.dev>
-References: <112722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codespell: enable tests
+Date: Fri, 12 Feb 2021 23:42:13 +0000
+Message-ID: <112949.c778515082@nixpkgs.nixlore.dev>
+In-Reply-To: <112949@nixpkgs.nixlore.dev>
+References: <112949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112722
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112949#issuecomment-778515082
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b3596c34eac0ef5d01e1b0f76cdd7a18e1a5e4b.
+Result of `nixpkgs-review pr 112949` at d999a09b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- codespell <https://gist.github.com/cba161e2e7ef52ed904bad34038a5e8b> (python38Packages.codespell)
+- python37Packages.aspell-python <https://gist.github.com/1e5657b1293208c97166edbf1123e184>
+- python37Packages.codespell <https://gist.github.com/92109cfbcd9032403bdb704ed591d2b9>
+- python38Packages.aspell-python <https://gist.github.com/8df2b2c27d8f66fb8a655591340f45fc>
+- python39Packages.aspell-python <https://gist.github.com/af0824f946e1bffd12a57f88f86d4aac>
+- python39Packages.codespell <https://gist.github.com/58aeedbb27d57a06f48294717d9be032>
