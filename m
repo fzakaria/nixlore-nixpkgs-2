@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.astroid: 2.4.2 -> 2.5.0
-Date: Fri, 12 Feb 2021 15:04:37 +0000
-Message-ID: <112908.c778248436@nixpkgs.nixlore.dev>
-In-Reply-To: <112908@nixpkgs.nixlore.dev>
-References: <112908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tickrs: 0.9.0 -> 0.10.2
+Date: Fri, 12 Feb 2021 15:06:29 +0000
+Message-ID: <112838.r589549250@nixpkgs.nixlore.dev>
+In-Reply-To: <112838@nixpkgs.nixlore.dev>
+References: <112838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112908#issuecomment-778248436
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112838#pullrequestreview-589549250
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase-staging
+Approved.
+
+Checked the binary, all good
+
+Reviewed-by: mredaelli <mredaelli@users.noreply.github.com>
