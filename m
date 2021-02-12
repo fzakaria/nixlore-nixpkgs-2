@@ -1,43 +1,44 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] haskellPackages.yarn-lock: fix build by jailbreaking
-Date: Fri, 12 Feb 2021 19:40:29 +0000
-Message-ID: <112936.patch.a1008836b4b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] haskellPackages.hinit: unbreak
+Date: Fri, 12 Feb 2021 19:40:30 +0000
+Message-ID: <112936.patch.47bd0f246237@nixpkgs.nixlore.dev>
 In-Reply-To: <112936@nixpkgs.nixlore.dev>
 References: <112936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112936/commits/a1008836b4b39f175bb28509f218f6a193d89fcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112936/commits/47bd0f246237b7866ae4386fdd45db238ea50c95
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 ++
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f03f4a6dcc0d..559bde0c1c1f 100644
+index 559bde0c1c1f..17ba0daabdcc 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1581,4 +1581,7 @@ self: super: {
-   # Test suite fails, upstream not reachable for simple fix (not responsive on github)
-   vivid-osc = dontCheck super.vivid-osc;
-   vivid-supercollider = dontCheck super.vivid-supercollider;
+@@ -1502,6 +1502,8 @@ self: super: {
+   # 2020-11-19: Jailbreaking until: https://github.com/snapframework/heist/pull/124
+   heist = doJailbreak super.heist;
+ 
++  hinit = generateOptparseApplicativeCompletion "hi" (super.hinit.override { haskeline = self.haskeline_0_8_1_1; });
 +
-+  # Overly strict version bounds: https://github.com/Profpatsch/yarn-lock/issues/8
-+  yarn-lock = doJailbreak super.yarn-lock;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   # 2020-11-19: Jailbreaking until: https://github.com/snapframework/snap/pull/219
+   snap = doJailbreak super.snap;
+ 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f017ac820aba..21c1aa9a206f 100644
+index 21c1aa9a206f..1e16468aa775 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -11563,7 +11563,6 @@ broken-packages:
-   - yandex-translate
-   - yaop
-   - yap
--  - yarn-lock
-   - yarn2nix
-   - yarr
-   - yarr-image-io
+@@ -6443,7 +6443,6 @@ broken-packages:
+   - hinduce-classifier
+   - hinduce-classifier-decisiontree
+   - hinduce-examples
+-  - hinit
+   - hinquire
+   - hinstaller
+   - hint-server
