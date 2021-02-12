@@ -1,20 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include support for rootless container and user creation in oci-containers
-Date: Fri, 12 Feb 2021 15:10:35 +0000
-Message-ID: <112902.c778251801@nixpkgs.nixlore.dev>
-In-Reply-To: <112902@nixpkgs.nixlore.dev>
-References: <112902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
+Date: Fri, 12 Feb 2021 15:13:04 +0000
+Message-ID: <112909.c778253244@nixpkgs.nixlore.dev>
+In-Reply-To: <112909@nixpkgs.nixlore.dev>
+References: <112909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112902#issuecomment-778251801
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909#issuecomment-778253244
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While I agree with the issue I don't think it's possible to do this in a way that's also compatible with the `docker` backend.
+Result of `nixpkgs-review pr 112909` at 2c9b6067 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Perhaps, Docker 20.10 supports rootless mode, despite having some limitations it seems usable.
-(https://docs.docker.com/engine/security/rootless/)
+  1 package built:
 
-But would it be a problem to have this only for Podman?
+- vscode-extensions.ms-vsliveshare.vsliveshare <https://gist.github.com/aa0069bf63d16f3be473429a1f714c5a>
