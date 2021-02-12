@@ -1,19 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.28.3 -> 0.28.4
-Date: Fri, 12 Feb 2021 15:40:25 +0000
-Message-ID: <112911.c778269279@nixpkgs.nixlore.dev>
-In-Reply-To: <112911@nixpkgs.nixlore.dev>
-References: <112911@nixpkgs.nixlore.dev>
+Subject: Re: Include support for rootless container and user creation in oci-containers
+Date: Fri, 12 Feb 2021 15:46:59 +0000
+Message-ID: <112902.c778273229@nixpkgs.nixlore.dev>
+In-Reply-To: <112902@nixpkgs.nixlore.dev>
+References: <112902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112911#issuecomment-778269279
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112902#issuecomment-778273229
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > But would it be a problem to have this only for Podman?
+> 
+> No, but no other options are only supported by one backend at the moment. Ideally we'd only have options compatible with both.
+> 
+> > Perhaps, Docker 20.10 supports rootless mode, despite having some limitations it seems usable.
+> 
+> That's news to me. Great!
 
-  1 package built:
-
-- terragrunt
+I will try to run some tests here, are you okay with one user per container?
