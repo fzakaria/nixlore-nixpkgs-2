@@ -1,44 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] dust: fix extraPostFetch
-Date: Fri, 12 Feb 2021 04:42:02 +0000
-Message-ID: <112855.patch.cd6ce0c53488@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] expect: cleanup, update license, add SuperSandro2000 as maintainer
+Date: Fri, 12 Feb 2021 04:42:03 +0000
+Message-ID: <112855.patch.b36b97dce6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <112855@nixpkgs.nixlore.dev>
 References: <112855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/cd6ce0c53488718a744483631d81e73f5e59e57b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/b36b97dce6f50f2e4cee4864700c67c76f7313ac
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/dust/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/expect/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/dust/default.nix b/pkgs/tools/misc/dust/default.nix
-index 7997f2119a28..781ee30debaa 100644
---- a/pkgs/tools/misc/dust/default.nix
-+++ b/pkgs/tools/misc/dust/default.nix
-@@ -8,11 +8,11 @@ rustPlatform.buildRustPackage rec {
-     owner = "bootandy";
-     repo = "dust";
-     rev = "v${version}";
--    sha256 = "sha256-JwGa1icwV1yqxy90Psd9bzM7VzM7HPA6kONkI3Y745Q=";
-+    sha256 = "1knl7kwngmq598bnlvlq9x8sqp914sv1abfm55kw9f7mja2d6pw0";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     extraPostFetch = ''
--      rm -rf $out/src/test_dir3/
-+      rm -r $out/tests/test_dir_unicode/
-     '';
-   };
+diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
+index 6e8bb7fd96cd..12e63686d51f 100644
+--- a/pkgs/tools/misc/expect/default.nix
++++ b/pkgs/tools/misc/expect/default.nix
+@@ -1,8 +1,8 @@
+ { lib, stdenv, fetchurl, tcl, makeWrapper, autoreconfHook }:
  
-@@ -24,6 +24,6 @@ rustPlatform.buildRustPackage rec {
-     description = "du + rust = dust. Like du but more intuitive";
-     homepage = "https://github.com/bootandy/dust";
-     license = licenses.asl20;
--    maintainers = [ maintainers.infinisil ];
-+    maintainers = with maintainers; [ infinisil SuperSandro2000 ];
+ stdenv.mkDerivation rec {
+-  version = "5.45.4";
+   pname = "expect";
++  version = "5.45.4";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/expect/Expect/${version}/expect${version}.tar.gz";
+@@ -36,7 +36,8 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A tool for automating interactive applications";
+     homepage = "http://expect.sourceforge.net/";
+-    license = "Expect";
++    license = licenses.publicDomain;
+     platforms = platforms.unix;
++    maintainers = with maintainers; [ SuperSandro2000 ];
    };
  }
