@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Update Haskell package set to Stackage Nightly 2021-02-10 (plus other fixes)
-Date: Fri, 12 Feb 2021 19:36:58 +0000
-Message-ID: <112893.merged.1613158618@nixpkgs.nixlore.dev>
-In-Reply-To: <112893@nixpkgs.nixlore.dev>
-References: <112893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] flashbench: 2012-06-06 -> 2020-01-23
+Date: Fri, 12 Feb 2021 19:37:05 +0000
+Message-ID: <112897.c778409000@nixpkgs.nixlore.dev>
+In-Reply-To: <112897@nixpkgs.nixlore.dev>
+References: <112897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112893
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112897#issuecomment-778409000
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81af1b95e260efe4135b88718b2f05b0535420f8.
+Thanks! Squashed and rebased to master in ba680416b9f820bf3cb4bdcd375e162e26a8221c. Note, I moved the "unstable" to `pname` since it is part of the name, not the version.
