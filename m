@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.14.0 -> 0.14.1
+Subject: Re: [PATCH 0/1] gitlab: 13.7.4 -> 13.8.4
 Date: Fri, 12 Feb 2021 00:33:45 +0000
-Message-ID: <112829.c777888908@nixpkgs.nixlore.dev>
-In-Reply-To: <112829@nixpkgs.nixlore.dev>
-References: <112829@nixpkgs.nixlore.dev>
+Message-ID: <112836.rc574922658@nixpkgs.nixlore.dev>
+In-Reply-To: <112836.patch.e79b1e86f5f7@nixpkgs.nixlore.dev>
+References: <112836@nixpkgs.nixlore.dev> <112836.patch.e79b1e86f5f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112829#issuecomment-777888908
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112836#discussion_r574922658
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112829` at 60e0cc8c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -201,14 +201,35 @@ in
+> [...]
+> -  gitlab-pg_query = attrs: lib.optionalAttrs (attrs.version == "1.3.0") {
+> +  gitlab-pg_query = attrs: if (attrs.version == "1.3.0") then {
+>      dontBuild = false;
+>      postPatch = ''
+>        sed -i 's;"https://gitlab.com.*";"${fetchurl {
+>          url = "https://gitlab.com/gitlab-org/libpg_query/-/archive/gitlab-10-1.0.3/libpg_query-gitlab-10-1.0.3.tar.gz";
+> -        sha256 = "1519x4v6wrk189mjg4hlfah0f7hjy3syg8kk8b6g644gdspzs26j";
+> +        sha256 = "0000000000000000000000000000000000000000000000000000";
 
-  1 package built:
-
-- rtsp-simple-server <https://gist.github.com/46da42488eb0ac5ba12dfc4889f5cf8d>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/servers/rtsp-simple-server/default.nix:22:3:
-```
-   |
-22 |   buildFlagsArray = [
-   |   ^
-```
+This… looks weird? Does this just not get evaluated?
