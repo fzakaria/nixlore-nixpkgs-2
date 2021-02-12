@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lice: 0.4 -> 0.6
-Date: Fri, 12 Feb 2021 12:33:09 +0000
-Message-ID: <112895.c778169231@nixpkgs.nixlore.dev>
+Date: Fri, 12 Feb 2021 12:33:10 +0000
+Message-ID: <112895.c778169235@nixpkgs.nixlore.dev>
 In-Reply-To: <112895@nixpkgs.nixlore.dev>
 References: <112895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112895#issuecomment-778169231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112895#issuecomment-778169235
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112895` at 9bc90032 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112895` at 9bc90032 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- lice <https://gist.github.com/60d331066bd46439d1f7be82a5987f5a>
+- lice <https://gist.github.com/f98ff2cb69fbb18d53ef6f8a922ac398>
 
   2 suggestions:
 
