@@ -1,57 +1,54 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/28] ncpamixer: cleanup, add SuperSandro2000 as maintainer
-Date: Fri, 12 Feb 2021 04:41:52 +0000
-Message-ID: <112855.patch.5d423221844a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/28] zoxide: cleanup, add SuperSandro2000 as maintainer
+Date: Fri, 12 Feb 2021 04:41:53 +0000
+Message-ID: <112855.patch.713951893dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <112855@nixpkgs.nixlore.dev>
 References: <112855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/5d423221844a951a388d3300ae5e97a5c0d49e3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/713951893dbc874a48f0a4c8aa5439d09c8e1f6b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ncpamixer/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/tools/misc/zoxide/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/ncpamixer/default.nix b/pkgs/applications/audio/ncpamixer/default.nix
-index 70acc81404e5..aca96ef5da35 100644
---- a/pkgs/applications/audio/ncpamixer/default.nix
-+++ b/pkgs/applications/audio/ncpamixer/default.nix
-@@ -1,7 +1,6 @@
- { lib, stdenv, fetchFromGitHub, cmake, ncurses, libpulseaudio, pkg-config }:
- 
- stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
+index c5ca2965e9dd..1e1ec8723bfc 100644
+--- a/pkgs/tools/misc/zoxide/default.nix
++++ b/pkgs/tools/misc/zoxide/default.nix
+@@ -4,7 +4,6 @@
+ , rustPlatform
+ , withFzf ? true
+ , fzf
 -
-   pname = "ncpamixer";
-   version = "1.3.3.1";
+   # checkInputs
+ , fish
+ , powershell
+@@ -13,12 +12,10 @@
+ , xonsh
+ , zsh
+ }:
+-let
+-  version = "0.5.0";
+-in
+-rustPlatform.buildRustPackage {
++
++rustPlatform.buildRustPackage rec {
+   pname = "zoxide";
+-  inherit version;
++  version = "0.5.0";
  
-@@ -12,15 +11,12 @@ stdenv.mkDerivation rec {
-     sha256 = "1v3bz0vpgh18257hdnz3yvbnl51779g1h5b265zgc21ks7m1jw5z";
-   };
- 
--  buildInputs = [ ncurses libpulseaudio ];
-   nativeBuildInputs = [ cmake pkg-config ];
- 
--  configurePhase = ''
--    make PREFIX=$out build/Makefile
--  '';
-+  buildInputs = [ ncurses libpulseaudio ];
- 
--  buildPhase = ''
--    make build
-+  configurePhase = ''
-+    make PREFIX=$out USE_WIDE=1 RELEASE=1 build/Makefile
-   '';
- 
-   meta = with lib; {
-@@ -28,6 +24,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/fulhax/ncpamixer";
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ StijnDW ];
-+    maintainers = with maintainers; [ StijnDW SuperSandro2000 ];
+   src = fetchFromGitHub {
+     owner = "ajeetdsouza";
+@@ -55,6 +52,6 @@ rustPlatform.buildRustPackage {
+     description = "A fast cd command that learns your habits";
+     homepage = "https://github.com/ajeetdsouza/zoxide";
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ ysndr cole-h ];
++    maintainers = with maintainers; [ ysndr cole-h SuperSandro2000 ];
    };
  }
