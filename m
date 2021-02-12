@@ -1,22 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asteval: 0.9.21 -> 0.9.22
-Date: Fri, 12 Feb 2021 07:27:55 +0000
-Message-ID: <112865.c778028974@nixpkgs.nixlore.dev>
-In-Reply-To: <112865@nixpkgs.nixlore.dev>
-References: <112865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libaom: only disable cpu detectio on arm64 and do it as recommended
+Date: Fri, 12 Feb 2021 07:32:19 +0000
+Message-ID: <112866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112865#issuecomment-778028974
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112866
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built:
+Having `OFF` instead of `0` makes x86_64 build unhappy.
 
-- jrnl
-- python37Packages.asteval
-- python38Packages.asteval
-- python39Packages.asteval
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64 and x86_64)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112866
+base-commit: a115355b20054db2dba9e10ecf95ddef4282e11e
