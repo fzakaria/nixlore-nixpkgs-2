@@ -1,43 +1,45 @@
-From: "jdupak" <jdupak@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rofi-calc is broken (edit: how to install rofi-calc)
-Date: Fri, 12 Feb 2021 20:28:50 +0000
-Message-ID: <112938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] pkgsCross.musl32: fix a few basic package
+Date: Fri, 12 Feb 2021 20:30:12 +0000
+Message-ID: <112939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112938
-X-GitHub-Login: jdupak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112939
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Package rofi-calc does not add calc ability to rofi. Seem like it does not modify rofi. See screenshot for details.
+A rebase of https://github.com/NixOS/nixpkgs/pull/89471 on current staging, fixing some patches.
 
-I am still not entirely sure, how plugins are supposed to work in nix, so I was not able to debug deeper.
+Fixes https://github.com/NixOS/nixpkgs/issues/88554 for gcc6 7 8.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -iA nixpkgs.rofi nixpkgs.rofi-calc`
-2. `rofi -show calc -modi calc -no-show-match -no-sort`
+cc @wfranzini @matthewbauer  @nagisa @NixOS/exotic-platform-maintainers
 
-**Expected behavior**
-Rofi opens with calculator.
+Tested by building
+```
+nix-build . -A pkgsCross.musl32.libsodium -A pkgsCross.musl32.libgcrypt -A pkgsCross.musl32.openssl -A pkgsCross.musl32.audit -A pkgsCross.musl64.openssl -A pkgsCross.musl32.gcc7 -A gcc7
+```
+###### Motivation for this change
 
-**Screenshots**
-![image](https://user-images.githubusercontent.com/22683640/107819148-f93d9d80-6d78-11eb-9386-11ee2df936b2.png)
+I occasionally use `pkgsCross.musl32`.
 
-**Notify maintainers**
-@luc65r
-@albakham
+Note: I don't fully understand the stackprotector patches, I only rebased them without much thought.
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.89-1-MANJARO, Manjaro Linux, noversion`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(viper): `"home-manager, nixpkgs-21.03pre259350.2ae527c50e0"`
- - nixpkgs: `/home/viper/.nix-defexpr/channels/nixpkgs`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/112938
+GitHub: https://github.com/NixOS/nixpkgs/pull/112939
+base-commit: 0667f269fc138184d930d606b2a1dc4e9e6187f7
