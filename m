@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] flashbench: 2012-06-06 -> 2020-01-23
-Date: Fri, 12 Feb 2021 12:55:32 +0000
-Message-ID: <112897.c778179129@nixpkgs.nixlore.dev>
+Date: Fri, 12 Feb 2021 12:55:38 +0000
+Message-ID: <112897.c778179176@nixpkgs.nixlore.dev>
 In-Reply-To: <112897@nixpkgs.nixlore.dev>
 References: <112897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112897#issuecomment-778179129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112897#issuecomment-778179176
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112897` at ee7a1d1b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112897` at ee7a1d1b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- flashbench <https://gist.github.com/1fae56b6ef0198fbde5947fcbcd5b986>
+- flashbench <https://gist.github.com/a8c22e493f5a38cf73a6718094fb8607>
 
   2 suggestions:
 
