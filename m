@@ -1,48 +1,24 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: set localstatedir
-Date: Fri, 12 Feb 2021 10:44:50 +0000
-Message-ID: <112886.patch.cb3731a9cad2@nixpkgs.nixlore.dev>
-In-Reply-To: <112886@nixpkgs.nixlore.dev>
-References: <112886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dbus: support dbus-broker
+Date: Fri, 12 Feb 2021 10:45:29 +0000
+Message-ID: <112879.c778120549@nixpkgs.nixlore.dev>
+In-Reply-To: <112879@nixpkgs.nixlore.dev>
+References: <112879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112886/commits/cb3731a9cad23d314df8dbce6a0d8521b6794661
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112879#issuecomment-778120549
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise qemu-qa, qemu-pr-helper, and virtiofsd, try to write to
-$out/var at runtime.
+Result of `nixpkgs-review pr 112879` at 7d69145a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/113909
-Fixes: https://github.com/NixOS/nixpkgs/pull/112886
----
- pkgs/applications/virtualization/qemu/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+  2 packages blacklisted:
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 84604c65579f..c04d3b339452 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -101,6 +101,12 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # Otherwise tries to ensure /var/run exists.
-+  postPatch = ''
-+    sed -i "/install_subdir('run', install_dir: get_option('localstatedir'))/d" \
-+        qga/meson.build
-+  '';
-+
-   preConfigure = ''
-     unset CPP # intereferes with dependency calculation
-     # this script isn't marked as executable b/c it's indirectly used by meson. Needed to patch its shebang
-@@ -119,6 +125,7 @@ stdenv.mkDerivation rec {
-       "--enable-docs"
-       "--enable-tools"
-       "--enable-guest-agent"
-+      "--localstatedir=/var"
-       "--sysconfdir=/etc"
-     ]
-     ++ optional numaSupport "--enable-numa"
+- tests.nixos-functions.nixos-test
+- tests.nixos-functions.nixosTest-test
+
+  1 package built:
+
+- dbus-broker <https://gist.github.com/c4465e5a69dc8409cf7e566d8141646a>
