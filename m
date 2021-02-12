@@ -1,72 +1,57 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/28] colordiff: build from source, cleanup, take maintainership
-Date: Fri, 12 Feb 2021 04:42:09 +0000
-Message-ID: <112855.patch.ca45892b9f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/28] pup: 0.4.0 -> unstable-2019-09-19
+Date: Fri, 12 Feb 2021 04:42:10 +0000
+Message-ID: <112855.patch.a1cfe2a07e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <112855@nixpkgs.nixlore.dev>
 References: <112855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/ca45892b9f32453206097a5ed5507ac63774c352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/a1cfe2a07e3e8ca51b98a197902a80b86ef2f7c0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/colordiff/default.nix | 36 +++++++++++++++++----------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+ pkgs/development/tools/pup/default.nix | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/text/colordiff/default.nix b/pkgs/tools/text/colordiff/default.nix
-index 04d41b74db0f..364d3c6edc45 100644
---- a/pkgs/tools/text/colordiff/default.nix
-+++ b/pkgs/tools/text/colordiff/default.nix
-@@ -1,26 +1,36 @@
--{ lib, stdenv, fetchurl, perl /*, xmlto */}:
-+{ lib, stdenv, fetchFromGitHub, docbook_xml_dtd_412, docbook_xsl, perl, w3m, xmlto }:
+diff --git a/pkgs/development/tools/pup/default.nix b/pkgs/development/tools/pup/default.nix
+index 13e8c233ec39..018232b3f40a 100644
+--- a/pkgs/development/tools/pup/default.nix
++++ b/pkgs/development/tools/pup/default.nix
+@@ -1,21 +1,22 @@
+-{ lib, buildGoPackage, fetchgit }:
++{ lib, buildGoModule, fetchFromGitHub }:
  
- stdenv.mkDerivation rec {
--  name = "colordiff-1.0.19";
-+  pname = "colordiff";
-+  version = "1.0.19";
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "pup";
+-  version = "0.4.0";
+-  rev = "v${version}";
++  version = "unstable-2019-09-19";
  
--  src = fetchurl {
--    urls = [
--      "https://www.colordiff.org/${name}.tar.gz"
--      "http://www.colordiff.org/archive/${name}.tar.gz"
--    ];
--    sha256 = "069vzzgs7b44bmfh3ks2psrdb26s1w19gp9w4xxbgi7nhx6w3s26";
+-  goPackagePath = "github.com/ericchiang/pup";
+-
+-  src = fetchgit {
+-    inherit rev;
+-    url = "https://${goPackagePath}";
+-    sha256 = "0mnhw0yph5fvcnrcmj1kfbyw1a4lcg3k9f6y28kf44ihlq8h1dfz";
 +  src = fetchFromGitHub {
-+    owner = "daveewart";
-+    repo = "colordiff";
-+    rev = "v${version}";
-+    sha256 = "1v7s1yn0qvn08iwm5js8mxn442392qyr7s9ij506byfd497ag7qk";
++    owner = "ericchiang";
++    repo = "pup";
++    rev = "681d7bb639334bf485476f5872c5bdab10931f9a";
++    sha256 = "1hx1k0qlc1bq6gg5d4yprn4d7kvqzagg6mi5mvb39zdq6c4y17vr";
    };
  
--  buildInputs = [ perl /* xmlto */ ];
-+  nativeBuildInputs = [ docbook_xml_dtd_412 docbook_xsl perl w3m xmlto ];
- 
--  dontBuild = 1; # do not build doc yet.
-+  buildInputs = [ perl ];
- 
--  installPhase = ''make INSTALL_DIR=/bin MAN_DIR=/share/man/man1 DESTDIR="$out" install'';
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace 'TMPDIR=colordiff-''${VERSION}' ""
-+  '';
++  vendorSha256 = null;
 +
-+  installFlags = [
-+    "INSTALL_DIR=/bin"
-+    "MAN_DIR=/share/man/man1"
-+    "DESTDIR=${placeholder "out"}"
-+  ];
- 
    meta = with lib; {
-     description = "Wrapper for 'diff' that produces the same output but with pretty 'syntax' highlighting";
-     homepage = "https://www.colordiff.org/";
--    license = licenses.gpl3;
--    platforms = platforms.linux ++ platforms.darwin;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
+-    description = "Streaming HTML processor/selector";
++    description = "Parsing HTML at the command line";
++    homepage = "https://github.com/ericchiang/pup";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ yegortimoshenko ];
++    maintainers = with maintainers; [ yegortimoshenko SuperSandro2000 ];
    };
  }
