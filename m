@@ -1,31 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dictdDBs.wiktionary: 20161001 -> 20210201; refactor
-Date: Fri, 12 Feb 2021 10:42:54 +0000
-Message-ID: <112885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.licenses.fdl11Plus: init
+Date: Fri, 12 Feb 2021 10:42:55 +0000
+Message-ID: <112885.patch.56de41bc8043@nixpkgs.nixlore.dev>
+In-Reply-To: <112885@nixpkgs.nixlore.dev>
+References: <112885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112885/commits/56de41bc8043ad9274a9297f5cebfc389dc9edda
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112885
-base-commit: 5ea8bde3e7384026259365d1e31e0b5aaa4c6b9d
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 830cb95aff94..ee136c7337c1 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -306,6 +306,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "GNU Free Documentation License v1.1 only";
+   };
+ 
++  fdl11Plus = spdx {
++    spdxId = "GFDL-1.1-or-later";
++    fullName = "GNU Free Documentation License v1.1 or later";
++  };
++
+   fdl12Only = spdx {
+     spdxId = "GFDL-1.2-only";
+     fullName = "GNU Free Documentation License v1.2 only";
