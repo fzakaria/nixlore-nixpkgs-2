@@ -1,32 +1,93 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.py-cid: init at 0.3.0
-Date: Fri, 12 Feb 2021 20:34:38 +0000
-Message-ID: <112940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-cid: init at 0.3.0
+Date: Fri, 12 Feb 2021 20:34:39 +0000
+Message-ID: <112940.patch.74a5c3bebae8@nixpkgs.nixlore.dev>
+In-Reply-To: <112940@nixpkgs.nixlore.dev>
+References: <112940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112940/commits/74a5c3bebae89e96d9a249cffdf90e842ba21106
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds py-cid from https://github.com/ipld/py-cid.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112940
-base-commit: 8a7eadc7082fbc56273484327ba974a1535bcc94
+ .../python-modules/py-cid/default.nix         | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-cid/default.nix
+
+diff --git a/pkgs/development/python-modules/py-cid/default.nix b/pkgs/development/python-modules/py-cid/default.nix
+new file mode 100644
+index 000000000000..86c2e80601f6
+--- /dev/null
++++ b/pkgs/development/python-modules/py-cid/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++, base58
++, py-multibase
++, py-multicodec
++, morphys
++, py-multihash
++, hypothesis
++}:
++
++buildPythonPackage rec {
++  pname = "py-cid";
++  version = "0.3.0";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "ipld";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-aN7ee25ghKKa90+FoMDCdGauToePc5AzDLV3tONvh4U=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "base58>=1.0.2,<2.0" "base58>=1.0.2" \
++      --replace "py-multihash>=0.2.0,<1.0.0" "py-multihash>=0.2.0" \
++      --replace "'pytest-runner'," ""
++  '';
++
++  propagatedBuildInputs = [
++    base58
++    py-multibase
++    py-multicodec
++    morphys
++    py-multihash
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    hypothesis
++  ];
++
++  pythonImportsCheck = [ "cid" ];
++
++  meta = with lib; {
++    description = "Self-describing content-addressed identifiers for distributed systems implementation in Python";
++    homepage = "https://github.com/ipld/py-cid";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Luflosi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 17f6624c42ea..519de9f53b67 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5315,6 +5315,8 @@ in {
+ 
+   pycparser = callPackage ../development/python-modules/pycparser { };
+ 
++  py-cid = callPackage ../development/python-modules/py-cid { };
++
+   py-cpuinfo = callPackage ../development/python-modules/py-cpuinfo { };
+ 
+   pycrc = callPackage ../development/python-modules/pycrc { };
