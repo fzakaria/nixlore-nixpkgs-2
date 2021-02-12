@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyvesync: init at 1.3.1
-Date: Fri, 12 Feb 2021 19:18:25 +0000
-Message-ID: <112935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyvesync: init at 1.3.1
+Date: Fri, 12 Feb 2021 19:18:26 +0000
+Message-ID: <112935.patch.50ff1594733c@nixpkgs.nixlore.dev>
+In-Reply-To: <112935@nixpkgs.nixlore.dev>
+References: <112935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112935/commits/50ff1594733c245ea84a298dff9ed4c6b2906310
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library to manage Etekcity Devices and Levoit Air Purifier
-
-https://github.com/webdjoe/pyvesync
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112935
-base-commit: 252da62f1871d07c4007299814c4f0958d2fe0bd
+ .../python-modules/pyvesync/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyvesync/default.nix
+
+diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
+new file mode 100644
+index 000000000000..393170cfb9f0
+--- /dev/null
++++ b/pkgs/development/python-modules/pyvesync/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pyvesync";
++  version = "1.3.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "02fpbyg46mlpc2c1j4zylw9a1h6bacxvigrl3cndsf6fxlhfx15z";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # Test are not available (not in PyPI tarball and there are no GitHub releases)
++  doCheck = false;
++  pythonImportsCheck = [ "pyvesync" ];
++
++  meta = with lib; {
++    description = "Python library to manage Etekcity Devices and Levoit Air Purifier";
++    homepage = "https://github.com/webdjoe/pyvesync";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 23dd4638b989..f14b9b853d66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6534,6 +6534,8 @@ in {
+ 
+   pyvera = callPackage ../development/python-modules/pyvera { };
+ 
++  pyvesync = callPackage ../development/python-modules/pyvesync { };
++
+   pyvex = callPackage ../development/python-modules/pyvex { };
+ 
+   pyviz-comms = callPackage ../development/python-modules/pyviz-comms { };
