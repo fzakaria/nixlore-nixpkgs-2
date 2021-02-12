@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild, nixos-install: backport to 20.09: pass through impure flag
-Date: Fri, 12 Feb 2021 12:31:59 +0000
-Message-ID: <112128.c778168690@nixpkgs.nixlore.dev>
-In-Reply-To: <112128@nixpkgs.nixlore.dev>
-References: <112128@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable does not set the `backspace` option
+Date: Fri, 12 Feb 2021 12:54:25 +0000
+Message-ID: <112150.c778178666@nixpkgs.nixlore.dev>
+In-Reply-To: <112150@nixpkgs.nixlore.dev>
+References: <112150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112128#issuecomment-778168690
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112150#issuecomment-778178666
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see why it's wrong to backport 3ad3041918cdde96ddda60fc0950a13c7d48f954 as well though.
+> I just can say that most users are used to the defaults set by neovim and vim_configurable's behaviour may surprise them.
+
+Neovim was created because some changes were too hard to get into vim, if we leverage nixos to make vim look like neovim, I feel it's not respectful of vim users ? If people prefer neovim, can't they use that instead ?
