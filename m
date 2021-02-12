@@ -1,34 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngspice: 33 -> 34
-Date: Fri, 12 Feb 2021 23:00:58 +0000
-Message-ID: <112945.c778502404@nixpkgs.nixlore.dev>
-In-Reply-To: <112945@nixpkgs.nixlore.dev>
-References: <112945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.49.0 -> 1.50.0
+Date: Fri, 12 Feb 2021 23:01:58 +0000
+Message-ID: <112792.rc575565629@nixpkgs.nixlore.dev>
+In-Reply-To: <112792.rc575563301@nixpkgs.nixlore.dev>
+References: <112792@nixpkgs.nixlore.dev> <112792.rc575563301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112945#issuecomment-778502404
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112792#discussion_r575565629
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112945` at edba482e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10715,14 +10715,14 @@ in
+>    rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+>    };
+> -  rust_1_49 = callPackage ../development/compilers/rust/1_49.nix {
+> +  rust_1_50 = callPackage ../development/compilers/rust/1_50.nix {
 
-  3 packages built:
+We usually only expose the latest rustc compiler.
 
-- ngspice <https://gist.github.com/0f136af6fcd3efe81068583f6ffd5040>
-- qucs-s <https://gist.github.com/43059e5725bc65c9877819f324040de6>
-- xcircuit <https://gist.github.com/9924301f7539caecd35e0671b73ffaa9>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/electronics/ngspice/default.nix:32:5:
-```
-   |
-32 |     license = with licenses; [ "BSD" gpl2 ];
-   |     ^
-```
+Also, with rust, there's no immediate reason to keep older versions, as rust has a solid backwards compatibility model.
