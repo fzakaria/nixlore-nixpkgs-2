@@ -1,54 +1,34 @@
-From: "jgarte" <jgarte@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: element-desktop: cannot search for my encrypted messages because it was built without Seshat and Keytar
-Date: Fri, 12 Feb 2021 22:57:36 +0000
-Message-ID: <112946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngspice: 33 -> 34
+Date: Fri, 12 Feb 2021 23:00:58 +0000
+Message-ID: <112945.c778502404@nixpkgs.nixlore.dev>
+In-Reply-To: <112945@nixpkgs.nixlore.dev>
+References: <112945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112946
-X-GitHub-Login: jgarte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112945#issuecomment-778502404
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Hi, I'm running into a bug in `element-desktop` where I get the following message in various rooms: __Use the Desktop app to search encrypted messages__. 
+Result of `nixpkgs-review pr 112945` at edba482e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My element-desktop debug log says:
+  3 packages built:
 
-`2021-02-12T20:17:53.520Z I EventIndex: Event indexing isn't installed for the platform, not initializing.`
+- ngspice <https://gist.github.com/0f136af6fcd3efe81068583f6ffd5040>
+- qucs-s <https://gist.github.com/43059e5725bc65c9877819f324040de6>
+- xcircuit <https://gist.github.com/9924301f7539caecd35e0671b73ffaa9>
 
-**Expected behavior**
-I expect to be able to search my encrypted messages.
+  1 suggestion:
 
-**Additional context**
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-From my discussion with upstream devs on #element:matrix.org:
- 
-> I suggest contacting the maintainer of that as they built it without Seshat hence it cannot act as a search index for your encrypted messages
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-# missing dependencies
-
-[node-keytar](https://github.com/atom/node-keytar)
-[seshat](https://github.com/matrix-org/seshat)
-
-https://github.com/vector-im/element-desktop#building
-
-**Notify maintainers**
-@Ma27 @claudiiii  @r-ryantm 
-
-**Metadata**
-```nix
-$ nix-shell -p nix-info --run "nix-info -m
-> "
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.95, NixOS, 20.09.2996.002c001ab6f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(jgart): `"small-21.03pre268368.a007152316a, u-21.03pre268255.e5b478271ea, uu-21.03pre268206.536fe36e23a"`
- - channels(root): `"nixos-20.09.2996.002c001ab6f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Near pkgs/applications/science/electronics/ngspice/default.nix:32:5:
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112946
+   |
+32 |     license = with licenses; [ "BSD" gpl2 ];
+   |     ^
+```
