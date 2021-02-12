@@ -1,70 +1,70 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] codespell: enable tests
-Date: Fri, 12 Feb 2021 23:25:02 +0000
-Message-ID: <112949.patch.a4ea4d268972@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aspell-python: init at 1.15
+Date: Fri, 12 Feb 2021 23:25:03 +0000
+Message-ID: <112949.patch.d999a09b2467@nixpkgs.nixlore.dev>
 In-Reply-To: <112949@nixpkgs.nixlore.dev>
 References: <112949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112949/commits/a4ea4d268972120ce5034d2c69ed2f83c4891f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112949/commits/d999a09b24679eb468308693b96660f23a48d63f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/codespell/default.nix      | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ .../python-modules/aspell-python/default.nix  | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aspell-python/default.nix
 
-diff --git a/pkgs/development/python-modules/codespell/default.nix b/pkgs/development/python-modules/codespell/default.nix
-index 7efb08c2c67b..e1aa8252d13b 100644
---- a/pkgs/development/python-modules/codespell/default.nix
-+++ b/pkgs/development/python-modules/codespell/default.nix
-@@ -1,31 +1,31 @@
--{ lib, buildPythonApplication, fetchPypi, pytest, chardet }:
-+{ lib, buildPythonApplication, fetchFromGitHub, pytestCheckHook, pytest-cov, pytest-dependency, aspell-python, aspellDicts, chardet }:
- 
- buildPythonApplication rec {
-   pname = "codespell";
-   version = "2.0.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "dd9983e096b9f7ba89dd2d2466d1fc37231d060f19066331b9571341363c77b8";
-+  src = fetchFromGitHub {
-+    owner = "codespell-project";
-+    repo = "codespell";
-+    rev = "v${version}";
-+    sha256 = "187g26s3wzjmvdx9vjabbnajpbg0s9klixyv6baymmgz9lrcv4ln";
-   };
- 
--  # no tests in pypi tarball
--  doCheck = false;
--  checkInputs = [ pytest chardet ];
--  checkPhase = ''
--    # We don't want to be affected by the presence of these
--    rm -r codespell_lib setup.cfg
--    # test_command assumes too much about the execution environment
--    pytest --pyargs codespell_lib.tests -k "not test_command"
-+  checkInputs = [ aspell-python chardet pytestCheckHook pytest-cov pytest-dependency ];
+diff --git a/pkgs/development/python-modules/aspell-python/default.nix b/pkgs/development/python-modules/aspell-python/default.nix
+new file mode 100644
+index 000000000000..1d6c7b45d15b
+--- /dev/null
++++ b/pkgs/development/python-modules/aspell-python/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27, aspell, aspellDicts, python }:
 +
-+  preCheck = ''
++buildPythonPackage rec {
++  pname = "aspell-python";
++  version = "1.15";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "aspell-python-py3";
++    extension = "tar.bz2";
++    sha256 = "13dk3jrvqmfvf2w9b8afj37d8bh32kcx295lyn3z7r8qch792hi0";
++  };
++
++  buildInputs = [ aspell ];
++
++  checkPhase = ''
 +    export ASPELL_CONF="dict-dir ${aspellDicts.en}/lib/aspell"
-   '';
- 
-+  # tries to run not rully installed script
-+  disabledTests = [ "test_command" ];
++    export HOME=$(mktemp -d)
++    ${python.interpreter} test/unittests.py
++  '';
 +
-   pythonImportsCheck = [ "codespell_lib" ];
- 
--  meta = {
++  pythonImportsCheck = [ "aspell" ];
++
 +  meta = with lib; {
-     description = "Fix common misspellings in source code";
-     homepage = "https://github.com/codespell-project/codespell";
--    license = with lib.licenses; [ gpl2 cc-by-sa-30 ];
--    maintainers = with lib.maintainers; [ johnazoidberg ];
--    platforms = lib.platforms.all;
-+    license = with licenses; [ gpl2Only cc-by-sa-30 ];
-+    maintainers = with maintainers; [ johnazoidberg SuperSandro2000 ];
-   };
- }
++    description = "Python wrapper for aspell (C extension and python version)";
++    homepage = "https://github.com/WojciechMula/aspell-python";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 17f6624c42ea..cc0ab7e8c8f3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -461,6 +461,8 @@ in {
+ 
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
+ 
++  aspell-python = callPackage ../development/python-modules/aspell-python { };
++
+   aspy-yaml = callPackage ../development/python-modules/aspy.yaml { };
+ 
+   asteval = callPackage ../development/python-modules/asteval { };
