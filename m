@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] postgresql_12: 12.5 -> 12.6
-Date: Fri, 12 Feb 2021 03:48:36 +0000
-Message-ID: <112853.patch.444a5b5a0594@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] postgresql_13: 13.1 -> 13.2
+Date: Fri, 12 Feb 2021 03:48:37 +0000
+Message-ID: <112853.patch.a039c085c1e0@nixpkgs.nixlore.dev>
 In-Reply-To: <112853@nixpkgs.nixlore.dev>
 References: <112853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112853/commits/444a5b5a05949a1b917e475607434e4956582b7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112853/commits/a039c085c1e01625fc6a3e7c7283d9955ee55a93
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.postgresql.org/docs/12/release-12-6.html
+Release notes: https://www.postgresql.org/docs/13/release-13-2.html
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index f93af94f75dc..3737613ea768 100644
+index 3737613ea768..d2f87295fbba 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -228,9 +228,9 @@ in self: {
+@@ -237,9 +237,9 @@ in self: {
    };
  
-   postgresql_12 = self.callPackage generic {
--    version = "12.5";
-+    version = "12.6";
-     psqlSchema = "12";
--    sha256 = "15gzg778da23sbfmy7sqg443f9ny480301lm7i3vay4m3ls2a3dx";
-+    sha256 = "028asz92mi3706zabfs8w9z03mzyx62d1l71qy9zdwfabj6xjzfz";
-     this = self.postgresql_12;
-     thisAttr = "postgresql_12";
+   postgresql_13 = self.callPackage generic {
+-    version = "13.1";
++    version = "13.2";
+     psqlSchema = "13";
+-    sha256 = "07z6zwr58dckaa97yl9ml240z83d1lhgaxw9aq49i8lsp21mqd0j";
++    sha256 = "1z5d847jnajcfr3wa6jn52a8xjhamvwzmz18xlm5nvxqip8grmsz";
+     this = self.postgresql_13;
+     thisAttr = "postgresql_13";
      inherit self;
