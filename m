@@ -1,33 +1,33 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "Dave Gallant" <davegallant@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
-Date: Fri, 12 Feb 2021 14:57:51 +0000
-Message-ID: <112909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
+Date: Fri, 12 Feb 2021 14:57:52 +0000
+Message-ID: <112909.patch.2c9b606792bd@nixpkgs.nixlore.dev>
+In-Reply-To: <112909@nixpkgs.nixlore.dev>
+References: <112909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909/commits/2c9b606792bd3eaa631b03c9dbbee64218b6cef3
 X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package was months out of date.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112909
-base-commit: 660333ed26ec0c6b0e3e11949806c1080356928f
+ .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+index c49f798899fe..1bc7934e8f64 100644
+--- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
++++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+@@ -37,8 +37,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
+   mktplcRef = {
+     name = "vsliveshare";
+     publisher = "ms-vsliveshare";
+-    version = "1.0.2902";
+-    sha256 = "0fx2vi0wxamcwqcgcx7wpg8hi7f1c2pibrmd2qy2whilpsv3gzmb";
++    version = "1.0.3629";
++    sha256 = "sha256-fwdD3gXI6VRIOLNvqadE1dVOjFxDOtfTKN6Ox1VAe9M=";
+   };
+ }).overrideAttrs(attrs: {
+   buildInputs = attrs.buildInputs ++ libs ++ [ autoPatchelfHook bash file makeWrapper ];
