@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: fix Darwin build
-Date: Fri, 12 Feb 2021 15:15:16 +0000
-Message-ID: <112874.merged.1613142916@nixpkgs.nixlore.dev>
-In-Reply-To: <112874@nixpkgs.nixlore.dev>
-References: <112874@nixpkgs.nixlore.dev>
+Subject: Re: Include support for rootless container and user creation in oci-containers
+Date: Fri, 12 Feb 2021 15:16:32 +0000
+Message-ID: <112902.c778255234@nixpkgs.nixlore.dev>
+In-Reply-To: <112902@nixpkgs.nixlore.dev>
+References: <112902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112902#issuecomment-778255234
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cfe40a5dcec8411bd35238ca9ba6105adaf3027.
+> But would it be a problem to have this only for Podman?
+
+No, but no other options are only supported by one backend at the moment. Ideally we'd only have options compatible with both.
+
+> Perhaps, Docker 20.10 supports rootless mode, despite having some limitations it seems usable.
+
+That's news to me. Great!
