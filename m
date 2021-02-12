@@ -1,23 +1,36 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers: remove andreabedini
-Date: Fri, 12 Feb 2021 06:55:10 +0000
-Message-ID: <112863.rc575020116@nixpkgs.nixlore.dev>
-In-Reply-To: <112863.patch.91c180188fd7@nixpkgs.nixlore.dev>
-References: <112863@nixpkgs.nixlore.dev> <112863.patch.91c180188fd7@nixpkgs.nixlore.dev>
+Subject: update wayland 1.18.0 -> 1.19.0
+Date: Fri, 12 Feb 2021 06:59:40 +0000
+Message-ID: <112864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112863#discussion_r575020116
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112864
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
-> @@ -30,6 +30,6 @@ buildPythonPackage rec {
->      homepage = "https://github.com/awslabs/serverless-application-model";
->      description = "Python library to transform SAM templates into AWS CloudFormation templates";
->      license = lib.licenses.asl20;
-> -    maintainers = [ lib.maintainers.andreabedini ];
-> +    maintainers = [ ];
+###### Checklist
 
-Just delete this line instead of leaving it as an empty list
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: wayland
+
+current version: 1.18.0
+desired version: 1.19.0
+
+###### Notify maintainers
+
+maintainers:
+@primeos
+@codyopel
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/112864
