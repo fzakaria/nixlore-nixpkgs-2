@@ -1,33 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foot: 1.6.3 -> 1.6.4
-Date: Fri, 12 Feb 2021 22:33:21 +0000
-Message-ID: <112944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foot: 1.6.2 -> 1.6.3
+Date: Fri, 12 Feb 2021 22:33:22 +0000
+Message-ID: <112944.patch.aa91dda15c74@nixpkgs.nixlore.dev>
+In-Reply-To: <112944@nixpkgs.nixlore.dev>
+References: <112944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112944/commits/aa91dda15c74f3a80d970dd86a09b6160946af2b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes and new configuration option: <https://codeberg.org/dnkl/foot/releases/tag/1.6.4>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112944
-base-commit: fe4cfcfc19881b8f0ad68d633823aad9f6f6fc09
+ pkgs/applications/terminal-emulators/foot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
+index b9a8316794ab..63642af708f6 100644
+--- a/pkgs/applications/terminal-emulators/foot/default.nix
++++ b/pkgs/applications/terminal-emulators/foot/default.nix
+@@ -21,7 +21,7 @@
+ }:
+ 
+ let
+-  version = "1.6.3";
++  version = "1.6.4";
+ 
+   # build stimuli file for PGO build and the script to generate it
+   # independently of the foot's build, so we can cache the result
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://codeberg.org/dnkl/${pname}/archive/${version}.tar.gz";
+-    sha256 = "0rm7w29wf3gipf69qf7s42qw8857z74gsigrpz9g6vvd1x58f03m";
++    sha256 = "0awv53l3039s1rnkhdkzc0gwawlnd1m8cl4qhaijhxzzq68w0dfb";
+   };
+ 
+   nativeBuildInputs = [
