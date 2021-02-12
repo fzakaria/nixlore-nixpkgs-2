@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agate: 2.4.1 -> 2.5.0
-Date: Fri, 12 Feb 2021 22:45:35 +0000
-Message-ID: <112922.merged.1613169935@nixpkgs.nixlore.dev>
-In-Reply-To: <112922@nixpkgs.nixlore.dev>
-References: <112922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.49.0 -> 1.50.0
+Date: Fri, 12 Feb 2021 22:54:54 +0000
+Message-ID: <112792.rc575563301@nixpkgs.nixlore.dev>
+In-Reply-To: <112792.patch.70dd7b038bf1@nixpkgs.nixlore.dev>
+References: <112792@nixpkgs.nixlore.dev> <112792.patch.70dd7b038bf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112922
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112792#discussion_r575563301
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a391ccb24abe0f376344c2f196d937704a607a7c.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10715,14 +10715,14 @@ in
+>    rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+>    };
+> -  rust_1_49 = callPackage ../development/compilers/rust/1_49.nix {
+> +  rust_1_50 = callPackage ../development/compilers/rust/1_50.nix {
+
+Why get rid of 1.49?
