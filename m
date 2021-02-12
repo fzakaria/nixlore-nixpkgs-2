@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fderiving=5Fprotobuf:_2.7_?= =?utf-8?q?=E2=86=92_3.0.0?=
-Date: Fri, 12 Feb 2021 08:00:11 +0000
-Message-ID: <111984.merged.1613116811@nixpkgs.nixlore.dev>
-In-Reply-To: <111984@nixpkgs.nixlore.dev>
-References: <111984@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.gcc fails to compile
+Date: Fri, 12 Feb 2021 08:18:16 +0000
+Message-ID: <111882.c778048900@nixpkgs.nixlore.dev>
+In-Reply-To: <111882@nixpkgs.nixlore.dev>
+References: <111882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111984
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111882#issuecomment-778048900
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edf3a8376e51458cb44fa282a372fec9517761c3.
+~~Oh man, it's at the *end* of the build. Thank you for the logs and reproducible command. Since this affects Redox, I might take a look this weekend, although I don't expect to figure anything out~~ EDIT: Clearly I didn't get to doing this :-/
