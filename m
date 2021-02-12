@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcr: 3.38.0 -> 3.38.1
-Date: Fri, 12 Feb 2021 09:59:12 +0000
-Message-ID: <112877.patch.fc7847cc3901@nixpkgs.nixlore.dev>
-In-Reply-To: <112877@nixpkgs.nixlore.dev>
-References: <112877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.7.4 -> 13.8.4
+Date: Fri, 12 Feb 2021 10:11:16 +0000
+Message-ID: <112836.rc575115146@nixpkgs.nixlore.dev>
+In-Reply-To: <112836.rc574922658@nixpkgs.nixlore.dev>
+References: <112836@nixpkgs.nixlore.dev> <112836.rc574922658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112877/commits/fc7847cc390162c71ca3896774a0ac9cf275b77d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112836#discussion_r575115146
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gcr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -201,14 +201,35 @@ in
+> [...]
+> -  gitlab-pg_query = attrs: lib.optionalAttrs (attrs.version == "1.3.0") {
+> +  gitlab-pg_query = attrs: if (attrs.version == "1.3.0") then {
+>      dontBuild = false;
+>      postPatch = ''
+>        sed -i 's;"https://gitlab.com.*";"${fetchurl {
+>          url = "https://gitlab.com/gitlab-org/libpg_query/-/archive/gitlab-10-1.0.3/libpg_query-gitlab-10-1.0.3.tar.gz";
+> -        sha256 = "1519x4v6wrk189mjg4hlfah0f7hjy3syg8kk8b6g644gdspzs26j";
+> +        sha256 = "0000000000000000000000000000000000000000000000000000";
 
-diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
-index 8add81e27969..92c0ec293cb2 100644
---- a/pkgs/development/libraries/gcr/default.nix
-+++ b/pkgs/development/libraries/gcr/default.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gcr";
--  version = "3.38.0";
-+  version = "3.38.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1q97pba4bzjndm1vlvicyv8mrl0n589qsw71dp8jrz2payvcfk56";
-+    sha256 = "F/yvnEqTpl+xxyuCZDuxAsEzRAhGh9WIbqZjE4aNnsk=";
-   };
- 
-   postPatch = ''
+Not sure about one gemset, but this is the global nixpkgs gem-config, so another gemset could use the old version still.
