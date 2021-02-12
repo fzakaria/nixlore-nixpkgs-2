@@ -1,15 +1,26 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: add /var/lib/nixos to pathsNeededForBoot
-Date: Fri, 12 Feb 2021 06:52:20 +0000
-Message-ID: <112823.c778014281@nixpkgs.nixlore.dev>
-In-Reply-To: <112823@nixpkgs.nixlore.dev>
-References: <112823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: remove andreabedini
+Date: Fri, 12 Feb 2021 06:52:49 +0000
+Message-ID: <112863.c778014451@nixpkgs.nixlore.dev>
+In-Reply-To: <112863@nixpkgs.nixlore.dev>
+References: <112863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112823#issuecomment-778014281
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112863#issuecomment-778014451
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse If `/var/lib` isn't persistent through boots, you should expect the UID mapping to be reset on reboot. Unless you have manually marked it as `neededForBoot`, it should be mounted after the activation script is run. Testing this shouldn't be difficult, just change some of the values in `/var/lib/nixos/uid-map` (and ensure `/etc/passwd` is not persistent), or add a new user which gets sorted (by name, alphabetically) before an existing one.
+Commit messages need to adhere to a common style. They would be:
+```
+aws-sam-cli: remove andreabedini from maintainers
+aws-sam-translator: andreabedini from maintainers
+maintainers: remove andreabedini
+```
+
+The order here is important too, since you can only remove yourself from the maintainer list once you are no longer listed in any pkgs.
+
+> There are not other maintainers for aws-sam-translator is that going to be a problem?
+
+Not really, all that means is that if it ever breaks and no one wants to deal with the breakage the package will be removed. Not an issue :)
