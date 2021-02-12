@@ -1,43 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.vim-bbye: init at 2018-03-03
-Date: Fri, 12 Feb 2021 08:49:37 +0000
-Message-ID: <112870.c778062981@nixpkgs.nixlore.dev>
-In-Reply-To: <112870@nixpkgs.nixlore.dev>
-References: <112870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eudev: 3.2.9 -> 3.2.10
+Date: Fri, 12 Feb 2021 08:49:56 +0000
+Message-ID: <112871.merged.1613119796@nixpkgs.nixlore.dev>
+In-Reply-To: <112871@nixpkgs.nixlore.dev>
+References: <112871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112870#issuecomment-778062981
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112871
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112870` at 9cdd7aed run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- spacevim <https://gist.github.com/a42e74445c0ffa57e261e379779a939b>
-- vimPlugins.vim-clap <https://gist.github.com/1d1f7a27013c4575c9a35ecbc77cef71>
-
-  2 suggestions:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license
-
-Near pkgs/misc/vim-plugins/overrides.nix:741:5:
-```
-    |
-741 |     meta.platforms = lib.platforms.all;
-    |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/misc/vim-plugins/overrides.nix:741:5:
-```
-    |
-741 |     meta.platforms = lib.platforms.all;
-    |     ^
-```
+Merged into master as 15e3cfd76fd94e7ca3028d4f71127ae673c640d2.
