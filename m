@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] llvm_11: patch to recognize Genode platform triples
-Date: Fri, 12 Feb 2021 09:30:32 +0000
-Message-ID: <112278.c778083025@nixpkgs.nixlore.dev>
-In-Reply-To: <112278@nixpkgs.nixlore.dev>
-References: <112278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild, nixos-install: backport to 20.09: pass through impure flag
+Date: Fri, 12 Feb 2021 10:33:21 +0000
+Message-ID: <112128.c778114617@nixpkgs.nixlore.dev>
+In-Reply-To: <112128@nixpkgs.nixlore.dev>
+References: <112128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112278#issuecomment-778083025
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112128#issuecomment-778114617
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I can't reopen this PR now because the changes are already on staging, even if they sit ahead of a revert commit.
+@ShamrockLee  I think you missed the manpage update for `nixos-rebuild`. Apart from that, LGTM.
