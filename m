@@ -1,19 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grisbi: 2.0.1 -> 2.0.2
-Date: Fri, 12 Feb 2021 12:46:19 +0000
-Message-ID: <112896.c778175142@nixpkgs.nixlore.dev>
-In-Reply-To: <112896@nixpkgs.nixlore.dev>
-References: <112896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git: include cvsps in git-cvsimport PATH
+Date: Fri, 12 Feb 2021 12:47:19 +0000
+Message-ID: <112888.c778175586@nixpkgs.nixlore.dev>
+In-Reply-To: <112888@nixpkgs.nixlore.dev>
+References: <112888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112896#issuecomment-778175142
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112888#issuecomment-778175586
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112896` at cba9bbf1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I thought about adding a cvsSupport option like for Subversion, but it only adds 0.1MB to the closure size, and is only added when perl support is enabled anyway, so it's not worth it.
 
-  1 package built:
+From the closure size I agree. However, `perlSupport` is unfortunately pretty much always enabled (even for `gitMinimal`) and `cvs` (a dependency of `cvsps`) fails to cross-compile on nixos-unstable:
+```
+checking for long file names... yes
+checking whether printf supports %p... configure: error: cannot run test program while cross compiling
+See `config.log' for more details.
+builder for '/nix/store/m5z3wy4hjvdsmbw2b07hbhs76ri174nz-cvs-1.12.13-aarch64-unknown-linux-gnu.drv' failed with exit code 1
+error: build of '/nix/store/m5z3wy4hjvdsmbw2b07hbhs76ri174nz-cvs-1.12.13-aarch64-unknown-linux-gnu.drv' failed
+```
 
-- grisbi <https://gist.github.com/57d0424b7dc4bd820ca7565e22471567>
+So we'd have to fix that (e.g. `pkgsCross.aarch64-multiplatform.cvsps`) first. Also: Both `cvs` and `cvsps` look pretty unmaintained (in Nixpkgs and upstream; e.g. the cvsps homepage isn't even available anymore). So adding `cvsSupport` might still be a good idea (and would be consistent with `svnSupport`).
