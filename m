@@ -1,25 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: 1.4.2 -> 1.4.4
-Date: Fri, 12 Feb 2021 03:50:27 +0000
-Message-ID: <112833.rc574975071@nixpkgs.nixlore.dev>
-In-Reply-To: <112833.rc574912183@nixpkgs.nixlore.dev>
-References: <112833@nixpkgs.nixlore.dev> <112833.rc574912183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python39Packages.fixtures: fix build
+Date: Fri, 12 Feb 2021 04:27:56 +0000
+Message-ID: <112854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112833#discussion_r574975071
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112854
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-> @@ -2,21 +2,21 @@
->  
->  buildGoModule rec {
->    pname = "tailscale";
-> -  version = "1.4.2";
-> -  tagHash = "f40ccb086c4c3f09b3cc67b7c559bd2c5d3cf953"; # from `git rev-parse v1.4.2`
-> +  version = "1.4.4";
-> +  tagHash = "f40ccb086c4c3f09b3cc67b7c559bd2c5d3cf953"; # from `git rev-parse v1.4.4`
 
-is the revision used, in this case the tag. IMHO it should be enough to reference a commit
+###### Motivation for this change
+
+Drops two tests that try to monkeypatch a classmethod, which breaks due
+to changes in Python 3.9. The project isn't really that well maintained
+anymore and Debian started dropping those two tests in November 2020, so
+let's follow suit
+
+Also separate checkInputs from propagatedBuildInputs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112854
+base-commit: 18ce8dabcdd3cd84345c87add74cb20f85dbcce3
