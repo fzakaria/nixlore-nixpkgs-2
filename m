@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.lwt:_5.3.0_=E2=86=92_5.4.0?=
-Date: Fri, 12 Feb 2021 16:42:29 +0000
-Message-ID: <112370.merged.1613148149@nixpkgs.nixlore.dev>
-In-Reply-To: <112370@nixpkgs.nixlore.dev>
-References: <112370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden_rs: 1.17.0 -> 1.19.0
+Date: Fri, 12 Feb 2021 16:46:53 +0000
+Message-ID: <112431.c778307896@nixpkgs.nixlore.dev>
+In-Reply-To: <112431@nixpkgs.nixlore.dev>
+References: <112431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112370
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112431#issuecomment-778307896
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0279876952630f87edb8957698fb7280ba499e70.
+Anything stopping this from getting merged? There's some important fixes in this release and also 1.18.
