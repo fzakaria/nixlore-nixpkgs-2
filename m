@@ -1,33 +1,20 @@
-From: "Dave Gallant" <davegallant@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
-Date: Fri, 12 Feb 2021 14:57:52 +0000
-Message-ID: <112909.patch.2c9b606792bd@nixpkgs.nixlore.dev>
-In-Reply-To: <112909@nixpkgs.nixlore.dev>
-References: <112909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.astroid: 2.4.2 -> 2.5.0
+Date: Fri, 12 Feb 2021 15:00:31 +0000
+Message-ID: <112908.rc575285717@nixpkgs.nixlore.dev>
+In-Reply-To: <112908.patch.b79f09557ef0@nixpkgs.nixlore.dev>
+References: <112908@nixpkgs.nixlore.dev> <112908.patch.b79f09557ef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909/commits/2c9b606792bd3eaa631b03c9dbbee64218b6cef3
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112908#discussion_r575285717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+> @@ -23,7 +56,9 @@ buildPythonPackage rec {
+>      ++ lib.optional (pythonOlder "3.5") typing
+>      ++ lib.optional (!isPyPy) typed-ast;
 
-diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-index c49f798899fe..1bc7934e8f64 100644
---- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-+++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-@@ -37,8 +37,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
-   mktplcRef = {
-     name = "vsliveshare";
-     publisher = "ms-vsliveshare";
--    version = "1.0.2902";
--    sha256 = "0fx2vi0wxamcwqcgcx7wpg8hi7f1c2pibrmd2qy2whilpsv3gzmb";
-+    version = "1.0.3629";
-+    sha256 = "sha256-fwdD3gXI6VRIOLNvqadE1dVOjFxDOtfTKN6Ox1VAe9M=";
-   };
- }).overrideAttrs(attrs: {
-   buildInputs = attrs.buildInputs ++ libs ++ [ autoPatchelfHook bash file makeWrapper ];
+I think we do not need typed-ast for 3.9 https://github.com/PyCQA/astroid/blob/astroid-2.4.2/astroid/__pkginfo__.py#L32
