@@ -1,21 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piston-cli: init at 1.2.1
-Date: Fri, 12 Feb 2021 15:14:12 +0000
-Message-ID: <112603.rc575295066@nixpkgs.nixlore.dev>
-In-Reply-To: <112603.patch.1ddc68333b70@nixpkgs.nixlore.dev>
-References: <112603@nixpkgs.nixlore.dev> <112603.patch.1ddc68333b70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambootracker: fix Darwin build
+Date: Fri, 12 Feb 2021 15:15:10 +0000
+Message-ID: <112874.c778254426@nixpkgs.nixlore.dev>
+In-Reply-To: <112874@nixpkgs.nixlore.dev>
+References: <112874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112603#discussion_r575295066
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112874#issuecomment-778254426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, python3Packages }:
-> +
-> +python3Packages.buildPythonPackage rec {
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonapplication-function
+Result of `nixpkgs-review pr 112874` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- bambootracker
