@@ -1,42 +1,56 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/28] expect: cleanup, update license, add SuperSandro2000 as maintainer
-Date: Fri, 12 Feb 2021 04:42:03 +0000
-Message-ID: <112855.patch.b36b97dce6f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/28] grex: remove darwin from inputs
+Date: Fri, 12 Feb 2021 04:42:04 +0000
+Message-ID: <112855.patch.a75108e3f50d@nixpkgs.nixlore.dev>
 In-Reply-To: <112855@nixpkgs.nixlore.dev>
 References: <112855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/b36b97dce6f50f2e4cee4864700c67c76f7313ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/a75108e3f50dc24ebc7cfb1e16343b5eafaad0a4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/expect/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/grex/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix  | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
-index 6e8bb7fd96cd..12e63686d51f 100644
---- a/pkgs/tools/misc/expect/default.nix
-+++ b/pkgs/tools/misc/expect/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchurl, tcl, makeWrapper, autoreconfHook }:
+diff --git a/pkgs/tools/misc/grex/default.nix b/pkgs/tools/misc/grex/default.nix
+index fca9cecc01c7..d58661babc60 100644
+--- a/pkgs/tools/misc/grex/default.nix
++++ b/pkgs/tools/misc/grex/default.nix
+@@ -2,7 +2,7 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , rustPlatform
+-, darwin
++, Security
+ , libiconv
+ }:
  
- stdenv.mkDerivation rec {
--  version = "5.45.4";
-   pname = "expect";
-+  version = "5.45.4";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/expect/Expect/${version}/expect${version}.tar.gz";
-@@ -36,7 +36,8 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A tool for automating interactive applications";
-     homepage = "http://expect.sourceforge.net/";
--    license = "Expect";
-+    license = licenses.publicDomain;
-     platforms = platforms.unix;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1viph7ki6f2akc5mpbgycacndmxnv088ybfji2bfdbi5jnpyavvs";
    };
- }
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea34eb75f108..6135e02d1dbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1333,7 +1333,9 @@ in
+ 
+   gremlin-console = callPackage ../applications/misc/gremlin-console { };
+ 
+-  grex = callPackage ../tools/misc/grex { };
++  grex = callPackage ../tools/misc/grex {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   gcsfuse = callPackage ../tools/filesystems/gcsfuse { };
+ 
