@@ -1,86 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.0.2 -> 2.0.3
-Date: Fri, 12 Feb 2021 15:28:19 +0000
-Message-ID: <112910.c778262231@nixpkgs.nixlore.dev>
-In-Reply-To: <112910@nixpkgs.nixlore.dev>
-References: <112910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dbus: support dbus-broker
+Date: Fri, 12 Feb 2021 15:28:53 +0000
+Message-ID: <112879.c778262538@nixpkgs.nixlore.dev>
+In-Reply-To: <112879@nixpkgs.nixlore.dev>
+References: <112879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112910#issuecomment-778262231
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112879#issuecomment-778262538
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112910` [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages marked as broken and skipped:
-
-- bareos
-- linuxPackages-libre.zfs
-- linuxPackages-libre.zfsUnstable
-- linuxPackages_latest-libre.zfs
-- linuxPackages_latest-libre.zfsUnstable
-- samba4Full
-
-  1 package failed to build:
-
-- libvmi
-
-  55 packages built:
-
-- ceph
-- ceph-client
-- collectd
-- collectd-data
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap
-- gnome3.gnome-boxes
-- libceph
-- libguestfs
-- libguestfs-with-appliance
-- libvirt
-- libvirt-glib
-- linuxPackages.zfs (linuxPackages.zfsUnstable)
-- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsUnstable)
-- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsUnstable)
-- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsUnstable)
-- linuxPackages_4_9.zfs (linuxPackages_4_9.zfsUnstable)
-- linuxPackages_5_10.zfs (linuxPackages_5_10.zfsUnstable)
-- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsUnstable)
-- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsUnstable)
-- linuxPackages_latest_xen_dom0.zfs (linuxPackages_latest_xen_dom0.zfsUnstable)
-- linuxPackages_latest_xen_dom0_hardened.zfs (linuxPackages_latest_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsUnstable)
-- linuxPackages_testing_bcachefs.zfs (linuxPackages_testing_bcachefs.zfsUnstable)
-- linuxPackages_xen_dom0.zfs (linuxPackages_xen_dom0.zfsUnstable)
-- linuxPackages_xen_dom0_hardened.zfs (linuxPackages_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_zen.zfs (linuxPackages_zen.zfsUnstable)
-- minikube
-- minishift
-- nixopsUnstable
-- ocamlPackages.ocaml_libvirt
-- perl530Packages.SysVirt
-- perl532Packages.SysVirt
-- python37Packages.guestfs
-- python37Packages.libvirt
-- python38Packages.guestfs
-- python38Packages.libvirt
-- python39Packages.guestfs
-- python39Packages.libvirt
-- qemu_full
-- rubyPackages.ruby-libvirt
-- rubyPackages_2_5.ruby-libvirt
-- rubyPackages_2_7.ruby-libvirt
-- sanoid
-- terraform-full
-- terraform-provider-libvirt (terraform-providers.libvirt)
-- vagrant
-- virtmanager (virt-manager)
-- virtmanager-qt (virt-manager-qt)
-- virt-top
-- virtviewer (virt-viewer)
-- virtlyst
-- zfs (zfsUnstable)
-- zfstools
+When testing this I see a lot of `Ignoring duplicate name` messages in the system logs. I assume these were silently ignored by `dbus` and `dbus-broker` is just more verbose about them?
