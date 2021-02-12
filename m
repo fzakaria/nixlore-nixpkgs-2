@@ -1,32 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard-octant-plugin: 0.9.0 -> 0.9.1
-Date: Fri, 12 Feb 2021 17:37:17 +0000
-Message-ID: <112924.c778337548@nixpkgs.nixlore.dev>
-In-Reply-To: <112924@nixpkgs.nixlore.dev>
-References: <112924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure: 1.10.1.763 -> 1.10.2.774
+Date: Fri, 12 Feb 2021 17:39:13 +0000
+Message-ID: <112925.c778338600@nixpkgs.nixlore.dev>
+In-Reply-To: <112925@nixpkgs.nixlore.dev>
+References: <112925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112924#issuecomment-778337548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112925#issuecomment-778338600
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112924` at 5fc6a48d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112925` at b2ae24ca run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- starboard-octant-plugin <https://gist.github.com/9862b1bf452d0c39fc7600d3d6aa29ca>
+- clojure <https://gist.github.com/186fcfa0c42a7d0c8a28a2a6fee7e6c5>
 
   1 suggestion:
 
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix:16:3:
+Near pkgs/development/interpreters/clojure/default.nix:19:3:
 ```
    |
-16 |   buildFlagsArray = [ "-ldflags=" "-s" "-w" ];
+19 |   installPhase =
    |   ^
 ```
