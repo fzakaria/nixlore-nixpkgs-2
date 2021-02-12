@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Fri, 12 Feb 2021 20:03:38 +0000
-Message-ID: <110615.rc575490120@nixpkgs.nixlore.dev>
-In-Reply-To: <110615.rc563183420@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev> <110615.rc563183420@nixpkgs.nixlore.dev>
+Date: Fri, 12 Feb 2021 20:03:48 +0000
+Message-ID: <110615.rc575490189@nixpkgs.nixlore.dev>
+In-Reply-To: <110615.rc563183657@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev> <110615.rc563183657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r575490120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r575490189
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -46,12 +66,127 @@ in {
+> @@ -17,6 +17,26 @@ let
 > [...]
-> +                nice.level = -11;
-> +                rt.prio = 20;
-> +                rt.time.soft = 200000;
-> +                rt.time.hard = 200000;
-> +              };
-> +              flags = "ifexists|nofail";
-> +            };
-> +            libpipewire-module-protocol-native = null;
+> +  # Helpers for generating the pipewire JSON config file
+> +  mkSPAValueString = v:
+> +    if      builtins.isList       v then "[${lib.concatMapStringsSep " " mkSPAValueString v}]"
+> +    else if lib.types.attrs.check v then
+> +      "{${lib.concatStringsSep " " (mkSPAKeyValue { _SPA_DUP = v._type or "" == "_SPA_DUP"; } v)}}"
+> +    else lib.generators.mkValueStringDefault {} v;
+> +
+> +  mkSPAKeyValue = { _SPA_DUP ? false }: attrs: map (def: def.content) (lib.sortProperties
 
-Is this addressed now? Do we care?
+How about this?
