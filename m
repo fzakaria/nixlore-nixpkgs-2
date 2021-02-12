@@ -1,63 +1,71 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] source-highlight: cleanup, add SuperSandro2000 as maintainer
-Date: Fri, 12 Feb 2021 04:42:08 +0000
-Message-ID: <112855.patch.39125d0a088c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] colordiff: build from source, cleanup, take maintainership
+Date: Fri, 12 Feb 2021 04:42:09 +0000
+Message-ID: <112855.patch.ca45892b9f32@nixpkgs.nixlore.dev>
 In-Reply-To: <112855@nixpkgs.nixlore.dev>
 References: <112855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/39125d0a088c4e1cc6d119d6fc9bf71380fb3e17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/ca45892b9f32453206097a5ed5507ac63774c352
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/source-highlight/default.nix | 25 +++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/tools/text/colordiff/default.nix | 36 +++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
-index 2e60d2a31c0c..c8eb43a51c9d 100644
---- a/pkgs/tools/text/source-highlight/default.nix
-+++ b/pkgs/tools/text/source-highlight/default.nix
-@@ -1,14 +1,11 @@
- { lib, stdenv, fetchurl, boost }:
+diff --git a/pkgs/tools/text/colordiff/default.nix b/pkgs/tools/text/colordiff/default.nix
+index 04d41b74db0f..364d3c6edc45 100644
+--- a/pkgs/tools/text/colordiff/default.nix
++++ b/pkgs/tools/text/colordiff/default.nix
+@@ -1,26 +1,36 @@
+-{ lib, stdenv, fetchurl, perl /*, xmlto */}:
++{ lib, stdenv, fetchFromGitHub, docbook_xml_dtd_412, docbook_xsl, perl, w3m, xmlto }:
  
--let
--  name = "source-highlight";
-+stdenv.mkDerivation rec {
-+  pname = "source-highlight";
-   version = "3.1.9";
--in
--stdenv.mkDerivation {
--  name = "${name}-${version}";
+ stdenv.mkDerivation rec {
+-  name = "colordiff-1.0.19";
++  pname = "colordiff";
++  version = "1.0.19";
  
-   src = fetchurl {
--    url = "mirror://gnu/src-highlite/${name}-${version}.tar.gz";
-+    url = "mirror://gnu/src-highlite/${pname}-${version}.tar.gz";
-     sha256 = "148w47k3zswbxvhg83z38ifi85f9dqcpg7icvvw1cm6bg21x4zrs";
+-  src = fetchurl {
+-    urls = [
+-      "https://www.colordiff.org/${name}.tar.gz"
+-      "http://www.colordiff.org/archive/${name}.tar.gz"
+-    ];
+-    sha256 = "069vzzgs7b44bmfh3ks2psrdb26s1w19gp9w4xxbgi7nhx6w3s26";
++  src = fetchFromGitHub {
++    owner = "daveewart";
++    repo = "colordiff";
++    rev = "v${version}";
++    sha256 = "1v7s1yn0qvn08iwm5js8mxn442392qyr7s9ij506byfd497ag7qk";
    };
  
-@@ -26,15 +23,15 @@ stdenv.mkDerivation {
+-  buildInputs = [ perl /* xmlto */ ];
++  nativeBuildInputs = [ docbook_xml_dtd_412 docbook_xsl perl w3m xmlto ];
  
-   enableParallelBuilding = false;
+-  dontBuild = 1; # do not build doc yet.
++  buildInputs = [ perl ];
  
--  meta = {
-+  meta = with lib; {
-     description = "Source code renderer with syntax highlighting";
-+    longDescription = ''
-+      GNU Source-highlight, given a source file, produces a document
-+      with syntax highlighting.
-+    '';
-     homepage = "https://www.gnu.org/software/src-highlite/";
--    license = lib.licenses.gpl3Plus;
--    platforms = with lib.platforms; linux ++ darwin;
--    longDescription =
--      ''
--        GNU Source-highlight, given a source file, produces a document
--        with syntax highlighting.
--      '';
-+    license = licenses.gpl3Plus;
+-  installPhase = ''make INSTALL_DIR=/bin MAN_DIR=/share/man/man1 DESTDIR="$out" install'';
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace 'TMPDIR=colordiff-''${VERSION}' ""
++  '';
++
++  installFlags = [
++    "INSTALL_DIR=/bin"
++    "MAN_DIR=/share/man/man1"
++    "DESTDIR=${placeholder "out"}"
++  ];
+ 
+   meta = with lib; {
+     description = "Wrapper for 'diff' that produces the same output but with pretty 'syntax' highlighting";
+     homepage = "https://www.colordiff.org/";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux ++ platforms.darwin;
++    license = licenses.gpl2Plus;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
