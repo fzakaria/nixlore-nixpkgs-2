@@ -1,22 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure: 1.10.1.763 -> 1.10.2.774
-Date: Fri, 12 Feb 2021 18:09:07 +0000
-Message-ID: <112925.c778354415@nixpkgs.nixlore.dev>
-In-Reply-To: <112925@nixpkgs.nixlore.dev>
-References: <112925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 2.1.15 -> 2.1.40 (fixes #112849) [DRAFT for others to pick up]
+Date: Fri, 12 Feb 2021 18:09:48 +0000
+Message-ID: <112921.rc575417928@nixpkgs.nixlore.dev>
+In-Reply-To: <112921.patch.3c39704f5339@nixpkgs.nixlore.dev>
+References: <112921@nixpkgs.nixlore.dev> <112921.patch.3c39704f5339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112925#issuecomment-778354415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#discussion_r575417928
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+> @@ -111,37 +113,23 @@ buildPythonApplication rec {
+>    patches = [
+>      # Disable updated version check.
+>      ./no-version-check.patch
+> -    (fetchpatch {
 
-Result of `nixpkgs-review pr 112925` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- clojure
+Please remove fetchpatch from inputs.
