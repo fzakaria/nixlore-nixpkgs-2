@@ -1,26 +1,42 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: include cvsps in git-cvsimport PATH
-Date: Fri, 12 Feb 2021 12:47:19 +0000
-Message-ID: <112888.c778175586@nixpkgs.nixlore.dev>
-In-Reply-To: <112888@nixpkgs.nixlore.dev>
-References: <112888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] flashbench: 2012-06-06 -> 2020-01-23
+Date: Fri, 12 Feb 2021 12:55:32 +0000
+Message-ID: <112897.c778179129@nixpkgs.nixlore.dev>
+In-Reply-To: <112897@nixpkgs.nixlore.dev>
+References: <112897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112888#issuecomment-778175586
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112897#issuecomment-778179129
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought about adding a cvsSupport option like for Subversion, but it only adds 0.1MB to the closure size, and is only added when perl support is enabled anyway, so it's not worth it.
+Result of `nixpkgs-review pr 112897` at ee7a1d1b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-From the closure size I agree. However, `perlSupport` is unfortunately pretty much always enabled (even for `gitMinimal`) and `cvs` (a dependency of `cvsps`) fails to cross-compile on nixos-unstable:
-```
-checking for long file names... yes
-checking whether printf supports %p... configure: error: cannot run test program while cross compiling
-See `config.log' for more details.
-builder for '/nix/store/m5z3wy4hjvdsmbw2b07hbhs76ri174nz-cvs-1.12.13-aarch64-unknown-linux-gnu.drv' failed with exit code 1
-error: build of '/nix/store/m5z3wy4hjvdsmbw2b07hbhs76ri174nz-cvs-1.12.13-aarch64-unknown-linux-gnu.drv' failed
-```
+  1 package built:
 
-So we'd have to fix that (e.g. `pkgsCross.aarch64-multiplatform.cvsps`) first. Also: Both `cvs` and `cvsps` look pretty unmaintained (in Nixpkgs and upstream; e.g. the cvsps homepage isn't even available anymore). So adding `cvsSupport` might still be a good idea (and would be consistent with `svnSupport`).
+- flashbench <https://gist.github.com/1fae56b6ef0198fbde5947fcbcd5b986>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/os-specific/linux/flashbench/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/flashbench/default.nix:25:5:
+```
+   |
+25 |     license = licenses.gpl2;
+   |     ^
+```
