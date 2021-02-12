@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.52.1 -> 1.53.0
-Date: Fri, 12 Feb 2021 21:07:19 +0000
-Message-ID: <112350.closed.1613164039@nixpkgs.nixlore.dev>
-In-Reply-To: <112350@nixpkgs.nixlore.dev>
-References: <112350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] llvm_11: patch to recognize Genode platform triples
+Date: Fri, 12 Feb 2021 23:38:13 +0000
+Message-ID: <112278.c778514070@nixpkgs.nixlore.dev>
+In-Reply-To: <112278@nixpkgs.nixlore.dev>
+References: <112278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112350
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112278#issuecomment-778514070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+git checkout -b X upstream/master points for me to this repository and pushes to upstream.
