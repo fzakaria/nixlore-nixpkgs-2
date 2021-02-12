@@ -1,21 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gkrellm: add desktop file, maintainer; other fixups
-Date: Fri, 12 Feb 2021 05:44:10 +0000
-Message-ID: <112767.rc575001190@nixpkgs.nixlore.dev>
-In-Reply-To: <112767.rc574623892@nixpkgs.nixlore.dev>
-References: <112767@nixpkgs.nixlore.dev> <112767.rc574623892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.4.2 -> 1.4.4
+Date: Fri, 12 Feb 2021 05:44:36 +0000
+Message-ID: <112833.rc575001280@nixpkgs.nixlore.dev>
+In-Reply-To: <112833.rc574912183@nixpkgs.nixlore.dev>
+References: <112833@nixpkgs.nixlore.dev> <112833.rc574912183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112767#discussion_r575001190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112833#discussion_r575001280
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gkrellm/default.nix b/pkgs/applications/misc/gkrellm/default.nix
-> @@ -1,8 +1,21 @@
->  { lib, fetchurl, stdenv, gettext, pkg-config, glib, gtk2, libX11, libSM, libICE, which
-> +, makeDesktopItem, wrapGAppsHook
->  , IOKit ? null }:
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+> @@ -2,21 +2,21 @@
+>  
+>  buildGoModule rec {
+>    pname = "tailscale";
+> -  version = "1.4.2";
+> -  tagHash = "f40ccb086c4c3f09b3cc67b7c559bd2c5d3cf953"; # from `git rev-parse v1.4.2`
+> +  version = "1.4.4";
+> +  tagHash = "f40ccb086c4c3f09b3cc67b7c559bd2c5d3cf953"; # from `git rev-parse v1.4.4`
 
-It can't be because https://github.com/NixOS/nixpkgs/blob/21a675946347bca090e2e68bfb5b1677b6113cb2/pkgs/top-level/all-packages.nix#L22490 is wrong. It should be ``inherit (darwin.apple_sdk.frameworks) IOKit;``
+It should be, but we're specifically setting a git commit hash with that value, so it might mess up some of our downstream tools. Let me see what I can do. If we tolerate it being unset, we can stick with embedding just the version number and rely on the tag being static.
