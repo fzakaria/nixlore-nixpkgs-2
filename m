@@ -1,32 +1,39 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apfs-fuse: 2019-07-23 -> 2020-09-28
-Date: Fri, 12 Feb 2021 19:57:17 +0000
-Message-ID: <112937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apfs-fuse: 2019-07-23 -> 2020-09-28
+Date: Fri, 12 Feb 2021 19:57:18 +0000
+Message-ID: <112937.patch.637003d6889e@nixpkgs.nixlore.dev>
+In-Reply-To: <112937@nixpkgs.nixlore.dev>
+References: <112937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112937/commits/637003d6889e246076714c8a35878b4351216708
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update apfs-fuse to the latest commit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112937
-base-commit: ae146069b3888641c9b3191052d83df0c62f36d4
+ pkgs/tools/filesystems/apfs-fuse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/apfs-fuse/default.nix b/pkgs/tools/filesystems/apfs-fuse/default.nix
+index adf845f943ea..113dedd50762 100644
+--- a/pkgs/tools/filesystems/apfs-fuse/default.nix
++++ b/pkgs/tools/filesystems/apfs-fuse/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "apfs-fuse-unstable";
+-  version = "2019-07-23";
++  version = "2020-09-28";
+ 
+   src = fetchFromGitHub {
+     owner  = "sgan81";
+     repo   = "apfs-fuse";
+-    rev    = "309ecb030f38edac4c10fa741a004c5eb7a23e15";
+-    sha256 = "0wq6rlqi00m5dp5gbzy65i1plm40j6nsm7938zvfgx5laal4wzr2";
++    rev    = "ee71aa5c87c0831c1ae17048951fe9cd7579c3db";
++    sha256 = "0wvsx708km1lnhghny5y69k694x0zy8vlbndswkb7sq81j1r6kwx";
+     fetchSubmodules = true;
+   };
+ 
