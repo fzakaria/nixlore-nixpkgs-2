@@ -1,36 +1,32 @@
-From: "Richard Marko" <srk@48.io>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/nginx: fix comment about acme postRun not running as root
-Date: Fri, 12 Feb 2021 08:25:13 +0000
-Message-ID: <112869.patch.2eb5126fa1e8@nixpkgs.nixlore.dev>
-In-Reply-To: <112869@nixpkgs.nixlore.dev>
-References: <112869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.vim-bbye: init at 2018-03-03
+Date: Fri, 12 Feb 2021 08:26:37 +0000
+Message-ID: <112870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112869/commits/2eb5126fa1e802ca979545260e7e47f9205e6ac1
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112870
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of 67a5d66 this is no longer true, since acme postRun runs as root.
-The idea of the service is good so reword a comment a bit.
----
- nixos/modules/services/web-servers/nginx/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`lf.vim` replaced dependency `bclose.vim` with `vim-bbye`: https://github.com/ptzz/lf.vim/commit/cf3a56e126a6bf21f9004565d9b5043f1e9a093b
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index fa8614e8ec17..58c8ef35df75 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -817,8 +817,9 @@ in
-       source = configFile;
-     };
- 
--    # postRun hooks on cert renew can't be used to restart Nginx since renewal
--    # runs as the unprivileged acme user. sslTargets are added to wantedBy + before
-+    # This service waits for all certificates to be available
-+    # before reloading nginx configuration.
-+    # sslTargets are added to wantedBy + before
-     # which allows the acme-finished-$cert.target to signify the successful updating
-     # of certs end-to-end.
-     systemd.services.nginx-config-reload = let
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112870
+base-commit: edf3a8376e51458cb44fa282a372fec9517761c3
