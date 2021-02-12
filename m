@@ -1,20 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: use lib.cleanSource
-Date: Fri, 12 Feb 2021 15:51:07 +0000
-Message-ID: <112422.c778275725@nixpkgs.nixlore.dev>
-In-Reply-To: <112422@nixpkgs.nixlore.dev>
-References: <112422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomecast: fix missing pixbuf module
+Date: Fri, 12 Feb 2021 16:05:48 +0000
+Message-ID: <112325.c778284259@nixpkgs.nixlore.dev>
+In-Reply-To: <112325@nixpkgs.nixlore.dev>
+References: <112325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112422#issuecomment-778275725
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112325#issuecomment-778284259
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cole-h approved this pull request.
->
-> Seems like a good idea regardless, but running `nix-build` twice doesn't fail for me.
+**Reminder: Please review!**
 
-Oh, whoops -- looks like I hadn't remembered quite what the issue was.
-I've rewritten my commit message to be more accurate.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
