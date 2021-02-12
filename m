@@ -1,101 +1,53 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] python3Packages.yq: cleanup, use pytestCheckHook, add SuperSandro2000 as maintainer
-Date: Fri, 12 Feb 2021 04:41:54 +0000
-Message-ID: <112855.patch.616edb1c64ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/28] tokei: remove darwin from inputs
+Date: Fri, 12 Feb 2021 04:41:55 +0000
+Message-ID: <112855.patch.c04f5466186c@nixpkgs.nixlore.dev>
 In-Reply-To: <112855@nixpkgs.nixlore.dev>
 References: <112855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/616edb1c64edd924c8c6aac918986773a43907b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112855/commits/c04f5466186cda75488de15deb823ee0eb580cca
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/yq/default.nix | 25 ++++++-------------
- pkgs/top-level/python-packages.nix            |  4 ++-
- 2 files changed, 11 insertions(+), 18 deletions(-)
+ pkgs/development/tools/misc/tokei/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
-index ae912df37fe1..1dde1405bf6b 100644
---- a/pkgs/development/python-modules/yq/default.nix
-+++ b/pkgs/development/python-modules/yq/default.nix
-@@ -3,16 +3,11 @@
- , buildPythonPackage
- , fetchPypi
- , substituteAll
--, pkgs
- , argcomplete
- , pyyaml
- , xmltodict
--# Test inputs
--, coverage
--, flake8
- , jq
--, pytest
--, toml
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
+index 47966dcc1336..557ff4fa967c 100644
+--- a/pkgs/development/tools/misc/tokei/default.nix
++++ b/pkgs/development/tools/misc/tokei/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv, darwin }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv, Security }:
  
- buildPythonPackage rec {
-@@ -27,12 +22,13 @@ buildPythonPackage rec {
-   patches = [
-     (substituteAll {
-       src = ./jq-path.patch;
--      jq = "${lib.getBin pkgs.jq}/bin/jq";
-+      jq = "${lib.getBin jq}/bin/jq";
-     })
+ rustPlatform.buildRustPackage rec {
+   pname = "tokei";
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-iUDc54E8AiLMJw9h99kg/3VmaSi8GqfQyrPwa9nJ994=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+-    libiconv darwin.apple_sdk.frameworks.Security
++    libiconv Security
    ];
  
-   postPatch = ''
--    substituteInPlace test/test.py --replace "expect_exit_codes={0} if sys.stdin.isatty() else {2}" "expect_exit_codes={0}"
-+    substituteInPlace test/test.py \
-+      --replace "expect_exit_codes={0} if sys.stdin.isatty() else {2}" "expect_exit_codes={0}"
-   '';
+   # enable all output formats
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23f49df6329b..ea34eb75f108 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8378,7 +8378,9 @@ in
  
-   propagatedBuildInputs = [
-@@ -41,16 +37,11 @@ buildPythonPackage rec {
-     argcomplete
-   ];
+   toilet = callPackage ../tools/misc/toilet { };
  
--  doCheck = true;
--
-   checkInputs = [
--   pytest
--   coverage
--   flake8
--   toml
-+   pytestCheckHook
-   ];
- 
--  checkPhase = "pytest ./test/test.py";
-+  pytestFlagsArray = [ "test/test.py" ];
- 
-   pythonImportsCheck = [ "yq" ];
- 
-@@ -59,7 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Command-line YAML processor - jq wrapper for YAML documents";
-     homepage = "https://github.com/kislyuk/yq";
--    license = [ licenses.asl20 ];
--    maintainers = [ maintainers.womfoo ];
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ womfoo SuperSandro2000 ];
-   };
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23dd4638b989..335a1daa0cbb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8483,7 +8483,9 @@ in {
- 
-   yowsup = callPackage ../development/python-modules/yowsup { };
- 
--  yq = callPackage ../development/python-modules/yq { };
-+  yq = callPackage ../development/python-modules/yq {
-+    inherit (pkgs) jq;
+-  tokei = callPackage ../development/tools/misc/tokei { };
++  tokei = callPackage ../development/tools/misc/tokei {
++    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   yt = callPackage ../development/python-modules/yt { };
+   toml2nix = (callPackage ../tools/toml2nix { }).toml2nix { };
  
