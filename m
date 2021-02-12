@@ -1,38 +1,34 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.28.3 -> 0.28.4
-Date: Fri, 12 Feb 2021 15:38:14 +0000
-Message-ID: <112911.patch.d9be8402b836@nixpkgs.nixlore.dev>
-In-Reply-To: <112911@nixpkgs.nixlore.dev>
-References: <112911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cups-googlecloudprint: remove, service discontinued
+Date: Fri, 12 Feb 2021 15:39:14 +0000
+Message-ID: <112912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112911/commits/d9be8402b836b75da2c61648cb99911d83fd1042
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112912
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index d2042f85f643..9e2b9709afc2 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.28.3";
-+  version = "0.28.4";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ERThySRhTqklZ8sRrlHBiCtPqKMplioOyjuVEN44GvI=";
-+    sha256 = "sha256-LilIwg3Zu7Zi7AhJeW0j2qUmSOGy1HHjvvB07FUcEeI=";
-   };
- 
-   vendorSha256 = "sha256-lRJerUYafpkXAGf8MEM8SeG3aB86mlMo7iLpeHFAnd4=";
+###### Motivation for this change
+
+Google Cloudprint is officially discontinued since jan 2021, see https://support.google.com/chrome/a/answer/9633006
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112912
+base-commit: 4fc50b8612755a048186e64e823a7e7a3c6c3e52
