@@ -1,28 +1,21 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.py-cid: init at 0.3.0
-Date: Fri, 12 Feb 2021 20:53:15 +0000
-Message-ID: <112940.rc575513503@nixpkgs.nixlore.dev>
-In-Reply-To: <112940.rc575505136@nixpkgs.nixlore.dev>
-References: <112940@nixpkgs.nixlore.dev> <112940.rc575505136@nixpkgs.nixlore.dev>
+Date: Fri, 12 Feb 2021 21:02:08 +0000
+Message-ID: <112940.c778453141@nixpkgs.nixlore.dev>
+In-Reply-To: <112940@nixpkgs.nixlore.dev>
+References: <112940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112940#discussion_r575513503
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112940#issuecomment-778453141
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-cid/default.nix b/pkgs/development/python-modules/py-cid/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    owner = "ipld";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-aN7ee25ghKKa90+FoMDCdGauToePc5AzDLV3tONvh4U=";
-> +  };
-> +
-> +  patches = [
-> +    ./requirements.patch
+Result of `nixpkgs-review pr 112940` at 8ca20734 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sure.
-Why is substituteInPlace preferable to a patch, especially when multiple lines need to be changed? A patch has the advantage of not silently doing nothing when the source changes too much.
+  3 packages built:
+
+- python37Packages.py-cid <https://gist.github.com/1efb2a888236121d541f9e81c0ef89de>
+- python38Packages.py-cid <https://gist.github.com/35c2f35f63ee898fa6f50cd467431622>
+- python39Packages.py-cid <https://gist.github.com/18e1a176a47cd5d7f89c7dbb80f67e34>
