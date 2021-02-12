@@ -1,34 +1,23 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Anki 2.1.40
-Date: Fri, 12 Feb 2021 03:03:27 +0000
-Message-ID: <112849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frozen-bubble: add desktop file
+Date: Fri, 12 Feb 2021 03:12:17 +0000
+Message-ID: <112716.rc574966734@nixpkgs.nixlore.dev>
+In-Reply-To: <112716.rc574613783@nixpkgs.nixlore.dev>
+References: <112716@nixpkgs.nixlore.dev> <112716.rc574613783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112849
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112716#discussion_r574966734
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/pkgs/games/frozen-bubble/default.nix b/pkgs/games/frozen-bubble/default.nix
+> @@ -17,6 +28,10 @@ perlPackages.buildPerlModule {
+>  
+>    perlPreHook = "export LD=$CC";
+>  
+> +  postInstall = ''
+> +    install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: anki
-
-current version: 2.1.15
-desired version: 2.1.40
-
-###### Notify maintainers
-
-maintainers: @oxij @Profpatsch
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/112849
+Neat, done.
