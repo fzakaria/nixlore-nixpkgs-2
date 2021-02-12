@@ -1,35 +1,33 @@
-From: "Happy River" <happyriver93@runbox.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add happy-river
-Date: Fri, 12 Feb 2021 12:34:57 +0000
-Message-ID: <112898.patch.df9bf1a2d3ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] defaultGemConfig.openssl: build with openssl
+Date: Fri, 12 Feb 2021 12:34:58 +0000
+Message-ID: <112898.patch.8d27886e08f4@nixpkgs.nixlore.dev>
 In-Reply-To: <112898@nixpkgs.nixlore.dev>
 References: <112898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112898/commits/df9bf1a2d3ee19e10ed647b2d1177c7ca69e6dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112898/commits/8d27886e08f4b3e1f4a4fe02e29b3fbc6ff6119c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a2041231a485..f5e4fd3846b6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3615,6 +3615,12 @@
-     githubId = 5317234;
-     name = "Raphael Megzari";
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 70cb7e3ca398..00c6fb73214b 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -403,6 +403,10 @@ in
+     ] ++ lib.optional stdenv.isDarwin "--with-iconv-dir=${libiconv}";
    };
-+  happy-river = {
-+    email = "happyriver93@runbox.com";
-+    github = "happy-river";
-+    githubId = 54728477;
-+    name = "Happy River";
+ 
++  openssl = attrs: {
++    buildInputs = [ openssl ];
 +  };
-   haslersn = {
-     email = "haslersn@fius.informatik.uni-stuttgart.de";
-     github = "haslersn";
++
+   opus-ruby = attrs: {
+     dontBuild = false;
+     postPatch = ''
