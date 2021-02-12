@@ -1,31 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codespell: enable tests
-Date: Fri, 12 Feb 2021 23:25:01 +0000
-Message-ID: <112949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] codespell: enable tests
+Date: Fri, 12 Feb 2021 23:25:02 +0000
+Message-ID: <112949.patch.a4ea4d268972@nixpkgs.nixlore.dev>
+In-Reply-To: <112949@nixpkgs.nixlore.dev>
+References: <112949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112949/commits/a4ea4d268972120ce5034d2c69ed2f83c4891f38
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112949
-base-commit: a391ccb24abe0f376344c2f196d937704a607a7c
+ .../python-modules/codespell/default.nix      | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/codespell/default.nix b/pkgs/development/python-modules/codespell/default.nix
+index 7efb08c2c67b..e1aa8252d13b 100644
+--- a/pkgs/development/python-modules/codespell/default.nix
++++ b/pkgs/development/python-modules/codespell/default.nix
+@@ -1,31 +1,31 @@
+-{ lib, buildPythonApplication, fetchPypi, pytest, chardet }:
++{ lib, buildPythonApplication, fetchFromGitHub, pytestCheckHook, pytest-cov, pytest-dependency, aspell-python, aspellDicts, chardet }:
+ 
+ buildPythonApplication rec {
+   pname = "codespell";
+   version = "2.0.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "dd9983e096b9f7ba89dd2d2466d1fc37231d060f19066331b9571341363c77b8";
++  src = fetchFromGitHub {
++    owner = "codespell-project";
++    repo = "codespell";
++    rev = "v${version}";
++    sha256 = "187g26s3wzjmvdx9vjabbnajpbg0s9klixyv6baymmgz9lrcv4ln";
+   };
+ 
+-  # no tests in pypi tarball
+-  doCheck = false;
+-  checkInputs = [ pytest chardet ];
+-  checkPhase = ''
+-    # We don't want to be affected by the presence of these
+-    rm -r codespell_lib setup.cfg
+-    # test_command assumes too much about the execution environment
+-    pytest --pyargs codespell_lib.tests -k "not test_command"
++  checkInputs = [ aspell-python chardet pytestCheckHook pytest-cov pytest-dependency ];
++
++  preCheck = ''
++    export ASPELL_CONF="dict-dir ${aspellDicts.en}/lib/aspell"
+   '';
+ 
++  # tries to run not rully installed script
++  disabledTests = [ "test_command" ];
++
+   pythonImportsCheck = [ "codespell_lib" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Fix common misspellings in source code";
+     homepage = "https://github.com/codespell-project/codespell";
+-    license = with lib.licenses; [ gpl2 cc-by-sa-30 ];
+-    maintainers = with lib.maintainers; [ johnazoidberg ];
+-    platforms = lib.platforms.all;
++    license = with licenses; [ gpl2Only cc-by-sa-30 ];
++    maintainers = with maintainers; [ johnazoidberg SuperSandro2000 ];
+   };
+ }
