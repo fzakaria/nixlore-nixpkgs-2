@@ -1,42 +1,40 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: 7.5.2 -> 7.5.3
-Date: Fri, 12 Feb 2021 11:44:54 +0000
-Message-ID: <112887.c778147390@nixpkgs.nixlore.dev>
-In-Reply-To: <112887@nixpkgs.nixlore.dev>
-References: <112887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripcord: 0.4.26 -> 0.4.28
+Date: Fri, 12 Feb 2021 11:48:02 +0000
+Message-ID: <112889.c778148714@nixpkgs.nixlore.dev>
+In-Reply-To: <112889@nixpkgs.nixlore.dev>
+References: <112889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112887#issuecomment-778147390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112889#issuecomment-778148714
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112887` at 6181c9ab run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112889` at c6daf45c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- flyway <https://gist.github.com/691b7669df25792a2dfc656c00c624d6>
+- ripcord <https://gist.github.com/21241e8e280ad7a8ff95ef5bf36b2322>
 
   2 suggestions:
 
-- warning: attribute-typo <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-typo.md>
+- warning: unused-argument
 
-A likely typo in `dontStrip` argument was found, did you mean `dontFixup`?
-
-Near pkgs/development/tools/flyway/default.nix:14:7:
+Unused argument: `makeWrapper`.
+Near pkgs/applications/networking/instant-messengers/ripcord/default.nix:3:54:
 ```
-   |
-14 |       dontStrip = true;
-   |       ^
+  |
+3 |   autoPatchelfHook, desktop-file-utils, imagemagick, makeWrapper,
+  |                                                      ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unused-argument
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/flyway/default.nix:15:7:
+Unused argument: `zlib`.
+Near pkgs/applications/networking/instant-messengers/ripcord/default.nix:4:56:
 ```
-   |
-15 |       installPhase = ''
-   |       ^
+  |
+4 |   twemoji-color-font, xorg, libsodium, libopus, libGL, zlib, alsaLib }:
+  |                                                        ^
 ```
