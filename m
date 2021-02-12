@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vieb: 3.1.0 -> 3.4.0
-Date: Fri, 12 Feb 2021 01:02:50 +0000
-Message-ID: <112842.patch.2e1e5e263499@nixpkgs.nixlore.dev>
-In-Reply-To: <112842@nixpkgs.nixlore.dev>
-References: <112842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: 0.8.2 -> 0.12.0
+Date: Fri, 12 Feb 2021 01:03:29 +0000
+Message-ID: <112824.merged.1613091809@nixpkgs.nixlore.dev>
+In-Reply-To: <112824@nixpkgs.nixlore.dev>
+References: <112824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112842/commits/2e1e5e2634997bd4cb6fdb004113a92993a94d92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112824
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vieb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
-index ab894e7b7f06..78d461351433 100644
---- a/pkgs/applications/networking/browsers/vieb/default.nix
-+++ b/pkgs/applications/networking/browsers/vieb/default.nix
-@@ -2,13 +2,13 @@
- 
- mkYarnPackage rec {
-   pname = "vieb";
--  version = "3.1.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "jelmerro";
-     repo = pname;
-     rev = version;
--    sha256 = "10l36q75nmqv0azxhmwms6hjicbgyvpk8k6ljrh9d7zxryd3xwz0";
-+    sha256 = "sha256-0+pufKS/+jsLcJi7KCwANjWcSeMv50PTuxD+pHf9vkA=";
-   };
- 
-   packageJSON = ./package.json;
+Merged into master as d10df5f7919cf947647bf2e5af6c4bea6a8a9421.
