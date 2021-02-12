@@ -1,59 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: 2.2.1 -> 3.0.0
-Date: Fri, 12 Feb 2021 03:20:46 +0000
-Message-ID: <112851.patch.c831e4e9e4d2@nixpkgs.nixlore.dev>
-In-Reply-To: <112851@nixpkgs.nixlore.dev>
-References: <112851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.oauthenticator: 0.12.3 -> 0.13.0
+Date: Fri, 12 Feb 2021 03:25:55 +0000
+Message-ID: <112747.c777945009@nixpkgs.nixlore.dev>
+In-Reply-To: <112747@nixpkgs.nixlore.dev>
+References: <112747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112851/commits/c831e4e9e4d2ba1ad75674b1ba352f93817873db
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112747#issuecomment-777945009
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman/releases/tag/v3.0.0
----
- pkgs/applications/virtualization/podman/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 5c03951e17eb..e82ab35a3449 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "podman";
--  version = "2.2.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    sha256 = "166ch73pqx76ppfkhfg3zqxr71jf5pk5asl5bb5rwhyzf7f057q5";
-+    sha256 = "141ii271w2azvhl8ragrgzmir9iq9npl8wmh5dr31kvq4z4syxw1";
-   };
- 
-   vendorSha256 = null;
-@@ -55,8 +55,9 @@ buildGoModule rec {
-     mv bin/{podman-remote,podman}
-   '' + ''
-     install -Dm555 bin/podman $out/bin/podman
--    installShellCompletion --bash completions/bash/podman
--    installShellCompletion --zsh completions/zsh/_podman
-+    installShellCompletion --bash completions/bash/*
-+    installShellCompletion --fish completions/fish/*
-+    installShellCompletion --zsh completions/zsh/*
-     MANDIR=$man/share/man make install.man-nobuild
-   '';
- 
-@@ -65,6 +66,7 @@ buildGoModule rec {
-   meta = with lib; {
-     homepage = "https://podman.io/";
-     description = "A program for managing pods, containers and container images";
-+    changelog = "https://github.com/containers/podman/blob/v${version}/changelog.txt";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ marsam ] ++ teams.podman.members;
-     platforms = platforms.unix;
+Fixed by updating jupyterhub past 1.2.0.
