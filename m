@@ -1,21 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include support for rootless container and user creation in oci-containers
-Date: Fri, 12 Feb 2021 15:16:32 +0000
-Message-ID: <112902.c778255234@nixpkgs.nixlore.dev>
-In-Reply-To: <112902@nixpkgs.nixlore.dev>
-References: <112902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-libre: mark as broken
+Date: Fri, 12 Feb 2021 15:17:33 +0000
+Message-ID: <112815.merged.1613143053@nixpkgs.nixlore.dev>
+In-Reply-To: <112815@nixpkgs.nixlore.dev>
+References: <112815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112902#issuecomment-778255234
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112815
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But would it be a problem to have this only for Podman?
-
-No, but no other options are only supported by one backend at the moment. Ideally we'd only have options compatible with both.
-
-> Perhaps, Docker 20.10 supports rootless mode, despite having some limitations it seems usable.
-
-That's news to me. Great!
+Merged into master as 8374c660fe5149b279792bd468f46f5667b685f6.
