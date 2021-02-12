@@ -1,20 +1,32 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
-Date: Fri, 12 Feb 2021 12:06:19 +0000
-Message-ID: <112764.c778156741@nixpkgs.nixlore.dev>
-In-Reply-To: <112764@nixpkgs.nixlore.dev>
-References: <112764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icewm: 2.1.1 -> 2.1.2
+Date: Fri, 12 Feb 2021 12:07:18 +0000
+Message-ID: <112890.c778157194@nixpkgs.nixlore.dev>
+In-Reply-To: <112890@nixpkgs.nixlore.dev>
+References: <112890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764#issuecomment-778156741
-X-GitHub-Login: limeytexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112890#issuecomment-778157194
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We had this issue (at least) twice before, where there was a change invalidated all `cargoSha256` attributes. This is a problem for third-party repositories:
->
-> * Their existing hashes are invalidated when packages are built against nixpkgs-unstable/master.
-> * Repositories that target both nixpkgs 20.09 and nixpkgs-stable, need two `cargoSha256`s, conditional on nixpkgs <= 20.09 and later.
+Result of `nixpkgs-review pr 112890` at 37264a97 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Understood - thanks for the background. I see this as a really good reason to avoid patches which trigger a "treewide" recalculation of `cargoSha256` attributes, but is there any thing specifically I need to do in this instance by way of this PR? Sorry if I'm missing something obvious - thanks!
+  1 package built:
+
+- icewm <https://gist.github.com/ca59ed7f15291f8d421ad64efa65c5f3>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl2` is a deprecated license, check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/window-managers/icewm/default.nix:108:5:
+```
+    |
+108 |     license = licenses.lgpl2;
+    |     ^
+```
