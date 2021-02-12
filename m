@@ -1,24 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
-Date: Fri, 12 Feb 2021 11:13:58 +0000
-Message-ID: <110491.rc575151071@nixpkgs.nixlore.dev>
-In-Reply-To: <110491.rc575149490@nixpkgs.nixlore.dev>
-References: <110491@nixpkgs.nixlore.dev> <110491.rc575149490@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Fri, 12 Feb 2021 16:54:37 +0000
+Message-ID: <110184.rc575363622@nixpkgs.nixlore.dev>
+In-Reply-To: <110184.patch.b0dda865e356@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev> <110184.patch.b0dda865e356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r575151071
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#discussion_r575363622
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -2,34 +2,126 @@
->  
->  ## How to use Agda
->  
-> -Agda can be installed from `agda`:
-> +Agda is available as the [agda](https://search.nixos.org/packages?channel=unstable&show=agda&from=0&size=30&sort=relevance&query=agda)
-> +package and can be installed using `nix-env` although creating a `shell.nix` file in your project is preffered
+> diff --git a/pkgs/development/ocaml-modules/carton/default.nix b/pkgs/development/ocaml-modules/carton/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    psq
+> +    fmt
+> +    digestif
+> +    mmap
+> +    result
+> +    rresult
+> +    fpath
+> +    bos
 
-I'd also say it's best to simply offer different versions on how to do things, and leave the choice to the user
+These libraries need not be propagated.
