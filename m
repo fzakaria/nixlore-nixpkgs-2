@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bslizr: 1.2.8 -> 1.2.10
-Date: Fri, 12 Feb 2021 06:09:52 +0000
-Message-ID: <112861.patch.6053f46fe771@nixpkgs.nixlore.dev>
-In-Reply-To: <112861@nixpkgs.nixlore.dev>
-References: <112861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsequencer: 1.8.4 -> 1.8.6
+Date: Fri, 12 Feb 2021 06:15:08 +0000
+Message-ID: <112860.c778000509@nixpkgs.nixlore.dev>
+In-Reply-To: <112860@nixpkgs.nixlore.dev>
+References: <112860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112861/commits/6053f46fe7715a71bbdb086ee5b46a1fe03e56c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112860#issuecomment-778000509
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bslizr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112860` at 5b9db1b3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/bslizr/default.nix b/pkgs/applications/audio/bslizr/default.nix
-index d307307fd1d4..2a4e717e1bd5 100644
---- a/pkgs/applications/audio/bslizr/default.nix
-+++ b/pkgs/applications/audio/bslizr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "BSlizr";
--  version = "1.2.8";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "sjaehn";
-     repo = pname;
-     rev = version;
--    sha256 = "1f7xrljvsy7a1p8c7wln2zhwarl3ara7gbjxkpyh47wfdpigpdb0";
-+    sha256 = "sha256-tEGJrVg8dN9Torybx02qIpXsGOuCgn/Wb+jemfCjiK4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+  1 package built:
+
+- bsequencer <https://gist.github.com/7d603be520d8fd4780527a89969c4edc>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/audio/bsequencer/default.nix:26:5:
+```
+   |
+26 |     license = licenses.gpl3;
+   |     ^
+```
