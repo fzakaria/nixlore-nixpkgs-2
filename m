@@ -1,21 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyvesync: init at 1.3.1
-Date: Fri, 12 Feb 2021 19:34:34 +0000
-Message-ID: <112935.c778407734@nixpkgs.nixlore.dev>
-In-Reply-To: <112935@nixpkgs.nixlore.dev>
-References: <112935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Update Haskell package set to Stackage Nightly 2021-02-10 (plus other fixes)
+Date: Fri, 12 Feb 2021 19:36:58 +0000
+Message-ID: <112893.merged.1613158618@nixpkgs.nixlore.dev>
+In-Reply-To: <112893@nixpkgs.nixlore.dev>
+References: <112893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112935#issuecomment-778407734
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112893
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112935` at 22f02c10 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.pyvesync <https://gist.github.com/f40b83fb5bf97b77720d511861395e6e>
-- python38Packages.pyvesync <https://gist.github.com/0bcfbaa2337e64d1e485fc042f0d9b86>
-- python39Packages.pyvesync <https://gist.github.com/6758ae18304ff3ebdf6ecc11ac3336e3>
+Merged into master as 81af1b95e260efe4135b88718b2f05b0535420f8.
