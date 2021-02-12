@@ -1,20 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc10: build is not deterministic
-Date: Fri, 12 Feb 2021 08:56:48 +0000
-Message-ID: <108475.c778066388@nixpkgs.nixlore.dev>
-In-Reply-To: <108475@nixpkgs.nixlore.dev>
-References: <108475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3: 3.8 -> 3.9
+Date: Fri, 12 Feb 2021 14:59:08 +0000
+Message-ID: <108332.c778245435@nixpkgs.nixlore.dev>
+In-Reply-To: <108332@nixpkgs.nixlore.dev>
+References: <108332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108475#issuecomment-778066388
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108332#issuecomment-778245435
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ack on a Dell XPS15 (on 29a15e2c1f5ad64c235d78ba5e29a56fe520ad45 plus that change):
+>     * nixos test driver needs newer astroid [PyCQA/astroid#872 (comment)](https://github.com/PyCQA/astroid/pull/872#issuecomment-753887145)
 
-```
-nix-store --export /nix/store/4ivj91llaggp50pf19wwifjy4xzcpjr1-gcc-10.2.0 | md5sum -
-ae2f324fc62893aa954741e75cb27051  -
-```
+Is #112908 enough to give this another try?
