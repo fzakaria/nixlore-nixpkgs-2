@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
-Date: Fri, 12 Feb 2021 16:05:45 +0000
-Message-ID: <107424.c778284224@nixpkgs.nixlore.dev>
-In-Reply-To: <107424@nixpkgs.nixlore.dev>
-References: <107424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
+Date: Fri, 12 Feb 2021 16:05:46 +0000
+Message-ID: <107402.c778284240@nixpkgs.nixlore.dev>
+In-Reply-To: <107402@nixpkgs.nixlore.dev>
+References: <107402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-778284224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107402#issuecomment-778284240
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
