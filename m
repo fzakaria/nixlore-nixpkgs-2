@@ -1,23 +1,33 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frozen-bubble: add desktop file
-Date: Fri, 12 Feb 2021 03:12:17 +0000
-Message-ID: <112716.rc574966734@nixpkgs.nixlore.dev>
-In-Reply-To: <112716.rc574613783@nixpkgs.nixlore.dev>
-References: <112716@nixpkgs.nixlore.dev> <112716.rc574613783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.11.0 -> 1.12.0
+Date: Fri, 12 Feb 2021 03:12:31 +0000
+Message-ID: <112850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112716#discussion_r574966734
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112850
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/frozen-bubble/default.nix b/pkgs/games/frozen-bubble/default.nix
-> @@ -17,6 +28,10 @@ perlPackages.buildPerlModule {
->  
->    perlPreHook = "export LD=$CC";
->  
-> +  postInstall = ''
-> +    install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
 
-Neat, done.
+###### Motivation for this change
+https://github.com/gopasspw/gopass/releases/tag/v1.12.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112850
+base-commit: 7184e58a7fd7bd05b1f4a947495a72ef61e5a324
