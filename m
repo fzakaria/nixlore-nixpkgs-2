@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lice: 0.4 -> 0.6
-Date: Fri, 12 Feb 2021 13:37:16 +0000
-Message-ID: <112895.r589468357@nixpkgs.nixlore.dev>
-In-Reply-To: <112895@nixpkgs.nixlore.dev>
-References: <112895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emplace: 0.4.4 -> 1.0.0
+Date: Fri, 12 Feb 2021 13:37:52 +0000
+Message-ID: <112787.merged.1613137072@nixpkgs.nixlore.dev>
+In-Reply-To: <112787@nixpkgs.nixlore.dev>
+References: <112787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112895#pullrequestreview-589468357
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112787
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as effc0e0c28235a6829c77afe9b64f984b5db40ef.
