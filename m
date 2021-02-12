@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: include cvsps in git-cvsimport PATH
-Date: Fri, 12 Feb 2021 10:59:00 +0000
-Message-ID: <112888.r589359405@nixpkgs.nixlore.dev>
-In-Reply-To: <112888@nixpkgs.nixlore.dev>
-References: <112888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: only disable cpu detectio on arm64 and do it as recommended
+Date: Fri, 12 Feb 2021 11:02:41 +0000
+Message-ID: <112866.merged.1613127761@nixpkgs.nixlore.dev>
+In-Reply-To: <112866@nixpkgs.nixlore.dev>
+References: <112866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112888#pullrequestreview-589359405
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112866
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, merge obviously after it builds
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Merged into master as 2c2ce6bf9e1b182efd465a838f3e6f57d6c6a391.
