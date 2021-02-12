@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrfutil: python37Packages -> python3Packages
-Date: Fri, 12 Feb 2021 13:36:40 +0000
-Message-ID: <112894.merged.1613137000@nixpkgs.nixlore.dev>
-In-Reply-To: <112894@nixpkgs.nixlore.dev>
-References: <112894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lice: 0.4 -> 0.6
+Date: Fri, 12 Feb 2021 13:37:07 +0000
+Message-ID: <112895.rc575227328@nixpkgs.nixlore.dev>
+In-Reply-To: <112895.patch.09a4c9ff8860@nixpkgs.nixlore.dev>
+References: <112895@nixpkgs.nixlore.dev> <112895.patch.09a4c9ff8860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112895#discussion_r575227328
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab0c20d917914aa09b083248d4ec7fdf83cdd373.
+> diff --git a/pkgs/tools/misc/lice/default.nix b/pkgs/tools/misc/lice/default.nix
+> @@ -1,21 +1,28 @@
+> [...]
+> +    setuptools
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
+> +  ];
+> +
+> +  checkPhase = "pytest";
+
+Please use pytestCheckHook.
