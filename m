@@ -1,36 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pydaikin: init at 2.4.1
-Date: Sat, 13 Feb 2021 10:23:20 +0000
-Message-ID: <112987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pydaikin: init at 2.4.1
+Date: Sat, 13 Feb 2021 10:23:21 +0000
+Message-ID: <112987.patch.f6675420fc78@nixpkgs.nixlore.dev>
+In-Reply-To: <112987@nixpkgs.nixlore.dev>
+References: <112987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112987/commits/f6675420fc782198cc7a286c9bc95c3abc25c761
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python Daikin HVAC appliances interface
-
-https://bitbucket.org/mustang51/pydaikin
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112987
-base-commit: 59eabeea8ded463745d8e85a40e4baa1bbbdeb3f
+ .../python-modules/pydaikin/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydaikin/default.nix
+
+diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
+new file mode 100644
+index 000000000000..209ef3dbc235
+--- /dev/null
++++ b/pkgs/development/python-modules/pydaikin/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromBitbucket
++, freezegun
++, netifaces
++, pytest-aiohttp
++, pytestCheckHook
++, pythonOlder
++, urllib3
++}:
++
++buildPythonPackage rec {
++  pname = "pydaikin";
++  version = "2.4.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromBitbucket {
++    owner = "mustang51";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1624adp4lqd1n9flnf0wqrcibml2nd19ga3fmxzjg4x5z6767bs3";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    netifaces
++    urllib3
++  ];
++
++  checkInputs = [
++    freezegun
++    pytest-aiohttp
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pydaikin" ];
++
++  meta = with lib; {
++    description = "Python Daikin HVAC appliances interface";
++    homepage = "https://bitbucket.org/mustang51/pydaikin";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 17f6624c42ea..916d83a6e7f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5342,6 +5342,8 @@ in {
+ 
+   pycxx = callPackage ../development/python-modules/pycxx { };
+ 
++  pydaikin = callPackage ../development/python-modules/pydaikin { };
++
+   pydantic = callPackage ../development/python-modules/pydantic { };
+ 
+   pydbus = callPackage ../development/python-modules/pydbus { };
