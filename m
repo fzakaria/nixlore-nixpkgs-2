@@ -1,25 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libnacl: 1.7.1 -> 1.7.2
-Date: Sat, 13 Feb 2021 22:25:08 +0000
-Message-ID: <113050.c778686747@nixpkgs.nixlore.dev>
-In-Reply-To: <113050@nixpkgs.nixlore.dev>
-References: <113050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_14: set knownVulnerabilities
+Date: Sat, 13 Feb 2021 22:28:22 +0000
+Message-ID: <113054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113050#issuecomment-778686747
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  7 packages built:
+###### Things done
 
-- python37Packages.asyncssh
-- python37Packages.libnacl
-- python38Packages.asyncssh
-- python38Packages.libnacl
-- python39Packages.asyncssh
-- python39Packages.libnacl
-- tribler
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Closes https://github.com/NixOS/nixpkgs/issues/113444
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113054
+base-commit: c030238b76b2fe793849202e5d27396a7433bfde
