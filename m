@@ -1,30 +1,32 @@
-From: "Nick Novitski" <github@nicknovitski.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] taskwarrior: enable for unix platforms
-Date: Sat, 13 Feb 2021 22:42:37 +0000
-Message-ID: <113056.patch.43a8b4525cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <113056@nixpkgs.nixlore.dev>
-References: <113056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.asyncwhois: enable tests
+Date: Sat, 13 Feb 2021 22:46:57 +0000
+Message-ID: <113057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113056/commits/43a8b4525cc722faa16327e0c1d389b8c98b13f9
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113057
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/taskwarrior/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Enable tests
 
-diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
-index 66b7c8c9f8a6..ee781c75e693 100644
---- a/pkgs/applications/misc/taskwarrior/default.nix
-+++ b/pkgs/applications/misc/taskwarrior/default.nix
-@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://taskwarrior.org";
-     license = licenses.mit;
-     maintainers = with maintainers; [ marcweber ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113057
+base-commit: a4f1b93b951e57da0f26ff1e53a51e71317573c8
