@@ -1,37 +1,62 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agate: 2.5.0 -> 2.5.2
-Date: Sat, 13 Feb 2021 07:18:05 +0000
-Message-ID: <112973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agate: 2.5.0 -> 2.5.2
+Date: Sat, 13 Feb 2021 07:18:06 +0000
+Message-ID: <112973.patch.4908b6ec27da@nixpkgs.nixlore.dev>
+In-Reply-To: <112973@nixpkgs.nixlore.dev>
+References: <112973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112973/commits/4908b6ec27daffac775954832982d0343880ded5
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump agate to `2.5.2`
-
-Updated homepage and changelog to the new location
-
-Fixed the licenses
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Correct license to Apache 2.0 or MIT
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112973
-base-commit: ad4db3f4d8ae54482c63c31c14921cb73953548d
+ pkgs/servers/gemini/agate/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+index be3012740f54..9890f4ac06c6 100644
+--- a/pkgs/servers/gemini/agate/default.nix
++++ b/pkgs/servers/gemini/agate/default.nix
+@@ -1,23 +1,23 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles, Security }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "agate";
+-  version = "2.5.0";
++  version = "2.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mbrubeck";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-mnatEvojma1+cOVllTAzDVxl5luRGleLE6GNPnQUNWQ=";
++    sha256 = "sha256-IapgDqRZ7VMWerusWcv++Ky4yWgGLMaq8rFhbPshFjE=";
+   };
+ 
+-  cargoSha256 = "sha256-B07itUftDj3yVMDc/2VetwYs74fZBa1tmeELbbQ39P0=";
++  cargoSha256 = "sha256-+Ch6nEGxYm2L4S9FkIkenDQovMZvQUJGOu5mR9T8r/Y=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+   meta = with lib; {
+-    homepage = "https://proxy.vulpes.one/gemini/gem.limpet.net/agate";
+-    changelog = "https://proxy.vulpes.one/gemini/gem.limpet.net/agate";
++    homepage = "https://proxy.vulpes.one/gemini/qwertqwefsday.eu/agate.gmi";
++    changelog = "https://proxy.vulpes.one/gemini/qwertqwefsday.eu/agate.gmi";
+     description = "Very simple server for the Gemini hypertext protocol";
+     longDescription = ''
+       Agate is a server for the Gemini network protocol, built with the Rust
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+       static files. It uses async I/O, and should be quite efficient even when
+       running on low-end hardware and serving many concurrent requests.
+     '';
+-    license = licenses.asl20;
++    license = with licenses; [ asl20 /* or */ mit ];
+     maintainers = with maintainers; [ jk ];
+   };
+ }
