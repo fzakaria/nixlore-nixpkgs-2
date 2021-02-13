@@ -1,22 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] cdparanoia: cleanup, fix build on powerpc
-Date: Fri, 12 Feb 2021 09:18:03 +0000
-Message-ID: <106413.r589284844@nixpkgs.nixlore.dev>
-In-Reply-To: <106413@nixpkgs.nixlore.dev>
-References: <106413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Convert Eclipse from Docbook to CommonMark
+Date: Sat, 13 Feb 2021 09:07:58 +0000
+Message-ID: <106532.c778587577@nixpkgs.nixlore.dev>
+In-Reply-To: <106532@nixpkgs.nixlore.dev>
+References: <106532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106413#pullrequestreview-589284844
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106532#issuecomment-778587577
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please run the following command to run `prettier`:
 
-Ohhh, I see what's happening here. cdparanoia is a transitive dependency of all of those packages.
-Before your change the nix expression would evaluate to the same derivation but now it doesn't anymore.
-
-Yeah that semicolon is definitely not obvious, I think it's good to change that.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+```
+nix-shell -I nixpkgs=channel:nixos-unstable -p nodePackages.prettier --run 'prettier --prose-wrap never --write doc/builders/packages/eclipse.section.md'
+```
