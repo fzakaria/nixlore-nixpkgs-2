@@ -1,33 +1,33 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "Dominic Steinitz" <dominic@steinitz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] R: fix dylib install_name
-Date: Sat, 13 Feb 2021 13:00:48 +0000
-Message-ID: <113002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Fix inline-r problem
+Date: Sat, 13 Feb 2021 13:00:49 +0000
+Message-ID: <113002.patch.4c24aff2d109@nixpkgs.nixlore.dev>
+In-Reply-To: <113002@nixpkgs.nixlore.dev>
+References: <113002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113002/commits/4c24aff2d1093a5dc3146635458f443fab8c244e
 X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #99569 and replaces closes https://github.com/NixOS/nixpkgs/pull/99570
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113002
-base-commit: 28adb5b0c132d0aaa203a91e4a92d47b6cb429b2
+ pkgs/applications/science/math/R/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 7cbff99bf474..7fece3745734 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -32,7 +32,9 @@ stdenv.mkDerivation rec {
+     ./fix-failing-test.patch
+   ];
+ 
+-  prePatch = lib.optionalString stdenv.isDarwin ''
++  prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure --replace "-install_name libRblas.dylib" "-install_name $out/lib/R/lib/libRblas.dylib"
++    substituteInPlace configure --replace "-install_name libRlapack.dylib" "-install_name $out/lib/R/lib/libRlapack.dylib"
+     substituteInPlace configure --replace "-install_name libR.dylib" "-install_name $out/lib/R/lib/libR.dylib"
+   '';
+ 
