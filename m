@@ -1,24 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tellduslive: init at 0.10.11
-Date: Sat, 13 Feb 2021 09:32:11 +0000
-Message-ID: <112979.c778590232@nixpkgs.nixlore.dev>
-In-Reply-To: <112979@nixpkgs.nixlore.dev>
-References: <112979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.surepy: init at 0.5.0
+Date: Sat, 13 Feb 2021 09:40:50 +0000
+Message-ID: <112981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112979#issuecomment-778590232
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112981
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112979` at 1900485c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python library to interact with the Sure Petcare API
 
-  1 package marked as broken and skipped:
+https://github.com/benleb/surepy
 
-- python39Packages.tellduslive
+This is a Home Assistant dependency.
 
-  2 packages built:
+###### Things done
 
-- python37Packages.tellduslive <https://gist.github.com/46d3008e81f205bc4661b08530d13a10>
-- python38Packages.tellduslive <https://gist.github.com/8fec98e216f03956d0ba2a5f1f9abfc2>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112981
+base-commit: 1a7a395a6f8fb9a1438c269c9b20e4f538252eb5
