@@ -1,42 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: stop reading from /etc/systemd-mutable
-Date: Sat, 13 Feb 2021 14:35:05 +0000
-Message-ID: <112891.c778627881@nixpkgs.nixlore.dev>
-In-Reply-To: <112891@nixpkgs.nixlore.dev>
-References: <112891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pynws: init 1.3.0
+Date: Sat, 13 Feb 2021 14:39:55 +0000
+Message-ID: <113009.c778628405@nixpkgs.nixlore.dev>
+In-Reply-To: <113009@nixpkgs.nixlore.dev>
+References: <113009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112891#issuecomment-778627881
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113009#issuecomment-778628405
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh darn it.
+Result of `nixpkgs-review pr 113009` at fe17d133 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I was under the assumption each unit file would be its own derivation but
-the entire unit directory is.
+  6 packages built:
 
-Ignore what I said.
-
-Perhaps we could change that though...
-
-On Sat, 13 Feb 2021, 11:50 erikarvstedt, <notifications@github.com> wrote:
-
-> @arianvp <https://github.com/arianvp> /etc/systemd/system is a symlink to
-> a store path:
->
-> realpath /etc/systemd/system
-> # => /nix/store/7gs...-system-units
-> namei /etc/systemd/system
->
-> How is it possible to mutably write to /etc/systemd/system?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/112891#issuecomment-778598844>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAEZNI7DVRE5GTFA6VODEFLS6ZKQNANCNFSM4XQSRSMQ>
-> .
->
+- python37Packages.metar <https://gist.github.com/dbcc042f5c7ac853a0e80b548281d56e>
+- python37Packages.pynws <https://gist.github.com/e8ba6985b0e9019b9247cb028106cc9c>
+- python38Packages.metar <https://gist.github.com/742767a83eb0ae1080057be61f3a21d7>
+- python38Packages.pynws <https://gist.github.com/f608a8c6143a790d6b05257199184782>
+- python39Packages.metar <https://gist.github.com/7ce763bb95413816d9fca9ad56aefb91>
+- python39Packages.pynws <https://gist.github.com/f224af9ce0b629fa69d4871813ed9551>
