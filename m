@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kdenlive Bug reporting instructions don't work
-Date: Fri, 12 Feb 2021 05:36:21 +0000
-Message-ID: <95027.c777985609@nixpkgs.nixlore.dev>
-In-Reply-To: <95027@nixpkgs.nixlore.dev>
-References: <95027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] borgbackup: Allow backup of data streams
+Date: Sat, 13 Feb 2021 05:56:41 +0000
+Message-ID: <94685.r589946346@nixpkgs.nixlore.dev>
+In-Reply-To: <94685@nixpkgs.nixlore.dev>
+References: <94685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95027#issuecomment-777985609
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94685#pullrequestreview-589946346
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Approved.
+
+Code-wise LGTM.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
