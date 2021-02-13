@@ -1,27 +1,19 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "wtay" <wtay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sat, 13 Feb 2021 19:19:10 +0000
-Message-ID: <110615.rc575703059@nixpkgs.nixlore.dev>
-In-Reply-To: <110615.rc563183657@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev> <110615.rc563183657@nixpkgs.nixlore.dev>
+Date: Sat, 13 Feb 2021 19:22:51 +0000
+Message-ID: <110615.c778665664@nixpkgs.nixlore.dev>
+In-Reply-To: <110615@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r575703059
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-778665664
+X-GitHub-Login: wtay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -17,6 +17,26 @@ let
-> [...]
-> +  # Helpers for generating the pipewire JSON config file
-> +  mkSPAValueString = v:
-> +    if      builtins.isList       v then "[${lib.concatMapStringsSep " " mkSPAValueString v}]"
-> +    else if lib.types.attrs.check v then
-> +      "{${lib.concatStringsSep " " (mkSPAKeyValue { _SPA_DUP = v._type or "" == "_SPA_DUP"; } v)}}"
-> +    else lib.generators.mkValueStringDefault {} v;
-> +
-> +  mkSPAKeyValue = { _SPA_DUP ? false }: attrs: map (def: def.content) (lib.sortProperties
+> > As I understand it, a valid JSON file should work as a configuration file, but the SPA JSON parser accepts more than just well-formed JSON on purpose (to make the configuration file less cluttered?). So outputting a config file should be doable with standard tools, but we would need to port [gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/spa/include/spa/utils/json.h](https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/spa/include/spa/utils/json.h) to Nix (or have an update script that preprocesses stuff) be able to parse the sample config files.
+> 
+> There you go: https://github.com/nix-community/pipewire-to-json
 
-If we're making converting the JSON to Nix sets before reconverting that to SPA JSON then more or less you'll still need parts of this. `sortProperties` will definitely be needed because of the `load-module` ordering dependency.
+There is now also a canonical converter in PipeWire: https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/3c9996aa781c3cf3623547dbddad4772196ae391
