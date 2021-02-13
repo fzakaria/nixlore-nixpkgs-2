@@ -1,23 +1,21 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emacs.pkgs.melpa-packages: 2021-02-13
-Date: Sat, 13 Feb 2021 22:52:16 +0000
-Message-ID: <113058.patch.bdfc5f674908@nixpkgs.nixlore.dev>
-In-Reply-To: <113058@nixpkgs.nixlore.dev>
-References: <113058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncwhois: enable tests
+Date: Sat, 13 Feb 2021 22:54:38 +0000
+Message-ID: <113057.c778689750@nixpkgs.nixlore.dev>
+In-Reply-To: <113057@nixpkgs.nixlore.dev>
+References: <113057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113058/commits/bdfc5f674908e67883005afdcff40967b1420ce3
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113057#issuecomment-778689750
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs-modes/recipes-archive-melpa.json    | 5461 +++++++++--------
- 1 file changed, 2996 insertions(+), 2465 deletions(-)
+Result of `nixpkgs-review pr 113057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nixlore: this patch is 290460 bytes, so its hunks are left out. The file headers below are complete.]
+  3 packages built:
 
-diff --git a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/bdfc5f674908e67883005afdcff40967b1420ce3.patch
+- python37Packages.asyncwhois
+- python38Packages.asyncwhois
+- python39Packages.asyncwhois
