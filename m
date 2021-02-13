@@ -1,30 +1,25 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] evscript: remove verifyCargoDeps
-Date: Sat, 13 Feb 2021 22:23:41 +0000
-Message-ID: <113053.patch.eaf55f3367ed@nixpkgs.nixlore.dev>
-In-Reply-To: <113053@nixpkgs.nixlore.dev>
-References: <113053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libnacl: 1.7.1 -> 1.7.2
+Date: Sat, 13 Feb 2021 22:25:08 +0000
+Message-ID: <113050.c778686747@nixpkgs.nixlore.dev>
+In-Reply-To: <113050@nixpkgs.nixlore.dev>
+References: <113050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113053/commits/eaf55f3367ed4f3048793bc621c3a16fc90b435f
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113050#issuecomment-778686747
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/evscript/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 113050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/inputmethods/evscript/default.nix b/pkgs/tools/inputmethods/evscript/default.nix
-index 66f264bc7a36..456a57a13516 100644
---- a/pkgs/tools/inputmethods/evscript/default.nix
-+++ b/pkgs/tools/inputmethods/evscript/default.nix
-@@ -12,7 +12,6 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   cargoSha256 = "1dcyhxfyq0nrjl05g1s9pjkg7vqw63wbdhlskrdcvxncmci3s7rp";
--  verifyCargoDeps = true;
- 
-   meta = with lib; {
-     homepage = "https://github.com/myfreeweb/${pname}";
+  7 packages built:
+
+- python37Packages.asyncssh
+- python37Packages.libnacl
+- python38Packages.asyncssh
+- python38Packages.libnacl
+- python39Packages.asyncssh
+- python39Packages.libnacl
+- tribler
