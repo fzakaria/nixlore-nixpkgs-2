@@ -1,24 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzerproc: 0.4.6 -> 0.4.8
-Date: Sat, 13 Feb 2021 16:43:44 +0000
-Message-ID: <113014.c778643342@nixpkgs.nixlore.dev>
-In-Reply-To: <113014@nixpkgs.nixlore.dev>
-References: <113014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.21.3.4014-58bd20c02 -> 1.21.3.4021-5a0a3e4b2
+Date: Sat, 13 Feb 2021 16:47:16 +0000
+Message-ID: <113012.r589979500@nixpkgs.nixlore.dev>
+In-Reply-To: <113012@nixpkgs.nixlore.dev>
+References: <113012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113014#issuecomment-778643342
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113012#pullrequestreview-589979500
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113014` at 4d34bf06 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+:tada: thank you! :tada:
 
-- python37Packages.pyzerproc <https://gist.github.com/94f7fdbc20f5d97113a97841f07f6142>
-
-  2 packages built:
-
-- python38Packages.pyzerproc <https://gist.github.com/242bcbfa0103d97c358e2d7e1766d82d>
-- python39Packages.pyzerproc <https://gist.github.com/bd5e5cbe61151cd227e9f9473207f3cd>
+Reviewed-by: badmutex <badmutex@users.noreply.github.com>
