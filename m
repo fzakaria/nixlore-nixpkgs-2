@@ -1,23 +1,34 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: stop reading from /etc/systemd-mutable
-Date: Sat, 13 Feb 2021 16:28:13 +0000
-Message-ID: <112891.c778641303@nixpkgs.nixlore.dev>
-In-Reply-To: <112891@nixpkgs.nixlore.dev>
-References: <112891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyzerproc: 0.4.6 -> 0.4.8
+Date: Sat, 13 Feb 2021 16:28:28 +0000
+Message-ID: <113014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112891#issuecomment-778641303
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113014
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp @erikarvstedt  I raised exactly the same concern. So if we have no mutable folder to store systemd units in, then managing systemd units is a purely Nix-driven approach. Of course, for most use cases this is not a problem -- since most people deploy from a `configuration.nix` file anyways.
+###### Motivation for this change
+Update to latest upstream release 0.4.8
 
-However, I also tend to sometimes use a mutable systemd folder for development projects. For example, in a project that ships with a systemd unit file, it is convenient to test it locally by putting it in that folder. (I typically want to use a systemd file directly, not deploy it from a Nix expression)
+Change log: https://github.com/emlove/pyzerproc#048-2021-02-12
 
-With the removal of that folder, managing persistent systemd units is something you can only do by deploying Nix packages (either as part of a the global Nix profile or in a `configuration.nix`).
+###### Things done
 
-@flokli `/run/systemd/system` is not a good alternative, because unit files are not stored in that folder persistently. After a reboot, the content of this directory is wiped. Before I knew of the existence of the `systemd-mutable` folder (Eelco has added this to the patch for his own testing purposes), I was using the `/run/systemd/system` folder instead, but it was not very practical.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@arianvp @flokli An alternative to the mutable folder is making the ordinary `/etc/systemd/system` location not a symlink to a Nix profile, but a mutable directory in which you can put custom files as well, e.g. by creating symlinks for each NixOS provided unit. In very old releases of NixOS (roughly late 2012, this is exactly how we used to manage that folder. I don't know the reason why that was changed). Then you also support both use cases, without the need to patch systemd.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113014
+base-commit: 9e38b82d7ce19a6f724c0830130d6f8dcf8c1738
