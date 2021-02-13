@@ -1,23 +1,34 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add VS Code extensions
-Date: Sat, 13 Feb 2021 19:39:03 +0000
-Message-ID: <113013.c778667704@nixpkgs.nixlore.dev>
-In-Reply-To: <113013@nixpkgs.nixlore.dev>
-References: <113013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.osmpythontools: 0.2.9 -> 0.3.0
+Date: Sat, 13 Feb 2021 19:39:31 +0000
+Message-ID: <113032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113013#issuecomment-778667704
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113032
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-$ nixpkgs-review pr 113013
-...
-2 packages added:
-vscode-extensions.tomoki1207.pdf (init at 1.1.0) vscode-extensions.wholroyd.jinja (init at 0.0.8)
-...
-2 packages built:
-vscode-extensions.tomoki1207.pdf vscode-extensions.wholroyd.jinja
-```
+###### Motivation for this change
+
+Upstream release 0.3.0 ([PyPI](https://pypi.org/project/OSMPythonTools/0.3.0/), [Git tag](https://github.com/mocnik-science/osm-python-tools/releases/tag/v0.3.0))
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix run nixpkgs.nixpkgs-review -c nixpkgs-review wip`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - (there are no executable files, as this is a library)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113032
+base-commit: 408f84b6bd0e6c6cbfee3c8aa07a3f3aa84a1004
