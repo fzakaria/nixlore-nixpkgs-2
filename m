@@ -1,41 +1,32 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.tomoki1207.pdf: init at 1.1.0
-Date: Sat, 13 Feb 2021 16:21:58 +0000
-Message-ID: <113013.patch.2d79e4e0a178@nixpkgs.nixlore.dev>
-In-Reply-To: <113013@nixpkgs.nixlore.dev>
-References: <113013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.21.3.4014-58bd20c02 -> 1.21.3.4021-5a0a3e4b2
+Date: Sat, 13 Feb 2021 16:26:10 +0000
+Message-ID: <113012.c778641047@nixpkgs.nixlore.dev>
+In-Reply-To: <113012@nixpkgs.nixlore.dev>
+References: <113012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113013/commits/2d79e4e0a1789a8a01691d9ae0c4e02e674a8d56
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113012#issuecomment-778641047
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Result of `nixpkgs-review pr 113012` at 58110d04 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index be13ff65bd67..60048e16192d 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -689,6 +689,18 @@ let
-         };
-       };
- 
-+      tomoki1207.pdf = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "pdf";
-+          publisher = "tomoki1207";
-+          version = "1.1.0";
-+          sha256 = "0pcs4iy77v4f04f8m9w2rpdzfq7sqbspr7f2sm1fv7bm515qgsvb";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       tyriar.sort-lines = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "sort-lines";
+  1 package built:
+
+- plexRaw <https://gist.github.com/77409d118fd2e4f12912208e7f46b5e1>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/plex/raw.nix:37:3:
+```
+   |
+37 |   installPhase = ''
+   |   ^
+```
