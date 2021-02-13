@@ -1,67 +1,40 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] llvm_11: patch to recognize Genode platform triples
-Date: Sat, 13 Feb 2021 11:10:29 +0000
-Message-ID: <112278.c778601147@nixpkgs.nixlore.dev>
-In-Reply-To: <112278@nixpkgs.nixlore.dev>
-References: <112278@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] linux >= 5.4.94: No USB devices after suspend
+Date: Sat, 13 Feb 2021 12:13:26 +0000
+Message-ID: <112060.c778609854@nixpkgs.nixlore.dev>
+In-Reply-To: <112060@nixpkgs.nixlore.dev>
+References: <112060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112278#issuecomment-778601147
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112060#issuecomment-778609854
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> git checkout -b X upstream/master points for me to this repository and pushes to upstream.
+Still an issue with 5.4.96 
 
-@SuperSandro2000 yeah, **this is expected and that's exactly why it works!** You're starting to drive me crazy thb... (excuse my directness but this is getting very annoying for me)
-
-Here is proof for you that this does work (feel free to try to reproduce it):
 ```
-$ git clone --depth=1 --sparse  https://github.com/NixOS/nixpkgs.git
-Cloning into 'nixpkgs'...
-remote: Enumerating objects: 40119, done.
-remote: Counting objects: 100% (40119/40119), done.
-remote: Compressing objects: 100% (26840/26840), done.
-remote: Total 40119 (delta 916), reused 27151 (delta 566), pack-reused 0
-Receiving objects: 100% (40119/40119), 25.97 MiB | 10.40 MiB/s, done.
-Resolving deltas: 100% (916/916), done.
-
-$ cd nixpkgs/
-
-$ git remote rename origin upstream
-
-$ git remote -v
-upstream        https://github.com/NixOS/nixpkgs.git (fetch)
-upstream        https://github.com/NixOS/nixpkgs.git (push)
-
-$ git remote set-url --push upstream https://github.com/SuperSandro2000/nixpkgs.git
-
-$ git remote -v
-upstream        https://github.com/NixOS/nixpkgs.git (fetch)
-upstream        https://github.com/SuperSandro2000/nixpkgs.git (push)
-
-$ git checkout -b X upstream/master
-Branch 'X' set up to track remote branch 'master' from 'upstream'.
-Switched to a new branch 'X'
-
-$ git status
-On branch X
-Your branch is up to date with 'upstream/master'.
-
-nothing to commit, working tree clean
-
-$ git commit --allow-empty -m test
-[X 82e032ba] test
-
-$ git push upstream HEAD:master
-Username for 'https://github.com': X
-Password for 'https://X@github.com':
-remote: Invalid username or password.
-fatal: Authentication failed for 'https://github.com/SuperSandro2000/nixpkgs.git/'
+Feb 13 12:54:44 Thinkmachine kernel: Enabling non-boot CPUs ...
+Feb 13 12:54:44 Thinkmachine kernel: x86: Booting SMP configuration:
+Feb 13 12:54:44 Thinkmachine kernel: smpboot: Booting Node 0 Processor 1 APIC 0x2
+Feb 13 12:54:44 Thinkmachine kernel: CPU1 is up
+Feb 13 12:54:44 Thinkmachine kernel: smpboot: Booting Node 0 Processor 2 APIC 0x1
+Feb 13 12:54:44 Thinkmachine kernel: CPU2 is up
+Feb 13 12:54:44 Thinkmachine kernel: smpboot: Booting Node 0 Processor 3 APIC 0x3
+Feb 13 12:54:44 Thinkmachine kernel: CPU3 is up
+Feb 13 12:54:44 Thinkmachine kernel: ACPI: EC: interrupt unblocked
+Feb 13 12:54:44 Thinkmachine kernel: iwlwifi 0000:04:00.0: Applying debug destination EXTERNAL_DRAM
+Feb 13 12:54:44 Thinkmachine kernel: xhci_hcd 0000:00:14.0: Port resume timed out, port 1-7: 0x400603
+Feb 13 12:54:44 Thinkmachine kernel: iwlwifi 0000:04:00.0: Applying debug destination EXTERNAL_DRAM
+Feb 13 12:54:44 Thinkmachine kernel: nvme nvme0: Shutdown timeout set to 8 seconds
+Feb 13 12:54:44 Thinkmachine kernel: nvme nvme0: 4/0/0 default/read/poll queues
+Feb 13 12:54:44 Thinkmachine kernel: iwlwifi 0000:04:00.0: FW already configured (0) - re-configuring
+Feb 13 12:54:44 Thinkmachine kernel: xhci_hcd 0000:00:14.0: xHCI host not responding to stop endpoint command.
+Feb 13 12:54:44 Thinkmachine kernel: xhci_hcd 0000:00:14.0: xHCI host controller not responding, assume dead
+Feb 13 12:54:44 Thinkmachine kernel: xhci_hcd 0000:00:14.0: HC died; cleaning up
+Feb 13 12:54:44 Thinkmachine kernel: PM: dpm_run_callback(): usb_dev_thaw+0x0/0x10 [usbcore] returns -22
+Feb 13 12:54:44 Thinkmachine kernel: PM: Device 2-3 failed to thaw async: error -22
+Feb 13 12:54:44 Thinkmachine kernel: mei_hdcp 0000:00:16.0-b638ab7e-94e2-4ea2-a552-d1c54b627f04: bound 0000:00:02.0 (ops i915_globals_exit [i915])
+Feb 13 12:54:44 Thinkmachine kernel: PM: Using 3 thread(s) for compression
 ```
-
-As you can clearly see Git attempted to push to `https://github.com/SuperSandro2000/nixpkgs.git/` and **NOT** `https://github.com/NixOS/nixpkgs.git`.
-
-Please show me a reproducible (and realistic) case where this doesn't work or I take it as an acknowledgement that it does work.
-Thanks!
