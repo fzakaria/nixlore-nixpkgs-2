@@ -1,27 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.ftfy: 5.8 -> 5.9
-Date: Sat, 13 Feb 2021 12:44:55 +0000
-Message-ID: <112993.c778613946@nixpkgs.nixlore.dev>
-In-Reply-To: <112993@nixpkgs.nixlore.dev>
-References: <112993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aqualogic: init at 2.3
+Date: Sat, 13 Feb 2021 12:45:14 +0000
+Message-ID: <113000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112993#issuecomment-778613946
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113000
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112993` at 7273800f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python library to interface with Hayward/Goldline AquaLogic/ProLogic pool controllers
 
-  1 package failed to build:
+https://github.com/swilson/aqualogic
 
-- python39Packages.wordfreq
+This is a Home Assistant dependency.
 
-  5 packages built:
+###### Things done
 
-- python37Packages.ftfy <https://gist.github.com/36de373a1756428e072519b243958c2a>
-- python37Packages.wordfreq <https://gist.github.com/68f7bb2e00551a51889e70296fb75195>
-- python38Packages.ftfy <https://gist.github.com/54d97ed39544486c74c21af4f50bf428>
-- python38Packages.wordfreq <https://gist.github.com/093176385d3a8942d5f90f13ce464f82>
-- python39Packages.ftfy <https://gist.github.com/3019c7dfeb37366124bf4a7f54d8b97b>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113000
+base-commit: cc942dcbc795618954500ea8943db7d0a16adbc7
