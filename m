@@ -1,31 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildah, cri-o: prefer to build wrapper locally
-Date: Sat, 13 Feb 2021 22:00:13 +0000
-Message-ID: <113048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cri-o: prefer to build wrapper locally
+Date: Sat, 13 Feb 2021 22:00:14 +0000
+Message-ID: <113048.patch.369f20924a42@nixpkgs.nixlore.dev>
+In-Reply-To: <113048@nixpkgs.nixlore.dev>
+References: <113048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113048/commits/369f20924a4291be25145247f893de03d919b520
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Same as 9c9828260989fa4f3d1211a48f1db1e4d65dbf18
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113048
-base-commit: 83be4f8ea2e1f2ab7d472ee78d3dec00bb15e269
+ pkgs/applications/virtualization/cri-o/wrapper.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/cri-o/wrapper.nix b/pkgs/applications/virtualization/cri-o/wrapper.nix
+index 5aca291a6018..a0a39beeda20 100644
+--- a/pkgs/applications/virtualization/cri-o/wrapper.nix
++++ b/pkgs/applications/virtualization/cri-o/wrapper.nix
+@@ -27,6 +27,8 @@ in runCommand cri-o.name {
+   name = "${cri-o.pname}-wrapper-${cri-o.version}";
+   inherit (cri-o) pname version passthru;
+ 
++  preferLocalBuild = true;
++
+   meta = builtins.removeAttrs cri-o.meta [ "outputsToInstall" ];
+ 
+   outputs = [
