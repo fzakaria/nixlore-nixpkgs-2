@@ -1,31 +1,22 @@
-From: "Erik Zscheile" <zseri.devel@ytrizja.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zsjed: fix invalid $out interpolation
-Date: Sat, 13 Feb 2021 02:18:24 +0000
-Message-ID: <112959.patch.5c7ce3a67979@nixpkgs.nixlore.dev>
-In-Reply-To: <112959@nixpkgs.nixlore.dev>
-References: <112959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zsjed: init at 0.3
+Date: Sat, 13 Feb 2021 02:19:05 +0000
+Message-ID: <112959.rc575605727@nixpkgs.nixlore.dev>
+In-Reply-To: <112959.patch.a14b65144be2@nixpkgs.nixlore.dev>
+References: <112959@nixpkgs.nixlore.dev> <112959.patch.a14b65144be2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959/commits/5c7ce3a679795ca95f0c328d1fa922bc07af64b4
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575605727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/zsjed/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10686,6 +10686,16 @@
+>      github = "pulsation";
+>      githubId = 1838397;
+>    };
+> +  zseri = {
 
-diff --git a/pkgs/tools/misc/zsjed/default.nix b/pkgs/tools/misc/zsjed/default.nix
-index 843427701e04..b8f0b638e1a4 100644
---- a/pkgs/tools/misc/zsjed/default.nix
-+++ b/pkgs/tools/misc/zsjed/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     runHook postCheck
-   '';
- 
--  installFlags = "DESTDIR=$out";
-+  installFlags = [ "DESTDIR=${placeholder "out"}" ];
- 
-   # zsjed-mkls uses: sort find awk
-   postInstall = ''
+Please put this into a separate commit with the message ``maintainers: add zseri``.
