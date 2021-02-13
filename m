@@ -1,21 +1,32 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] flashbench: 2012-06-06 -> 2020-01-23
-Date: Sat, 13 Feb 2021 07:45:00 +0000
-Message-ID: <112897.c778578393@nixpkgs.nixlore.dev>
-In-Reply-To: <112897@nixpkgs.nixlore.dev>
-References: <112897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql11Packages.plpgsql_check: 1.15.2 -> 1.15.3
+Date: Sat, 13 Feb 2021 07:47:10 +0000
+Message-ID: <112974.c778578624@nixpkgs.nixlore.dev>
+In-Reply-To: <112974@nixpkgs.nixlore.dev>
+References: <112974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112897#issuecomment-778578393
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112974#issuecomment-778578624
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree, it is always part of the name:
-```
-nix-repl> builtins.parseDrvName "flashbench-unstable-2020-01-23"
-{ name = "flashbench-unstable"; version = "2020-01-23"; }
-```
+Result of `nixpkgs-review pr 112974` at 6263b39f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It may make intuitive sense to put the "unstable" in the version field but I think this is misleading since it doesn't match the package name and version that Nix sees.
+  1 package built:
+
+- postgresqlPackages.plpgsql_check <https://gist.github.com/401eb0c9e041c0a9e78d041d7bed4bf4> (postgresql11Packages.plpgsql_check)
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/sql/postgresql/ext/plpgsql_check.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
