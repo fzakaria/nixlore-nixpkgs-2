@@ -1,43 +1,31 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packer: set ldflags, install zsh completion
-Date: Sat, 13 Feb 2021 21:23:55 +0000
-Message-ID: <113043.patch.b3fce6596dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <113043@nixpkgs.nixlore.dev>
-References: <113043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: remove unconfigured runtime warnings
+Date: Sat, 13 Feb 2021 21:24:19 +0000
+Message-ID: <113044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113043/commits/b3fce6596dfca030188821f15f54e386a208858f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113044
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/packer/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index 16e5ac082039..7dc50d6246a5 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoPackage, fetchFromGitHub, installShellFiles }:
- buildGoPackage rec {
-   pname = "packer";
-   version = "1.6.6";
-@@ -14,6 +14,14 @@ buildGoPackage rec {
-     sha256 = "sha256-kFDy8Zlx+D5JDyNlAmB/ICTe4K9s6KDbALP5pom5OQg=";
-   };
- 
-+  buildFlagsArray = [ "-ldflags=-s -w" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --zsh go/src/${goPackagePath}/contrib/zsh-completion/_packer
-+  '';
-+
-   meta = with lib; {
-     description = "A tool for creating identical machine images for multiple platforms from a single source configuration";
-     homepage    = "https://www.packer.io";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113044
+base-commit: d0fd06fbdac570ce38f1424f81fe38f7457b5e3a
