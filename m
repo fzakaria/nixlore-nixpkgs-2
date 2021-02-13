@@ -1,34 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyzerproc: 0.4.6 -> 0.4.8
-Date: Sat, 13 Feb 2021 16:28:28 +0000
-Message-ID: <113014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyzerproc: 0.4.6 -> 0.4.8
+Date: Sat, 13 Feb 2021 16:28:29 +0000
+Message-ID: <113014.patch.ee7a97c7597e@nixpkgs.nixlore.dev>
+In-Reply-To: <113014@nixpkgs.nixlore.dev>
+References: <113014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113014/commits/ee7a97c7597ebb323d3227025a193f0cbdde9446
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.8
-
-Change log: https://github.com/emlove/pyzerproc#048-2021-02-12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113014
-base-commit: 9e38b82d7ce19a6f724c0830130d6f8dcf8c1738
+ .../python-modules/pyzerproc/default.nix           | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyzerproc/default.nix b/pkgs/development/python-modules/pyzerproc/default.nix
+index 8040458bf766..4f3c53fe4831 100644
+--- a/pkgs/development/python-modules/pyzerproc/default.nix
++++ b/pkgs/development/python-modules/pyzerproc/default.nix
+@@ -5,7 +5,6 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytest-asyncio
+-, pytest-cov
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
+@@ -13,19 +12,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyzerproc";
+-  version = "0.4.6";
++  version = "0.4.8";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "emlove";
+     repo = pname;
+     rev = version;
+-    sha256 = "1qlxvvy9fyff56dvc46nsd5ngkxqhdi7s4gwfndj7dn76j81srpq";
++    sha256 = "sha256-PNvkgjPcBbnETjWpVF3De9O9IprdpCke0nWvJ9Tju1M=";
+   };
+ 
+-  # Remove pytest-runner, https://github.com/emlove/pyzerproc/pull/1
+-  patchPhase = ''
+-    substituteInPlace setup.py --replace "'pytest-runner'," ""
++  postPatch = ''
++    sed -i "/--cov/d" setup.cfg
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -34,11 +32,11 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    asynctest
+     pytest-asyncio
+-    pytest-cov
+     pytest-mock
+     pytestCheckHook
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    asynctest
+   ];
+ 
+   pythonImportsCheck = [ "pyzerproc" ];
