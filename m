@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: firefly-iii
-Date: Fri, 12 Feb 2021 18:49:25 +0000
-Message-ID: <91741.reopened.1613155765@nixpkgs.nixlore.dev>
-In-Reply-To: <91741@nixpkgs.nixlore.dev>
-References: <91741@nixpkgs.nixlore.dev>
+Subject: Re: slack does not work with kernelPackages set to linuxPackages_latest_hardened
+Date: Sat, 13 Feb 2021 19:50:35 +0000
+Message-ID: <91973.c778669052@nixpkgs.nixlore.dev>
+In-Reply-To: <91973@nixpkgs.nixlore.dev>
+References: <91973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91741
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91973#issuecomment-778669052
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
