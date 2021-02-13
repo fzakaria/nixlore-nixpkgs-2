@@ -1,21 +1,21 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.proxmoxer: init at 1.1.1
-Date: Sat, 13 Feb 2021 14:06:20 +0000
-Message-ID: <113007.c778624513@nixpkgs.nixlore.dev>
-In-Reply-To: <113007@nixpkgs.nixlore.dev>
-References: <113007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.auroranoaa: init at 0.0.2
+Date: Sat, 13 Feb 2021 14:17:13 +0000
+Message-ID: <113008.c778625730@nixpkgs.nixlore.dev>
+In-Reply-To: <113008@nixpkgs.nixlore.dev>
+References: <113008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113007#issuecomment-778624513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113008#issuecomment-778625730
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113007` at af9db7b0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113008` at 3b57a482 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages built:
 
-- python37Packages.proxmoxer <https://gist.github.com/de7c8dbc71fd5024449ce309129b1d9a>
-- python38Packages.proxmoxer <https://gist.github.com/e2300f2a3d0b5b92d7ebd4446bd38756>
-- python39Packages.proxmoxer <https://gist.github.com/480da502f34b4193c3d49d3194d29d82>
+- python37Packages.auroranoaa <https://gist.github.com/322f1a76256d9168440f7b5a9950ef79>
+- python38Packages.auroranoaa <https://gist.github.com/efb5a3b0eefa45c95155b20e126239fc>
+- python39Packages.auroranoaa <https://gist.github.com/8b43bcdcd5c8606ca328a09b988690cb>
