@@ -1,17 +1,25 @@
-From: "ealasu" <ealasu@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apfs-fuse: 2019-07-23 -> 2020-09-28
-Date: Sat, 13 Feb 2021 00:36:35 +0000
-Message-ID: <112937.r589919759@nixpkgs.nixlore.dev>
-In-Reply-To: <112937@nixpkgs.nixlore.dev>
-References: <112937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: set sysconfdir
+Date: Sat, 13 Feb 2021 00:42:34 +0000
+Message-ID: <112954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112937#pullrequestreview-589919759
-X-GitHub-Login: ealasu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112954
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/111675 and Fixes https://github.com/NixOS/nixpkgs/issues/110142.
 
-Reviewed-by: ealasu <ealasu@users.noreply.github.com>
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112954
+base-commit: 8a7eadc7082fbc56273484327ba974a1535bcc94
