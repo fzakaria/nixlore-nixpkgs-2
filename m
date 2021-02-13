@@ -1,39 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teler: 1.0.1 -> 1.0.2-dev
-Date: Sat, 13 Feb 2021 19:35:26 +0000
-Message-ID: <112835.r589990489@nixpkgs.nixlore.dev>
-In-Reply-To: <112835@nixpkgs.nixlore.dev>
-References: <112835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add VS Code extensions
+Date: Sat, 13 Feb 2021 19:39:03 +0000
+Message-ID: <113013.c778667704@nixpkgs.nixlore.dev>
+In-Reply-To: <113013@nixpkgs.nixlore.dev>
+References: <113013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112835#pullrequestreview-589990489
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113013#issuecomment-778667704
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112835#issuecomment-778667087)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
 ```bash
+$ nixpkgs-review pr 113013
 ...
-ew/pr-112835]$ ./results/teler/bin/teler -h
-
-          __      __       
-         / /____ / /__ ____
-        / __/ -_) / -_) __/
-        \__/\__/_/\__/_/   
-                        undefined
-
-        infosec@kitabisa.com
-
-[WRN] This tool is under development!
-[...]
+2 packages added:
+vscode-extensions.tomoki1207.pdf (init at 1.1.0) vscode-extensions.wholroyd.jinja (init at 0.0.8)
+...
+2 packages built:
+vscode-extensions.tomoki1207.pdf vscode-extensions.wholroyd.jinja
 ```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
