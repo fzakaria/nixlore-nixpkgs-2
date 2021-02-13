@@ -1,20 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRustPackage: add assert for verifyCargoDeps
-Date: Sat, 13 Feb 2021 23:34:12 +0000
-Message-ID: <113053.c778693597@nixpkgs.nixlore.dev>
-In-Reply-To: <113053@nixpkgs.nixlore.dev>
-References: <113053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cbc: 2.10.3 -> 2.10.4
+Date: Sat, 13 Feb 2021 23:44:30 +0000
+Message-ID: <112951.rc575728582@nixpkgs.nixlore.dev>
+In-Reply-To: <112951.patch.aadc742643d8@nixpkgs.nixlore.dev>
+References: <112951@nixpkgs.nixlore.dev> <112951.patch.aadc742643d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113053#issuecomment-778693597
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#discussion_r575728582
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113053` at eaf55f33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+> @@ -1,30 +1,71 @@
+> [...]
+> +      UNIX_PROTOBUF_DIR=${protobuf}
+> +      UNIX_CBC_DIR=${cbc}
+> +      USE_SCIP=OFF
+>      EOF
+> +
+> +    # bzip2 is required in one of the tests but not on the link line
+> +    substituteInPlace makefiles/Makefile.unix.mk \
+> +      --replace 'ZLIB_LNK = -lz' 'ZLIB_LNK = -lz -lbz2'
 
-  2 packages built:
-
-- evscript <https://gist.github.com/3dbe469b67643865f9817211fb3a2490>
-- netease-music-tui <https://gist.github.com/a193fbe878998185c99c4ebca89dcb03>
+Is this perhaps a function of our `cbc` being linked with bzip2, while the upstream bundled one that we don’t use is configured with `--disable-bzlib`?
