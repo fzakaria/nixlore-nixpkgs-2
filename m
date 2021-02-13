@@ -1,17 +1,28 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Mizux" <Mizux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudatoolkit_11, cudnn_cudatoolkit_11: 11.1 -> 11.2
-Date: Sat, 13 Feb 2021 20:39:09 +0000
-Message-ID: <112648.r589994521@nixpkgs.nixlore.dev>
-In-Reply-To: <112648@nixpkgs.nixlore.dev>
-References: <112648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cbc: 2.10.3 -> 2.10.4
+Date: Sat, 13 Feb 2021 20:39:21 +0000
+Message-ID: <112951.rc575711175@nixpkgs.nixlore.dev>
+In-Reply-To: <112951.patch.aadc742643d8@nixpkgs.nixlore.dev>
+References: <112951@nixpkgs.nixlore.dev> <112951.patch.aadc742643d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112648#pullrequestreview-589994521
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#discussion_r575711175
+X-GitHub-Login: Mizux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+> @@ -1,30 +1,74 @@
+> [...]
+> +, stdenv
+> +, fetchFromGitHub
+> +, fetchpatch
+> +, cmake
+> +, abseil-cpp
+> +, bzip2
+> +, zlib
+> +, gflags
 
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+can remove gflags and glog
+see: https://github.com/google/or-tools/releases/tag/v8.1
