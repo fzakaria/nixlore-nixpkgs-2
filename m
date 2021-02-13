@@ -1,24 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygraphviz: 1.6 -> 1.7
-Date: Sat, 13 Feb 2021 21:21:23 +0000
-Message-ID: <113040.c778679878@nixpkgs.nixlore.dev>
-In-Reply-To: <113040@nixpkgs.nixlore.dev>
-References: <113040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.25.0 -> 0.25.1
+Date: Sat, 13 Feb 2021 21:23:29 +0000
+Message-ID: <113042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113040#issuecomment-778679878
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113042
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113040` at adb7d7ff run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/junegunn/fzf/releases/tag/0.25.1
 
-  6 packages built:
+###### Motivation for this change
 
-- python37Packages.cirq <https://gist.github.com/c7b74ee7f1eced3996b3627ec61d4ca2>
-- python37Packages.pygraphviz <https://gist.github.com/0029a6d75ba673e92349838a1cd9fbaa>
-- python38Packages.cirq <https://gist.github.com/08ef1536b1129b8ceec0c7fa030c8014>
-- python38Packages.pygraphviz <https://gist.github.com/872f2209cb02ba5b7d09c8f503beecbd>
-- python39Packages.cirq <https://gist.github.com/d540bfa7595b31ed57b8fa439c40dbaf>
-- python39Packages.pygraphviz <https://gist.github.com/5d3d6e8780766c0ae5b83e6c93015d7e>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113042
+base-commit: d0fd06fbdac570ce38f1424f81fe38f7457b5e3a
