@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2sfd: 1.1.5 -> 1.1.6
-Date: Sat, 13 Feb 2021 22:37:48 +0000
-Message-ID: <113055.patch.82f771c7b9ad@nixpkgs.nixlore.dev>
-In-Reply-To: <113055@nixpkgs.nixlore.dev>
-References: <113055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cbc: 2.10.3 -> 2.10.4
+Date: Sat, 13 Feb 2021 22:40:13 +0000
+Message-ID: <112951.rc575723054@nixpkgs.nixlore.dev>
+In-Reply-To: <112951.patch.aadc742643d8@nixpkgs.nixlore.dev>
+References: <112951@nixpkgs.nixlore.dev> <112951.patch.aadc742643d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113055/commits/82f771c7b9ade48ec7960e94729d4d65488d7d4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#discussion_r575723054
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bdf2sfd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+> @@ -43,14 +84,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ];
+> +  buildInputs = [
+> +    zlib
+> +    bzip2
+> +    python
+>    ];
+>    propagatedBuildInputs = [
+> -    abseil-cpp gflags glog protobuf cbc
 
-diff --git a/pkgs/tools/misc/bdf2sfd/default.nix b/pkgs/tools/misc/bdf2sfd/default.nix
-index 1d8bd38c1e18..735508fed216 100644
---- a/pkgs/tools/misc/bdf2sfd/default.nix
-+++ b/pkgs/tools/misc/bdf2sfd/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2sfd";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "fcambus";
-     repo = pname;
-     rev = version;
--    sha256 = "1bpadw25barzmmsz9bkrsj3iwbgf945zqfakbgq1yscfb85bfgsp";
-+    sha256 = "sha256-f3IdTk1GEo1GlbiJMCpqwheNJrndm7aCojA+GuKMTao=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+`abseil-cpp` and `protobuf` are part of the public interface (`#include`d from many files in `include/ortools`), so should be propagated.
