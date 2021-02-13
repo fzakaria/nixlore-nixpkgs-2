@@ -1,32 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.transitions: 0.8.6 -> 0.8.7
-Date: Sat, 13 Feb 2021 20:49:16 +0000
-Message-ID: <113037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.transitions: 0.8.6 -> 0.8.7
+Date: Sat, 13 Feb 2021 20:49:17 +0000
+Message-ID: <113037.patch.d72819ef8081@nixpkgs.nixlore.dev>
+In-Reply-To: <113037@nixpkgs.nixlore.dev>
+References: <113037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113037/commits/d72819ef808191b4b97a686a5435992025fac981
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Consequences of this change
-Support for Python 2 is dropped. We could add pygraphviz to checkInputs only on Python 3.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113037
-base-commit: e66ded9c5041589a5cadcc8e1e910411bbc7f064
+ .../python-modules/transitions/default.nix    | 40 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transitions/default.nix b/pkgs/development/python-modules/transitions/default.nix
+index 2dda33fd9682..013cf73ee1f9 100644
+--- a/pkgs/development/python-modules/transitions/default.nix
++++ b/pkgs/development/python-modules/transitions/default.nix
+@@ -1,21 +1,39 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, six, pytestCheckHook, mock, dill, pycodestyle }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, six
++, pygraphviz
++, pytestCheckHook
++, mock
++, graphviz
++, pycodestyle
++}:
+ 
+ buildPythonPackage rec {
+   pname = "transitions";
+-  version = "0.8.6";
++  version = "0.8.7";
+ 
+-  # test_codestyle.py fails in PyPI sdist
+-  src = fetchFromGitHub {
+-    owner = "pytransitions";
+-    repo = "transitions";
+-    rev = version;
+-    sha256 = "1d913hzzyqhdhhbkbvjw65dqkajrw50a4sxhyxk0jlg8pcs7bs7v";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "8c60ec0828cd037820726283cad5d4d77a5e31514e058b51250420e9873e9bc7";
+   };
+ 
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [
++    six
++    pygraphviz # optional
++  ];
+ 
+-  checkInputs = [ pytestCheckHook mock dill pycodestyle ];
++  checkInputs = [
++    pytestCheckHook
++    mock
++    graphviz
++    pycodestyle
++  ];
++
++  disabledTests = [
++    # Fontconfig error: Cannot load default config file
++    "test_diagram"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/pytransitions/transitions";
