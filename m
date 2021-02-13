@@ -1,31 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: remove unconfigured runtime warnings
-Date: Sat, 13 Feb 2021 21:24:19 +0000
-Message-ID: <113044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: remove unconfigured runtime warnings
+Date: Sat, 13 Feb 2021 21:24:20 +0000
+Message-ID: <113044.patch.c4c5b8d4e26c@nixpkgs.nixlore.dev>
+In-Reply-To: <113044@nixpkgs.nixlore.dev>
+References: <113044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113044/commits/c4c5b8d4e26c1189f716be3f59e65421f9436ba9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Same as 304617494bc2066bae25e7ca221e638f81b28e5a
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113044
-base-commit: d0fd06fbdac570ce38f1424f81fe38f7457b5e3a
+ pkgs/development/tools/buildah/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 68c1e9451917..c25d66ddaafa 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -25,6 +25,10 @@ buildGoModule rec {
+ 
+   outputs = [ "out" "man" ];
+ 
++  patches = [
++    ../../../applications/virtualization/podman/remove-unconfigured-runtime-warn.patch
++  ];
++
+   vendorSha256 = null;
+ 
+   doCheck = false;
