@@ -1,24 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-cloud-vision: 2.1.0 -> 2.2.0
-Date: Sat, 13 Feb 2021 10:44:04 +0000
-Message-ID: <112986.c778598171@nixpkgs.nixlore.dev>
-In-Reply-To: <112986@nixpkgs.nixlore.dev>
-References: <112986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Po4a: 0.55 -> 0.62
+Date: Sat, 13 Feb 2021 10:44:43 +0000
+Message-ID: <112977.r589959960@nixpkgs.nixlore.dev>
+In-Reply-To: <112977@nixpkgs.nixlore.dev>
+References: <112977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112986#issuecomment-778598171
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112977#pullrequestreview-589959960
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112986` at 0a7f10e8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+Looks good to me, thanks for the contribution!
+- Builds on linux x64
+- Tested execution of some files in bin/
+- Version is latest, and source is legit
 
-- python39Packages.google-cloud-vision
-
-  2 packages built:
-
-- python37Packages.google-cloud-vision <https://gist.github.com/db4f8d552af3610305cba88d37279462>
-- python38Packages.google-cloud-vision <https://gist.github.com/1f0defb0d8d9a097c3bedeb48e491cf4>
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
