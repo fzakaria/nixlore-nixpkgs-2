@@ -1,61 +1,32 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maturin: 0.9.0 -> 0.9.1
-Date: Sat, 13 Feb 2021 19:44:12 +0000
-Message-ID: <113033.c778668300@nixpkgs.nixlore.dev>
-In-Reply-To: <113033@nixpkgs.nixlore.dev>
-References: <113033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.ovito: drop
+Date: Sat, 13 Feb 2021 19:45:02 +0000
+Message-ID: <113034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113033#issuecomment-778668300
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113034
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+ovito now exists as a top-level attribute: https://github.com/NixOS/nixpkgs/pull/111396#issuecomment-775102181
 
-  43 packages built:
+###### Things done
 
-- maturin (pyo3-pack)
-- python37Packages.adblock
-- python37Packages.fastapi
-- python37Packages.fastdiff
-- python37Packages.graphene
-- python37Packages.johnnycanencrypt
-- python37Packages.qiskit
-- python37Packages.qiskit-aer
-- python37Packages.qiskit-aqua
-- python37Packages.qiskit-ibmq-provider
-- python37Packages.qiskit-ignis
-- python37Packages.qiskit-terra
-- python37Packages.retworkx
-- python37Packages.snapshottest
-- python37Packages.starlette
-- python37Packages.tumpa
-- python37Packages.wasmer
-- python38Packages.adblock
-- python38Packages.fastapi
-- python38Packages.fastdiff
-- python38Packages.graphene
-- python38Packages.johnnycanencrypt
-- python38Packages.qiskit
-- python38Packages.qiskit-aer
-- python38Packages.qiskit-aqua
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.qiskit-ignis
-- python38Packages.qiskit-terra
-- python38Packages.retworkx
-- python38Packages.snapshottest
-- python38Packages.starlette
-- python38Packages.tumpa
-- python38Packages.wasmer
-- python39Packages.adblock
-- python39Packages.fastdiff
-- python39Packages.graphene
-- python39Packages.johnnycanencrypt
-- python39Packages.retworkx
-- python39Packages.snapshottest
-- python39Packages.starlette
-- python39Packages.tumpa
-- python39Packages.wasmer
-- qutebrowser
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113034
+base-commit: 344243bb4737d0301fcd8ce12449b1d6a1933609
