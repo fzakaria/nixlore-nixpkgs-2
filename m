@@ -1,36 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-cloud-bigquery: 2.7.0 -> 2.8.0
-Date: Sat, 13 Feb 2021 12:22:57 +0000
-Message-ID: <112995.c778611368@nixpkgs.nixlore.dev>
-In-Reply-To: <112995@nixpkgs.nixlore.dev>
-References: <112995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxychains: 4.2.0 -> 4.4.0
+Date: Sat, 13 Feb 2021 12:23:08 +0000
+Message-ID: <112994.c778611384@nixpkgs.nixlore.dev>
+In-Reply-To: <112994@nixpkgs.nixlore.dev>
+References: <112994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112995#issuecomment-778611368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112994#issuecomment-778611384
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112995` at c6fe0157 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 112994` at 12b4eaab run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  1 package built:
 
-- python39Packages.google-cloud-bigquery
-
-  2 packages built:
-
-- python37Packages.google-cloud-bigquery <https://gist.github.com/acbf27c4fb50c2c8ba8f1c2dfd9f9dab>
-- python38Packages.google-cloud-bigquery <https://gist.github.com/a2d01cacb801ffc8387dc7df3c542fa3>
+- proxychains <https://gist.github.com/195596f49867a3b528e651395d3d5cf2>
 
   1 suggestion:
 
-- warning: unused-argument
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Unused argument: `grpcio`.
-Near pkgs/development/python-modules/google-cloud-bigquery/default.nix:10:3:
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/networking/proxychains/default.nix:26:3:
 ```
    |
-10 | , grpcio
+26 |   meta = with lib; {
    |   ^
 ```
