@@ -1,39 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Packages.psalm: 4.4.1 -> 4.5.0
-Date: Sat, 13 Feb 2021 04:01:14 +0000
-Message-ID: <112963.patch.68adda873cf4@nixpkgs.nixlore.dev>
-In-Reply-To: <112963@nixpkgs.nixlore.dev>
-References: <112963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakeonlan: init at 0.41
+Date: Sat, 13 Feb 2021 04:02:51 +0000
+Message-ID: <112962.c778558896@nixpkgs.nixlore.dev>
+In-Reply-To: <112962@nixpkgs.nixlore.dev>
+References: <112962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112963/commits/68adda873cf422967c9d0c2983f7fa033157cb5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112962#issuecomment-778558896
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/psalm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112962` at 6dacf11b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index 1de01d1d09d1..3304b96a8d7c 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, pkgs, lib, php }:
- let
-   pname = "psalm";
--  version = "4.4.1";
-+  version = "4.5.0";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/vimeo/psalm/releases/download/${version}/psalm.phar";
--    sha256 = "sha256-4hqgAPflzNmeQQaxQATpWYBB5Pz7jKu8Vlw3BiMyhtw=";
-+    sha256 = "sha256-FVgUxeV+N5Hqn5KQmI+KuQnKmvNScz9A+g02WNMxgmA=";
-   };
- 
-   phases = [ "installPhase" ];
+  1 package built:
+
+- wakeonlan <https://gist.github.com/b513341a9d507e3dd355c9c5a45d06ad>
