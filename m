@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "goffrie" <goffrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agdarsec: init at 0.4.1
-Date: Fri, 12 Feb 2021 16:11:19 +0000
-Message-ID: <100351.rc575334316@nixpkgs.nixlore.dev>
-In-Reply-To: <100351.patch.2e5ce8930cf1@nixpkgs.nixlore.dev>
-References: <100351@nixpkgs.nixlore.dev> <100351.patch.2e5ce8930cf1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
+Date: Sat, 13 Feb 2021 03:54:00 +0000
+Message-ID: <100519.rc575615406@nixpkgs.nixlore.dev>
+In-Reply-To: <100519.patch.44a7573032c8@nixpkgs.nixlore.dev>
+References: <100519@nixpkgs.nixlore.dev> <100519.patch.44a7573032c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100351#discussion_r575334316
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#discussion_r575615406
+X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/agdarsec/default.nix b/pkgs/development/libraries/agda/agdarsec/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, mkDerivation, fetchFromGitHub
-> +, standard-library }:
-> +
-> +mkDerivation rec {
-> +  version = "0.4.1";
-> +  pname = "agdarsec";
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -174,6 +202,14 @@ in
+> [...]
+>          message = "Only one NVIDIA PRIME solution may be used at a time.";
+>        }
+> +      {
+> +        assertion = !(syncCfg.enable && cfg.powerManagement.finegrained);
+> +        message = "Sync precludes powering down the NVIDIA GPU.";
+> +      }
+> +      {
+> +        assertion = cfg.powerManagement.enable -> offloadCfg.enable;
 
-```suggestion
-  pname = "agdarsec";
-  version = "0.4.1";
-```
+Should this be `cfg.powerManagement.finegrained` instead?
