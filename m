@@ -1,16 +1,15 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Fix "Save as Admin" #49643
-Date: Sat, 13 Feb 2021 21:27:49 +0000
-Message-ID: <102010.c778680591@nixpkgs.nixlore.dev>
-In-Reply-To: <102010@nixpkgs.nixlore.dev>
-References: <102010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyewitness: init at v20201021.1
+Date: Sat, 13 Feb 2021 22:41:19 +0000
+Message-ID: <101893.c778688395@nixpkgs.nixlore.dev>
+In-Reply-To: <101893@nixpkgs.nixlore.dev>
+References: <101893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010#issuecomment-778680591
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101893#issuecomment-778688395
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kode54 sorry for the cc, the situation is unfortunate, thanks for the groundwork in any event :+1: .
-Surely someone else will pick it up at some point in time!
+Thanks - I thought this PR was mothballed - I'll get to addressing the above issues a little later today.
