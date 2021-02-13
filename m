@@ -1,32 +1,35 @@
-From: "Raphael Megzari" <raphael@megzari.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/interpreters/erlang/generic-builder.nix
-Date: Sat, 13 Feb 2021 10:42:22 +0000
-Message-ID: <112989.patch.fb0c10bbdb83@nixpkgs.nixlore.dev>
-In-Reply-To: <112989@nixpkgs.nixlore.dev>
-References: <112989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm_11: patch to recognize Genode platform triples
+Date: Sat, 13 Feb 2021 10:43:19 +0000
+Message-ID: <112990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112989/commits/fb0c10bbdb8368b38fb618115efe1fefb8f8c83f
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112990
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- pkgs/development/interpreters/erlang/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This patch does not add Genode support to the Clang frontend or LLVM runtime libraries, only the LLVM code generator.
 
-diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-index f78c8e937b49..4a99d9009953 100644
---- a/pkgs/development/interpreters/erlang/generic-builder.nix
-+++ b/pkgs/development/interpreters/erlang/generic-builder.nix
-@@ -82,7 +82,7 @@ in stdenv.mkDerivation ({
-     ./otp_build autoconf
-   '';
- 
--  configureFlags = [ "--with-ssl=${opensslPackage.dev}" ]
-+  configureFlags = [ "--with-ssl=${lib.getDev opensslPackage}" ]
-     ++ optional enableThreads "--enable-threads"
-     ++ optional enableSmpSupport "--enable-smp-support"
-     ++ optional enableKernelPoll "--enable-kernel-poll"
+###### Motivation for this change
+
+I have a Clang stdenv for Genode using a patched Clang combined with GCC runtime libraries. This patch adds support for the Genode triples to LLVM as an incremental step for merging the stdenv into Nixpkgs (it also helps me avoid building a patched LLVM on my puny aarch64 laptop).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112990
+base-commit: ed3d50b6cef8ba2e3c21f7cc1c180db0e267db56
