@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zsjed: init at 0.3
-Date: Sat, 13 Feb 2021 02:36:28 +0000
-Message-ID: <112959.rc575607679@nixpkgs.nixlore.dev>
-In-Reply-To: <112959.rc575605954@nixpkgs.nixlore.dev>
-References: <112959@nixpkgs.nixlore.dev> <112959.rc575605954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulseeffects: 4.8.4 -> 5.0.0, pulseeffects-legacy: init at 4.8.4
+Date: Sat, 13 Feb 2021 02:37:42 +0000
+Message-ID: <112591.c778549373@nixpkgs.nixlore.dev>
+In-Reply-To: <112591@nixpkgs.nixlore.dev>
+References: <112591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575607679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112591#issuecomment-778549373
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zsjed/default.nix b/pkgs/tools/misc/zsjed/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  # can't check because all tools return retcode 1 by default
-> +  doCheck = false;
-> +  enableParallelBuilding = true;
-> +
-> +  # the Makefile does not work for this, as it assumes the wrong prefix
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -t $out/bin zsjed-collect zsjed-clear zsjed-spread zsjed-mkls
-
-I think the D needs to go before the t.
+After IRC discussion, I have decided to deprecate the old attribute name to avoid people being confused why it crashes. See https://github.com/wwmm/pulseeffects/issues/891 and https://github.com/wwmm/pulseeffects/issues/874
