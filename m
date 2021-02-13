@@ -1,27 +1,35 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cbc: 2.10.3 -> 2.10.4
-Date: Sat, 13 Feb 2021 22:51:51 +0000
-Message-ID: <112951.rc575724105@nixpkgs.nixlore.dev>
-In-Reply-To: <112951.rc575723054@nixpkgs.nixlore.dev>
-References: <112951@nixpkgs.nixlore.dev> <112951.rc575723054@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages: generate.sh
+Date: Sat, 13 Feb 2021 22:52:13 +0000
+Message-ID: <112846.c778689470@nixpkgs.nixlore.dev>
+In-Reply-To: <112846@nixpkgs.nixlore.dev>
+References: <112846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#discussion_r575724105
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112846#issuecomment-778689470
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
-> @@ -43,14 +84,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +  ];
-> +  buildInputs = [
-> +    zlib
-> +    bzip2
-> +    python
->    ];
->    propagatedBuildInputs = [
-> -    abseil-cpp gflags glog protobuf cbc
+It's weird, I don't have that folder at all
+```
+❯ exa /nix/store/pr5lnglmrcbbrdl0d2cbgzaln4rk6293-node_node2nix-1.9.0
+"/nix/store/pr5lnglmrcbbrdl0d2cbgzaln4rk6293-node_node2nix-1.9.0": No such file or directory (os error 2)
+```
+I have node2nix installed on my system
+``` 
+❯ which node2nix
+/run/current-system/sw/bin/node2nix
+```
 
-I was under the impression that they'd show up in the build closure because the full path would be included in the or-tools derivation even without having them in propagatedBuildInputs, but maybe that's incorrect because of static linking. Thanks for flagging.
+however it doesn't appear in my store
+```
+❯ nix-env --query --installed
+home-manager-path
+jq-1.6
+```
+I'm not sure why that is
+
+I am using home-manager on darwin. I tried installing node2nix on nix-darwin directly, but the error persists.
+Not sure what to do next.
