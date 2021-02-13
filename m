@@ -1,64 +1,31 @@
 From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Sat, 13 Feb 2021 00:00:56 +0000
-Message-ID: <93327.c778520133@nixpkgs.nixlore.dev>
+Date: Sat, 13 Feb 2021 02:15:41 +0000
+Message-ID: <93327.c778546569@nixpkgs.nixlore.dev>
 In-Reply-To: <93327@nixpkgs.nixlore.dev>
 References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-778520133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-778546569
 X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acolinisi, so something like this?
+I've resigned myself to using lazamar's tool ([TLDR link](https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-658424656), also [his full explaination](https://lazamar.github.io/download-specific-package-version-with-nix/)) until I can find a replacement for nixpkg. If that^ (the "bob's repo" example above) kind of a system was implmented I'd be interested.
 
+### But until then, my recommendation to others is
+ ~~`Turn Back; Here be Dragons`~~
+ 2022 update: `Come back in 5 years, when Flake-Packages are stable`
 
-### Bob's repo of Bob's Lang
+**What changed my opinion?**  *I read the nixpkg source code*
 
-// packageInfo.json (or a `.nix` equivlent)
-```jsonc
-"package": {
-    "uuid": "bob1234", 
-    "name": "bob_lang",
-    "hostUrl": "http://github/bob1234/bobs_lang/master", // for issues
-    "defaultVersion": "1.0.1-stable",
-    "versions": {
-        "1.0.1-beta": { /* package info (hash/url/dependences) */ },
-        "1.0.1-stable": { /* package info (hash/url/dependences) */ },
-        "1.0.0-stable": { /* package info (hash/url/dependences) */ },
-        "0.7.1-stable": { /* package info (hash/url/dependences) */ },
-    },
-}
-```
+I spent several weeks, but it only takes 30 seconds to find the 3+ year old `FIXME`'s, `TODO`'s, and commented out code because they're all over the place. I didn't think functional code could be this convoluted, but there's enough spaghetti execution to choke a whale--there's literally intentionally-invalid code acting as a means of control flow. There's dynamic OS-specific execution thats about as pure as Somilia's drinking water, no naming standards, no formatting standards, no calling conventions, no seperation of builtin/essential packages from misc junk that doesn't even build on the systems it says it supports.
 
-Then in the console/terminal
-```
-$ nix publish "$BOBS_REPO_PATH"
->  error no auth information, can't confirm you're allowed to use "uuid": "bob1234", 
+By itself, all of that is fine; I've got repos messy enough to choke whales too. The problem starts with nixpkg portraying itself as "stable pure reliable" when its not. And I can tolerate that too; this is open source software, and effectively all of us contribute to open source code out of good intentions, even if we fall short. The root reason for me is; the maintainers seem indifferent to disscussions around fixing foundational problems that totally undermine reliability/stability/purity. How can I possibly care about  the new flakes system when there isn't even a canonical name/version for packages? **`this (original) issue was opened in 2015`**, its not fixable without a major PR/rewrite. I thought if I learned the system I could create a wrapper to make it usable & stable, but at this point I don't even think a fork of nixpkg could save it.
 
-# adds auth information from nix-discourse into a .config
-$ nix publish "$BOBS_REPO_PATH"
-> Thanks, other people will now be able to find your package when searching
+The `issue with a particular package ? => just create an issue on the package manager (nixpkg) repo`
+and `want to publish a tiny update to your package? => you need a PR against nixpkg directly`
+were just nails in the coffin below the flashing "this is un-maintenable/un-scaleable" sign 😕
 
-$ nix seach bob_lang
-> [searching database of 3rd party packages]
-> found 
->     bob1234/bob_lang
-
-$ nix seach bob_lang --verions
-> [searching database of 3rd party packages]
-> found 
->     bob1234/bob_lang  1.0.1-beta
->     bob1234/bob_lang  1.0.1-stable
->     bob1234/bob_lang  1.0.0-stable
->     bob1234/bob_lang  0.7.1-stable
-
-$ nix install bob1234/bob_lang@1.0.1-beta
-> getting the hashsum
-> add the following to your shell.nix
->
->    bobs_lang = nixpkg.something { hashsum = "FN24...467K5"; gitFetch="git/exact/commit-hash"; }
->
-```
+It would be easier for me to start from scratch than it would be for me to contribute a makeshift solution better than Lazamar's.
