@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SchildiChat
-Date: Sat, 13 Feb 2021 05:12:39 +0000
-Message-ID: <110856.c778565144@nixpkgs.nixlore.dev>
-In-Reply-To: <110856@nixpkgs.nixlore.dev>
-References: <110856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adoptopenjdk-bin, graalvm8-ce, graalvm11-ce, zulu, zulu8: link jni_md.h to include folder
+Date: Sat, 13 Feb 2021 05:24:21 +0000
+Message-ID: <110567.c778566153@nixpkgs.nixlore.dev>
+In-Reply-To: <110567@nixpkgs.nixlore.dev>
+References: <110567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110856#issuecomment-778565144
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110567#issuecomment-778566153
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have packaged schildichat-web and schildichat-desktop here:
-https://git.petabyte.dev/petabyteboy/nixfiles/commit/1625acd63aa055b48f9f84db19b925783af4a71c
-Feel free to copy it or add meta attributes, update scripts etc. and make a PR.
+Rebased on the `master`. Ready to merge.
