@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust: How to package Cargo extensions?
-Date: Fri, 12 Feb 2021 05:36:13 +0000
-Message-ID: <95332.c777985557@nixpkgs.nixlore.dev>
-In-Reply-To: <95332@nixpkgs.nixlore.dev>
-References: <95332@nixpkgs.nixlore.dev>
+Subject: Re: package install command given by nixos.org doesn't work.
+Date: Sat, 13 Feb 2021 19:50:33 +0000
+Message-ID: <95435.c778669049@nixpkgs.nixlore.dev>
+In-Reply-To: <95435@nixpkgs.nixlore.dev>
+References: <95435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95332#issuecomment-777985557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95435#issuecomment-778669049
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
