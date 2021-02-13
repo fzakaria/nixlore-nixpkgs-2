@@ -1,15 +1,15 @@
-From: "zachcoyle" <zachcoyle@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mas: init at 1.8.1
-Date: Fri, 12 Feb 2021 19:25:54 +0000
-Message-ID: <99608.c778403172@nixpkgs.nixlore.dev>
-In-Reply-To: <99608@nixpkgs.nixlore.dev>
-References: <99608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix inline-r problem
+Date: Sat, 13 Feb 2021 13:01:24 +0000
+Message-ID: <99570.c778616072@nixpkgs.nixlore.dev>
+In-Reply-To: <99570@nixpkgs.nixlore.dev>
+References: <99570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99608#issuecomment-778403172
-X-GitHub-Login: zachcoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99570#issuecomment-778616072
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for the feedback! Somehow I didn't see this until now
+Replaced by https://github.com/NixOS/nixpkgs/pull/113002
