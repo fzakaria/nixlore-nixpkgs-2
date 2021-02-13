@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php73Extensions.smbclient: 1.0.4 -> 1.0.5
-Date: Sat, 13 Feb 2021 17:03:12 +0000
-Message-ID: <112964.merged.1613235792@nixpkgs.nixlore.dev>
-In-Reply-To: <112964@nixpkgs.nixlore.dev>
-References: <112964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
+Date: Sat, 13 Feb 2021 17:06:56 +0000
+Message-ID: <112928.c778646516@nixpkgs.nixlore.dev>
+In-Reply-To: <112928@nixpkgs.nixlore.dev>
+References: <112928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112964
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-778646516
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6baef6e30f622607959aaad351c538f53870bc7e.
+@tomberek Yes I hit the same issues as well, I'm not too sure what went wrong with the gfortran evaluation.
