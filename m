@@ -1,19 +1,35 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.21.3.4014-58bd20c02 -> 1.21.3.4021-5a0a3e4b2
-Date: Sat, 13 Feb 2021 16:47:16 +0000
-Message-ID: <113012.r589979500@nixpkgs.nixlore.dev>
-In-Reply-To: <113012@nixpkgs.nixlore.dev>
-References: <113012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vieb: 3.1.0 -> 3.4.0
+Date: Sat, 13 Feb 2021 16:49:32 +0000
+Message-ID: <113015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113012#pullrequestreview-589979500
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113015
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-:tada: thank you! :tada:
+New upstream release.
 
-Reviewed-by: badmutex <badmutex@users.noreply.github.com>
+Closes #112842
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113015
+base-commit: fdeaed459b634448777fb56a05b1540323de247b
