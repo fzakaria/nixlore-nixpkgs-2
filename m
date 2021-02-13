@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzerproc: 0.4.6 -> 0.4.8
-Date: Sat, 13 Feb 2021 16:59:20 +0000
-Message-ID: <113014.c778645397@nixpkgs.nixlore.dev>
-In-Reply-To: <113014@nixpkgs.nixlore.dev>
-References: <113014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php73Extensions.smbclient: 1.0.4 -> 1.0.5
+Date: Sat, 13 Feb 2021 17:03:00 +0000
+Message-ID: <112964.r589980521@nixpkgs.nixlore.dev>
+In-Reply-To: <112964@nixpkgs.nixlore.dev>
+References: <112964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113014#issuecomment-778645397
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112964#pullrequestreview-589980521
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Minimal [change](https://github.com/eduardok/libsmbclient-php/compare/1.0.4...1.0.5). LGTM :+1:
 
-- python37Packages.pyzerproc
-- python38Packages.pyzerproc
-- python39Packages.pyzerproc
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
