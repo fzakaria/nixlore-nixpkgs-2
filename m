@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.elementpath: 2.1.3 -> 2.1.4
-Date: Sat, 13 Feb 2021 11:57:32 +0000
-Message-ID: <112996.patch.7a0e4d561009@nixpkgs.nixlore.dev>
-In-Reply-To: <112996@nixpkgs.nixlore.dev>
-References: <112996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fontparts: 0.9.7 -> 0.9.9
+Date: Sat, 13 Feb 2021 12:10:46 +0000
+Message-ID: <112992.c778609411@nixpkgs.nixlore.dev>
+In-Reply-To: <112992@nixpkgs.nixlore.dev>
+References: <112992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112996/commits/7a0e4d56100963ceff7028311124bf1a1012e440
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112992#issuecomment-778609411
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 112992` on `x86_64-linux` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index a5a639484ec1..f675d90e9355 100644
---- a/pkgs/development/python-modules/elementpath/default.nix
-+++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildPythonPackage, fetchFromGitHub, isPy27 }:
- 
- buildPythonPackage rec {
--  version = "2.1.3";
-+  version = "2.1.4";
-   pname = "elementpath";
-   disabled = isPy27; # uses incompatible class syntax
- 
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "elementpath";
-     rev = "v${version}";
--    sha256 = "062l1dqbaz1pab3qz6x5zmja8m8gw1bxgfl4kx91gdh0zsiakg8j";
-+    sha256 = "00v6npm7d4bk4cnpzacxybn165x6vjqrydssznn0bxzv8aynm1vb";
-   };
- 
-   # avoid circular dependency with xmlschema which directly depends on this
+  14 packages built:
+
+- noto-fonts-emoji
+- python37Packages.afdko
+- python37Packages.fontparts
+- python37Packages.nototools
+- python37Packages.ufoprocessor
+- python38Packages.afdko
+- python38Packages.fontparts
+- python38Packages.nototools
+- python38Packages.ufoprocessor
+- python39Packages.afdko
+- python39Packages.fontparts
+- python39Packages.nototools
+- python39Packages.ufoprocessor
+- twitter-color-emoji
