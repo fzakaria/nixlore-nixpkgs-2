@@ -1,33 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fontparts: 0.9.7 -> 0.9.9
-Date: Sat, 13 Feb 2021 11:09:52 +0000
-Message-ID: <112992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fontparts: 0.9.7 -> 0.9.9
+Date: Sat, 13 Feb 2021 11:09:53 +0000
+Message-ID: <112992.patch.caf65b8d78fa@nixpkgs.nixlore.dev>
+In-Reply-To: <112992@nixpkgs.nixlore.dev>
+References: <112992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112992/commits/caf65b8d78fae400950fedab8458ca2db5e11297
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/robotools/fontParts/releases/tag/0.9.8>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112992
-base-commit: 344243bb4737d0301fcd8ce12449b1d6a1933609
+ pkgs/development/python-modules/fontparts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
+index c694c15f5573..34b769519b0c 100644
+--- a/pkgs/development/python-modules/fontparts/default.nix
++++ b/pkgs/development/python-modules/fontparts/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "fontParts";
+-  version = "0.9.7";
++  version = "0.9.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "183y1y11bqd4ky4anyv40qbvsm6i90gnydqzrjg7syspjsqvfqgy";
++    sha256 = "1iz04kpxgc5fx2rl4585hr1vp4cdajqbddlskkhlmzkn9hvz528i";
+     extension = "zip";
+   };
+ 
