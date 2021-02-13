@@ -1,43 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.25.0 -> 0.25.1
-Date: Sat, 13 Feb 2021 22:08:47 +0000
-Message-ID: <113042.c778684977@nixpkgs.nixlore.dev>
-In-Reply-To: <113042@nixpkgs.nixlore.dev>
-References: <113042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: Only build with criu support on criu supported platforms
+Date: Sat, 13 Feb 2021 22:10:21 +0000
+Message-ID: <113049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113042#issuecomment-778684977
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113049
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113042` at 94109e5b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  12 packages built:
+`criu` only builds on `x86_64-linux`, make it an optional input of `crun`.
 
-- fontpreview <https://gist.github.com/3e6b8231ba82e45d57e5e0dc10d9598c>
-- fzf <https://gist.github.com/48ecaf8406496be2cd1f7657837b641f>
-- fzf-zsh <https://gist.github.com/332b564f091ae084927d9030a3df02f6>
-- haskellPackages.neuron <https://gist.github.com/93a4feaa1ba1c59aa9f94880367855da>
-- navi <https://gist.github.com/1fbca358d17f0ce45a0cdf7107016a3e>
-- neuron-notes <https://gist.github.com/467c7b602d5aa0ccf1ae32fa3f220a36>
-- spacevim <https://gist.github.com/8a48446620781b2b0d55236eb9fed304>
-- tmuxPlugins.tmux-fzf <https://gist.github.com/bfc607d35c17fea62a2d42dbe61da841>
-- vimPlugins.fzf-vim <https://gist.github.com/0ba3f54a3581efa99720a31152f92d96>
-- vimPlugins.fzfWrapper <https://gist.github.com/22232e26aa4a53bdd64c862c23abd912>
-- xmloscopy <https://gist.github.com/c743c8201cc58686e67591e0460fa8e4>
-- zoxide <https://gist.github.com/ab374411e167f7022a27fd27456bb224>
+See https://github.com/NixOS/nixpkgs/pull/112769#issuecomment-778684115
 
-  1 suggestion:
+###### Things done
 
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+cc @zowoq
 
-Near pkgs/tools/misc/fzf/default.nix:22:3:
-```
-   |
-22 |   buildFlagsArray = [
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113049
+base-commit: 83be4f8ea2e1f2ab7d472ee78d3dec00bb15e269
