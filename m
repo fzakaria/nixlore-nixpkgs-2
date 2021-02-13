@@ -1,36 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pynws: init 1.3.0
-Date: Sat, 13 Feb 2021 14:22:08 +0000
-Message-ID: <113009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.metar: init at 1.8.0
+Date: Sat, 13 Feb 2021 14:22:09 +0000
+Message-ID: <113009.patch.4d2f44992c50@nixpkgs.nixlore.dev>
+In-Reply-To: <113009@nixpkgs.nixlore.dev>
+References: <113009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113009/commits/4d2f44992c508a38e781abea0b02ad9395d7da9f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library to retrieve data from NWS/NOAA
-
-https://github.com/MatthewFlamm/pynws
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113009
-base-commit: 3b77e7c9678711543b3f323316d46ea8e01c6cb0
+ .../python-modules/metar/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/metar/default.nix
+
+diff --git a/pkgs/development/python-modules/metar/default.nix b/pkgs/development/python-modules/metar/default.nix
+new file mode 100644
+index 000000000000..e832c7cf56fe
+--- /dev/null
++++ b/pkgs/development/python-modules/metar/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "metar";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "python-metar";
++    repo = "python-metar";
++    rev = "v${version}";
++    sha256 = "019vfq9191cdvvq1afdcdgdgbzpj7wq6pz9li8ggim71azjnv5nn";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "metar" ];
++
++  meta = with lib; {
++    description = "Python parser for coded METAR weather reports";
++    homepage = "https://github.com/python-metar/python-metar";
++    license = with licenses; [ bsd1 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 17f6624c42ea..fd5ad52e58e9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -542,6 +542,8 @@ in {
+ 
+   augeas = callPackage ../development/python-modules/augeas { inherit (pkgs) augeas; };
+ 
++  auroranoaa = callPackage ../development/python-modules/auroranoaa { };
++
+   auth0-python = callPackage ../development/python-modules/auth0-python { };
+ 
+   authheaders = callPackage ../development/python-modules/authheaders { };
+@@ -4032,6 +4034,8 @@ in {
+ 
+   metaphone = callPackage ../development/python-modules/metaphone { };
+ 
++  metar = callPackage ../development/python-modules/metar { };
++
+   mezzanine = callPackage ../development/python-modules/mezzanine { };
+ 
+   micawber = callPackage ../development/python-modules/micawber { };
