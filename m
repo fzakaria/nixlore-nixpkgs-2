@@ -1,31 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansi2html: add alias to top level
-Date: Sat, 13 Feb 2021 22:22:41 +0000
-Message-ID: <113051.patch.00a6e876e9aa@nixpkgs.nixlore.dev>
-In-Reply-To: <113051@nixpkgs.nixlore.dev>
-References: <113051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/switcheroo-control: add to modules-list.nix
+Date: Sat, 13 Feb 2021 22:23:12 +0000
+Message-ID: <113052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113051/commits/00a6e876e9aaf909fa58c7101a72eaadb6e10418
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113052
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+I've forgot to add it in https://github.com/NixOS/nixpkgs/pull/95337
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 698ec43fcdce..539c34066ba7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13089,6 +13089,8 @@ in
- 
-   amrwb = callPackage ../development/libraries/amrwb { };
- 
-+  ansi2html = with python3.pkgs; toPythonApplication ansi2html;
-+
-   anttweakbar = callPackage ../development/libraries/AntTweakBar { };
- 
-   appstream = callPackage ../development/libraries/appstream { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113052
+base-commit: c030238b76b2fe793849202e5d27396a7433bfde
