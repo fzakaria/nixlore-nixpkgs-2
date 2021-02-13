@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cointop: 1.5.5 -> 1.6.0
-Date: Sat, 13 Feb 2021 23:49:50 +0000
-Message-ID: <113065.patch.d67c3f476412@nixpkgs.nixlore.dev>
-In-Reply-To: <113065@nixpkgs.nixlore.dev>
-References: <113065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] taskwarrior: 2.5.2 -> 2.5.3
+Date: Sat, 13 Feb 2021 23:50:33 +0000
+Message-ID: <113056.rc575729174@nixpkgs.nixlore.dev>
+In-Reply-To: <113056.patch.43a8b4525cc7@nixpkgs.nixlore.dev>
+References: <113056@nixpkgs.nixlore.dev> <113056.patch.43a8b4525cc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113065/commits/d67c3f47641283c49a961c731acd246489c0c44c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113056#discussion_r575729174
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cointop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
+> @@ -1,19 +1,33 @@
+> -{ lib, stdenv, fetchFromGitHub, cmake, libuuid, gnutls }:
+> -
+> +{ lib, stdenv, fetchurl, cmake, libuuid, gnutls, python3 }:
+> +let
+> +  version = "2.5.3";
+> +  sourceRoot = "task-${version}";
+> +in
 
-diff --git a/pkgs/applications/misc/cointop/default.nix b/pkgs/applications/misc/cointop/default.nix
-index e57ffd352717..e12c2c90dee8 100644
---- a/pkgs/applications/misc/cointop/default.nix
-+++ b/pkgs/applications/misc/cointop/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "cointop";
--  version = "1.5.5";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "miguelmota";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "051jxa07c58ym1w0mwckwxh60v28gqcpqw5nv8sm5wxil1crcayr";
-+    sha256 = "sha256-P2LR42Qn5bBF5xcfCbxiGFBwkW/kAKVGiyED37OdZLo=";
-   };
- 
-   goPackagePath = "github.com/miguelmota/cointop";
+```suggestion
+
+```
