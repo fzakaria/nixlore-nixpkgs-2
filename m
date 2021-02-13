@@ -1,15 +1,19 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
-Date: Sat, 13 Feb 2021 07:37:38 +0000
-Message-ID: <104694.c778577567@nixpkgs.nixlore.dev>
-In-Reply-To: <104694@nixpkgs.nixlore.dev>
-References: <104694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extend nix-prefetch-git to support passing tree hashes as "rev"
+Date: Sat, 13 Feb 2021 09:25:04 +0000
+Message-ID: <104714.r589955970@nixpkgs.nixlore.dev>
+In-Reply-To: <104714@nixpkgs.nixlore.dev>
+References: <104714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#issuecomment-778577567
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104714#pullrequestreview-589955970
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `pythonImportsCheckPhase` is indeed ran, however there are no tests in the archive from Pypi. I very much don't want to fetch this package from github as it is split in multiple repos and don't want to have the burden of checking them all to update this package. Plus, it uses the buildozer tool which I know nothing about.
+Approved.
+
+Code-wise LGTM.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
