@@ -1,21 +1,16 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
-Date: Fri, 12 Feb 2021 16:05:46 +0000
-Message-ID: <107402.c778284240@nixpkgs.nixlore.dev>
-In-Reply-To: <107402@nixpkgs.nixlore.dev>
-References: <107402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] beam-packages: move wxSupport arg up to package set, add beam_nox
+Date: Sat, 13 Feb 2021 06:16:07 +0000
+Message-ID: <107394.c778570454@nixpkgs.nixlore.dev>
+In-Reply-To: <107394@nixpkgs.nixlore.dev>
+References: <107394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107402#issuecomment-778284240
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107394#issuecomment-778570454
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@Mic92 sorry to ask you again. This PR's comment have been addressed and it has been reviewed by several people.
+Feel free to update if you need anything.
