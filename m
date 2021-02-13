@@ -1,33 +1,39 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "Erik Zscheile" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zsjed: init at 0.3
-Date: Sat, 13 Feb 2021 02:18:20 +0000
-Message-ID: <112959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add zseri
+Date: Sat, 13 Feb 2021 02:18:21 +0000
+Message-ID: <112959.patch.a14b65144be2@nixpkgs.nixlore.dev>
+In-Reply-To: <112959@nixpkgs.nixlore.dev>
+References: <112959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959/commits/a14b65144be2c2c6028d01bf6c6823b8aef1f0aa
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Packaging my semi-stenography tool (hiding file snippets at the end of other files).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux) (enabled by default)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112959
-base-commit: 9816b99e71c3504b0b4c1f8b2e004148460029d4
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f46e36c9899e..c2336601fbb2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10686,6 +10686,16 @@
+     github = "pulsation";
+     githubId = 1838397;
+   };
++  zseri = {
++    name = "Erik K. A. Zscheile";
++    email = "zseri.devel@ytrizja.de";
++    github = "zserik";
++    githubId = 1618343;
++    keys = [{
++      longkeyid = "rsa4096/0x229E63AE5644A96D";
++      fingerprint = "7AFB C595 0D3A 77BD B00F  947B 229E 63AE 5644 A96D";
++    }];
++  };
+   zupo = {
+     name = "Nejc Zupan";
+     email = "nejczupan+nix@gmail.com";
