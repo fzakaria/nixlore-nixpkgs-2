@@ -1,15 +1,30 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "andys8" <andys8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
-Date: Sat, 13 Feb 2021 17:06:56 +0000
-Message-ID: <112928.c778646516@nixpkgs.nixlore.dev>
-In-Reply-To: <112928@nixpkgs.nixlore.dev>
-References: <112928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmPackages.elm-{language-server,tooling,review}: Update versions
+Date: Sat, 13 Feb 2021 17:07:09 +0000
+Message-ID: <113018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-778646516
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113018
+X-GitHub-Login: andys8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomberek Yes I hit the same issues as well, I'm not too sure what went wrong with the gfortran evaluation.
+###### Motivation for this change
+
+Smaller updates for elm tooling versions
+
+```
+elm-language-server: 2.0.2 -> 2.0.3
+elm-tooling: 1.1.0 -> 1.2.0
+elm-review: 2.4.1 -> 2.4.2
+```
+
+
+###### Things done
+
+Ran the script to update package version from npm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113018
+base-commit: 3971cda05fdf7f3eaacb868f276f4ab066483d08
