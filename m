@@ -1,22 +1,35 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.1.15 -> 2.1.40 (fixes #112849) [DRAFT for others to pick up]
-Date: Sat, 13 Feb 2021 09:20:16 +0000
-Message-ID: <112921.rc575644147@nixpkgs.nixlore.dev>
-In-Reply-To: <112921.rc575417928@nixpkgs.nixlore.dev>
-References: <112921@nixpkgs.nixlore.dev> <112921.rc575417928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hcxtools: 6.0.3 -> 6.1.5
+Date: Sat, 13 Feb 2021 09:26:57 +0000
+Message-ID: <112980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#discussion_r575644147
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112980
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -111,37 +113,23 @@ buildPythonApplication rec {
->    patches = [
->      # Disable updated version check.
->      ./no-version-check.patch
-> -    (fetchpatch {
+###### Motivation for this change
 
-Ah yes, thanks, did so.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+--------
+
+closes #94504 closes #106913
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112980
+base-commit: 3bcfa06742d898db46962166088fbfbe0170dff6
