@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulseeffects: 4.8.4 -> 5.0.0, pulseeffects-legacy: init at 4.8.4
-Date: Sat, 13 Feb 2021 03:15:43 +0000
-Message-ID: <112591.merged.1613186143@nixpkgs.nixlore.dev>
-In-Reply-To: <112591@nixpkgs.nixlore.dev>
-References: <112591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 9.5.24 -> 9.5.25, 9.6.20 -> 9.6.21, 10.15 -> 10.16, 11.10 -> 11.11, 12.5 -> 12.6, 13.1 -> 13.2
+Date: Sat, 13 Feb 2021 03:18:55 +0000
+Message-ID: <112853.c778553979@nixpkgs.nixlore.dev>
+In-Reply-To: <112853@nixpkgs.nixlore.dev>
+References: <112853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112591
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112853#issuecomment-778553979
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c91b72d390fb2f90c1743ac40f902ba0324f861d.
+@ofborg build postgresql_9_5.tests
+@ofborg build postgresql_9_6
+@ofborg build postgresql_9_6.tests
+@ofborg build postgresql_10
+@ofborg build postgresql_10.tests
+@ofborg build postgresql_11
+@ofborg build postgresql_11.tests
+@ofborg build postgresql_12
+@ofborg build postgresql_12.tests
+@ofborg build postgresql_13
+@ofborg build postgresql_13.tests
