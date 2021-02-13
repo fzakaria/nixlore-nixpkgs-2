@@ -1,35 +1,42 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <github@nicknovitski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] taskwarrior: 2.5.2 -> 2.5.3
-Date: Sat, 13 Feb 2021 22:42:33 +0000
-Message-ID: <113056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] taskwarrior: use release tarballs for src
+Date: Sat, 13 Feb 2021 22:42:34 +0000
+Message-ID: <113056.patch.d276ebf918f2@nixpkgs.nixlore.dev>
+In-Reply-To: <113056@nixpkgs.nixlore.dev>
+References: <113056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113056/commits/d276ebf918f2b733f34e21b0ad856e05c8b1a812
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- updated to new version
-- run test suite in check phase
-- enable for bsd, etc
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) (2k decrease)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113056
-base-commit: 2d83eabaa9ae0bb8aa6615230b1e9848c47ea147
+ pkgs/applications/misc/taskwarrior/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
+index b3f26c87c50e..fd3a95808245 100644
+--- a/pkgs/applications/misc/taskwarrior/default.nix
++++ b/pkgs/applications/misc/taskwarrior/default.nix
+@@ -1,15 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libuuid, gnutls }:
++{ lib, stdenv, fetchurl, cmake, libuuid, gnutls }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "taskwarrior";
+   version = "2.5.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "GothenburgBitFactory";
+-    repo = "taskwarrior";
+-    rev = "v${version}";
+-    sha256 = "0jv5b56v75qhdqbrfsddfwizmbizcsv3mn8gp92nckwlx9hrk5id";
+-    fetchSubmodules = true;
++  src = fetchurl {
++    url = "https://github.com/GothenburgBitFactory/taskwarrior/releases/download/v${version}/task-${version}.tar.gz";
++    sha256 = "0ipfl9k4l9vls07v64idfvffw68ca1hpv0dv01plmgdryb54bzk3";
+   };
+ 
+   nativeBuildInputs = [ cmake libuuid gnutls ];
