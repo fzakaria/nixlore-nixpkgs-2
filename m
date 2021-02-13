@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression in gnome shell ssh agent between 20.09 and unstable
-Date: Fri, 12 Feb 2021 10:14:23 +0000
-Message-ID: <111457.c778105237@nixpkgs.nixlore.dev>
-In-Reply-To: <111457@nixpkgs.nixlore.dev>
-References: <111457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-appservice-slack: 1.4.0 -> 1.7.0
+Date: Sat, 13 Feb 2021 21:16:11 +0000
+Message-ID: <111346.c778679372@nixpkgs.nixlore.dev>
+In-Reply-To: <111346@nixpkgs.nixlore.dev>
+References: <111346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111457#issuecomment-778105237
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111346#issuecomment-778679372
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed this on my machine. I'm currently updating to https://github.com/NixOS/nixpkgs/pull/111557 to see if that works
+I finally figured out how to update this. And it is now running on my server.
