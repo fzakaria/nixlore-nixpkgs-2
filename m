@@ -1,29 +1,100 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zsjed: init at 0.3
-Date: Sat, 13 Feb 2021 02:21:06 +0000
-Message-ID: <112959.rc575605954@nixpkgs.nixlore.dev>
-In-Reply-To: <112959.patch.5c7ce3a67979@nixpkgs.nixlore.dev>
-References: <112959@nixpkgs.nixlore.dev> <112959.patch.5c7ce3a67979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] e2fsprogs,yosys,verilog: mark broken on darwin; ranger: cleanup stale substituteInPlace; pythonPackages.img2pdf: Disable tests; thefuck: Fix tests
+Date: Sat, 13 Feb 2021 02:21:11 +0000
+Message-ID: <112950.c778547306@nixpkgs.nixlore.dev>
+In-Reply-To: <112950@nixpkgs.nixlore.dev>
+References: <112950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575605954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112950#issuecomment-778547306
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zsjed/default.nix b/pkgs/tools/misc/zsjed/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  # can't check because all tools return retcode 1 by default
-> +  doCheck = false;
-> +  enableParallelBuilding = true;
-> +
-> +  # the Makefile does not work for this, as it assumes the wrong prefix
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -t $out/bin zsjed-collect zsjed-clear zsjed-spread zsjed-mkls
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-    install -tD $out/bin zsjed-collect zsjed-clear zsjed-spread zsjed-mkls
+Result of `nixpkgs-review pr 112950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+10 packages built:
+
+- img2pdf (python38Packages.img2pdf)
+- ocrmypdf
+- pdfarranger
+- python37Packages.cocotb
+- python37Packages.img2pdf
+- python38Packages.cocotb
+- python39Packages.cocotb
+- python39Packages.img2pdf
+- ranger
+- thefuck
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python37Packages.cocotb:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
 ```
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.deprecations'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.inc'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.sim'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.activehdl'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.cvc'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.ghdl'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.icarus'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.ius'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.modelsim'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.questa'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.riviera'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.vcs'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.xcelium'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+
+python38Packages.cocotb:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.deprecations'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.inc'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.sim'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.activehdl'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.cvc'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.ghdl'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.icarus'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.ius'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.modelsim'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.questa'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.riviera'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.vcs'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.xcelium'
+```
+Please check the offending substituteInPlace for typos or changes in source.
+
+python39Packages.cocotb:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.deprecations'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.inc'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/Makefile.sim'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.activehdl'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.cvc'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.ghdl'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.icarus'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.ius'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.modelsim'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.questa'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.riviera'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.vcs'
+substituteStream(): WARNING: pattern 'shell which' doesn't match anything in file 'cocotb/share/makefiles/simulators/Makefile.xcelium'
+```
+Please check the offending substituteInPlace for typos or changes in source.
