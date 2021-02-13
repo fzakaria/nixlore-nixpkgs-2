@@ -1,19 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulseeffects: 4.8.4 -> 5.0.0, pulseeffects-legacy: init at 4.8.4
-Date: Sat, 13 Feb 2021 01:22:55 +0000
-Message-ID: <112591.r589927795@nixpkgs.nixlore.dev>
-In-Reply-To: <112591@nixpkgs.nixlore.dev>
-References: <112591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] bump jitsi-videbridge, jitsi-meet, jicofo
+Date: Sat, 13 Feb 2021 01:31:34 +0000
+Message-ID: <112957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112591#pullrequestreview-589927795
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112957
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Changes look good to me but I cannot test it with pipewire-pulse at the moment.
+Regular version bump, Including new start screen.
+Deployed at https://meet.petabyte.dev.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112957
+base-commit: 28adb5b0c132d0aaa203a91e4a92d47b6cb429b2
