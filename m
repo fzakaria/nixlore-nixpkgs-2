@@ -1,31 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 13 Feb 2021 13:51:03 +0000
-Message-ID: <113007.patch.af9db7b00116@nixpkgs.nixlore.dev>
-In-Reply-To: <113007@nixpkgs.nixlore.dev>
-References: <113007@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages: generate.sh
+Date: Sat, 13 Feb 2021 13:53:10 +0000
+Message-ID: <112846.c778622751@nixpkgs.nixlore.dev>
+In-Reply-To: <112846@nixpkgs.nixlore.dev>
+References: <112846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113007/commits/af9db7b001163a80a879eebad0d18f4300fe0e45
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112846#issuecomment-778622751
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@happysalada Can you check the content of that directory: `/nix/store/pr5lnglmrcbbrdl0d2cbgzaln4rk6293-node_node2nix-1.9.0/lib/node_modules/node2nix/nix`? 
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 40779f4bc198..549bacecc210 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -637,7 +637,7 @@
-     "prometheus" = ps: with ps; [ aiohttp-cors prometheus_client ];
-     "prowl" = ps: with ps; [ ];
-     "proximity" = ps: with ps; [ ];
--    "proxmoxve" = ps: with ps; [ ]; # missing inputs: proxmoxer
-+    "proxmoxve" = ps: with ps; [ proxmoxer ];
-     "proxy" = ps: with ps; [ pillow ];
-     "ps4" = ps: with ps; [ ]; # missing inputs: pyps4-2ndscreen
-     "pulseaudio_loopback" = ps: with ps; [ pulsectl ];
+There should be a file called: `node-env.nix` in it. Probably, it's missing and as a result it can no longer be copied.
+
+Maybe the package got modified in the Nix store?
+
+You can try garbage collecting it (e.g. by making sure `node2nix` is no longer use by having it in a Nix profile), then run:
+
+```bash
+nix-store --delete /nix/store/pr5lnglmrcbbrdl0d2cbgzaln4rk6293-node_node2nix-1.9.0
+```
+
+The above command will succeed if node2nix is considered garbage.
+
+Then try installing it again. It will be redeployed from scratch, most likely bringing that missing file back again.
