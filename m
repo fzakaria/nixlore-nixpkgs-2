@@ -1,17 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sat, 13 Feb 2021 05:33:36 +0000
-Message-ID: <110615.c778567048@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adoptopenjdk-bin, graalvm8-ce, graalvm11-ce, zulu, zulu8: link jni_md.h to include folder
+Date: Sat, 13 Feb 2021 07:01:13 +0000
+Message-ID: <110567.c778574275@nixpkgs.nixlore.dev>
+In-Reply-To: <110567@nixpkgs.nixlore.dev>
+References: <110567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-778567048
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110567#issuecomment-778574275
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As I understand it, a valid JSON file should work as a configuration file, but the SPA JSON parser accepts more than just well-formed JSON on purpose (to make the configuration file less cluttered?). So outputting a config file should be doable with standard tools, but we would need to port [gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/spa/include/spa/utils/json.h](https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/spa/include/spa/utils/json.h) to Nix (or have an update script that preprocesses stuff) be able to parse the sample config files.
-
-Yes. Ideally something that does it at runtime.
+`rJava` is built successfully. Try this:
+```
+nix-build -I nixpkgs=. -o rJava -E "let pkgs = (import <nixpkgs> { config = {packageOverrides = pkgs: {jdk = pkgs.zulu8; jdk8 = pkgs.zulu8;};};}); in pkgs.rPackages.rJava"
+```
