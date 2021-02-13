@@ -1,47 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lapack: remove python dependency
-Date: Sat, 13 Feb 2021 17:51:12 +0000
-Message-ID: <113021.patch.203534dde46e@nixpkgs.nixlore.dev>
-In-Reply-To: <113021@nixpkgs.nixlore.dev>
-References: <113021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.httplib2: 0.18.0 -> 0.19.0
+Date: Sat, 13 Feb 2021 17:54:18 +0000
+Message-ID: <113022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113021/commits/203534dde46ec0130a903612e26319608843cfba
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113022
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-90326ba624ddfbd3b7f9eb3995994644cee804fb mentions enabling them and did
-set doCheck = true, but that doesn't actually work
----
- pkgs/development/libraries/science/math/liblapack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.19.0
 
-diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
-index c742cc60b27f..cb29e721de18 100644
---- a/pkgs/development/libraries/science/math/liblapack/default.nix
-+++ b/pkgs/development/libraries/science/math/liblapack/default.nix
-@@ -3,7 +3,6 @@
-   fetchFromGitHub,
-   gfortran,
-   cmake,
--  python2,
-   shared ? true
- }:
- let
-@@ -22,12 +21,13 @@ stdenv.mkDerivation {
-     sha256 = "0sxnc97z67i7phdmcnq8f8lmxgw10wdwvr8ami0w3pb179cgrbpb";
-   };
- 
--  nativeBuildInputs = [ gfortran python2 cmake ];
-+  nativeBuildInputs = [ gfortran cmake ];
- 
-   cmakeFlags = [
-     "-DCMAKE_Fortran_FLAGS=-fPIC"
-     "-DLAPACKE=ON"
-     "-DCBLAS=ON"
-+    "-DBUILD_TESTING=ON"
-   ]
-   ++ optional shared "-DBUILD_SHARED_LIBS=ON";
- 
+Change log: https://github.com/httplib2/httplib2/blob/master/CHANGELOG
+
+Tests are now enabled.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113022
+base-commit: 83c53dd9453baf49519961c1f74e9ff767056109
