@@ -1,31 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 13 Feb 2021 12:57:35 +0000
-Message-ID: <113001.patch.d8b5bc93fead@nixpkgs.nixlore.dev>
-In-Reply-To: <113001@nixpkgs.nixlore.dev>
-References: <113001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] R: fix dylib install_name
+Date: Sat, 13 Feb 2021 13:00:48 +0000
+Message-ID: <113002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113001/commits/d8b5bc93feada5f2af057ed09f1b3d32684ce180
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113002
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 40779f4bc198..22e58a9b4eaf 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -518,7 +518,7 @@
-     "mqtt_json" = ps: with ps; [ aiohttp-cors paho-mqtt ];
-     "mqtt_room" = ps: with ps; [ aiohttp-cors paho-mqtt ];
-     "mqtt_statestream" = ps: with ps; [ aiohttp-cors paho-mqtt ];
--    "msteams" = ps: with ps; [ ]; # missing inputs: pymsteams
-+    "msteams" = ps: with ps; [ pymsteams ];
-     "mvglive" = ps: with ps; [ PyMVGLive ];
-     "mychevy" = ps: with ps; [ ]; # missing inputs: mychevy
-     "mycroft" = ps: with ps; [ ]; # missing inputs: mycroftapi
+Fixes #99569 and replaces closes https://github.com/NixOS/nixpkgs/pull/99570
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113002
+base-commit: 28adb5b0c132d0aaa203a91e4a92d47b6cb429b2
