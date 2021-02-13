@@ -1,37 +1,41 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crun: Only build with criu support on criu supported platforms
-Date: Sat, 13 Feb 2021 22:10:21 +0000
-Message-ID: <113049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crun: Only build with criu support on criu supported platforms
+Date: Sat, 13 Feb 2021 22:10:22 +0000
+Message-ID: <113049.patch.a3d0f7818af1@nixpkgs.nixlore.dev>
+In-Reply-To: <113049@nixpkgs.nixlore.dev>
+References: <113049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113049/commits/a3d0f7818af1181e505042591ac97b1b7d1afb4d
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`criu` only builds on `x86_64-linux`, make it an optional input of `crun`.
-
-See https://github.com/NixOS/nixpkgs/pull/112769#issuecomment-778684115
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @zowoq
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113049
-base-commit: 83be4f8ea2e1f2ab7d472ee78d3dec00bb15e269
+ pkgs/applications/virtualization/crun/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index 3d73ccbf48a2..59e07530fbc0 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -11,6 +11,7 @@
+ , yajl
+ , nixosTests
+ , criu
++, system
+ }:
+ 
+ let
+@@ -48,7 +49,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook go-md2man pkg-config python3 ];
+ 
+-  buildInputs = [ criu libcap libseccomp systemd yajl ];
++  buildInputs = [ libcap libseccomp systemd yajl ]
++    # Criu currently only builds on x86_64-linux
++    ++ lib.optional (lib.elem system criu.meta.platforms) criu;
+ 
+   enableParallelBuilding = true;
+ 
