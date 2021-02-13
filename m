@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: 0.5.0 -> 0.7.0, rename from ht-rust
-Date: Sat, 13 Feb 2021 02:32:05 +0000
-Message-ID: <112952.merged.1613183525@nixpkgs.nixlore.dev>
-In-Reply-To: <112952@nixpkgs.nixlore.dev>
-References: <112952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zsjed: init at 0.3
+Date: Sat, 13 Feb 2021 02:34:50 +0000
+Message-ID: <112959.rc575607436@nixpkgs.nixlore.dev>
+In-Reply-To: <112959.rc575605954@nixpkgs.nixlore.dev>
+References: <112959@nixpkgs.nixlore.dev> <112959.rc575605954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112952
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575607436
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ba3c9453b52d160900483c9f74f993bd7911dbc.
+> diff --git a/pkgs/tools/misc/zsjed/default.nix b/pkgs/tools/misc/zsjed/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  # can't check because all tools return retcode 1 by default
+> +  doCheck = false;
+> +  enableParallelBuilding = true;
+> +
+> +  # the Makefile does not work for this, as it assumes the wrong prefix
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    install -t $out/bin zsjed-collect zsjed-clear zsjed-spread zsjed-mkls
+
+This doesn't work:
+```
+installing
+install: failed to access 'D': No such file or directory
+```
