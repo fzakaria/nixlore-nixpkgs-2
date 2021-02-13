@@ -1,31 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owl-lisp: 0.1.23 -> 0.2
-Date: Sat, 13 Feb 2021 01:48:28 +0000
-Message-ID: <112958.c778542491@nixpkgs.nixlore.dev>
-In-Reply-To: <112958@nixpkgs.nixlore.dev>
-References: <112958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] zsjed: init at 0.3
+Date: Sat, 13 Feb 2021 02:18:20 +0000
+Message-ID: <112959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112958#issuecomment-778542491
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112958` at 2197c952 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Packaging my semi-stenography tool (hiding file snippets at the end of other files).
 
-- owl-lisp <https://gist.github.com/3a0f63ae8d650cb0c2084d040be786a1>
+###### Things done
 
-  1 suggestion:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux) (enabled by default)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `coreutils`.
-Near pkgs/development/compilers/owl-lisp/default.nix:1:33:
-```
-  |
-1 | { lib, stdenv, fetchFromGitLab, coreutils, which }:
-  |                                 ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/112959
+base-commit: 9816b99e71c3504b0b4c1f8b2e004148460029d4
