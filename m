@@ -1,15 +1,27 @@
-From: "martin-frbg" <martin-frbg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapack: enable tests & remove python dependency
-Date: Sat, 13 Feb 2021 19:46:56 +0000
-Message-ID: <113021.c778668618@nixpkgs.nixlore.dev>
-In-Reply-To: <113021@nixpkgs.nixlore.dev>
-References: <113021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxychains: 4.2.0 -> 4.4.0
+Date: Sat, 13 Feb 2021 19:48:29 +0000
+Message-ID: <112994.rc575706060@nixpkgs.nixlore.dev>
+In-Reply-To: <112994.rc575694571@nixpkgs.nixlore.dev>
+References: <112994@nixpkgs.nixlore.dev> <112994.rc575694571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113021#issuecomment-778668618
-X-GitHub-Login: martin-frbg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112994#discussion_r575706060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to specify `-DBUILD_TESTING=ON` for cmake to build the testsuite. (And similarly, have -frecursive/-Mrecursive or whatever your compiler uses to request re-entrant code support in your FFLAGS or CMAKE_Fortran_FLAGS to avoid the potential problems in multithreaded contexts. For gmake, this is predefined in the various sample make.inc files provided in INSTALL). The increased stacksize is only required for some DOUBLE COMPLEX parts of the testsuite (which will segfault otherwise)
+> diff --git a/pkgs/tools/networking/proxychains/default.nix b/pkgs/tools/networking/proxychains/default.nix
+> @@ -1,27 +1,32 @@
+> [...]
+> -    sha256 = "015skh3z1jmm8kxbm3nkqv1w56kcvabdmcbmpwzywxr4xnh3x3pc";
+> +    sha256 = "083xdg6fsn8c2ns93lvy794rixxq8va6jdf99w1z0xi4j7f1nyjw";
+>    };
+>  
+> -  postPatch = ''
+> -    # Temporary work-around; most likely fixed by next upstream release
+> -    sed -i Makefile -e '/-lpthread/a LDFLAGS+=-ldl'
+> +  preBuild = ''
+
+Thanks
