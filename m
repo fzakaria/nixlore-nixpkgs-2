@@ -1,32 +1,30 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/switcheroo-control: add to modules-list.nix
-Date: Sat, 13 Feb 2021 22:23:12 +0000
-Message-ID: <113052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/switcheroo-control: added to modules-list.nix
+Date: Sat, 13 Feb 2021 22:23:13 +0000
+Message-ID: <113052.patch.1ea6f7a14750@nixpkgs.nixlore.dev>
+In-Reply-To: <113052@nixpkgs.nixlore.dev>
+References: <113052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113052/commits/1ea6f7a14750c5e44b036761bcb9c23c9ed7b2f0
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I've forgot to add it in https://github.com/NixOS/nixpkgs/pull/95337
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113052
-base-commit: c030238b76b2fe793849202e5d27396a7433bfde
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5242ac053577..c7e83a95de83 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -80,6 +80,7 @@
+   ./hardware/video/displaylink.nix
+   ./hardware/video/hidpi.nix
+   ./hardware/video/nvidia.nix
++  ./hardware/video/switcheroo-control.nix
+   ./hardware/video/uvcvideo/default.nix
+   ./hardware/video/webcam/facetimehd.nix
+   ./hardware/xpadneo.nix
