@@ -1,31 +1,30 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: set sysconfdir
-Date: Sat, 13 Feb 2021 00:42:35 +0000
-Message-ID: <112954.patch.dd441204f660@nixpkgs.nixlore.dev>
-In-Reply-To: <112954@nixpkgs.nixlore.dev>
-References: <112954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-cid: init at 0.3.0
+Date: Sat, 13 Feb 2021 00:43:39 +0000
+Message-ID: <112940.rc575590849@nixpkgs.nixlore.dev>
+In-Reply-To: <112940.rc575505136@nixpkgs.nixlore.dev>
+References: <112940@nixpkgs.nixlore.dev> <112940.rc575505136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112954/commits/dd441204f66039f0ee23cf134ece6423f749dd1e
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112940#discussion_r575590849
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/111675 and https://github.com/NixOS/nixpkgs/issues/110142.
----
- pkgs/applications/virtualization/qemu/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/py-cid/default.nix b/pkgs/development/python-modules/py-cid/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    owner = "ipld";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-aN7ee25ghKKa90+FoMDCdGauToePc5AzDLV3tONvh4U=";
+> +  };
+> +
+> +  patches = [
+> +    ./requirements.patch
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index d83c6d350e2e..6f215cf3b5c3 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -117,6 +117,7 @@ stdenv.mkDerivation rec {
-       "--enable-docs"
-       "--enable-tools"
-       "--enable-guest-agent"
-+      "--sysconfdir=/etc"
-     ]
-     # disable sysctl check on darwin.
-     ++ optional stdenv.isDarwin "--cpu=x86_64"
+> I grep the log for changed substituteInPlace.
+
+Can you elaborate please? Are you using git grep? And what for?
+Also how do you detect silent breakages similar to what is described in 1842c4aaa409e4731d355aa1f77ed817dd3939a2?
