@@ -1,13 +1,13 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Xsessions rework
-Date: Sat, 13 Feb 2021 08:51:09 +0000
-Message-ID: <102322.rc575641529@nixpkgs.nixlore.dev>
+Date: Sat, 13 Feb 2021 09:49:45 +0000
+Message-ID: <102322.rc575646957@nixpkgs.nixlore.dev>
 In-Reply-To: <102322.rc570305046@nixpkgs.nixlore.dev>
 References: <102322@nixpkgs.nixlore.dev> <102322.rc570305046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102322#discussion_r575641529
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102322#discussion_r575646957
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,25 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +                sessionName = "${dm.name}+${wm.name}";
 > +                startup = dm.genStart wm.bin;
 
-This should do (tested in vm)
-```nix
-{ pkgs, ... }:
-{
-  users.users.bob.isNormalUser = true;
-  services.xserver = {
-    enable = true;
-    windowManager.xmonad.enable = true;
-    displayManager = {
-      autoLogin = {
-        enable = true;
-        user = "bob";
-      };
-      lightdm = {
-        enable = true;
-        greeter.enable = false;
-      };
-    };
-  };
-}
+The configuration doesn't work on `master` (without this PR) on QEMU:
 ```
-You can leave out the auto login stuff and log in manually as `bob` if you want.
+rm -f nixos.qcow2 && nixos-rebuild build-vm -I nixos-config=./configuration.nix -I nixpkgs=. && ./result/bin/run-nixos-vm
+```
