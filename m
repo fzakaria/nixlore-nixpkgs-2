@@ -1,50 +1,35 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: can't compile from source when sandboxed on aarch64-darwin (Tahoe)
-Date: Sun, 13 Dec 2026 23:06:10 +0000
-Message-ID: <520441.c7682250189@nixpkgs.nixlore.dev>
-In-Reply-To: <520441@nixpkgs.nixlore.dev>
-References: <520441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] taskwarrior: 2.5.2 -> 2.5.3
+Date: Sat, 13 Feb 2021 22:42:33 +0000
+Message-ID: <113056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520441#issuecomment-7682250189
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113056
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can also fix this by patching emacs to ignore errors from `file-expand-wildcards`, but this is technically a behavior change:
+###### Motivation for this change
 
-```patch
-diff --git a/pkgs/applications/editors/emacs/gnutls-get-files-ignore-errors.patch b/pkgs/applications/editors/emacs/gnutls-get-files-ignore-errors.patch
-new file mode 100644
-index 000000000000..6e2e1e6a8d79
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/gnutls-get-files-ignore-errors.patch
-@@ -0,0 +1,14 @@
-+diff --git a/lisp/net/gnutls.el b/lisp/net/gnutls.el
-+index aa0eb7e08de..f75dc988a51 100644
-+--- a/lisp/net/gnutls.el
-++++ b/lisp/net/gnutls.el
-+@@ -376,7 +376,8 @@ defaults to GNUTLS_VERIFY_ALLOW_X509_V1_CA_CRT."
-+ (defun gnutls--get-files (files)
-+   (cl-loop for f in files
-+            if f do (setq f (if (functionp f) (funcall f) f))
-+-           append (cl-delete-if-not #'file-exists-p (file-expand-wildcards f t))))
-++           append (cl-delete-if-not #'file-exists-p
-++                                    (ignore-errors (file-expand-wildcards f t)))))
-+
-+ (defun gnutls-trustfiles ()
-+   "Return a list of usable trustfiles."
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index 435e2750b213..42b6cce66fb4 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -164,6 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
-     patches fetchpatch
-     ++ [
-       ./load-the-early-default-library-after-early-init.el.patch
-+      ./gnutls-get-files-ignore-errors.patch
-     ]
-     ++ lib.optionals withNativeCompilation [
-       (replaceVars ./native-comp-driver-options-30.patch {
-```
+- updated to new version
+- run test suite in check phase
+- enable for bsd, etc
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) (2k decrease)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113056
+base-commit: 2d83eabaa9ae0bb8aa6615230b1e9848c47ea147
