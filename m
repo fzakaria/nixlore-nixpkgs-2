@@ -1,41 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/podman: install systemd files
-Date: Sat, 13 Feb 2021 21:25:03 +0000
-Message-ID: <113045.patch.37f1ed7ca4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <113045@nixpkgs.nixlore.dev>
-References: <113045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: use assert for checking goPackagePath
+Date: Sat, 13 Feb 2021 21:26:07 +0000
+Message-ID: <113046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113045/commits/37f1ed7ca4f850e450b7c0324509fe1ad2190f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113046
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- install podman service and socket
-- install podman tmpfile
----
- nixos/modules/virtualisation/podman.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-index 98da5a096d91..0223c0df1f22 100644
---- a/nixos/modules/virtualisation/podman.nix
-+++ b/nixos/modules/virtualisation/podman.nix
-@@ -105,6 +105,16 @@ in
-           }));
-       };
- 
-+      systemd.packages = [ cfg.package ];
-+
-+      systemd.services.podman.serviceConfig = {
-+        ExecStart = [ "" "${cfg.package}/bin/podman $LOGGING system service" ];
-+      };
-+
-+      systemd.sockets.podman.wantedBy = [ "sockets.target" ];
-+
-+      systemd.tmpfiles.packages = [ cfg.package ];
-+
-       assertions = [
-         {
-           assertion = cfg.dockerCompat -> !config.virtualisation.docker.enable;
+I should have used an assert in https://github.com/NixOS/nixpkgs/pull/107085 as it's more idiomatic.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113046
+base-commit: d0fd06fbdac570ce38f1424f81fe38f7457b5e3a
