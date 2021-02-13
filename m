@@ -1,32 +1,26 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cbc: 2.10.3 -> 2.10.4
-Date: Sat, 13 Feb 2021 00:54:58 +0000
-Message-ID: <112951.c778533261@nixpkgs.nixlore.dev>
+Date: Sat, 13 Feb 2021 00:56:01 +0000
+Message-ID: <112951.c778533444@nixpkgs.nixlore.dev>
 In-Reply-To: <112951@nixpkgs.nixlore.dev>
 References: <112951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#issuecomment-778533261
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#issuecomment-778533444
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ortools failures are
-```
-W0213 00:32:35.215008  4594 clp_interface.cc:508] Caught exception in Coin LP: Bad new rownum (less than current)
-F0213 00:32:35.215065  4594 lp_test.cc:31] The problem does not have an optimal solution!
-*** Check failure stack trace: ***
-    @     0x7ffff7f7c50d  google::LogMessage::Fail()
-    @     0x7ffff7f7e96c  google::LogMessage::SendToLog()
-    @     0x7ffff7f7c040  google::LogMessage::Flush()
-    @     0x7ffff7f7eec9  google::LogMessageFatal::~LogMessageFatal()
-    @           0x407345  operations_research::SolveAndPrint()
-    @           0x407755  operations_research::RunLinearProgrammingExample()
-    @           0x407f39  operations_research::RunAllExamples()
-    @           0x406d3b  main
-    @     0x7ffff64c6ded  __libc_start_main
-    @           0x406d9a  _start
-    @              (nil)  (unknown)
-make: *** [makefiles/Makefile.cpp.mk:323: rcc_lp_test] Aborted (core dumped)
-```
+Result of `nixpkgs-review pr 112951` at d1208dbb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- or-tools <https://gist.github.com/d0b15a5d0738007817cc156143c112f5>
+- python37Packages.ortools <https://gist.github.com/341fae205d34e62aaf1183c2981b2c46>
+- python38Packages.ortools <https://gist.github.com/df693eacfe70bc99b18954e9bcd8e312>
+- python39Packages.ortools <https://gist.github.com/f15b709c635f97919b1a60932005b84a>
+
+  1 package built:
+
+- cbc <https://gist.github.com/6395e2a9275f1f82ef8b14d433207679>
