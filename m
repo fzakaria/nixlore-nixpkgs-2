@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] e2fsprogs,yosys,verilog: mark broken on darwin; ranger: cleanup stale substituteInPlace; pythonPackages.img2pdf: Disable tests; thefuck: Fix tests
-Date: Sat, 13 Feb 2021 02:31:41 +0000
-Message-ID: <112950.merged.1613183501@nixpkgs.nixlore.dev>
-In-Reply-To: <112950@nixpkgs.nixlore.dev>
-References: <112950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.5.0 -> 0.7.0, rename from ht-rust
+Date: Sat, 13 Feb 2021 02:32:05 +0000
+Message-ID: <112952.merged.1613183525@nixpkgs.nixlore.dev>
+In-Reply-To: <112952@nixpkgs.nixlore.dev>
+References: <112952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112952
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b64cb09529478c0c0c5120af055520ca36770ae.
+Merged into master as 6ba3c9453b52d160900483c9f74f993bd7911dbc.
