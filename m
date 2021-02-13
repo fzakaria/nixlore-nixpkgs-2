@@ -1,37 +1,38 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] jitsi-videobridge: run hooks in installPhase
-Date: Sat, 13 Feb 2021 01:31:36 +0000
-Message-ID: <112957.patch.dc2702bdda16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] jitsi-meet: run hooks in installPhase
+Date: Sat, 13 Feb 2021 01:31:37 +0000
+Message-ID: <112957.patch.0948777e3527@nixpkgs.nixlore.dev>
 In-Reply-To: <112957@nixpkgs.nixlore.dev>
 References: <112957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112957/commits/dc2702bdda16737499504a7c9b98d73bca7dedf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112957/commits/0948777e352769702687a4014912bf127a062ff5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jitsi-videobridge/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/web-apps/jitsi-meet/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
-index d9dd84c7cfb8..f1e9224a7a20 100644
---- a/pkgs/servers/jitsi-videobridge/default.nix
-+++ b/pkgs/servers/jitsi-videobridge/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation {
-   buildInputs = [ makeWrapper ];
+diff --git a/pkgs/servers/web-apps/jitsi-meet/default.nix b/pkgs/servers/web-apps/jitsi-meet/default.nix
+index 4b33048e9238..7265aaa88bda 100644
+--- a/pkgs/servers/web-apps/jitsi-meet/default.nix
++++ b/pkgs/servers/web-apps/jitsi-meet/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib, stdenv, fetchurl, nixosTests }:
++{ lib, stdenv, fetchurl, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jitsi-meet";
+@@ -12,8 +12,10 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
  
    installPhase = ''
 +    runHook preInstall
-     substituteInPlace usr/share/jitsi-videobridge/jvb.sh \
-       --replace "exec java" "exec ${jre_headless}/bin/java"
- 
-@@ -30,6 +31,7 @@ stdenv.mkDerivation {
-     # work around https://github.com/jitsi/jitsi-videobridge/issues/1547
-     wrapProgram $out/bin/jitsi-videobridge \
-       --set VIDEOBRIDGE_GC_TYPE G1GC
+     mkdir $out
+     mv * $out/
 +    runHook postInstall
    '';
  
