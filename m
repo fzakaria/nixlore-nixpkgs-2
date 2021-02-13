@@ -1,32 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxychains: 4.2.0 -> 4.4.0
-Date: Sat, 13 Feb 2021 13:15:29 +0000
-Message-ID: <112994.c778617733@nixpkgs.nixlore.dev>
-In-Reply-To: <112994@nixpkgs.nixlore.dev>
-References: <112994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyrisco: init 0.3.1
+Date: Sat, 13 Feb 2021 13:17:10 +0000
+Message-ID: <113004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112994#issuecomment-778617733
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113004
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 112994` at 12b4eaab run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python interface to Risco alarm systems through Risco Cloud
 
-  1 package built:
+https://github.com/OnFreund/pyrisco
 
-- proxychains <https://gist.github.com/376c450fbfdf55372d1627d685a5cd70>
+This is a Home Assistant dependency.
 
-  1 suggestion:
+###### Things done
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/networking/proxychains/default.nix:26:3:
-```
-   |
-26 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113004
+base-commit: 28adb5b0c132d0aaa203a91e4a92d47b6cb429b2
