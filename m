@@ -1,27 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botamusique: init at unstable-2021-01-02
-Date: Sat, 13 Feb 2021 07:40:59 +0000
-Message-ID: <112972.rc575635291@nixpkgs.nixlore.dev>
-In-Reply-To: <112972.rc575632062@nixpkgs.nixlore.dev>
-References: <112972@nixpkgs.nixlore.dev> <112972.rc575632062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] flashbench: 2012-06-06 -> 2020-01-23
+Date: Sat, 13 Feb 2021 07:45:00 +0000
+Message-ID: <112897.c778578393@nixpkgs.nixlore.dev>
+In-Reply-To: <112897@nixpkgs.nixlore.dev>
+References: <112897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112972#discussion_r575635291
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112897#issuecomment-778578393
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymumble/default.nix b/pkgs/development/python-modules/pymumble/default.nix
-> @@ -1,31 +1,48 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    sed -i 's/\(.*\)==.*/\1/' requirements.txt
-> +  '';
->  
->    propagatedBuildInputs = [ opuslib protobuf ];
->  
-> +  checkInputs = [ pytest pycrypto ];
+I disagree, it is always part of the name:
+```
+nix-repl> builtins.parseDrvName "flashbench-unstable-2020-01-23"
+{ name = "flashbench-unstable"; version = "2020-01-23"; }
+```
 
-Ah sounds good, will switch to that then.
+It may make intuitive sense to put the "unstable" in the version field but I think this is misleading since it doesn't match the package name and version that Nix sees.
