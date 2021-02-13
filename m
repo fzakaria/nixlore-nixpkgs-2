@@ -1,30 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bump jitsi-videbridge, jitsi-meet, jicofo
-Date: Sat, 13 Feb 2021 12:57:19 +0000
-Message-ID: <112957.rc575664277@nixpkgs.nixlore.dev>
-In-Reply-To: <112957.rc575648305@nixpkgs.nixlore.dev>
-References: <112957@nixpkgs.nixlore.dev> <112957.rc575648305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pymsteams: init at 0.1.14
+Date: Sat, 13 Feb 2021 12:57:33 +0000
+Message-ID: <113001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112957#discussion_r575664277
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113001
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/jicofo/default.nix b/pkgs/servers/jicofo/default.nix
-> @@ -1,11 +1,11 @@
-> -{ pkgs, lib, stdenv, fetchurl, dpkg, jre_headless, nixosTests }:
-> +{ lib, stdenv, fetchurl, dpkg, jre_headless, nixosTests }:
->  
->  let
->    pname = "jicofo";
-> -  version = "1.0-612";
-> +  version = "1.0-692-hf";
+###### Motivation for this change
+Python module to interact with  Microsoft Teams
 
-I wondered about this too. I noticed the following things:
+https://github.com/rveachkc/pymsteams
 
-- Since the first "-hf" package, there were no more non-"-hf" packages
-- The "-hf" packages are in the same "stable" directory
+This is a Home Assistant dependency.
 
-While looking at this again I noticed there are actually releases in the GitHub repositories, so I will change to the latest release (which is synchronized across repositories) instead of the latest package on their server.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113001
+base-commit: 42240d52fceac0e19bbefa3a4f8d5c5af541a941
