@@ -1,35 +1,48 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] erlang: allow openssl override
-Date: Sat, 13 Feb 2021 10:42:20 +0000
-Message-ID: <112989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] erlang: allow openssl override
+Date: Sat, 13 Feb 2021 10:42:21 +0000
+Message-ID: <112989.patch.42eb460868fc@nixpkgs.nixlore.dev>
+In-Reply-To: <112989@nixpkgs.nixlore.dev>
+References: <112989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112989/commits/42eb460868fc4dd0fca6a1a86b24a3e1ed5d3436
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow erlang openssl override.
-This is just to finish the following open PR that now has conflicts
-Closes https://github.com/NixOS/nixpkgs/pull/65233
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112989
-base-commit: 2b37fe7a77b618ed259f55c73280312435d42aca
+ pkgs/development/interpreters/erlang/generic-builder.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 538b4224909c..f78c8e937b49 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -20,6 +20,7 @@
+ , javacSupport ? false, javacPackages ? [ openjdk8 ]
+ , odbcSupport ? false, odbcPackages ? [ unixODBC ]
+ , withSystemd ? stdenv.isLinux # systemd support in epmd
++, opensslPackage ? openssl
+ , wxPackages ? [ libGL libGLU wxGTK xorg.libX11 ]
+ , preUnpack ? "", postUnpack ? ""
+ , patches ? [], patchPhase ? "", prePatch ? "", postPatch ? ""
+@@ -52,7 +53,7 @@ in stdenv.mkDerivation ({
+ 
+   nativeBuildInputs = [ autoconf makeWrapper perl gnum4 libxslt libxml2 ];
+ 
+-  buildInputs = [ ncurses openssl ]
++  buildInputs = [ ncurses opensslPackage ]
+     ++ optionals wxSupport wxPackages2
+     ++ optionals odbcSupport odbcPackages
+     ++ optionals javacSupport javacPackages
+@@ -81,7 +82,7 @@ in stdenv.mkDerivation ({
+     ./otp_build autoconf
+   '';
+ 
+-  configureFlags = [ "--with-ssl=${openssl.dev}" ]
++  configureFlags = [ "--with-ssl=${opensslPackage.dev}" ]
+     ++ optional enableThreads "--enable-threads"
+     ++ optional enableSmpSupport "--enable-smp-support"
+     ++ optional enableKernelPoll "--enable-kernel-poll"
