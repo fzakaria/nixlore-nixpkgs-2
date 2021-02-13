@@ -1,33 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: update jdk to lts
-Date: Sat, 13 Feb 2021 21:03:00 +0000
-Message-ID: <113039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: update jdk to lts
+Date: Sat, 13 Feb 2021 21:03:01 +0000
+Message-ID: <113039.patch.b7e067969d8d@nixpkgs.nixlore.dev>
+In-Reply-To: <113039@nixpkgs.nixlore.dev>
+References: <113039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113039/commits/b7e067969d8d50e104bd028ff681db63a4cb9a70
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-in Erlang compilation a legacy version of the jdk is used, update to the lts version
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113039
-base-commit: 8b620967cc84c6834ae55dae2d4a4d711f22bbb2
+ pkgs/development/interpreters/erlang/generic-builder.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 538b4224909c..ab37c726515d 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -1,7 +1,6 @@
+ { pkgs, lib, stdenv, fetchFromGitHub, makeWrapper, gawk, gnum4, gnused
+ , libxml2, libxslt, ncurses, openssl, perl, autoconf
+-# TODO: use jdk https://github.com/NixOS/nixpkgs/pull/89731
+-, openjdk8 ? null # javacSupport
++, openjdk11 ? null # javacSupport
+ , unixODBC ? null # odbcSupport
+ , libGL ? null, libGLU ? null, wxGTK ? null, wxmac ? null, xorg ? null
+ , parallelBuild ? false
+@@ -17,7 +16,7 @@
+ , enableThreads ? true
+ , enableSmpSupport ? true
+ , enableKernelPoll ? true
+-, javacSupport ? false, javacPackages ? [ openjdk8 ]
++, javacSupport ? false, javacPackages ? [ openjdk11 ]
+ , odbcSupport ? false, odbcPackages ? [ unixODBC ]
+ , withSystemd ? stdenv.isLinux # systemd support in epmd
+ , wxPackages ? [ libGL libGLU wxGTK xorg.libX11 ]
+@@ -37,7 +36,7 @@ assert wxSupport -> (if stdenv.isDarwin
+   else libGL != null && libGLU != null && wxGTK != null && xorg != null);
+ 
+ assert odbcSupport -> unixODBC != null;
+-assert javacSupport -> openjdk8 != null;
++assert javacSupport -> openjdk11 != null;
+ 
+ let
+   inherit (lib) optional optionals optionalAttrs optionalString;
