@@ -1,27 +1,31 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygraphviz: 1.6 -> 1.7
-Date: Sat, 13 Feb 2021 21:04:32 +0000
-Message-ID: <113040.rc575713756@nixpkgs.nixlore.dev>
-In-Reply-To: <113040.patch.9ce6f961f4b9@nixpkgs.nixlore.dev>
-References: <113040@nixpkgs.nixlore.dev> <113040.patch.9ce6f961f4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fritzconnection: 1.4.0 -> 1.4.1
+Date: Sat, 13 Feb 2021 21:11:05 +0000
+Message-ID: <113041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113040#discussion_r575713756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113041
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygraphviz/default.nix b/pkgs/development/python-modules/pygraphviz/default.nix
-> @@ -1,40 +1,54 @@
-> [...]
-> -    # pygraphviz depends on graphviz being in PATH. This patch always prepends
-> -    # graphviz to PATH.
-> +    # pygraphviz depends on graphviz executables and wc being in PATH
->      (substituteAll {
-> -      src = ./graphviz-path.patch;
-> -      inherit graphviz;
-> +      src = ./path.patch;
-> +      path = lib.makeBinPath [ graphviz coreutils ];
+###### Motivation for this change
 
-Note that wc actually doesn't seem to be used: https://github.com/pygraphviz/pygraphviz/issues/332
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113041
+base-commit: 8b620967cc84c6834ae55dae2d4a4d711f22bbb2
