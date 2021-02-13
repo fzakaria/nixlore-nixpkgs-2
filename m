@@ -1,54 +1,31 @@
-From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/picom: Add package option
-Date: Sat, 13 Feb 2021 15:40:51 +0000
-Message-ID: <113011.patch.ecaa3c5c526e@nixpkgs.nixlore.dev>
-In-Reply-To: <113011@nixpkgs.nixlore.dev>
-References: <113011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.21.3.4014-58bd20c02 -> 1.21.3.4021-5a0a3e4b2
+Date: Sat, 13 Feb 2021 16:09:58 +0000
+Message-ID: <113012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113011/commits/ecaa3c5c526e26b41f5a9b6f0de7c7610656abb8
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113012
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/picom.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
-index 977d0fea2192..e9439e8ab267 100644
---- a/nixos/modules/services/x11/picom.nix
-+++ b/nixos/modules/services/x11/picom.nix
-@@ -61,6 +61,14 @@ in {
-       '';
-     };
- 
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.picom;
-+      description = ''
-+        The Picom derivation to use.
-+      '';
-+    };
-+
-     experimentalBackends = mkOption {
-       type = types.bool;
-       default = false;
-@@ -310,14 +318,14 @@ in {
-       };
- 
-       serviceConfig = {
--        ExecStart = "${pkgs.picom}/bin/picom --config ${configFile}"
-+        ExecStart = "${cfg.package}/bin/picom --config ${configFile}"
-           + (optionalString cfg.experimentalBackends " --experimental-backends");
-         RestartSec = 3;
-         Restart = "always";
-       };
-     };
- 
--    environment.systemPackages = [ pkgs.picom ];
-+    environment.systemPackages = [ cfg.package ];
-   };
- 
-   meta.maintainers = with lib.maintainers; [ rnhmjoj ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113012
+base-commit: 1be1abd288449df36bffa326d9e13a8bf89a5f5f
