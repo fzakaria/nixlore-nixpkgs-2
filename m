@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.apispec: 4.2.0 -> 4.3.0
-Date: Sat, 13 Feb 2021 08:02:23 +0000
-Message-ID: <112976.patch.494d54fc0448@nixpkgs.nixlore.dev>
-In-Reply-To: <112976@nixpkgs.nixlore.dev>
-References: <112976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakeonlan: init at 0.41
+Date: Sat, 13 Feb 2021 08:04:57 +0000
+Message-ID: <112962.r589952097@nixpkgs.nixlore.dev>
+In-Reply-To: <112962@nixpkgs.nixlore.dev>
+References: <112962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112976/commits/494d54fc0448124dff250a3cd531641043399129
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112962#pullrequestreview-589952097
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apispec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/112962#issuecomment-778579504)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
-index ac6eb0957778..13fb71d7f2f2 100644
---- a/pkgs/development/python-modules/apispec/default.nix
-+++ b/pkgs/development/python-modules/apispec/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "apispec";
--  version = "4.2.0";
-+  version = "4.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fbbd069caa22c0270bc71a5330b46b5a4e1984d8345b9236ca02fbca23094647";
-+    sha256 = "5ec0fe72f1422a1198973fcbb48d0eb5c7390f4b0fbe55474fce999ad6826a9b";
-   };
- 
-   checkInputs = [
+```bash
+...ew/pr-112962]$ ./results/wakeonlan/bin/wakeonlan -h
+Usage
+    wakeonlan [-h] [-v] [-i IP_address] [-p port] [-f file] [[hardware_address] ...]
+
+Options
+    -h
+        this information
+[...]
+```
+
+Looks good to me.
+
+There is one concern. `python3Packages.wakeonlan` also creates a `wakeonlan` executable. This could lead to confusion if users installs both in one environment (by accident or on purpose).
