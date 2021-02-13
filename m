@@ -1,20 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.hnix fails to build on macOS
-Date: Sat, 13 Feb 2021 11:49:41 +0000
-Message-ID: <111562.c778605965@nixpkgs.nixlore.dev>
-In-Reply-To: <111562@nixpkgs.nixlore.dev>
-References: <111562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.multiline: init at 0.6.3
+Date: Sat, 13 Feb 2021 12:51:26 +0000
+Message-ID: <111914.c778614731@nixpkgs.nixlore.dev>
+In-Reply-To: <111914@nixpkgs.nixlore.dev>
+References: <111914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111562#issuecomment-778605965
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111914#issuecomment-778614731
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
-
-HNix-Store-Core project test suite uses `/proc`, and macOS has no `/proc` https://github.com/haskell-nix/hnix-store/issues/109.
-
-Lets say, HNix-Store-* is still improving the maintenance situation in it: https://matrix.hackage.haskell.org/#/package/hnix-store-core.
-Need some time how to carefully figure out how to unwrap the situation in it.
+@SuperSandro2000: Might you take another look at this PR? Thanks a lot!
