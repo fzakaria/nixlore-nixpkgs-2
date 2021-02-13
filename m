@@ -1,13 +1,13 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zsjed: init at 0.3
-Date: Sat, 13 Feb 2021 02:34:50 +0000
-Message-ID: <112959.rc575607436@nixpkgs.nixlore.dev>
+Date: Sat, 13 Feb 2021 02:36:28 +0000
+Message-ID: <112959.rc575607679@nixpkgs.nixlore.dev>
 In-Reply-To: <112959.rc575605954@nixpkgs.nixlore.dev>
 References: <112959@nixpkgs.nixlore.dev> <112959.rc575605954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575607436
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575607679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/bin
 > +    install -t $out/bin zsjed-collect zsjed-clear zsjed-spread zsjed-mkls
 
-This doesn't work:
-```
-installing
-install: failed to access 'D': No such file or directory
-```
+I think the D needs to go before the t.
