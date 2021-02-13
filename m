@@ -1,25 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bump jitsi-videbridge, jitsi-meet, jicofo
-Date: Sat, 13 Feb 2021 02:47:58 +0000
-Message-ID: <112957.rc575608944@nixpkgs.nixlore.dev>
-In-Reply-To: <112957.rc575608441@nixpkgs.nixlore.dev>
-References: <112957@nixpkgs.nixlore.dev> <112957.rc575608441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zsjed: init at 0.3
+Date: Sat, 13 Feb 2021 02:48:40 +0000
+Message-ID: <112959.rc575609032@nixpkgs.nixlore.dev>
+In-Reply-To: <112959.rc575606097@nixpkgs.nixlore.dev>
+References: <112959@nixpkgs.nixlore.dev> <112959.rc575606097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112957#discussion_r575608944
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575609032
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/jicofo/default.nix b/pkgs/servers/jicofo/default.nix
-> @@ -1,11 +1,11 @@
-> -{ pkgs, lib, stdenv, fetchurl, dpkg, jre_headless, nixosTests }:
-> +{ lib, stdenv, fetchurl, dpkg, jre_headless, nixosTests }:
->  
->  let
->    pname = "jicofo";
-> -  version = "1.0-612";
-> +  version = "1.0-692-hf-1";
+> diff --git a/pkgs/tools/misc/zsjed/default.nix b/pkgs/tools/misc/zsjed/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    url = "https://ytrizja.de/distfiles/zsjed-${version}.tar.gz";
+> +    sha256 = "1rcrvrqjsv80ldz7cscqbrf98jb0yd2in97irrzlpask699z5k29";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    coreutils # mkdir, install
+> +    gnused
+> +  ];
 
-Changed it back
+Is `diffutils` included in stdenv?
