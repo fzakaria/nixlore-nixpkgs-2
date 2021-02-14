@@ -1,32 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cointop: 1.5.5 -> 1.6.0
-Date: Sun, 14 Feb 2021 00:39:32 +0000
-Message-ID: <113065.c778700169@nixpkgs.nixlore.dev>
-In-Reply-To: <113065@nixpkgs.nixlore.dev>
-References: <113065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diff-pdf: 0.4.1 -> 0.5
+Date: Sun, 14 Feb 2021 00:40:12 +0000
+Message-ID: <113069.c778700219@nixpkgs.nixlore.dev>
+In-Reply-To: <113069@nixpkgs.nixlore.dev>
+References: <113069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113065#issuecomment-778700169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113069#issuecomment-778700219
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113065` at d67c3f47 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113069` at 84947643 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- cointop <https://gist.github.com/7333053350543dc117cb84a2b73269d8>
+- diff-pdf <https://gist.github.com/b6e3aab0d32bb22ffecfd357ca35cdc5>
 
   1 suggestion:
 
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-Near pkgs/applications/misc/cointop/default.nix:16:3:
+Near pkgs/applications/misc/diff-pdf/default.nix:29:5:
 ```
    |
-16 |   buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/cointop.version=${version}" ];
-   |   ^
+29 |     license = licenses.gpl2;
+   |     ^
 ```
