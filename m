@@ -1,32 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hstspreload: 2020.12.22 -> 2021.2.1
-Date: Sun, 14 Feb 2021 09:35:54 +0000
-Message-ID: <113101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hstspreload: 2020.12.22 -> 2021.2.1
+Date: Sun, 14 Feb 2021 09:35:55 +0000
+Message-ID: <113101.patch.87a6022e6efe@nixpkgs.nixlore.dev>
+In-Reply-To: <113101@nixpkgs.nixlore.dev>
+References: <113101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113101/commits/87a6022e6efe2d9710ece4e5a03460d485dd2e43
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.2.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113101
-base-commit: cc942dcbc795618954500ea8943db7d0a16adbc7
+ pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
+index 7562e36e4d95..30505f958425 100644
+--- a/pkgs/development/python-modules/hstspreload/default.nix
++++ b/pkgs/development/python-modules/hstspreload/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "hstspreload";
+-  version = "2020.12.22";
++  version = "2021.2.1";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "sethmlarson";
+     repo = pname;
+     rev = version;
+-    sha256 = "1jzcw4clmpbyw67pzskms5rq5b7285iwh42jzc4ly6jz9amggdzc";
++    sha256 = "sha256-R6tqGxGd6JymFgQX+deDPOtlKlwUjL7uf+zGdNxUW/s=";
+   };
+ 
+   # tests require network connection
