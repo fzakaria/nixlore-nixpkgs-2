@@ -1,23 +1,34 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
-Date: Sun, 14 Feb 2021 22:21:12 +0000
-Message-ID: <113151.rc575873570@nixpkgs.nixlore.dev>
-In-Reply-To: <113151.rc575866027@nixpkgs.nixlore.dev>
-References: <113151@nixpkgs.nixlore.dev> <113151.rc575866027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] py65: eliminate unneeded meta.platforms
+Date: Sun, 14 Feb 2021 22:23:03 +0000
+Message-ID: <113158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575873570
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113158
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
-> @@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
->      sha256 = "1ss0rnfsx8gvqjxaji4mvbhf9xyih4cadmgadbwwv8mnx1xvjh4x";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config hwdata ];
+buildPythonApplication already sets meta.platforms to the same set of platforms
+supported by Python.
 
-Oh, I see! Thank you for pointing that out, didn't know that. Fixed in the new force-push.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113158
+base-commit: f9b3e78132eabde9d01c27b82c6102c87a2ea5a1
