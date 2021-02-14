@@ -1,28 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfsec: 0.38.1 -> 0.38.2
-Date: Sun, 14 Feb 2021 08:39:19 +0000
-Message-ID: <113095.r590025964@nixpkgs.nixlore.dev>
-In-Reply-To: <113095@nixpkgs.nixlore.dev>
-References: <113095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tendermint: 0.34.3 -> 0.34.4
+Date: Sun, 14 Feb 2021 08:40:51 +0000
+Message-ID: <113094.c778746534@nixpkgs.nixlore.dev>
+In-Reply-To: <113094@nixpkgs.nixlore.dev>
+References: <113094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113095#pullrequestreview-590025964
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113094#issuecomment-778746534
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 113094` at 6a2520f8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package build (see https://github.com/NixOS/nixpkgs/pull/113095#issuecomment-778746237)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  1 package built:
 
-```bash
-...ew/pr-113095]$ ./results/tfsec/bin/tfsec -v
-0.38.2
+- tendermint <https://gist.github.com/ac453a12e245028e1b21631e9964d267>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/tools/networking/tendermint/default.nix:20:3:
 ```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+   |
+20 |   buildFlagsArray = [ "-ldflags=-s -w -X github.com/tendermint/tendermint/version.GitCommit=${src.rev}" ];
+   |   ^
+```
