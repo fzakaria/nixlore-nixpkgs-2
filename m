@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aqualogic: init at 2.3
-Date: Sun, 14 Feb 2021 08:35:22 +0000
-Message-ID: <113000.rc575774148@nixpkgs.nixlore.dev>
-In-Reply-To: <113000.rc575695226@nixpkgs.nixlore.dev>
-References: <113000@nixpkgs.nixlore.dev> <113000.rc575695226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codespell: enable tests
+Date: Sun, 14 Feb 2021 08:39:34 +0000
+Message-ID: <112949.rc575774749@nixpkgs.nixlore.dev>
+In-Reply-To: <112949.rc575651125@nixpkgs.nixlore.dev>
+References: <112949@nixpkgs.nixlore.dev> <112949.rc575651125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113000#discussion_r575774148
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112949#discussion_r575774749
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aqualogic/default.nix b/pkgs/development/python-modules/aqualogic/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, pyserial
-> +, pytestCheckHook
-> +, pythonOlder
+> diff --git a/pkgs/development/python-modules/codespell/default.nix b/pkgs/development/python-modules/codespell/default.nix
+> @@ -1,31 +1,31 @@
+> [...]
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Fix common misspellings in source code";
+>      homepage = "https://github.com/codespell-project/codespell";
+> -    license = with lib.licenses; [ gpl2 cc-by-sa-30 ];
+> -    maintainers = with lib.maintainers; [ johnazoidberg ];
+> -    platforms = lib.platforms.all;
 
-Indeed, that's not needed, thanks. Removed.
+oh okay :+1:
