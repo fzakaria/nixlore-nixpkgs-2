@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.capstone: aarch64 platform name
-Date: Sun, 14 Feb 2021 05:26:17 +0000
-Message-ID: <110548.rc575756058@nixpkgs.nixlore.dev>
-In-Reply-To: <110548.patch.b84835ebde69@nixpkgs.nixlore.dev>
-References: <110548@nixpkgs.nixlore.dev> <110548.patch.b84835ebde69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move "unstable" from version to pname
+Date: Sun, 14 Feb 2021 09:41:29 +0000
+Message-ID: <110442.c778752990@nixpkgs.nixlore.dev>
+In-Reply-To: <110442@nixpkgs.nixlore.dev>
+References: <110442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110548#discussion_r575756058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#issuecomment-778752990
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
-> @@ -1,21 +1,24 @@
-> [...]
->    src = capstone.src;
->    sourceRoot = "${capstone.name}/bindings/python";
->  
->    postPatch = ''
->      ln -s ${capstone}/lib/libcapstone${stdenv.targetPlatform.extensions.sharedLibrary} prebuilt/
->      ln -s ${capstone}/lib/libcapstone.a prebuilt/
-> +  '' + lib.optionalString stdenv.targetPlatform.isAarch64 ''
-> +    substituteInPlace setup.py --replace manylinux1 manylinux2014
+I absolutely agree with @peterhoeg but propose following Debians model of extended version numbers and using a format along the lines of `0.5.4+nix.20200108` with `0.0.0+nix.20200108` being used for packages without upstream releases.
 
-I thought about this a bit more and do you know if it would be save to apply on all platforms? Otherwise it might be forgotten with the next update.
+I think it would be very unfortunate if the notion of package name and version differs between Nix and Nixpkgs. It is already difficult enough to understand how things interact in the Nix ecosystem and moving away from
+
+    getName = s: (builtins.parseDrvName s).name
+    getVersion = s: (builtins.parseDrvName s).version
+
+is simply confounding when the documentation for `builtins.parseDrvName` says
+
+> Split the string s into a package name and version.
+
+Edit: I would be willing to participate in, but not drive, an RFC for a change in this direction since it's been a pain point for many years.
