@@ -1,27 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sat, 13 Feb 2021 21:19:50 +0000
-Message-ID: <110615.rc575715408@nixpkgs.nixlore.dev>
-In-Reply-To: <110615.rc563183657@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev> <110615.rc563183657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
+Date: Sun, 14 Feb 2021 00:24:57 +0000
+Message-ID: <110843.c778698635@nixpkgs.nixlore.dev>
+In-Reply-To: <110843@nixpkgs.nixlore.dev>
+References: <110843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r575715408
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#issuecomment-778698635
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -17,6 +17,26 @@ let
-> [...]
-> +  # Helpers for generating the pipewire JSON config file
-> +  mkSPAValueString = v:
-> +    if      builtins.isList       v then "[${lib.concatMapStringsSep " " mkSPAValueString v}]"
-> +    else if lib.types.attrs.check v then
-> +      "{${lib.concatStringsSep " " (mkSPAKeyValue { _SPA_DUP = v._type or "" == "_SPA_DUP"; } v)}}"
-> +    else lib.generators.mkValueStringDefault {} v;
-> +
-> +  mkSPAKeyValue = { _SPA_DUP ? false }: attrs: map (def: def.content) (lib.sortProperties
+Once we've used this for a couple of weeks without any problems I'll see about getting a token added to the repo so we can drop the `close/reopen` hack.
 
-Also get's messy if there are multiple `objects` with the same factory since duplicate keys aren't allowed in Nix sets.
+I've added a check for `Allow edits .. by maintainers` / `maintainer_can_modify` as it seems like it might be a common error, some of the other failures look like problems with the `gh` tool itself or the runners environment.
