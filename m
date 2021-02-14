@@ -1,32 +1,90 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.py-multiaddr: init at 0.0.9
-Date: Sun, 14 Feb 2021 18:19:44 +0000
-Message-ID: <113135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-multiaddr: init at 0.0.9
+Date: Sun, 14 Feb 2021 18:19:45 +0000
+Message-ID: <113135.patch.045041224424@nixpkgs.nixlore.dev>
+In-Reply-To: <113135@nixpkgs.nixlore.dev>
+References: <113135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113135/commits/045041224424e129b7a9ae9f1759a3d731ecd19d
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds py-multiaddr from https://github.com/multiformats/py-multiaddr.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113135
-base-commit: 2489d95c1c7411af79922076f2118474f4291108
+ .../python-modules/py-multiaddr/default.nix   | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-multiaddr/default.nix
+
+diff --git a/pkgs/development/python-modules/py-multiaddr/default.nix b/pkgs/development/python-modules/py-multiaddr/default.nix
+new file mode 100644
+index 000000000000..24fa6975cc5e
+--- /dev/null
++++ b/pkgs/development/python-modules/py-multiaddr/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, varint
++, base58
++, netaddr
++, idna
++, py-cid
++, py-multicodec
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "py-multiaddr";
++  version = "0.0.9";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "multiformats";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-cGM7iYQPP+UOkbTxRhzuED0pkcydFCO8vpx9wTc0/HI=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py --replace "'pytest-runner'," ""
++  '';
++
++  propagatedBuildInputs = [
++    varint
++    base58
++    netaddr
++    idna
++    py-cid
++    py-multicodec
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "multiaddr" ];
++
++  meta = with lib; {
++    description = "Composable and future-proof network addresses";
++    homepage = "https://github.com/multiformats/py-multiaddr";
++    license = with licenses; [ mit asl20 ];
++    maintainers = with maintainers; [ Luflosi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 276dc923acc6..3f1620c4e478 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5688,6 +5688,8 @@ in {
+ 
+   pymsteams = callPackage ../development/python-modules/pymsteams { };
+ 
++  py-multiaddr = callPackage ../development/python-modules/py-multiaddr { };
++
+   py-multibase = callPackage ../development/python-modules/py-multibase { };
+ 
+   py-multicodec = callPackage ../development/python-modules/py-multicodec { };
