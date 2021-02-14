@@ -1,22 +1,22 @@
-From: "Thunderbottom" <Thunderbottom@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pritunl-ssh: init at 1.0.1674.4
-Date: Sun, 14 Feb 2021 17:36:46 +0000
-Message-ID: <113112.rc575839998@nixpkgs.nixlore.dev>
-In-Reply-To: <113112.rc575822660@nixpkgs.nixlore.dev>
-References: <113112@nixpkgs.nixlore.dev> <113112.rc575822660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] skawarePackages: add man page documentation ports
+Date: Sun, 14 Feb 2021 17:38:35 +0000
+Message-ID: <113118.rc575840268@nixpkgs.nixlore.dev>
+In-Reply-To: <113118.rc575839761@nixpkgs.nixlore.dev>
+References: <113118@nixpkgs.nixlore.dev> <113118.rc575839761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113112#discussion_r575839998
-X-GitHub-Login: Thunderbottom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113118#discussion_r575840268
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9363,6 +9363,16 @@
->      githubId = 1391883;
->      name = "Tom Hall";
->    };
-> +  Thunderbottom = {
+> diff --git a/pkgs/build-support/skaware/build-skaware-man-pages.nix b/pkgs/build-support/skaware/build-skaware-man-pages.nix
+> @@ -0,0 +1,51 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +{
+> +  # : string
 
-this is done, thanks for spotting!
+type hints like `skawarePackages.buildPackage` has.
