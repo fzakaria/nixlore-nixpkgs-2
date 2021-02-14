@@ -1,51 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] pythonPackages.uproot3: 3.14.2 -> 3.14.4
-Date: Sun, 14 Feb 2021 08:59:26 +0000
-Message-ID: <113098.patch.7a5321375c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] pythonPackages.hstspreload: 2020.12.22 -> 2021.2.1, add SuperSandro2000 as maintainer
+Date: Sun, 14 Feb 2021 08:59:27 +0000
+Message-ID: <113098.patch.40e09305b1e3@nixpkgs.nixlore.dev>
 In-Reply-To: <113098@nixpkgs.nixlore.dev>
 References: <113098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113098/commits/7a5321375c83950f76039e3b50b6f9cc2ef3ba08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113098/commits/40e09305b1e3aa6058266c1cc5a2681707dbc76c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uproot3/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/hstspreload/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot3/default.nix b/pkgs/development/python-modules/uproot3/default.nix
-index 1150c76d2b48..c69237734277 100644
---- a/pkgs/development/python-modules/uproot3/default.nix
-+++ b/pkgs/development/python-modules/uproot3/default.nix
-@@ -1,21 +1,24 @@
- { lib, fetchFromGitHub, buildPythonPackage, isPy27
- , awkward0, backports_lzma, cachetools, lz4, pandas
--, pytestCheckHook, pytestrunner, pkgconfig, mock
-+, pytestCheckHook, pkgconfig, mock
- , numpy, requests, uproot3-methods, xxhash, zstandard
- }:
+diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
+index 7562e36e4d95..d01fd389762a 100644
+--- a/pkgs/development/python-modules/hstspreload/default.nix
++++ b/pkgs/development/python-modules/hstspreload/default.nix
+@@ -6,14 +6,14 @@
  
  buildPythonPackage rec {
-   pname = "uproot3";
--  version = "3.14.2";
-+  version = "3.14.4";
+   pname = "hstspreload";
+-  version = "2020.12.22";
++  version = "2021.2.1";
+   disabled = isPy27;
  
    src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot3";
+     owner = "sethmlarson";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-6/e+qMgwyFUo8MRRTAaGp9WLPxE2fqMEK4paq26Epzc=";
-+    sha256 = "sha256-hVJpKdYvyoCPyqgZzKYp30SvkYm+HWSNBdd9bYCYACE=";
+-    sha256 = "1jzcw4clmpbyw67pzskms5rq5b7285iwh42jzc4ly6jz9amggdzc";
++    sha256 = "sha256-R6tqGxGd6JymFgQX+deDPOtlKlwUjL7uf+zGdNxUW/s=";
    };
  
--  nativeBuildInputs = [ pytestrunner ];
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
-+  '';
- 
-   propagatedBuildInputs = [
-     awkward0
+   # tests require network connection
+@@ -25,6 +25,6 @@ buildPythonPackage rec {
+     description = "Chromium HSTS Preload list as a Python package and updated daily";
+     homepage = "https://github.com/sethmlarson/hstspreload";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc SuperSandro2000 ];
+   };
+ }
