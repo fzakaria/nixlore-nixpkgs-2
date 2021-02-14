@@ -1,35 +1,23 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux: fix DRM_AMD_DC_DCN3_0 beeing defined twice
-Date: Sun, 14 Feb 2021 21:44:53 +0000
-Message-ID: <113156.patch.09176d28a0eb@nixpkgs.nixlore.dev>
-In-Reply-To: <113156@nixpkgs.nixlore.dev>
-References: <113156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
+Date: Sun, 14 Feb 2021 22:02:03 +0000
+Message-ID: <113151.rc575871230@nixpkgs.nixlore.dev>
+In-Reply-To: <113151.rc575866027@nixpkgs.nixlore.dev>
+References: <113151@nixpkgs.nixlore.dev> <113151.rc575866027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113156/commits/09176d28a0ebbd8bae35f92406a48cded78ac9f7
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575871230
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-both https://github.com/NixOS/nixpkgs/pull/111177 and
-https://github.com/NixOS/nixpkgs/pull/109105
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "1ss0rnfsx8gvqjxaji4mvbhf9xyih4cadmgadbwwv8mnx1xvjh4x";
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config hwdata ];
 
-introduced the same option.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 6e091a95fe0a..904e2c769011 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -252,8 +252,6 @@ let
-       DRM_AMDGPU_SI = whenAtLeast "4.9" yes;
-       # (stable) amdgpu support for bonaire and newer chipsets
-       DRM_AMDGPU_CIK = whenAtLeast "4.9" yes;
--      # amdgpu support for RX6000 series
--      DRM_AMD_DC_DCN3_0 = whenAtLeast "5.9.12" yes;
-       # Allow device firmware updates
-       DRM_DP_AUX_CHARDEV = whenAtLeast "4.6" yes;
-       # amdgpu display core (DC) support
+It wouldn't add a runtime dependency; those are computed by scanning the results.  But we don't need to add it anywhere.  It will become a build-time dependency just because it's used in some of the phases.
