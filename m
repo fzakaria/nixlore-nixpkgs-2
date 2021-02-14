@@ -1,27 +1,17 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gkrellm: add desktop file, maintainer; other fixups
-Date: Sun, 14 Feb 2021 05:46:59 +0000
-Message-ID: <112767.rc575757718@nixpkgs.nixlore.dev>
-In-Reply-To: <112767.rc575753031@nixpkgs.nixlore.dev>
-References: <112767@nixpkgs.nixlore.dev> <112767.rc575753031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: set knownVulnerabilities
+Date: Sun, 14 Feb 2021 05:59:21 +0000
+Message-ID: <113054.c778732482@nixpkgs.nixlore.dev>
+In-Reply-To: <113054@nixpkgs.nixlore.dev>
+References: <113054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112767#discussion_r575757718
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054#issuecomment-778732482
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gkrellm/default.nix b/pkgs/applications/misc/gkrellm/default.nix
-> @@ -30,6 +31,23 @@ stdenv.mkDerivation rec {
-> [...]
-> +      comment = "The GNU Krell Monitors";
-> +      categories = "System;Monitor;";
-> +    })
-> +  ];
-> +
->    meta = {
->      description = "Themeable process stack of system monitors";
->      longDescription = ''
+I was thinking we could do this as soon as 1.16 is released as it alerts to the status of `go_1_14` and will encourage people to fix their packages but still lets them build for now via the `insecure` settings and we can remove `go_1_14` in few weeks.
 
-Sure, I'd be happy to do that.  I can't make the changes right this minute, but I'll do that and squash this down to a single commit.
+A couple of the pinned packages look non-trivial to fix.
