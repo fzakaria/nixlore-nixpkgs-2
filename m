@@ -1,31 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] pythonPackages.tiledb: mark broken
-Date: Sun, 14 Feb 2021 08:59:44 +0000
-Message-ID: <113098.patch.a748566693c8@nixpkgs.nixlore.dev>
-In-Reply-To: <113098@nixpkgs.nixlore.dev>
-References: <113098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix haskellPackages.{telegraph,pixiv}
+Date: Sun, 14 Feb 2021 09:12:32 +0000
+Message-ID: <113099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113098/commits/a748566693c8166beabb39641bba7eca22ca2fc1
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113099
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tiledb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+These two packages require networking when running tests.
 
-diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
-index d5379b849ade..ddfa83e30f58 100644
---- a/pkgs/development/python-modules/tiledb/default.nix
-+++ b/pkgs/development/python-modules/tiledb/default.nix
-@@ -81,6 +81,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/TileDB-Inc/TileDB-Py";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fridh ];
-+    # tiledb/core.cc:556:30: error: ‘struct std::array<long unsigned int, 2>’ has no member named ‘second’
-+    broken = true;
-   };
--
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113099
+base-commit: edac25dee839e4d8ec129aa2e68bc80154e93100
