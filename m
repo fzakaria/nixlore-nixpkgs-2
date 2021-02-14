@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] racket: 7.9 -> 8.0
-Date: Sun, 14 Feb 2021 23:03:11 +0000
-Message-ID: <113128.c778856797@nixpkgs.nixlore.dev>
-In-Reply-To: <113128@nixpkgs.nixlore.dev>
-References: <113128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
+Date: Sun, 14 Feb 2021 23:03:50 +0000
+Message-ID: <113151.rc575878854@nixpkgs.nixlore.dev>
+In-Reply-To: <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
+References: <113151@nixpkgs.nixlore.dev> <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113128#issuecomment-778856797
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575878854
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build racket-minimal
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -30,8 +31,13 @@ stdenv.mkDerivation rec {
+>  
+>    installTargets = [ "install" "install-lib" ];
+>  
+> -  # Get rid of update-pciids as it won't work.
+> -  postInstall = "rm $out/sbin/update-pciids $out/man/man8/update-pciids.8";
+> +  postInstall = ''
+> +    # Get rid of update-pciids as it won't work ...
+
+```suggestion
+    # Remove update-pciids as it won't work on nixos
+```
