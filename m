@@ -1,37 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferm: 2.5.1 -> 2.6
-Date: Sun, 14 Feb 2021 17:32:49 +0000
-Message-ID: <113130.patch.95c31950db7f@nixpkgs.nixlore.dev>
-In-Reply-To: <113130@nixpkgs.nixlore.dev>
-References: <113130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] skawarePackages: add man page documentation ports
+Date: Sun, 14 Feb 2021 17:33:36 +0000
+Message-ID: <113118.rc575839626@nixpkgs.nixlore.dev>
+In-Reply-To: <113118.patch.b4d49e83a4a0@nixpkgs.nixlore.dev>
+References: <113118@nixpkgs.nixlore.dev> <113118.patch.b4d49e83a4a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113130/commits/95c31950db7f6a8748ff6eef6e5825d0c144e677
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113118#discussion_r575839626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ferm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/skaware/build-skaware-man-pages.nix b/pkgs/build-support/skaware/build-skaware-man-pages.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  makeFlags = [
+> +    "MANPATH=${manDir}"
+> +  ];
+> +
+> +  dontBuild = true;
+> +
+> +  preInstall = lib.concatMapStringsSep "\n"
+> +    (section: ''mkdir -p "${manDir}/man${builtins.toString section}"'')
 
-diff --git a/pkgs/tools/networking/ferm/default.nix b/pkgs/tools/networking/ferm/default.nix
-index f344dec61868..29f9481fe328 100644
---- a/pkgs/tools/networking/ferm/default.nix
-+++ b/pkgs/tools/networking/ferm/default.nix
-@@ -3,12 +3,12 @@
- let
-   inherit (lib.versions) majorMinor;
- in stdenv.mkDerivation rec {
--  version = "2.5.1";
-+  version = "2.6";
-   pname = "ferm";
- 
-   src = fetchurl {
-     url = "http://ferm.foo-projects.org/download/${majorMinor version}/ferm-${version}.tar.xz";
--    sha256 = "0awl9s243sxgayr2fcmfks8xydhrmb9gy8bd9sfq738dgq7vybjb";
-+    sha256 = "sha256-aJVBRl58Bzy9YEyc0Y8RPDHAtBuxJhRyalmxfkQFiIU=";
-   };
- 
-   # perl is used at build time to gather the ferm version.
+```suggestion
+    (section: "mkdir -p \"${manDir}/man${builtins.toString section}\"")
+```
