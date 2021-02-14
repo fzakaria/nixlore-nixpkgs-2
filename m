@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-rt_5_4: 5.4.84-rt47 -> 5.4.93-rt51
-Date: Sun, 14 Feb 2021 01:15:37 +0000
-Message-ID: <110702.merged.1613265337@nixpkgs.nixlore.dev>
-In-Reply-To: <110702@nixpkgs.nixlore.dev>
-References: <110702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
+Date: Sun, 14 Feb 2021 01:16:41 +0000
+Message-ID: <110843.merged.1613265401@nixpkgs.nixlore.dev>
+In-Reply-To: <110843@nixpkgs.nixlore.dev>
+References: <110843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110702
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc704b5f63a6d695fef6c89ca0d29765ca9ba0ca.
+Merged into master as fc3b385a4f1ec284f57fd8539eb90b7afb96add5.
