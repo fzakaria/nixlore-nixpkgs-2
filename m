@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-gcr: 2.0.2 -> 2.0.4
-Date: Sun, 14 Feb 2021 00:30:22 +0000
-Message-ID: <113070.patch.4b228e605367@nixpkgs.nixlore.dev>
-In-Reply-To: <113070@nixpkgs.nixlore.dev>
-References: <113070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cointop: 1.5.5 -> 1.6.0
+Date: Sun, 14 Feb 2021 00:39:32 +0000
+Message-ID: <113065.c778700169@nixpkgs.nixlore.dev>
+In-Reply-To: <113065@nixpkgs.nixlore.dev>
+References: <113065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113070/commits/4b228e605367d9a61e2688b098e8ea5a4419c642
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113065#issuecomment-778700169
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/docker-credential-gcr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113065` at d67c3f47 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/docker-credential-gcr/default.nix b/pkgs/tools/admin/docker-credential-gcr/default.nix
-index 7fb128caa19b..48851c3784b7 100644
---- a/pkgs/tools/admin/docker-credential-gcr/default.nix
-+++ b/pkgs/tools/admin/docker-credential-gcr/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "docker-credential-gcr";
--  version = "2.0.2";
-+  version = "2.0.4";
- 
-   goPackagePath = "github.com/GoogleCloudPlatform/docker-credential-gcr";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "GoogleCloudPlatform";
-     repo = "docker-credential-gcr";
-     rev = "v${version}";
--    sha256 = "0m7jx669yf27z2g9gw9vwncpwldrcb3ldlf1xhvbwbijnc2jk866";
-+    sha256 = "sha256-yG8gpsD1KZBSbJnnNTXgZah/mcrOUH1O37s7AGpeHjQ=";
-   };
- 
-   meta = with lib; {
+  1 package built:
+
+- cointop <https://gist.github.com/7333053350543dc117cb84a2b73269d8>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/applications/misc/cointop/default.nix:16:3:
+```
+   |
+16 |   buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/cointop.version=${version}" ];
+   |   ^
+```
