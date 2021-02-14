@@ -1,27 +1,29 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.capstone: aarch64 platform name
-Date: Sun, 14 Feb 2021 15:00:10 +0000
-Message-ID: <110548.rc575820762@nixpkgs.nixlore.dev>
-In-Reply-To: <110548.rc575756058@nixpkgs.nixlore.dev>
-References: <110548@nixpkgs.nixlore.dev> <110548.rc575756058@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Sun, 14 Feb 2021 15:04:27 +0000
+Message-ID: <110184.rc575821235@nixpkgs.nixlore.dev>
+In-Reply-To: <110184.patch.e27fbc8536b0@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev> <110184.patch.e27fbc8536b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110548#discussion_r575820762
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#discussion_r575821235
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
-> @@ -1,21 +1,24 @@
+> diff --git a/pkgs/development/ocaml-modules/irmin/unix.nix b/pkgs/development/ocaml-modules/irmin/unix.nix
+> @@ -12,8 +12,10 @@ buildDunePackage rec {
 > [...]
->    src = capstone.src;
->    sourceRoot = "${capstone.name}/bindings/python";
+>    useDune2 = true;
 >  
->    postPatch = ''
->      ln -s ${capstone}/lib/libcapstone${stdenv.targetPlatform.extensions.sharedLibrary} prebuilt/
->      ln -s ${capstone}/lib/libcapstone.a prebuilt/
-> +  '' + lib.optionalString stdenv.targetPlatform.isAarch64 ''
-> +    substituteInPlace setup.py --replace manylinux1 manylinux2014
+> -  propagatedBuildInputs = [ checkseum cmdliner git-unix yaml
+> -    irmin irmin-fs irmin-git irmin-graphql irmin-http irmin-mem irmin-pack irmin-watcher
+> +  propagatedBuildInputs = [
+> +    checkseum cmdliner git-unix yaml fpath
+> +    irmin irmin-fs irmin-git irmin-graphql irmin-http
+> +    irmin-pack irmin-watcher
 
-@SuperSandro2000: Indeed, that makes sense. I removed the conditional entirely. PTAL
+```suggestion
+    irmin-pack irmin-watcher git-cohttp-unix
+```
