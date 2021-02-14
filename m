@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix haskellPackages.{telegraph,pixiv}
-Date: Sun, 14 Feb 2021 13:54:58 +0000
-Message-ID: <113099.merged.1613310898@nixpkgs.nixlore.dev>
-In-Reply-To: <113099@nixpkgs.nixlore.dev>
-References: <113099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipmi: 1.6.6 -> 1.6.7
+Date: Sun, 14 Feb 2021 13:56:42 +0000
+Message-ID: <113111.merged.1613311002@nixpkgs.nixlore.dev>
+In-Reply-To: <113111@nixpkgs.nixlore.dev>
+References: <113111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113099
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113111
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 671814242c098e150cfbe33537b31d190753b3a4.
+Merged into master as d25b19d7bc18355859f14b914c58eb9cd1c74105.
