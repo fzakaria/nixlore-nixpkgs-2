@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "equill" <equill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] archivy: 1.0.0 -> 1.0.1
-Date: Sun, 14 Feb 2021 10:07:43 +0000
-Message-ID: <113102.patch.84e7b8e5606f@nixpkgs.nixlore.dev>
-In-Reply-To: <113102@nixpkgs.nixlore.dev>
-References: <113102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: add 2.1.1
+Date: Sun, 14 Feb 2021 10:16:33 +0000
+Message-ID: <113103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113102/commits/84e7b8e5606fb62cf2e26b2f3781fbce7e6363fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113103
+X-GitHub-Login: equill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/archivy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
-index c670a4b367d9..f3fec316bf9b 100644
---- a/pkgs/applications/misc/archivy/default.nix
-+++ b/pkgs/applications/misc/archivy/default.nix
-@@ -5,11 +5,11 @@ watchdog, wtforms, html2text, flask-compress }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "archivy";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "FDyUfahjv4zqOVFr0nRhcgxr7mskFP1W/PlhZWx/6E8=";
-+    sha256 = "53a43e26e9081ac266412d8643c66c07c289c4639bbaec374fd5147441253a4f";
-   };
- 
-   # Relax some dependencies
+Provide the latest version of the compiler, which provides many bugfixes as well as a few optimisations.
+
+###### Things done
+
+- [ * ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+    - `/etc/nix/nix.conf` contains `sandbox = true`
+    - tested via `nix-build -A sbcl_2_1_1` and comparing behaviour of `result/bin/sbcl` against that from sbcl_2_0_9 and default.
+- Built on platform(s)
+   - [ * ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+    - No test for sbcl
+- [ * ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ * ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+   - Haven't spotted any
+- [ * ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+   - IMO, anyway. This is my first PR, so YMMV. I'd like for this not to be my last PR, so feedback is welcome.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113103
+base-commit: 96b1107706ab6fa0c76c87010a97252671afd8bb
