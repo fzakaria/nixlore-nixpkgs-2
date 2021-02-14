@@ -1,33 +1,33 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix pythonInterpreters.pypy27_prebuilt, pythonInterpreters.pypy36_prebuilt
-Date: Sun, 14 Feb 2021 18:11:37 +0000
-Message-ID: <113134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonInterpreters.pypy36_prebuilt: Add missing lib argument
+Date: Sun, 14 Feb 2021 18:11:38 +0000
+Message-ID: <113134.patch.632bc25548b8@nixpkgs.nixlore.dev>
+In-Reply-To: <113134@nixpkgs.nixlore.dev>
+References: <113134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113134/commits/632bc25548b87f037603a1f1e70aeabc1bc95aee
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This was broken by commit 001c0cbe54228f88d5634f431fcaf460b8ff4590
+(#110591).
 
-`pythonInterpreters.pypy27_prebuilt` and `pythonInterpreters.pypy36_prebuilt` were broken by #105155 and #110591. Fix them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113134
-base-commit: a09b4440e976fd1190d7946ffd573cbba545ff8c
+ pkgs/development/interpreters/python/pypy/prebuilt.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+index f301fd15f09c..fa87c8f7832a 100644
+--- a/pkgs/development/interpreters/python/pypy/prebuilt.nix
++++ b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+@@ -1,4 +1,5 @@
+-{ stdenv
++{ lib
++, stdenv
+ , fetchurl
+ , python-setup-hook
+ , self
