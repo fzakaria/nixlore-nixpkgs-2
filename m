@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygraphviz: 1.6 -> 1.7
-Date: Sun, 14 Feb 2021 19:12:24 +0000
-Message-ID: <113040.rc575851273@nixpkgs.nixlore.dev>
-In-Reply-To: <113040.rc575743313@nixpkgs.nixlore.dev>
-References: <113040@nixpkgs.nixlore.dev> <113040.rc575743313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mastodon: update service configuration
+Date: Sun, 14 Feb 2021 19:16:52 +0000
+Message-ID: <113031.c778826682@nixpkgs.nixlore.dev>
+In-Reply-To: <113031@nixpkgs.nixlore.dev>
+References: <113031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113040#discussion_r575851273
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113031#issuecomment-778826682
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygraphviz/default.nix b/pkgs/development/python-modules/pygraphviz/default.nix
-> @@ -1,40 +1,54 @@
-> [...]
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
-> +  ];
-> +
-> +  checkPhase = ''
-> +    pytest --pyargs pygraphviz
-
-I tried `pytestFlagsArray`, but it didn't seem to work.
+Added configturations ti runnnig mastodon in sandboxing mode.
