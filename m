@@ -1,39 +1,23 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cascadia-code: 2009.22 -> 2102.03
-Date: Sun, 14 Feb 2021 22:42:48 +0000
-Message-ID: <113160.patch.632dad39dbc4@nixpkgs.nixlore.dev>
-In-Reply-To: <113160@nixpkgs.nixlore.dev>
-References: <113160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: use llvmPackages_latest
+Date: Sun, 14 Feb 2021 22:43:46 +0000
+Message-ID: <113154.rc575876381@nixpkgs.nixlore.dev>
+In-Reply-To: <113154.rc575867016@nixpkgs.nixlore.dev>
+References: <113154@nixpkgs.nixlore.dev> <113154.rc575867016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113160/commits/632dad39dbc40f6424be70d493c6202dda17e685
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113154#discussion_r575876381
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/microsoft/cascadia-code/releases/tag/v2102.03
----
- pkgs/data/fonts/cascadia-code/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12026,8 +12026,7 @@ in
+>    cpplint = callPackage ../development/tools/analysis/cpplint { };
+>  
+>    ccls = callPackage ../development/tools/misc/ccls {
+> -    llvmPackages = llvmPackages_8;
+> -    stdenv = llvmPackages_8.stdenv;
 
-diff --git a/pkgs/data/fonts/cascadia-code/default.nix b/pkgs/data/fonts/cascadia-code/default.nix
-index 7f934658479a..a2b67a22e2d5 100644
---- a/pkgs/data/fonts/cascadia-code/default.nix
-+++ b/pkgs/data/fonts/cascadia-code/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchzip }:
- let
--  version = "2009.22";
-+  version = "2102.03";
- in
- fetchzip {
-   name = "cascadia-code-${version}";
- 
-   url = "https://github.com/microsoft/cascadia-code/releases/download/v${version}/CascadiaCode-${version}.zip";
- 
--  sha256 = "0wdkjzaf5a14yfiqqqn6wvi6db6r7g1m5r07cg9730b0mkzhfyhl";
-+  sha256 = "076l44cyyp3cf15qyn2hzx34kzqm73d218fgwf8n69m8a1v34hs2";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts/
+Yep it looks like it. Clang 7.1.0 is used by default for macOS's stdenv, before that commit Clang 5.0.2 was being used: https://github.com/NixOS/nixpkgs/pull/56744/commits/ae1e940cc0c4767adba1ea8f4a25bda569be26c5. I used [OSX-KVM](https://github.com/kholia/OSX-KVM) to test the build.
