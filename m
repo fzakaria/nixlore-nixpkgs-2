@@ -1,31 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] attica: broken with Qt < 5.14
-Date: Sun, 14 Feb 2021 12:40:33 +0000
-Message-ID: <113116.patch.101023293cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] kcoreaddons: broken with Qt < 5.14
+Date: Sun, 14 Feb 2021 12:40:34 +0000
+Message-ID: <113116.patch.ea01ec6c6016@nixpkgs.nixlore.dev>
 In-Reply-To: <113116@nixpkgs.nixlore.dev>
 References: <113116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113116/commits/101023293cbabb2fac24f93d5863063b435829e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113116/commits/ea01ec6c6016cfeadb8475ca9fb3995c04c4979e
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kde-frameworks/attica.nix | 2 +-
+ pkgs/development/libraries/kde-frameworks/kcoreaddons.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/attica.nix b/pkgs/development/libraries/kde-frameworks/attica.nix
-index 0766a589a2e0..4cb2e8e958aa 100644
---- a/pkgs/development/libraries/kde-frameworks/attica.nix
-+++ b/pkgs/development/libraries/kde-frameworks/attica.nix
-@@ -4,7 +4,7 @@ mkDerivation {
-   name = "attica";
+diff --git a/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix b/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
+index d5a407ee16f2..6f2e3f923871 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
+@@ -8,7 +8,7 @@ mkDerivation {
+   name = "kcoreaddons";
    meta = {
      maintainers = [ lib.maintainers.ttuegel ];
 -    broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
 +    broken = builtins.compareVersions qtbase.version "5.14.0" < 0;
    };
    nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ qtbase ];
+   buildInputs = [ qttools shared-mime-info ];
