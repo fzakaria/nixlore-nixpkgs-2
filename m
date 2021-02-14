@@ -1,15 +1,17 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pritunl-ssh: init at 1.0.1674.4
-Date: Sun, 14 Feb 2021 15:18:26 +0000
-Message-ID: <113112.r590057419@nixpkgs.nixlore.dev>
-In-Reply-To: <113112@nixpkgs.nixlore.dev>
-References: <113112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: android: Fix prebuilt toolchain
+Date: Sun, 14 Feb 2021 15:21:31 +0000
+Message-ID: <113122.c778792573@nixpkgs.nixlore.dev>
+In-Reply-To: <113122@nixpkgs.nixlore.dev>
+References: <113122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113112#pullrequestreview-590057419
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#issuecomment-778792573
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> 1. one of the packages i attempted to cross-build, protobuf, used the __android_log_write function, but did not link the liblog.so library. Is this common practice? should we ALWAYS link liblog? or is this a bug in the package?
+
+This was actually a package bug in the upstream package. I submitted a PR https://github.com/protocolbuffers/protobuf/pull/8285 there.
