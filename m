@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diff-pdf: 0.4.1 -> 0.5
-Date: Sun, 14 Feb 2021 00:40:12 +0000
-Message-ID: <113069.c778700219@nixpkgs.nixlore.dev>
-In-Reply-To: <113069@nixpkgs.nixlore.dev>
-References: <113069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coursier: 2.0.9 -> 2.0.11
+Date: Sun, 14 Feb 2021 01:15:16 +0000
+Message-ID: <113068.merged.1613265316@nixpkgs.nixlore.dev>
+In-Reply-To: <113068@nixpkgs.nixlore.dev>
+References: <113068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113069#issuecomment-778700219
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113068
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113069` at 84947643 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- diff-pdf <https://gist.github.com/b6e3aab0d32bb22ffecfd357ca35cdc5>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/diff-pdf/default.nix:29:5:
-```
-   |
-29 |     license = licenses.gpl2;
-   |     ^
-```
+Merged into master as a8559f10e5ae6618e6a5c6e23bcf88d782ef56bf.
