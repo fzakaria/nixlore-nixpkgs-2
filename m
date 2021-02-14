@@ -1,25 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libnacl: 1.7.1 -> 1.7.2
-Date: Sun, 14 Feb 2021 21:50:30 +0000
-Message-ID: <113050.c778847445@nixpkgs.nixlore.dev>
-In-Reply-To: <113050@nixpkgs.nixlore.dev>
-References: <113050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zsjed: init at 0.3
+Date: Sun, 14 Feb 2021 22:23:16 +0000
+Message-ID: <112959.rc575873763@nixpkgs.nixlore.dev>
+In-Reply-To: <112959.patch.5c7ce3a67979@nixpkgs.nixlore.dev>
+References: <112959@nixpkgs.nixlore.dev> <112959.patch.5c7ce3a67979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113050#issuecomment-778847445
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575873763
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/zsjed/default.nix b/pkgs/tools/misc/zsjed/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    diffutils
+> +    makeWrapper
+> +  ];
+> +
+> +  buildInputs = [
 
-  7 packages built:
-
-- python37Packages.asyncssh
-- python37Packages.libnacl
-- python38Packages.asyncssh
-- python38Packages.libnacl
-- python39Packages.asyncssh
-- python39Packages.libnacl
-- tribler
+That `buildInputs` is handled equivalent to `depsHostTarget` is outright confusing... (see also: https://nixos.wiki/wiki/Cross_Compiling)
