@@ -1,15 +1,29 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PCIUtils out of date pci.ids
-Date: Sun, 14 Feb 2021 15:46:12 +0000
-Message-ID: <112644.c778795976@nixpkgs.nixlore.dev>
-In-Reply-To: <112644@nixpkgs.nixlore.dev>
-References: <112644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httplib2: 0.18.0 -> 0.19.0
+Date: Sun, 14 Feb 2021 17:00:44 +0000
+Message-ID: <113022.rc575835619@nixpkgs.nixlore.dev>
+In-Reply-To: <113022.rc575713132@nixpkgs.nixlore.dev>
+References: <113022@nixpkgs.nixlore.dev> <113022.rc575713132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112644#issuecomment-778795976
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113022#discussion_r575835619
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to make lspci depend on hwdata and then use `pci.ids` from hwdata? cc'ing @vcunat (who is listed as shadow maintainer of pciutils)
+> diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+> @@ -1,21 +1,53 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "04y2bc2yv3q84llxnafqrciqxjqpxbrd8glbnvvr16c20fwc3r4q";
+>    };
+>  
+> -  # Needs setting up
+> -  doCheck = false;
+> +  postPatch = ''
+> +    sed -i "/--cov/d" setup.cfg
+
+> Example we could patch it from setup.cfg like https://github.com/NixOS/nixpkgs/pull/113014/files#diff-5203d6935690aad5c62a27e9f2371bb3a7032a0cb1425adaf8439890b266ae75R25-R27 but there are other way to enable it.
+
+That only works if the `--cov` option is on a dedicated line, which very often is not the case.
