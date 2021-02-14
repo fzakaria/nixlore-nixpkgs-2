@@ -1,31 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] various cleanups, pythonPackages.uproot3: 3.14.2 -> 3.14.4, pythonPackages.hstspreload: 2020.12.22 -> 2021.2.1, python39Packages.pandas: fix python 3.9
-Date: Sun, 14 Feb 2021 08:59:25 +0000
-Message-ID: <113098@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] pythonPackages.uproot3: 3.14.2 -> 3.14.4
+Date: Sun, 14 Feb 2021 08:59:26 +0000
+Message-ID: <113098.patch.7a5321375c83@nixpkgs.nixlore.dev>
+In-Reply-To: <113098@nixpkgs.nixlore.dev>
+References: <113098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113098/commits/7a5321375c83950f76039e3b50b6f9cc2ef3ba08
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113098
-base-commit: cc942dcbc795618954500ea8943db7d0a16adbc7
+ pkgs/development/python-modules/uproot3/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uproot3/default.nix b/pkgs/development/python-modules/uproot3/default.nix
+index 1150c76d2b48..c69237734277 100644
+--- a/pkgs/development/python-modules/uproot3/default.nix
++++ b/pkgs/development/python-modules/uproot3/default.nix
+@@ -1,21 +1,24 @@
+ { lib, fetchFromGitHub, buildPythonPackage, isPy27
+ , awkward0, backports_lzma, cachetools, lz4, pandas
+-, pytestCheckHook, pytestrunner, pkgconfig, mock
++, pytestCheckHook, pkgconfig, mock
+ , numpy, requests, uproot3-methods, xxhash, zstandard
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "uproot3";
+-  version = "3.14.2";
++  version = "3.14.4";
+ 
+   src = fetchFromGitHub {
+     owner = "scikit-hep";
+     repo = "uproot3";
+     rev = version;
+-    sha256 = "sha256-6/e+qMgwyFUo8MRRTAaGp9WLPxE2fqMEK4paq26Epzc=";
++    sha256 = "sha256-hVJpKdYvyoCPyqgZzKYp30SvkYm+HWSNBdd9bYCYACE=";
+   };
+ 
+-  nativeBuildInputs = [ pytestrunner ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"pytest-runner"' ""
++  '';
+ 
+   propagatedBuildInputs = [
+     awkward0
