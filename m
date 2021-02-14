@@ -1,27 +1,27 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
-Date: Sun, 14 Feb 2021 20:54:37 +0000
-Message-ID: <113151.rc575863018@nixpkgs.nixlore.dev>
-In-Reply-To: <113151.rc575862352@nixpkgs.nixlore.dev>
-References: <113151@nixpkgs.nixlore.dev> <113151.rc575862352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py65: init at 1.1.0
+Date: Sun, 14 Feb 2021 20:55:57 +0000
+Message-ID: <113114.rc575863181@nixpkgs.nixlore.dev>
+In-Reply-To: <113114.rc575839225@nixpkgs.nixlore.dev>
+References: <113114@nixpkgs.nixlore.dev> <113114.rc575839225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575863018
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113114#discussion_r575863181
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
-> @@ -11,10 +12,18 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/misc/emulators/py65/default.nix b/pkgs/misc/emulators/py65/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  postPatch = ''
-> +    # Update database with newer version from hwdata. We don't want to depend
-> +    # at runtime on hwdata, however, because this would inflate the closure
-> +    # size of pciutils with too much stuff which pciutils doesn't need.
-> +    # See #112644 for discussion of alternative solutions.
-> +    cp --reflink=auto ${hwdata}/share/hwdata/pci.ids pci.ids
-> +  '';
-> +
+> +      Py65 includes a program called Py65Mon that functions as a machine
+> +      language monitor. This kind of program is sometimes also called a
+> +      debugger. Py65Mon provides a command line with many convenient commands
+> +      for interacting with the simulated 6502-based system.
+> +    '';
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ AndersonTorres ];
+> +    platforms = with platforms; all;
 
-Oh, you're right. I'll fix that in the imminent force-push!
+Okay. I will fix this in the future.
