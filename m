@@ -1,15 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.protobuf: remove no longer useful NIX_CFLAGS_COMPILE
-Date: Sun, 14 Feb 2021 18:48:49 +0000
-Message-ID: <112622.c778822861@nixpkgs.nixlore.dev>
-In-Reply-To: <112622@nixpkgs.nixlore.dev>
-References: <112622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygraphviz: 1.6 -> 1.7
+Date: Sun, 14 Feb 2021 19:12:24 +0000
+Message-ID: <113040.rc575851273@nixpkgs.nixlore.dev>
+In-Reply-To: <113040.rc575743313@nixpkgs.nixlore.dev>
+References: <113040@nixpkgs.nixlore.dev> <113040.rc575743313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112622#issuecomment-778822861
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113040#discussion_r575851273
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 do you mind having a look?
+> diff --git a/pkgs/development/python-modules/pygraphviz/default.nix b/pkgs/development/python-modules/pygraphviz/default.nix
+> @@ -1,40 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
+> +  ];
+> +
+> +  checkPhase = ''
+> +    pytest --pyargs pygraphviz
+
+I tried `pytestFlagsArray`, but it didn't seem to work.
