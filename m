@@ -1,15 +1,19 @@
 From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlsxgrep: init at 0.0.23
-Date: Thu, 11 Feb 2021 07:34:35 +0000
-Message-ID: <96352.merged.1613028875@nixpkgs.nixlore.dev>
-In-Reply-To: <96352@nixpkgs.nixlore.dev>
-References: <96352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anystyle-cli: Init at 1.3.10
+Date: Sun, 14 Feb 2021 06:33:54 +0000
+Message-ID: <96186.r590018829@nixpkgs.nixlore.dev>
+In-Reply-To: <96186@nixpkgs.nixlore.dev>
+References: <96186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96186#pullrequestreview-590018829
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d94e81a16c588ba9220df6e24ee92afdf5d676f.
+Approved.
+
+Works fine.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
