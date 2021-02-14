@@ -1,32 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lollypop: 1.4.5 -> 1.4.16
-Date: Sun, 14 Feb 2021 23:13:24 +0000
-Message-ID: <113163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lollypop: add lovesegfault to maintainers
+Date: Sun, 14 Feb 2021 23:13:25 +0000
+Message-ID: <113163.patch.368c1d9d7d62@nixpkgs.nixlore.dev>
+In-Reply-To: <113163@nixpkgs.nixlore.dev>
+References: <113163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113163/commits/368c1d9d7d62b48c96373a2ceb05f27e6634e4c6
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed we were a few versions behind
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113163
-base-commit: be864bbd6763cd4c92777643b9c4c6f07c3390d5
+ pkgs/applications/audio/lollypop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
+index c85645565ee4..e3976910d00b 100644
+--- a/pkgs/applications/audio/lollypop/default.nix
++++ b/pkgs/applications/audio/lollypop/default.nix
+@@ -106,7 +106,7 @@ python3.pkgs.buildPythonApplication rec  {
+     description = "A modern music player for GNOME";
+     homepage = "https://wiki.gnome.org/Apps/Lollypop";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ worldofpeace ];
++    maintainers = with maintainers; [ worldofpeace lovesegfault ];
+     platforms = platforms.linux;
+   };
+ }
