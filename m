@@ -1,13 +1,13 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sun, 14 Feb 2021 21:11:42 +0000
-Message-ID: <110615.rc575865197@nixpkgs.nixlore.dev>
-In-Reply-To: <110615.patch.b9b9fff6d665@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev> <110615.patch.b9b9fff6d665@nixpkgs.nixlore.dev>
+Date: Sun, 14 Feb 2021 21:55:07 +0000
+Message-ID: <110615.rc575870302@nixpkgs.nixlore.dev>
+In-Reply-To: <110615.rc575865197@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev> <110615.rc575865197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r575865197
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r575870302
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    passthru = {
 
-```suggestion
-    passthru.tests = {
-```
-fixes the `installed-tests` evaluation error for me.
+Thanks for spotting this! Must have slipped through while I tested stuff that involved changing this section.
