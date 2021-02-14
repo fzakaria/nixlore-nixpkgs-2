@@ -1,27 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
-Date: Sun, 14 Feb 2021 20:48:31 +0000
-Message-ID: <113151.rc575862352@nixpkgs.nixlore.dev>
-In-Reply-To: <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
-References: <113151@nixpkgs.nixlore.dev> <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: use llvmPackages_latest
+Date: Sun, 14 Feb 2021 20:49:02 +0000
+Message-ID: <113154.c778839676@nixpkgs.nixlore.dev>
+In-Reply-To: <113154@nixpkgs.nixlore.dev>
+References: <113154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575862352
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113154#issuecomment-778839676
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
-> @@ -11,10 +12,18 @@ stdenv.mkDerivation rec {
-> [...]
-> +  postPatch = ''
-> +    # Update database with newer version from hwdata. We don't want to depend
-> +    # at runtime on hwdata, however, because this would inflate the closure
-> +    # size of pciutils with too much stuff which pciutils doesn't need.
-> +    # See #112644 for discussion of alternative solutions.
-> +    cp --reflink=auto ${hwdata}/share/hwdata/pci.ids pci.ids
-> +  '';
-> +
+Result of `nixpkgs-review pr 113154` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If it's done here, I don't think reflink really helps.  For it to make sense, I can imagine instead replacing `$out/share/pci.ids` during `postInstall` or something similar.
+  1 package built:
+
+- ccls
