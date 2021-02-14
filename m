@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: twemoji-color-font: Use release tarball font instead of building from source to reduce build times?
-Date: Thu, 11 Feb 2021 11:39:48 +0000
-Message-ID: <97871.closed.1613043588@nixpkgs.nixlore.dev>
-In-Reply-To: <97871@nixpkgs.nixlore.dev>
-References: <97871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
+Date: Sun, 14 Feb 2021 16:55:41 +0000
+Message-ID: <98030.c778805484@nixpkgs.nixlore.dev>
+In-Reply-To: <98030@nixpkgs.nixlore.dev>
+References: <98030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97871
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-778805484
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We need tests!
