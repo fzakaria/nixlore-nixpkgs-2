@@ -1,19 +1,29 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] cawbird: 1.2.1 -> 1.3.2
-Date: Sun, 14 Feb 2021 19:31:56 +0000
-Message-ID: <109946.r590077192@nixpkgs.nixlore.dev>
-In-Reply-To: <109946@nixpkgs.nixlore.dev>
-References: <109946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwanalyzer: init at 1.4.3
+Date: Sun, 14 Feb 2021 23:40:55 +0000
+Message-ID: <109842.rc575883636@nixpkgs.nixlore.dev>
+In-Reply-To: <109842.patch.cb127b053177@nixpkgs.nixlore.dev>
+References: <109842@nixpkgs.nixlore.dev> <109842.patch.cb127b053177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109946#pullrequestreview-590077192
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109842#discussion_r575883636
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/filesystems/fwanalyzer/default.nix b/pkgs/tools/filesystems/fwanalyzer/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> + # propagatedBuildInputs = [
+> +  #  e2tools
+> +  #  mtools
+> + # ];
+> +
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/fwanalyzer" --prefix PATH : "${stdenv.lib.makeBinPath [ e2tools mtools ]}"
 
-WFM on x86_64 NixOS
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+```suggestion
+    wrapProgram "$out/bin/fwanalyzer" --prefix PATH : "${lib.makeBinPath [ e2tools mtools ]}"
+```
