@@ -1,21 +1,30 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pytest-check-hook: Split disabledTestFiles on whitespace
-Date: Sun, 14 Feb 2021 20:42:12 +0000
-Message-ID: <113153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pytest-check-hook: Split disabledTestFiles on whitespace
+Date: Sun, 14 Feb 2021 20:42:13 +0000
+Message-ID: <113153.patch.59d5856f1557@nixpkgs.nixlore.dev>
+In-Reply-To: <113153@nixpkgs.nixlore.dev>
+References: <113153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113153/commits/59d5856f155764b180edc9815e8bd67893a160b4
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is a bug in pytestCheckHook's `disabledTestFiles` when you supply multiple files. They get concatenated into a single string with spaces, and the loop doesn't actually iterate over each file.
-
-This is the same issue as @jtojnar describes here with `buildFlagsArray`, I believe https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md. It's very subtle.
-
-Not sure what the best way to fix it is. This particular line of bash is from @SuperSandro2000, but it won't work if any of the filenames contain whitespace, and it's not obvious to me if there's some other solution that would work for files that contain whitespace...
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113153
-base-commit: 056f697397f0971aac7f3e022f9b90dc80d194e9
+ pkgs/development/interpreters/python/hooks/pytest-check-hook.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+index 85811a374755..dd070ce20512 100644
+--- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+@@ -37,6 +37,7 @@ function pytestCheckPhase() {
+         disabledTestsString=$(_pytestComputeDisabledTestsString "${disabledTests[@]}")
+       args+=" -k \""$disabledTestsString"\""
+     fi
++    disabledTestFiles=($disabledTestFiles)
+     for file in ${disabledTestFiles[@]}; do
+       if [ ! -f "$file" ]; then
+         echo "Disabled test file \"$file\" does not exist. Aborting"
