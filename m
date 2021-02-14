@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
-Date: Sun, 14 Feb 2021 09:19:08 +0000
-Message-ID: <107784.c778750701@nixpkgs.nixlore.dev>
-In-Reply-To: <107784@nixpkgs.nixlore.dev>
-References: <107784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openldap: fix build if openssl or cyrus_sasl are overridden to null, add flag for cyrus_sasl, require openssl
+Date: Sun, 14 Feb 2021 10:16:08 +0000
+Message-ID: <108046.c778756696@nixpkgs.nixlore.dev>
+In-Reply-To: <108046@nixpkgs.nixlore.dev>
+References: <108046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#issuecomment-778750701
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108046#issuecomment-778756696
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed conflicts.
+Should be fine now.
