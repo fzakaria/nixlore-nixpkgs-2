@@ -1,25 +1,23 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: android: Fix prebuilt toolchain
-Date: Sun, 14 Feb 2021 21:14:35 +0000
-Message-ID: <113122.rc575865499@nixpkgs.nixlore.dev>
-In-Reply-To: <113122.patch.067b39e3f905@nixpkgs.nixlore.dev>
-References: <113122@nixpkgs.nixlore.dev> <113122.patch.067b39e3f905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
+Date: Sun, 14 Feb 2021 21:18:28 +0000
+Message-ID: <113151.rc575866027@nixpkgs.nixlore.dev>
+In-Reply-To: <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
+References: <113151@nixpkgs.nixlore.dev> <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#discussion_r575865499
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575866027
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
-> @@ -50,9 +50,7 @@
->        inherit lib;
->        inherit (buildPackages)
->          makeWrapper;
-> -      inherit (pkgs)
-> -        stdenv
-> -        runCommand wrapBintoolsWith wrapCCWith;
-> +      inherit pkgs;
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "1ss0rnfsx8gvqjxaji4mvbhf9xyih4cadmgadbwwv8mnx1xvjh4x";
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config hwdata ];
 
-Making the same change to the `18b` expressoin above will fix the ofborg error
+The dependency here is useless.  (and technically it shouldn't be a native but a normal dependency)
