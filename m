@@ -1,15 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-terminal: 3.38.2 -> 3.38.3
-Date: Sun, 14 Feb 2021 19:17:01 +0000
-Message-ID: <113139.merged.1613330221@nixpkgs.nixlore.dev>
-In-Reply-To: <113139@nixpkgs.nixlore.dev>
-References: <113139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.335 -> 0.344
+Date: Sun, 14 Feb 2021 19:19:28 +0000
+Message-ID: <113125.r590076309@nixpkgs.nixlore.dev>
+In-Reply-To: <113125@nixpkgs.nixlore.dev>
+References: <113125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113125#pullrequestreview-590076309
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eb945d6087394e94b216055cd39119b7f584127.
+Changes requested.
+
+Looks like the FOD hash got lost during the rebase: 011lyldzskfb4sfn4i7qyyq3i4gaf1v9yfbc82889cabka0n4nfz
