@@ -1,23 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
-Date: Sun, 14 Feb 2021 21:18:28 +0000
-Message-ID: <113151.rc575866027@nixpkgs.nixlore.dev>
-In-Reply-To: <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
-References: <113151@nixpkgs.nixlore.dev> <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: cosmetical modifications
+Date: Sun, 14 Feb 2021 21:19:18 +0000
+Message-ID: <113149.merged.1613337558@nixpkgs.nixlore.dev>
+In-Reply-To: <113149@nixpkgs.nixlore.dev>
+References: <113149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575866027
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113149
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
-> @@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
->      sha256 = "1ss0rnfsx8gvqjxaji4mvbhf9xyih4cadmgadbwwv8mnx1xvjh4x";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config hwdata ];
-
-The dependency here is useless.  (and technically it shouldn't be a native but a normal dependency)
+Merged into master as f9b3e78132eabde9d01c27b82c6102c87a2ea5a1.
