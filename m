@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] various cleanups, pythonPackages.uproot3: 3.14.2 -> 3.14.4, pythonPackages.hstspreload: 2020.12.22 -> 2021.2.1, python39Packages.pandas: fix python 3.9
-Date: Sun, 14 Feb 2021 20:11:30 +0000
-Message-ID: <113098.rc575858274@nixpkgs.nixlore.dev>
-In-Reply-To: <113098.rc575849940@nixpkgs.nixlore.dev>
-References: <113098@nixpkgs.nixlore.dev> <113098.rc575849940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py65: init at 1.1.0
+Date: Sun, 14 Feb 2021 20:16:58 +0000
+Message-ID: <113114.rc575858828@nixpkgs.nixlore.dev>
+In-Reply-To: <113114.rc575839225@nixpkgs.nixlore.dev>
+References: <113114@nixpkgs.nixlore.dev> <113114.rc575839225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113098#discussion_r575858274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113114#discussion_r575858828
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-> @@ -54,7 +53,7 @@ buildPythonPackage rec {
->      xlwt
->    ];
->  
-> -  checkInputs = [ pytestCheckHook glibcLocales moto hypothesis ];
-> +  checkInputs = [ pytestCheckHook glibcLocales hypothesis ];
+> diff --git a/pkgs/misc/emulators/py65/default.nix b/pkgs/misc/emulators/py65/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +      Py65 includes a program called Py65Mon that functions as a machine
+> +      language monitor. This kind of program is sometimes also called a
+> +      debugger. Py65Mon provides a command line with many convenient commands
+> +      for interacting with the simulated 6502-based system.
+> +    '';
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ AndersonTorres ];
+> +    platforms = with platforms; all;
 
-I assumed moto requires boto which does not work on 3.9 so I went this way. Tests compile fine but I can run a review to make sure no regressions are introduced. Looking at your PR nevertheless.
+It is set by buildPythonApplication to the platforms python supports which are smaller than all.
