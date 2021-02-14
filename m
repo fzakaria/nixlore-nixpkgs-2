@@ -1,94 +1,23 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] formiko: init at 1.4.3
-Date: Sun, 14 Feb 2021 18:44:43 +0000
-Message-ID: <113141.patch.90f346ffc918@nixpkgs.nixlore.dev>
-In-Reply-To: <113141@nixpkgs.nixlore.dev>
-References: <113141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] various cleanups, pythonPackages.uproot3: 3.14.2 -> 3.14.4, pythonPackages.hstspreload: 2020.12.22 -> 2021.2.1, python39Packages.pandas: fix python 3.9
+Date: Sun, 14 Feb 2021 19:00:21 +0000
+Message-ID: <113098.rc575849940@nixpkgs.nixlore.dev>
+In-Reply-To: <113098.patch.703d23bb904b@nixpkgs.nixlore.dev>
+References: <113098@nixpkgs.nixlore.dev> <113098.patch.703d23bb904b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113141/commits/90f346ffc918aed5649ab89d7a6ad209ea487819
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113098#discussion_r575849940
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/editors/formiko/default.nix | 52 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/applications/editors/formiko/default.nix
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -54,7 +53,7 @@ buildPythonPackage rec {
+>      xlwt
+>    ];
+>  
+> -  checkInputs = [ pytestCheckHook glibcLocales moto hypothesis ];
+> +  checkInputs = [ pytestCheckHook glibcLocales hypothesis ];
 
-diff --git a/pkgs/applications/editors/formiko/default.nix b/pkgs/applications/editors/formiko/default.nix
-new file mode 100644
-index 000000000000..53fee165f5e5
---- /dev/null
-+++ b/pkgs/applications/editors/formiko/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, buildPythonApplication
-+, fetchFromGitHub
-+, wrapGAppsHook
-+, gobject-introspection
-+, gtk3
-+, docutils
-+, gtksourceview
-+, gtkspell3
-+, librsvg
-+, pygobject3
-+, webkitgtk
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "formiko";
-+  version = "1.4.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "ondratu";
-+    repo = "formiko";
-+    rev = version;
-+    sha256 = "0n7w585gbrpn2xcd5n04hivrjarpr2wj260y2kpxpgh93vn52sdi";
-+  };
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook
-+    gobject-introspection
-+    gtk3
-+  ];
-+  propagatedBuildInputs = [
-+    docutils
-+    gobject-introspection
-+    gtk3
-+    gtksourceview
-+    gtkspell3
-+    librsvg
-+    pygobject3
-+    webkitgtk
-+  ];
-+
-+  # Needs a display
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "reStructuredText editor and live previewer";
-+    homepage = "https://github.com/ondratu/formiko";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ shamilton ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5fb8b0cd463b..a26956de5868 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22270,6 +22270,10 @@ in
- 
-   formatter = callPackage ../applications/misc/formatter { };
- 
-+  formiko = with python3Packages; callPackage ../applications/editors/formiko {
-+    inherit buildPythonApplication;
-+  };
-+
-   foxtrotgps = callPackage ../applications/misc/foxtrotgps { };
- 
-   fractal = callPackage ../applications/networking/instant-messengers/fractal { };
+In #107838, I fixed moto for python39 (because I wanted to fix pandas). Is it actually not necessary for pandas at all?
