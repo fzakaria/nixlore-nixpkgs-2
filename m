@@ -1,61 +1,35 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libical: 3.0.8 -> 3.0.9
-Date: Sun, 14 Feb 2021 21:44:52 +0000
-Message-ID: <113156.patch.aed768961978@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux: fix DRM_AMD_DC_DCN3_0 beeing defined twice
+Date: Sun, 14 Feb 2021 21:44:53 +0000
+Message-ID: <113156.patch.09176d28a0eb@nixpkgs.nixlore.dev>
 In-Reply-To: <113156@nixpkgs.nixlore.dev>
 References: <113156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113156/commits/aed768961978ae2223877629ef466d69b94567c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113156/commits/09176d28a0ebbd8bae35f92406a48cded78ac9f7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libical/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+both https://github.com/NixOS/nixpkgs/pull/111177 and
+https://github.com/NixOS/nixpkgs/pull/109105
 
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index 7f5e739a99cd..51e2ff52ff6e 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , buildPackages
- , cmake
- , glib
-@@ -22,7 +21,7 @@ assert introspectionSupport -> gobject-introspection != null && vala != null;
- 
- stdenv.mkDerivation rec {
-   pname = "libical";
--  version = "3.0.8";
-+  version = "3.0.9";
- 
-   outputs = [ "out" "dev" ]; # "devdoc" ];
- 
-@@ -30,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "libical";
-     repo = "libical";
-     rev = "v${version}";
--    sha256 = "0pkh74bfrgp1slv8wsv7lbmal2m7qkixwm5llpmfwaiv14njlp68";
-+    sha256 = "sha256-efdiGktLGITaQ6VinnfYG52fMhO0Av+JKROt2kTvS1U=";
-   };
- 
-   nativeBuildInputs = [
-@@ -75,12 +74,6 @@ stdenv.mkDerivation rec {
-     # Will appear in 3.1.0
-     # https://github.com/libical/libical/issues/350
-     ./respect-env-tzdir.patch
--    # Export src-generator binary for use while cross-compiling
--    # https://github.com/libical/libical/pull/439
--    (fetchpatch {
--      url = "https://github.com/libical/libical/commit/1197d84b63dce179b55a6293cfd6d0523607baf1.patch";
--      sha256 = "18i1khnwmw488s7g5a1kf05sladf8dbyhfc69mbcf6dkc4nnc3dg";
--    })
-   ];
- 
-   # Using install check so we do not have to manually set
+introduced the same option.
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 6e091a95fe0a..904e2c769011 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -252,8 +252,6 @@ let
+       DRM_AMDGPU_SI = whenAtLeast "4.9" yes;
+       # (stable) amdgpu support for bonaire and newer chipsets
+       DRM_AMDGPU_CIK = whenAtLeast "4.9" yes;
+-      # amdgpu support for RX6000 series
+-      DRM_AMD_DC_DCN3_0 = whenAtLeast "5.9.12" yes;
+       # Allow device firmware updates
+       DRM_DP_AUX_CHARDEV = whenAtLeast "4.6" yes;
+       # amdgpu display core (DC) support
