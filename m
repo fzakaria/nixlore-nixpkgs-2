@@ -1,57 +1,75 @@
 From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] tailscale: 1.0.5 -> 1.2.1
-Date: Sun, 14 Feb 2021 22:51:05 +0000
-Message-ID: <113161.patch.0f5e0c2c9d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] nixos/tailscale: use upstream systemd service config.
+Date: Sun, 14 Feb 2021 22:51:06 +0000
+Message-ID: <113161.patch.5ac548456a11@nixpkgs.nixlore.dev>
 In-Reply-To: <113161@nixpkgs.nixlore.dev>
 References: <113161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113161/commits/0f5e0c2c9d5e0aea4f33951d25bab0b6f5900663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113161/commits/5ac548456a11982aee18b536ef1869490f8b85f1
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4571671de3bde59961313e90c65de70888897ca6)
+Signed-off-by: David Anderson <dave@natulte.net>
+(cherry picked from commit 503caab7765f31d18bce7fa58b26d447bc413c17)
 ---
- pkgs/servers/tailscale/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../modules/services/networking/tailscale.nix | 29 ++-----------------
+ pkgs/servers/tailscale/default.nix            |  2 ++
+ 2 files changed, 5 insertions(+), 26 deletions(-)
 
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 9a692f12b3d4..d6684d69e615 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -18,33 +18,10 @@ in {
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.tailscale ]; # for the CLI
+-    systemd.services.tailscale = {
+-      description = "Tailscale client daemon";
+-
+-      after = [ "network-pre.target" ];
+-      wants = [ "network-pre.target" ];
++    systemd.packages = [ pkgs.tailscale ];
++    systemd.services.tailscaled = {
+       wantedBy = [ "multi-user.target" ];
+-
+-      unitConfig = {
+-        StartLimitIntervalSec = 0;
+-        StartLimitBurst = 0;
+-      };
+-
+-      serviceConfig = {
+-        ExecStart =
+-          "${pkgs.tailscale}/bin/tailscaled --port ${toString cfg.port}";
+-
+-        RuntimeDirectory = "tailscale";
+-        RuntimeDirectoryMode = 755;
+-
+-        StateDirectory = "tailscale";
+-        StateDirectoryMode = 750;
+-
+-        CacheDirectory = "tailscale";
+-        CacheDirectoryMode = 750;
+-
+-        Restart = "on-failure";
+-      };
++      serviceConfig.Environment = "PORT=${toString cfg.port}";
+     };
+   };
+ }
 diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 2e14b0fe7f8d..803f166d5dd4 100644
+index 803f166d5dd4..4c36d865da96 100644
 --- a/pkgs/servers/tailscale/default.nix
 +++ b/pkgs/servers/tailscale/default.nix
-@@ -2,20 +2,21 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.0.5";
-+  version = "1.2.1";
-+  tagHash = "614f6730fe7f46bc6e2128b9efd33bee92f3ff93"; # from `git rev-parse v1.2.1`
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "0ib2s694kf5iz5hvrlzfs80z0931dhva7yir80crq0pji9y4rp7b";
-+    sha256 = "1xkzh9b67fgp7flfvjja6328254j8gmlzmpnmb69klj3km5v6qmy";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-   CGO_ENABLED = 0;
- 
--  vendorSha256 = "0l9lzwwvshg9a2kmmq1cvvlaxncbas78a9hjhvjjar89rjr2k2sv";
-+  vendorSha256 = "01g3jkgl3jrygd154gmjm3dq13nkppd993iym7assdz8mr3rq31s";
- 
-   doCheck = false;
- 
-@@ -24,7 +25,7 @@ buildGoModule rec {
-   preBuild = ''
-     export buildFlagsArray=(
-       -tags="xversion"
--      -ldflags="-X tailscale.com/version.LONG=${version} -X tailscale.com/version.SHORT=${version}"
-+      -ldflags="-X tailscale.com/version.Long=${version} -X tailscale.com/version.Short=${version} -X tailscale.com/version.GitCommit=${tagHash}"
-     )
+@@ -33,6 +33,8 @@ buildGoModule rec {
+     wrapProgram $out/bin/tailscaled --prefix PATH : ${
+       lib.makeBinPath [ iproute iptables ]
+     }
++    sed -i -e "s#/usr/sbin#$out/bin#" -e "/^EnvironmentFile/d" ./cmd/tailscaled/tailscaled.service
++    install -D -m0444 -t $out/lib/systemd/system ./cmd/tailscaled/tailscaled.service
    '';
  
+   meta = with lib; {
