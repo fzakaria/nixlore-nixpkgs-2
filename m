@@ -1,56 +1,57 @@
-From: "Danielle Lancashire" <dani@builds.terrible.systems>
+From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] tailscale: Include version in build flags
-Date: Sun, 14 Feb 2021 22:51:04 +0000
-Message-ID: <113161.patch.2c474e7321a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] tailscale: 1.0.5 -> 1.2.1
+Date: Sun, 14 Feb 2021 22:51:05 +0000
+Message-ID: <113161.patch.0f5e0c2c9d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <113161@nixpkgs.nixlore.dev>
 References: <113161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113161/commits/2c474e7321a56390f0a0ed62bb3465b8c747fe53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113161/commits/0f5e0c2c9d5e0aea4f33951d25bab0b6f5900663
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the user-facing version to the tailscale version
-output.
-
-Prior to this change, it used a hardcoded fallback that is fairly
-infrequently updated (https://github.com/tailscale/tailscale/commits/main/version/version.go).
-
-After this change, we print the user-friendlier tag version, which is
-helpful when wanting to e.g check to see if you have a version that is
-compatible with a feature like [magic dns][magic-dns].
-
-E.g:
-
-```
-[nixpkgs(dani/tailscale-version)] $ ./result/bin/tailscale version
-1.0.5
-```
-
-[magic-dns]: https://tailscale.com/kb/1081/magic-dns
-
-(cherry picked from commit 7526ae55d760294b8e93f87e5f541ce8e0501296)
+(cherry picked from commit 4571671de3bde59961313e90c65de70888897ca6)
 ---
- pkgs/servers/tailscale/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/servers/tailscale/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 32c0c84dd087..2e14b0fe7f8d 100644
+index 2e14b0fe7f8d..803f166d5dd4 100644
 --- a/pkgs/servers/tailscale/default.nix
 +++ b/pkgs/servers/tailscale/default.nix
-@@ -21,6 +21,13 @@ buildGoModule rec {
+@@ -2,20 +2,21 @@
  
-   subPackages = [ "cmd/tailscale" "cmd/tailscaled" ];
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.0.5";
++  version = "1.2.1";
++  tagHash = "614f6730fe7f46bc6e2128b9efd33bee92f3ff93"; # from `git rev-parse v1.2.1`
  
-+  preBuild = ''
-+    export buildFlagsArray=(
-+      -tags="xversion"
-+      -ldflags="-X tailscale.com/version.LONG=${version} -X tailscale.com/version.SHORT=${version}"
-+    )
-+  '';
-+
-   postInstall = ''
-     wrapProgram $out/bin/tailscaled --prefix PATH : ${
-       lib.makeBinPath [ iproute iptables ]
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "0ib2s694kf5iz5hvrlzfs80z0931dhva7yir80crq0pji9y4rp7b";
++    sha256 = "1xkzh9b67fgp7flfvjja6328254j8gmlzmpnmb69klj3km5v6qmy";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   CGO_ENABLED = 0;
+ 
+-  vendorSha256 = "0l9lzwwvshg9a2kmmq1cvvlaxncbas78a9hjhvjjar89rjr2k2sv";
++  vendorSha256 = "01g3jkgl3jrygd154gmjm3dq13nkppd993iym7assdz8mr3rq31s";
+ 
+   doCheck = false;
+ 
+@@ -24,7 +25,7 @@ buildGoModule rec {
+   preBuild = ''
+     export buildFlagsArray=(
+       -tags="xversion"
+-      -ldflags="-X tailscale.com/version.LONG=${version} -X tailscale.com/version.SHORT=${version}"
++      -ldflags="-X tailscale.com/version.Long=${version} -X tailscale.com/version.Short=${version} -X tailscale.com/version.GitCommit=${tagHash}"
+     )
+   '';
+ 
