@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libnacl: 1.7.1 -> 1.7.2
-Date: Sun, 14 Feb 2021 21:41:32 +0000
-Message-ID: <113050.rc575868764@nixpkgs.nixlore.dev>
-In-Reply-To: <113050.rc575731050@nixpkgs.nixlore.dev>
-References: <113050@nixpkgs.nixlore.dev> <113050.rc575731050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.49.0 -> 1.50.0
+Date: Sun, 14 Feb 2021 21:45:37 +0000
+Message-ID: <112792.c778846847@nixpkgs.nixlore.dev>
+In-Reply-To: <112792@nixpkgs.nixlore.dev>
+References: <112792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113050#discussion_r575868764
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112792#issuecomment-778846847
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libnacl/default.nix b/pkgs/development/python-modules/libnacl/default.nix
-> @@ -1,33 +1,39 @@
-> [...]
->  
->    postPatch =
-> -    let soext = stdenv.hostPlatform.extensions.sharedLibrary; in ''
-> -    substituteInPlace "./libnacl/__init__.py" --replace "ctypes.cdll.LoadLibrary('libsodium${soext}')" "ctypes.cdll.LoadLibrary('${libsodium}/lib/libsodium${soext}')"
-> -  '';
-> +    let soext = stdenv.hostPlatform.extensions.sharedLibrary; in
-> +    ''
-> +      substituteInPlace "./libnacl/__init__.py" --replace "ctypes.cdll.LoadLibrary('libsodium${soext}')" "ctypes.cdll.LoadLibrary('${libsodium}/lib/libsodium${soext}')"
-
-Updated, thanks.
+I fixed the build of libical in this pr: https://github.com/NixOS/nixpkgs/pull/113156
