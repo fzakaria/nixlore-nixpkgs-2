@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nexcloud in vhost root and ACME don't work together
-Date: Sun, 14 Feb 2021 11:28:02 +0000
-Message-ID: <113027.c778764403@nixpkgs.nixlore.dev>
-In-Reply-To: <113027@nixpkgs.nixlore.dev>
-References: <113027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu-vm: add virtualisation.fileSystems to allow extra vm mounts
+Date: Sun, 14 Feb 2021 11:31:18 +0000
+Message-ID: <112746.c778764753@nixpkgs.nixlore.dev>
+In-Reply-To: <112746@nixpkgs.nixlore.dev>
+References: <112746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113027#issuecomment-778764403
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112746#issuecomment-778764753
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #113108 with a fix.
+Ran the changed tests locally, tests succeed
