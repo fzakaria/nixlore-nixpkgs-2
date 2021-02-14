@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Sun, 14 Feb 2021 16:55:41 +0000
-Message-ID: <98030.c778805484@nixpkgs.nixlore.dev>
-In-Reply-To: <98030@nixpkgs.nixlore.dev>
-References: <98030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/lxd: explicitly load kernel modules
+Date: Sun, 14 Feb 2021 19:42:43 +0000
+Message-ID: <97692.r590078161@nixpkgs.nixlore.dev>
+In-Reply-To: <97692@nixpkgs.nixlore.dev>
+References: <97692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-778805484
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692#pullrequestreview-590078161
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need tests!
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
