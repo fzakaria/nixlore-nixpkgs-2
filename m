@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-hub: 1.1.0 -> 2.1.0
-Date: Sun, 14 Feb 2021 22:25:26 +0000
-Message-ID: <113157.c778851958@nixpkgs.nixlore.dev>
+Date: Sun, 14 Feb 2021 22:25:51 +0000
+Message-ID: <113157.c778852023@nixpkgs.nixlore.dev>
 In-Reply-To: <113157@nixpkgs.nixlore.dev>
 References: <113157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113157#issuecomment-778851958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113157#issuecomment-778852023
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113157` at 910e396d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113157` at 910e396d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- git-hub <https://gist.github.com/af0a4e143e6e75eb8c690623692920f0>
+- git-hub <https://gist.github.com/6eec72111a2031ebf75188ac97ff860d>
 
   1 suggestion:
 
