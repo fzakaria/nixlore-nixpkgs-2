@@ -1,27 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sun, 14 Feb 2021 21:55:07 +0000
-Message-ID: <110615.rc575870302@nixpkgs.nixlore.dev>
-In-Reply-To: <110615.rc575865197@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev> <110615.rc575865197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca.
+Date: Sun, 14 Feb 2021 22:26:34 +0000
+Message-ID: <110822.closed.1613341594@nixpkgs.nixlore.dev>
+In-Reply-To: <110822@nixpkgs.nixlore.dev>
+References: <110822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r575870302
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110822
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -36,111 +39,117 @@ let
-> [...]
-> +    postInstall = ''
-> +      moveToOutput "share/systemd/user/pipewire-pulse.*" "$pulse"
-> +      moveToOutput "lib/systemd/user/pipewire-pulse.*" "$pulse"
-> +      moveToOutput "bin/pipewire-pulse" "$pulse"
-> +      moveToOutput "bin/pipewire-media-session" "$mediaSession"
-> +    '';
-> +
-> +    passthru = {
-
-Thanks for spotting this! Must have slipped through while I tested stuff that involved changing this section.
+Closed without merging.
