@@ -1,32 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freenect: 0.6.1 -> 0.6.2
-Date: Sun, 14 Feb 2021 01:44:10 +0000
-Message-ID: <113072.c778706656@nixpkgs.nixlore.dev>
-In-Reply-To: <113072@nixpkgs.nixlore.dev>
-References: <113072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] botocore, boto3, awscli updates
+Date: Sun, 14 Feb 2021 02:30:24 +0000
+Message-ID: <113071.c778711125@nixpkgs.nixlore.dev>
+In-Reply-To: <113071@nixpkgs.nixlore.dev>
+References: <113071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113072#issuecomment-778706656
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113071#issuecomment-778711125
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113072` at ce6cea9f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  1 package built:
+Result of `nixpkgs-review pr 113071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- freenect <https://gist.github.com/1e172ed26da7bca5a5a42f418dd1144a>
+3 packages built:
 
-  1 suggestion:
+- awscli
+- python38Packages.boto3
+- python38Packages.botocore
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
 
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+python38Packages.boto3:
 
-Near pkgs/development/libraries/freenect/default.nix:25:5:
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
 ```
-   |
-25 |     license = with lib.licenses; [ gpl2 asl20 ];
-   |     ^
+substituteStream(): WARNING: pattern 'docutils>=0.10,<0.16' doesn't match anything in file 'setup.py'
 ```
+Please check the offending substituteInPlace for typos or changes in source.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+also the lib directory of awscli is 24.66 MB big. We could maybe output split it.
