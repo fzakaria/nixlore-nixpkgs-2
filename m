@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_bootstrap: remove top-level attribute
-Date: Sun, 14 Feb 2021 12:35:45 +0000
-Message-ID: <113113.c778771781@nixpkgs.nixlore.dev>
-In-Reply-To: <113113@nixpkgs.nixlore.dev>
-References: <113113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 5.10.1 -> 5.11.0
+Date: Sun, 14 Feb 2021 12:36:15 +0000
+Message-ID: <113109.r590043499@nixpkgs.nixlore.dev>
+In-Reply-To: <113109@nixpkgs.nixlore.dev>
+References: <113109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113113#issuecomment-778771781
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113109#pullrequestreview-590043499
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build go_1_14 go_1_15 podman
+Approved.
+
+LGTM (build & tested).
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
