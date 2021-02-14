@@ -1,16 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: init at 0.10.1
-Date: Sun, 14 Feb 2021 12:07:14 +0000
-Message-ID: <112004.c778768578@nixpkgs.nixlore.dev>
-In-Reply-To: <112004@nixpkgs.nixlore.dev>
-References: <112004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.slackclient: 2.5.0 -> 2.9.3, python3Packages.slack-sdk: init at 3.3.0
+Date: Sun, 14 Feb 2021 14:13:17 +0000
+Message-ID: <111964.c778783613@nixpkgs.nixlore.dev>
+In-Reply-To: <111964@nixpkgs.nixlore.dev>
+References: <111964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112004#issuecomment-778768578
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111964#issuecomment-778783613
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Is there a way I can modify the build phase just for darwin and not for other platforms?
-ref: https://nixos.org/manual/nixpkgs/stable/#sec-darwin
+@fabaff is `slackclient` still being maintained? If not, we probably should introduce `slack-sdk` and remove `slackclient`.
