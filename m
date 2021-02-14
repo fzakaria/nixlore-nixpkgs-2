@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-check-hook: Split disabledTestFiles on whitespace
-Date: Sun, 14 Feb 2021 20:52:36 +0000
-Message-ID: <113153.c778840148@nixpkgs.nixlore.dev>
-In-Reply-To: <113153@nixpkgs.nixlore.dev>
-References: <113153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
+Date: Sun, 14 Feb 2021 20:54:37 +0000
+Message-ID: <113151.rc575863018@nixpkgs.nixlore.dev>
+In-Reply-To: <113151.rc575862352@nixpkgs.nixlore.dev>
+References: <113151@nixpkgs.nixlore.dev> <113151.rc575862352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113153#issuecomment-778840148
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575863018
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think this is a good idea. Without this, it was at least possible to add multiple disabled files containing spaces in `preCheck`. With this we are out of luck.
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -11,10 +12,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +  postPatch = ''
+> +    # Update database with newer version from hwdata. We don't want to depend
+> +    # at runtime on hwdata, however, because this would inflate the closure
+> +    # size of pciutils with too much stuff which pciutils doesn't need.
+> +    # See #112644 for discussion of alternative solutions.
+> +    cp --reflink=auto ${hwdata}/share/hwdata/pci.ids pci.ids
+> +  '';
+> +
+
+Oh, you're right. I'll fix that in the imminent force-push!
