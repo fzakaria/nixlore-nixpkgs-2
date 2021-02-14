@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl 2.1.1: Remove debug output
-Date: Sun, 14 Feb 2021 20:07:25 +0000
-Message-ID: <113132.rc575857717@nixpkgs.nixlore.dev>
-In-Reply-To: <113132.patch.f07d280e9f1e@nixpkgs.nixlore.dev>
-References: <113132@nixpkgs.nixlore.dev> <113132.patch.f07d280e9f1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretscanner: init at 20210214-42a38f9
+Date: Sun, 14 Feb 2021 20:08:01 +0000
+Message-ID: <113145.c778834284@nixpkgs.nixlore.dev>
+In-Reply-To: <113145@nixpkgs.nixlore.dev>
+References: <113145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113132#discussion_r575857717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113145#issuecomment-778834284
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/sbcl/2.1.1.nix b/pkgs/development/compilers/sbcl/2.1.1.nix
-> @@ -21,10 +21,6 @@ stdenv.mkDerivation rec {
->    buildInputs = [texinfo];
->  
->    patchPhase = ''
+Result of `nixpkgs-review pr 113145` at 060cb635 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  postPatch = ''
-```
+  1 package marked as broken and skipped:
 
-otherwise we can't add patches via the patches variable. You can apply the bot suggestions but I have no strong feelings about them.
+- secretscanner
