@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rippled-validator-keys-tool:_20180927-d7774bc_?= =?utf-8?q?=E2=86=92_0.3.2?=
-Date: Sun, 14 Feb 2021 23:43:58 +0000
-Message-ID: <113127.rc575883942@nixpkgs.nixlore.dev>
-In-Reply-To: <113127.rc575841186@nixpkgs.nixlore.dev>
-References: <113127@nixpkgs.nixlore.dev> <113127.rc575841186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.1 -> 6.2
+Date: Sun, 14 Feb 2021 23:44:38 +0000
+Message-ID: <113140.c778862477@nixpkgs.nixlore.dev>
+In-Reply-To: <113140@nixpkgs.nixlore.dev>
+References: <113140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113127#discussion_r575883942
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113140#issuecomment-778862477
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/rippled/validator-keys-tool.nix b/pkgs/servers/rippled/validator-keys-tool.nix
-> @@ -1,27 +1,29 @@
-> [...]
->  
->    installPhase = ''
-> +    runHook preInstall
->      install -D validator-keys $out/bin/validator-keys
-> +    runHook postInstall
->    '';
->  
->    meta = with lib; {
-
-You don't need to if you don't want to.
+I just ran nixpkgs-review
