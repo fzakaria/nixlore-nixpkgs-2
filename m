@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httplib2: 0.18.0 -> 0.19.0
-Date: Sun, 14 Feb 2021 00:05:34 +0000
-Message-ID: <113022.rc575730258@nixpkgs.nixlore.dev>
-In-Reply-To: <113022.rc575713132@nixpkgs.nixlore.dev>
-References: <113022@nixpkgs.nixlore.dev> <113022.rc575713132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switcheroo-control: add to modules-list.nix
+Date: Sun, 14 Feb 2021 00:06:01 +0000
+Message-ID: <113052.merged.1613261161@nixpkgs.nixlore.dev>
+In-Reply-To: <113052@nixpkgs.nixlore.dev>
+References: <113052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113022#discussion_r575730258
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113052
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
-> @@ -1,21 +1,53 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "04y2bc2yv3q84llxnafqrciqxjqpxbrd8glbnvvr16c20fwc3r4q";
->    };
->  
-> -  # Needs setting up
-> -  doCheck = false;
-> +  postPatch = ''
-> +    sed -i "/--cov/d" setup.cfg
-
-I'm following @mweinelt's lead here. He suggested to remove it. I agree that the coverage is something that has value for the project itself but not for us.
-
-I think that we should definitely discuss the removal of `--cov` and its friends by default.
+Merged into master as 04ef00987a19dee966a58d871a3aa8c0a7965190.
