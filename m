@@ -1,22 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clpm: 0.3.5 -> 0.3.6
-Date: Sun, 14 Feb 2021 07:49:36 +0000
-Message-ID: <112901.c778741783@nixpkgs.nixlore.dev>
-In-Reply-To: <112901@nixpkgs.nixlore.dev>
-References: <112901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bitlbee-facebook: Add agent version bump patch
+Date: Sun, 14 Feb 2021 07:52:17 +0000
+Message-ID: <112760.rc575769359@nixpkgs.nixlore.dev>
+In-Reply-To: <112760.patch.049747374276@nixpkgs.nixlore.dev>
+References: <112760@nixpkgs.nixlore.dev> <112760.patch.049747374276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112901#issuecomment-778741783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112760#discussion_r575769359
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
+> @@ -1,6 +1,5 @@
+> -{ lib, fetchFromGitHub, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, glib, json-glib }:
+> +{ lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, glib, json-glib }:
 
-Result of `nixpkgs-review pr 112901` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and already failed to build on hydra master:
-
-- clpm: log https://termbin.com/6x5l <https://termbin.com/6x5l>
+```suggestion
+{ lib, fetchFromGitHub, fetchpatch, stdenv, bitlbee, autoconf, automake, libtool, pkg-config, json-glib }:
+```
