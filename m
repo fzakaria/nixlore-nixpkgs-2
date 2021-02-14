@@ -1,36 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.boto3: 1.17.5 -> 1.17.7
-Date: Sun, 14 Feb 2021 01:19:49 +0000
-Message-ID: <113071.patch.bdd1259f0ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] awscli: 1.19.5 -> 1.19.7
+Date: Sun, 14 Feb 2021 01:19:50 +0000
+Message-ID: <113071.patch.61e087fbf3de@nixpkgs.nixlore.dev>
 In-Reply-To: <113071@nixpkgs.nixlore.dev>
 References: <113071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113071/commits/bdd1259f0ee2651ba9b227f7740593c48358fabb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113071/commits/61e087fbf3dea3ad379202c08d19cd73fc8c4701
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
+ pkgs/tools/admin/awscli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 1d3e0cca6749..277db86f7d48 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 2360ef20e1f6..4b10f9ed38a4 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -28,11 +28,11 @@ let
  
- buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.17.5"; # N.B: if you change this, change botocore too
-+  version = "1.17.7"; # N.B: if you change this, change botocore too
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.19.5"; # N.B: if you change this, change botocore to a matching version too
++  version = "1.19.7"; # N.B: if you change this, change botocore to a matching version too
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-1qr7gE/KK2fGXdp4rYtK/tkB4AQHEgi4TIBNNFrZ67o=";
-+    sha256 = "sha256-VvrUSF73m+5krQ2RPBnkG4OKHNau/JNa/v1/OToPAWk=";
+-    sha256 = "sha256-SwYL2ViwazP2MDZbW9cRThvg6jVOMlkfsbpY6QDsjQY=";
++    sha256 = "sha256-zHCFWkxyx+NSj5/NsC4bjbEBmHKUQj1OVXBESAtTNRE=";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   postPatch = ''
