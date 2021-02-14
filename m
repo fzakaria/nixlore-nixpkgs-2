@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.49.0 -> 1.50.0
-Date: Sun, 14 Feb 2021 18:09:02 +0000
-Message-ID: <112792.c778816371@nixpkgs.nixlore.dev>
-In-Reply-To: <112792@nixpkgs.nixlore.dev>
-References: <112792@nixpkgs.nixlore.dev>
+Subject: Re: NixOS doesn't detect UID/GID collisions
+Date: Sun, 14 Feb 2021 18:16:26 +0000
+Message-ID: <112647.c778817561@nixpkgs.nixlore.dev>
+In-Reply-To: <112647@nixpkgs.nixlore.dev>
+References: <112647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112792#issuecomment-778816371
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112647#issuecomment-778817561
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have another look.
+WTF? I didn't post this!
