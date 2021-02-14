@@ -1,32 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] botocore, boto3, awscli updates
-Date: Sun, 14 Feb 2021 01:19:47 +0000
-Message-ID: <113071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.botocore: 1.20.5 -> 1.20.7
+Date: Sun, 14 Feb 2021 01:19:48 +0000
+Message-ID: <113071.patch.353b79a80a63@nixpkgs.nixlore.dev>
+In-Reply-To: <113071@nixpkgs.nixlore.dev>
+References: <113071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113071/commits/353b79a80a632c45131dccaefa4b4ee0ed20ef32
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113071
-base-commit: 9e51afb44042b37aa89009de1c783a550fa1ccf6
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 05c333d93979..147290f26ec5 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.20.5"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.20.7"; # N.B: if you change this, change boto3 and awscli to a matching version
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-BKHfdZaB9fFxrMs1TYY7/tB3TWSk6O41/0mDV1VmCk4=";
++    sha256 = "sha256-J+pKEfXMqdZVy5ukYq1KK7KOtE0GG0nhWjI5wEApjtI=";
+   };
+ 
+   propagatedBuildInputs = [
