@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mounting a btrfs with LUKS is not working with Flakes
-Date: Sun, 14 Feb 2021 20:38:30 +0000
-Message-ID: <113152.c778838228@nixpkgs.nixlore.dev>
-In-Reply-To: <113152@nixpkgs.nixlore.dev>
-References: <113152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pytest-check-hook: Split disabledTestFiles on whitespace
+Date: Sun, 14 Feb 2021 20:42:12 +0000
+Message-ID: <113153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113152#issuecomment-778838228
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113153
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, removing the `fsType` worked: https://github.com/thiagokokada/nix-configs/commit/1e9faad186b2547d941cfd1e87f7cf3ea63e3450#diff-089e089cb5879be1e33c6e828a0c290b38b72038e369e2c763aa7df8f7fce220R28
+I think there is a bug in pytestCheckHook's `disabledTestFiles` when you supply multiple files. They get concatenated into a single string with spaces, and the loop doesn't actually iterate over each file.
+
+This is the same issue as @jtojnar describes here with `buildFlagsArray`, I believe https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md. It's very subtle.
+
+Not sure what the best way to fix it is. This particular line of bash is from @SuperSandro2000, but it won't work if any of the filenames contain whitespace, and it's not obvious to me if there's some other solution that would work for files that contain whitespace...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113153
+base-commit: 056f697397f0971aac7f3e022f9b90dc80d194e9
