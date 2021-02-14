@@ -1,31 +1,45 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] sonnet: broken with Qt < 5.14
-Date: Sun, 14 Feb 2021 12:40:48 +0000
-Message-ID: <113116.patch.3738f6444688@nixpkgs.nixlore.dev>
-In-Reply-To: <113116@nixpkgs.nixlore.dev>
-References: <113116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: 3.10 -> 1.12
+Date: Sun, 14 Feb 2021 12:50:27 +0000
+Message-ID: <113115.c778773495@nixpkgs.nixlore.dev>
+In-Reply-To: <113115@nixpkgs.nixlore.dev>
+References: <113115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113116/commits/3738f64446882810e0de65b3620bedf29d2ee917
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113115#issuecomment-778773495
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kde-frameworks/sonnet.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 113115` at c14c378b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/sonnet.nix b/pkgs/development/libraries/kde-frameworks/sonnet.nix
-index 5659aaf69607..431e4b810580 100644
---- a/pkgs/development/libraries/kde-frameworks/sonnet.nix
-+++ b/pkgs/development/libraries/kde-frameworks/sonnet.nix
-@@ -7,7 +7,7 @@ mkDerivation {
-   name = "sonnet";
-   meta = {
-     maintainers = [ lib.maintainers.ttuegel ];
--    broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
-+    broken = builtins.compareVersions qtbase.version "5.14.0" < 0;
-   };
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ aspell qttools ];
+  6 packages built:
+
+- automysqlbackup <https://gist.github.com/b81ab56afccadf84b687bb830eff8f64>
+- gsmartcontrol <https://gist.github.com/3fb0c59f9b68a7fd25c349b218313af0>
+- logrotate <https://gist.github.com/88f352c9eca0fcaf948d4432457daf44>
+- mailutils <https://gist.github.com/b7df52042598cf3c3dd8bd31331ec7e9>
+- smartmontools <https://gist.github.com/eec87ce3e27ff583b8175fc65e720877>
+- tlp <https://gist.github.com/20b5355c21294dfdf987b2b27dcffa83>
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/networking/mailutils/default.nix:32:5:
+```
+   |
+32 |     ./fix-build-mb-len-max.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/networking/mailutils/default.nix:33:5:
+```
+   |
+33 |     ./path-to-cat.patch
+   |     ^
+```
