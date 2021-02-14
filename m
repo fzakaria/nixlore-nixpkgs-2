@@ -1,90 +1,65 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.hypothesis: 5.30.0 -> 5.49.0
-Date: Sun, 14 Feb 2021 06:46:39 +0000
-Message-ID: <113088.patch.d1dfe1e9a8db@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.hypothesmith: init at 0.1.8
+Date: Sun, 14 Feb 2021 06:46:40 +0000
+Message-ID: <113088.patch.92f7c0dbd541@nixpkgs.nixlore.dev>
 In-Reply-To: <113088@nixpkgs.nixlore.dev>
 References: <113088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113088/commits/d1dfe1e9a8dbf7d5ad95b0431d5f077065455a81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113088/commits/92f7c0dbd541da05c60c251b8a920ffa0b92ff16
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A newer version is required for hypothesmith so I just updated to the latest 5.X.X version.
 ---
- .../python-modules/hypothesis/default.nix     | 33 ++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ .../python-modules/hypothesmith/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hypothesmith/default.nix
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index dac4ca43fc91..e956cb9cc46f 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -1,7 +1,14 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, isPy3k, attrs, coverage, enum34, pexpect
--, doCheck ? true, pytest, pytest_xdist, flaky, mock
-+{ lib
-+, buildPythonPackage
-+, pythonAtLeast
-+, fetchFromGitHub
-+, attrs
-+, pexpect
-+, doCheck ? true
-+, pytestCheckHook
-+, pytest-xdist
- , sortedcontainers
-+, tzdata
- }:
- buildPythonPackage rec {
-   # https://hypothesis.readthedocs.org/en/latest/packaging.html
-@@ -10,36 +17,40 @@ buildPythonPackage rec {
-   # pytz fake_factory django numpy pytest
-   # If you need these, you can just add them to your environment.
- 
--  version = "5.30.0";
-   pname = "hypothesis";
-+  version = "5.49.0";
- 
-   # Use github tarballs that includes tests
-   src = fetchFromGitHub {
-     owner = "HypothesisWorks";
-     repo = "hypothesis-python";
-     rev = "hypothesis-python-${version}";
--    sha256 = "0fmc4jfaksr285fjhp18ibj2rr8cxmbd0pwx370r5wf8jnhm6jb3";
-+    sha256 = "1lr9a93vdx70s9i1zazazif5hy8fbqhvwqq402ygpf53yw4lgi2w";
-   };
- 
-   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
- 
-   propagatedBuildInputs = [
-     attrs
--    coverage
-     sortedcontainers
--  ] ++ lib.optional (!isPy3k) enum34;
-+  ];
+diff --git a/pkgs/development/python-modules/hypothesmith/default.nix b/pkgs/development/python-modules/hypothesmith/default.nix
+new file mode 100644
+index 000000000000..4bf1ca8d02f7
+--- /dev/null
++++ b/pkgs/development/python-modules/hypothesmith/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, hypothesis, lark-parser, libcst, black, parso, pytestCheckHook, pytest-cov, pytest-xdist }:
 +
-+  checkInputs = [ pytestCheckHook pytest-xdist pexpect ]
-+    ++ lib.optional (pythonAtLeast "3.9") tzdata;
- 
--  checkInputs = [ pytest pytest_xdist flaky mock pexpect ];
-   inherit doCheck;
- 
--  checkPhase = ''
--    rm tox.ini # This file changes how py.test runs and breaks it
--    py.test tests/cover
-+  # This file changes how pytest runs and breaks it
-+  preCheck = ''
-+    rm tox.ini
-   '';
- 
-+  pytestFlagsArray = [ "tests/cover" ];
++buildPythonPackage rec {
++  pname = "hypothesmith";
++  version = "0.1.8";
 +
-   meta = with lib; {
-     description = "A Python library for property based testing";
-     homepage = "https://github.com/HypothesisWorks/hypothesis";
-     license = licenses.mpl20;
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-+f8EexXE7TEs49pX6idXD4bWtTzhKvnyXlnmV2oAQQo=";
++  };
++
++  propagatedBuildInputs = [ hypothesis lark-parser libcst ];
++
++  checkInputs = [ black parso pytestCheckHook pytest-cov pytest-xdist ];
++
++  pythonImportsCheck = [ "hypothesmith" ];
++
++  meta = with lib; {
++    description = "Hypothesis strategies for generating Python programs, something like CSmith";
++    homepage = "https://github.com/Zac-HD/hypothesmith";
++    license = licenses.mpl20;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 50e86fa157b8..7556e01758d0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3065,6 +3065,10 @@ in {
+ 
+   hypothesis = if isPy3k then callPackage ../development/python-modules/hypothesis { } else self.hypothesis_4;
+ 
++  hypothesmith = callPackage ../development/python-modules/hypothesmith {
++    libcst = self.libcst.override { doCheck = false; };
++  };
++
+   hyppo = callPackage ../development/python-modules/hyppo { };
+ 
+   i3ipc = callPackage ../development/python-modules/i3ipc { };
