@@ -1,39 +1,35 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_wxGTK30:_3.0.4_=E2=86=92_3.0.5?=
-Date: Sun, 14 Feb 2021 08:05:39 +0000
-Message-ID: <113092.patch.46d5e5db9ce1@nixpkgs.nixlore.dev>
-In-Reply-To: <113092@nixpkgs.nixlore.dev>
-References: <113092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] mbp2018-bridge-drv: init at 0.01
+Date: Sun, 14 Feb 2021 08:11:55 +0000
+Message-ID: <113093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113092/commits/46d5e5db9ce14cb49c12bbdadbae8f65cda409a7
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113093
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wxwidgets/3.0/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/wxwidgets/3.0/default.nix b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-index a1c2820a5fdb..6e5b1d83de52 100644
---- a/pkgs/development/libraries/wxwidgets/3.0/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-@@ -19,14 +19,14 @@ assert withWebKit -> webkitgtk != null;
- assert assertMsg (withGtk2 -> withWebKit == false) "wxGTK30: You cannot enable withWebKit when using withGtk2.";
- 
- stdenv.mkDerivation rec {
--  version = "3.0.4";
-+  version = "3.0.5";
-   pname = "wxwidgets";
- 
-   src = fetchFromGitHub {
-     owner = "wxWidgets";
-     repo = "wxWidgets";
-     rev = "v${version}";
--    sha256 = "19mqglghjjqjgz4rbybn3qdgn2cz9xc511nq1pvvli9wx2k8syl1";
-+    sha256 = "1l33629ifx2dl2j71idqbd2qb6zb1d566ijpkvz6irrr50s6gbx7";
-   };
- 
-   buildInputs = [
+This kernel-module is part of macbook pro 15+ hardware support https://github.com/NixOS/nixos-hardware/pull/231
+
+###### Things done
+
+Adding this kernel-module under mbp-modules, as I intend to add at least 1 more macbook pro kernel module. But this nesting is perhaps debateable. Also the author hasn't made any releases but I did find some metadata in the c file https://github.com/MCMrARM/mbp2018-bridge-drv/blob/master/pci.c#L431-L434 so I'm assuming gpl2 license.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113093
+base-commit: 9fc0fa97cb5facfba2b121da5965a7d038a458d3
