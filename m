@@ -1,31 +1,32 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] py65: eliminate unneeded meta.platforms
-Date: Sun, 14 Feb 2021 22:23:04 +0000
-Message-ID: <113158.patch.93981c0e463a@nixpkgs.nixlore.dev>
-In-Reply-To: <113158@nixpkgs.nixlore.dev>
-References: <113158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-hub: 1.1.0 -> 2.1.0
+Date: Sun, 14 Feb 2021 22:25:26 +0000
+Message-ID: <113157.c778851958@nixpkgs.nixlore.dev>
+In-Reply-To: <113157@nixpkgs.nixlore.dev>
+References: <113157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113158/commits/93981c0e463aef92d27e87a89cc5c09e988a11ea
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113157#issuecomment-778851958
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPythonApplication already sets meta.platforms to the same set of platforms
-supported by Python.
----
- pkgs/misc/emulators/py65/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 113157` at 910e396d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/emulators/py65/default.nix b/pkgs/misc/emulators/py65/default.nix
-index 87439f7dcf91..66ba3cdf4b41 100644
---- a/pkgs/misc/emulators/py65/default.nix
-+++ b/pkgs/misc/emulators/py65/default.nix
-@@ -21,6 +21,5 @@ buildPythonApplication rec {
-     '';
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ AndersonTorres ];
--    platforms = with platforms; all;
-   };
- }
+  1 package built:
+
+- git-hub <https://gist.github.com/af0a4e143e6e75eb8c690623692920f0>
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/version-management/git-and-tools/git-hub/default.nix:32:3:
+```
+   |
+32 |   meta = with lib; {
+   |   ^
+```
