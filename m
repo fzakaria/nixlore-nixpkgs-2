@@ -1,39 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hstspreload: 2020.12.22 -> 2021.2.1
-Date: Sun, 14 Feb 2021 09:35:55 +0000
-Message-ID: <113101.patch.87a6022e6efe@nixpkgs.nixlore.dev>
-In-Reply-To: <113101@nixpkgs.nixlore.dev>
-References: <113101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.18.8 -> 0.18.9
+Date: Sun, 14 Feb 2021 09:36:14 +0000
+Message-ID: <113097.c778752433@nixpkgs.nixlore.dev>
+In-Reply-To: <113097@nixpkgs.nixlore.dev>
+References: <113097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113101/commits/87a6022e6efe2d9710ece4e5a03460d485dd2e43
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113097#issuecomment-778752433
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113097` at 12bcbda6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
-index 7562e36e4d95..30505f958425 100644
---- a/pkgs/development/python-modules/hstspreload/default.nix
-+++ b/pkgs/development/python-modules/hstspreload/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "hstspreload";
--  version = "2020.12.22";
-+  version = "2021.2.1";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "sethmlarson";
-     repo = pname;
-     rev = version;
--    sha256 = "1jzcw4clmpbyw67pzskms5rq5b7285iwh42jzc4ly6jz9amggdzc";
-+    sha256 = "sha256-R6tqGxGd6JymFgQX+deDPOtlKlwUjL7uf+zGdNxUW/s=";
-   };
- 
-   # tests require network connection
+  1 package built:
+
+- tilt <https://gist.github.com/15bc1294b99532a30c27e8460a014c55>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/applications/networking/cluster/tilt/default.nix:20:3:
+```
+   |
+20 |   buildFlagsArray = [ "-ldflags=-X main.version=${version}" ];
+   |   ^
+```
