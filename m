@@ -1,15 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.slackclient: 2.5.0 -> 2.9.3, python3Packages.slack-sdk: init at 3.3.0
-Date: Sun, 14 Feb 2021 23:24:35 +0000
-Message-ID: <111964.merged.1613345075@nixpkgs.nixlore.dev>
-In-Reply-To: <111964@nixpkgs.nixlore.dev>
-References: <111964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: init at 0.10.1
+Date: Sun, 14 Feb 2021 23:33:24 +0000
+Message-ID: <112004.c778860937@nixpkgs.nixlore.dev>
+In-Reply-To: <112004@nixpkgs.nixlore.dev>
+References: <112004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111964
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112004#issuecomment-778860937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a8edd094854e06a8c586c171ddea04db4fc5fd1.
+> @SuperSandro2000 Is there a way I can modify the build phase just for darwin and not for other platforms?
+> ref: [nixos.org/manual/nixpkgs/stable/#sec-darwin](https://nixos.org/manual/nixpkgs/stable/#sec-darwin)
+
+What do you want to do? We can set darwin specific stuff like ``++ lib.optionals stdenv.isDarwin [ clang ];``.
