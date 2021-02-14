@@ -1,32 +1,27 @@
-From: "Kira Bruneau" <kira.bruneau@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccls: use llvmPackages_latest
-Date: Sun, 14 Feb 2021 20:43:36 +0000
-Message-ID: <113154.patch.4c521db1f90e@nixpkgs.nixlore.dev>
-In-Reply-To: <113154@nixpkgs.nixlore.dev>
-References: <113154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
+Date: Sun, 14 Feb 2021 20:48:31 +0000
+Message-ID: <113151.rc575862352@nixpkgs.nixlore.dev>
+In-Reply-To: <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
+References: <113151@nixpkgs.nixlore.dev> <113151.patch.4e54c31de06d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113154/commits/4c521db1f90e3e221009288887c72787bd782a44
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#discussion_r575862352
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -11,10 +12,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +  postPatch = ''
+> +    # Update database with newer version from hwdata. We don't want to depend
+> +    # at runtime on hwdata, however, because this would inflate the closure
+> +    # size of pciutils with too much stuff which pciutils doesn't need.
+> +    # See #112644 for discussion of alternative solutions.
+> +    cp --reflink=auto ${hwdata}/share/hwdata/pci.ids pci.ids
+> +  '';
+> +
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0a3c3dee8d5..9e343fa6993f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12026,8 +12026,7 @@ in
-   cpplint = callPackage ../development/tools/analysis/cpplint { };
- 
-   ccls = callPackage ../development/tools/misc/ccls {
--    llvmPackages = llvmPackages_8;
--    stdenv = llvmPackages_8.stdenv;
-+    llvmPackages = llvmPackages_latest;
-   };
- 
-   credstash = with python3Packages; toPythonApplication credstash;
+If it's done here, I don't think reflink really helps.  For it to make sense, I can imagine instead replacing `$out/share/pci.ids` during `postInstall` or something similar.
