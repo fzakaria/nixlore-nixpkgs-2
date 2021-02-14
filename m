@@ -1,49 +1,35 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rustup reports incorrect version
-Date: Sun, 14 Feb 2021 15:49:22 +0000
-Message-ID: <113124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hwdata: 0.335 -> 0.344
+Date: Sun, 14 Feb 2021 16:02:00 +0000
+Message-ID: <113125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113124
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113125
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Rustup installed via nix reports the version `rustup 1.23.1 (1980-01-01)`, while rustup installed via [the official instructions](https://rustup.rs/) reports the version `rustup 1.23.1 (3df2264a9 2020-11-30)`.
+While thinking about #112644, I noticed that our hwdata package is out of date.
 
-**To Reproduce**
-1. Install `rustup` with `nix-env -i rustup`
-2. Make sure you're running the version from the store with `which rustup`
-3. Run `rustup --version`
-4. Output will be `rustup 1.23.1 (1980-01-01)`
+###### Things done
 
-**Expected behavior**
-Rustup installed via nix should report the same version as rustup installed via rustup.rs.
+I did nothing more than bump the package and check using diffoscope that the new files seem sensible. Other than that, I'm just trusting upstream.
 
-**Notify maintainers**
-@Mic92 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.15-1-MANJARO, Manjaro Linux, noversion`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(felix): `"nixpkgs-21.03pre269202.66e66b9d481"`
- - nixpkgs: `/home/felix/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113124
+GitHub: https://github.com/NixOS/nixpkgs/pull/113125
+base-commit: 056f697397f0971aac7f3e022f9b90dc80d194e9
