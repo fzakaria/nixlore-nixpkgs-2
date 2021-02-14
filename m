@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "equill" <equill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 5.10.1 -> 5.11.0
-Date: Sun, 14 Feb 2021 17:20:22 +0000
-Message-ID: <113109.merged.1613323222@nixpkgs.nixlore.dev>
-In-Reply-To: <113109@nixpkgs.nixlore.dev>
-References: <113109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: add 2.1.1
+Date: Sun, 14 Feb 2021 17:27:19 +0000
+Message-ID: <113103.rc575838843@nixpkgs.nixlore.dev>
+In-Reply-To: <113103.rc575837676@nixpkgs.nixlore.dev>
+References: <113103@nixpkgs.nixlore.dev> <113103.rc575837676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113109
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113103#discussion_r575838843
+X-GitHub-Login: equill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb7ac64f10f6bd73660a79654b4b546840f2bf5b.
+> diff --git a/pkgs/development/compilers/sbcl/2.1.1.nix b/pkgs/development/compilers/sbcl/2.1.1.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [texinfo];
+> +
+> +  patchPhase = ''
+> +    echo '"${version}.nixos"' > version.lisp-expr
+> +
+> +    pwd
+
+That's entirely possible. I'm new to this codebase, so I restricted my own changes to the version number and checksum.
+I'll try removing that, and see whether the maintainers object.
