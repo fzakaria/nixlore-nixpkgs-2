@@ -1,15 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] racket: 7.9 -> 8.0
-Date: Sun, 14 Feb 2021 18:06:25 +0000
-Message-ID: <113128.c778815971@nixpkgs.nixlore.dev>
-In-Reply-To: <113128@nixpkgs.nixlore.dev>
-References: <113128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] piston-cli: change buildPythonPackage to buildPythonApplication
+Date: Sun, 14 Feb 2021 18:09:35 +0000
+Message-ID: <113133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113128#issuecomment-778815971
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113133
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mzscheme tries to read some bytes from the binary in $0 which in our case does not match the real binary name. If we remove the -a then the binary name is wrong. I think this is an upstream bug which needs some patching. The file is https://github.com/racket/racket/blob/v8.0/racket/src/bc/main.c or some included file but I don't know where it tries to read it. It would be cool if we could replace the read of $0 with a better way or just hardcode the binary instead of removing the exec -a.
+###### Motivation for this change
+
+Comments on last pr https://github.com/NixOS/nixpkgs/pull/112603 suggested it. Also the documentation.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113133
+base-commit: a09b4440e976fd1190d7946ffd573cbba545ff8c
