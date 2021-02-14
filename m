@@ -1,29 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipmi: 1.6.6 -> 1.6.7
-Date: Sun, 14 Feb 2021 12:26:47 +0000
-Message-ID: <113111.c778770804@nixpkgs.nixlore.dev>
-In-Reply-To: <113111@nixpkgs.nixlore.dev>
-References: <113111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] py65: init at 1.1.0
+Date: Sun, 14 Feb 2021 12:27:12 +0000
+Message-ID: <113114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113111#issuecomment-778770804
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113114
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113111` at f0ebc5b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages marked as broken and skipped:
+###### Things done
 
-- python37Packages.pyslurm
-- python38Packages.pyslurm
-- python39Packages.pyslurm
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  5 packages built:
-
-- freeipmi <https://gist.github.com/cdd5ea3c564ca15df81137cd39f7adcc>
-- netdata <https://gist.github.com/077b43e4e38d5dec2e52b92c7b287e87>
-- nut <https://gist.github.com/4fd58ddf60a3a88ad7890d0bf89f47ee>
-- slurm <https://gist.github.com/0e46f05c78d1418364527e450373179b>
-- slurm-spank-x11 <https://gist.github.com/03e273b0006c71365f771123ff4be7d4>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113114
+base-commit: 8429831b674ed8f296291c8d54fe7b80677bdde3
