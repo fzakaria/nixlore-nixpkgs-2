@@ -1,54 +1,31 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nextcloud well-known rules use scheme from nginx, causing potential issues behind reverse proxies.
-Date: Sun, 14 Feb 2021 21:35:54 +0000
-Message-ID: <113155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libical: 3.0.8 -> 3.0.9 (fix build on staging)
+Date: Sun, 14 Feb 2021 21:44:51 +0000
+Message-ID: <113156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113155
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113156
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Relatively minor issue, but the redirect rules caldav/carddav use the $scheme variable from nginx, which causes them to return an `http://` redirect even when behind an https reverse proxy. I believe this causes a warning in the nextcloud administration area.
+###### Motivation for this change
 
-Having these instead use the value of `services.nextcloud.config.overwriteProtocol` or `services.nextcloud.https` might be a good idea 
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/2118cf551b9944cfdb929b8ea03556f097dd0381/nixos/modules/services/web-apps/nextcloud.nix#L597
-https://github.com/NixOS/nixpkgs/blob/2118cf551b9944cfdb929b8ea03556f097dd0381/nixos/modules/services/web-apps/nextcloud.nix#L600
-
-
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `curl -v https://my.nextcloud.domain/.well-known/caldav` when nextcloud is behind a HTTPS reverse proxy
-
-**Expected behavior**
-`Location` is `https://my.nextcloud.domain/remote.php/dav` rather than `http://my.nextcloud.domain/remote.php/dav`
-
-**Screenshots**
-![nextcloud](https://user-images.githubusercontent.com/36118348/107889646-1772dd00-6ee2-11eb-82d3-a176fad2c2e5.png)
-
-**Notify maintainers**
-@Ma27 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.94-hardened1, NixOS, 20.09.2947.2b9daa020d4 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.2947.2b9daa020d4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113155
+GitHub: https://github.com/NixOS/nixpkgs/pull/113156
+base-commit: a1d9d57051448515395a9173710cc30fa47dd89f
