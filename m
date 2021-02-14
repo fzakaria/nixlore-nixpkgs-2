@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go_1_14: 1.14.14 -> 1.14.15, go_1_15: 1.15.7 -> 1.15.8
-Date: Sat, 13 Feb 2021 23:53:32 +0000
-Message-ID: <112066.c778695271@nixpkgs.nixlore.dev>
+Date: Sun, 14 Feb 2021 00:01:30 +0000
+Message-ID: <112066.c778696060@nixpkgs.nixlore.dev>
 In-Reply-To: <112066@nixpkgs.nixlore.dev>
 References: <112066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112066#issuecomment-778695271
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112066#issuecomment-778696060
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq huge changes like this should really go through staging!
+We've been sending `go` updates to master for months.
 
-Too tired to revert now, but I'll do that tomorrow if nobody else is faster. As it's a security-relevant thing, `staging-next` (and `staging-20.09` is the better choice here).
+https://gist.github.com/GrahamcOfBorg/4f4f08fd103fd97d7b96c6a46407079b
+
+I think ~4000 rebuilds across 4 platforms is fine considering how quick go build are.
