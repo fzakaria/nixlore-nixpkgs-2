@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyrisco: init 0.3.1
-Date: Sun, 14 Feb 2021 00:17:57 +0000
-Message-ID: <113004.merged.1613261877@nixpkgs.nixlore.dev>
-In-Reply-To: <113004@nixpkgs.nixlore.dev>
-References: <113004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytrafikverket: init at 0.1.6.2
+Date: Sun, 14 Feb 2021 00:18:48 +0000
+Message-ID: <113005.merged.1613261928@nixpkgs.nixlore.dev>
+In-Reply-To: <113005@nixpkgs.nixlore.dev>
+References: <113005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efaea785a1e1342887f3742e2f1a5480196406e1.
+Merged into master as 7235262870b3bbd26b54fa36659a0e2e3821db3e.
