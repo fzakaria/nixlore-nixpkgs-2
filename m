@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
-Date: Sun, 14 Feb 2021 23:12:07 +0000
-Message-ID: <110184.c778858120@nixpkgs.nixlore.dev>
-In-Reply-To: <110184@nixpkgs.nixlore.dev>
-References: <110184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.capstone: aarch64 platform name
+Date: Sun, 14 Feb 2021 23:59:42 +0000
+Message-ID: <110548.merged.1613347182@nixpkgs.nixlore.dev>
+In-Reply-To: <110548@nixpkgs.nixlore.dev>
+References: <110548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#issuecomment-778858120
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110548
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incorporated your suggestions, good finds! I've also squashed all updates of the same packages as rebasing got complicated.
+Merged into master as 49414d2ac48ec2b4db52202886bf5f981ca5ed27.
