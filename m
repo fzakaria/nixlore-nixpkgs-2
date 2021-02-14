@@ -1,32 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfsec: 0.38.1 -> 0.38.2
-Date: Sun, 14 Feb 2021 09:33:11 +0000
-Message-ID: <113095.c778752147@nixpkgs.nixlore.dev>
-In-Reply-To: <113095@nixpkgs.nixlore.dev>
-References: <113095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hstspreload: 2020.12.22 -> 2021.2.1
+Date: Sun, 14 Feb 2021 09:35:54 +0000
+Message-ID: <113101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113095#issuecomment-778752147
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113101
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113095` at 863e300e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 2021.2.1
 
-  1 package built:
+###### Things done
 
-- tfsec <https://gist.github.com/6f9c99dee4b1c75ff7a3195775648a87>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/development/tools/analysis/tfsec/default.nix:16:3:
-```
-   |
-16 |   buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/version.Version=${version}" ];
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113101
+base-commit: cc942dcbc795618954500ea8943db7d0a16adbc7
