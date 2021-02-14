@@ -1,45 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dkabot" <dkabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailutils: 3.10 -> 1.12
-Date: Sun, 14 Feb 2021 12:52:07 +0000
-Message-ID: <113115.c778773711@nixpkgs.nixlore.dev>
-In-Reply-To: <113115@nixpkgs.nixlore.dev>
-References: <113115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnomeExtensions.arc-menu: 47 -> 5, rename to gnomeExtensions.arcmenu
+Date: Sun, 14 Feb 2021 13:02:44 +0000
+Message-ID: <113117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113115#issuecomment-778773711
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113117
+X-GitHub-Login: dkabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113115` at c14c378b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+The repository currently in use is unmaintained, and recommends the repository used in this PR.
+This brings the application to its most recent release, and renames it to match the new project name.
 
-  6 packages built:
+###### Things done
 
-- automysqlbackup <https://gist.github.com/42e8182243759491d767f660ed356d75>
-- gsmartcontrol <https://gist.github.com/02b944d094dbd373dbfff95c3258e99b>
-- logrotate <https://gist.github.com/e5cba3631f946516f2abc1d08b71c9e6>
-- mailutils <https://gist.github.com/397641591ed19d54fe96a58c78490647>
-- smartmontools <https://gist.github.com/d1605c9d5bc79ee18b35d95d60582844>
-- tlp <https://gist.github.com/b127d8c37ff4d324130a2e61c633c580>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/networking/mailutils/default.nix:32:5:
-```
-   |
-32 |     ./fix-build-mb-len-max.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/networking/mailutils/default.nix:33:5:
-```
-   |
-33 |     ./path-to-cat.patch
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113117
+base-commit: f4a9e6c28a1003112e41f62271e60b79688232d1
