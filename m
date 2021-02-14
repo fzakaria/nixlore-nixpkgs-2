@@ -1,15 +1,25 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parachute: init at 0.9.1
-Date: Sun, 14 Feb 2021 12:34:08 +0000
-Message-ID: <110430.r590043303@nixpkgs.nixlore.dev>
-In-Reply-To: <110430@nixpkgs.nixlore.dev>
-References: <110430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Sun, 14 Feb 2021 14:05:03 +0000
+Message-ID: <110184.rc575813835@nixpkgs.nixlore.dev>
+In-Reply-To: <110184.patch.fb85eefcf57f@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev> <110184.patch.fb85eefcf57f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110430#pullrequestreview-590043303
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#discussion_r575813835
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/ocaml-modules/duff/default.nix b/pkgs/development/ocaml-modules/duff/default.nix
+> @@ -1,24 +1,29 @@
+>  { lib, fetchurl, buildDunePackage
+> -, cstruct, fmt
+> -, bos, cmdliner, fpath, logs
+> -, alcotest
+> +, stdlib-shims, cstruct, bigarray-compat, fmt
+
+```suggestion
+, stdlib-shims, bigarray-compat, fmt
+```
