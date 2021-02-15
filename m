@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: 1.5.2 -> 1.8.3
-Date: Mon, 15 Feb 2021 21:10:12 +0000
-Message-ID: <111006.rc576423899@nixpkgs.nixlore.dev>
-In-Reply-To: <111006.rc566115596@nixpkgs.nixlore.dev>
-References: <111006@nixpkgs.nixlore.dev> <111006.rc566115596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-compute-config: Reintroduce fetch-ssh-keys
+Date: Mon, 15 Feb 2021 21:20:17 +0000
+Message-ID: <110784.c779452589@nixpkgs.nixlore.dev>
+In-Reply-To: <110784@nixpkgs.nixlore.dev>
+References: <110784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111006#discussion_r576423899
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#issuecomment-779452589
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
-> @@ -1,26 +1,49 @@
-> [...]
-> +    sha256 = "sha256-ayfcnIZ7MuBsCy1giwmY2D2C6AukwS+fevmXqGa4c1w=";
->    };
->  
->    doCheck = true;
-> +
-> +  checkInputs = [ which xdelta ];
-> +
->    patches = lib.optional stdenv.isDarwin [ ./fix-testrunner-darwin.patch ];
-
-Removed as it wouldn't affect other platform anyways.
+Yes, `oslogin` certianly is recommended, as that's not run once during startup, but for each connection - but even where oslogin isn't possible, I'd prefer using a somewhat more maintained tool over our own bashscripts ;-)
