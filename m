@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piston-cli: change buildPythonPackage to buildPythonApplication
-Date: Mon, 15 Feb 2021 01:53:46 +0000
-Message-ID: <113133.merged.1613354026@nixpkgs.nixlore.dev>
-In-Reply-To: <113133@nixpkgs.nixlore.dev>
-References: <113133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-check-hook: Split disabledTestFiles on whitespace
+Date: Mon, 15 Feb 2021 02:00:00 +0000
+Message-ID: <113153.c778892191@nixpkgs.nixlore.dev>
+In-Reply-To: <113153@nixpkgs.nixlore.dev>
+References: <113153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113153#issuecomment-778892191
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dcc404e113999a89ed860d9921b59d4faa82b52.
+I think this is duplicated with https://github.com/NixOS/nixpkgs/pull/110700
