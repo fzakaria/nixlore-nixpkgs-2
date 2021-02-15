@@ -1,43 +1,34 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] maestral-gui: 1.3.1 -> 1.4.2
-Date: Mon, 15 Feb 2021 16:26:12 +0000
-Message-ID: <113211.patch.0e5f7c30b2dd@nixpkgs.nixlore.dev>
-In-Reply-To: <113211@nixpkgs.nixlore.dev>
-References: <113211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtorch-bin: remove dependency on nvidia_x11, fix passthru test
+Date: Mon, 15 Feb 2021 16:36:01 +0000
+Message-ID: <113210.c779334511@nixpkgs.nixlore.dev>
+In-Reply-To: <113210@nixpkgs.nixlore.dev>
+References: <113210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113211/commits/0e5f7c30b2dd374259ff5aae37b4ea04caa59d00
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113210#issuecomment-779334511
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/maestral-qt/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 113210` at 6a0a0bac run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
-index b568775481c1..0929c745b212 100644
---- a/pkgs/applications/networking/maestral-qt/default.nix
-+++ b/pkgs/applications/networking/maestral-qt/default.nix
-@@ -6,18 +6,17 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "maestral-qt";
--  version = "1.3.1";
-+  version = "1.4.2";
-   disabled = python3.pkgs.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = "maestral-qt";
-     rev = "v${version}";
--    sha256 = "sha256-2S2sa2/HVt3IRsE98PT2XwpONjaYENBzYW+ezBFrJYI=";
-+    sha256 = "sha256-cPH0wD7RL3OifDTD48x58I4qeaLALOMFnfWXjE2/lUQ=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
--    bugsnag
-     click
-     markdown2
-     maestral
+  16 packages marked as broken and skipped:
+
+- firestarter
+- forge
+- magma
+- nvtop
+- python37Packages.ignite
+- python37Packages.pycuda
+- python37Packages.pynvml
+- python37Packages.pytorchWithCuda
+- python38Packages.ignite
+- python38Packages.pycuda
+- python38Packages.pynvml
+- python38Packages.pytorchWithCuda
+- python39Packages.ignite
+- python39Packages.pycuda
+- python39Packages.pynvml
+- python39Packages.pytorchWithCuda
