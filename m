@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] perl532: 5.32.0 -> 5.32.1, perl-cross: 4c55233 -> 1.3.5
-Date: Mon, 15 Feb 2021 11:42:50 +0000
-Message-ID: <110654.c779167435@nixpkgs.nixlore.dev>
-In-Reply-To: <110654@nixpkgs.nixlore.dev>
-References: <110654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users: use proper name for per-user packages
+Date: Mon, 15 Feb 2021 11:45:25 +0000
+Message-ID: <110627.merged.1613389525@nixpkgs.nixlore.dev>
+In-Reply-To: <110627@nixpkgs.nixlore.dev>
+References: <110627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110654#issuecomment-779167435
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110627
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build hydra-unstable
+Merged into master as 2489d95c1c7411af79922076f2118474f4291108.
