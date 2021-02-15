@@ -1,15 +1,15 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clpm: 0.3.5 -> 0.3.6
-Date: Mon, 15 Feb 2021 14:11:06 +0000
-Message-ID: <112901.c779247788@nixpkgs.nixlore.dev>
-In-Reply-To: <112901@nixpkgs.nixlore.dev>
-References: <112901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.14.0 -> 0.14.1
+Date: Mon, 15 Feb 2021 14:25:06 +0000
+Message-ID: <112829.merged.1613399106@nixpkgs.nixlore.dev>
+In-Reply-To: <112829@nixpkgs.nixlore.dev>
+References: <112829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112901#issuecomment-779247788
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112829
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I've been looking into this without getting anywhere. Seems like there's something with the symbolic link to openssl that's failing. However I cannot reproduce on my computer running Ubuntu and Nix 2.3.7. Do you see any obvious errors in the derivation? I find it strange that is was working fine with version 0.3.5.
+Merged into master as f03649db6a1f2dc079004020c3287aa679769a75.
