@@ -1,37 +1,45 @@
-From: "Julien Langlois" <yourstruly@julienlanglois.me>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services/kmscon: fix systemd configuration
-Date: Mon, 15 Feb 2021 22:02:59 +0000
-Message-ID: <113237.patch.f3828c53c9b1@nixpkgs.nixlore.dev>
-In-Reply-To: <113237@nixpkgs.nixlore.dev>
-References: <113237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable kcmp() system call
+Date: Mon, 15 Feb 2021 22:04:18 +0000
+Message-ID: <113236.c779467906@nixpkgs.nixlore.dev>
+In-Reply-To: <113236@nixpkgs.nixlore.dev>
+References: <113236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113237/commits/f3828c53c9b11c11d03b7ae1c11dab2a41cc3302
-X-GitHub-Login: jflanglois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113236#issuecomment-779467906
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes https://github.com/NixOS/nixpkgs/issues/112616
----
- nixos/modules/services/ttys/kmscon.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
-index dc37f9bee4b3..4fe720bf044b 100644
---- a/nixos/modules/services/ttys/kmscon.nix
-+++ b/nixos/modules/services/ttys/kmscon.nix
-@@ -82,11 +82,8 @@ in {
-       X-RestartIfChanged=false
-     '';
- 
--    systemd.units."autovt@.service".unit = pkgs.runCommand "unit" { preferLocalBuild = true; }
--        ''
--          mkdir -p $out
--          ln -s ${config.systemd.units."kmsconvt@.service".unit}/kmsconvt@.service $out/autovt@.service
--        '';
-+    systemd.suppressedSystemUnits = [ "autovt@.service" ];
-+    systemd.units."kmsconvt@.service".aliases = [ "autovt@.service" ];
- 
-     systemd.services.systemd-vconsole-setup.enable = false;
- 
+I've verified that everything <=4.14 has no config changes. The config changes for the Linux >=4.19 default config look like this:
+```
+--- config-4.19-old	2021-02-15 23:01:28.626391734 +0100
++++ result	1970-01-01 01:00:01.000000000 +0100
+@@ -155,7 +155,7 @@
+ CONFIG_USER_NS=y
+ CONFIG_PID_NS=y
+ CONFIG_NET_NS=y
+-# CONFIG_CHECKPOINT_RESTORE is not set
++CONFIG_CHECKPOINT_RESTORE=y
+ CONFIG_SCHED_AUTOGROUP=y
+ # CONFIG_SYSFS_DEPRECATED is not set
+ CONFIG_RELAY=y
+@@ -998,6 +998,7 @@
+ CONFIG_CLEANCACHE=y
+ CONFIG_FRONTSWAP=y
+ # CONFIG_CMA is not set
++# CONFIG_MEM_SOFT_DIRTY is not set
+ CONFIG_ZSWAP=y
+ CONFIG_ZPOOL=y
+ CONFIG_ZBUD=y
+@@ -8095,7 +8096,7 @@
+ CONFIG_PROC_KCORE=y
+ CONFIG_PROC_SYSCTL=y
+ CONFIG_PROC_PAGE_MONITOR=y
+-# CONFIG_PROC_CHILDREN is not set
++CONFIG_PROC_CHILDREN=y
+ CONFIG_KERNFS=y
+ CONFIG_SYSFS=y
+ CONFIG_TMPFS=y
+```
