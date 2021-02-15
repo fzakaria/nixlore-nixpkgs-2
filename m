@@ -1,17 +1,23 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 0.155.1 -> 0.155.2
-Date: Mon, 15 Feb 2021 19:50:00 +0000
-Message-ID: <112899.r590723564@nixpkgs.nixlore.dev>
-In-Reply-To: <112899@nixpkgs.nixlore.dev>
-References: <112899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
+Date: Mon, 15 Feb 2021 20:28:35 +0000
+Message-ID: <112909.c779434180@nixpkgs.nixlore.dev>
+In-Reply-To: <112909@nixpkgs.nixlore.dev>
+References: <112909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112899#pullrequestreview-590723564
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909#issuecomment-779434180
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Will continue to look into this when time permits.
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+`vscx/ms-vsliveshare-vsliveshare: 1.0.2902` does not work with vscode >= 1.53.0.
+
+When attempting to authenticate:
+
+![image](https://user-images.githubusercontent.com/4519234/107990378-5e280c00-6fa2-11eb-9b3d-0d142cf90365.png)
+
+`vscx/ms-vsliveshare-vsliveshare: 1.0.2902` still works on vscode 1.52.1.
