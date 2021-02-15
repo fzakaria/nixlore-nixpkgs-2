@@ -1,20 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jflanglois" <jflanglois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapFish: fix singleton expansion in shell init
-Date: Mon, 15 Feb 2021 21:58:29 +0000
-Message-ID: <113232.c779466120@nixpkgs.nixlore.dev>
-In-Reply-To: <113232@nixpkgs.nixlore.dev>
-References: <113232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/services/kmscon: fix systemd configuration
+Date: Mon, 15 Feb 2021 22:02:58 +0000
+Message-ID: <113237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113232#issuecomment-779466120
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113237
+X-GitHub-Login: jflanglois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113232` at 9c62b915 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+This fixes https://github.com/NixOS/nixpkgs/issues/112616. The solution here follows the approach documented in the [Arch Linux wiki](https://wiki.archlinux.org/index.php/KMSCON#Install).
 
-  2 packages built:
+###### Things done
 
-- fishPlugins.fishtape <https://gist.github.com/0ddd91f2f439785d9d0ef558f305b70f>
-- fishPlugins.pure <https://gist.github.com/6a97557cabfac480d25d799f00262e6b>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113237
+base-commit: c70a8c8d9252a59f8ccc0c32a62b022ab58f1ff6
