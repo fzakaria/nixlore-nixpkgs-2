@@ -1,29 +1,50 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
-Date: Mon, 15 Feb 2021 11:34:21 +0000
-Message-ID: <110491.rc576128529@nixpkgs.nixlore.dev>
-In-Reply-To: <110491.rc575142288@nixpkgs.nixlore.dev>
-References: <110491@nixpkgs.nixlore.dev> <110491.rc575142288@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Mon, 15 Feb 2021 14:14:15 +0000
+Message-ID: <110184.c779249387@nixpkgs.nixlore.dev>
+In-Reply-To: <110184@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r576128529
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#issuecomment-779249387
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -2,34 +2,126 @@
-> [...]
-> +Agda is available as the [agda](https://search.nixos.org/packages?channel=unstable&show=agda&from=0&size=30&sort=relevance&query=agda)
-> +package and can be installed using `nix-env` although creating a `shell.nix` file in your project is preffered
-> +
->  ```
-> -$ nix-env -iA agda
-> +{ nixpkgs ? <nixpkgs> }:
-> +with (import nixpkgs {});
-> +stdenv.mkDerivation {
+Result of `nixpkgs-review pr 110184` [1](https://github.com/Mic92/nixpkgs-review)
 
-> That, or an entry in agda.readthedocs.io. The nixpkgs manual should probably not start to introduce general concepts in the middle of a language specific section. But you can of course link to other parts in the manual that explains `nix-shell` and `mkShell` (or even write that part, if it's missing), and then go on using them here without introducing them here.
+  1 package marked as broken and skipped:
 
-Maybe referencing/improving the nixpkgs manual is the overall better approach. I'll dig into that.
+- ocamlPackages.wodan-irmin
+
+  28 packages built:
+
+- ocamlPackages.carton
+- ocamlPackages.carton-git
+- ocamlPackages.carton-lwt
+- ocamlPackages.decompress
+- ocamlPackages.duff
+- ocamlPackages.encore
+- ocamlPackages.git
+- ocamlPackages.git-cohttp
+- ocamlPackages.git-cohttp-mirage
+- ocamlPackages.git-cohttp-unix
+- ocamlPackages.git-unix
+- ocamlPackages.imagelib
+- ocamlPackages.index
+- ocamlPackages.irmin
+- ocamlPackages.irmin-chunk
+- ocamlPackages.irmin-containers
+- ocamlPackages.irmin-fs
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-http
+- ocamlPackages.irmin-layers
+- ocamlPackages.irmin-mirage
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.irmin-pack
+- ocamlPackages.irmin-test
+- ocamlPackages.irmin-unix
+- ocamlPackages.ppx_irmin
