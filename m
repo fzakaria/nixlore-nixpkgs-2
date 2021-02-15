@@ -1,19 +1,31 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard: 0.9.1 -> 0.9.2
-Date: Mon, 15 Feb 2021 09:16:37 +0000
-Message-ID: <113182.c779080049@nixpkgs.nixlore.dev>
-In-Reply-To: <113182@nixpkgs.nixlore.dev>
-References: <113182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcsi: 7.0.12 -> 7.0.13
+Date: Mon, 15 Feb 2021 09:20:23 +0000
+Message-ID: <113184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113182#issuecomment-779080049
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113184
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+###### Things done
 
-- starboard
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113184
+base-commit: ceee96345dede1770333e5c8fed14cef19c7d33e
