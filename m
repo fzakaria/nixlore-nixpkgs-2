@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "suvash" <suvash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: guard desktop file removal
-Date: Mon, 15 Feb 2021 20:54:29 +0000
-Message-ID: <113189.merged.1613422469@nixpkgs.nixlore.dev>
-In-Reply-To: <113189@nixpkgs.nixlore.dev>
-References: <113189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-gcr: 2.0.2 -> 2.0.4
+Date: Mon, 15 Feb 2021 20:59:23 +0000
+Message-ID: <113070.r590749580@nixpkgs.nixlore.dev>
+In-Reply-To: <113070@nixpkgs.nixlore.dev>
+References: <113070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113189
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113070#pullrequestreview-590749580
+X-GitHub-Login: suvash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c70a8c8d9252a59f8ccc0c32a62b022ab58f1ff6.
+Approved.
+
+Reviewed-by: suvash <suvash@users.noreply.github.com>
