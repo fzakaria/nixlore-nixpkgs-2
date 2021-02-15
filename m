@@ -1,77 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pythonPackages.desktop-notifier: init at 3.2.0
-Date: Mon, 15 Feb 2021 16:26:06 +0000
-Message-ID: <113211.patch.f9e53c5ad6e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pythonPackages.survey: 3.1.1 -> 3.4.2
+Date: Mon, 15 Feb 2021 16:26:07 +0000
+Message-ID: <113211.patch.badd0e4b9543@nixpkgs.nixlore.dev>
 In-Reply-To: <113211@nixpkgs.nixlore.dev>
 References: <113211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113211/commits/f9e53c5ad6e5e8a6fe5d309827c3d1e9dd5cca4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113211/commits/badd0e4b95436faca4517270bb906b9f98a7b954
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktop-notifier/default.nix              | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/desktop-notifier/default.nix
+ pkgs/development/python-modules/survey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-new file mode 100644
-index 000000000000..83deaed67a08
---- /dev/null
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, stdenv
-+, packaging
-+, importlib-resources
-+, dbus-next
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "desktop-notifier";
-+  version = "3.2.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-D8/amC6SwXkm8Ao8G2Vn9FNpbqyFJFBUVcngkW5g8k0=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    packaging
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    importlib-resources
-+  ] ++ lib.optionals stdenv.isLinux [
-+    dbus-next
-+  ];
-+
-+  # no tests available, do the imports check instead
-+  doCheck = false;
-+  pythonImportsCheck = [ "desktop_notifier" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/samschott/desktop-notifier";
-+    description = "A Python library for cross-platform desktop notifications";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sfrijters ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9442898c16e5..cdb26cfaf4df 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1708,6 +1708,8 @@ in {
+diff --git a/pkgs/development/python-modules/survey/default.nix b/pkgs/development/python-modules/survey/default.nix
+index 436127fae9c4..99a2d85aaa2b 100644
+--- a/pkgs/development/python-modules/survey/default.nix
++++ b/pkgs/development/python-modules/survey/default.nix
+@@ -6,11 +6,11 @@
  
-   deskcon = callPackage ../development/python-modules/deskcon { };
+ buildPythonPackage rec {
+   pname = "survey";
+-  version = "3.1.1";
++  version = "3.4.2";
  
-+  desktop-notifier = callPackage ../development/python-modules/desktop-notifier { };
-+
-   detox = throw "detox is no longer maintained, and was broken since may 2019"; # added 2020-07-04
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-R/PfXW/CnqYiOWbCxPAYwneg6j6CLvdIpITZ2eIXn+M=";
++    sha256 = "sha256-aF7ZS5oxeIOb7mJsrusdc3HefcPE+3OTXcJB/pjJxFY=";
+   };
  
-   devolo-home-control-api = callPackage ../development/python-modules/devolo-home-control-api { };
+   propagatedBuildInputs = [
