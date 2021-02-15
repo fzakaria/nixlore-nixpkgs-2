@@ -1,19 +1,15 @@
-From: "JakDar" <JakDar@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zap: 2.7.0 -> 2.10.0
-Date: Mon, 15 Feb 2021 22:16:09 +0000
-Message-ID: <113164.c779471541@nixpkgs.nixlore.dev>
-In-Reply-To: <113164@nixpkgs.nixlore.dev>
-References: <113164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Mon, 15 Feb 2021 22:20:03 +0000
+Message-ID: <113230.c779472839@nixpkgs.nixlore.dev>
+In-Reply-To: <113230@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113164#issuecomment-779471541
-X-GitHub-Login: JakDar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-779472839
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on NixOS (which required some fixing (sic)) .
-
-Unfortunately right now first run of `zap` on new machine creates `$HOME/.ZAP` and copies default config (and probably other files)  from `$out/share/xml`. As files in nix store have no write permissions, copied config doesn't have them either, so `zap` fails to edit default config (copied to `$HOME/.ZAP/config.xml`) exiting with error. 
-We can still run `zap` with  `sudo`, but that is not an ideal solution. 
-Would be glad to accept some hints about how to make default config preserve original file permissions 😉
+Turns out I disabled sandboxing in my VM and forgot about it. Added `patchelf` similar to Rust, let's see if it helps ofborg as much as it does locally.
