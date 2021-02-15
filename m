@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-{language-server,tooling,review}: Update versions
-Date: Mon, 15 Feb 2021 17:40:57 +0000
-Message-ID: <113018.c779368682@nixpkgs.nixlore.dev>
-In-Reply-To: <113018@nixpkgs.nixlore.dev>
-References: <113018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: use assert for checking goPackagePath
+Date: Mon, 15 Feb 2021 17:51:14 +0000
+Message-ID: <113046.c779373262@nixpkgs.nixlore.dev>
+In-Reply-To: <113046@nixpkgs.nixlore.dev>
+References: <113046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113018#issuecomment-779368682
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113046#issuecomment-779373262
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build elmPackages
+@GrahamcOfBorg build pet
