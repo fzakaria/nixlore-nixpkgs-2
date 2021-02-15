@@ -1,33 +1,51 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luna-icons: 0.9.2 -> 1.0
-Date: Mon, 15 Feb 2021 13:21:25 +0000
-Message-ID: <113200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luna-icons: 0.9.2 -> 1.0
+Date: Mon, 15 Feb 2021 13:21:26 +0000
+Message-ID: <113200.patch.98ebc85aa439@nixpkgs.nixlore.dev>
+In-Reply-To: <113200@nixpkgs.nixlore.dev>
+References: <113200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113200/commits/98ebc85aa439850640ab7a53d02f386bd7b0c065
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.0](https://github.com/darkomarko42/Luna-Icons/releases/tag/1.0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113200
-base-commit: 2489d95c1c7411af79922076f2118474f4291108
+ pkgs/data/icons/luna-icons/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
+index b3513818df87..5c44619e02dd 100644
+--- a/pkgs/data/icons/luna-icons/default.nix
++++ b/pkgs/data/icons/luna-icons/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "luna-icons";
+-  version = "0.9.2";
++  version = "1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "0ajx7yjkgj5ynbjmd6k3cldjn0qr51h6k80hjgr7vqd0ybyylh5p";
++    sha256 = "1gggsd7scf15vrpgzvskx4p3jifnjdx0aqndqhvpc6ksdbh3nzqd";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,12 +35,6 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/share/icons
+     cp -a Luna* $out/share/icons
+ 
+-    # remove files with spaces in the name, otherwise
+-    # gtk-update-icon-cache fails with the message "The generated cache
+-    # was invalid"
+-    # https://github.com/darkomarko42/Luna-Icons/issues/2
+-    rm "$out/share/icons/Luna/scalable/apps/yast-checkmedia (copia).svg"
+-
+     for theme in $out/share/icons/*; do
+       gtk-update-icon-cache "$theme"
+     done
