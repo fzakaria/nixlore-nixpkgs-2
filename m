@@ -1,21 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch: add compute capabilities for CUDA 11
-Date: Mon, 15 Feb 2021 16:03:52 +0000
-Message-ID: <113207.c779316216@nixpkgs.nixlore.dev>
-In-Reply-To: <113207@nixpkgs.nixlore.dev>
-References: <113207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickjs: 2019-12-21 -> 2020-11-08
+Date: Mon, 15 Feb 2021 16:12:07 +0000
+Message-ID: <113209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113207#issuecomment-779316216
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113209
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113207` at 9e5af7c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages marked as broken and skipped:
+Just a regular bump. The removed lines in the build script are because (apparently) qjsbn and qjsbnc have been removed.
 
-- python37Packages.pytorchWithCuda
-- python38Packages.pytorchWithCuda
-- python39Packages.pytorchWithCuda
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113209
+base-commit: a0b10452c6a06c493701391035adea999e90786b
