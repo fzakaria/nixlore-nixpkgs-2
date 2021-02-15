@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: redirect /.well-known/*dav to https url
-Date: Mon, 15 Feb 2021 18:05:43 +0000
-Message-ID: <113187.c779379495@nixpkgs.nixlore.dev>
-In-Reply-To: <113187@nixpkgs.nixlore.dev>
-References: <113187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_bootstrap: remove top-level attribute
+Date: Mon, 15 Feb 2021 18:06:35 +0000
+Message-ID: <113113.merged.1613412395@nixpkgs.nixlore.dev>
+In-Reply-To: <113113@nixpkgs.nixlore.dev>
+References: <113113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113187#issuecomment-779379495
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113113
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as 08327493801e12217891826604c2812e7f48eb28.
+Merged into master as d9be3c767cbc2551f3e041add8b1a00ac10e8b21.
