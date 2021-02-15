@@ -1,33 +1,22 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualization/amazon-init: enable option
-Date: Mon, 15 Feb 2021 19:52:21 +0000
-Message-ID: <112332.r590724487@nixpkgs.nixlore.dev>
-In-Reply-To: <112332@nixpkgs.nixlore.dev>
-References: <112332@nixpkgs.nixlore.dev>
+Subject: Re: Firefox hardware video acceleration failes due to missing kcmp() system call
+Date: Mon, 15 Feb 2021 21:16:20 +0000
+Message-ID: <112082.c779451111@nixpkgs.nixlore.dev>
+In-Reply-To: <112082@nixpkgs.nixlore.dev>
+References: <112082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112332#pullrequestreview-590724487
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112082#issuecomment-779451111
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So `CHECKPOINT_RESTORE` was removed from `EXPERT` with this commit, which landed in Linux 4.19:
+```
+commit 5cb366bb3a746f6b06ea086b322e21e345401c9d
+Author: Adrian Reber <adrian@lisas.de>
+Date:   Tue Aug 21 22:01:17 2018 -0700
 
-Adding the enable option is a good thing, as I said. Have a formal approval.
-
-If the script isn't useful or good, then what's the point of having it in the first place. Here's a few thoughts I've had during our time relying on it at work.
-
-I think the idea behind it is a good one (add some channels, deploy a nix expression), but the current implementation is somewhat lacking.
-
-It might not be desirable to run `nixos-rebuild` every time the server boots, for various reasons.
-
-Updating instance meta-data is cumbersome and can't be done while the instance is running, so updating the deployed nix expression is harder than it needs to be.
-
-This unit should also arguably be an opt-in rather than a default when importing the `amazon-image` profile.
-
-For your particular use case, you can just add an ad-hoc systemd unit that does whatever it is you need done. No need to mess with `amazon-init` other than disabling it.
-
-And if you'll forgive a little shilling, if you happen to be looking for better ways to deploy server configurations, why not have a look at [deploy-rs](https://github.com/serokell/deploy-rs/)?
-
-Reviewed-by: mkaito <mkaito@users.noreply.github.com>
+    init/Kconfig: remove EXPERT from CHECKPOINT_RESTORE
+ ```
