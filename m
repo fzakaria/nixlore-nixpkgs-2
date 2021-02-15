@@ -1,23 +1,15 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
-Date: Mon, 15 Feb 2021 20:28:35 +0000
-Message-ID: <112909.c779434180@nixpkgs.nixlore.dev>
-In-Reply-To: <112909@nixpkgs.nixlore.dev>
-References: <112909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: set knownVulnerabilities
+Date: Mon, 15 Feb 2021 20:30:09 +0000
+Message-ID: <113054.c779434717@nixpkgs.nixlore.dev>
+In-Reply-To: <113054@nixpkgs.nixlore.dev>
+References: <113054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909#issuecomment-779434180
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054#issuecomment-779434717
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will continue to look into this when time permits.
-
-`vscx/ms-vsliveshare-vsliveshare: 1.0.2902` does not work with vscode >= 1.53.0.
-
-When attempting to authenticate:
-
-![image](https://user-images.githubusercontent.com/4519234/107990378-5e280c00-6fa2-11eb-9b3d-0d142cf90365.png)
-
-`vscx/ms-vsliveshare-vsliveshare: 1.0.2902` still works on vscode 1.52.1.
+go 1.16 hasn't been released so `go_1_14` isn't EOL yet.
