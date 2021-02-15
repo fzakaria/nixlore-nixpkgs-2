@@ -1,22 +1,34 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winePackages: enable mingwSupport in base build
-Date: Mon, 15 Feb 2021 15:24:44 +0000
-Message-ID: <113146.c779291818@nixpkgs.nixlore.dev>
-In-Reply-To: <113146@nixpkgs.nixlore.dev>
-References: <113146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioesphomeapi: 2.6.4 -> 2.6.5
+Date: Mon, 15 Feb 2021 15:26:40 +0000
+Message-ID: <113206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113146#issuecomment-779291818
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113206
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess this is needed to compile wine DLLs in the windows PE format, probably to appeal anti-cheat ~mal~software?
-> Can you put the reason for this change in the commit message?
+###### Motivation for this change
+Update to latest upstream release 2.6.5
 
-Yep, I'll add it to the commit message.
+Change log: https://github.com/esphome/aioesphomeapi/releases/tag/v2.6.5
 
-> Interestingly, the closure size is actually decreasing with this change. Is this the result of stripping?
+###### Things done
 
-Both ELFs & PEs are being stripped now and that should cause a decrease overall, even without this option. It just seems like wine is producing smaller binaries when generating PEs (without debug info), but it takes longer to compile. There is no difference in closure dependencies.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113206
+base-commit: a0b10452c6a06c493701391035adea999e90786b
