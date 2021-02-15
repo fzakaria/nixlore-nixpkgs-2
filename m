@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qemu-5.2.0 build on unstable possibly broken.
-Date: Mon, 15 Feb 2021 21:00:29 +0000
-Message-ID: <111651.c779445348@nixpkgs.nixlore.dev>
-In-Reply-To: <111651@nixpkgs.nixlore.dev>
-References: <111651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add keepassxc
+Date: Mon, 15 Feb 2021 21:09:07 +0000
+Message-ID: <111642.c779448199@nixpkgs.nixlore.dev>
+In-Reply-To: <111642@nixpkgs.nixlore.dev>
+References: <111642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111651#issuecomment-779445348
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111642#issuecomment-779448199
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/113189 merged, this can be closed?
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
