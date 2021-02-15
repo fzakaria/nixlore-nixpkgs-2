@@ -1,46 +1,84 @@
-From: "Julian Stecklina" <js@alien8.de>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: enable kcmp() system call
-Date: Mon, 15 Feb 2021 21:53:16 +0000
-Message-ID: <113236.patch.4c73c02917f0@nixpkgs.nixlore.dev>
-In-Reply-To: <113236@nixpkgs.nixlore.dev>
-References: <113236@nixpkgs.nixlore.dev>
+Subject: Re: linkerd-unstable contains no binary
+Date: Mon, 15 Feb 2021 21:54:53 +0000
+Message-ID: <113218.c779464928@nixpkgs.nixlore.dev>
+In-Reply-To: <113218@nixpkgs.nixlore.dev>
+References: <113218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113236/commits/4c73c02917f0fb65cb89b5df79d645280783d1f3
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113218#issuecomment-779464928
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 2020, Mesa requires the kcmp() system call to be available for
-some of its functionality. At the moment, this system call is enabled
-when CHECKPOINT_RESTORE is enabled in the Linux kernel. This option is
-also enabled by default in Fedora and Debian.
+Have tried this after looking at upstream's build process:
 
-This patch enables CHECKPOINT_RESTORE by default on all kernel
-versions where it is not marked as EXPERT, i.e. everything after and
-including 4.19.
-
-Fixes #112082.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index c71fdc327358..d108a24e0ce8 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -637,7 +637,12 @@ let
-       XZ_DEC_TEST              = option no;
-     };
+```diff
+diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
+index 63e4e59ff45..fa79162b476 100644
+--- a/pkgs/applications/networking/cluster/linkerd/default.nix
++++ b/pkgs/applications/networking/cluster/linkerd/default.nix
+@@ -1,21 +1,35 @@
+ { stdenv, fetchFromGitHub, buildGoModule }:
  
--    criu = optionalAttrs (features.criu or false) ({
-+    criu = if (versionAtLeast version "4.19") then {
-+      # Unconditionally enabled, because it is required for CRIU and
-+      # it provides the kcmp() system call that Mesa depends on.
-+      CHECKPOINT_RESTORE  = yes;
-+    } else optionalAttrs (features.criu or false) ({
-+      # For older kernels, CHECKPOINT_RESTORE is hidden behind EXPERT.
-       EXPERT              = yes;
-       CHECKPOINT_RESTORE  = yes;
-     } // optionalAttrs (features.criu_revert_expert or true) {
++let
++  version = "2.9.3";
++in
+ buildGoModule {
+-  pname = "linkerd-unstable";
+-  version = "2020-05-01";
++  pname = "linkerd";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "linkerd";
+     repo = "linkerd2";
+-    rev = "9e9f3bb1e2aeab8cf20f98f5cad159bbb6f24883";
+-    sha256 = "1pvj31wz1klwhcqga1m8kixdqsxwmppp9ix6r3wpp4dwfig45fm0";
++    rev = "stable-${version}";
++    sha256 = "0vdp40c608l8v748fwblk6hbpscp9xnf00y12frnxc1c1mb6n34y";
+   };
+ 
+-  vendorSha256 = "0vls58ld50jca5yn73kvg3lx4z83cc7skky54a90pkbj737y58pz";
++  vendorSha256 = "07k1vm93zga95hgcrf7na12gwv66n9qy9q65n010d6zsp0kiggpc";
+ 
+-  doCheck = false;
++  preBuild = ''
++    go generate -mod=readonly ./pkg/charts/static
++    go generate -mod=readonly ./jaeger/static
++    go generate -mod=readonly ./multicluster/static
++    go generate -mod=readonly ./viz/static
++  '';
+ 
+-  subPackages = [ "cli/cmd" ];
++  buildFlagsArray = [ "-tags=prod" ];
++
++  runVend = true; # same thing without
++
++  doCheck = true;
++
++  subPackages = [ "cli" ];
+ 
+   meta = with stdenv.lib; {
+     description = "A service mesh for Kubernetes and beyond";
+```
+
+It fails with
+
+```
+these derivations will be built:
+  /nix/store/sybpyyfwa4mrpw1mlf4blqcl1dm53brz-linkerd-2.9.3.drv
+building '/nix/store/sybpyyfwa4mrpw1mlf4blqcl1dm53brz-linkerd-2.9.3.drv'...
+unpacking sources
+unpacking source archive /nix/store/670vn27gxxrdbrk8lkk4vswh3p1wgjfz-source
+source root is source
+patching sources
+configuring
+building
+go: contrib.go.opencensus.io/exporter/ocagent@v0.6.0: module lookup disabled by GOPROXY=off
+builder for '/nix/store/sybpyyfwa4mrpw1mlf4blqcl1dm53brz-linkerd-2.9.3.drv' failed with exit code 1
+error: build of '/nix/store/sybpyyfwa4mrpw1mlf4blqcl1dm53brz-linkerd-2.9.3.drv' failed
+```
+
+It seems like go is not happy with the vendored version of that package and is trying to resolve it again
