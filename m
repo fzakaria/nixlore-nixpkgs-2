@@ -1,22 +1,22 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-session: Fix 2 minute shutdown delay
-Date: Mon, 15 Feb 2021 03:03:02 +0000
-Message-ID: <113171.rc575919523@nixpkgs.nixlore.dev>
-In-Reply-To: <113171.rc575919075@nixpkgs.nixlore.dev>
-References: <113171@nixpkgs.nixlore.dev> <113171.rc575919075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows/labels.yml: label PRs
+Date: Mon, 15 Feb 2021 03:10:58 +0000
+Message-ID: <113077.rc575921169@nixpkgs.nixlore.dev>
+In-Reply-To: <113077.patch.2ec40a83807f@nixpkgs.nixlore.dev>
+References: <113077@nixpkgs.nixlore.dev> <113077.patch.2ec40a83807f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113171#discussion_r575919523
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113077#discussion_r575921169
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
-> @@ -21,6 +22,10 @@ stdenv.mkDerivation rec {
->        grep = "${gnugrep}/bin/grep";
->        bash = "${bash}/bin/bash";
->      })
-> +    (fetchpatch {
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -0,0 +1,14 @@
+> +name: "Label PR"
+> +
+> +on:
+> +  pull_request_target:
 
-Updated.
+should we use just `pull_request`? https://securitylab.github.com/research/github-actions-preventing-pwn-requests actions/labels changed to `pull_request_target` to allow forked PRs also receive these labels, which doesn't seem the case for nixpkgs https://github.com/actions/labeler/issues/121#issuecomment-768239617
