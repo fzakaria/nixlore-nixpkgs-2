@@ -1,32 +1,34 @@
-From: "daniel" <d.kahlenberg@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: guard desktop file removal
-Date: Mon, 15 Feb 2021 10:55:52 +0000
-Message-ID: <113189.patch.e74ae54da586@nixpkgs.nixlore.dev>
-In-Reply-To: <113189@nixpkgs.nixlore.dev>
-References: <113189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mastodon: enable hardening mode
+Date: Mon, 15 Feb 2021 10:56:57 +0000
+Message-ID: <113190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113189/commits/e74ae54da58655d9a348e4324dcffaa7d831dbe3
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113190
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The qemu.desktop file should only be attempted to be removed if available.
----
- pkgs/applications/virtualization/qemu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Enable hardening mode.
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index d83c6d350e2e..8f6b1ed9a922 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -143,7 +143,7 @@ stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     # the .desktop is both invalid and pointless
--    rm -f $out/share/applications/qemu.desktop
-+    test -e $out/share/applications/qemu.desktop && rm -f $out/share/applications/qemu.desktop
- 
-     # copy qemu-ga (guest agent) to separate output
-     mkdir -p $ga/bin
+cc @erictapen
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113190
+base-commit: 7ccfe2be6ad9a5202e62cfba6b1c50601010bbad
