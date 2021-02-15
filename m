@@ -1,17 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rakudo: 2020.11 -> 2020.12
-Date: Mon, 15 Feb 2021 08:52:57 +0000
-Message-ID: <107243.c779065332@nixpkgs.nixlore.dev>
-In-Reply-To: <107243@nixpkgs.nixlore.dev>
-References: <107243@nixpkgs.nixlore.dev>
+Subject: Re: Per-user packages fail to install with altered user.name
+Date: Mon, 15 Feb 2021 11:17:00 +0000
+Message-ID: <107353.c779153523@nixpkgs.nixlore.dev>
+In-Reply-To: <107353@nixpkgs.nixlore.dev>
+References: <107353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107243#issuecomment-779065332
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107353#issuecomment-779153523
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any chance to see `rakudo-packages.nix` ?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah that would be nice, I did make some efforts on this [here](https://github.com/stigtsp/nur/tree/rakuPackage/pkgs/rakudo) but didn't get around to finishing it, there is also another effort here https://github.com/chloekek/raku-nix
+https://discourse.nixos.org/t/prs-ready-for-review/3032/466
