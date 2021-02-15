@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: 1.40.0 -> 1.41.0
-Date: Mon, 15 Feb 2021 03:01:48 +0000
-Message-ID: <113168.merged.1613358108@nixpkgs.nixlore.dev>
-In-Reply-To: <113168@nixpkgs.nixlore.dev>
-References: <113168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-session: Fix 2 minute shutdown delay
+Date: Mon, 15 Feb 2021 03:03:02 +0000
+Message-ID: <113171.rc575919523@nixpkgs.nixlore.dev>
+In-Reply-To: <113171.rc575919075@nixpkgs.nixlore.dev>
+References: <113171@nixpkgs.nixlore.dev> <113171.rc575919075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113168
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113171#discussion_r575919523
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e1508e7940a832eea02abc4589a703c900b3a7a5.
+> diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+> @@ -21,6 +22,10 @@ stdenv.mkDerivation rec {
+>        grep = "${gnugrep}/bin/grep";
+>        bash = "${bash}/bin/bash";
+>      })
+> +    (fetchpatch {
+
+Updated.
