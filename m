@@ -1,21 +1,15 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linkerd-unstable contains no binary
-Date: Mon, 15 Feb 2021 17:35:09 +0000
-Message-ID: <113218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.335 -> 0.344
+Date: Mon, 15 Feb 2021 17:37:14 +0000
+Message-ID: <113125.c779366912@nixpkgs.nixlore.dev>
+In-Reply-To: <113125@nixpkgs.nixlore.dev>
+References: <113125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113218
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113125#issuecomment-779366912
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The output of linkerd-unstable contains no binaries
-
-**Notify maintainers**
-
-@Gonzih
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/113218
+Awesome, thank you for the quick review and merge! :-)
