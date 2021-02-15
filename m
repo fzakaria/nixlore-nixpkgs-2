@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.capstone: aarch64 platform name
-Date: Sun, 14 Feb 2021 23:59:42 +0000
-Message-ID: <110548.merged.1613347182@nixpkgs.nixlore.dev>
-In-Reply-To: <110548@nixpkgs.nixlore.dev>
-References: <110548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
+Date: Mon, 15 Feb 2021 01:02:38 +0000
+Message-ID: <110491.rc575895831@nixpkgs.nixlore.dev>
+In-Reply-To: <110491.rc575149490@nixpkgs.nixlore.dev>
+References: <110491@nixpkgs.nixlore.dev> <110491.rc575149490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110548
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r575895831
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49414d2ac48ec2b4db52202886bf5f981ca5ed27.
+> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+> @@ -2,34 +2,126 @@
+>  
+>  ## How to use Agda
+>  
+> -Agda can be installed from `agda`:
+> +Agda is available as the [agda](https://search.nixos.org/packages?channel=unstable&show=agda&from=0&size=30&sort=relevance&query=agda)
+> +package and can be installed using `nix-env` although creating a `shell.nix` file in your project is preffered
+
+I put it in my `configuration.nix`
