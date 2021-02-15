@@ -1,33 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uvloop: 0.15.0 -> 0.15.1
-Date: Mon, 15 Feb 2021 17:58:47 +0000
-Message-ID: <113219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uvloop: 0.15.0 -> 0.15.1
+Date: Mon, 15 Feb 2021 17:58:48 +0000
+Message-ID: <113219.patch.06b323d4dffc@nixpkgs.nixlore.dev>
+In-Reply-To: <113219@nixpkgs.nixlore.dev>
+References: <113219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113219/commits/06b323d4dffca377b3d60df945d8418f0470c14e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/MagicStack/uvloop/releases/tag/v0.15.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113219
-base-commit: 274109a8d6fe1fbde896e94e7e88133e36b4e250
+ pkgs/development/python-modules/uvloop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 27f7b68fe89c..1bc73a37734f 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -15,12 +15,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "uvloop";
+-  version = "0.15.0";
++  version = "0.15.1";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0rfhr84km8k5gj0036b2pznwmc8macx56vkxc3aksvns95dksl0s";
++    sha256 = "1p33xfzcy60qqca3rplzbh8h4x7x9l77vi6zbyy9md5z2a0q4ikq";
+   };
+ 
+   buildInputs = [
