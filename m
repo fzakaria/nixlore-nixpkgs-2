@@ -1,15 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: darwin fixes
-Date: Mon, 15 Feb 2021 03:43:23 +0000
-Message-ID: <112440.c778917948@nixpkgs.nixlore.dev>
-In-Reply-To: <112440@nixpkgs.nixlore.dev>
-References: <112440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyxbe: init at 0.0.2, python3Packages.angr: init at 9.0.5739
+Date: Mon, 15 Feb 2021 11:49:45 +0000
+Message-ID: <112434.rc576137159@nixpkgs.nixlore.dev>
+In-Reply-To: <112434.rc573530225@nixpkgs.nixlore.dev>
+References: <112434@nixpkgs.nixlore.dev> <112434.rc573530225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112440#issuecomment-778917948
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112434#discussion_r576137159
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the darwin build in master, so a merge would be welcome: https://hydra.nixos.org/build/135953105
+> diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  checkInputs = [
+> +    nose
+> +    pytestCheckHook
+> +  ];
+> +
+> +  # Place test binaries in the right location
+> +  preCheck = ''
+> +    cp -r ${binaries} /build/binaries
+
+The tests are expecting that the files are there. We could move them and patch the location here and later in `angr`.
