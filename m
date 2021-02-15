@@ -1,27 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "arthurteisseire" <arthurteisseire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: enable sandbox mode
-Date: Mon, 15 Feb 2021 18:08:54 +0000
-Message-ID: <113100.rc576359022@nixpkgs.nixlore.dev>
-In-Reply-To: <113100.rc576321178@nixpkgs.nixlore.dev>
-References: <113100@nixpkgs.nixlore.dev> <113100.rc576321178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-sha: init at 1.13
+Date: Mon, 15 Feb 2021 18:09:36 +0000
+Message-ID: <113221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113100#discussion_r576359022
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113221
+X-GitHub-Login: arthurteisseire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -392,8 +389,39 @@ in
-> [...]
-> +            # Capabilities
-> +            CapabilityBoundingSet = "";
-> +            # Security
-> +            NoNewPrivileges = true;
-> +            # Sandboxing
-> +            ProtectSystem = "strict";
-> +            ProtectHome = true;
-> +            PrivateTmp = false; # Fixme, nixos/tests/postgresql-wal-receiver uses the /tmp directory for test.
+###### Motivation for this change
+Haxe version 4.1.5 needs this Ocaml module to be built.
+I successfully build Haxe 4.1.5 locally with this ocaml-sha package.
 
-Now there is no idea how to fix the test.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113221
+base-commit: f1bb633034222cc151d92dffe9dba438016c9e68
