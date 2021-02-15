@@ -1,70 +1,31 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_5_11: init at 5.11
-Date: Mon, 15 Feb 2021 11:51:40 +0000
-Message-ID: <113194.patch.1baa8c4bba20@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linuxPackages_latest: Use kernel 5.11
+Date: Mon, 15 Feb 2021 11:51:41 +0000
+Message-ID: <113194.patch.33cd29d13773@nixpkgs.nixlore.dev>
 In-Reply-To: <113194@nixpkgs.nixlore.dev>
 References: <113194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113194/commits/1baa8c4bba20ef739b449dd6fab98ebd0ae675cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113194/commits/33cd29d1377338853b6ec65942b51c77fa3619a2
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.11.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  8 ++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/os-specific/linux/kernel/linux-5.11.nix
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.11.nix b/pkgs/os-specific/linux/kernel/linux-5.11.nix
-new file mode 100644
-index 000000000000..b7603c174a47
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/linux-5.11.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPackages, fetchurl, perl, buildLinux, modDirVersionArg ? null, ... } @ args:
-+
-+with lib;
-+
-+buildLinux (args // rec {
-+  version = "5.11";
-+
-+  # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-+  modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-+
-+  # branchVersion needs to be x.y
-+  extraMeta.branch = versions.majorMinor version;
-+
-+  src = fetchurl {
-+    url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
-+    sha256 = "1d37w0zvmf8c1l99xvy1hy6p55icjhmbsv7f0amxy2nly1a7pw04";
-+  };
-+} // (args.argsOverride or {}))
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index beeecbea57ef..70fe38fe2c89 100644
+index 70fe38fe2c89..c4c347bd9692 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19158,6 +19158,13 @@ in
-     ];
-   };
+@@ -19423,7 +19423,7 @@ in
  
-+  linux_5_11 = callPackage ../os-specific/linux/kernel/linux-5.11.nix {
-+    kernelPatches = [
-+      kernelPatches.bridge_stp_helper
-+      kernelPatches.request_key_helper
-+    ];
-+  };
-+
-   linux-rt_5_10 = callPackage ../os-specific/linux/kernel/linux-rt-5.10.nix {
-     kernelPatches = [
-       kernelPatches.bridge_stp_helper
-@@ -19440,6 +19447,7 @@ in
-   linuxPackages_4_19 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_19);
-   linuxPackages_5_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_4);
-   linuxPackages_5_10 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_10);
-+  linuxPackages_5_11 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_11);
+   # Update this when adding the newest kernel major version!
+   # And update linux_latest_for_hardened below if the patches are already available
+-  linuxPackages_latest = linuxPackages_5_10;
++  linuxPackages_latest = linuxPackages_5_11;
+   linux_latest = linuxPackages_latest.kernel;
  
-   # When adding to the list above:
-   # - Update linuxPackages_latest to the latest version
+   # Realtime kernel packages.
