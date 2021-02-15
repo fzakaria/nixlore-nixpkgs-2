@@ -1,51 +1,38 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luna-icons: 0.9.2 -> 1.0
-Date: Mon, 15 Feb 2021 13:21:26 +0000
-Message-ID: <113200.patch.98ebc85aa439@nixpkgs.nixlore.dev>
-In-Reply-To: <113200@nixpkgs.nixlore.dev>
-References: <113200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab: Add patch for db_key_base length bug, fix descriptions
+Date: Mon, 15 Feb 2021 13:28:53 +0000
+Message-ID: <113201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113200/commits/98ebc85aa439850640ab7a53d02f386bd7b0c065
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113201
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/luna-icons/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
-index b3513818df87..5c44619e02dd 100644
---- a/pkgs/data/icons/luna-icons/default.nix
-+++ b/pkgs/data/icons/luna-icons/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luna-icons";
--  version = "0.9.2";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "0ajx7yjkgj5ynbjmd6k3cldjn0qr51h6k80hjgr7vqd0ybyylh5p";
-+    sha256 = "1gggsd7scf15vrpgzvskx4p3jifnjdx0aqndqhvpc6ksdbh3nzqd";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,12 +35,6 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/share/icons
-     cp -a Luna* $out/share/icons
- 
--    # remove files with spaces in the name, otherwise
--    # gtk-update-icon-cache fails with the message "The generated cache
--    # was invalid"
--    # https://github.com/darkomarko42/Luna-Icons/issues/2
--    rm "$out/share/icons/Luna/scalable/apps/yast-checkmedia (copia).svg"
--
-     for theme in $out/share/icons/*; do
-       gtk-update-icon-cache "$theme"
-     done
+The upstream recommended minimum length for db_key_base is 30 bytes, which our option descriptions repeated. Recently, however, upstream has, in many places, moved to using `aes-256-gcm`, which requires a key of exactly 32 bytes. To allow for shorter keys, the upstream code pads the key in some places. However, in many others, it just truncates the key if it's too long, leaving it too short if it was to begin with. This adds a patch that fixes this and updates the descriptions to recommend a key of at least 32 characters.
+
+See https://gitlab.com/gitlab-org/gitlab/-/merge_requests/53602
+
+cc @jslight90
+
+###### Things done
+I've tested the patch manually and deployed to production internally.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113201
+base-commit: ba6f0e8f03632e0c5ae74ae10d0f745d4413dfd5
