@@ -1,15 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_14: set knownVulnerabilities
-Date: Mon, 15 Feb 2021 20:30:09 +0000
-Message-ID: <113054.c779434717@nixpkgs.nixlore.dev>
-In-Reply-To: <113054@nixpkgs.nixlore.dev>
-References: <113054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: allow openssl override
+Date: Mon, 15 Feb 2021 21:47:39 +0000
+Message-ID: <112989.rc576440573@nixpkgs.nixlore.dev>
+In-Reply-To: <112989.rc576244600@nixpkgs.nixlore.dev>
+References: <112989@nixpkgs.nixlore.dev> <112989.rc576244600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054#issuecomment-779434717
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112989#discussion_r576440573
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-go 1.16 hasn't been released so `go_1_14` isn't EOL yet.
+> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+> @@ -81,7 +82,7 @@ in stdenv.mkDerivation ({
+>      ./otp_build autoconf
+>    '';
+>  
+> -  configureFlags = [ "--with-ssl=${openssl.dev}" ]
+> +  configureFlags = [ "--with-ssl=${opensslPackage.dev}" ]
+
+Thanks a lot!
