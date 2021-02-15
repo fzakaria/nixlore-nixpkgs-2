@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncmpc: 0.44 -> 0.45
-Date: Mon, 15 Feb 2021 07:48:19 +0000
-Message-ID: <113179.patch.af4e9241e938@nixpkgs.nixlore.dev>
-In-Reply-To: <113179@nixpkgs.nixlore.dev>
-References: <113179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretscanner: init at 20210214-42a38f9
+Date: Mon, 15 Feb 2021 07:49:49 +0000
+Message-ID: <113145.rc575995009@nixpkgs.nixlore.dev>
+In-Reply-To: <113145.rc575906770@nixpkgs.nixlore.dev>
+References: <113145@nixpkgs.nixlore.dev> <113145.rc575906770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113179/commits/af4e9241e9385477439cefd3e9d4fa7f14a61251
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113145#discussion_r575995009
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ncmpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/secretscanner/default.nix b/pkgs/tools/security/secretscanner/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sha256 = "0yga71f7bx5a3hj5agr88pd7j8jnxbwqm241fhrvv8ic4sx0mawg";
+> +  };
+> +
+> +  vendorSha256 = "0b7qa83iqnigihgwlqsxi28n7d9h0dk3wx1bqvhn4k01483cipsd";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  propagatedBuildInputs = [ hyperscan ];
 
-diff --git a/pkgs/applications/audio/ncmpc/default.nix b/pkgs/applications/audio/ncmpc/default.nix
-index a4a32be41dbb..e397534d126c 100644
---- a/pkgs/applications/audio/ncmpc/default.nix
-+++ b/pkgs/applications/audio/ncmpc/default.nix
-@@ -18,13 +18,13 @@ assert pcreSupport -> pcre != null;
- 
- stdenv.mkDerivation rec {
-   pname = "ncmpc";
--  version = "0.44";
-+  version = "0.45";
- 
-   src = fetchFromGitHub {
-     owner  = "MusicPlayerDaemon";
-     repo   = "ncmpc";
-     rev    = "v${version}";
--    sha256 = "sha256-Qu41TL8KSKC9L25D6Z8bEbJUJQ9QI08grTGZ+0qGdUQ=";
-+    sha256 = "sha256-KDSHbEZ2PJLEIlXqPvBQ2ZPWno+IoajTjkl9faAXIko=";
-   };
- 
-   buildInputs = [ glib ncurses libmpdclient boost ]
+It looks like that it's not needed during runtime. Thus only linked.
+
+Thanks for the feedback.
