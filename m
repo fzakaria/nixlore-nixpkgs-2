@@ -1,31 +1,19 @@
-From: "Poscat" <poscat@mail.poscat.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages: make poscat the maintainer for hinit
-Date: Mon, 15 Feb 2021 12:50:06 +0000
-Message-ID: <113199.patch.dbcf729604da@nixpkgs.nixlore.dev>
-In-Reply-To: <113199@nixpkgs.nixlore.dev>
-References: <113199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.4.0 -> 1.4.1
+Date: Mon, 15 Feb 2021 12:55:19 +0000
+Message-ID: <113183.c779206067@nixpkgs.nixlore.dev>
+In-Reply-To: <113183@nixpkgs.nixlore.dev>
+References: <113183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113199/commits/dbcf729604da885260339e2a54e5a7359f543fd9
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113183#issuecomment-779206067
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 113183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 4ad7837a9843..70a6d76df198 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2833,6 +2833,8 @@ package-maintainers:
-     - gitit
-     - yarn-lock
-     - yarn2nix
-+  poscat:
-+    - hinit
- 
- unsupported-platforms:
-   alsa-mixer:                                   [ x86_64-darwin ]
+  1 package built:
+
+- operator-sdk
