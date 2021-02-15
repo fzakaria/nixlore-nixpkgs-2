@@ -1,27 +1,23 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitlab: Add patch for db_key_base length bug, fix descriptions
-Date: Mon, 15 Feb 2021 13:57:12 +0000
-Message-ID: <113201.c779239942@nixpkgs.nixlore.dev>
+Date: Mon, 15 Feb 2021 13:57:48 +0000
+Message-ID: <113201.c779240278@nixpkgs.nixlore.dev>
 In-Reply-To: <113201@nixpkgs.nixlore.dev>
 References: <113201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113201#issuecomment-779239942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113201#issuecomment-779240278
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113201` at 69f51090 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
+Result of `nixpkgs-review pr 113201` at 69f51090 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages failed to build:
 
-- gitlab <https://gist.github.com/9337a6b3d4f8c63afc931a4fdf848838>
-- gitlab-ee <https://gist.github.com/6c44bb95f2da129fbb97c5db13e38f6f>
+- gitlab <https://gist.github.com/7a3374fce5512ab02d7f9f8c920771d9>
+- gitlab-ee <https://gist.github.com/d126cd6c36567562374d5f6078dbeb30>
 
   5 suggestions:
 
