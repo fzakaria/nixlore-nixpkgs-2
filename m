@@ -1,33 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.robotframework-tools, python3Packages.zetup: fix build
-Date: Mon, 15 Feb 2021 12:31:32 +0000
-Message-ID: <113197.c779193093@nixpkgs.nixlore.dev>
-In-Reply-To: <113197@nixpkgs.nixlore.dev>
-References: <113197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mastodon: fix send e-mail notifications
+Date: Mon, 15 Feb 2021 12:32:49 +0000
+Message-ID: <113198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113197#issuecomment-779193093
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113198
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Fix send e-mail notifications - changed `helo=test.localdomain` to real domain name:
+```
+mail policyd-spf[20115]: prepend Received-SPF: None (mailfrom) identity=mailfrom; client-ip=...; helo=test.localdomain; envelope-from=mastodon@lj.testsite; receiver=my@email
+```
+If use local postfix server don't need local authentication.
 
-  3 packages failed to build:
+cc @erictapen
 
-- python37Packages.robotframework-tools
-- python38Packages.robotframework-tools
-- python39Packages.robotframework-tools
+###### Things done
 
-  9 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.modeled
-- python37Packages.moretools
-- python37Packages.zetup
-- python38Packages.modeled
-- python38Packages.moretools
-- python38Packages.zetup
-- python39Packages.modeled
-- python39Packages.moretools
-- python39Packages.zetup
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113198
+base-commit: 23f71e9427c7cd2a6f87a167b4f6dc170b4431df
