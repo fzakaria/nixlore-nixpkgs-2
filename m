@@ -1,33 +1,73 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] zfs: 2.0.2 -> 2.0.3
-Date: Mon, 15 Feb 2021 03:44:59 +0000
-Message-ID: <113173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: 2.0.2 -> 2.0.3
+Date: Mon, 15 Feb 2021 03:45:00 +0000
+Message-ID: <113173.patch.c2d40f4934e4@nixpkgs.nixlore.dev>
+In-Reply-To: <113173@nixpkgs.nixlore.dev>
+References: <113173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113173/commits/c2d40f4934e4f80304ae29466fb40a76c2d0df83
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 3f0e6e1daaa071b38121029c12de7c260286d719)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113173
-base-commit: 6d19fa61ea4f8b590935cc7f1c60839fe9ad0ba6
+ pkgs/os-specific/linux/zfs/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index ad4bb3c9e46f..e1a08a2c39a6 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -26,7 +26,7 @@ let
+     , extraPatches ? []
+     , rev ? "zfs-${version}"
+     , isUnstable ? false
+-    , incompatibleKernelVersion ? null }:
++    , kernelCompatible ? null }:
+ 
+     stdenv.mkDerivation {
+       name = "zfs-${configFile}-${version}${optionalString buildKernel "-${kernel.version}"}";
+@@ -169,7 +169,7 @@ let
+         platforms = platforms.linux;
+         maintainers = with maintainers; [ hmenke jcumming jonringer wizeman fpletz globin mic92 ];
+         broken = if
+-          buildKernel && (incompatibleKernelVersion != null) && versionAtLeast kernel.version incompatibleKernelVersion
++          buildKernel && (kernelCompatible != null) && !kernelCompatible
+           then builtins.trace ''
+             Linux v${kernel.version} is not yet supported by zfsonlinux v${version}.
+             ${lib.optionalString (!isUnstable) "Try zfsUnstable or set the NixOS option boot.zfs.enableUnstable."}
+@@ -182,23 +182,23 @@ in {
+   # ./nixos/modules/tasks/filesystems/zfs.nix needs
+   # to be adapted
+   zfsStable = common {
+-    # comment/uncomment if breaking kernel versions are known
+-    # incompatibleKernelVersion = "4.20";
++    # check the release notes for compatible kernels
++    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.11";
+ 
+     # this package should point to the latest release.
+-    version = "2.0.2";
++    version = "2.0.3";
+ 
+-    sha256 = "sha256-KzrRQwfQRvIQkHG5mj6cGBdcv2VEhC5y7bi09DaKqhY=";
++    sha256 = "sha256-bai7SwJNOsrACcrUxZ4339REhbBPOWyYikHzgHfbONs=";
+   };
+ 
+   zfsUnstable = common {
+-    # comment/uncomment if breaking kernel versions are known
+-    # incompatibleKernelVersion = "4.19";
++    # check the release notes for compatible kernels
++    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.11";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "2.0.2";
++    version = "2.0.3";
+ 
+-    sha256 = "sha256-KzrRQwfQRvIQkHG5mj6cGBdcv2VEhC5y7bi09DaKqhY=";
++    sha256 = "sha256-bai7SwJNOsrACcrUxZ4339REhbBPOWyYikHzgHfbONs=";
+   };
+ }
+ 
