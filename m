@@ -1,17 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dirdiff: init at 2.1
-Date: Mon, 15 Feb 2021 08:56:46 +0000
-Message-ID: <113177.c779067673@nixpkgs.nixlore.dev>
-In-Reply-To: <113177@nixpkgs.nixlore.dev>
-References: <113177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 3.10.0 -> 4.0.0
+Date: Mon, 15 Feb 2021 08:58:10 +0000
+Message-ID: <113075.rc576031184@nixpkgs.nixlore.dev>
+In-Reply-To: <113075.patch.767d8e975aa2@nixpkgs.nixlore.dev>
+References: <113075@nixpkgs.nixlore.dev> <113075.patch.767d8e975aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113177#issuecomment-779067673
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113075#discussion_r576031184
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to suggest to create a `desktopItem` as it's a GUI tool. Not a blocker though.
+> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  buildGoModule rec {
+>    pname = "kustomize";
+> -  version = "3.10.0";
+> +  version = "4.0.0";
 
-The last release was made over 15 years ago. Very interesting that it's still compiling :smile:
+Looks like we're already at 4.0.1: https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv4.0.1
