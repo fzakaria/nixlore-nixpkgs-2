@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pytestCheckHook: add support for disabling arbitrary paths
-Date: Mon, 15 Feb 2021 00:54:32 +0000
-Message-ID: <113167.r590107849@nixpkgs.nixlore.dev>
+Date: Mon, 15 Feb 2021 00:55:14 +0000
+Message-ID: <113167.c778877244@nixpkgs.nixlore.dev>
 In-Reply-To: <113167@nixpkgs.nixlore.dev>
 References: <113167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113167#pullrequestreview-590107849
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113167#issuecomment-778877244
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Note that the attribute will only work with a single list item according to #113153.
