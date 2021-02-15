@@ -1,29 +1,24 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mesa: 20.3.5 -> 21.0.1
-Date: Sat, 13 Feb 2021 16:59:18 +0000
-Message-ID: <109319.c778645391@nixpkgs.nixlore.dev>
-In-Reply-To: <109319@nixpkgs.nixlore.dev>
-References: <109319@nixpkgs.nixlore.dev>
+Date: Mon, 15 Feb 2021 14:04:49 +0000
+Message-ID: <109319.rc576214320@nixpkgs.nixlore.dev>
+In-Reply-To: <109319.rc556832197@nixpkgs.nixlore.dev>
+References: <109319@nixpkgs.nixlore.dev> <109319.rc556832197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109319#issuecomment-778645391
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109319#discussion_r576214320
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @primeos sorry to bother here, I'm trying to build the latest master as I'm interested in trying out
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -115,7 +110,8 @@ stdenv.mkDerivation {
+>      "-Dva-libs-path=${placeholder "drivers"}/lib/dri"
+>      "-Dd3d-drivers-path=${placeholder "drivers"}/lib/d3d"
+>      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+> -    "-Dosmesa=${if enableOSMesa then "gallium" else "none"}" # used by wine
+> +    "-Dosmesa=${boolToString enableOSMesa}" # used by wine
+> +    "-Dmicrosoft-clc=disabled" # TODO: Auto-feature that requires cmake and llvmPackages.clang
 
-@gvolpe sorry for having to say it but tbh this is pretty much completely off-topic here :o
-Please try to use other channels/platforms for such things: https://nixos.org/community.html
-(Note: I'll hide the comments as off-topic because IMO they only distract from / hijack this PR.)
-
-As for your build errors: Just do the same as in this PR (s. diff), i.e.:
-```
-    "-Dosmesa=${boolToString enableOSMesa}" # used by wine
-    "-Dmicrosoft-clc=disabled" # TODO: Auto-feature that requires cmake and llvmPackages.clang
-```
-
-It should work then ;)
-
-**Edit:** I marked all 4 comments (including my own) as off-topic but someone else deleted @gvolpe's 3 comments (in case anyone is confused by this comment).
+I wonder if it could be useful for `*86*-linux` inside WSL, but in any case nothing I'd see as a priority.
