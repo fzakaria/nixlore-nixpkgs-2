@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.tasklib: 2.2.0 -> 2.2.1
-Date: Sat, 13 Feb 2021 16:07:28 +0000
-Message-ID: <100497.closed.1613232448@nixpkgs.nixlore.dev>
-In-Reply-To: <100497@nixpkgs.nixlore.dev>
-References: <100497@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 94: libvirt-6.3.0: 1 advisory [6.7]
+Date: Mon, 15 Feb 2021 16:09:30 +0000
+Message-ID: <100308.closed.1613405370@nixpkgs.nixlore.dev>
+In-Reply-To: <100308@nixpkgs.nixlore.dev>
+References: <100308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100497
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100308
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
