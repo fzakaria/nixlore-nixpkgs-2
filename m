@@ -1,19 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pypy,_pypy3:_7.3.2_=E2=86=92_7.3.3?=
-Date: Mon, 15 Feb 2021 21:39:47 +0000
-Message-ID: <113142.r590766982@nixpkgs.nixlore.dev>
-In-Reply-To: <113142@nixpkgs.nixlore.dev>
-References: <113142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrapFish: fix singleton expansion in shell init
+Date: Mon, 15 Feb 2021 21:40:47 +0000
+Message-ID: <113232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113142#pullrequestreview-590766982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113232
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This fixes the expansion of the configuration path in the pathological
+case of a singleton, which would otherwise be used verbatim with the
+surrounding braces for lookup.
 
-Diff looks good to me.
+GitHub: see https://github.com/NixOS/nixpkgs/pull/108491#pullrequestreview-590072603
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113232
+base-commit: c70a8c8d9252a59f8ccc0c32a62b022ab58f1ff6
