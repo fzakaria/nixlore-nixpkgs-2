@@ -1,39 +1,27 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mastodon: fix send e-mail notifications
-Date: Mon, 15 Feb 2021 12:32:50 +0000
-Message-ID: <113198.patch.1d948428c893@nixpkgs.nixlore.dev>
-In-Reply-To: <113198@nixpkgs.nixlore.dev>
-References: <113198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontfor: init at 0.3.1
+Date: Mon, 15 Feb 2021 12:33:40 +0000
+Message-ID: <113143.rc576160681@nixpkgs.nixlore.dev>
+In-Reply-To: <113143.rc576110148@nixpkgs.nixlore.dev>
+References: <113143@nixpkgs.nixlore.dev> <113143.rc576110148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113198/commits/1d948428c893ded64e92502a394abc59be130a91
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113143#discussion_r576160681
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mastodon.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/fontfor/default.nix b/pkgs/tools/misc/fontfor/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +  ];
+> +  buildInputs = [
+> +    expat
+> +    freetype
+> +  ];
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index d3790d8b1760..2458cb3b5942 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -344,7 +344,7 @@ in {
-         authenticate = lib.mkOption {
-           description = "Authenticate with the SMTP server using username and password.";
-           type = lib.types.bool;
--          default = true;
-+          default = false;
-         };
- 
-         host = lib.mkOption {
-@@ -596,6 +596,7 @@ in {
- 
-     services.postfix = lib.mkIf (cfg.smtp.createLocally && cfg.smtp.host == "127.0.0.1") {
-       enable = true;
-+      hostname = lib.mkDefault "${cfg.localDomain}";
-     };
-     services.redis = lib.mkIf (cfg.redis.createLocally && cfg.redis.host == "127.0.0.1") {
-       enable = true;
+I don't get these warnings whatsoever but it seems like it links to libfontconfig when I provide it to buildInputs.
