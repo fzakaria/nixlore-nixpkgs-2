@@ -1,33 +1,85 @@
-From: "arthurteisseire" <arthurteisseire@users.noreply.github.com>
+From: "Arthur Teisseire" <arthurteisseire33@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-sha: init at 1.13
-Date: Mon, 15 Feb 2021 18:09:36 +0000
-Message-ID: <113221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.sha: init at 1.13
+Date: Mon, 15 Feb 2021 18:09:37 +0000
+Message-ID: <113221.patch.ab441379e173@nixpkgs.nixlore.dev>
+In-Reply-To: <113221@nixpkgs.nixlore.dev>
+References: <113221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113221/commits/ab441379e1735122dfc8114710b056aa292d4021
 X-GitHub-Login: arthurteisseire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Haxe version 4.1.5 needs this Ocaml module to be built.
-I successfully build Haxe 4.1.5 locally with this ocaml-sha package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113221
-base-commit: f1bb633034222cc151d92dffe9dba438016c9e68
+ maintainers/maintainer-list.nix               |  6 ++++
+ .../development/ocaml-modules/sha/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 3 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/sha/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f46e36c9899e..4667878fd3c8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -768,6 +768,12 @@
+     githubId = 3965744;
+     name = "Arthur Lee";
+   };
++  arthurteisseire = {
++    email = "arthurteisseire33@gmail.com";
++    github = "arthurteisseire";
++    githubId = 37193992;
++    name = "Arthur Teisseire";
++  };
+   arturcygan = {
+     email = "arczicygan@gmail.com";
+     github = "arcz";
+diff --git a/pkgs/development/ocaml-modules/sha/default.nix b/pkgs/development/ocaml-modules/sha/default.nix
+new file mode 100644
+index 000000000000..a506e6795fd1
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/sha/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, fetchurl
++, buildDunePackage
++, ounit
++}:
++
++buildDunePackage rec {
++  pname = "sha";
++  version = "1.13";
++
++  useDune2 = true;
++
++  src = fetchurl {
++    url = "https://github.com/djs55/ocaml-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
++    sha256 = "00z2s4fsv9i1h09rj5dy3nd9hhcn79b75sn2ljj5wihlf4y4g304";
++  };
++
++  doCheck = true;
++  checkInputs = [ ounit ];
++
++  meta = with lib; {
++    description = "Binding for SHA interface code in OCaml";
++    maintainers = [ maintainers.arthurteisseire ];
++    homepage = "https://github.com/djs55/ocaml-${pname}";
++    license = licenses.isc;
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index c0faba640a26..749125b0940e 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1057,6 +1057,8 @@ let
+ 
+     semaphore-compat = callPackage ../development/ocaml-modules/semaphore-compat { };
+ 
++    sha = callPackage ../development/ocaml-modules/sha { };
++
+     sodium = callPackage ../development/ocaml-modules/sodium { };
+ 
+     spelll = callPackage ../development/ocaml-modules/spelll { };
