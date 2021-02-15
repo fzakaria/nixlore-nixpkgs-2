@@ -1,15 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: disable flaky test
-Date: Fri, 12 Feb 2021 05:35:54 +0000
-Message-ID: <91147.c777985404@nixpkgs.nixlore.dev>
-In-Reply-To: <91147@nixpkgs.nixlore.dev>
-References: <91147@nixpkgs.nixlore.dev>
+Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
+Date: Mon, 15 Feb 2021 16:53:40 +0000
+Message-ID: <91218.c779344816@nixpkgs.nixlore.dev>
+In-Reply-To: <91218@nixpkgs.nixlore.dev>
+References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91147#issuecomment-777985404
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-779344816
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Screen sharing seems to work file after commenting out GTK stuff:
+```nix
+  xdg.portal = {
+    enable = true;
+    #gtkUsePortal = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-wlr
+      #xdg-desktop-portal-gtk
+    ];
+  };
+
+```
