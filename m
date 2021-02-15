@@ -1,23 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: 2.0.5 -> 2.1.0
-Date: Mon, 15 Feb 2021 02:23:36 +0000
-Message-ID: <113169.c778898328@nixpkgs.nixlore.dev>
-In-Reply-To: <113169@nixpkgs.nixlore.dev>
-References: <113169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages: fix generate.sh failure
+Date: Mon, 15 Feb 2021 02:27:23 +0000
+Message-ID: <113170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113169#issuecomment-778898328
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113170
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113169` at 5fd42db2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+when gc is automatically enabled
 
-  5 packages built:
+###### Motivation for this change
 
-- audacious <https://gist.github.com/acdbc3e9be458ba397fd8b6cc53ec3ca> (audaciousQt5)
-- gjay <https://gist.github.com/af14d4bf29b9104bdbe14c387198058f>
-- libsidplayfp <https://gist.github.com/3b8cca6e9d280be8aed3d4b340fa4033>
-- qmplay2 <https://gist.github.com/dd2a308c06fc378a1316ca48a7879a6d>
-- sidplayfp <https://gist.github.com/b02be94c232591266d82a8ab08840a68>
+for more informations check https://github.com/NixOS/nixpkgs/issues/112846
+To be clear.
+
+running the generate.sh script for nodePackages will create a temporary version of node2nix. That version was created with the --no-out-link flag. The script generate.sh can take upward of 1 hour on my machine. The gc would run before the script finished and cause a failure.
+
+The fix proposed is to just create a link but remove it after the script has run.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113170
+base-commit: 5eabb050bee11c0d589f17b747aaa9846e707a6f
