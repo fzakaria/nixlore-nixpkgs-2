@@ -1,34 +1,34 @@
-From: "Vincenzo Mantova" <xworld21@users.sf.net>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.PerlTidy: use shortenPerlShebang on darwin
-Date: Mon, 15 Feb 2021 20:29:22 +0000
-Message-ID: <113227.patch.8cb0cd4a2fdc@nixpkgs.nixlore.dev>
-In-Reply-To: <113227@nixpkgs.nixlore.dev>
-References: <113227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cqrlog: init at 2.5.2
+Date: Mon, 15 Feb 2021 20:32:58 +0000
+Message-ID: <113228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113227/commits/8cb0cd4a2fdcc1f7bf6ddf34ecd91342114bbc97
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113228
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The shebang must be shortened to make the executable work on macOS.
----
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/111164
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index de618934d40a..620c4aeeb6f4 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -16630,6 +16630,10 @@ let
-       description = "Indent and reformat perl scripts";
-       license = lib.licenses.gpl2Plus;
-     };
-+    nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
-+    postInstall = lib.optionalString stdenv.isDarwin ''
-+      shortenPerlShebang $out/bin/perltidy
-+    '';
-   };
- 
-   PHPSerialization = buildPerlPackage {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Need to configure the mysql db for further testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113228
+base-commit: f26b6bb75bfb0c489af43da7217defb762c2ef1b
