@@ -1,27 +1,32 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cicero-tui: init at 0.1.4
-Date: Mon, 15 Feb 2021 09:29:44 +0000
-Message-ID: <113131.rc576050752@nixpkgs.nixlore.dev>
-In-Reply-To: <113131.rc575907219@nixpkgs.nixlore.dev>
-References: <113131@nixpkgs.nixlore.dev> <113131.rc575907219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: 0.9.1 -> 0.9.2
+Date: Mon, 15 Feb 2021 09:30:12 +0000
+Message-ID: <113182.c779089231@nixpkgs.nixlore.dev>
+In-Reply-To: <113182@nixpkgs.nixlore.dev>
+References: <113182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113131#discussion_r576050752
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113182#issuecomment-779089231
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cicero-tui/default.nix b/pkgs/tools/misc/cicero-tui/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    sha256 = "1bz2y37qf9c3fxc73chb42rffdivp5krczhgd9rnwq5r6n6bdgq7";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +  ];
-> +  buildInputs = [
+Result of `nixpkgs-review pr 113182` at 280af4d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I didn't see any change in the functionnalities but now cicero-tui is linking to libfontconfig.
+  1 package built:
+
+- starboard <https://gist.github.com/4ec25018e77468c7e3017052c24a26cf>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/applications/networking/cluster/starboard/default.nix:20:3:
+```
+   |
+20 |   buildFlagsArray = [
+   |   ^
+```
