@@ -1,32 +1,31 @@
-From: "leonardp" <leonardp@users.noreply.github.com>
+From: "Leonard Pollak" <leonard.pollak@ipc.uni-tuebingen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ceph: fix ceph.client.extraOptions type
-Date: Mon, 15 Feb 2021 13:59:51 +0000
-Message-ID: <113203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ceph: fix ceph.client.extraOptions type
+Date: Mon, 15 Feb 2021 13:59:52 +0000
+Message-ID: <113203.patch.a9a100adf605@nixpkgs.nixlore.dev>
+In-Reply-To: <113203@nixpkgs.nixlore.dev>
+References: <113203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113203/commits/a9a100adf605e5e3586401a28a89d64690dace5f
 X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fix fixes: https://github.com/NixOS/nixpkgs/issues/102756
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113203
-base-commit: 406c33bb3dd79fd467aed63473b80b4442b5997f
+ nixos/modules/services/network-filesystems/ceph.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+index 632c3fb1059d..d833062c4737 100644
+--- a/nixos/modules/services/network-filesystems/ceph.nix
++++ b/nixos/modules/services/network-filesystems/ceph.nix
+@@ -316,7 +316,7 @@ in
+     client = {
+       enable = mkEnableOption "Ceph client configuration";
+       extraConfig = mkOption {
+-        type = with types; attrsOf str;
++        type = with types; attrsOf (attrsOf str);
+         default = {};
+         example = ''
+           {
