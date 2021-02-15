@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add keepassxc
-Date: Mon, 15 Feb 2021 21:09:07 +0000
-Message-ID: <111642.c779448199@nixpkgs.nixlore.dev>
-In-Reply-To: <111642@nixpkgs.nixlore.dev>
-References: <111642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add musescore
+Date: Mon, 15 Feb 2021 21:09:08 +0000
+Message-ID: <111643.c779448201@nixpkgs.nixlore.dev>
+In-Reply-To: <111643@nixpkgs.nixlore.dev>
+References: <111643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111642#issuecomment-779448199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111643#issuecomment-779448201
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
