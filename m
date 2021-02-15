@@ -1,34 +1,42 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "Pacman99" <pachum99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deadd-notification-center: 1.7.3 -> 2021-03-10 and service files for dbus and systemd
-Date: Mon, 15 Feb 2021 18:45:26 +0000
-Message-ID: <113222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deadd-notification-center: 1.7.3 -> 2021-03-10
+Date: Mon, 15 Feb 2021 18:45:27 +0000
+Message-ID: <113222.patch.e27a6e16cf4b@nixpkgs.nixlore.dev>
+In-Reply-To: <113222@nixpkgs.nixlore.dev>
+References: <113222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113222/commits/e27a6e16cf4bc3e2573ce1521193413539f4bea4
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The service file for deadd-notification-center was mixed up. I use the systemd service file for dbus by mistake.
-
-This adds both the systemd and dbus service files to the appropriate place and uses the right files from the source.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113222
-base-commit: bccfa9e33e2cb8bdb736b63cafdfb270eea73059
+ .../misc/deadd-notification-center/default.nix             | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/deadd-notification-center/default.nix b/pkgs/applications/misc/deadd-notification-center/default.nix
+index 35627b28d154..0f87fe82d56e 100644
+--- a/pkgs/applications/misc/deadd-notification-center/default.nix
++++ b/pkgs/applications/misc/deadd-notification-center/default.nix
+@@ -10,16 +10,15 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "deadd-notification-center";
+-  version = "1.7.3";
++  version = "2021-03-10";
+ 
+   src = fetchFromGitHub {
+     owner = "phuhl";
+     repo = "linux_notification_center";
+-    rev = version;
+-    sha256 = "QaOLrtlhQyhMOirk6JO1yMGRrgycHmF9FAdKNbN2TRk=";
++    rev = "640ce0f";
++    sha256 = "12ldr8vppylr90849g3mpjphmnr4lp0vsdkj01a5f4bv4ksx35fm";
+   };
+ 
+-  dontUnpack = true;
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
