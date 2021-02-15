@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add power management config for nvidia
-Date: Mon, 15 Feb 2021 13:47:29 +0000
-Message-ID: <95307.c779234916@nixpkgs.nixlore.dev>
-In-Reply-To: <95307@nixpkgs.nixlore.dev>
-References: <95307@nixpkgs.nixlore.dev>
+Subject: Re: Derivations already built are not read-only - potential corruption of store
+Date: Mon, 15 Feb 2021 13:47:30 +0000
+Message-ID: <95207.c779234932@nixpkgs.nixlore.dev>
+In-Reply-To: <95207@nixpkgs.nixlore.dev>
+References: <95207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95307#issuecomment-779234916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95207#issuecomment-779234932
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
