@@ -1,48 +1,32 @@
 From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: userActivationScripts do not run on login
-Date: Mon, 15 Feb 2021 23:15:01 +0000
-Message-ID: <113240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Run userActivationScripts at login
+Date: Mon, 15 Feb 2021 23:16:52 +0000
+Message-ID: <113241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113241
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Sometimes users find themselves in an environment where the `userActivationScripts` haven't run yet.
+###### Motivation for this change
+Fixes #113240 - ensures that userActivationScripts have always already run.
 
-Unless you're doing unusual early boot stuff, the _system_ `activationScripts` have always already run.  It's a simple and useful invariant.  This is implemented by having them run both at startup and on `nixos-rebuild switch`.
+###### Things done
 
-The _user_ `userActivationScripts` currently only run at `nixos-rebuild switch`, so users often find themselves in an environment where their `userActivationScripts` haven't run yet — the time between system start-up and the first `nixos-rebuild switch` run — which is typically at least hours and can be indefinite.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`userActivationScripts` should have the same invariant as the system `activationScripts`: unless you're doing unusual early startup stuff, they have always already run.  The same implementation method makes sense: run them both at startup and on `nixos-rebuild switch`.  The user-analogy to startup is login, so userActivationScripts should run at login.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Configure a userActivationScript.
-2. Restart the machine.
-3. Log in.
-
-**Expected behavior**
-The userActivationScript has run.
-
-**Additional context**
-
-
-**Notify maintainers**
-@peterhoeg
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
- - system/activation/activation-script.nix
-```
+FYI: @peterhoeg
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113240
+GitHub: https://github.com/NixOS/nixpkgs/pull/113241
+base-commit: 76561002c20ac5b6a41fe659363ca011fd790591
