@@ -1,33 +1,54 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickjs: 2019-12-21 -> 2020-11-08
-Date: Mon, 15 Feb 2021 16:12:07 +0000
-Message-ID: <113209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickjs: 2019-12-21 -> 2020-11-08
+Date: Mon, 15 Feb 2021 16:12:08 +0000
+Message-ID: <113209.patch.9961f5178d51@nixpkgs.nixlore.dev>
+In-Reply-To: <113209@nixpkgs.nixlore.dev>
+References: <113209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113209/commits/9961f5178d51339a67fdc9d37621b46fe52003dd
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just a regular bump. The removed lines in the build script are because (apparently) qjsbn and qjsbnc have been removed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113209
-base-commit: a0b10452c6a06c493701391035adea999e90786b
+ pkgs/development/interpreters/quickjs/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/quickjs/default.nix b/pkgs/development/interpreters/quickjs/default.nix
+index 23fe1dc78008..ac70a50eaa72 100644
+--- a/pkgs/development/interpreters/quickjs/default.nix
++++ b/pkgs/development/interpreters/quickjs/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "quickjs";
+-  version = "2019-12-21";
++  version = "2020-11-08";
+ 
+   src = fetchurl {
+     url = "https://bellard.org/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "13hlx6qwrrxmlvvqcr3irxba6zmf05cf54l32vj50wc66s1qd41p";
++    sha256 = "0yqqcjxi3cqagw184mqrxpvqg486x7c233r3cp9mxachngd6779f";
+   };
+ 
+   makeFlags = [ "prefix=${placeholder "out"}" ];
+@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
+     # Programs exit with code 1 when testing help, so grep for a string
+     set +o pipefail
+     qjs     --help 2>&1 | grep "QuickJS version"
+-    qjsbn   --help 2>&1 | grep "QuickJS version"
+     qjscalc --help 2>&1 | grep "QuickJS version"
+     set -o pipefail
+ 
+@@ -27,9 +26,7 @@ stdenv.mkDerivation rec {
+     echo "console.log('Output from compiled program');" > "$temp"
+     set -o verbose
+     out=$(mktemp) && qjsc         "$temp" -o "$out" && "$out" | grep -q "Output from compiled program"
+-    out=$(mktemp) && qjsbnc       "$temp" -o "$out" && "$out" | grep -q "Output from compiled program"
+     out=$(mktemp) && qjsc   -flto "$temp" -o "$out" && "$out" | grep -q "Output from compiled program"
+-    out=$(mktemp) && qjsbnc -flto "$temp" -o "$out" && "$out" | grep -q "Output from compiled program"
+   '';
+ 
+   meta = with lib; {
