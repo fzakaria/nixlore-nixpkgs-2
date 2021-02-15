@@ -1,67 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python39Packages.zetup: fix Python 3.9 and switch to pytestCheckHook
-Date: Mon, 15 Feb 2021 12:28:56 +0000
-Message-ID: <113197.patch.034d65242217@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.robotframework-tools: fix build
+Date: Mon, 15 Feb 2021 12:28:57 +0000
+Message-ID: <113197.patch.6e455fe61e39@nixpkgs.nixlore.dev>
 In-Reply-To: <113197@nixpkgs.nixlore.dev>
 References: <113197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113197/commits/034d6524221748e4323c6166adf4fc3f6b03fa21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113197/commits/6e455fe61e39deed37ac184b46d9274bb332a4c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zetup/default.nix          | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ .../robotframework-tools/default.nix          | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zetup/default.nix b/pkgs/development/python-modules/zetup/default.nix
-index 85e950b830e8..3862a8e757d1 100644
---- a/pkgs/development/python-modules/zetup/default.nix
-+++ b/pkgs/development/python-modules/zetup/default.nix
-@@ -1,6 +1,11 @@
--{ lib, buildPythonPackage, fetchPypi
--, setuptools_scm, pathpy, nbconvert
--, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, nbconvert
-+, pathpy
+diff --git a/pkgs/development/python-modules/robotframework-tools/default.nix b/pkgs/development/python-modules/robotframework-tools/default.nix
+index 9b90b25bfb72..5e8ca33fffba 100644
+--- a/pkgs/development/python-modules/robotframework-tools/default.nix
++++ b/pkgs/development/python-modules/robotframework-tools/default.nix
+@@ -8,7 +8,7 @@
+ , six
+ , zetup
+ , modeled
+-, pytest
 +, pytestCheckHook
-+, setuptools-scm
-+}:
+ }:
  
  buildPythonPackage rec {
-   pname = "zetup";
-@@ -11,18 +16,25 @@ buildPythonPackage rec {
-     sha256 = "b8a9bdcfa4b705d72b55b218658bc9403c157db7b57a14158253c98d03ab713d";
+@@ -20,9 +20,7 @@ buildPythonPackage rec {
+     sha256 = "0377ikajf6c3zcy3lc0kh4w9zmlqyplk2c2hb0yyc7h3jnfnya96";
    };
  
--  # Python 3.8 compatibility
-+  # Python > 3.7 compatibility
-   postPatch = ''
-     substituteInPlace zetup/zetup_config.py \
--      --replace "'3.7']" "'3.7', '3.8']"
-+      --replace "'3.7']" "'3.7', '3.8', '3.9', '3.10']"
+-  nativeBuildInputs = [
+-    zetup
+-  ];
++  nativeBuildInputs = [ zetup ];
+ 
+   propagatedBuildInputs = [
+     robotframework
+@@ -32,19 +30,21 @@ buildPythonPackage rec {
+     modeled
+   ];
+ 
+-  checkInputs = [
+-    pytest
+-  ];
+-
+-  checkPhase = ''
+-    # tests require network
+-    pytest test --ignore test/remote/test_remote.py
++  postPatch = ''
++    # Remove upstream's selfmade approach to collect the dependencies
++    # https://github.com/userzimmermann/robotframework-tools/issues/1
++    substituteInPlace setup.py --replace \
++      "setup_requires=SETUP_REQUIRES + (zfg.SETUP_REQUIRES or [])," ""
    '';
  
-   checkPhase = ''
-     py.test test -k "not TestObject" --deselect=test/test_zetup_config.py::test_classifiers
-   '';
- 
--  checkInputs = [ pytest pathpy nbconvert ];
--  propagatedBuildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ setuptools-scm ];
++  checkInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "test" ];
++  pythonImportsCheck = [ "robottools" ];
 +
-+  checkInputs = [
-+    pathpy
-+    nbconvert
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "zetup" ];
- 
    meta = with lib; {
-     description = "Zimmermann's Extensible Tools for Unified Project setups";
+     description = "Python Tools for Robot Framework and Test Libraries";
+-    homepage = "https://bitbucket.org/userzimmermann/robotframework-tools";
+-    license = licenses.gpl3;
++    homepage = "https://github.com/userzimmermann/robotframework-tools";
++    license = licenses.gpl3Plus;
+     maintainers = [ maintainers.costrouc ];
+   };
+ }
