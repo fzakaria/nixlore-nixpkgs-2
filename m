@@ -1,15 +1,15 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mbp2018-bridge-drv: init at 0.01
-Date: Mon, 15 Feb 2021 14:40:16 +0000
-Message-ID: <113093.c779264062@nixpkgs.nixlore.dev>
-In-Reply-To: <113093@nixpkgs.nixlore.dev>
-References: <113093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaml2json: unstable-2017-05-03 -> 1.3
+Date: Mon, 15 Feb 2021 14:45:48 +0000
+Message-ID: <113205.merged.1613400348@nixpkgs.nixlore.dev>
+In-Reply-To: <113205@nixpkgs.nixlore.dev>
+References: <113205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113093#issuecomment-779264062
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113205
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I think is missing @Mic92 is `hardeningDisable = [ "pic" "format" ];` going to test here locally if that was a factor. Certainly doesn't prevent it from being installed. But it was listed as needed in the kernel section.
+Merged into master as e761fcd3b441940aa45da2598d3051a062bb5dd5.
