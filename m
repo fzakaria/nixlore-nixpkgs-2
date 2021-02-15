@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mastodon: update service configuration
-Date: Mon, 15 Feb 2021 09:03:13 +0000
-Message-ID: <113031.c779071615@nixpkgs.nixlore.dev>
-In-Reply-To: <113031@nixpkgs.nixlore.dev>
-References: <113031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lice: 0.4 -> 0.6
+Date: Mon, 15 Feb 2021 09:30:37 +0000
+Message-ID: <112895.rc576051359@nixpkgs.nixlore.dev>
+In-Reply-To: <112895.rc575574385@nixpkgs.nixlore.dev>
+References: <112895@nixpkgs.nixlore.dev> <112895.rc575574385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113031#issuecomment-779071615
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112895#discussion_r576051359
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Removing sandbox mode.
+> diff --git a/pkgs/tools/misc/lice/default.nix b/pkgs/tools/misc/lice/default.nix
+> @@ -1,20 +1,22 @@
+> [...]
+> +  propagatedBuildInputs = [ setuptools ];
+> +
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +
+>    meta = with lib; {
+> -    description = "Print license based on selection and user options";
+> +    description = "Print license based on selection and user options.";
+
+done
