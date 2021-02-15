@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Mon, 15 Feb 2021 22:10:09 +0000
-Message-ID: <112322.rc576447638@nixpkgs.nixlore.dev>
-In-Reply-To: <112322.rc576346753@nixpkgs.nixlore.dev>
-References: <112322@nixpkgs.nixlore.dev> <112322.rc576346753@nixpkgs.nixlore.dev>
+Date: Mon, 15 Feb 2021 22:17:45 +0000
+Message-ID: <112322.c779472099@nixpkgs.nixlore.dev>
+In-Reply-To: <112322@nixpkgs.nixlore.dev>
+References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r576447638
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-779472099
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +          LoadCredential = "intermediate_password:${cfg.intermediatePasswordFile}"; # DynamicUser means we don't know which user needs access to this file. Therefore let systemd handle this.
-> +
-> +          ExecStart = [
-> +            ""
-> +            ''${pkgs.step-ca}/bin/step-ca /etc/smallstep-ca.json --password-file ''${CREDENTIALS_DIRECTORY}/intermediate_password''
-> +          ]; # override upstream
-> +          ExecReload = [ "" "${pkgs.coreutils}/bin/kill -HUP $MAINPID" ]; # override upstream
-
-@mohe2015 yes.
+@midchildan Thanks a lot for the review and easy-to-apply Github suggestions. I implemented an `openFirewall` option but I don't know if there would be a better way to do this as unfortunately upstream doesn't have a `port` option.
