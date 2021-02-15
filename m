@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ConfigArgParse: 1.2.3 -> 1.3
-Date: Mon, 15 Feb 2021 21:45:46 +0000
-Message-ID: <113235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ConfigArgParse: 1.2.3 -> 1.3
+Date: Mon, 15 Feb 2021 21:45:47 +0000
+Message-ID: <113235.patch.d1960be1bd8d@nixpkgs.nixlore.dev>
+In-Reply-To: <113235@nixpkgs.nixlore.dev>
+References: <113235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113235/commits/d1960be1bd8d5ab9c38453b14381fff46a6104fd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.3
-
-Also, tests are now enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113235
-base-commit: 08182c97c7fbf1538a623d4bfc3e1d6a4fa2def0
+ pkgs/development/python-modules/configargparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/configargparse/default.nix b/pkgs/development/python-modules/configargparse/default.nix
+index d1dcce9699b3..56b2f95465cb 100644
+--- a/pkgs/development/python-modules/configargparse/default.nix
++++ b/pkgs/development/python-modules/configargparse/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ConfigArgParse";
+-  version = "1.2.3";
++  version = "1.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1p1pzpf5qpf80bfxsx1mbw9blyhhypjvhl3i60pbmhfmhvlpplgd";
++    sha256 = "sha256-BCi5datsSLsQHMtzLhtcthYpbigmjgMqqAbzK2R6HME=";
+   };
+ 
+   # no tests in tarball
