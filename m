@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
-Date: Sun, 14 Feb 2021 23:41:16 +0000
-Message-ID: <112764.c778861985@nixpkgs.nixlore.dev>
-In-Reply-To: <112764@nixpkgs.nixlore.dev>
-References: <112764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zsjed: init at 0.3
+Date: Mon, 15 Feb 2021 00:20:38 +0000
+Message-ID: <112959.rc575889339@nixpkgs.nixlore.dev>
+In-Reply-To: <112959.rc575750883@nixpkgs.nixlore.dev>
+References: <112959@nixpkgs.nixlore.dev> <112959.rc575750883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764#issuecomment-778861985
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#discussion_r575889339
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I misunderstood. I thought you meant "the filename [of the derivation] has no effect on the hash [in the store path]", but you meant that the filename [the store path] has no effect on the hash [the sha256 hash].
+> diff --git a/pkgs/tools/misc/zsjed/default.nix b/pkgs/tools/misc/zsjed/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    echo f2 >> l
+> +    ../zsjed-clear l
+> +    echo "a b c d e f g h i j k" > i
+> +    ../zsjed-spread i l
+> +    ../zsjed-collect j l
+> +    cmp i j
+> +    cd ..
+> +    rm -rf tmp
+
+nix-collect-garbage deletes it.
