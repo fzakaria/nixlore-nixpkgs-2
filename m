@@ -1,13 +1,13 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Mon, 15 Feb 2021 21:37:39 +0000
-Message-ID: <112322.rc576436619@nixpkgs.nixlore.dev>
+Date: Mon, 15 Feb 2021 22:10:09 +0000
+Message-ID: <112322.rc576447638@nixpkgs.nixlore.dev>
 In-Reply-To: <112322.rc576346753@nixpkgs.nixlore.dev>
 References: <112322@nixpkgs.nixlore.dev> <112322.rc576346753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r576436619
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r576447638
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ]; # override upstream
 > +          ExecReload = [ "" "${pkgs.coreutils}/bin/kill -HUP $MAINPID" ]; # override upstream
 
-@aanderse https://github.com/NixOS/nixpkgs/pull/112322/files#diff-92af97bdaab3e0156ca22f8ba3be2ad003e7fd5050b1ff8f8fa5fafcfab33f30R31 is this what you meant?
+@mohe2015 yes.
