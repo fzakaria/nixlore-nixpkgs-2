@@ -1,40 +1,39 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages: fix generate.sh failure
-Date: Mon, 15 Feb 2021 02:27:23 +0000
-Message-ID: <113170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages: fix generate.sh failure
+Date: Mon, 15 Feb 2021 02:27:24 +0000
+Message-ID: <113170.patch.08463affc0b3@nixpkgs.nixlore.dev>
+In-Reply-To: <113170@nixpkgs.nixlore.dev>
+References: <113170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113170/commits/08463affc0b322b14286e183bf6534df826e6906
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 when gc is automatically enabled
-
-###### Motivation for this change
-
-for more informations check https://github.com/NixOS/nixpkgs/issues/112846
-To be clear.
-
-running the generate.sh script for nodePackages will create a temporary version of node2nix. That version was created with the --no-out-link flag. The script generate.sh can take upward of 1 hour on my machine. The gc would run before the script finished and cause a failure.
-
-The fix proposed is to just create a link but remove it after the script has run.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113170
-base-commit: 5eabb050bee11c0d589f17b747aaa9846e707a6f
+ pkgs/development/node-packages/generate.sh | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
+index 5f9936c51240..e7a15d5d869c 100755
+--- a/pkgs/development/node-packages/generate.sh
++++ b/pkgs/development/node-packages/generate.sh
+@@ -2,8 +2,13 @@
+ set -eu -o pipefail
+ 
+ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+-node2nix=$(nix-build ../../.. --no-out-link -A nodePackages.node2nix)
+-
++node2nix=$(nix-build ../../.. -A nodePackages.node2nix)
+ cd ${DIR}
+ rm -f ./node-env.nix
+ ${node2nix}/bin/node2nix -i node-packages.json -o node-packages.nix -c composition.nix
++# using --no-out-link in nix-build argument would cause the
++# gc to run before the script finishes
++# which would cause a failure
++# it's safer to just remove the link after the script finishes
++# see https://github.com/NixOS/nixpkgs/issues/112846 for more details
++rm ./result
