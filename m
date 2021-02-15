@@ -1,13 +1,13 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: terraform-0.13.2: 1 advisory [9.8]
-Date: Mon, 15 Feb 2021 16:07:03 +0000
-Message-ID: <99858.closed.1613405223@nixpkgs.nixlore.dev>
-In-Reply-To: <99858@nixpkgs.nixlore.dev>
-References: <99858@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: go-1.4-bootstrap-20161024: 1 advisory [6.1]
+Date: Mon, 15 Feb 2021 18:06:36 +0000
+Message-ID: <99778.closed.1613412396@nixpkgs.nixlore.dev>
+In-Reply-To: <99778@nixpkgs.nixlore.dev>
+References: <99778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99858
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99778
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
