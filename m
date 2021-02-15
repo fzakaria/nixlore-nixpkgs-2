@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dirdiff: init at 2.1
-Date: Mon, 15 Feb 2021 08:31:46 +0000
-Message-ID: <113177.rc576015772@nixpkgs.nixlore.dev>
-In-Reply-To: <113177.patch.fabe4e78acf6@nixpkgs.nixlore.dev>
-References: <113177@nixpkgs.nixlore.dev> <113177.patch.fabe4e78acf6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pciutils: use database from hwinfo which is easier to update
+Date: Mon, 15 Feb 2021 08:35:08 +0000
+Message-ID: <113151.r590252985@nixpkgs.nixlore.dev>
+In-Reply-To: <113151@nixpkgs.nixlore.dev>
+References: <113151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113177#discussion_r576015772
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113151#pullrequestreview-590252985
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/dirdiff/default.nix b/pkgs/tools/text/dirdiff/default.nix
-> @@ -0,0 +1,39 @@
-> +{ fetchurl, lib, stdenv, tcl, tk }:
-> +stdenv.mkDerivation {
+Approved.
 
-```suggestion
-{ fetchurl, lib, stdenv, tcl, tk }:
-
-stdenv.mkDerivation {
-```
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
