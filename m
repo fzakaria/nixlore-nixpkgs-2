@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agda: fix code snippet for installing Agda
-Date: Mon, 15 Feb 2021 11:33:15 +0000
-Message-ID: <110491.rc576127914@nixpkgs.nixlore.dev>
+Date: Mon, 15 Feb 2021 11:34:21 +0000
+Message-ID: <110491.rc576128529@nixpkgs.nixlore.dev>
 In-Reply-To: <110491.rc575142288@nixpkgs.nixlore.dev>
 References: <110491@nixpkgs.nixlore.dev> <110491.rc575142288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r576127914
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110491#discussion_r576128529
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +with (import nixpkgs {});
 > +stdenv.mkDerivation {
 
-I get the impression that the intended audience of people reading the language parts of nixpkgs manual are people who already use nix and what to know how to use language X in nix
+> That, or an entry in agda.readthedocs.io. The nixpkgs manual should probably not start to introduce general concepts in the middle of a language specific section. But you can of course link to other parts in the manual that explains `nix-shell` and `mkShell` (or even write that part, if it's missing), and then go on using them here without introducing them here.
+
+Maybe referencing/improving the nixpkgs manual is the overall better approach. I'll dig into that.
