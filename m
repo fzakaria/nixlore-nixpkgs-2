@@ -1,26 +1,25 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mastodon: update service configuration
-Date: Mon, 15 Feb 2021 14:52:54 +0000
-Message-ID: <113031.c779271755@nixpkgs.nixlore.dev>
-In-Reply-To: <113031@nixpkgs.nixlore.dev>
-References: <113031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: stop reading from /etc/systemd-mutable
+Date: Mon, 15 Feb 2021 15:12:48 +0000
+Message-ID: <112891.c779284105@nixpkgs.nixlore.dev>
+In-Reply-To: <112891@nixpkgs.nixlore.dev>
+References: <112891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113031#issuecomment-779271755
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112891#issuecomment-779284105
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erictapen error working `mastodon-init-db-start` with remote database:
-```
-mastodon-init-db-start[68548]: psql: could not connect to server: No such file or directory
-mastodon-init-db-start[68548]:         Is the server running locally and accepting
-mastodon-init-db-start[68548]:         connections on Unix domain socket "/run/postgresql/.s.PGSQL.5432"?
-mastodon-init-db-start[68546]: /nix/store/7rjxm6cmrkd9rifxpdaf8kbfrmb43vx8-unit-script-mastodon-init-db-start/bin/mastodon-init-db-start: line 6: [: -eq: unary operator expected
-mastodon-init-db-start[68550]: Your database collation is susceptible to index corruption.
-mastodon-init-db-start[68550]:   (This warning does not indicate that index corruption has occured and can be ignored)
-mastodon-init-db-start[68550]:   (To learn more, visit: https://docs.joinmastodon.org/admin/troubleshooting/index-corruption/)
+I agree with @svanderburg that `/run/systemd/system` is no adequate replacement for `systemd-mutable`.
 
-```
-I can't fix the error.
+Making `/etc/systemd/system` mutable isn't directly compatible with the current `environment.etc` architecture:
+Mutable directories are only created for parents of `environment.etc` entries (defined at eval time), but the contents of `systemd/system` can only be determined at [build time](https://github.com/NixOS/nixpkgs/blob/a0b10452c6a06c493701391035adea999e90786b/nixos/modules/system/boot/systemd-lib.nix#L121).
+This can be fixed or worked around, although we lose some of the simplicity of the current design.
+
+The impact on activation script performance (with an empty system config) is the following:
+In addition to the ~100 `/etc` leaf files, the etc setup would have to traverse ~200 extra unit files in `systemd/system`, both below `/etc` (for cleanup) and below `/nix/store/...-system-units` (for linking).
+Although this is might be negligible in itself, system activation is on the hot path for booting and updating and should be optimized where possible.
+
+What do you think about just re-enabling `/usr/lib/systemd` as a config dir, instead of `systemd-mutable`?
