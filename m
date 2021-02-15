@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.0.2 -> 2.0.3
-Date: Mon, 15 Feb 2021 03:41:17 +0000
-Message-ID: <112910.c778917508@nixpkgs.nixlore.dev>
-In-Reply-To: <112910@nixpkgs.nixlore.dev>
-References: <112910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: build cargoDeps with `pname`
+Date: Mon, 15 Feb 2021 06:12:27 +0000
+Message-ID: <112764.c778972931@nixpkgs.nixlore.dev>
+In-Reply-To: <112764@nixpkgs.nixlore.dev>
+References: <112764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112910#issuecomment-778917508
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112764#issuecomment-778972931
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests passed
+I have made a PR with the alternative proposal with `cargoDepsName` in #113176.
