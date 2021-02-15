@@ -1,21 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 2.6.4 -> 2.6.5
-Date: Mon, 15 Feb 2021 15:42:07 +0000
-Message-ID: <113206.c779302524@nixpkgs.nixlore.dev>
-In-Reply-To: <113206@nixpkgs.nixlore.dev>
-References: <113206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch: add compute capabilities for CUDA 11
+Date: Mon, 15 Feb 2021 15:48:44 +0000
+Message-ID: <113207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113206#issuecomment-779302524
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113207
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113206` at 45443acc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+CUDA 11 supports capabilities 8.0 and 8.6. The change adds these
+capabilities when CUDA 11 is used, enabling support for Ampere GPUs.
 
-- python37Packages.aioesphomeapi <https://gist.github.com/dd2e49f4c997496b3cfc720d7e717ca3>
-- python38Packages.aioesphomeapi <https://gist.github.com/fd6ecdd6687eed7a911c12c1ae140df5>
-- python39Packages.aioesphomeapi <https://gist.github.com/a8c3b1ed41999e82c114f5c6a77e7510>
+Tested with a small MNIST network.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113207
+base-commit: 1b15953c0397b4d2bc608c969104e10f9c357f80
