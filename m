@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mastodon: update service configuration
-Date: Mon, 15 Feb 2021 10:43:03 +0000
-Message-ID: <113031.merged.1613385783@nixpkgs.nixlore.dev>
-In-Reply-To: <113031@nixpkgs.nixlore.dev>
-References: <113031@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages: generate.sh
+Date: Mon, 15 Feb 2021 11:05:37 +0000
+Message-ID: <112846.c779146575@nixpkgs.nixlore.dev>
+In-Reply-To: <112846@nixpkgs.nixlore.dev>
+References: <112846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113031
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112846#issuecomment-779146575
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3a7270e3dd01891cefc37ae3a77351053660349.
+@happysalada I already thought this could have something to do with it. I'll see if I can take a look at the PR.
