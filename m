@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us fails to start
-Date: Sat, 13 Feb 2021 07:37:43 +0000
-Message-ID: <94958.c778577574@nixpkgs.nixlore.dev>
-In-Reply-To: <94958@nixpkgs.nixlore.dev>
-References: <94958@nixpkgs.nixlore.dev>
+Subject: Re: tahoe-LAFS 1.13.0 won't install, broken package
+Date: Mon, 15 Feb 2021 13:47:31 +0000
+Message-ID: <94834.c779234937@nixpkgs.nixlore.dev>
+In-Reply-To: <94834@nixpkgs.nixlore.dev>
+References: <94834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94958#issuecomment-778577574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94834#issuecomment-779234937
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
