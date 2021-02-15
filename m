@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: generate.sh
-Date: Mon, 15 Feb 2021 11:09:23 +0000
-Message-ID: <112846.c779148805@nixpkgs.nixlore.dev>
-In-Reply-To: <112846@nixpkgs.nixlore.dev>
-References: <112846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.papermill: 2.2.2 -> 2.3.2
+Date: Mon, 15 Feb 2021 11:46:18 +0000
+Message-ID: <112687.c779169086@nixpkgs.nixlore.dev>
+In-Reply-To: <112687@nixpkgs.nixlore.dev>
+References: <112687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112846#issuecomment-779148805
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112687#issuecomment-779169086
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svanderburg thanks!
+The qiskit* failures will be fixed with #112625.
