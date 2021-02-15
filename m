@@ -1,31 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: 1.1.1 -> 1.2.1
-Date: Mon, 15 Feb 2021 08:54:56 +0000
-Message-ID: <113181.c779066532@nixpkgs.nixlore.dev>
-In-Reply-To: <113181@nixpkgs.nixlore.dev>
-References: <113181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dirdiff: init at 2.1
+Date: Mon, 15 Feb 2021 08:56:46 +0000
+Message-ID: <113177.c779067673@nixpkgs.nixlore.dev>
+In-Reply-To: <113177@nixpkgs.nixlore.dev>
+References: <113177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113181#issuecomment-779066532
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113177#issuecomment-779067673
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113181` at 701a3249 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I would like to suggest to create a `desktopItem` as it's a GUI tool. Not a blocker though.
 
-  1 package built:
-
-- newsflash <https://gist.github.com/ebcfe81249197e45c816da5c1380f52a>
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/feedreaders/newsflash/default.nix:34:5:
-```
-   |
-34 |     ./no-post-install.patch
-   |     ^
-```
+The last release was made over 15 years ago. Very interesting that it's still compiling :smile:
