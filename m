@@ -1,27 +1,33 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-multiaddr: init at 0.0.9
-Date: Mon, 15 Feb 2021 13:08:47 +0000
-Message-ID: <113135.rc576180520@nixpkgs.nixlore.dev>
-In-Reply-To: <113135.rc575866470@nixpkgs.nixlore.dev>
-References: <113135@nixpkgs.nixlore.dev> <113135.rc575866470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luna-icons: 0.9.2 -> 1.0
+Date: Mon, 15 Feb 2021 13:21:25 +0000
+Message-ID: <113200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113135#discussion_r576180520
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113200
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-multiaddr/default.nix b/pkgs/development/python-modules/py-multiaddr/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "multiaddr" ];
-> +
-> +  meta = with lib; {
-> +    description = "Composable and future-proof network addresses";
-> +    homepage = "https://github.com/multiformats/py-multiaddr";
-> +    license = licenses.mit;
+###### Motivation for this change
 
-Thank you, I committed your suggestion.
+Update to version [1.0](https://github.com/darkomarko42/Luna-Icons/releases/tag/1.0)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113200
+base-commit: 2489d95c1c7411af79922076f2118474f4291108
