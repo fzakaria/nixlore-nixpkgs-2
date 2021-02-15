@@ -1,18 +1,21 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gradle: Allow to specify additional JDKs as Toolchains
-Date: Mon, 15 Feb 2021 15:51:45 +0000
-Message-ID: <113208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch: add compute capabilities for CUDA 11
+Date: Mon, 15 Feb 2021 16:03:52 +0000
+Message-ID: <113207.c779316216@nixpkgs.nixlore.dev>
+In-Reply-To: <113207@nixpkgs.nixlore.dev>
+References: <113207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113208
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113207#issuecomment-779316216
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gradle 6.7 [introduced the concept of Toolchains](https://blog.gradle.org/java-toolchains).
+Result of `nixpkgs-review pr 113207` at 9e5af7c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think it would be a good idea to parameterize `gradleGen` adding another argument that takes a list of JDKs that should be registered as toolchains, by adding their paths to [`org.gradle.java.installations.paths`](https://docs.gradle.org/6.8/userguide/toolchains.html#sec:custom_loc) (via an environment variable for the wrapper).
+  3 packages marked as broken and skipped:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/113208
+- python37Packages.pytorchWithCuda
+- python38Packages.pytorchWithCuda
+- python39Packages.pytorchWithCuda
