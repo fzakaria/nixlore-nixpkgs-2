@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: use llvmPackages_latest
-Date: Mon, 15 Feb 2021 14:48:09 +0000
-Message-ID: <113154.merged.1613400489@nixpkgs.nixlore.dev>
-In-Reply-To: <113154@nixpkgs.nixlore.dev>
-References: <113154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mbp2018-bridge-drv: init at 0.01
+Date: Mon, 15 Feb 2021 14:54:32 +0000
+Message-ID: <113093.c779272777@nixpkgs.nixlore.dev>
+In-Reply-To: <113093@nixpkgs.nixlore.dev>
+References: <113093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113154
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113093#issuecomment-779272777
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0b10452c6a06c493701391035adea999e90786b.
+hardeningDisable doesn't matter at all. Tested it and even restarted, works all the same :+1: lgtm @Mic92
