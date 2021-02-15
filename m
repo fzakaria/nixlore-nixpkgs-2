@@ -1,15 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [20.09] Tailscale updates
-Date: Mon, 15 Feb 2021 03:10:59 +0000
-Message-ID: <113161.c778910313@nixpkgs.nixlore.dev>
-In-Reply-To: <113161@nixpkgs.nixlore.dev>
-References: <113161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows/labels.yml: label PRs
+Date: Mon, 15 Feb 2021 03:18:50 +0000
+Message-ID: <113077.rc575922697@nixpkgs.nixlore.dev>
+In-Reply-To: <113077.rc575921169@nixpkgs.nixlore.dev>
+References: <113077@nixpkgs.nixlore.dev> <113077.rc575921169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113161#issuecomment-778910313
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113077#discussion_r575922697
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only glanced over the changelogs, but doesn't seem to mention any breaking changes. So I'm okay with updating it
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -0,0 +1,14 @@
+> +name: "Label PR"
+> +
+> +on:
+> +  pull_request_target:
+
+> changed to `pull_request_target` to allow forked PRs also receive these labels
+
+We want PRs from forks to be labeled?
+
+`pull_request` would work for `NixOS:branch1 -> NixOS:master` but we need `pull_request_target` for `zowoq:branch1 -> NixOS:master`.
