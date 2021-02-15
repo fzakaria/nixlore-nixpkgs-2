@@ -1,34 +1,58 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bambootracker: un-mark broken on darwin
-Date: Mon, 15 Feb 2021 10:14:17 +0000
-Message-ID: <113188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bambootracker: un-mark broken on darwin
+Date: Mon, 15 Feb 2021 10:14:18 +0000
+Message-ID: <113188.patch.0d57d3c8eacb@nixpkgs.nixlore.dev>
+In-Reply-To: <113188@nixpkgs.nixlore.dev>
+References: <113188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113188/commits/0d57d3c8eacb2062a27a98f355838d908ca6bedd
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It really wasn't necessary to mark my package as broken without pinging me, I immediately opened a fix PR after the first one got merged without testing…
-
-Replaced `substituteInPlace` with upstream commit that should fix the problem as well. Please `nixpkgs-review` on `x86_64-darwin` @SuperSandro2000.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113188
-base-commit: 857299448666484f401202a6fbcd1454e33881bf
+ .../applications/audio/bambootracker/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
+index 5d89813216dc..ac405cde644f 100644
+--- a/pkgs/applications/audio/bambootracker/default.nix
++++ b/pkgs/applications/audio/bambootracker/default.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation
+ , lib
+-, stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , qmake
+ , pkg-config
+ , qttools
+@@ -21,10 +21,15 @@ mkDerivation rec {
+     sha256 = "0iddqfw951dw9xpl4w7310sl4z544507ppb12i8g4fzvlxfw2ifc";
+   };
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace BambooTracker/BambooTracker.pro \
+-      --replace '# Temporary known-error downgrades here' 'CPP_WARNING_FLAGS += -Wno-missing-braces'
+-  '';
++  # TODO Remove when updating past 0.4.6
++  # Fixes build failure on darwin
++  patches = [
++    (fetchpatch {
++      name = "bambootracker-Add_braces_in_initialization_of_std-array.patch";
++      url = "https://github.com/rerrahkr/BambooTracker/commit/0fc96c60c7ae6c2504ee696bb7dec979ac19717d.patch";
++      sha256 = "1z28af46mqrgnyrr4i8883gp3wablkk8rijnj0jvpq01s4m2sfjn";
++    })
++  ];
+ 
+   nativeBuildInputs = [ qmake qttools pkg-config ];
+ 
+@@ -40,6 +45,5 @@ mkDerivation rec {
+     license = licenses.gpl2Only;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ OPNA2608 ];
+-    broken = stdenv.isDarwin;
+   };
+ }
