@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solanum: use older autoreconfHook & support parallel building
-Date: Tue, 16 Feb 2021 00:17:26 +0000
-Message-ID: <108330.merged.1613434646@nixpkgs.nixlore.dev>
-In-Reply-To: <108330@nixpkgs.nixlore.dev>
-References: <108330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dbeaver: 7.3.2 -> 7.3.5, build from source and add darwin build
+Date: Tue, 16 Feb 2021 00:26:32 +0000
+Message-ID: <108417.c779508098@nixpkgs.nixlore.dev>
+In-Reply-To: <108417@nixpkgs.nixlore.dev>
+References: <108417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108330
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108417#issuecomment-779508098
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8656b93051af899f077d400c656b38971e31dcb0.
+Updated to latest release https://dbeaver.io/2021/02/14/dbeaver-7-3-5/
