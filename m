@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] maestral-gui: 1.3.1 -> 1.4.2
-Date: Tue, 16 Feb 2021 21:39:41 +0000
-Message-ID: <113211.c780134597@nixpkgs.nixlore.dev>
-In-Reply-To: <113211@nixpkgs.nixlore.dev>
-References: <113211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Tue, 16 Feb 2021 21:39:42 +0000
+Message-ID: <113230.c780134606@nixpkgs.nixlore.dev>
+In-Reply-To: <113230@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113211#issuecomment-780134597
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-780134606
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Sorry for the spam, v1.4.2 have been released for maestral and maestral-qt so I've updated them here as well. Tested the GUI again and it seems to work.
+Pushed 5799dc9804a to preserve the bootstrap signature on Darwin, which seems to fix the build for me locally.
