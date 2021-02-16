@@ -1,130 +1,84 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] nixos/sourcehut: directly use ExecStart
-Date: Tue, 16 Feb 2021 00:38:41 +0000
-Message-ID: <113244.patch.609d7f3706b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] nixos/sourcehut: update docs
+Date: Tue, 16 Feb 2021 00:38:42 +0000
+Message-ID: <113244.patch.6c4a9c6c6eec@nixpkgs.nixlore.dev>
 In-Reply-To: <113244@nixpkgs.nixlore.dev>
 References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244/commits/609d7f3706b2131dddd39010b02bd5f0124e495f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244/commits/6c4a9c6c6eecd588ad936986b1c102b90aa2a79e
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/sourcehut/lists.nix | 9 ++++-----
- nixos/modules/services/misc/sourcehut/meta.nix  | 2 +-
- nixos/modules/services/misc/sourcehut/paste.nix | 2 +-
- nixos/modules/services/misc/sourcehut/todo.nix  | 7 +++----
- 4 files changed, 9 insertions(+), 11 deletions(-)
+ .../services/misc/sourcehut/default.nix        |  3 ++-
+ .../services/misc/sourcehut/sourcehut.xml      | 18 ++++++++++--------
+ .../version-management/sourcehut/default.nix   |  1 +
+ 3 files changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/misc/sourcehut/lists.nix b/nixos/modules/services/misc/sourcehut/lists.nix
-index 9ca8335d648e..7b1fe9fd4630 100644
---- a/nixos/modules/services/misc/sourcehut/lists.nix
-+++ b/nixos/modules/services/misc/sourcehut/lists.nix
-@@ -89,7 +89,7 @@ in
+diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+index 235d01bcd15a..9c812d6b043c 100644
+--- a/nixos/modules/services/misc/sourcehut/default.nix
++++ b/nixos/modules/services/misc/sourcehut/default.nix
+@@ -10,6 +10,7 @@ let
+   python = pkgs.sourcehut.python.withPackages (ps: with ps; [
+     gunicorn
+     # Sourcehut services
++    srht
+     buildsrht
+     dispatchsrht
+     gitsrht
+@@ -137,7 +138,7 @@ in
+         )
+         cfg.settings);
  
-           description = "lists.sr.ht website service";
+-    environment.systemPackages = with pkgs.sourcehut.python.pkgs; map toPythonApplication [ srht ];
++    environment.systemPackages = [ pkgs.sourcehut.coresrht ];
  
--          script = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
-+          serviceConfig.ExecStart = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
-         };
+     # PostgreSQL server
+     services.postgresql.enable = mkOverride 999 true;
+diff --git a/nixos/modules/services/misc/sourcehut/sourcehut.xml b/nixos/modules/services/misc/sourcehut/sourcehut.xml
+index bfe89e9e2f69..ab9a8c6cb4be 100644
+--- a/nixos/modules/services/misc/sourcehut/sourcehut.xml
++++ b/nixos/modules/services/misc/sourcehut/sourcehut.xml
+@@ -42,16 +42,18 @@ in {
  
-         listssrht-process = {
-@@ -102,8 +102,8 @@ in
-             Type = "simple";
-             User = user;
-             Restart = "always";
-+            ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.process worker --loglevel=info";
-           };
--          script = "${cfg.python}/bin/celery -A ${drv.pname}.process worker --loglevel=info";
-         };
- 
-         listssrht-lmtp = {
-@@ -116,8 +116,8 @@ in
-             Type = "simple";
-             User = user;
-             Restart = "always";
-+            ExecStart = "${cfg.python}/bin/listssrht-lmtp";
-           };
--          script = "${cfg.python}/bin/listssrht-lmtp";
-         };
- 
- 
-@@ -131,9 +131,8 @@ in
-             Type = "simple";
-             User = user;
-             Restart = "always";
-+            ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-           };
--
--          script = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-         };
-       };
+   services.sourcehut = {
+     <link linkend="opt-services.sourcehut.enable">enable</link> = true;
+-    <link linkend="opt-services.sourcehut.originBase">originBase</link> = "${fqdn}";
++    <link linkend="opt-services.sourcehut.originBase">originBase</link> = fqdn;
+     <link linkend="opt-services.sourcehut.services">services</link> = [ "meta" "man" "git" ];
+     <link linkend="opt-services.sourcehut.settings">settings</link> = {
+-        "sr.ht".environment = "production";
+-        global-domain = "${fqdn}";
+-        origin = "https://${fqdn}";
+-        # Produce keys with srht-keygen.
+-        network-key = "SECRET";
+-        service-key = "SECRET";
+-        private-key= "SECRET";
++        "sr.ht" = {
++          environment = "production";
++          global-domain = fqdn;
++          origin = "https://${fqdn}";
++          # Produce keys with srht-keygen from <package>sourcehut.coresrht</package>.
++          network-key = "SECRET";
++          service-key = "SECRET";
++        };
++        webhooks.private-key= "SECRET";
      };
-diff --git a/nixos/modules/services/misc/sourcehut/meta.nix b/nixos/modules/services/misc/sourcehut/meta.nix
-index 3fdf3240614e..56127a824eb4 100644
---- a/nixos/modules/services/misc/sourcehut/meta.nix
-+++ b/nixos/modules/services/misc/sourcehut/meta.nix
-@@ -152,9 +152,9 @@ in
-             Type = "simple";
-             User = user;
-             Restart = "always";
-+            ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-           };
+   };
  
--          serviceConfig.ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-         };
-       };
-     };
-diff --git a/nixos/modules/services/misc/sourcehut/paste.nix b/nixos/modules/services/misc/sourcehut/paste.nix
-index 3a9a5304e43c..b2d5151969ea 100644
---- a/nixos/modules/services/misc/sourcehut/paste.nix
-+++ b/nixos/modules/services/misc/sourcehut/paste.nix
-@@ -99,9 +99,9 @@ in
-             Type = "simple";
-             User = user;
-             Restart = "always";
-+            ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-           };
- 
--          serviceConfig.ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-         };
-       };
-     };
-diff --git a/nixos/modules/services/misc/sourcehut/todo.nix b/nixos/modules/services/misc/sourcehut/todo.nix
-index c6c337233728..aec773b06692 100644
---- a/nixos/modules/services/misc/sourcehut/todo.nix
-+++ b/nixos/modules/services/misc/sourcehut/todo.nix
-@@ -86,7 +86,7 @@ in
- 
-           description = "todo.sr.ht website service";
- 
--          script = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
-+          serviceConfig.ExecStart = "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
-         };
- 
-        todosrht-lmtp = {
-@@ -99,9 +99,8 @@ in
-            Type = "simple";
-            User = user;
-            Restart = "always";
-+           ExecStart = "${cfg.python}/bin/todosrht-lmtp";
-          };
--
--         script = "${cfg.python}/bin/todosrht-lmtp";
-        };
- 
-         todosrht-webhooks = {
-@@ -114,9 +113,9 @@ in
-             Type = "simple";
-             User = user;
-             Restart = "always";
-+            ExecStart = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-           };
- 
--          script = "${cfg.python}/bin/celery -A ${drv.pname}.webhooks worker --loglevel=info";
-         };
-       };
-     };
+diff --git a/pkgs/applications/version-management/sourcehut/default.nix b/pkgs/applications/version-management/sourcehut/default.nix
+index 43d783e1934d..401a1437b7d9 100644
+--- a/pkgs/applications/version-management/sourcehut/default.nix
++++ b/pkgs/applications/version-management/sourcehut/default.nix
+@@ -31,6 +31,7 @@ let
+ in
+ with python.pkgs; recurseIntoAttrs {
+   inherit python;
++  coresrht = toPythonApplication srht;
+   buildsrht = toPythonApplication buildsrht;
+   dispatchsrht = toPythonApplication dispatchsrht;
+   gitsrht = toPythonApplication gitsrht;
