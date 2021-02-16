@@ -1,52 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
-Date: Tue, 16 Feb 2021 13:25:45 +0000
-Message-ID: <113304.c779835335@nixpkgs.nixlore.dev>
-In-Reply-To: <113304@nixpkgs.nixlore.dev>
-References: <113304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-sha: init at 1.13
+Date: Tue, 16 Feb 2021 13:27:47 +0000
+Message-ID: <113221.rc576821449@nixpkgs.nixlore.dev>
+In-Reply-To: <113221.patch.ab441379e173@nixpkgs.nixlore.dev>
+References: <113221@nixpkgs.nixlore.dev> <113221.patch.ab441379e173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#issuecomment-779835335
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113221#discussion_r576821449
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113304` at 3d659902 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/sha/default.nix b/pkgs/development/ocaml-modules/sha/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/arthurteisseire/ocaml-${pname}.git";
+> +    sha256 = "1nfirappw3kspf45vp6f78lg36ksk30d7b2c7ymzqw71hybazs26";
+> +    rev = "355de5cba805b2d79e51a2636c2056e72f3f1136";
+> +  };
+> +
+> +  buildInputs = [ dune-configurator ];
 
-  1 package built:
+`dune-configurator` doesn't seem to be required, opam-repository doesn't list it.
 
-- gdu <https://gist.github.com/e63aef7f0163bba10698189e1a497747>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/tools/system/gdu/default.nix:20:3:
-```
-   |
-20 |   buildFlagsArray = [ "-ldflags=-s -w -X github.com/dundee/gdu/build.Version=${version}" ];
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 113304` at 3d659902 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gdu <https://gist.github.com/88f14f607c299131310b892a4e1eed3f>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/tools/system/gdu/default.nix:20:3:
-```
-   |
-20 |   buildFlagsArray = [ "-ldflags=-s -w -X github.com/dundee/gdu/build.Version=${version}" ];
-   |   ^
+```suggestion
 ```
