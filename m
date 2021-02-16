@@ -1,41 +1,62 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OVMF: add support for http boot
-Date: Tue, 16 Feb 2021 00:37:58 +0000
-Message-ID: <113243.patch.a964b3cb6f13@nixpkgs.nixlore.dev>
-In-Reply-To: <113243@nixpkgs.nixlore.dev>
-References: <113243@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] nixos/sourcehut: init
+Date: Tue, 16 Feb 2021 00:38:26 +0000
+Message-ID: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113243/commits/a964b3cb6f1353c563a1409b688e9b7a055198a4
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- pkgs/applications/virtualization/OVMF/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Provide a Sourcehut module.
+Continuation of https://github.com/NixOS/nixpkgs/pull/65109
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 14d8d0c13fe6..aed59e05a980 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, lib, edk2, util-linux, nasm, iasl
- , csmSupport ? false, seabios ? null
- , secureBoot ? false
-+, httpSupport ? false
- }:
- 
- assert csmSupport -> seabios != null;
-@@ -30,7 +31,8 @@ edk2.mkDerivation projectDscPath {
- 
-   buildFlags =
-     lib.optional secureBoot "-DSECURE_BOOT_ENABLE=TRUE"
--    ++ lib.optionals csmSupport [ "-D CSM_ENABLE" "-D FD_SIZE_2MB" ];
-+    ++ lib.optionals csmSupport [ "-D CSM_ENABLE" "-D FD_SIZE_2MB" ]
-+    ++ lib.optionals httpSupport [ "-DNETWORK_HTTP_ENABLE=TRUE" "-DNETWORK_HTTP_BOOT_ENABLE=TRUE" ];
- 
-   postPatch = lib.optionalString csmSupport ''
-     cp ${seabios}/Csm16.bin OvmfPkg/Csm/Csm16/Csm16.bin
+Example config with nginx, postfix, dovecot: https://git.srht.tomberek.info/~tomberek2/sourcehut-nix/tree
+
+###### Things done
+- updated Sourcehut version
+- updated service definitions
+- added default nginx setup for a single-machine deployment
+- added docs
+
+###### Current status and things tested
+- meta: registration, email, signup, tokens, api, graphql
+- git: create, push, trigger builds
+- builds: logs, worker, 1 image working(nixos unstable)
+- todo: create
+- paste: create
+- lists: create, receive, process, respond (see postfix configuration above)
+- man: create
+- hub: exists
+- dispatch: exists, no test of functionality beyond gitsrht integration
+- hg: NOT TESTED
+
+###### To do
+- [x] Bring in nginx configuration
+- [x] Show postfix configuration
+- [x] document manual steps needed
+- [x] add more `builds` images 
+- [x] test lists/git integration with PATCH
+- [ ] test dispatch
+- [ ] test hg
+
+
+###### Steps
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113244
+base-commit: 240b3cd5d38a116757e016936e5f8a1fb65b7e7c
