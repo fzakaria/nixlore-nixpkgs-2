@@ -1,41 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] busybox: fix patchShebangs & build
-Date: Tue, 16 Feb 2021 20:07:34 +0000
-Message-ID: <113333.patch.8fb7c7fdfa23@nixpkgs.nixlore.dev>
-In-Reply-To: <113333@nixpkgs.nixlore.dev>
-References: <113333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Tue, 16 Feb 2021 20:08:10 +0000
+Message-ID: <113244.rc577104014@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc577070405@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc577070405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113333/commits/8fb7c7fdfa232ce7aa6a4c2118806622c197d683
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r577104014
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our patchShebangs expect coreutils stat instead of busybox stat.
-This broke patching the dispatch script. By enabling strict
-dependencies and using explicit --host parameter we not only
-avoid cross-compiling breackages but also work around this problem.
+> diff --git a/nixos/modules/services/misc/sourcehut/builds.nix b/nixos/modules/services/misc/sourcehut/builds.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +            Group = "nginx";
+> +            Restart = "always";
+> +          };
+> +          serviceConfig.ExecStart = "${pkgs.sourcehut.buildsrht}/bin/builds.sr.ht-worker";
+> +
+> +          # TODO: properly create and register build images and have a configuration to add more
+> +          preStart = let
+> +              pkgs_unstable= builtins.fetchGit {
 
-Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
----
- pkgs/os-specific/linux/busybox/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index a4a7adeb8b79..6c034e1c2af0 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -118,9 +118,11 @@ stdenv.mkDerivation rec {
-     logger() { '$out'/bin/logger "$@"; }\
-     ' ${debianDispatcherScript} > ${outDispatchPath}
-     chmod 555 ${outDispatchPath}
--    PATH=$out/bin patchShebangs ${outDispatchPath}
-+    HOST_PATH=$out/bin patchShebangs --host ${outDispatchPath}
-   '';
- 
-+  strictDeps = true;
-+
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-   buildInputs = lib.optionals (enableStatic && !useMusl && stdenv.cc.libc ? static) [ stdenv.cc.libc stdenv.cc.libc.static ];
+oh, and just use the nix correct path rather than `/var/lib/images`...
