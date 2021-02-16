@@ -1,31 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] samba: fix cross-compilation
-Date: Tue, 16 Feb 2021 06:52:20 +0000
-Message-ID: <113263.rc576584798@nixpkgs.nixlore.dev>
-In-Reply-To: <113263.patch.773369673c77@nixpkgs.nixlore.dev>
-References: <113263@nixpkgs.nixlore.dev> <113263.patch.773369673c77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clair: 4.0.0 -> 4.0.1
+Date: Tue, 16 Feb 2021 06:54:55 +0000
+Message-ID: <113256.r590925933@nixpkgs.nixlore.dev>
+In-Reply-To: <113256@nixpkgs.nixlore.dev>
+References: <113256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113263#discussion_r576584798
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113256#pullrequestreview-590925933
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-> @@ -60,15 +64,25 @@ stdenv.mkDerivation rec {
-> [...]
->      bison
->      flex
->      perl
->      perl.pkgs.ParseYapp
->      libxslt
-> +    glibc # rpcgen
-> +    buildPackages.stdenv.cc
-> +    heimdal
+Approved.
 
-It might be hard to see why this is in nativBuildInputs otherwise:
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/113256#issuecomment-779626981)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-```suggestion
-    heimdal # asn1_compile/compile_et
+```bash
+...ew/pr-113256]$ ./results/clair/bin/clair
+2021/02/16 07:54:00 must provide a -conf flag or set "CLAIR_CONF" in the environment
+[...]
 ```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
