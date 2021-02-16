@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clair: 4.0.0 -> 4.0.1
-Date: Tue, 16 Feb 2021 03:48:26 +0000
-Message-ID: <113256.patch.d3309d84e0a2@nixpkgs.nixlore.dev>
-In-Reply-To: <113256@nixpkgs.nixlore.dev>
-References: <113256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger2beancount: 2.1 -> 2.5
+Date: Tue, 16 Feb 2021 03:48:43 +0000
+Message-ID: <113255.c779562611@nixpkgs.nixlore.dev>
+In-Reply-To: <113255@nixpkgs.nixlore.dev>
+References: <113255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113256/commits/d3309d84e0a25cf955c175f028931e6c6ac063f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113255#issuecomment-779562611
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/clair/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 113255` at e0fedb74 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-index cbe6e3eed1f3..6db3e80d3f8d 100644
---- a/pkgs/tools/admin/clair/default.nix
-+++ b/pkgs/tools/admin/clair/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clair";
--  version = "4.0.0";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "quay";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "10kgg2i5yzdfhylrdkmh8rsc4cgdnhcgfa8fa4dm8m3licjciwam";
-+    sha256 = "sha256-FJqUYQDDOuO0EcZ8+el/MUcJJzWL7vgGhEFo7v4HpOw=";
-   };
- 
--  vendorSha256 = "1l3b86f5xmyc6lskvb4ab30adcgzb69ayccc0wcz2f28sda3i80r";
-+  vendorSha256 = "sha256-CO4U8uSQeHXLPj5PH/SsOI/LjT2Rs/mBHsvNTudx72I=";
- 
-   doCheck = false;
- 
+  2 packages failed to build:
+
+- ledger <https://gist.github.com/7f16c89bd3194dc8b3ff0e811c88f93a>
+- ledger-autosync <https://gist.github.com/7de0771badb0c845f862bb2cae7e7c7a>
+
+  1 package built:
+
+- ledger2beancount <https://gist.github.com/132e751a3c65b890ff50d37edba3a285>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/text/ledger2beancount/default.nix:41:3:
+```
+   |
+41 |   installPhase = ''
+   |   ^
+```
