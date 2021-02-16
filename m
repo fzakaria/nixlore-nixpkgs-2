@@ -1,49 +1,58 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/58] pythonPackages.pyfftw: cleanup, add import check
-Date: Tue, 16 Feb 2021 05:59:32 +0000
-Message-ID: <113265.patch.422350e2bd84@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/58] python3Packages.pymatgen-lammps: mark broken
+Date: Tue, 16 Feb 2021 05:59:33 +0000
+Message-ID: <113265.patch.0b281e8303a3@nixpkgs.nixlore.dev>
 In-Reply-To: <113265@nixpkgs.nixlore.dev>
 References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/422350e2bd8454c63ff76750316fc2d0b504abde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/0b281e8303a3f9f1f2b5d6a326242fd448d379a1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyfftw/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../python-modules/pymatgen-lammps/default.nix         | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfftw/default.nix b/pkgs/development/python-modules/pyfftw/default.nix
-index 155254a6af35..96e807f8eba3 100644
---- a/pkgs/development/python-modules/pyfftw/default.nix
-+++ b/pkgs/development/python-modules/pyfftw/default.nix
-@@ -10,20 +10,18 @@ buildPythonPackage rec {
-     sha256 = "60988e823ca75808a26fd79d88dbae1de3699e72a293f812aa4534f8a0a58cb0";
+diff --git a/pkgs/development/python-modules/pymatgen-lammps/default.nix b/pkgs/development/python-modules/pymatgen-lammps/default.nix
+index c80472a6730a..72f362f85c45 100644
+--- a/pkgs/development/python-modules/pymatgen-lammps/default.nix
++++ b/pkgs/development/python-modules/pymatgen-lammps/default.nix
+@@ -3,14 +3,14 @@
+ , buildPythonPackage
+ , pymatgen
+ , pytestrunner
+-, pytest
++, pytestCheckHook
+ , isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pymatgen-lammps";
+   version = "0.4.5";
+-  disabled = (!isPy3k);
++  disabled = !isPy3k;
+ 
+   src = fetchurl {
+      url = "https://gitlab.com/costrouc/${pname}/-/archive/v${version}/${pname}-v${version}.tar.gz";
+@@ -18,13 +18,17 @@ buildPythonPackage rec {
    };
  
-+  preConfigure = ''
-+    export LDFLAGS="-L${fftw.out}/lib -L${fftwFloat.out}/lib -L${fftwLongDouble.out}/lib"
-+    export CFLAGS="-I${fftw.dev}/include -I${fftwFloat.dev}/include -I${fftwLongDouble.dev}/include"
-+  '';
+   buildInputs = [ pytestrunner ];
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
+   propagatedBuildInputs = [ pymatgen ];
+ 
++  pythonImportsCheck = [ "pmg_lammps" ];
 +
-   buildInputs = [ fftw fftwFloat fftwLongDouble];
- 
-   propagatedBuildInputs = [ numpy scipy cython dask ];
- 
-   # Tests cannot import pyfftw. pyfftw works fine though.
-   doCheck = false;
--
--  preConfigure = ''
--    export LDFLAGS="-L${fftw.out}/lib -L${fftwFloat.out}/lib -L${fftwLongDouble.out}/lib"
--    export CFLAGS="-I${fftw.dev}/include -I${fftwFloat.dev}/include -I${fftwLongDouble.dev}/include"
--  '';
--  #+ optionalString isDarwin ''
--  #  export DYLD_LIBRARY_PATH="${pkgs.fftw.out}/lib"
--  #'';
-+  pythonImportsCheck = [ "pyfftw" ];
- 
-   meta = with lib; {
-     description = "A pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
+   meta = {
+     description = "A LAMMPS wrapper using pymatgen";
+     homepage = "https://gitlab.com/costrouc/pymatgen-lammps";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ costrouc ];
++    # not compatible with recent versions of pymatgen
++    broken = true;
+   };
+ }
