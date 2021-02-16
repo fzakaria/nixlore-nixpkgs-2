@@ -1,38 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatasmota: 0.2.8 -> 0.2.9
-Date: Tue, 16 Feb 2021 07:33:40 +0000
-Message-ID: <113272.patch.8366f03f083a@nixpkgs.nixlore.dev>
-In-Reply-To: <113272@nixpkgs.nixlore.dev>
-References: <113272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemacs: init at 0.3.3
+Date: Tue, 16 Feb 2021 07:33:59 +0000
+Message-ID: <113217.rc576602149@nixpkgs.nixlore.dev>
+In-Reply-To: <113217.patch.83919e4c79a9@nixpkgs.nixlore.dev>
+References: <113217@nixpkgs.nixlore.dev> <113217.patch.83919e4c79a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113272/commits/8366f03f083ae5db0ba74dbfa47e51eb760b6d6e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113217#discussion_r576602149
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/qemacs/default.nix b/pkgs/applications/editors/qemacs/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    sha256 = "156z4wpj49i6j388yjird5qvrph7hz0grb4r44l4jf3q8imadyrg";
+> +  };
+> +
+> +  buildInputs = [ xlibsWrapper libpng libXv ];
+> +
+> +  preInstall = ''
+> +    mkdir -p $out/bin $out/man
+> +    # make install aborts if these directories do not exist
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index daa181a9cfc5..961137ed9ab2 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.2.8";
-+  version = "0.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "emontnemery";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-DuVpo+g5VS7bkj/DZi0vNOAPjPkzfIA5I2BD5KJ/rNQ=";
-+    sha256 = "sha256-+4jlzemF5f4Qz4QHDaErsmVHq1Pjn/vsvoq/oCbW/hI=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+```
