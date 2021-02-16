@@ -1,19 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 2.24 -> 2.26
-Date: Tue, 16 Feb 2021 12:51:42 +0000
-Message-ID: <113300.c779816862@nixpkgs.nixlore.dev>
-In-Reply-To: <113300@nixpkgs.nixlore.dev>
-References: <113300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_crow-translate:_2.6.2_=E2=86=92_2.7.1?=
+Date: Tue, 16 Feb 2021 12:55:53 +0000
+Message-ID: <113302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113300#issuecomment-779816862
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113302
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113300` at 847274a7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
 
-- seaweedfs <https://gist.github.com/46e2a51167d964204e2de337da9160f7>
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113302
+base-commit: b8878b950ffb044b1b3d133654df13d69f52b394
