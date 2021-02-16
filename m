@@ -1,19 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] newsflash: 1.1.1 -> 1.2.2
-Date: Sun, 14 Feb 2021 20:06:43 +0000
-Message-ID: <111336.c778834104@nixpkgs.nixlore.dev>
-In-Reply-To: <111336@nixpkgs.nixlore.dev>
-References: <111336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] universal-ctags: bump to p5.9.20210124.0 from git tags
+Date: Tue, 16 Feb 2021 04:00:34 +0000
+Message-ID: <111216.c779565524@nixpkgs.nixlore.dev>
+In-Reply-To: <111216@nixpkgs.nixlore.dev>
+References: <111216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111336#issuecomment-778834104
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111216#issuecomment-779565524
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 111336` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Found why it was working for me locally: sandboxing was off. The reason why tests were failing with sandboxing enabled was usage of hardcoded `/bin/echo` in tests:
 
-  1 package built:
+* https://github.com/universal-ctags/ctags/blob/p5.9.20201206.0/Tmain/utils.sh#L125-L131
 
-- newsflash
+@SuperSandro2000, builds are green now, this is ready to go now.
