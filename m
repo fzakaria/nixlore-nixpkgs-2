@@ -1,39 +1,27 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] wlr-randr: eliminate unneeded cmake dependency
-Date: Tue, 16 Feb 2021 15:38:59 +0000
-Message-ID: <113319.patch.90ca606afdb9@nixpkgs.nixlore.dev>
-In-Reply-To: <113319@nixpkgs.nixlore.dev>
-References: <113319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Tue, 16 Feb 2021 15:46:50 +0000
+Message-ID: <113244.rc576925797@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc576782826@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc576782826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319/commits/90ca606afdb94b908230b93d9bf4dd4ac5dbf9e6
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r576925797
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wlr-randr/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +        Enable sourcehut - git hosting, continuous integration, mailing list, ticket tracking,
+> +        task dispatching, wiki and account management services.
+> +      '';
+> +    };
+> +
+> +    services = mkOption {
+> +      type = types.nonEmptyListOf (types.enum [ "builds" "dispatch" "git" "hub" "hg" "lists" "man" "meta" "paste" "todo" ]);
+> +      default = [ "builds" "dispatch" "git" "hub" "hg" "lists" "man" "meta" "paste" "todo" ];
 
-diff --git a/pkgs/tools/wayland/wlr-randr/default.nix b/pkgs/tools/wayland/wlr-randr/default.nix
-index 9788878a3d55..e2c941998a99 100644
---- a/pkgs/tools/wayland/wlr-randr/default.nix
-+++ b/pkgs/tools/wayland/wlr-randr/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , meson
- , ninja
--, cmake
- , pkg-config
- , wayland
- }:
-@@ -19,7 +18,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-JeSxFXSFxcTwJz9EaLb18wtD4ZIT+ATeYM5OyDTJhDQ=";
-   };
- 
--  nativeBuildInputs = [ meson ninja cmake pkg-config ];
-+  nativeBuildInputs = [ meson ninja pkg-config ];
-   buildInputs = [ wayland ];
- 
-   meta = with lib; {
+hrm.. i don't have dispatch working yet.... adding it to the TODO
