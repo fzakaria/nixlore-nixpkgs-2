@@ -1,27 +1,23 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 16 Feb 2021 06:33:58 +0000
-Message-ID: <113244.rc576578050@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.rc576571472@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.rc576571472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildRustPackage: factor out cargoCheckHook and cargoInstallHook
+Date: Tue, 16 Feb 2021 06:38:31 +0000
+Message-ID: <113193.rc576579640@nixpkgs.nixlore.dev>
+In-Reply-To: <113193.rc576574481@nixpkgs.nixlore.dev>
+References: <113193@nixpkgs.nixlore.dev> <113193.rc576574481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r576578050
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r576579640
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +    # PostgreSQL server
-> +    services.postgresql.enable = true;
-> +    # Mail server
-> +    services.postfix.enable = mkOverride 999 true;
-> +    # Cron daemon
-> +    services.cron.enable = mkOverride 999 true;
-> +    # Redis server
-> +    services.redis = {
+> diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
+> @@ -14,7 +14,7 @@ rustPlatform.buildRustPackage {
+>  
+>    preBuild = ''
+>      # client tests are flaky
+> -    rm tests/client.rs
+> +    rm $buildAndTestSubdir/tests/client.rs
 
-Don't know. What's the right merge method here?
+The variable is defined above, should this not clear up things?
