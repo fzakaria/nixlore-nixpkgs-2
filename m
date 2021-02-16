@@ -1,35 +1,42 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlx: fix cross-compilation
-Date: Tue, 16 Feb 2021 10:31:35 +0000
-Message-ID: <113291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlx: fix cross-compilation
+Date: Tue, 16 Feb 2021 10:31:36 +0000
+Message-ID: <113291.patch.2877a5c7eed6@nixpkgs.nixlore.dev>
+In-Reply-To: <113291@nixpkgs.nixlore.dev>
+References: <113291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113291/commits/2877a5c7eed6e89b0cc44dcbc708066ee4cc0e35
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test with
-```ShellSession
-$ nix build .#pkgsCross.raspberryPi.dlx
-```
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113291
-base-commit: ecc19c0b99d7cdace6f333a3745a533e61fc4935
+ pkgs/misc/emulators/dlx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/emulators/dlx/default.nix b/pkgs/misc/emulators/dlx/default.nix
+index 3360d45ccc83..7ba4516a4986 100644
+--- a/pkgs/misc/emulators/dlx/default.nix
++++ b/pkgs/misc/emulators/dlx/default.nix
+@@ -8,9 +8,9 @@ stdenv.mkDerivation {
+     sha256 = "0q5hildq2xcig7yrqi26n7fqlanyssjirm7swy2a9icfxpppfpkn";
+   };
+ 
+-  buildInputs = [ unzip ];
++  nativeBuildInputs = [ unzip ];
+ 
+-  makeFlags = [ "LINK=gcc" "CFLAGS=-O2" ];
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "LINK=${stdenv.cc.targetPrefix}cc" "CFLAGS=-O2" ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -26,6 +26,6 @@ stdenv.mkDerivation {
+     homepage = "http://www.davidviner.com/dlx.php";
+     description = "DLX Simulator";
+     license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.all;
+   };
+ }
