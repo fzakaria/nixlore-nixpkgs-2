@@ -1,31 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/58] remove many unused input, add many pythonImportsCheck, others cleanups
-Date: Tue, 16 Feb 2021 05:58:43 +0000
-Message-ID: <113265@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/58] calibre: remove unused input
+Date: Tue, 16 Feb 2021 05:58:44 +0000
+Message-ID: <113265.patch.fae552257e09@nixpkgs.nixlore.dev>
+In-Reply-To: <113265@nixpkgs.nixlore.dev>
+References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/fae552257e09ea99b3d89bbc0344719fb892e86b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113265
-base-commit: b02948e6bf0c9c425c54bfcfe2baf67bf27b0660
+ pkgs/applications/misc/calibre/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 9ae93d3a2dd2..c43dc7799213 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -21,7 +21,6 @@
+ , libusb1
+ , libmtp
+ , xdg-utils
+-, makeDesktopItem
+ , removeReferencesTo
+ }:
+ 
