@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch: add compute capabilities for CUDA 11
-Date: Tue, 16 Feb 2021 07:23:23 +0000
-Message-ID: <113207.c779641911@nixpkgs.nixlore.dev>
-In-Reply-To: <113207@nixpkgs.nixlore.dev>
-References: <113207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] samba: fix cross-compilation
+Date: Tue, 16 Feb 2021 07:24:39 +0000
+Message-ID: <113263.rc576597674@nixpkgs.nixlore.dev>
+In-Reply-To: <113263.patch.d798074f0388@nixpkgs.nixlore.dev>
+References: <113263@nixpkgs.nixlore.dev> <113263.patch.d798074f0388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113207#issuecomment-779641911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113263#discussion_r576597674
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps worse, I don't have my own binary cache configured (and the builders are ephemeral), so the fact that hydra doesn't build CUDA stuff means that my builder has to build quite a bit (currently I'm ssh'd in and it's working on nccl-2.7.8-1-cuda-10.2) even though you only changed pytorch. I know you've been working on a public binary cache for CUDA/HPC stuff (I think I remember this from discourse?), so perhaps when that's up I could plug r-rmcgibbo into that.
+> diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
+> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [
+> +    python3
 
-Can you forward that to me when you have it?
+maybe add `strictDeps = true` to avoid potential regressions.
