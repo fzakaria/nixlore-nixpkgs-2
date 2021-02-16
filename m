@@ -1,15 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
-Date: Tue, 16 Feb 2021 17:21:02 +0000
-Message-ID: <106074.c779990916@nixpkgs.nixlore.dev>
-In-Reply-To: <106074@nixpkgs.nixlore.dev>
-References: <106074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Convert Eclipse from Docbook to CommonMark
+Date: Tue, 16 Feb 2021 17:58:14 +0000
+Message-ID: <106532.merged.1613498294@nixpkgs.nixlore.dev>
+In-Reply-To: <106532@nixpkgs.nixlore.dev>
+References: <106532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#issuecomment-779990916
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106532
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool @sternenseemann! I tested here and it's working, exporting to PDF and ODT. Thanks!
+Merged into master as 76561002c20ac5b6a41fe659363ca011fd790591.
