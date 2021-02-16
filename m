@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwebengine: Increase build timeout to 24h
-Date: Tue, 16 Feb 2021 09:21:51 +0000
-Message-ID: <113282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwebengine: Increase build timeout to 24h
+Date: Tue, 16 Feb 2021 09:21:52 +0000
+Message-ID: <113282.patch.46a4d53063c7@nixpkgs.nixlore.dev>
+In-Reply-To: <113282@nixpkgs.nixlore.dev>
+References: <113282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113282/commits/46a4d53063c7794933f581688e4229a0420af5c7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +18,20 @@ Perhaps counterintuitively, this wastes resources because it
 requires a restart, but never completes.
 
 https://hydra.nixos.org/build/136917190
-
-cc @NixOS/qt-kde
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113282
-base-commit: ecc19c0b99d7cdace6f333a3745a533e61fc4935
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 7e5582cca481..9613eed28743 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -229,6 +229,8 @@ qtModule {
+     description = "A web engine based on the Chromium web browser";
+     maintainers = with maintainers; [ matthewbauer ];
+     platforms = platforms.unix;
++    # This build takes a long time; particularly on slow architectures
++    timeout = 24 * 3600;
+   };
+ 
+ }
