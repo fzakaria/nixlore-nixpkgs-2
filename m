@@ -1,19 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.hadolint: fix build by disabling static linking
-Date: Tue, 16 Feb 2021 11:41:52 +0000
-Message-ID: <113287.r591143832@nixpkgs.nixlore.dev>
-In-Reply-To: <113287@nixpkgs.nixlore.dev>
-References: <113287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-json-exporter: 0.2.0 -> 0.3.0
+Date: Tue, 16 Feb 2021 11:42:39 +0000
+Message-ID: <113298.c779782837@nixpkgs.nixlore.dev>
+In-Reply-To: <113298@nixpkgs.nixlore.dev>
+References: <113298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113287#pullrequestreview-591143832
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113298#issuecomment-779782837
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 113298` at 271fdac9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, builds on `x86_64-linux`
+  1 package built:
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+- prometheus-json-exporter <https://gist.github.com/07093ce2ae44112b9321630145b0eb3d>
