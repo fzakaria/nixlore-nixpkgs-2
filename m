@@ -1,50 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postrunner: init at 1.0.5
-Date: Tue, 16 Feb 2021 15:26:18 +0000
-Message-ID: <113317.c779910238@nixpkgs.nixlore.dev>
-In-Reply-To: <113317@nixpkgs.nixlore.dev>
-References: <113317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.xml-extractors: broken -> unbroken
+Date: Tue, 16 Feb 2021 15:26:39 +0000
+Message-ID: <113318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#issuecomment-779910238
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113318
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113317` at c38c471f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Remove xml-extractors from the broken set since the package builds successfully.
 
-- postrunner
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `bundlerUpdateScript`.
-Near pkgs/applications/misc/postrunner/default.nix:1:20:
-```
-  |
-1 | { lib, bundlerApp, bundlerUpdateScript }:
-  |                    ^
-```
---------
-
-Result of `nixpkgs-review pr 113317` at c38c471f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- postrunner
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `bundlerUpdateScript`.
-Near pkgs/applications/misc/postrunner/default.nix:1:20:
-```
-  |
-1 | { lib, bundlerApp, bundlerUpdateScript }:
-  |                    ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113318
+base-commit: 6333cac1ffb79aa435254b832ca810a8449b68c3
