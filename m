@@ -1,29 +1,29 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 16 Feb 2021 20:03:18 +0000
-Message-ID: <113244.rc577101225@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.rc577070405@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.rc577070405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Tue, 16 Feb 2021 20:05:37 +0000
+Message-ID: <113230.rc577102491@nixpkgs.nixlore.dev>
+In-Reply-To: <113230.rc576483328@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev> <113230.rc576483328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r577101225
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r577102491
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/builds.nix b/nixos/modules/services/misc/sourcehut/builds.nix
-> @@ -0,0 +1,166 @@
+> diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+> @@ -11,9 +11,9 @@ let
 > [...]
-> +            Group = "nginx";
-> +            Restart = "always";
-> +          };
-> +          serviceConfig.ExecStart = "${pkgs.sourcehut.buildsrht}/bin/builds.sr.ht-worker";
+>    inherit (lib) optionals optionalString;
+>  
+> -  go_bootstrap = callPackage ./bootstrap.nix {
+> -    inherit Security;
+> -  };
+> +  version = "1.15.8";
 > +
-> +          # TODO: properly create and register build images and have a configuration to add more
-> +          preStart = let
-> +              pkgs_unstable= builtins.fetchGit {
+> +  go_bootstrap = callPackage ./bootstrap.nix { };
 
-Should we pin some to 20.09 and 20.03? And one to the nixos-unstable (or just one that is the inherited nixpkgs under evaluation?)
+> I'll merge this as soon as #107937 is updated to 1.16
 
-This should also be exposed via an option setting of some kind rather than hardcoded in this fashion.
+We still need to change the defaults to 1.16 here and test them first.
