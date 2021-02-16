@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
-Date: Mon, 15 Feb 2021 18:38:58 +0000
-Message-ID: <94049.c779392786@nixpkgs.nixlore.dev>
-In-Reply-To: <94049@nixpkgs.nixlore.dev>
-References: <94049@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.idea-ultimate: Needs FHS to run downloaded JDKs
+Date: Tue, 16 Feb 2021 19:25:42 +0000
+Message-ID: <93829.c780064410@nixpkgs.nixlore.dev>
+In-Reply-To: <93829@nixpkgs.nixlore.dev>
+References: <93829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#issuecomment-779392786
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93829#issuecomment-780064410
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prominent consumers use distinct, specific, non-release revisions that must be updated in lockstep with the consumers. Moving that into a separate file sounds painful.
+@mkg20001 and other Intellij users - may I request some input on this: https://github.com/NixOS/nixpkgs/pull/112268#issuecomment-780062673 ?
