@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zfs: 2.0.2 -> 2.0.3
-Date: Tue, 16 Feb 2021 07:57:23 +0000
-Message-ID: <113173.c779656592@nixpkgs.nixlore.dev>
-In-Reply-To: <113173@nixpkgs.nixlore.dev>
-References: <113173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.10.10 -> 2.11.0
+Date: Tue, 16 Feb 2021 07:57:27 +0000
+Message-ID: <113260.merged.1613462247@nixpkgs.nixlore.dev>
+In-Reply-To: <113260@nixpkgs.nixlore.dev>
+References: <113260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113173#issuecomment-779656592
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113260
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests pass
+Merged into master as 0c538b4821d6262efb8bd59dddb2159a8d608ff2.
