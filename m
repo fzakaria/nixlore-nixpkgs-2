@@ -1,27 +1,15 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
-Date: Tue, 16 Feb 2021 20:59:17 +0000
-Message-ID: <113230.rc577133903@nixpkgs.nixlore.dev>
-In-Reply-To: <113230.rc576483328@nixpkgs.nixlore.dev>
-References: <113230@nixpkgs.nixlore.dev> <113230.rc576483328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambootracker: un-mark broken on darwin
+Date: Tue, 16 Feb 2021 20:59:35 +0000
+Message-ID: <113188.merged.1613509175@nixpkgs.nixlore.dev>
+In-Reply-To: <113188@nixpkgs.nixlore.dev>
+References: <113188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r577133903
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113188
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
-> @@ -11,9 +11,9 @@ let
-> [...]
->    inherit (lib) optionals optionalString;
->  
-> -  go_bootstrap = callPackage ./bootstrap.nix {
-> -    inherit Security;
-> -  };
-> +  version = "1.15.8";
-> +
-> +  go_bootstrap = callPackage ./bootstrap.nix { };
-
-Rebased and cherry-picked.
+Merged into master as 70895f1c6096420f7348ffa1c9c11d4ed3e0a7d1.
