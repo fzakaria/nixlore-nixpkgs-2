@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretscanner: init at 20210214-42a38f9
-Date: Tue, 16 Feb 2021 07:17:25 +0000
-Message-ID: <113145.rc576594691@nixpkgs.nixlore.dev>
-In-Reply-To: <113145.rc576538457@nixpkgs.nixlore.dev>
-References: <113145@nixpkgs.nixlore.dev> <113145.rc576538457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.14.0 -> 1.15.0
+Date: Tue, 16 Feb 2021 07:17:44 +0000
+Message-ID: <113267.merged.1613459864@nixpkgs.nixlore.dev>
+In-Reply-To: <113267@nixpkgs.nixlore.dev>
+References: <113267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113145#discussion_r576594691
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113267
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/secretscanner/default.nix b/pkgs/tools/security/secretscanner/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib
-> +, buildGoModule
-> +, docker
-
-Sorry for the extra round.
+Merged into master as 8419085032e66e105349f9aafa3b0590a430a20e.
