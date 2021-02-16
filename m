@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: add myself as maintainer for a few pkgs
-Date: Tue, 16 Feb 2021 21:14:59 +0000
-Message-ID: <113322.c780122141@nixpkgs.nixlore.dev>
-In-Reply-To: <113322@nixpkgs.nixlore.dev>
-References: <113322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Tue, 16 Feb 2021 21:19:02 +0000
+Message-ID: <113230.c780124256@nixpkgs.nixlore.dev>
+In-Reply-To: <113230@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113322#issuecomment-780122141
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-780124256
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for offering to chip in :-)
+Hmmm, seems like all of the go versions are failing to build on `x86_64-darwin`.
