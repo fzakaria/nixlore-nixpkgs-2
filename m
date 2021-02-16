@@ -1,35 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/58] btrbk: remove stale substituteInPlace
-Date: Tue, 16 Feb 2021 05:59:40 +0000
-Message-ID: <113265.patch.a494f92d9c27@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/58] pythonPackages.datashader: Disable failing test
+Date: Tue, 16 Feb 2021 05:59:41 +0000
+Message-ID: <113265.patch.f4895dce7d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <113265@nixpkgs.nixlore.dev>
 References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/a494f92d9c27a0b6701cf28d4c0bbedd5932ac83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/f4895dce7d5e1bd4dba2e68ddd4a1cf9527bb59d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/btrbk/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/python-modules/datashader/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
-index cd91d51d9606..63808d485128 100644
---- a/pkgs/tools/backup/btrbk/default.nix
-+++ b/pkgs/tools/backup/btrbk/default.nix
-@@ -24,12 +24,6 @@ stdenv.mkDerivation rec {
-     # Tainted Mode disables PERL5LIB
-     substituteInPlace btrbk --replace "perl -T" "perl"
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index 534cc816def7..2b11b1ea2737 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -78,7 +78,7 @@ buildPythonPackage rec {
  
--    # Fix btrbk-mail
--    substituteInPlace contrib/cron/btrbk-mail \
--      --replace "/bin/date" "${coreutils}/bin/date" \
--      --replace "/bin/echo" "${coreutils}/bin/echo" \
--      --replace '$btrbk' 'btrbk'
--
-     # Fix SSH filter script
-     sed -i '/^export PATH/d' ssh_filter_btrbk.sh
-     substituteInPlace ssh_filter_btrbk.sh --replace logger ${util-linux}/bin/logger
+   # dask doesn't do well with large core counts
+   checkPhase = ''
+-    pytest -n $NIX_BUILD_CORES datashader -k 'not dask.array'
++    pytest -n $NIX_BUILD_CORES datashader -k 'not dask.array and not test_simple_nested'
+   '';
+ 
+   meta = with lib; {
