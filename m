@@ -1,27 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 16 Feb 2021 15:46:50 +0000
-Message-ID: <113244.rc576925797@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.rc576782826@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.rc576782826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_5_10: 5.10.15 -> 5.10.16, linux_5_11: init at 5.11
+Date: Tue, 16 Feb 2021 15:52:53 +0000
+Message-ID: <113194.c779927815@nixpkgs.nixlore.dev>
+In-Reply-To: <113194@nixpkgs.nixlore.dev>
+References: <113194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r576925797
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113194#issuecomment-779927815
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +        Enable sourcehut - git hosting, continuous integration, mailing list, ticket tracking,
-> +        task dispatching, wiki and account management services.
-> +      '';
-> +    };
-> +
-> +    services = mkOption {
-> +      type = types.nonEmptyListOf (types.enum [ "builds" "dispatch" "git" "hub" "hg" "lists" "man" "meta" "paste" "todo" ]);
-> +      default = [ "builds" "dispatch" "git" "hub" "hg" "lists" "man" "meta" "paste" "todo" ];
-
-hrm.. i don't have dispatch working yet.... adding it to the TODO
+@ofborg test kernel-latest latestKernel.login
