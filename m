@@ -1,23 +1,31 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: add support for http boot
-Date: Tue, 16 Feb 2021 00:44:09 +0000
-Message-ID: <113243.rc576485814@nixpkgs.nixlore.dev>
-In-Reply-To: <113243.patch.a964b3cb6f13@nixpkgs.nixlore.dev>
-References: <113243@nixpkgs.nixlore.dev> <113243.patch.a964b3cb6f13@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm2-tools: 4.1.3 -> 5.0
+Date: Tue, 16 Feb 2021 00:44:44 +0000
+Message-ID: <113246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113243#discussion_r576485814
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113246
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -31,6 +32,7 @@ edk2.mkDerivation projectDscPath {
->    buildFlags =
->      lib.optional secureBoot "-DSECURE_BOOT_ENABLE=TRUE"
->      ++ lib.optionals csmSupport [ "-D CSM_ENABLE" "-D FD_SIZE_2MB" ];
+###### Motivation for this change
 
-```suggestion
-    ++ lib.optionals csmSupport [ "-D CSM_ENABLE" "-D FD_SIZE_2MB" ]
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113246
+base-commit: 82abb66345f583001009f1be36f81c4082098011
