@@ -1,31 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/58] python39Packages.Quandl: add imports check
-Date: Tue, 16 Feb 2021 05:59:03 +0000
-Message-ID: <113265.patch.ebfa1ab40993@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/58] pythonPackages.pytrends: add imports check
+Date: Tue, 16 Feb 2021 05:59:04 +0000
+Message-ID: <113265.patch.578e5170b2c2@nixpkgs.nixlore.dev>
 In-Reply-To: <113265@nixpkgs.nixlore.dev>
 References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/ebfa1ab409930e564f1ac046544bd8bfb59c1766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/578e5170b2c209804e171fb3084378ec174ec34c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/quandl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pytrends/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
-index 56b80a4676b8..0247d20ec7d6 100644
---- a/pkgs/development/python-modules/quandl/default.nix
-+++ b/pkgs/development/python-modules/quandl/default.nix
-@@ -46,6 +46,8 @@ buildPythonPackage rec {
-     importlib-metadata
-   ];
+diff --git a/pkgs/development/python-modules/pytrends/default.nix b/pkgs/development/python-modules/pytrends/default.nix
+index 3ce1e70e8239..20dbe0ba31c9 100644
+--- a/pkgs/development/python-modules/pytrends/default.nix
++++ b/pkgs/development/python-modules/pytrends/default.nix
+@@ -17,10 +17,11 @@ buildPythonPackage rec {
+     sha256 = "8ccb06c57c31fa157b978a0d810de7718ee46583d28cf818250d45f36abd2faa";
+   };
  
-+  pythonImportsCheck = [ "quandl" ];
+-  doCheck = false;
+-
+   propagatedBuildInputs = [ requests lxml pandas ];
+ 
++  doCheck = false;
++  pythonImportsCheck = [ "pytrends" ];
 +
    meta = with lib; {
-     description = "Quandl Python client library";
-     homepage = "https://github.com/quandl/quandl-python";
+     description = "Pseudo API for Google Trends";
+     homepage = "https://github.com/GeneralMills/pytrends";
