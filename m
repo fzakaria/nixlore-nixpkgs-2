@@ -1,52 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error: ipfs repo needs migration
-Date: Tue, 16 Feb 2021 22:42:47 +0000
-Message-ID: <113343.c780164992@nixpkgs.nixlore.dev>
-In-Reply-To: <113343@nixpkgs.nixlore.dev>
-References: <113343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebot: 4.9.2 -> 4.9.3
+Date: Tue, 16 Feb 2021 22:43:02 +0000
+Message-ID: <113344.c780165105@nixpkgs.nixlore.dev>
+In-Reply-To: <113344@nixpkgs.nixlore.dev>
+References: <113344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113343#issuecomment-780164992
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113344#issuecomment-780165105
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Manual Migration
+Result of `nixpkgs-review pr 113344` at b8b8bf8c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  1 package built:
+
+- filebot <https://gist.github.com/538af29bb0a560780f21a85a8d6aa22b>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/video/filebot/default.nix:27:3:
 ```
-[root@nas:~]# nix run nixpkgs.ipfs-migrator -c sudo -u ipfs IPFS_PATH=/var/lib/ipfs/ fs-repo-migrations
-Found fs-repo version 7 at /var/lib/ipfs/
-Do you want to upgrade this to version 10? [y/n] y
-===> Running migration 7 to 8...
-applying 7-to-8 repo migration
-locking repo at "/var/lib/ipfs/"
-  - verifying version is '7'
-> Upgrading config to new format
-updated version file
-===> Migration 7 to 8 succeeded!
-===> Running migration 8 to 9...
-applying 8-to-9 repo migration
-updated version file
-===> Migration 8 to 9 succeeded!
-===> Running migration 9 to 10...
-applying 9-to-10 repo migration
-locking repo at "/var/lib/ipfs/"
-  - verifying version is '9'
-> Upgrading config to new format
-updated version file
-===> Migration 9 to 10 succeeded!
+   |
+27 |   installPhase = ''
+   |   ^
 ```
-
-When i run it again, nothing happens.
-
-```
-[root@nas:~]# nix run nixpkgs.ipfs-migrator -c sudo -u ipfs IPFS_PATH=/var/lib/ipfs/ fs-repo-migrations
-ipfs migration: already at target version number
-```
-
-So we might just put it in a systemd service that runs every time before IPFS starts.
-
-But it might break and lead to data loss. That would be very bad! It is advised to backup before doing this.
-
-So it has to be discussed if we do such dangerous operations on peoples data automatically or just document how to do it manually.
