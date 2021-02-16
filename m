@@ -1,28 +1,58 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] maestral-gui: 1.3.1 -> 1.4.2
-Date: Tue, 16 Feb 2021 22:17:25 +0000
-Message-ID: <113211.c780153614@nixpkgs.nixlore.dev>
-In-Reply-To: <113211@nixpkgs.nixlore.dev>
-References: <113211@nixpkgs.nixlore.dev>
+Subject: Error: ipfs repo needs migration
+Date: Tue, 16 Feb 2021 22:23:07 +0000
+Message-ID: <113343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113211#issuecomment-780153614
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113343
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All okay on the rebuild
+**Describe the bug**
+After updating the channel, IPFS does not start anymore.
 
 ```
-$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev maestral-1.4"
-[...]
-3 packages added:
-python37Packages.desktop-notifier (init at 3.2.0) python38Packages.desktop-notifier (init at 3.2.0) python39Packages.desktop-notifier (init at 3.2.0)
-
-97 packages updated:
-archivy aws-sam-cli buildbot coconut coconut coconut coconut datasette devpi-client devpi-server hovercraft maestral (1.3.1 → 1.4.2) maestral-gui (1.3.1 → 1.4.2) MarkdownPP OctoPrint pympress python3.7-buildbot python3.7-cornice python3.7-datasette python3.7-deform python3.7-easywatch python3.7-hupper python3.7-labelbox python3.7-lektor python37Packages.maestral (1.3.1 → 1.4.2) python3.7-ndjson python3.7-Nikola python3.7-pypugjs python3.7-pyramid python3.7-pyramid_beaker python3.7-pyramid_chameleon python3.7-pyramid_exclog python3.7-pyramid_hawkauth python3.7-pyramid_jinja2 python3.7-pyramid_mako python3.7-pyramid_multiauth python3.7-pytest-watch python3.7-python3.7-buildbot python3.7-python3.7-buildbot python3.7-spyder python3.7-staticjinja python37Packages.survey (3.1.1 → 3.4.2) python37Packages.watchdog (1.0.2 → 2.0.0) python37Packages.wrapio (0.3.8 → 1.0.0) python3.8-buildbot python3.8-buildbot python3.8-buildbot python3.8-cornice python3.8-datasette python3.8-deform python3.8-easywatch python3.8-hupper python3.8-labelbox python3.8-lektor python38Packages.maestral (1.3.1 → 1.4.2) python3.8-ndjson python3.8-Nikola python3.8-pypugjs python3.8-pyramid python3.8-pyramid_beaker python3.8-pyramid_chameleon python3.8-pyramid_exclog python3.8-pyramid_hawkauth python3.8-pyramid_jinja2 python3.8-pyramid_mako python3.8-pyramid_multiauth python3.8-pytest-watch python3.8-python3.8-buildbot python3.8-python3.8-buildbot python3.8-spyder python3.8-staticjinja python38Packages.survey (3.1.1 → 3.4.2) python38Packages.watchdog (1.0.2 → 2.0.0) python38Packages.wrapio (0.3.8 → 1.0.0) python3.9-cornice python3.9-deform python3.9-easywatch python3.9-hupper python3.9-lektor python3.9-Nikola python3.9-pypugjs python3.9-pyramid python3.9-pyramid_beaker python3.9-pyramid_chameleon python3.9-pyramid_exclog python3.9-pyramid_hawkauth python3.9-pyramid_jinja2 python3.9-pyramid_mako python3.9-pyramid_multiauth python3.9-pytest-watch python39Packages.survey (3.1.1 → 3.4.2) python39Packages.watchdog (1.0.2 → 2.0.0) python39Packages.wrapio (0.3.8 → 1.0.0) spyder staticjinja streamlit topydo
-[...]
-92 packages built:
-archivy aws-sam-cli buildbot buildbot-full buildbot-ui coconut datasette devpi-client devpi-server hovercraft maestral maestral-gui markdown-pp octoprint pympress python37Packages.Nikola python37Packages.buildbot python37Packages.buildbot-full python37Packages.buildbot-ui python37Packages.coconut python37Packages.cornice python37Packages.datasette python37Packages.deform python37Packages.desktop-notifier python37Packages.easywatch python37Packages.hupper python37Packages.labelbox python37Packages.lektor python37Packages.maestral python37Packages.ndjson python37Packages.pypugjs python37Packages.pyramid python37Packages.pyramid_beaker python37Packages.pyramid_chameleon python37Packages.pyramid_exclog python37Packages.pyramid_hawkauth python37Packages.pyramid_jinja2 python37Packages.pyramid_mako python37Packages.pyramid_multiauth python37Packages.pytest-watch python37Packages.spyder python37Packages.staticjinja python37Packages.survey python37Packages.watchdog python37Packages.wrapio python38Packages.Nikola python38Packages.cornice python38Packages.deform python38Packages.desktop-notifier python38Packages.easywatch python38Packages.hupper python38Packages.labelbox python38Packages.lektor python38Packages.ndjson python38Packages.pypugjs python38Packages.pyramid python38Packages.pyramid_beaker python38Packages.pyramid_chameleon python38Packages.pyramid_exclog python38Packages.pyramid_hawkauth python38Packages.pyramid_jinja2 python38Packages.pyramid_mako python38Packages.pyramid_multiauth python38Packages.pytest-watch spyder staticjinja python38Packages.survey python38Packages.watchdog python38Packages.wrapio python39Packages.Nikola python39Packages.coconut python39Packages.cornice python39Packages.deform python39Packages.desktop-notifier python39Packages.easywatch python39Packages.hupper python39Packages.lektor python39Packages.pypugjs python39Packages.pyramid python39Packages.pyramid_beaker python39Packages.pyramid_chameleon python39Packages.pyramid_exclog python39Packages.pyramid_hawkauth python39Packages.pyramid_jinja2 python39Packages.pyramid_mako python39Packages.pyramid_multiauth python39Packages.pytest-watch python39Packages.survey python39Packages.watchdog python39Packages.wrapio streamlit topydo
+Feb 16 22:35:29 nas systemd[1]: Starting IPFS Initializer...
+Feb 16 22:35:29 nas ipfs-init-start[1076]: Error: ipfs repo needs migration
+Feb 16 22:35:29 nas systemd[1]: ipfs-init.service: Main process exited, code=exited, status=1/FAILURE
+Feb 16 22:35:29 nas systemd[1]: ipfs-init.service: Failed with result 'exit-code'.
+Feb 16 22:35:29 nas systemd[1]: Failed to start IPFS Initializer.
 ```
+
+It would be nice if a migration would be done automatically if needed.
+
+Or at least document the process in the release notes.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+IPFS just working
+
+**Notify maintainers**
+@fpletz
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.97, NixOS, 20.09.3124.2118cf551b9 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09.3124.2118cf551b9, nixos-unstable-21.05pre269929.ff96a0fa563"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: ipfs
+# a list of nixos modules affected by the problem
+module: ipfs
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113343
