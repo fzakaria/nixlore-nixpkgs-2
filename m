@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution: 3.38.3 -> 3.38.4
-Date: Tue, 16 Feb 2021 19:27:32 +0000
-Message-ID: <113329.patch.a429b3f0951d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution: 3.38.3 -> 3.38.4
+Date: Tue, 16 Feb 2021 19:29:29 +0000
+Message-ID: <113329.r591554899@nixpkgs.nixlore.dev>
 In-Reply-To: <113329@nixpkgs.nixlore.dev>
 References: <113329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113329/commits/a429b3f0951de9b2b8c6da51bb236c774d7c1bef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113329#pullrequestreview-591554899
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-index b8aaabca0fb0..f6bea3c83574 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-@@ -41,11 +41,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution";
--  version = "3.38.3";
-+  version = "3.38.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1kfshljvkpbh965rjlyy1qjjm0ic3rdxisyy9c5jjvv2qlk65b3z";
-+    sha256 = "NB+S0k4rRMJ4mwA38aiU/xZUh9qksAuA+uMTii4Fr9Q=";
-   };
- 
-   nativeBuildInputs = [
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/evolution/3.38/evolution-3.38.4.news) look okay:
+
+> Evolution 3.38.4 2021-02-12
+> ---------------------------
+> 
+> Bug Fixes:
+> - [I#1157](https://gitlab.gnome.org/GNOME/evolution/issues/1157) - Composer: Quoted text visually changes linewrap after paste (Milan Crha)
+> - [I#1314](https://gitlab.gnome.org/GNOME/evolution/issues/1314) - templates: Quoted body shown incorrectly in Plain Text mode (Milan Crha)
+> - [I#1330](https://gitlab.gnome.org/GNOME/evolution/issues/1330) - Composer: Invalid wrapping with a space at the end of the line (Milan Crha)
+> 
+> Miscellaneous:
+> - e-editor.js: Correct variable name in EvoEditor.InsertSignature() (Milan Crha)
+> - Fix a memory leak when quoting headers for message replies (Milan Crha)
+> 
+> Translations:
+> - Kjartan Maraas (nb)
+> - Boyuan Yang (zh_CN)
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
