@@ -1,51 +1,1196 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nodePackages: add @swc in separate directory
-Date: Tue, 16 Feb 2021 11:06:59 +0000
-Message-ID: <113294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nodePackages: add @swc in separate directory
+Date: Tue, 16 Feb 2021 11:07:00 +0000
+Message-ID: <113294.patch.404526e0c74f@nixpkgs.nixlore.dev>
+In-Reply-To: <113294@nixpkgs.nixlore.dev>
+References: <113294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113294/commits/404526e0c74f6d345a288833ac0dbf04f84fb124
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a proof of concept for splitting node packages into separate directories.
-The idea is to keep groups of packages that belong together in the same directory. An example would be all the @babel packages for example.
-The advantages are
-- enable separate updating of packages.
-    - If an update fails it's easily isolated
-    - The contribution process is much easier. Right now trying to add one package takes north of 1h on my machine to run the script. You really have to want to add a new package to go through this. With this process, adding or updating would be 5 min max.
-Disadvantages
-- We have to figure out how to make a script to update all of them in their separate PR. Not sure how to do this yet
-
-Please keep in mind.
-- I'm not suggesting that we actually use exactly the scripts i used. Many different ways to do this are possible.
-
-Ideas to take this forward
-- How can we still have a script to update each separate dependency in their own PR.
-- Perhaps we could add a maintainers attribute per package now
-- I'm not sure I'm doing this the right way with
-
-Please test with
-`nix-build -A nodePackages.@swc/cli`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113294
-base-commit: 99eeda9fdbd36022694f413f9d79fd626b95e849
+ pkgs/development/node-packages/default.nix    |   7 +-
+ .../node-packages/swc/composition.nix         |  17 +
+ .../development/node-packages/swc/generate.sh |  14 +
+ .../node-packages/swc/node-env.nix            | 567 ++++++++++++++++++
+ .../node-packages/swc/node-packages.json      |   4 +
+ .../node-packages/swc/node-packages.nix       | 513 ++++++++++++++++
+ 6 files changed, 1121 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/node-packages/swc/composition.nix
+ create mode 100755 pkgs/development/node-packages/swc/generate.sh
+ create mode 100644 pkgs/development/node-packages/swc/node-env.nix
+ create mode 100644 pkgs/development/node-packages/swc/node-packages.json
+ create mode 100644 pkgs/development/node-packages/swc/node-packages.nix
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 0cc648f58ffa..7eb6b7a0af2c 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -7,12 +7,17 @@ let
+     inherit pkgs nodejs;
+     inherit (stdenv.hostPlatform) system;
+   };
+-  self = super // {
++  swc = import ./swc/composition.nix {
++    inherit pkgs nodejs;
++    inherit (stdenv.hostPlatform) system;
++  };
++  self = super // swc // {
+     "@angular/cli" = super."@angular/cli".override {
+       prePatch = ''
+         export NG_CLI_ANALYTICS=false
+       '';
+     };
++
+     bower2nix = super.bower2nix.override {
+       buildInputs = [ pkgs.makeWrapper ];
+       postInstall = ''
+diff --git a/pkgs/development/node-packages/swc/composition.nix b/pkgs/development/node-packages/swc/composition.nix
+new file mode 100644
+index 000000000000..64326c6b2160
+--- /dev/null
++++ b/pkgs/development/node-packages/swc/composition.nix
+@@ -0,0 +1,17 @@
++# This file has been generated by node2nix 1.9.0. Do not edit!
++
++{pkgs ? import <nixpkgs> {
++    inherit system;
++  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-12_x"}:
++
++let
++  nodeEnv = import ./node-env.nix {
++    inherit (pkgs) stdenv lib python2 runCommand writeTextFile;
++    inherit pkgs nodejs;
++    libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
++  };
++in
++import ./node-packages.nix {
++  inherit (pkgs) fetchurl nix-gitignore stdenv lib fetchgit;
++  inherit nodeEnv;
++}
+diff --git a/pkgs/development/node-packages/swc/generate.sh b/pkgs/development/node-packages/swc/generate.sh
+new file mode 100755
+index 000000000000..2a55ed455320
+--- /dev/null
++++ b/pkgs/development/node-packages/swc/generate.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
++node2nix=$(nix-build ../../../.. -A nodePackages.node2nix)
++cd ${DIR}
++rm -f ./node-env.nix
++${node2nix}/bin/node2nix -i node-packages.json -o node-packages.nix -c ./composition.nix
++# using --no-out-link in nix-build argument would cause the
++# gc to run before the script finishes
++# which would cause a failure
++# it's safer to just remove the link after the script finishes
++# see https://github.com/NixOS/nixpkgs/issues/112846 for more details
++rm ./result
+diff --git a/pkgs/development/node-packages/swc/node-env.nix b/pkgs/development/node-packages/swc/node-env.nix
+new file mode 100644
+index 000000000000..c2b723195b77
+--- /dev/null
++++ b/pkgs/development/node-packages/swc/node-env.nix
+@@ -0,0 +1,567 @@
++# This file originates from node2nix
++
++{lib, stdenv, nodejs, python2, pkgs, libtool, runCommand, writeTextFile}:
++
++let
++  # Workaround to cope with utillinux in Nixpkgs 20.09 and util-linux in Nixpkgs master
++  utillinux = if pkgs ? utillinux then pkgs.utillinux else pkgs.util-linux;
++
++  python = if nodejs ? python then nodejs.python else python2;
++
++  # Create a tar wrapper that filters all the 'Ignoring unknown extended header keyword' noise
++  tarWrapper = runCommand "tarWrapper" {} ''
++    mkdir -p $out/bin
++
++    cat > $out/bin/tar <<EOF
++    #! ${stdenv.shell} -e
++    $(type -p tar) "\$@" --warning=no-unknown-keyword --delay-directory-restore
++    EOF
++
++    chmod +x $out/bin/tar
++  '';
++
++  # Function that generates a TGZ file from a NPM project
++  buildNodeSourceDist =
++    { name, version, src, ... }:
++
++    stdenv.mkDerivation {
++      name = "node-tarball-${name}-${version}";
++      inherit src;
++      buildInputs = [ nodejs ];
++      buildPhase = ''
++        export HOME=$TMPDIR
++        tgzFile=$(npm pack | tail -n 1) # Hooks to the pack command will add output (https://docs.npmjs.com/misc/scripts)
++      '';
++      installPhase = ''
++        mkdir -p $out/tarballs
++        mv $tgzFile $out/tarballs
++        mkdir -p $out/nix-support
++        echo "file source-dist $out/tarballs/$tgzFile" >> $out/nix-support/hydra-build-products
++      '';
++    };
++
++  includeDependencies = {dependencies}:
++    lib.optionalString (dependencies != [])
++      (lib.concatMapStrings (dependency:
++        ''
++          # Bundle the dependencies of the package
++          mkdir -p node_modules
++          cd node_modules
++
++          # Only include dependencies if they don't exist. They may also be bundled in the package.
++          if [ ! -e "${dependency.name}" ]
++          then
++              ${composePackage dependency}
++          fi
++
++          cd ..
++        ''
++      ) dependencies);
++
++  # Recursively composes the dependencies of a package
++  composePackage = { name, packageName, src, dependencies ? [], ... }@args:
++    builtins.addErrorContext "while evaluating node package '${packageName}'" ''
++      DIR=$(pwd)
++      cd $TMPDIR
++
++      unpackFile ${src}
++
++      # Make the base dir in which the target dependency resides first
++      mkdir -p "$(dirname "$DIR/${packageName}")"
++
++      if [ -f "${src}" ]
++      then
++          # Figure out what directory has been unpacked
++          packageDir="$(find . -maxdepth 1 -type d | tail -1)"
++
++          # Restore write permissions to make building work
++          find "$packageDir" -type d -exec chmod u+x {} \;
++          chmod -R u+w "$packageDir"
++
++          # Move the extracted tarball into the output folder
++          mv "$packageDir" "$DIR/${packageName}"
++      elif [ -d "${src}" ]
++      then
++          # Get a stripped name (without hash) of the source directory.
++          # On old nixpkgs it's already set internally.
++          if [ -z "$strippedName" ]
++          then
++              strippedName="$(stripHash ${src})"
++          fi
++
++          # Restore write permissions to make building work
++          chmod -R u+w "$strippedName"
++
++          # Move the extracted directory into the output folder
++          mv "$strippedName" "$DIR/${packageName}"
++      fi
++
++      # Unset the stripped name to not confuse the next unpack step
++      unset strippedName
++
++      # Include the dependencies of the package
++      cd "$DIR/${packageName}"
++      ${includeDependencies { inherit dependencies; }}
++      cd ..
++      ${lib.optionalString (builtins.substring 0 1 packageName == "@") "cd .."}
++    '';
++
++  pinpointDependencies = {dependencies, production}:
++    let
++      pinpointDependenciesFromPackageJSON = writeTextFile {
++        name = "pinpointDependencies.js";
++        text = ''
++          var fs = require('fs');
++          var path = require('path');
++
++          function resolveDependencyVersion(location, name) {
++              if(location == process.env['NIX_STORE']) {
++                  return null;
++              } else {
++                  var dependencyPackageJSON = path.join(location, "node_modules", name, "package.json");
++
++                  if(fs.existsSync(dependencyPackageJSON)) {
++                      var dependencyPackageObj = JSON.parse(fs.readFileSync(dependencyPackageJSON));
++
++                      if(dependencyPackageObj.name == name) {
++                          return dependencyPackageObj.version;
++                      }
++                  } else {
++                      return resolveDependencyVersion(path.resolve(location, ".."), name);
++                  }
++              }
++          }
++
++          function replaceDependencies(dependencies) {
++              if(typeof dependencies == "object" && dependencies !== null) {
++                  for(var dependency in dependencies) {
++                      var resolvedVersion = resolveDependencyVersion(process.cwd(), dependency);
++
++                      if(resolvedVersion === null) {
++                          process.stderr.write("WARNING: cannot pinpoint dependency: "+dependency+", context: "+process.cwd()+"\n");
++                      } else {
++                          dependencies[dependency] = resolvedVersion;
++                      }
++                  }
++              }
++          }
++
++          /* Read the package.json configuration */
++          var packageObj = JSON.parse(fs.readFileSync('./package.json'));
++
++          /* Pinpoint all dependencies */
++          replaceDependencies(packageObj.dependencies);
++          if(process.argv[2] == "development") {
++              replaceDependencies(packageObj.devDependencies);
++          }
++          replaceDependencies(packageObj.optionalDependencies);
++
++          /* Write the fixed package.json file */
++          fs.writeFileSync("package.json", JSON.stringify(packageObj, null, 2));
++        '';
++      };
++    in
++    ''
++      node ${pinpointDependenciesFromPackageJSON} ${if production then "production" else "development"}
++
++      ${lib.optionalString (dependencies != [])
++        ''
++          if [ -d node_modules ]
++          then
++              cd node_modules
++              ${lib.concatMapStrings (dependency: pinpointDependenciesOfPackage dependency) dependencies}
++              cd ..
++          fi
++        ''}
++    '';
++
++  # Recursively traverses all dependencies of a package and pinpoints all
++  # dependencies in the package.json file to the versions that are actually
++  # being used.
++
++  pinpointDependenciesOfPackage = { packageName, dependencies ? [], production ? true, ... }@args:
++    ''
++      if [ -d "${packageName}" ]
++      then
++          cd "${packageName}"
++          ${pinpointDependencies { inherit dependencies production; }}
++          cd ..
++          ${lib.optionalString (builtins.substring 0 1 packageName == "@") "cd .."}
++      fi
++    '';
++
++  # Extract the Node.js source code which is used to compile packages with
++  # native bindings
++  nodeSources = runCommand "node-sources" {} ''
++    tar --no-same-owner --no-same-permissions -xf ${nodejs.src}
++    mv node-* $out
++  '';
++
++  # Script that adds _integrity fields to all package.json files to prevent NPM from consulting the cache (that is empty)
++  addIntegrityFieldsScript = writeTextFile {
++    name = "addintegrityfields.js";
++    text = ''
++      var fs = require('fs');
++      var path = require('path');
++
++      function augmentDependencies(baseDir, dependencies) {
++          for(var dependencyName in dependencies) {
++              var dependency = dependencies[dependencyName];
++
++              // Open package.json and augment metadata fields
++              var packageJSONDir = path.join(baseDir, "node_modules", dependencyName);
++              var packageJSONPath = path.join(packageJSONDir, "package.json");
++
++              if(fs.existsSync(packageJSONPath)) { // Only augment packages that exist. Sometimes we may have production installs in which development dependencies can be ignored
++                  console.log("Adding metadata fields to: "+packageJSONPath);
++                  var packageObj = JSON.parse(fs.readFileSync(packageJSONPath));
++
++                  if(dependency.integrity) {
++                      packageObj["_integrity"] = dependency.integrity;
++                  } else {
++                      packageObj["_integrity"] = "sha1-000000000000000000000000000="; // When no _integrity string has been provided (e.g. by Git dependencies), add a dummy one. It does not seem to harm and it bypasses downloads.
++                  }
++
++                  if(dependency.resolved) {
++                      packageObj["_resolved"] = dependency.resolved; // Adopt the resolved property if one has been provided
++                  } else {
++                      packageObj["_resolved"] = dependency.version; // Set the resolved version to the version identifier. This prevents NPM from cloning Git repositories.
++                  }
++
++                  if(dependency.from !== undefined) { // Adopt from property if one has been provided
++                      packageObj["_from"] = dependency.from;
++                  }
++
++                  fs.writeFileSync(packageJSONPath, JSON.stringify(packageObj, null, 2));
++              }
++
++              // Augment transitive dependencies
++              if(dependency.dependencies !== undefined) {
++                  augmentDependencies(packageJSONDir, dependency.dependencies);
++              }
++          }
++      }
++
++      if(fs.existsSync("./package-lock.json")) {
++          var packageLock = JSON.parse(fs.readFileSync("./package-lock.json"));
++
++          if(![1, 2].includes(packageLock.lockfileVersion)) {
++             process.stderr.write("Sorry, I only understand lock file versions 1 and 2!\n");
++             process.exit(1);
++          }
++
++          if(packageLock.dependencies !== undefined) {
++              augmentDependencies(".", packageLock.dependencies);
++          }
++      }
++    '';
++  };
++
++  # Reconstructs a package-lock file from the node_modules/ folder structure and package.json files with dummy sha1 hashes
++  reconstructPackageLock = writeTextFile {
++    name = "addintegrityfields.js";
++    text = ''
++      var fs = require('fs');
++      var path = require('path');
++
++      var packageObj = JSON.parse(fs.readFileSync("package.json"));
++
++      var lockObj = {
++          name: packageObj.name,
++          version: packageObj.version,
++          lockfileVersion: 1,
++          requires: true,
++          dependencies: {}
++      };
++
++      function augmentPackageJSON(filePath, dependencies) {
++          var packageJSON = path.join(filePath, "package.json");
++          if(fs.existsSync(packageJSON)) {
++              var packageObj = JSON.parse(fs.readFileSync(packageJSON));
++              dependencies[packageObj.name] = {
++                  version: packageObj.version,
++                  integrity: "sha1-000000000000000000000000000=",
++                  dependencies: {}
++              };
++              processDependencies(path.join(filePath, "node_modules"), dependencies[packageObj.name].dependencies);
++          }
++      }
++
++      function processDependencies(dir, dependencies) {
++          if(fs.existsSync(dir)) {
++              var files = fs.readdirSync(dir);
++
++              files.forEach(function(entry) {
++                  var filePath = path.join(dir, entry);
++                  var stats = fs.statSync(filePath);
++
++                  if(stats.isDirectory()) {
++                      if(entry.substr(0, 1) == "@") {
++                          // When we encounter a namespace folder, augment all packages belonging to the scope
++                          var pkgFiles = fs.readdirSync(filePath);
++
++                          pkgFiles.forEach(function(entry) {
++                              if(stats.isDirectory()) {
++                                  var pkgFilePath = path.join(filePath, entry);
++                                  augmentPackageJSON(pkgFilePath, dependencies);
++                              }
++                          });
++                      } else {
++                          augmentPackageJSON(filePath, dependencies);
++                      }
++                  }
++              });
++          }
++      }
++
++      processDependencies("node_modules", lockObj.dependencies);
++
++      fs.writeFileSync("package-lock.json", JSON.stringify(lockObj, null, 2));
++    '';
++  };
++
++  prepareAndInvokeNPM = {packageName, bypassCache, reconstructLock, npmFlags, production}:
++    let
++      forceOfflineFlag = if bypassCache then "--offline" else "--registry http://www.example.com";
++    in
++    ''
++        # Pinpoint the versions of all dependencies to the ones that are actually being used
++        echo "pinpointing versions of dependencies..."
++        source $pinpointDependenciesScriptPath
++
++        # Patch the shebangs of the bundled modules to prevent them from
++        # calling executables outside the Nix store as much as possible
++        patchShebangs .
++
++        # Deploy the Node.js package by running npm install. Since the
++        # dependencies have been provided already by ourselves, it should not
++        # attempt to install them again, which is good, because we want to make
++        # it Nix's responsibility. If it needs to install any dependencies
++        # anyway (e.g. because the dependency parameters are
++        # incomplete/incorrect), it fails.
++        #
++        # The other responsibilities of NPM are kept -- version checks, build
++        # steps, postprocessing etc.
++
++        export HOME=$TMPDIR
++        cd "${packageName}"
++        runHook preRebuild
++
++        ${lib.optionalString bypassCache ''
++          ${lib.optionalString reconstructLock ''
++            if [ -f package-lock.json ]
++            then
++                echo "WARNING: Reconstruct lock option enabled, but a lock file already exists!"
++                echo "This will most likely result in version mismatches! We will remove the lock file and regenerate it!"
++                rm package-lock.json
++            else
++                echo "No package-lock.json file found, reconstructing..."
++            fi
++
++            node ${reconstructPackageLock}
++          ''}
++
++          node ${addIntegrityFieldsScript}
++        ''}
++
++        npm ${forceOfflineFlag} --nodedir=${nodeSources} ${npmFlags} ${lib.optionalString production "--production"} rebuild
++
++        if [ "''${dontNpmInstall-}" != "1" ]
++        then
++            # NPM tries to download packages even when they already exist if npm-shrinkwrap is used.
++            rm -f npm-shrinkwrap.json
++
++            npm ${forceOfflineFlag} --nodedir=${nodeSources} ${npmFlags} ${lib.optionalString production "--production"} install
++        fi
++    '';
++
++  # Builds and composes an NPM package including all its dependencies
++  buildNodePackage =
++    { name
++    , packageName
++    , version
++    , dependencies ? []
++    , buildInputs ? []
++    , production ? true
++    , npmFlags ? ""
++    , dontNpmInstall ? false
++    , bypassCache ? false
++    , reconstructLock ? false
++    , preRebuild ? ""
++    , dontStrip ? true
++    , unpackPhase ? "true"
++    , buildPhase ? "true"
++    , ... }@args:
++
++    let
++      extraArgs = removeAttrs args [ "name" "dependencies" "buildInputs" "dontStrip" "dontNpmInstall" "preRebuild" "unpackPhase" "buildPhase" ];
++    in
++    stdenv.mkDerivation ({
++      name = "node_${name}-${version}";
++      buildInputs = [ tarWrapper python nodejs ]
++        ++ lib.optional (stdenv.isLinux) utillinux
++        ++ lib.optional (stdenv.isDarwin) libtool
++        ++ buildInputs;
++
++      inherit nodejs;
++
++      inherit dontStrip; # Stripping may fail a build for some package deployments
++      inherit dontNpmInstall preRebuild unpackPhase buildPhase;
++
++      compositionScript = composePackage args;
++      pinpointDependenciesScript = pinpointDependenciesOfPackage args;
++
++      passAsFile = [ "compositionScript" "pinpointDependenciesScript" ];
++
++      installPhase = ''
++        # Create and enter a root node_modules/ folder
++        mkdir -p $out/lib/node_modules
++        cd $out/lib/node_modules
++
++        # Compose the package and all its dependencies
++        source $compositionScriptPath
++
++        ${prepareAndInvokeNPM { inherit packageName bypassCache reconstructLock npmFlags production; }}
++
++        # Create symlink to the deployed executable folder, if applicable
++        if [ -d "$out/lib/node_modules/.bin" ]
++        then
++            ln -s $out/lib/node_modules/.bin $out/bin
++        fi
++
++        # Create symlinks to the deployed manual page folders, if applicable
++        if [ -d "$out/lib/node_modules/${packageName}/man" ]
++        then
++            mkdir -p $out/share
++            for dir in "$out/lib/node_modules/${packageName}/man/"*
++            do
++                mkdir -p $out/share/man/$(basename "$dir")
++                for page in "$dir"/*
++                do
++                    ln -s $page $out/share/man/$(basename "$dir")
++                done
++            done
++        fi
++
++        # Run post install hook, if provided
++        runHook postInstall
++      '';
++    } // extraArgs);
++
++  # Builds a node environment (a node_modules folder and a set of binaries)
++  buildNodeDependencies =
++    { name
++    , packageName
++    , version
++    , src
++    , dependencies ? []
++    , buildInputs ? []
++    , production ? true
++    , npmFlags ? ""
++    , dontNpmInstall ? false
++    , bypassCache ? false
++    , reconstructLock ? false
++    , dontStrip ? true
++    , unpackPhase ? "true"
++    , buildPhase ? "true"
++    , ... }@args:
++
++    let
++      extraArgs = removeAttrs args [ "name" "dependencies" "buildInputs" ];
++    in
++      stdenv.mkDerivation ({
++        name = "node-dependencies-${name}-${version}";
++
++        buildInputs = [ tarWrapper python nodejs ]
++          ++ lib.optional (stdenv.isLinux) utillinux
++          ++ lib.optional (stdenv.isDarwin) libtool
++          ++ buildInputs;
++
++        inherit dontStrip; # Stripping may fail a build for some package deployments
++        inherit dontNpmInstall unpackPhase buildPhase;
++
++        includeScript = includeDependencies { inherit dependencies; };
++        pinpointDependenciesScript = pinpointDependenciesOfPackage args;
++
++        passAsFile = [ "includeScript" "pinpointDependenciesScript" ];
++
++        installPhase = ''
++          mkdir -p $out/${packageName}
++          cd $out/${packageName}
++
++          source $includeScriptPath
++
++          # Create fake package.json to make the npm commands work properly
++          cp ${src}/package.json .
++          chmod 644 package.json
++          ${lib.optionalString bypassCache ''
++            if [ -f ${src}/package-lock.json ]
++            then
++                cp ${src}/package-lock.json .
++            fi
++          ''}
++
++          # Go to the parent folder to make sure that all packages are pinpointed
++          cd ..
++          ${lib.optionalString (builtins.substring 0 1 packageName == "@") "cd .."}
++
++          ${prepareAndInvokeNPM { inherit packageName bypassCache reconstructLock npmFlags production; }}
++
++          # Expose the executables that were installed
++          cd ..
++          ${lib.optionalString (builtins.substring 0 1 packageName == "@") "cd .."}
++
++          mv ${packageName} lib
++          ln -s $out/lib/node_modules/.bin $out/bin
++        '';
++      } // extraArgs);
++
++  # Builds a development shell
++  buildNodeShell =
++    { name
++    , packageName
++    , version
++    , src
++    , dependencies ? []
++    , buildInputs ? []
++    , production ? true
++    , npmFlags ? ""
++    , dontNpmInstall ? false
++    , bypassCache ? false
++    , reconstructLock ? false
++    , dontStrip ? true
++    , unpackPhase ? "true"
++    , buildPhase ? "true"
++    , ... }@args:
++
++    let
++      nodeDependencies = buildNodeDependencies args;
++    in
++    stdenv.mkDerivation {
++      name = "node-shell-${name}-${version}";
++
++      buildInputs = [ python nodejs ] ++ lib.optional (stdenv.isLinux) utillinux ++ buildInputs;
++      buildCommand = ''
++        mkdir -p $out/bin
++        cat > $out/bin/shell <<EOF
++        #! ${stdenv.shell} -e
++        $shellHook
++        exec ${stdenv.shell}
++        EOF
++        chmod +x $out/bin/shell
++      '';
++
++      # Provide the dependencies in a development shell through the NODE_PATH environment variable
++      inherit nodeDependencies;
++      shellHook = lib.optionalString (dependencies != []) ''
++        export NODE_PATH=${nodeDependencies}/lib/node_modules
++        export PATH="${nodeDependencies}/bin:$PATH"
++      '';
++    };
++in
++{
++  buildNodeSourceDist = lib.makeOverridable buildNodeSourceDist;
++  buildNodePackage = lib.makeOverridable buildNodePackage;
++  buildNodeDependencies = lib.makeOverridable buildNodeDependencies;
++  buildNodeShell = lib.makeOverridable buildNodeShell;
++}
+diff --git a/pkgs/development/node-packages/swc/node-packages.json b/pkgs/development/node-packages/swc/node-packages.json
+new file mode 100644
+index 000000000000..2651f8cf8ec2
+--- /dev/null
++++ b/pkgs/development/node-packages/swc/node-packages.json
+@@ -0,0 +1,4 @@
++[
++    "@swc/core",
++    "@swc/cli"
++]
+diff --git a/pkgs/development/node-packages/swc/node-packages.nix b/pkgs/development/node-packages/swc/node-packages.nix
+new file mode 100644
+index 000000000000..e7fbc1c04de0
+--- /dev/null
++++ b/pkgs/development/node-packages/swc/node-packages.nix
+@@ -0,0 +1,513 @@
++# This file has been generated by node2nix 1.9.0. Do not edit!
++
++{nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
++
++let
++  sources = {
++    "@napi-rs/triples-1.0.2" = {
++      name = "_at_napi-rs_slash_triples";
++      packageName = "@napi-rs/triples";
++      version = "1.0.2";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@napi-rs/triples/-/triples-1.0.2.tgz";
++        sha512 = "EL3SiX43m9poFSnhDx4d4fn9SSaqyO2rHsCNhETi9bWPmjXK3uPJ0QpPFtx39FEdHcz1vJmsiW41kqc0AgvtzQ==";
++      };
++    };
++    "@node-rs/helper-1.1.0" = {
++      name = "_at_node-rs_slash_helper";
++      packageName = "@node-rs/helper";
++      version = "1.1.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@node-rs/helper/-/helper-1.1.0.tgz";
++        sha512 = "r43YnnrY5JNzDuXJdW3sBJrKzvejvFmFWbiItUEoBJsaPzOIWFMhXB7i5j4c9EMXcFfxveF4l7hT+rLmwtjrVQ==";
++      };
++    };
++    "@swc/core-android-arm64-1.2.47" = {
++      name = "_at_swc_slash_core-android-arm64";
++      packageName = "@swc/core-android-arm64";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-android-arm64/-/core-android-arm64-1.2.47.tgz";
++        sha512 = "N11TLGtK+pKPFCcimg07CnJCj8qKqPbyAx8a5z2CW2+qtAB1a8XpK9njl5ExA3mxrur9qa9ITb0OPNBjojb7nw==";
++      };
++    };
++    "@swc/core-darwin-arm64-1.2.47" = {
++      name = "_at_swc_slash_core-darwin-arm64";
++      packageName = "@swc/core-darwin-arm64";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-darwin-arm64/-/core-darwin-arm64-1.2.47.tgz";
++        sha512 = "HRdUR6wd2w3mky8j6tOpL4j2MMsAFWSe7KfgPOCwlIWPlprlK1ACB0r+BmqpwC+REYnWoUG+dtPmpX1UdqGShQ==";
++      };
++    };
++    "@swc/core-darwin-x64-1.2.47" = {
++      name = "_at_swc_slash_core-darwin-x64";
++      packageName = "@swc/core-darwin-x64";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-darwin-x64/-/core-darwin-x64-1.2.47.tgz";
++        sha512 = "Sp6D+Nyw6n4tDl4SxcGpK/FxoX/GDSMhvNunmoTL0KJjRCNe8SJO83jsv6YLJSCV+q6hl+x6XeiZ0JzKGzFjfQ==";
++      };
++    };
++    "@swc/core-linux-arm-gnueabihf-1.2.47" = {
++      name = "_at_swc_slash_core-linux-arm-gnueabihf";
++      packageName = "@swc/core-linux-arm-gnueabihf";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-linux-arm-gnueabihf/-/core-linux-arm-gnueabihf-1.2.47.tgz";
++        sha512 = "U6ZfRloE1UFjhmyFptlAk5HACAzSTEeQLZmxqzhN6w1l7tsHDG4oLJuBPkZivL7cgwbiyO6RbaCu3mBG426+uA==";
++      };
++    };
++    "@swc/core-linux-arm64-gnu-1.2.47" = {
++      name = "_at_swc_slash_core-linux-arm64-gnu";
++      packageName = "@swc/core-linux-arm64-gnu";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-linux-arm64-gnu/-/core-linux-arm64-gnu-1.2.47.tgz";
++        sha512 = "D1+/veC1EdkuIYmwLK/ka22L4HOX4rejmwhBATrfQX6XfewmLe1+y2LxBhkLd0CG1+N5L2/Eoq3ohLjdtoKnwg==";
++      };
++    };
++    "@swc/core-linux-x64-gnu-1.2.47" = {
++      name = "_at_swc_slash_core-linux-x64-gnu";
++      packageName = "@swc/core-linux-x64-gnu";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-linux-x64-gnu/-/core-linux-x64-gnu-1.2.47.tgz";
++        sha512 = "x9PJcnlVj4bARNB2t7oBn84T+80wItHm2YSWj4L47Us0/oNRB1IYe2icsaAUlgZMviIJTSgS5j8UQCLmg3kiGg==";
++      };
++    };
++    "@swc/core-linux-x64-musl-1.2.47" = {
++      name = "_at_swc_slash_core-linux-x64-musl";
++      packageName = "@swc/core-linux-x64-musl";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-linux-x64-musl/-/core-linux-x64-musl-1.2.47.tgz";
++        sha512 = "cTUTxQCejdkBHnzWBiAzy0oMy3gM3MTmwPmHX4hDmM6TO8+MG4D2qlDJEe2cM45R66GdUsl01hXJtcd46MIs6Q==";
++      };
++    };
++    "@swc/core-win32-ia32-msvc-1.2.47" = {
++      name = "_at_swc_slash_core-win32-ia32-msvc";
++      packageName = "@swc/core-win32-ia32-msvc";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-win32-ia32-msvc/-/core-win32-ia32-msvc-1.2.47.tgz";
++        sha512 = "bysp0kLK8hzqDktDr3N8NHG9bmF+aGO7FSjixLRFeiXhKwVgGoMMMv0S0myHoPUIEo4K3TU7QnGqhpkvohmNaQ==";
++      };
++    };
++    "@swc/core-win32-x64-msvc-1.2.47" = {
++      name = "_at_swc_slash_core-win32-x64-msvc";
++      packageName = "@swc/core-win32-x64-msvc";
++      version = "1.2.47";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/@swc/core-win32-x64-msvc/-/core-win32-x64-msvc-1.2.47.tgz";
++        sha512 = "rG9S6LRKFrlE/HEZqQRBJ/X9tG9vy/6TdupXpUSNrDUidHJdULsGwqjeXlY4kXhNP/SqpqoFC8l8DwmlEbkQtQ==";
++      };
++    };
++    "balanced-match-1.0.0" = {
++      name = "balanced-match";
++      packageName = "balanced-match";
++      version = "1.0.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.0.tgz";
++        sha1 = "89b4d199ab2bee49de164ea02b89ce462d71b767";
++      };
++    };
++    "brace-expansion-1.1.11" = {
++      name = "brace-expansion";
++      packageName = "brace-expansion";
++      version = "1.1.11";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
++        sha512 = "iCuPHDFgrHX7H2vEI/5xpz07zSHB00TpugqhmYtVmMO6518mCuRMoOYFldEBl0g187ufozdaHgWKcYFb61qGiA==";
++      };
++    };
++    "commander-2.20.3" = {
++      name = "commander";
++      packageName = "commander";
++      version = "2.20.3";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/commander/-/commander-2.20.3.tgz";
++        sha512 = "GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==";
++      };
++    };
++    "concat-map-0.0.1" = {
++      name = "concat-map";
++      packageName = "concat-map";
++      version = "0.0.1";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz";
++        sha1 = "d8a96bd77fd68df7793a73036a3ba0d5405d477b";
++      };
++    };
++    "convert-source-map-1.7.0" = {
++      name = "convert-source-map";
++      packageName = "convert-source-map";
++      version = "1.7.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/convert-source-map/-/convert-source-map-1.7.0.tgz";
++        sha512 = "4FJkXzKXEDB1snCFZlLP4gpC3JILicCpGbzG9f9G7tGqGCzETQ2hWPrcinA9oU4wtf2biUaEH5065UnMeR33oA==";
++      };
++    };
++    "fs-readdir-recursive-1.1.0" = {
++      name = "fs-readdir-recursive";
++      packageName = "fs-readdir-recursive";
++      version = "1.1.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/fs-readdir-recursive/-/fs-readdir-recursive-1.1.0.tgz";
++        sha512 = "GNanXlVr2pf02+sPN40XN8HG+ePaNcvM0q5mZBd668Obwb0yD5GiUbZOFgwn8kGMY6I3mdyDJzieUy3PTYyTRA==";
++      };
++    };
++    "fs.realpath-1.0.0" = {
++      name = "fs.realpath";
++      packageName = "fs.realpath";
++      version = "1.0.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz";
++        sha1 = "1504ad2523158caa40db4a2787cb01411994ea4f";
++      };
++    };
++    "function-bind-1.1.1" = {
++      name = "function-bind";
++      packageName = "function-bind";
++      version = "1.1.1";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/function-bind/-/function-bind-1.1.1.tgz";
++        sha512 = "yIovAzMX49sF8Yl58fSCWJ5svSLuaibPxXQJFLmBObTuCr0Mf1KiPopGM9NiFjiYBCbfaa2Fh6breQ6ANVTI0A==";
++      };
++    };
++    "glob-7.1.6" = {
++      name = "glob";
++      packageName = "glob";
++      version = "7.1.6";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/glob/-/glob-7.1.6.tgz";
++        sha512 = "LwaxwyZ72Lk7vZINtNNrywX0ZuLyStrdDtabefZKAY5ZGJhVtgdznluResxNmPitE0SAO+O26sWTHeKSI2wMBA==";
++      };
++    };
++    "graceful-fs-4.2.6" = {
++      name = "graceful-fs";
++      packageName = "graceful-fs";
++      version = "4.2.6";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.6.tgz";
++        sha512 = "nTnJ528pbqxYanhpDYsi4Rd8MAeaBA67+RZ10CM1m3bTAVFEDcd5AuA4a6W5YkGZ1iNXHzZz8T6TBKLeBuNriQ==";
++      };
++    };
++    "has-1.0.3" = {
++      name = "has";
++      packageName = "has";
++      version = "1.0.3";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/has/-/has-1.0.3.tgz";
++        sha512 = "f2dvO0VU6Oej7RkWJGrehjbzMAjFp5/VKPp5tTpWIV4JHHZK1/BxbFRtf/siA2SWTe09caDmVtYYzWEIbBS4zw==";
++      };
++    };
++    "inflight-1.0.6" = {
++      name = "inflight";
++      packageName = "inflight";
++      version = "1.0.6";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz";
++        sha1 = "49bd6331d7d02d0c09bc910a1075ba8165b56df9";
++      };
++    };
++    "inherits-2.0.3" = {
++      name = "inherits";
++      packageName = "inherits";
++      version = "2.0.3";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/inherits/-/inherits-2.0.3.tgz";
++        sha1 = "633c2c83e3da42a502f52466022480f4208261de";
++      };
++    };
++    "inherits-2.0.4" = {
++      name = "inherits";
++      packageName = "inherits";
++      version = "2.0.4";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz";
++        sha512 = "k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==";
++      };
++    };
++    "interpret-2.2.0" = {
++      name = "interpret";
++      packageName = "interpret";
++      version = "2.2.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/interpret/-/interpret-2.2.0.tgz";
++        sha512 = "Ju0Bz/cEia55xDwUWEa8+olFpCiQoypjnQySseKtmjNrnps3P+xfpUmGr90T7yjlVJmOtybRvPXhKMbHr+fWnw==";
++      };
++    };
++    "is-core-module-2.2.0" = {
++      name = "is-core-module";
++      packageName = "is-core-module";
++      version = "2.2.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/is-core-module/-/is-core-module-2.2.0.tgz";
++        sha512 = "XRAfAdyyY5F5cOXn7hYQDqh2Xmii+DEfIcQGxK/uNwMHhIkPWO0g8msXcbzLe+MpGoR951MlqM/2iIlU4vKDdQ==";
++      };
++    };
++    "is-plain-obj-1.1.0" = {
++      name = "is-plain-obj";
++      packageName = "is-plain-obj";
++      version = "1.1.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-1.1.0.tgz";
++        sha1 = "71a50c8429dfca773c92a390a4a03b39fcd51d3e";
++      };
++    };
++    "lodash-4.17.20" = {
++      name = "lodash";
++      packageName = "lodash";
++      version = "4.17.20";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/lodash/-/lodash-4.17.20.tgz";
++        sha512 = "PlhdFcillOINfeV7Ni6oF1TAEayyZBoZ8bcshTHqOYJYlrqzRK5hagpagky5o4HfCzzd1TRkXPMFq6cKk9rGmA==";
++      };
++    };
++    "minimatch-3.0.4" = {
++      name = "minimatch";
++      packageName = "minimatch";
++      version = "3.0.4";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/minimatch/-/minimatch-3.0.4.tgz";
++        sha512 = "yJHVQEhyqPLUTgt9B83PXu6W3rx4MvvHvSUvToogpwoGDOUQ+yDrR0HRot+yOCdCO7u4hX3pWft6kWBBcqh0UA==";
++      };
++    };
++    "minimist-1.2.5" = {
++      name = "minimist";
++      packageName = "minimist";
++      version = "1.2.5";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/minimist/-/minimist-1.2.5.tgz";
++        sha512 = "FM9nNUYrRBAELZQT3xeZQ7fmMOBg6nWNmJKTcgsJeaLstP/UODVpGsr5OhXhhXg6f+qtJ8uiZ+PUxkDWcgIXLw==";
++      };
++    };
++    "mkdirp-0.5.5" = {
++      name = "mkdirp";
++      packageName = "mkdirp";
++      version = "0.5.5";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/mkdirp/-/mkdirp-0.5.5.tgz";
++        sha512 = "NKmAlESf6jMGym1++R0Ra7wvhV+wFW63FaSOFPwRahvea0gMUcGUhVeAg/0BC0wiv9ih5NYPB1Wn1UEI1/L+xQ==";
++      };
++    };
++    "once-1.4.0" = {
++      name = "once";
++      packageName = "once";
++      version = "1.4.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/once/-/once-1.4.0.tgz";
++        sha1 = "583b1aa775961d4b113ac17d9c50baef9dd76bd1";
++      };
++    };
++    "output-file-sync-2.0.1" = {
++      name = "output-file-sync";
++      packageName = "output-file-sync";
++      version = "2.0.1";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/output-file-sync/-/output-file-sync-2.0.1.tgz";
++        sha512 = "mDho4qm7WgIXIGf4eYU1RHN2UU5tPfVYVSRwDJw0uTmj35DQUt/eNp19N7v6T3SrR0ESTEf2up2CGO73qI35zQ==";
++      };
++    };
++    "path-0.12.7" = {
++      name = "path";
++      packageName = "path";
++      version = "0.12.7";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/path/-/path-0.12.7.tgz";
++        sha1 = "d4dc2a506c4ce2197eb481ebfcd5b36c0140b10f";
++      };
++    };
++    "path-is-absolute-1.0.1" = {
++      name = "path-is-absolute";
++      packageName = "path-is-absolute";
++      version = "1.0.1";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz";
++        sha1 = "174b9268735534ffbc7ace6bf53a5a9e1b5c5f5f";
++      };
++    };
++    "path-parse-1.0.6" = {
++      name = "path-parse";
++      packageName = "path-parse";
++      version = "1.0.6";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/path-parse/-/path-parse-1.0.6.tgz";
++        sha512 = "GSmOT2EbHrINBf9SR7CDELwlJ8AENk3Qn7OikK4nFYAu3Ote2+JYNVvkpAEQm3/TLNEJFD/xZJjzyxg3KBWOzw==";
++      };
++    };
++    "process-0.11.10" = {
++      name = "process";
++      packageName = "process";
++      version = "0.11.10";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/process/-/process-0.11.10.tgz";
++        sha1 = "7332300e840161bda3e69a1d1d91a7d4bc16f182";
++      };
++    };
++    "rechoir-0.7.0" = {
++      name = "rechoir";
++      packageName = "rechoir";
++      version = "0.7.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/rechoir/-/rechoir-0.7.0.tgz";
++        sha512 = "ADsDEH2bvbjltXEP+hTIAmeFekTFK0V2BTxMkok6qILyAJEXV0AFfoWcAq4yfll5VdIMd/RVXq0lR+wQi5ZU3Q==";
++      };
++    };
++    "resolve-1.20.0" = {
++      name = "resolve";
++      packageName = "resolve";
++      version = "1.20.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/resolve/-/resolve-1.20.0.tgz";
++        sha512 = "wENBPt4ySzg4ybFQW2TT1zMQucPK95HSh/nq2CFTZVOGut2+pQvSsgtda4d26YrYcr067wjbmzOG8byDPBX63A==";
++      };
++    };
++    "safe-buffer-5.1.2" = {
++      name = "safe-buffer";
++      packageName = "safe-buffer";
++      version = "5.1.2";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz";
++        sha512 = "Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==";
++      };
++    };
++    "slash-2.0.0" = {
++      name = "slash";
++      packageName = "slash";
++      version = "2.0.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/slash/-/slash-2.0.0.tgz";
++        sha512 = "ZYKh3Wh2z1PpEXWr0MpSBZ0V6mZHAQfYevttO11c51CaWjGTaadiKZ+wVt1PbMlDV5qhMFslpZCemhwOK7C89A==";
++      };
++    };
++    "source-map-0.7.3" = {
++      name = "source-map";
++      packageName = "source-map";
++      version = "0.7.3";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/source-map/-/source-map-0.7.3.tgz";
++        sha512 = "CkCj6giN3S+n9qrYiBTX5gystlENnRW5jZeNLHpe6aue+SrHcG5VYwujhW9s4dY31mEGsxBDrHR6oI69fTXsaQ==";
++      };
++    };
++    "tslib-2.1.0" = {
++      name = "tslib";
++      packageName = "tslib";
++      version = "2.1.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/tslib/-/tslib-2.1.0.tgz";
++        sha512 = "hcVC3wYEziELGGmEEXue7D75zbwIIVUMWAVbHItGPx0ziyXxrOMQx4rQEVEV45Ut/1IotuEvwqPopzIOkDMf0A==";
++      };
++    };
++    "util-0.10.4" = {
++      name = "util";
++      packageName = "util";
++      version = "0.10.4";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/util/-/util-0.10.4.tgz";
++        sha512 = "0Pm9hTQ3se5ll1XihRic3FDIku70C+iHUdT/W926rSgHV5QgXsYbKZN8MSC3tJtSkhuROzvsQjAaFENRXr+19A==";
++      };
++    };
++    "wrappy-1.0.2" = {
++      name = "wrappy";
++      packageName = "wrappy";
++      version = "1.0.2";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz";
++        sha1 = "b5243d8f3ec1aa35f1364605bc0d1036e30ab69f";
++      };
++    };
++  };
++in
++{
++  "@swc/core" = nodeEnv.buildNodePackage {
++    name = "_at_swc_slash_core";
++    packageName = "@swc/core";
++    version = "1.2.47";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/@swc/core/-/core-1.2.47.tgz";
++      sha512 = "y1Xfp/8K9jLg1QRBkV7XDpI9wz8yvVjBw60DhtAIzpRnmfv2uDK+y5p0OY+5zC7/OTmUB9DWtyM5YX6snkHqag==";
++    };
++    dependencies = [
++      sources."@napi-rs/triples-1.0.2"
++      sources."@node-rs/helper-1.1.0"
++      sources."@swc/core-android-arm64-1.2.47"
++      sources."@swc/core-darwin-arm64-1.2.47"
++      sources."@swc/core-darwin-x64-1.2.47"
++      sources."@swc/core-linux-arm-gnueabihf-1.2.47"
++      sources."@swc/core-linux-arm64-gnu-1.2.47"
++      sources."@swc/core-linux-x64-gnu-1.2.47"
++      sources."@swc/core-linux-x64-musl-1.2.47"
++      sources."@swc/core-win32-ia32-msvc-1.2.47"
++      sources."@swc/core-win32-x64-msvc-1.2.47"
++      sources."tslib-2.1.0"
++    ];
++    buildInputs = globalBuildInputs;
++    meta = {
++      description = "Super-fast alternative for babel";
++      homepage = "https://swc.rs";
++      license = "MIT";
++    };
++    production = true;
++    bypassCache = true;
++    reconstructLock = true;
++  };
++  "@swc/cli" = nodeEnv.buildNodePackage {
++    name = "_at_swc_slash_cli";
++    packageName = "@swc/cli";
++    version = "0.1.34";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/@swc/cli/-/cli-0.1.34.tgz";
++      sha512 = "cVdO8wYN1RJyEPHL+oeIzy7fJV4k0YZWbd03R2ZuFkq4BWBK4svOU3OjXCP4D3U0y8nV9NQPAjfHUGUPoRAfqQ==";
++    };
++    dependencies = [
++      sources."balanced-match-1.0.0"
++      sources."brace-expansion-1.1.11"
++      sources."commander-2.20.3"
++      sources."concat-map-0.0.1"
++      sources."convert-source-map-1.7.0"
++      sources."fs-readdir-recursive-1.1.0"
++      sources."fs.realpath-1.0.0"
++      sources."function-bind-1.1.1"
++      sources."glob-7.1.6"
++      sources."graceful-fs-4.2.6"
++      sources."has-1.0.3"
++      sources."inflight-1.0.6"
++      sources."inherits-2.0.4"
++      sources."interpret-2.2.0"
++      sources."is-core-module-2.2.0"
++      sources."is-plain-obj-1.1.0"
++      sources."lodash-4.17.20"
++      sources."minimatch-3.0.4"
++      sources."minimist-1.2.5"
++      sources."mkdirp-0.5.5"
++      sources."once-1.4.0"
++      sources."output-file-sync-2.0.1"
++      sources."path-0.12.7"
++      sources."path-is-absolute-1.0.1"
++      sources."path-parse-1.0.6"
++      sources."process-0.11.10"
++      sources."rechoir-0.7.0"
++      sources."resolve-1.20.0"
++      sources."safe-buffer-5.1.2"
++      sources."slash-2.0.0"
++      sources."source-map-0.7.3"
++      (sources."util-0.10.4" // {
++        dependencies = [
++          sources."inherits-2.0.3"
++        ];
++      })
++      sources."wrappy-1.0.2"
++    ];
++    buildInputs = globalBuildInputs;
++    meta = {
++      description = "CLI for the swc project";
++      homepage = "https://github.com/swc-project/cli#readme";
++      license = "MIT";
++    };
++    production = true;
++    bypassCache = true;
++    reconstructLock = true;
++  };
++}
