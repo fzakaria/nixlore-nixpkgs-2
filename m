@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: un-mark broken on darwin
-Date: Tue, 16 Feb 2021 20:59:35 +0000
-Message-ID: <113188.merged.1613509175@nixpkgs.nixlore.dev>
-In-Reply-To: <113188@nixpkgs.nixlore.dev>
-References: <113188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Sagemaker
+Date: Tue, 16 Feb 2021 21:00:23 +0000
+Message-ID: <113338.c780114661@nixpkgs.nixlore.dev>
+In-Reply-To: <113338@nixpkgs.nixlore.dev>
+References: <113338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113338#issuecomment-780114661
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70895f1c6096420f7348ffa1c9c11d4ed3e0a7d1.
+Packaging works for me :D
+
+```
+λ nix-shell -p python3 -p python3Packages.sagemaker -I nixpkgs=/opt/dev/upstream_nix/
+
+[nix-shell:/opt/dev/upstream_nix]$ python3
+Python 3.8.7 (default, Dec 21 2020, 17:18:55) 
+[GCC 10.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from sagemaker.predictor import Predictor
+pandas failed to import. Analytics features will be impaired or broken.
+>>> from sagemaker.serializers import JSONSerializer
+>>> predictor = Predictor("my-endpoint", serializer=JSONSerializer())
+>>> predictor.predict({'command':'boo iexsjdkhlfhasdlkfjhakldhfaskdjhf'})
+b'{\n    "outputs": [\n        [\n            0.0182475262\n        ]\n    ]\n}'
+>>> 
+```
