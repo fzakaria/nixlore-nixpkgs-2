@@ -1,129 +1,142 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] kanshi: rename from tools/misc to tools/wayland
-Date: Tue, 16 Feb 2021 15:38:49 +0000
-Message-ID: <113319.patch.fa1d3eee7471@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] slurp: rename from tools/misc to tools/wayland
+Date: Tue, 16 Feb 2021 15:38:50 +0000
+Message-ID: <113319.patch.70066b0191d4@nixpkgs.nixlore.dev>
 In-Reply-To: <113319@nixpkgs.nixlore.dev>
 References: <113319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319/commits/fa1d3eee74718a1b1dbbac699d040ca049971f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319/commits/70066b0191d46fd87f0fb53af202eb0796010767
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/kanshi/default.nix    | 33 ----------------------
- pkgs/tools/wayland/kanshi/default.nix | 40 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  4 +--
- 3 files changed, 42 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/tools/misc/kanshi/default.nix
- create mode 100644 pkgs/tools/wayland/kanshi/default.nix
+ pkgs/tools/misc/slurp/default.nix    | 39 -----------------------
+ pkgs/tools/wayland/slurp/default.nix | 47 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  4 +--
+ 3 files changed, 49 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/tools/misc/slurp/default.nix
+ create mode 100644 pkgs/tools/wayland/slurp/default.nix
 
-diff --git a/pkgs/tools/misc/kanshi/default.nix b/pkgs/tools/misc/kanshi/default.nix
+diff --git a/pkgs/tools/misc/slurp/default.nix b/pkgs/tools/misc/slurp/default.nix
 deleted file mode 100644
-index 90ee2a3446b5..000000000000
---- a/pkgs/tools/misc/kanshi/default.nix
+index ed4bb0037fbe..000000000000
+--- a/pkgs/tools/misc/slurp/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, scdoc, wayland }:
+@@ -1,39 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config
+-, cairo, libxkbcommon, wayland, wayland-protocols
+-, buildDocs ? true, scdoc
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname = "kanshi";
--  version = "1.1.0";
+-  pname = "slurp";
+-  version = "1.3.1";
 -
 -  src = fetchFromGitHub {
 -    owner = "emersion";
--    repo = "kanshi";
+-    repo = "slurp";
 -    rev = "v${version}";
--    sha256 = "0nbpgm8qnn7ljsg9vgs35kl8l4rrk542vdcbx8wrn9r909ld3x92";
+-    sha256 = "1fby2v2ylcadgclds05wpkl9xi2r9dfz49dqyqpn20rjv1wnz3jv";
 -  };
 -
--  nativeBuildInputs = [ meson ninja pkg-config scdoc ];
--  buildInputs = [ wayland ];
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ] ++ lib.optional buildDocs scdoc;
+-
+-  buildInputs = [
+-    cairo
+-    libxkbcommon
+-    wayland
+-    wayland-protocols
+-  ];
+-
+-  mesonFlags = lib.optional buildDocs "-Dman-pages=enabled";
 -
 -  meta = with lib; {
--    description = "Dynamic display configuration tool";
--    longDescription = ''
--      kanshi allows you to define output profiles that are automatically enabled
--      and disabled on hotplug. For instance, this can be used to turn a laptop's
--      internal screen off when docked.
--
--      kanshi can be used on Wayland compositors supporting the
--      wlr-output-management protocol.
--    '';
--    homepage = "https://github.com/emersion/kanshi";
--    downloadPage = "https://github.com/emersion/kanshi";
+-    description = "Select a region in a Wayland compositor";
+-    homepage = "https://github.com/emersion/slurp";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ balsoft ];
 -    platforms = platforms.linux;
+-    maintainers = with maintainers; [ buffet ];
 -  };
 -}
-diff --git a/pkgs/tools/wayland/kanshi/default.nix b/pkgs/tools/wayland/kanshi/default.nix
+diff --git a/pkgs/tools/wayland/slurp/default.nix b/pkgs/tools/wayland/slurp/default.nix
 new file mode 100644
-index 000000000000..c661c98a24bb
+index 000000000000..107ef68da565
 --- /dev/null
-+++ b/pkgs/tools/wayland/kanshi/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/tools/wayland/slurp/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, meson
 +, ninja
 +, pkg-config
-+, scdoc
++, cairo
++, libxkbcommon
 +, wayland
++, wayland-protocols
++, buildDocs ? true, scdoc
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "kanshi";
-+  version = "1.1.0";
++  pname = "slurp";
++  version = "1.3.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "emersion";
-+    repo = "kanshi";
++    repo = "slurp";
 +    rev = "v${version}";
-+    sha256 = "0nbpgm8qnn7ljsg9vgs35kl8l4rrk542vdcbx8wrn9r909ld3x92";
++    sha256 = "1fby2v2ylcadgclds05wpkl9xi2r9dfz49dqyqpn20rjv1wnz3jv";
 +  };
 +
-+  nativeBuildInputs = [ meson ninja pkg-config scdoc ];
-+  buildInputs = [ wayland ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ] ++ lib.optional buildDocs scdoc;
++
++  buildInputs = [
++    cairo
++    libxkbcommon
++    wayland
++    wayland-protocols
++  ];
++
++  mesonFlags = lib.optional buildDocs "-Dman-pages=enabled";
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/emersion/kanshi";
-+    description = "Dynamic display configuration tool";
-+    longDescription = ''
-+      kanshi allows you to define output profiles that are automatically enabled
-+      and disabled on hotplug. For instance, this can be used to turn a laptop's
-+      internal screen off when docked.
-+
-+      kanshi can be used on Wayland compositors supporting the
-+      wlr-output-management protocol.
-+    '';
++    description = "Select a region in a Wayland compositor";
++    homepage = "https://github.com/emersion/slurp";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ balsoft ];
++    maintainers = with maintainers; [ buffet ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9bf3f79b6cd..59051acbf709 100644
+index 59051acbf709..e366d56108bd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1966,6 +1966,8 @@ in
+@@ -1968,6 +1968,8 @@ in
  
-   clipman = callPackage ../tools/wayland/clipman { };
+   kanshi = callPackage ../tools/wayland/kanshi { };
  
-+  kanshi = callPackage ../tools/wayland/kanshi { };
++  slurp = callPackage ../tools/wayland/slurp { };
 +
    clipster = callPackage ../tools/misc/clipster { };
  
    contrast = callPackage ../applications/accessibility/contrast { };
-@@ -23122,8 +23124,6 @@ in
+@@ -24823,8 +24825,6 @@ in
  
-   kanboard = callPackage ../applications/misc/kanboard { };
+   slrn = callPackage ../applications/networking/newsreaders/slrn { };
  
--  kanshi = callPackage ../tools/misc/kanshi { };
+-  slurp = callPackage ../tools/misc/slurp { };
 -
-   kapitonov-plugins-pack = callPackage ../applications/audio/kapitonov-plugins-pack { };
+   sniproxy = callPackage ../applications/networking/sniproxy { };
  
-   kapow = libsForQt5.callPackage ../applications/misc/kapow { };
+   sooperlooper = callPackage ../applications/audio/sooperlooper { };
