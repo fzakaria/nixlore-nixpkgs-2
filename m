@@ -1,31 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/33] pythonPackages.pyu2f: remove duplicated package
-Date: Tue, 16 Feb 2021 22:27:48 +0000
-Message-ID: <113345.patch.d3b853e174ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/33] pythonPackages.respx: remove unused inputs
+Date: Tue, 16 Feb 2021 22:27:49 +0000
+Message-ID: <113345.patch.b1b8d3b7554e@nixpkgs.nixlore.dev>
 In-Reply-To: <113345@nixpkgs.nixlore.dev>
 References: <113345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113345/commits/d3b853e174ac7a9659d66e9f6907f6dcd21528be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113345/commits/b1b8d3b7554ebc404ad1f008433af45b4c39175e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyu2f/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/respx/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyu2f/default.nix b/pkgs/development/python-modules/pyu2f/default.nix
-index c703a8fe30c4..281511192fe5 100644
---- a/pkgs/development/python-modules/pyu2f/default.nix
-+++ b/pkgs/development/python-modules/pyu2f/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/respx/default.nix b/pkgs/development/python-modules/respx/default.nix
+index 61e2016a4975..68da058194bf 100644
+--- a/pkgs/development/python-modules/respx/default.nix
++++ b/pkgs/development/python-modules/respx/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, attrs
+ , buildPythonPackage
+ , fetchFromGitHub
+ , httpcore
+@@ -8,7 +7,6 @@
+ , pytest-cov
+ , pytestCheckHook
+ , trio
+-, xmltodict
+ }:
  
-   propagatedBuildInputs = [ six ];
- 
--  checkInputs = [ pytest six mock pyfakefs unittest2 ];
-+  checkInputs = [ pytest mock pyfakefs unittest2 ];
- 
-   checkPhase = ''
-     pytest pyu2f/tests
+ buildPythonPackage rec {
