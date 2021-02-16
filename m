@@ -1,17 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: Run git-init with --initial-branch=master
-Date: Tue, 16 Feb 2021 16:01:52 +0000
-Message-ID: <113313.r591374000@nixpkgs.nixlore.dev>
-In-Reply-To: <113313@nixpkgs.nixlore.dev>
-References: <113313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: Add myself (turion) to maintainer list
+Date: Tue, 16 Feb 2021 16:09:23 +0000
+Message-ID: <113320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113313#pullrequestreview-591374000
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113320
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+I just noticed that it is now possible to specify maintainers for specific Haskell packages. Here are those that I already maintain on Stackage.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113320
+base-commit: 6333cac1ffb79aa435254b832ca810a8449b68c3
