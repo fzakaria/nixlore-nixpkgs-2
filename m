@@ -1,19 +1,17 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: remove autogen from build dependencies
-Date: Tue, 16 Feb 2021 06:08:40 +0000
-Message-ID: <110056.c779607005@nixpkgs.nixlore.dev>
-In-Reply-To: <110056@nixpkgs.nixlore.dev>
-References: <110056@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
+Date: Tue, 16 Feb 2021 07:39:25 +0000
+Message-ID: <110184.r590948477@nixpkgs.nixlore.dev>
+In-Reply-To: <110184@nixpkgs.nixlore.dev>
+References: <110184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110056#issuecomment-779607005
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#pullrequestreview-590948477
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This search seems to be the way to discover the PRs from `staging-next` into `master`:
+Approved.
 
-* https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+head%3Astaging-next+base%3Amaster
-
-Should I open a PR for README to add this info?
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
