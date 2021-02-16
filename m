@@ -1,22 +1,33 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
-Date: Tue, 16 Feb 2021 20:43:20 +0000
-Message-ID: <113230.rc577124093@nixpkgs.nixlore.dev>
-In-Reply-To: <113230.patch.79302551aad7@nixpkgs.nixlore.dev>
-References: <113230@nixpkgs.nixlore.dev> <113230.patch.79302551aad7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libthai: Fix cross & make multi output
+Date: Tue, 16 Feb 2021 20:45:34 +0000
+Message-ID: <113332.rc577125262@nixpkgs.nixlore.dev>
+In-Reply-To: <113332.patch.24ec79f68897@nixpkgs.nixlore.dev>
+References: <113332@nixpkgs.nixlore.dev> <113332.patch.24ec79f68897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r577124093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113332#discussion_r577125262
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/print-hashes.sh b/pkgs/development/compilers/go/print-hashes.sh
-> @@ -0,0 +1,15 @@
-> +#!/usr/bin/env bash
+> diff --git a/pkgs/development/libraries/libthai/default.nix b/pkgs/development/libraries/libthai/default.nix
+> @@ -4,14 +4,16 @@ stdenv.mkDerivation rec {
+> [...]
+>      url = "https://github.com/tlwg/libthai/releases/download/v${version}/libthai-${version}.tar.xz";
+>      sha256 = "04g93bgxrcnay9fglpq2lj9nr7x1xh06i60m7haip8as9dxs3q7z";
+>    };
+>  
+>    strictDeps = true;
+>  
+> -  nativeBuildInputs = [ installShellFiles libdatrie pkg-config ];
+> +  nativeBuildInputs = [ installShellFiles libdatrie.bin pkg-config ];
+
+Does nativeBuildInputs use any other output but .bin in this case?
+
+Anyway:
 
 ```suggestion
-#!/usr/bin/env nix-shell
-#!nix-shell -p bash -p jq -p curl -i bash
+  nativeBuildInputs = [ installShellFiles (lib.getBin libdatrie) pkg-config ];
 ```
