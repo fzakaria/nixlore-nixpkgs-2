@@ -1,17 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
-Date: Tue, 16 Feb 2021 23:19:34 +0000
-Message-ID: <113230.c780180972@nixpkgs.nixlore.dev>
-In-Reply-To: <113230@nixpkgs.nixlore.dev>
-References: <113230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Sagemaker
+Date: Tue, 16 Feb 2021 23:22:53 +0000
+Message-ID: <113338.rc577208894@nixpkgs.nixlore.dev>
+In-Reply-To: <113338.patch.818820a2f1b8@nixpkgs.nixlore.dev>
+References: <113338@nixpkgs.nixlore.dev> <113338.patch.818820a2f1b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-780180972
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113338#discussion_r577208894
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running `nixpkgs-review` and checking `nixosTests` as we need to go through the packages and (fix|pin) anything that fails like we did in https://github.com/NixOS/nixpkgs/pull/95885.
+> diff --git a/pkgs/development/python-modules/protobuf3-to-dict/default.nix b/pkgs/development/python-modules/protobuf3-to-dict/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  version = "0.1.5";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0nibblvj3n20zvq6d73zalbjqjby0w8ji5mim7inhn7vb9dw4hhy";
+> +  };
+> +
+> +  doCheck = false;
 
-Also `staging-next` is very close to merging, we'll want to wait until after that happens to limit rebuilds.
+```suggestion
+  doCheck = false;
+  pythonImportsCheck = [ "protobuf_to_dict" ];
+```
