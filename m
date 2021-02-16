@@ -1,37 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 327.0.0 -> 328.0.0
-Date: Tue, 16 Feb 2021 23:31:04 +0000
-Message-ID: <113336.c780185525@nixpkgs.nixlore.dev>
-In-Reply-To: <113336@nixpkgs.nixlore.dev>
-References: <113336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-getting-started-docs: 3.38.0 -> 3.38.1
+Date: Tue, 16 Feb 2021 23:31:29 +0000
+Message-ID: <113347.c780185730@nixpkgs.nixlore.dev>
+In-Reply-To: <113347@nixpkgs.nixlore.dev>
+References: <113347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113336#issuecomment-780185525
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113347#issuecomment-780185730
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 113347` at 996b6dc7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 113336` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  2 packages built:
 
-1 package built:
-
-- google-cloud-sdk (google-cloud-sdk-gce)
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-google-cloud-sdk:
-
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/admin/google-cloud-sdk/default.nix:39:3:
-```
-   |
-39 |   buildInputs = [ python makeWrapper ];
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+- gnome3.gnome-getting-started-docs <https://gist.github.com/0d586c8fbd317b31366a0d778362a2f1>
+- gnome3.gnome-initial-setup <https://gist.github.com/b5b76c8cbea9cd4a06a583409cfa2f1f>
