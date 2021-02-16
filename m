@@ -1,43 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable kcmp() system call
-Date: Tue, 16 Feb 2021 11:46:18 +0000
-Message-ID: <113236.r591146985@nixpkgs.nixlore.dev>
-In-Reply-To: <113236@nixpkgs.nixlore.dev>
-References: <113236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cqrlog: init at 2.5.2
+Date: Tue, 16 Feb 2021 11:47:39 +0000
+Message-ID: <113228.rc576762914@nixpkgs.nixlore.dev>
+In-Reply-To: <113228.rc576588253@nixpkgs.nixlore.dev>
+References: <113228@nixpkgs.nixlore.dev> <113228.rc576588253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113236#pullrequestreview-591146985
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113228#discussion_r576762914
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/radio/cqrlog/default.nix b/pkgs/applications/radio/cqrlog/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    "FPC=fpc"
+> +    "PP=fpc"
+> +    "DESTDIR=$(out)"
+> +  ];
+> +
+> +  postFixup = ''
+> +    # Needed for sqldb to find and load libmysqlclient
+> +    patchelf --add-needed "${mysql57}/lib/libmysqlclient.so.20" "$out/bin/.cqrlog-wrapped"
 
-I didn't test this but the diff LGTM :)
-
-The current solution by @blitz looks quite elegant to me:
-```nix
-    criu = if (versionAtLeast version "4.19") then {
-      # Unconditionally enabled, because it is required for CRIU and
-      # it provides the kcmp() system call that Mesa depends on.
-      CHECKPOINT_RESTORE  = yes;
-    } else (optionalAttrs (features.criu or false) {
-      # For older kernels, CHECKPOINT_RESTORE is hidden behind EXPERT.
-      EXPERT              = yes;
-      CHECKPOINT_RESTORE  = yes;
-    } // optionalAttrs (features.criu_revert_expert or true) {
-      RFKILL_INPUT          = option yes;
-      HID_PICOLCD_FB        = option yes;
-      HID_PICOLCD_BACKLIGHT = option yes;
-      HID_PICOLCD_LCD       = option yes;
-      HID_PICOLCD_LEDS      = option yes;
-      HID_PICOLCD_CIR       = option yes;
-      DEBUG_MEMORY_INIT     = option yes;
-    });
-```
-
-So basically for Linux kernels >= 4.19 we unconditionally set `CHECKPOINT_RESTORE` and for older kernels the behaviour should be unchanged.
-(Edit: I think I got it now, I'll have another look.)
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+I don't know if this was what you were looking for https://github.com/NixOS/nixpkgs/blob/64890ee669b7e41d0761348e3961dd0186b1d2ca/pkgs/applications/radio/cqrlog/default.nix#L90-L92
