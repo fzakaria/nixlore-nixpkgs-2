@@ -1,123 +1,113 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] wev: rename from tools/misc to tools/wayland
-Date: Tue, 16 Feb 2021 15:38:51 +0000
-Message-ID: <113319.patch.e72435ba8ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] wl-clipboard: rename from tools/misc to tools/wayland
+Date: Tue, 16 Feb 2021 15:38:52 +0000
+Message-ID: <113319.patch.e6070d1e084d@nixpkgs.nixlore.dev>
 In-Reply-To: <113319@nixpkgs.nixlore.dev>
 References: <113319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319/commits/e72435ba8ebc12a548224e4a522c5306007da0f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319/commits/e6070d1e084df2baeb2e2d028b71f86888d57a26
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/wev/default.nix    | 31 -------------------------
- pkgs/tools/wayland/wev/default.nix | 36 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  4 ++--
- 3 files changed, 38 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/tools/misc/wev/default.nix
- create mode 100644 pkgs/tools/wayland/wev/default.nix
+ pkgs/tools/misc/wl-clipboard/default.nix    | 25 ----------------
+ pkgs/tools/wayland/wl-clipboard/default.nix | 32 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 +--
+ 3 files changed, 34 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/tools/misc/wl-clipboard/default.nix
+ create mode 100644 pkgs/tools/wayland/wl-clipboard/default.nix
 
-diff --git a/pkgs/tools/misc/wev/default.nix b/pkgs/tools/misc/wev/default.nix
+diff --git a/pkgs/tools/misc/wl-clipboard/default.nix b/pkgs/tools/misc/wl-clipboard/default.nix
 deleted file mode 100644
-index c1debfd924da..000000000000
---- a/pkgs/tools/misc/wev/default.nix
+index 676ff03ad9b4..000000000000
+--- a/pkgs/tools/misc/wl-clipboard/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl
--, pkg-config, scdoc, wayland
--, wayland-protocols, libxkbcommon
--}:
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config
+-, wayland, wayland-protocols }:
 -
 -stdenv.mkDerivation rec {
--  pname = "wev";
--  version = "1.0.0";
+-  pname = "wl-clipboard";
+-  version = "2.0.0";
 -
--  src = fetchurl {
--    url = "https://git.sr.ht/~sircmpwn/wev/archive/${version}.tar.gz";
--    sha256 = "0vlxdkb59v6nb10j28gh1a56sx8jk7ak7liwzv911kpmygnls03g";
+-  src = fetchFromGitHub {
+-    owner = "bugaevc";
+-    repo = "wl-clipboard";
+-    rev = "v${version}";
+-    sha256 = "0c4w87ipsw09aii34szj9p0xfy0m00wyjpll0gb0aqmwa60p0c5d";
 -  };
 -
--  nativeBuildInputs = [ pkg-config scdoc wayland ];
--  buildInputs = [ wayland-protocols libxkbcommon ];
--
--  installFlags = [ "PREFIX=$(out)" ];
+-  nativeBuildInputs = [ meson ninja pkg-config wayland-protocols ];
+-  buildInputs = [ wayland ];
 -
 -  meta = with lib; {
--    description = "Wayland event viewer";
--    longDescription = ''
--      This is a tool for debugging events on a Wayland window, analagous to the
--      X11 tool xev.
--    '';
--    homepage = "https://git.sr.ht/~sircmpwn/wev";
--    license = licenses.mit;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ primeos ];
+-    description = "Command-line copy/paste utilities for Wayland";
+-    homepage = "https://github.com/bugaevc/wl-clipboard";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ dywedir ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/tools/wayland/wev/default.nix b/pkgs/tools/wayland/wev/default.nix
+diff --git a/pkgs/tools/wayland/wl-clipboard/default.nix b/pkgs/tools/wayland/wl-clipboard/default.nix
 new file mode 100644
-index 000000000000..83e4113f7ea2
+index 000000000000..0c94e98335f8
 --- /dev/null
-+++ b/pkgs/tools/wayland/wev/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/tools/wayland/wl-clipboard/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, stdenv
-+, fetchurl
++, fetchFromGitHub
++, meson
++, ninja
 +, pkg-config
-+, scdoc
 +, wayland
 +, wayland-protocols
-+, libxkbcommon
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "wev";
-+  version = "1.0.0";
++  pname = "wl-clipboard";
++  version = "2.0.0";
 +
-+  src = fetchurl {
-+    url = "https://git.sr.ht/~sircmpwn/wev/archive/${version}.tar.gz";
-+    sha256 = "0vlxdkb59v6nb10j28gh1a56sx8jk7ak7liwzv911kpmygnls03g";
++  src = fetchFromGitHub {
++    owner = "bugaevc";
++    repo = "wl-clipboard";
++    rev = "v${version}";
++    sha256 = "0c4w87ipsw09aii34szj9p0xfy0m00wyjpll0gb0aqmwa60p0c5d";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config scdoc wayland ];
-+  buildInputs = [ wayland-protocols libxkbcommon ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
++  nativeBuildInputs = [ meson ninja pkg-config wayland-protocols ];
++  buildInputs = [ wayland ];
 +
 +  meta = with lib; {
-+    homepage = "https://git.sr.ht/~sircmpwn/wev";
-+    description = "Wayland event viewer";
-+    longDescription = ''
-+      This is a tool for debugging events on a Wayland window, analagous to the
-+      X11 tool xev.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ primeos ];
-+    platforms = platforms.unix;
++    homepage = "https://github.com/bugaevc/wl-clipboard";
++    description = "Command-line copy/paste utilities for Wayland";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ dywedir ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e366d56108bd..8a07b8155a4a 100644
+index 8a07b8155a4a..b30769eb21b9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1970,6 +1970,8 @@ in
+@@ -1972,6 +1972,8 @@ in
  
-   slurp = callPackage ../tools/wayland/slurp { };
+   wev = callPackage ../tools/wayland/wev { };
  
-+  wev = callPackage ../tools/wayland/wev { };
++  wl-clipboard = callPackage ../tools/wayland/wl-clipboard { };
 +
    clipster = callPackage ../tools/misc/clipster { };
  
    contrast = callPackage ../applications/accessibility/contrast { };
-@@ -3856,8 +3858,6 @@ in
+@@ -3858,8 +3860,6 @@ in
  
    wayland-utils = callPackage ../tools/wayland/wayland-utils { };
  
--  wev = callPackage ../tools/misc/wev { };
+-  wl-clipboard = callPackage ../tools/misc/wl-clipboard { };
 -
-   wl-clipboard = callPackage ../tools/misc/wl-clipboard { };
- 
    wlsunset = callPackage ../tools/wayland/wlsunset { };
+ 
+   wob = callPackage ../tools/misc/wob { };
