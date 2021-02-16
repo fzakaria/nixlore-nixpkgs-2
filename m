@@ -1,17 +1,27 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: improve cross compilation with clang
-Date: Tue, 16 Feb 2021 19:03:29 +0000
-Message-ID: <113225.c780052618@nixpkgs.nixlore.dev>
-In-Reply-To: <113225@nixpkgs.nixlore.dev>
-References: <113225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add python-engineio_3 and python-socketio_4
+Date: Tue, 16 Feb 2021 19:05:16 +0000
+Message-ID: <113247.rc577067215@nixpkgs.nixlore.dev>
+In-Reply-To: <113247.rc576585947@nixpkgs.nixlore.dev>
+References: <113247@nixpkgs.nixlore.dev> <113247.rc576585947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113225#issuecomment-780052618
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113247#discussion_r577067215
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin, this is because the Apple does not use LLVM’s bintools, but a mixture of custom or BSD variants. They are available under the regular unprefixed names.
+> diff --git a/pkgs/development/python-modules/python-engineio/3.nix b/pkgs/development/python-modules/python-engineio/3.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    requests
+> +    tornado
+> +    websocket_client
+> +    websockets
+> +    pytestCheckHook
+> +  ];
+> +
+> +  doCheck = !stdenv.isDarwin;
 
-It might be necessary if one was trying to use LLVM’s bintools to perform Nix builds. But I am not sure this is supported and I presume it would be better to normalize the names then.
+This was copied from pkgs/development/python-modules/python-engineio/default.nix, I don't know if it works or not but it seems like checks are enabled for engineio 3.x in 20.09, so I'll remove this.
