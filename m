@@ -1,27 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muso: init at 2.0.0
-Date: Tue, 16 Feb 2021 10:27:26 +0000
-Message-ID: <113289.rc576713334@nixpkgs.nixlore.dev>
-In-Reply-To: <113289.rc576703055@nixpkgs.nixlore.dev>
-References: <113289@nixpkgs.nixlore.dev> <113289.rc576703055@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dlx: fix cross-compilation
+Date: Tue, 16 Feb 2021 10:31:35 +0000
+Message-ID: <113291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113289#discussion_r576713334
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113291
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/muso/default.nix b/pkgs/applications/audio/muso/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  '';
-> +
-> +  cargoSha256 = "06jgk54r3f8gq6iylv5rgsawss3hc5kmvk02y4gl8iwfnw4xrvmg";
-> +
-> +  meta = with lib; {
-> +    description = "An automatic music sorter (based on ID3 tags).";
-> +    homepage = "https://github.com/quebin31/muso";
-> +    license = with licenses; [ gpl3Only ];
+Test with
+```ShellSession
+$ nix build .#pkgsCross.raspberryPi.dlx
+```
+###### Motivation for this change
 
-Thanks, didn't noticed!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113291
+base-commit: ecc19c0b99d7cdace6f333a3745a533e61fc4935
