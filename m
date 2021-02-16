@@ -1,111 +1,133 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] wlr-randr: rename from tools/misc to tools/wayland
-Date: Tue, 16 Feb 2021 15:38:53 +0000
-Message-ID: <113319.patch.34688a7fb0f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] wob: rename from tools/misc to tools/wayland
+Date: Tue, 16 Feb 2021 15:38:54 +0000
+Message-ID: <113319.patch.c0cec33cbad3@nixpkgs.nixlore.dev>
 In-Reply-To: <113319@nixpkgs.nixlore.dev>
 References: <113319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319/commits/34688a7fb0f0b0f7799ffc3b8ff0b8f2cc1e1fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319/commits/c0cec33cbad387945c38ce28c8e49d473df17cb3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/wlr-randr/default.nix    | 23 -----------------
- pkgs/tools/wayland/wlr-randr/default.nix | 32 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  4 +--
- 3 files changed, 34 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/tools/misc/wlr-randr/default.nix
- create mode 100644 pkgs/tools/wayland/wlr-randr/default.nix
+ pkgs/tools/misc/wob/default.nix    | 35 -------------------------
+ pkgs/tools/wayland/wob/default.nix | 42 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  4 +--
+ 3 files changed, 44 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/tools/misc/wob/default.nix
+ create mode 100644 pkgs/tools/wayland/wob/default.nix
 
-diff --git a/pkgs/tools/misc/wlr-randr/default.nix b/pkgs/tools/misc/wlr-randr/default.nix
+diff --git a/pkgs/tools/misc/wob/default.nix b/pkgs/tools/misc/wob/default.nix
 deleted file mode 100644
-index b635316bf777..000000000000
---- a/pkgs/tools/misc/wlr-randr/default.nix
+index e0622e5416aa..000000000000
+--- a/pkgs/tools/misc/wob/default.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, meson, ninja, cmake, pkg-config, wayland }:
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
+-, meson, ninja, pkg-config, scdoc, wayland # wayland-scanner
+-, wayland-protocols, libseccomp
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname = "wlr-randr";
--  version = "0.2.0";
+-  pname = "wob";
+-  version = "0.11";
 -
 -  src = fetchFromGitHub {
--    owner = "emersion";
+-    owner = "francma";
 -    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-JeSxFXSFxcTwJz9EaLb18wtD4ZIT+ATeYM5OyDTJhDQ=";
+-    rev = version;
+-    sha256 = "13mx6nzab6msp57s9mv9ambz53a4zkafms9v97xv5zvd6xarnrya";
 -  };
 -
--  nativeBuildInputs = [ meson ninja cmake pkg-config ];
--  buildInputs = [ wayland ];
+-  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland ];
+-  buildInputs = [ wayland-protocols ]
+-    ++ lib.optional stdenv.isLinux libseccomp;
+-
+-  mesonFlags = lib.optional stdenv.isLinux "-Dseccomp=enabled";
 -
 -  meta = with lib; {
--    license = licenses.mit;
--    description = "An xrandr clone for wlroots compositors";
--    homepage = "https://github.com/emersion/wlr-randr";
--    maintainers = with maintainers; [ ma27 ];
+-    description = "A lightweight overlay bar for Wayland";
+-    longDescription = ''
+-      A lightweight overlay volume/backlight/progress/anything bar for Wayland,
+-      inspired by xob.
+-    '';
+-    inherit (src.meta) homepage;
+-    changelog = "https://github.com/francma/wob/releases/tag/${version}";
+-    license = licenses.isc;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ primeos ];
 -  };
 -}
-diff --git a/pkgs/tools/wayland/wlr-randr/default.nix b/pkgs/tools/wayland/wlr-randr/default.nix
+diff --git a/pkgs/tools/wayland/wob/default.nix b/pkgs/tools/wayland/wob/default.nix
 new file mode 100644
-index 000000000000..9788878a3d55
+index 000000000000..3567ed6eea41
 --- /dev/null
-+++ b/pkgs/tools/wayland/wlr-randr/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/tools/wayland/wob/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, meson
 +, ninja
-+, cmake
 +, pkg-config
-+, wayland
++, scdoc
++, libseccomp
++, wayland # wayland-scanner
++, wayland-protocols
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "wlr-randr";
-+  version = "0.2.0";
++  pname = "wob";
++  version = "0.11";
 +
 +  src = fetchFromGitHub {
-+    owner = "emersion";
++    owner = "francma";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-JeSxFXSFxcTwJz9EaLb18wtD4ZIT+ATeYM5OyDTJhDQ=";
++    rev = version;
++    sha256 = "13mx6nzab6msp57s9mv9ambz53a4zkafms9v97xv5zvd6xarnrya";
 +  };
 +
-+  nativeBuildInputs = [ meson ninja cmake pkg-config ];
-+  buildInputs = [ wayland ];
++  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland ];
++  buildInputs = [ wayland-protocols ]
++    ++ lib.optional stdenv.isLinux libseccomp;
++
++  mesonFlags = lib.optional stdenv.isLinux "-Dseccomp=enabled";
 +
 +  meta = with lib; {
-+    description = "An xrandr clone for wlroots compositors";
-+    homepage = "https://github.com/emersion/wlr-randr";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ma27 ];
++    inherit (src.meta) homepage;
++    description = "A lightweight overlay bar for Wayland";
++    longDescription = ''
++      A lightweight overlay volume/backlight/progress/anything bar for Wayland,
++      inspired by xob.
++    '';
++    changelog = "https://github.com/francma/wob/releases/tag/${version}";
++    license = licenses.isc;
++    maintainers = with maintainers; [ primeos ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b30769eb21b9..a0d0df6f9537 100644
+index a0d0df6f9537..649825cbb7aa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1974,6 +1974,8 @@ in
+@@ -1976,6 +1976,8 @@ in
  
-   wl-clipboard = callPackage ../tools/wayland/wl-clipboard { };
+   wlr-randr = callPackage ../tools/wayland/wlr-randr { };
  
-+  wlr-randr = callPackage ../tools/wayland/wlr-randr { };
++  wob = callPackage ../tools/wayland/wob { };
 +
    clipster = callPackage ../tools/misc/clipster { };
  
    contrast = callPackage ../applications/accessibility/contrast { };
-@@ -22818,8 +22820,6 @@ in
+@@ -3864,8 +3866,6 @@ in
  
-   super-productivity = callPackage ../applications/networking/super-productivity { };
+   wlsunset = callPackage ../tools/wayland/wlsunset { };
  
--  wlr-randr = callPackage ../tools/misc/wlr-randr { };
+-  wob = callPackage ../tools/misc/wob { };
 -
-   wlroots = callPackage ../development/libraries/wlroots { };
+   wtype = callPackage ../tools/wayland/wtype { };
  
-   sway-unwrapped = callPackage ../applications/window-managers/sway { };
+   wrangler = callPackage ../development/tools/wrangler { };
