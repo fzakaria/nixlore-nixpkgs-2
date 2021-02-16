@@ -1,52 +1,59 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.28.4 -> 0.28.5
-Date: Tue, 16 Feb 2021 17:57:21 +0000
-Message-ID: <113325.c780013701@nixpkgs.nixlore.dev>
-In-Reply-To: <113325@nixpkgs.nixlore.dev>
-References: <113325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gnome-autoar: 0.2.4 -> 0.3.0
+Date: Tue, 16 Feb 2021 18:01:12 +0000
+Message-ID: <113326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113325#issuecomment-780013701
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113326
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113325` at bbbcc6a4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Fixes CVE-2020-36241.
+Changes: https://gitlab.gnome.org/GNOME/gnome-autoar/-/blob/0.3.0/NEWS
 
-- terragrunt <https://gist.github.com/03783cc0712c878e32d980ab7a4cf67a>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+  20 packages built:
 
-Near pkgs/applications/networking/cluster/terragrunt/default.nix:18:3:
-```
-   |
-18 |   buildFlagsArray = [
-   |   ^
-```
---------
+- adapta-gtk-theme
+- chrome-gnome-shell
+- dropbox-cli
+- gnome-recipes
+- gnome3.file-roller
+- gnome3.gnome-autoar
+- gnome3.gnome-control-center
+- gnome3.gnome-session
+- gnome3.gnome-shell
+- gnome3.gnome-terminal
+- gnome3.gnome-tweak-tool
+- gnome3.gnome-user-share
+- gnome3.nautilus
+- gnome3.nautilus-python
+- gnome3.pomodoro
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- pantheon.elementary-session-settings
+- pantheon.extra-elementary-contracts
 
-Result of `nixpkgs-review pr 113325` at bbbcc6a4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- terragrunt <https://gist.github.com/e7d6227e0c0798648d509a26dabbbf3f>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/applications/networking/cluster/terragrunt/default.nix:18:3:
-```
-   |
-18 |   buildFlagsArray = [
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113326
+base-commit: cb6d8368a3f6484c1c7f27475b8b4ebe0275dc1a
