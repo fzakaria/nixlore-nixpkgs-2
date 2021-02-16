@@ -1,26 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: use nodejs v12
-Date: Tue, 16 Feb 2021 15:17:07 +0000
-Message-ID: <113270.rc576902123@nixpkgs.nixlore.dev>
-In-Reply-To: <113270.rc576761607@nixpkgs.nixlore.dev>
-References: <113270@nixpkgs.nixlore.dev> <113270.rc576761607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadd-notification-center: 1.7.3 -> 2021-03-10 and service files for dbus and systemd
+Date: Tue, 16 Feb 2021 15:23:54 +0000
+Message-ID: <113222.c779908624@nixpkgs.nixlore.dev>
+In-Reply-To: <113222@nixpkgs.nixlore.dev>
+References: <113222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113270#discussion_r576902123
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113222#issuecomment-779908624
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -450,7 +450,9 @@ in {
->          else { PORT = toString(cfg.streamingPort); }
->        );
->        serviceConfig = {
-> -        ExecStart = "${pkgs.nodejs-slim}/bin/node streaming";
-> +        # With nodejs v14 the streaming endpoint breaks. Need migrate to uWebSockets.js or similar.
-> +        # https://github.com/tootsuite/mastodon/issues/15184
-> +        ExecStart = "${pkgs.nodejs-slim-12_x}/bin/node streaming";
+I've got
+```
+   services.dbus.packages = [
+      pkgs.deadd-notification-center
+    ];
 
-Ok. Rebsed PR.
-Thanks!
+  systemd.packages = [
+    pkgs.deadd-notification-center
+  ];
+```
+yet `systemctl list-units` doesn't list deadd ?
+As for the dbus part as I am using home-manager so I am not sure if deadd  is supposed to work in the first place, I probably would need to tweak things a bit.
