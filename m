@@ -1,19 +1,29 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] universal-ctags: bump to p5.9.20210124.0 from git tags
-Date: Tue, 16 Feb 2021 04:00:34 +0000
-Message-ID: <111216.c779565524@nixpkgs.nixlore.dev>
-In-Reply-To: <111216@nixpkgs.nixlore.dev>
-References: <111216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/artifactory: init at 1.9.0
+Date: Tue, 16 Feb 2021 10:05:20 +0000
+Message-ID: <111364.rc576698560@nixpkgs.nixlore.dev>
+In-Reply-To: <111364.patch.458fafa8fc9c@nixpkgs.nixlore.dev>
+References: <111364@nixpkgs.nixlore.dev> <111364.patch.458fafa8fc9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111216#issuecomment-779565524
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111364#discussion_r576698560
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found why it was working for me locally: sandboxing was off. The reason why tests were failing with sandboxing enabled was usage of hardcoded `/bin/echo` in tests:
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/artifactory.nix b/nixos/modules/services/monitoring/prometheus/exporters/artifactory.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.prometheus.exporters.artifactory;
+> +in
+> +{
+> +  port = 9531;
 
-* https://github.com/universal-ctags/ctags/blob/p5.9.20201206.0/Tmain/utils.sh#L125-L131
+Port already defined in the table of default allocations:
 
-@SuperSandro2000, builds are green now, this is ready to go now.
+https://github.com/prometheus/prometheus/wiki/Default-port-allocations
