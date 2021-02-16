@@ -1,40 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fop: 2.1 -> 2.6
-Date: Tue, 16 Feb 2021 20:07:15 +0000
-Message-ID: <113175.c780086790@nixpkgs.nixlore.dev>
-In-Reply-To: <113175@nixpkgs.nixlore.dev>
-References: <113175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] busybox: fix patchShebangs & build
+Date: Tue, 16 Feb 2021 20:07:33 +0000
+Message-ID: <113333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113175#issuecomment-780086790
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113333
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Our patchShebangs expect coreutils stat instead of busybox stat.
+This broke patching the dispatch script. By enabling strict
+dependencies and using explicit --host parameter we not only
+avoid cross-compiling breackages but also work around this problem.
 
-Result of `nixpkgs-review pr 113175` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
 
-2 packages marked as broken and skipped:
+###### Motivation for this change
 
-- btrbk
-- udiskie
+###### Things done
 
-  2 packages failed to build and are new build failures:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- ccache: log https://termbin.com/dtvk <https://termbin.com/dtvk>
-- ccacheStdenv: log was empty
-
-7 packages built:
-
-- asciidoc-full
-- asciidoc-full-with-plugins
-- fop
-- knightos-genkfs
-- knightos-kimg
-- knightos-mktiupgrade
-- rep
-
-Not sure why compgen can't be found.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113333
+base-commit: 287495a7aa814b7f5e484a9a6df8dd51dd5e0609
