@@ -1,27 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cqrlog: init at 2.5.2
-Date: Tue, 16 Feb 2021 07:13:37 +0000
-Message-ID: <113228.rc576593057@nixpkgs.nixlore.dev>
-In-Reply-To: <113228.rc576587802@nixpkgs.nixlore.dev>
-References: <113228@nixpkgs.nixlore.dev> <113228.rc576587802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildRustPackage: factor out cargoCheckHook and cargoInstallHook
+Date: Tue, 16 Feb 2021 07:13:39 +0000
+Message-ID: <113193.rc576593082@nixpkgs.nixlore.dev>
+In-Reply-To: <113193.rc576572802@nixpkgs.nixlore.dev>
+References: <113193@nixpkgs.nixlore.dev> <113193.rc576572802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113228#discussion_r576593057
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r576593082
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/cqrlog/default.nix b/pkgs/applications/radio/cqrlog/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +, cairo
-> +, gdk-pixbuf
-> +, glib
-> +, gtk2-x11
-> +, libX11
-> +, pango
-> +
-> +, hamlib
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -196,7 +196,7 @@ sometimes it may be necessary to disable this so the tests run consecutively.
+>  ```nix
+>  rustPlatform.buildRustPackage {
+>    /* ... */
+> -  cargoParallelTestThreads = false;
+> +  dontUseCargoParallelTests = true;
 
-Does the presence (or absence) of newlines really matter?
+I agree. There was another API change (removal of the `target` argument of `buildRustPackage`). I can do a PR for the release notes after this one that summarizes all the changes.
