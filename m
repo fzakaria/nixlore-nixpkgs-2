@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parachute: init at 0.9.1
-Date: Tue, 16 Feb 2021 00:23:01 +0000
-Message-ID: <110430.merged.1613434981@nixpkgs.nixlore.dev>
-In-Reply-To: <110430@nixpkgs.nixlore.dev>
-References: <110430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/libinput: change mouse device defaults
+Date: Tue, 16 Feb 2021 03:09:15 +0000
+Message-ID: <110350.c779551712@nixpkgs.nixlore.dev>
+In-Reply-To: <110350@nixpkgs.nixlore.dev>
+References: <110350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110430
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350#issuecomment-779551712
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82abb66345f583001009f1be36f81c4082098011.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
