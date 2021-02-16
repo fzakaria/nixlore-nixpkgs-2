@@ -1,27 +1,40 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 16 Feb 2021 20:07:04 +0000
-Message-ID: <113244.rc577103359@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.rc577072105@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.rc577072105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fop: 2.1 -> 2.6
+Date: Tue, 16 Feb 2021 20:07:15 +0000
+Message-ID: <113175.c780086790@nixpkgs.nixlore.dev>
+In-Reply-To: <113175@nixpkgs.nixlore.dev>
+References: <113175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r577103359
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113175#issuecomment-780086790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/hg.nix b/nixos/modules/services/misc/sourcehut/hg.nix
-> @@ -0,0 +1,160 @@
-> [...]
-> +      # Register your client at meta.example.org/oauth
-> +      "hg.sr.ht".oauth-client-id = mkDefault null;
-> +      "hg.sr.ht".oauth-client-secret = mkDefault null;
-> +      # Path to mercurial repositories on disk
-> +      "hg.sr.ht".repos = mkDefault "/var/lib/hg";
-> +      # Path to the srht mercurial extension
-> +      # (defaults to where the hgsrht code is)
-> +      # "hg.sr.ht".srhtext = mkDefault null;
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I presume that it was originally copied from: https://hg.sr.ht/~sircmpwn/hg.sr.ht/browse/config.example.ini?rev=0.27.4 where they are commented. I've not run, nor tested the hg portion of this yet.
+Result of `nixpkgs-review pr 113175` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- btrbk
+- udiskie
+
+  2 packages failed to build and are new build failures:
+
+- ccache: log https://termbin.com/dtvk <https://termbin.com/dtvk>
+- ccacheStdenv: log was empty
+
+7 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- fop
+- knightos-genkfs
+- knightos-kimg
+- knightos-mktiupgrade
+- rep
+
+Not sure why compgen can't be found.
