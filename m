@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] busybox: fix patchShebangs & build
-Date: Tue, 16 Feb 2021 20:07:33 +0000
-Message-ID: <113333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] busybox: fix patchShebangs & build
+Date: Tue, 16 Feb 2021 20:07:34 +0000
+Message-ID: <113333.patch.8fb7c7fdfa23@nixpkgs.nixlore.dev>
+In-Reply-To: <113333@nixpkgs.nixlore.dev>
+References: <113333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113333/commits/8fb7c7fdfa232ce7aa6a4c2118806622c197d683
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,24 @@ dependencies and using explicit --host parameter we not only
 avoid cross-compiling breackages but also work around this problem.
 
 Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113333
-base-commit: 287495a7aa814b7f5e484a9a6df8dd51dd5e0609
+ pkgs/os-specific/linux/busybox/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index a4a7adeb8b79..6c034e1c2af0 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -118,9 +118,11 @@ stdenv.mkDerivation rec {
+     logger() { '$out'/bin/logger "$@"; }\
+     ' ${debianDispatcherScript} > ${outDispatchPath}
+     chmod 555 ${outDispatchPath}
+-    PATH=$out/bin patchShebangs ${outDispatchPath}
++    HOST_PATH=$out/bin patchShebangs --host ${outDispatchPath}
+   '';
+ 
++  strictDeps = true;
++
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+   buildInputs = lib.optionals (enableStatic && !useMusl && stdenv.cc.libc ? static) [ stdenv.cc.libc stdenv.cc.libc.static ];
