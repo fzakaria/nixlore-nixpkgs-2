@@ -1,68 +1,77 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/58] pythonPackages.dftfit: cleanup, add import check
-Date: Tue, 16 Feb 2021 05:59:15 +0000
-Message-ID: <113265.patch.0e9e705e4fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/58] pythonPackages.distributed: cleanup, add import check
+Date: Tue, 16 Feb 2021 05:59:16 +0000
+Message-ID: <113265.patch.8c80c1e76257@nixpkgs.nixlore.dev>
 In-Reply-To: <113265@nixpkgs.nixlore.dev>
 References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/0e9e705e4fcb20558a3a98cd093e00ba8ec41ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/8c80c1e7625741a68bce2f89d5ffed581d6acb18
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dftfit/default.nix         | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ .../python-modules/distributed/default.nix    | 20 ++-----------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dftfit/default.nix b/pkgs/development/python-modules/dftfit/default.nix
-index 0f0563e3baf5..73791bdaa9a6 100644
---- a/pkgs/development/python-modules/dftfit/default.nix
-+++ b/pkgs/development/python-modules/dftfit/default.nix
-@@ -12,11 +12,7 @@
- , lammps-cython
- , pymatgen-lammps
- , pytestrunner
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index f4be407fade2..372b931bca27 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -1,11 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
 -, pytest
--, pytestcov
--, pytest-benchmark
- , isPy3k
--, openssh
- }:
- 
+-, pytest-repeat
+-, pytest-timeout
+-, mock
+-, joblib
+ , click
+ , cloudpickle
+ , dask
+@@ -18,9 +13,6 @@
+ , tornado
+ , zict
+ , pyyaml
+-, isPy3k
+-, futures
+-, singledispatch
+ , mpi4py
+ , bokeh
+ , pythonOlder
+@@ -29,6 +21,7 @@
  buildPythonPackage rec {
-@@ -25,18 +21,27 @@ buildPythonPackage rec {
-   disabled = (!isPy3k);
+   pname = "distributed";
+   version = "2.30.1";
++  disabled = pythonOlder "3.6";
  
+   # get full repository need conftest.py to run tests
    src = fetchPypi {
--     inherit pname version;
--     sha256 = "4dcbde48948835dcf2d49d6628c9df5747a8ec505d517e374b8d6c7fe95892df";
-+    inherit pname version;
-+    sha256 = "4dcbde48948835dcf2d49d6628c9df5747a8ec505d517e374b8d6c7fe95892df";
+@@ -36,23 +29,14 @@ buildPythonPackage rec {
+     sha256 = "1421d3b84a0885aeb2c4bdc9e8896729c0f053a9375596c9de8864e055e2ac8e";
    };
  
-   buildInputs = [ pytestrunner ];
--  checkInputs = [ pytest pytestcov pytest-benchmark openssh ];
--  propagatedBuildInputs = [ pymatgen marshmallow pyyaml pygmo
--                            pandas scipy numpy scikitlearn
--                            lammps-cython pymatgen-lammps ];
-+  propagatedBuildInputs = [
-+    pymatgen
-+    marshmallow
-+    pyyaml
-+    pygmo
-+    pandas
-+    scipy
-+    numpy
-+    scikitlearn
-+    lammps-cython
-+    pymatgen-lammps
-+  ];
+-  disabled = pythonOlder "3.6";
+-
+-  checkInputs = [ pytest pytest-repeat pytest-timeout mock joblib ];
+   propagatedBuildInputs = [
+       click cloudpickle dask msgpack psutil six
+       sortedcontainers tblib toolz tornado zict pyyaml mpi4py bokeh
+   ];
  
-   # tests require git lfs download. and is quite large so skip tests
+-  # tests take about 10-15 minutes
+-  # ignore 5 cli tests out of 1000 total tests that fail due to subprocesses
+-  # these tests are not critical to the library (only the cli)
+-  checkPhase = ''
+-    py.test distributed -m "not avoid-travis" -r s --timeout-method=thread --timeout=0 --durations=20 --ignore="distributed/cli/tests"
+-  '';
+-
+   # when tested random tests would fail and not repeatably
    doCheck = false;
-+  pythonImportsCheck = [ "dftfit" ];
++  pythonImportsCheck = [ "distributed" ];
  
    meta = {
-     description = "Ab-Initio Molecular Dynamics Potential Development";
+     description = "Distributed computation in Python.";
