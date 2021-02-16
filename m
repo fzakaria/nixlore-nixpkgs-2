@@ -1,12 +1,12 @@
 From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python-engineio_3: init at 3.14.2
-Date: Tue, 16 Feb 2021 01:13:46 +0000
-Message-ID: <113247.patch.50ad4a8c8936@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python-socketio_4: init at 4.6.1
+Date: Tue, 16 Feb 2021 01:13:47 +0000
+Message-ID: <113247.patch.32f67cd3e499@nixpkgs.nixlore.dev>
 In-Reply-To: <113247@nixpkgs.nixlore.dev>
 References: <113247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113247/commits/50ad4a8c8936f1c3e1ec7e7e32cf52771fe904df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113247/commits/32f67cd3e4991f5666103b954059bdf80cc52116
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,96 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 Socket.IO and Engine.IO protocols are not backwards-compatible and major
 versions of the client and server need to be coordinated.  It's therefore useful
-to have python-engineio 3.x available for use with python-socketio 4.x.
+to have python-socketio 4.x available.
 ---
- .../python-modules/python-engineio/3.nix      | 67 +++++++++++++++++++
+ .../python-modules/python-socketio/4.nix      | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-engineio/3.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-socketio/4.nix
 
-diff --git a/pkgs/development/python-modules/python-engineio/3.nix b/pkgs/development/python-modules/python-engineio/3.nix
+diff --git a/pkgs/development/python-modules/python-socketio/4.nix b/pkgs/development/python-modules/python-socketio/4.nix
 new file mode 100644
-index 000000000000..e4c71782f990
+index 000000000000..3a6f5d87fdd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-engineio/3.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/python-socketio/4.nix
+@@ -0,0 +1,47 @@
 +{ lib
-+, stdenv
++, bidict
 +, buildPythonPackage
 +, fetchFromGitHub
-+, aiohttp
-+, eventlet
-+, iana-etc
-+, libredirect
 +, mock
-+, requests
-+, six
-+, tornado
-+, websocket_client
-+, websockets
 +, pytestCheckHook
++, python-engineio_3
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-engineio";
-+  version = "3.14.2";
++  pname = "python-socketio";
++  version = "4.6.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "miguelgrinberg";
-+    repo = "python-engineio";
++    repo = "python-socketio";
 +    rev = "v${version}";
-+    sha256 = "1r3gvizrknbv036pvxid1l726wkb0l43bdaz5y879s7j3ipyb464";
++    sha256 = "14dijag17v84v0pp9qi89h5awb4h4i9rj0ppkixqv6is9z9lflw5";
 +  };
 +
 +  propagatedBuildInputs = [
-+    six
++    bidict
++    python-engineio_3
 +  ];
 +
 +  checkInputs = [
-+    aiohttp
-+    eventlet
 +    mock
-+    requests
-+    tornado
-+    websocket_client
-+    websockets
 +    pytestCheckHook
 +  ];
 +
-+  preCheck = lib.optionalString stdenv.isLinux ''
-+    echo "nameserver 127.0.0.1" > resolv.conf
-+    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
-+      LD_PRELOAD=${libredirect}/lib/libredirect.so
-+  '';
-+  postCheck = ''
-+    unset NIX_REDIRECTS LD_PRELOAD
-+  '';
++  pythonImportsCheck = [ "socketio" ];
 +
-+  # somehow effective log level does not change?
++  # pytestCheckHook seems to change the default log level to WARNING, but the
++  # tests assert it is ERROR
 +  disabledTests = [ "test_logger" ];
-+  pythonImportsCheck = [ "engineio" ];
 +
 +  meta = with lib; {
-+    description = "Python based Engine.IO client and server v3.x";
++    description = "Python Socket.IO server and client 4.x";
 +    longDescription = ''
-+      Engine.IO is a lightweight transport protocol that enables real-time
++      Socket.IO is a lightweight transport protocol that enables real-time
 +      bidirectional event-based communication between clients and a server.
 +    '';
-+    homepage = "https://github.com/miguelgrinberg/python-engineio/";
++    homepage = "https://github.com/miguelgrinberg/python-socketio/";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ graham33 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 276dc923acc6..b37c12ba1ec9 100644
+index b37c12ba1ec9..a8358e9f327b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6307,6 +6307,8 @@ in {
+@@ -6449,6 +6449,8 @@ in {
  
-   python-engineio = callPackage ../development/python-modules/python-engineio { };
+   python-socketio = callPackage ../development/python-modules/python-socketio { };
  
-+  python-engineio_3 = callPackage ../development/python-modules/python-engineio/3.nix { };
++  python-socketio_4 = callPackage ../development/python-modules/python-socketio/4.nix { };
 +
-   python-etcd = callPackage ../development/python-modules/python-etcd { };
+   python-sql = callPackage ../development/python-modules/python-sql { };
  
-   python_fedora = callPackage ../development/python-modules/python_fedora { };
+   python_statsd = callPackage ../development/python-modules/python_statsd { };
