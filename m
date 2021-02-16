@@ -1,27 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evince: 3.38.1 -> 3.38.2
-Date: Tue, 16 Feb 2021 21:05:40 +0000
-Message-ID: <113335.c780117418@nixpkgs.nixlore.dev>
-In-Reply-To: <113335@nixpkgs.nixlore.dev>
-References: <113335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: default askpass programs
+Date: Tue, 16 Feb 2021 21:05:51 +0000
+Message-ID: <113339.rc577137708@nixpkgs.nixlore.dev>
+In-Reply-To: <113339.patch.2bb4609ab14f@nixpkgs.nixlore.dev>
+References: <113339@nixpkgs.nixlore.dev> <113339.patch.2bb4609ab14f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113335#issuecomment-780117418
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113339#discussion_r577137708
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113335` at a3fa55b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+> @@ -8,13 +8,27 @@ let
+> [...]
+> +    # Use neutral askpass program if both are enabled
+> +    if config.programs.seahorse.enable && xserverCfg.desktopManager.plasma5.enable then
+> +      x11AskPass
+> +    else if config.programs.seahorse.enable then
+> +      # Seahorse ssh-askpass is used in GNOME3 and other gtk desktops
+> +      "${pkgs.gnome3.seahorse}/libexec/seahorse/ssh-askpass"
+> +    else if xserverCfg.desktopManager.plasma5.enable then
+> +      "${plasma5.ksshaskpass.out}/bin/ksshaskpass"
 
-  2 packages marked as broken and skipped:
-
-- gnome3.gnome-books
-- gnome3.gnome-documents
-
-  4 packages built:
-
-- denemo <https://gist.github.com/08a2afa6191fb1674496757a9b8c477a>
-- evince <https://gist.github.com/d47519b842ba617f7faa3b40092b0bb4> (gnome3.evince)
-- glom <https://gist.github.com/2df40102ff75aed3a64c291adc2c2bb9>
-- gnome3.sushi <https://gist.github.com/41ba1711c90e7e5128e2493c715aa1d2>
+Missing `pkgs.`?
