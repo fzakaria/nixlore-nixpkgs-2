@@ -1,19 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.graphics: 5.1.0 -> 5.1.1
-Date: Tue, 16 Feb 2021 13:56:37 +0000
-Message-ID: <111999.r591246144@nixpkgs.nixlore.dev>
-In-Reply-To: <111999@nixpkgs.nixlore.dev>
-References: <111999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octant: refactor
+Date: Tue, 16 Feb 2021 17:38:24 +0000
+Message-ID: <111654.c780001801@nixpkgs.nixlore.dev>
+In-Reply-To: <111654@nixpkgs.nixlore.dev>
+References: <111654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111999#pullrequestreview-591246144
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111654#issuecomment-780001801
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, hardly any changes in upstream which affect non-Windows, we are already on  dune 2.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+/marvin opt-in
+/status needs_reviewer
