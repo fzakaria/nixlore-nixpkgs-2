@@ -1,26 +1,25 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
-Date: Tue, 16 Feb 2021 21:34:58 +0000
-Message-ID: <113230.c780132033@nixpkgs.nixlore.dev>
-In-Reply-To: <113230@nixpkgs.nixlore.dev>
-References: <113230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-autoar: 0.2.4 -> 0.3.0
+Date: Tue, 16 Feb 2021 21:37:29 +0000
+Message-ID: <113326.rc577155014@nixpkgs.nixlore.dev>
+In-Reply-To: <113326.patch.58c379c19e9e@nixpkgs.nixlore.dev>
+References: <113326@nixpkgs.nixlore.dev> <113326.patch.58c379c19e9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-780132033
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113326#discussion_r577155014
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq is that what you're seeing?
+> diff --git a/pkgs/desktops/gnome-3/misc/gnome-autoar/default.nix b/pkgs/desktops/gnome-3/misc/gnome-autoar/default.nix
+> @@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      platforms = platforms.linux;
+>      maintainers = teams.gnome.members;
+> -    license = licenses.lgpl21;
+> +    license = licenses.lgpl21Only;
 
-```
-$ GOROOT="$GOROOT_BOOTSTRAP" GOOS="" GOARCH="" GO111MODULE=off /nix/store/fbsbnj3ciy8mm3xrp7dxrqfhmslywaaw-go-bootstrap/share/go/bin/go version
-Killed: 9
+Looks like lgpl21Plus to me
 
-$ codesign -v /nix/store/fbsbnj3ciy8mm3xrp7dxrqfhmslywaaw-go-bootstrap/share/go/bin/go
-/nix/store/fbsbnj3ciy8mm3xrp7dxrqfhmslywaaw-go-bootstrap/share/go/bin/go: invalid signature (code or signature have been modified)
-In architecture: x86_64
-```
-
-The signature inside of the archive is valid.
+https://gitlab.gnome.org/GNOME/gnome-autoar/-/blob/0.3.0/gnome-autoar/gnome-autoar.h#L9
