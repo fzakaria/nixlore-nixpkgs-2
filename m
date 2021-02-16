@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpcap: 1.9.1 -> 1.10.0
-Date: Mon, 15 Feb 2021 19:13:15 +0000
-Message-ID: <110042.merged.1613416395@nixpkgs.nixlore.dev>
-In-Reply-To: <110042@nixpkgs.nixlore.dev>
-References: <110042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
+Date: Tue, 16 Feb 2021 01:58:52 +0000
+Message-ID: <109561.c779533266@nixpkgs.nixlore.dev>
+In-Reply-To: <109561@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110042
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-779533266
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4b31e7d6b00bb03073006c8ee369588f4a3247c9.
+@szlend Did you have time to test yet?
