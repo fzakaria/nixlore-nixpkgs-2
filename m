@@ -1,48 +1,35 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/58] pythonPackages.torchgpipe: disable failing test, cleanup
-Date: Tue, 16 Feb 2021 05:59:37 +0000
-Message-ID: <113265.patch.879c3b9e0701@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/58] criu: remove stale substituteInPlace
+Date: Tue, 16 Feb 2021 05:59:38 +0000
+Message-ID: <113265.patch.a5f156fde86f@nixpkgs.nixlore.dev>
 In-Reply-To: <113265@nixpkgs.nixlore.dev>
 References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/879c3b9e0701db5fe77f942a36b0695bd2f6de05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/a5f156fde86f497b2f20f51a5008774168fde7a3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchgpipe/default.nix            | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/criu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchgpipe/default.nix b/pkgs/development/python-modules/torchgpipe/default.nix
-index 6e621ee8b688..dbfad336d0f3 100644
---- a/pkgs/development/python-modules/torchgpipe/default.nix
-+++ b/pkgs/development/python-modules/torchgpipe/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , fetchFromGitHub
- , isPy27
--, pytest
- , pytestrunner
- , pytestCheckHook
- , pytorch
-@@ -23,12 +22,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
+index 369ba13a0f5c..af7726458248 100644
+--- a/pkgs/os-specific/linux/criu/default.nix
++++ b/pkgs/os-specific/linux/criu/default.nix
+@@ -17,9 +17,9 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = with python3.pkgs; [ python python3.pkgs.protobuf ];
  
-   propagatedBuildInputs = [ pytorch ];
- 
--  checkInputs = [ pytest pytestrunner pytestCheckHook ];
--  disabledTests = [ "test_inplace_on_requires_grad" ];
--  # seems like a harmless failure:
--  ## AssertionError:
--  ## Pattern 'a leaf Variable that requires grad has been used in an in-place operation.'
--  ## does not match 'a leaf Variable that requires grad is being used in an in-place operation.'
-+  checkInputs = [ pytestrunner pytestCheckHook ];
-+  disabledTests = [
-+    "test_inplace_on_requires_grad"
-+    "test_input_requiring_grad"
-+  ];
- 
-   meta = with lib; {
-     description = "GPipe implemented in Pytorch and optimized for CUDA rather than TPU";
+   postPatch = ''
+-    substituteInPlace ./Documentation/Makefile --replace "2>/dev/null" ""
+-    substituteInPlace ./Documentation/Makefile --replace "-m custom.xsl" "-m custom.xsl --skip-validation -x ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+-    substituteInPlace ./criu/Makefile --replace "-I/usr/include/libnl3" "-I${libnl.dev}/include/libnl3"
++    substituteInPlace ./Documentation/Makefile \
++      --replace "2>/dev/null" "" \
++      --replace "-m custom.xsl" "-m custom.xsl --skip-validation -x ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+     substituteInPlace ./Makefile --replace "head-name := \$(shell git tag -l v\$(CRIU_VERSION))" "head-name = ${version}.0"
+     ln -sf ${protobuf}/include/google/protobuf/descriptor.proto ./images/google/protobuf/descriptor.proto
+   '';
