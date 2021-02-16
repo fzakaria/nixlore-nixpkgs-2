@@ -1,15 +1,15 @@
-From: "maxhbr" <maxhbr@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gopass-jsonapi: init at 1.11.1
-Date: Tue, 16 Feb 2021 08:02:29 +0000
-Message-ID: <113273.c779658890@nixpkgs.nixlore.dev>
-In-Reply-To: <113273@nixpkgs.nixlore.dev>
-References: <113273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bmap-tools: 3.4 -> 3.6
+Date: Tue, 16 Feb 2021 08:08:21 +0000
+Message-ID: <113254.c779661506@nixpkgs.nixlore.dev>
+In-Reply-To: <113254@nixpkgs.nixlore.dev>
+References: <113254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113273#issuecomment-779658890
-X-GitHub-Login: maxhbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113254#issuecomment-779661506
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 : all comments are addressed
+Fixed by switching to Python 3 and adding `six` as a dependency.
