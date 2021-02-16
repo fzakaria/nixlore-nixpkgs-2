@@ -1,27 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
-Date: Tue, 16 Feb 2021 20:35:34 +0000
-Message-ID: <113230.rc577120017@nixpkgs.nixlore.dev>
-In-Reply-To: <113230.rc576483328@nixpkgs.nixlore.dev>
-References: <113230@nixpkgs.nixlore.dev> <113230.rc576483328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: fix patchShebangs & build
+Date: Tue, 16 Feb 2021 20:36:37 +0000
+Message-ID: <113333.c780102605@nixpkgs.nixlore.dev>
+In-Reply-To: <113333@nixpkgs.nixlore.dev>
+References: <113333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r577120017
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113333#issuecomment-780102605
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
-> @@ -11,9 +11,9 @@ let
-> [...]
->    inherit (lib) optionals optionalString;
->  
-> -  go_bootstrap = callPackage ./bootstrap.nix {
-> -    inherit Security;
-> -  };
-> +  version = "1.15.8";
-> +
-> +  go_bootstrap = callPackage ./bootstrap.nix { };
+Fixes the nixos tests on staging-next. LGTM.
 
-Sorry, wrong commit. Should have been https://github.com/zowoq/nixpkgs/commit/8f3a96cfd043704a6d227b13e867c9528b1e522e.
+```
+❯ nix-build -A busybox
+/nix/store/kbz9qzjqkv2x5y4gkxcqgjfj8d0y0adh-busybox-1.32.1
+❯ nix-build nixos/tests/knot.nix
+/nix/store/8cl3k1rq5jpq0q3li9niy5i746c8jncb-vm-test-run-knot
+```
