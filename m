@@ -1,64 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] savepagenow: ini at 1.1.1
-Date: Tue, 16 Feb 2021 03:01:45 +0000
-Message-ID: <113253.patch.86208e365fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] topgrade: 6.5.0 -> 6.5.1
+Date: Tue, 16 Feb 2021 03:01:46 +0000
+Message-ID: <113253.patch.6995a5a4220a@nixpkgs.nixlore.dev>
 In-Reply-To: <113253@nixpkgs.nixlore.dev>
 References: <113253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113253/commits/86208e365fbca3da6662f1935c6004377b3dd745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113253/commits/6995a5a4220a296280721afb72d66f9448db588d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/savepagenow/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/misc/savepagenow/default.nix
+ pkgs/tools/misc/topgrade/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/savepagenow/default.nix b/pkgs/tools/misc/savepagenow/default.nix
-new file mode 100644
-index 000000000000..d9166d07b74c
---- /dev/null
-+++ b/pkgs/tools/misc/savepagenow/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, python3Packages, fetchFromGitHub }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "savepagenow";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "pastpages";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1lz6rc47cds9rb35jdf8n13gr61wdkh5jqzx4skikm1yrqkwjyhm";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [ click requests ];
-+
-+  # requires network access
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A simple Python wrapper for archive.org's \"Save Page Now\" capturing service";
-+    homepage = "https://github.com/pastpages/savepagenow";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c887833f51f..2f54f87885e0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20774,6 +20774,8 @@ in
+diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
+index b511e93095b4..98551193afa9 100644
+--- a/pkgs/tools/misc/topgrade/default.nix
++++ b/pkgs/tools/misc/topgrade/default.nix
+@@ -2,16 +2,16 @@
  
-   sarasa-gothic = callPackage ../data/fonts/sarasa-gothic { };
+ rustPlatform.buildRustPackage rec {
+   pname = "topgrade";
+-  version = "6.5.0";
++  version = "6.5.1";
  
-+  savepagenow = callPackage ../tools/misc/savepagenow { };
-+
-   scheme-manpages = callPackage ../data/documentation/scheme-manpages { };
+   src = fetchFromGitHub {
+     owner = "r-darwish";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-O2k9eUs+aopwtT/DXYIv9pc9z8W4K6cXUE6diqNDTrg=";
++    sha256 = "sha256-5S9mKmnrycrL7DFq8duWVbzEHQfiXAXQYcc3bdiVu1k=";
+   };
  
-   scowl = callPackage ../data/misc/scowl { };
+-  cargoSha256 = "1yjhphw680cf93lgknksa67k0w0rhq6s3jinyn649wd71gbc5656";
++  cargoSha256 = "0sbkqdwfsfb7q52a9vh5lmggrc8ny2l0xr4qx3m42xm0h64f3y6n";
+ 
+   buildInputs = lib.optional stdenv.isDarwin Foundation;
+ 
