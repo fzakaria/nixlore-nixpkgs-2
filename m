@@ -1,31 +1,34 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Sagemaker
-Date: Tue, 16 Feb 2021 21:00:23 +0000
-Message-ID: <113338.c780114661@nixpkgs.nixlore.dev>
-In-Reply-To: <113338@nixpkgs.nixlore.dev>
-References: <113338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ssh: default askpass programs
+Date: Tue, 16 Feb 2021 21:01:37 +0000
+Message-ID: <113339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113338#issuecomment-780114661
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113339
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging works for me :D
+###### Motivation for this change
+Set the askpass program for seahorse and plasma5 to prevent #75867
 
-```
-λ nix-shell -p python3 -p python3Packages.sagemaker -I nixpkgs=/opt/dev/upstream_nix/
+Fixes #75867
 
-[nix-shell:/opt/dev/upstream_nix]$ python3
-Python 3.8.7 (default, Dec 21 2020, 17:18:55) 
-[GCC 10.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from sagemaker.predictor import Predictor
-pandas failed to import. Analytics features will be impaired or broken.
->>> from sagemaker.serializers import JSONSerializer
->>> predictor = Predictor("my-endpoint", serializer=JSONSerializer())
->>> predictor.predict({'command':'boo iexsjdkhlfhasdlkfjhakldhfaskdjhf'})
-b'{\n    "outputs": [\n        [\n            0.0182475262\n        ]\n    ]\n}'
->>> 
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113339
+base-commit: e7b055d5ba2034562fd02cfd09777a4d3bfd6c12
