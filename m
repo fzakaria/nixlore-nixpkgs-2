@@ -1,26 +1,25 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 16 Feb 2021 19:03:11 +0000
-Message-ID: <112095.c780052467@nixpkgs.nixlore.dev>
-In-Reply-To: <112095@nixpkgs.nixlore.dev>
-References: <112095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualization/amazon-init: enable option
+Date: Tue, 16 Feb 2021 19:09:55 +0000
+Message-ID: <112332.c780056032@nixpkgs.nixlore.dev>
+In-Reply-To: <112332@nixpkgs.nixlore.dev>
+References: <112332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112095#issuecomment-780052467
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112332#issuecomment-780056032
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm unable to run any nixos tests
-> 
-> ```
-> patching script interpreter paths in /nix/store/9c26s6vgrgb5cj37dlkzrmciqrb1yqpw-busybox-1.32.1/default.script
-> /nix/store/9c26s6vgrgb5cj37dlkzrmciqrb1yqpw-busybox-1.32.1/default.script: interpreter directive changed from "#!/bin/sh" to "/nix/store/9c26s6vgrgb5cj37dlkzrmciqrb1yqpw-busybox-1.32.1/bin/sh"
-> stat: unrecognized option '--printf'
-> BusyBox v1.32.1 () multi-call binary.
-> ```
+Thanks for the approve!
 
-@mweinelt  Could it be this: https://github.com/NixOS/nixpkgs/blob/staging-next/pkgs/build-support/setup-hooks/patch-shebangs.sh#L97 ?
+Regarding the "usefulness of the script": It's actually the only way to provision your instance at boot without building a custom AMI. I would very much like to avoid building my own AMI if possible. 
 
-https://github.com/NixOS/nixpkgs/commit/2bd3aa4bc265d34b8ab18e917261b0dc24c5076d
+The script is essential for spot instances (which I'm using) and fleets where you have to rely on boot-time provisioning.
+
+The way to avoid running the script on every reboot is to disable the amazon-init service with the option I introduced in this PR (that's why this option is so useful).
+
+I'll definitely  take a look at deploy-rs.
+
+For the next step though I'm thinking of adding a minimal change to the existing script to support `nix-shell` scripts. I think this will be most useful, NixOS-idiomatic, and the simplest change to review.
