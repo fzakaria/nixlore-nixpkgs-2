@@ -1,27 +1,31 @@
-From: "teehemkay" <teehemkay@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapFish: fix singleton expansion in shell init
-Date: Tue, 16 Feb 2021 10:12:05 +0000
-Message-ID: <113232.rc576702896@nixpkgs.nixlore.dev>
-In-Reply-To: <113232.rc576636942@nixpkgs.nixlore.dev>
-References: <113232@nixpkgs.nixlore.dev> <113232.rc576636942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muso: init at 2.0.0
+Date: Tue, 16 Feb 2021 10:12:14 +0000
+Message-ID: <113289.rc576703001@nixpkgs.nixlore.dev>
+In-Reply-To: <113289.patch.3d4bc22ea505@nixpkgs.nixlore.dev>
+References: <113289@nixpkgs.nixlore.dev> <113289.patch.3d4bc22ea505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113232#discussion_r576702896
-X-GitHub-Login: teehemkay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113289#discussion_r576703001
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
-> @@ -14,12 +14,12 @@ let
+> diff --git a/pkgs/applications/audio/muso/default.nix b/pkgs/applications/audio/muso/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
->  
->  in writeShellScriptBin "fish" ''
->    ${fish}/bin/fish --init-command "
->      set --prepend fish_complete_path ${escapeShellArgs complPath}
->      set --prepend fish_function_path ${escapeShellArgs funcPath}
-> -    for c in {${concatStringsSep "," safeConfPath}}/*; source $c; end
-> +    set --local fish_conf_source_path ${escapeShellArgs confPath}
-> +    for c in $fish_conf_source_path/*; source $c; end
+> +    mkdir -p $out/share/muso
+> +    cp share/* $out/share/muso/
+> +  '';
+> +
+> +  cargoSha256 = "06jgk54r3f8gq6iylv5rgsawss3hc5kmvk02y4gl8iwfnw4xrvmg";
+> +
+> +  meta = with lib; {
+> +    description = "An automatic music sorter (based on ID3 tags).";
 
-Please ignore my previous comment and thank you for helping me better understand fish cartesian products.
+```suggestion
+    description = "An automatic music sorter (based on ID3 tags)";
+```
+
+see https://nixos.org/manual/nixpkgs/unstable/#sec-standard-meta-attributes
