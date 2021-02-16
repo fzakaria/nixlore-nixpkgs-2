@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laminar: 0.8 -> 1.0
-Date: Sun, 14 Feb 2021 18:31:37 +0000
-Message-ID: <108334.c778820222@nixpkgs.nixlore.dev>
-In-Reply-To: <108334@nixpkgs.nixlore.dev>
-References: <108334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solanum: use older autoreconfHook & support parallel building
+Date: Tue, 16 Feb 2021 00:17:21 +0000
+Message-ID: <108330.r590811928@nixpkgs.nixlore.dev>
+In-Reply-To: <108330@nixpkgs.nixlore.dev>
+References: <108330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108334#issuecomment-778820222
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108330#pullrequestreview-590811928
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
