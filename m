@@ -1,23 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages:_irmin_2.2.0_=E2=86=92_2.4.0;_g?= =?utf-8?q?it:_2.13_=E2=86=92_3.2.0;_and_related_changes?=
-Date: Mon, 15 Feb 2021 21:38:39 +0000
-Message-ID: <110184.rc576437389@nixpkgs.nixlore.dev>
-In-Reply-To: <110184.rc576372507@nixpkgs.nixlore.dev>
-References: <110184@nixpkgs.nixlore.dev> <110184.rc576372507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parachute: init at 0.9.1
+Date: Tue, 16 Feb 2021 00:23:01 +0000
+Message-ID: <110430.merged.1613434981@nixpkgs.nixlore.dev>
+In-Reply-To: <110430@nixpkgs.nixlore.dev>
+References: <110430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110184#discussion_r576437389
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/irmin/pack.nix b/pkgs/development/ocaml-modules/irmin/pack.nix
-> @@ -9,9 +11,9 @@ buildDunePackage rec {
->  
->    useDune2 = true;
->  
-> -  propagatedBuildInputs = [ index irmin ocaml_lwt ];
-> +  propagatedBuildInputs = [ index irmin irmin-layers ocaml_lwt fpath ];
-
-Done!
+Merged into master as 82abb66345f583001009f1be36f81c4082098011.
