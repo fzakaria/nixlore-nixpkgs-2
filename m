@@ -1,41 +1,36 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tools: 4.1.3 -> 5.0
-Date: Tue, 16 Feb 2021 01:48:00 +0000
-Message-ID: <113246.c779530354@nixpkgs.nixlore.dev>
-In-Reply-To: <113246@nixpkgs.nixlore.dev>
-References: <113246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fwupd: fix aarch64 build
+Date: Tue, 16 Feb 2021 01:52:52 +0000
+Message-ID: <113250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113246#issuecomment-779530354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113250
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure the fwupd build error is related to this change.
-If I read the code correctly, the build should be currently broken and would require this change:
-```
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index 453d3ab9a47..4cd7070b3c8 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -74,6 +74,9 @@ let
-   # only redfish for x86_64
-   haveRedfish = stdenv.isx86_64;
+###### Motivation for this change
 
-+  # only use msr if x86 (requires cpuid)
-+  haveMSR = isx86;
-+
-   # # Currently broken on Aarch64
-   # haveFlashrom = isx86;
-   # Experimental
-@@ -196,6 +199,8 @@ let
-       "-Dplugin_redfish=false"
-     ] ++ lib.optionals haveFlashrom [
-       "-Dplugin_flashrom=true"
-+    ] ++ lib.optionals (!haveMSR) [
-+      "-Dplugin_msr=false"
-     ];
+I'll admit this is merely a guess:
+https://github.com/NixOS/nixpkgs/pull/113246#issuecomment-779530354
 
-     # TODO: wrapGAppsHook wraps efi capsule even though it is not ELF
-```
+I haven't and can't test this easily.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113250
+base-commit: afefaee62756bb48186e5b630ec65913681ce390
