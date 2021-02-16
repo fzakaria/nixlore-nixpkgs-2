@@ -1,12 +1,12 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Tue, 16 Feb 2021 22:03:01 +0000
-Message-ID: <112322.rc577169924@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 22:09:22 +0000
+Message-ID: <112322.rc577173678@nixpkgs.nixlore.dev>
 In-Reply-To: <112322.rc576970803@nixpkgs.nixlore.dev>
 References: <112322@nixpkgs.nixlore.dev> <112322.rc576970803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r577169924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r577173678
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    buildInputs =
 >      lib.optional stdenv.isLinux (lib.getDev pcsclite)
 
-@tashian I found out that CGO is enabled by default on NixOS, I will push a fix soon.
+Done in https://github.com/NixOS/nixpkgs/pull/112322/commits/ec6555c278528705f922a7d517a62b6f105bac86. @midchildan I should probably add a `package` option now?
