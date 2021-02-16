@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Run userActivationScripts at login
-Date: Tue, 16 Feb 2021 20:34:46 +0000
-Message-ID: <113241.c780101722@nixpkgs.nixlore.dev>
-In-Reply-To: <113241@nixpkgs.nixlore.dev>
-References: <113241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Tue, 16 Feb 2021 20:35:34 +0000
+Message-ID: <113230.rc577120017@nixpkgs.nixlore.dev>
+In-Reply-To: <113230.rc576483328@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev> <113230.rc576483328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113241#issuecomment-780101722
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r577120017
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test user-activation-scripts
+> diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+> @@ -11,9 +11,9 @@ let
+> [...]
+>    inherit (lib) optionals optionalString;
+>  
+> -  go_bootstrap = callPackage ./bootstrap.nix {
+> -    inherit Security;
+> -  };
+> +  version = "1.15.8";
+> +
+> +  go_bootstrap = callPackage ./bootstrap.nix { };
+
+Sorry, wrong commit. Should have been https://github.com/zowoq/nixpkgs/commit/8f3a96cfd043704a6d227b13e867c9528b1e522e.
