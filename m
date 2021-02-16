@@ -1,31 +1,27 @@
-From: "Thomas Bereknyei" <tomberek@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] nixos/sourcehut: use originBase for logs
-Date: Tue, 16 Feb 2021 00:38:39 +0000
-Message-ID: <113244.patch.ab2c09a8a20b@nixpkgs.nixlore.dev>
-In-Reply-To: <113244@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Run userActivationScripts at login
+Date: Tue, 16 Feb 2021 00:38:40 +0000
+Message-ID: <113241.rc576484572@nixpkgs.nixlore.dev>
+In-Reply-To: <113241.patch.df25ca852054@nixpkgs.nixlore.dev>
+References: <113241@nixpkgs.nixlore.dev> <113241.patch.df25ca852054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244/commits/ab2c09a8a20bfeab17a853980fa563f01836c6bc
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113241#discussion_r576484572
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/sourcehut/builds.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/user-activation-scripts.nix b/nixos/tests/user-activation-scripts.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +    machine.wait_for_unit("multi-user.target")
+> +    machine.wait_for_unit("getty@tty1.service")
+> +    machine.wait_until_tty_matches(1, "login: ")
+> +    machine.send_chars("alice\n")
+> +    machine.wait_until_tty_matches(1, "Password: ")
+> +    machine.send_chars("pass1\n")
+> +    machine.send_chars('echo login""ok\n')
 
-diff --git a/nixos/modules/services/misc/sourcehut/builds.nix b/nixos/modules/services/misc/sourcehut/builds.nix
-index 39607d44077a..e228665784e0 100644
---- a/nixos/modules/services/misc/sourcehut/builds.nix
-+++ b/nixos/modules/services/misc/sourcehut/builds.nix
-@@ -203,7 +203,7 @@ in
-       "builds.sr.ht::worker".timeout = mkDefault "3m";
-     };
- 
--    services.nginx.virtualHosts."logs.sr.ht" =
-+    services.nginx.virtualHosts."logs.${cfg.originBase}" =
-       if scfg.enableWorker then {
-         listen = with builtins; let address = split ":" cfg.settings."builds.sr.ht::worker".name;
-         in [{ addr = elemAt address 0; port = lib.toInt (elemAt address 2); }];
+What's the purpose of the `""` here?
