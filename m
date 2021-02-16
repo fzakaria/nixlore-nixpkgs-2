@@ -1,53 +1,27 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsgi: fix cross-compilation
-Date: Tue, 16 Feb 2021 00:06:30 +0000
-Message-ID: <113242.patch.1e54261f3de8@nixpkgs.nixlore.dev>
-In-Reply-To: <113242@nixpkgs.nixlore.dev>
-References: <113242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Tue, 16 Feb 2021 00:09:54 +0000
+Message-ID: <113230.rc576477972@nixpkgs.nixlore.dev>
+In-Reply-To: <113230.patch.5799dc9804a2@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev> <113230.patch.5799dc9804a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113242/commits/1e54261f3de895fcf2a1e13db216f496b8510997
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r576477972
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/uwsgi/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/go/binary.nix b/pkgs/development/compilers/go/binary.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    ${lib.optionalString stdenv.isLinux (''
+> +    patchelf \
+> +      --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+> +      $out/bin/go
+> +    '')}
+> +  '' ;
+> +
+> +  phases = [ "unpackPhase" "patchPhase" "installPhase" ];
 
-diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-index bd74a6288774..3bd8f3f0ec00 100644
---- a/pkgs/servers/uwsgi/default.nix
-+++ b/pkgs/servers/uwsgi/default.nix
-@@ -14,13 +14,13 @@ let php-embed = php.override {
-     };
- 
-     pythonPlugin = pkg : lib.nameValuePair "python${if pkg.isPy2 then "2" else "3"}" {
--                           interpreter = pkg.interpreter;
-+                           interpreter = pkg.pythonForBuild.interpreter;
-                            path = "plugins/python";
-                            inputs = [ pkg ncurses ];
-                            install = ''
-                              install -Dm644 uwsgidecorators.py $out/${pkg.sitePackages}/uwsgidecorators.py
--                             ${pkg.executable} -m compileall $out/${pkg.sitePackages}/
--                             ${pkg.executable} -O -m compileall $out/${pkg.sitePackages}/
-+                             ${pkg.pythonForBuild.executable} -m compileall $out/${pkg.sitePackages}/
-+                             ${pkg.pythonForBuild.executable} -O -m compileall $out/${pkg.sitePackages}/
-                            '';
-                          };
- 
-@@ -91,6 +91,13 @@ stdenv.mkDerivation rec {
-     inherit python2 python3;
-   };
- 
-+  postPatch = ''
-+    for f in uwsgiconfig.py plugins/*/uwsgiplugin.py; do
-+      substituteInPlace "$f" \
-+        --replace pkg-config "$PKG_CONFIG"
-+    done
-+  '';
-+
-   configurePhase = ''
-     export pluginDir=$out/lib/uwsgi
-     substituteAll ${./nixos.ini} buildconf/nixos.ini
+Why do we need to specify the phases?
