@@ -1,19 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] buildRustPackage: factor out cargoCheckHook and cargoInstallHook
-Date: Tue, 16 Feb 2021 06:17:56 +0000
-Message-ID: <113193.c779611332@nixpkgs.nixlore.dev>
-In-Reply-To: <113193@nixpkgs.nixlore.dev>
-References: <113193@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 06:18:49 +0000
+Message-ID: <113193.rc576572802@nixpkgs.nixlore.dev>
+In-Reply-To: <113193.patch.05e40e79a855@nixpkgs.nixlore.dev>
+References: <113193@nixpkgs.nixlore.dev> <113193.patch.05e40e79a855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#issuecomment-779611332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r576572802
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could only find a problematic preBuild in wasmer, which is fixed in this PR.
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -196,7 +196,7 @@ sometimes it may be necessary to disable this so the tests run consecutively.
+>  ```nix
+>  rustPlatform.buildRustPackage {
+>    /* ... */
+> -  cargoParallelTestThreads = false;
+> +  dontUseCargoParallelTests = true;
 
-wasmer will always be a special children eh package.
-
-Thank you for your effort!
+Should we add that to the changelog?
