@@ -1,12 +1,12 @@
 From: "maraino" <maraino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Tue, 16 Feb 2021 23:10:57 +0000
-Message-ID: <112322.rc577203855@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 23:13:01 +0000
+Message-ID: <112322.rc577204694@nixpkgs.nixlore.dev>
 In-Reply-To: <112322.rc576970803@nixpkgs.nixlore.dev>
 References: <112322@nixpkgs.nixlore.dev> <112322.rc576970803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r577203855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r577204694
 X-GitHub-Login: maraino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    buildInputs =
 >      lib.optional stdenv.isLinux (lib.getDev pcsclite)
 
-`securityTokenSupport` won't be the right name, as we don't use those devices to 2FA, we use them to store keys, and do sign operations. @tashian what would be a proper name, `hsmSupport` (`hardwareSecurityModuleSupport`)?
+`securityModuleSupport` as the HSM can also be implemented in software (it should only be used for testing purposes)
