@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 16 Feb 2021 06:08:31 +0000
-Message-ID: <113244.rc576569423@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 06:09:08 +0000
+Message-ID: <113244.rc576569655@nixpkgs.nixlore.dev>
 In-Reply-To: <113244.patch.ab2c09a8a20b@nixpkgs.nixlore.dev>
 References: <113244@nixpkgs.nixlore.dev> <113244.patch.ab2c09a8a20b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r576569423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r576569655
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/sourcehut/builds.nix b/nixos/modules/services/misc/sourcehut/builds.nix
 > @@ -0,0 +1,166 @@
-> [...]
-> +      default = "buildsrht";
-> +      description = ''
-> +        User for builds.sr.ht.
-> +      '';
-> +    };
+> +{ config, lib, pkgs, ... }:
 > +
-> +    port = mkOption {
-> +      type = types.int;
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.sourcehut;
+> +  cfgIni = cfg.settings;
+> +  scfg = cfg.builds;
 
-```suggestion
-      type = types.port;
-```
+I don't think we need those two aliases,
