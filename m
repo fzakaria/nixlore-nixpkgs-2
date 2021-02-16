@@ -1,36 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-confluence: 7.10.1 -> 7.11.0
-Date: Tue, 16 Feb 2021 13:25:19 +0000
-Message-ID: <113305.patch.50a562c48cab@nixpkgs.nixlore.dev>
-In-Reply-To: <113305@nixpkgs.nixlore.dev>
-References: <113305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
+Date: Tue, 16 Feb 2021 13:25:45 +0000
+Message-ID: <113304.c779835335@nixpkgs.nixlore.dev>
+In-Reply-To: <113304@nixpkgs.nixlore.dev>
+References: <113304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113305/commits/50a562c48cabe2777a1f4bfc60d2be2ea5e911ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#issuecomment-779835335
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/atlassian/confluence.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113304` at 3d659902 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
-index a7c9464fcaec..61b664d5705a 100644
---- a/pkgs/servers/atlassian/confluence.nix
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -8,11 +8,11 @@ assert withMysql -> (mysql_jdbc != null);
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "atlassian-confluence";
--  version = "7.10.1";
-+  version = "7.11.0";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
--    sha256 = "sha256-ScE0UXmoxHb7HOJhSfOLXj3Wb3/XitFuOR36Iktmgxk=";
-+    sha256 = "sha256-/D/fMg+WRkGGV4NG73gvVDZwwi/8BB0w6IWK/OQ3caA=";
-   };
- 
-   buildPhase = ''
+  1 package built:
+
+- gdu <https://gist.github.com/e63aef7f0163bba10698189e1a497747>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/tools/system/gdu/default.nix:20:3:
+```
+   |
+20 |   buildFlagsArray = [ "-ldflags=-s -w -X github.com/dundee/gdu/build.Version=${version}" ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 113304` at 3d659902 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gdu <https://gist.github.com/88f14f607c299131310b892a4e1eed3f>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/tools/system/gdu/default.nix:20:3:
+```
+   |
+20 |   buildFlagsArray = [ "-ldflags=-s -w -X github.com/dundee/gdu/build.Version=${version}" ];
+   |   ^
+```
