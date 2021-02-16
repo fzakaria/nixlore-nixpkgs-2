@@ -1,92 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redis-desktop-manager: Fix 'missing plugin "xcb"'
-Date: Tue, 16 Feb 2021 11:20:22 +0000
-Message-ID: <113293.c779771677@nixpkgs.nixlore.dev>
-In-Reply-To: <113293@nixpkgs.nixlore.dev>
-References: <113293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: deduplicate nix expression for all versions
+Date: Tue, 16 Feb 2021 11:21:12 +0000
+Message-ID: <113297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113293#issuecomment-779771677
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113297
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113293` at c062f1c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+The sbcl version specific nix expressions were an exact copy of each
+other with the version and hash swapped out, leading to unnecessary code
+duplication. This has been resolved by moving the common expression to
+common.nix and only tracking version and hash in the version specific
+expressions.
 
-- redis-desktop-manager <https://gist.github.com/32a35062b05ca3cc15de3ab9ffa266da>
+Since the expression is unchanged, this should cause 0 rebuilds.
 
-  3 suggestions:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/misc/redis-desktop-manager/default.nix:43:3:
-```
-   |
-43 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/redis-desktop-manager/default.nix:70:3:
-```
-   |
-70 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/redis-desktop-manager/default.nix:79:5:
-```
-   |
-79 |     license = licenses.lgpl21;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 113293` at c062f1c8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- redis-desktop-manager <https://gist.github.com/fa0200d1826b3b701075b94d649caa96>
-
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/misc/redis-desktop-manager/default.nix:43:3:
-```
-   |
-43 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/redis-desktop-manager/default.nix:70:3:
-```
-   |
-70 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/redis-desktop-manager/default.nix:79:5:
-```
-   |
-79 |     license = licenses.lgpl21;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113297
+base-commit: 99eeda9fdbd36022694f413f9d79fd626b95e849
