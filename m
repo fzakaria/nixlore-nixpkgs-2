@@ -1,17 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uvloop: 0.15.0 -> 0.15.1
-Date: Tue, 16 Feb 2021 23:11:31 +0000
-Message-ID: <113219.c780177552@nixpkgs.nixlore.dev>
-In-Reply-To: <113219@nixpkgs.nixlore.dev>
-References: <113219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fonttools: 4.19.1 -> 4.20.0
+Date: Tue, 16 Feb 2021 23:12:45 +0000
+Message-ID: <113215.c780178068@nixpkgs.nixlore.dev>
+In-Reply-To: <113215@nixpkgs.nixlore.dev>
+References: <113215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113219#issuecomment-780177552
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113215#issuecomment-780178068
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 8 packages failed to build and are new build failures:
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Still not true. https://hydra.nixos.org/eval/1649098?filter=qiskit&compare=1649077&full=#tabs-still-fail
+Result of `nixpkgs-review pr 113215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.fonttools
+- python38Packages.fonttools
+- python39Packages.fonttools
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python37Packages.fonttools:
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/fonttools/default.nix:70:3:
+```
+   |
+70 |   meta = {
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python38Packages.fonttools:
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/fonttools/default.nix:70:3:
+```
+   |
+70 |   meta = {
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python39Packages.fonttools:
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/fonttools/default.nix:70:3:
+```
+   |
+70 |   meta = {
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
