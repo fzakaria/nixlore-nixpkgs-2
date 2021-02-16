@@ -1,37 +1,35 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/58] pythonPackages.skorch: Disable failing tests
-Date: Tue, 16 Feb 2021 05:59:39 +0000
-Message-ID: <113265.patch.d0160b489ff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/58] btrbk: remove stale substituteInPlace
+Date: Tue, 16 Feb 2021 05:59:40 +0000
+Message-ID: <113265.patch.a494f92d9c27@nixpkgs.nixlore.dev>
 In-Reply-To: <113265@nixpkgs.nixlore.dev>
 References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/d0160b489ff048ee5cbda92526a06a44daa3bcd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265/commits/a494f92d9c27a0b6701cf28d4c0bbedd5932ac83
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/skorch/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/backup/btrbk/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
-index bb41f61517fc..7ea4604ff377 100644
---- a/pkgs/development/python-modules/skorch/default.nix
-+++ b/pkgs/development/python-modules/skorch/default.nix
-@@ -26,10 +26,13 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ numpy pytorch scikitlearn scipy tabulate tqdm ];
-   checkInputs = [ pytest pytestcov flaky pandas pytestCheckHook ];
+diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
+index cd91d51d9606..63808d485128 100644
+--- a/pkgs/tools/backup/btrbk/default.nix
++++ b/pkgs/tools/backup/btrbk/default.nix
+@@ -24,12 +24,6 @@ stdenv.mkDerivation rec {
+     # Tainted Mode disables PERL5LIB
+     substituteInPlace btrbk --replace "perl -T" "perl"
  
--  # on CPU, these expect artifacts from previous GPU run
-   disabledTests = [
-+    # on CPU, these expect artifacts from previous GPU run
-     "test_load_cuda_params_to_cpu"
-+    # failing tests
-     "test_pickle_load"
-+    "test_grid_search_with_slds_"
-+    "test_grid_search_with_dict_works"
-   ];
- 
-   meta = with lib; {
+-    # Fix btrbk-mail
+-    substituteInPlace contrib/cron/btrbk-mail \
+-      --replace "/bin/date" "${coreutils}/bin/date" \
+-      --replace "/bin/echo" "${coreutils}/bin/echo" \
+-      --replace '$btrbk' 'btrbk'
+-
+     # Fix SSH filter script
+     sed -i '/^export PATH/d' ssh_filter_btrbk.sh
+     substituteInPlace ssh_filter_btrbk.sh --replace logger ${util-linux}/bin/logger
