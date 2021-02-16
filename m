@@ -1,51 +1,58 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Buggy spellCheckerLanguage option in signal-desktop/default.nix
-Date: Tue, 16 Feb 2021 22:58:50 +0000
-Message-ID: <113346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ConfigArgParse: 1.2.3 -> 1.3
+Date: Tue, 16 Feb 2021 23:03:32 +0000
+Message-ID: <113235.c780174193@nixpkgs.nixlore.dev>
+In-Reply-To: <113235@nixpkgs.nixlore.dev>
+References: <113235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113346
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113235#issuecomment-780174193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-One can change the signal-desktop app language with the `spellcheckerLanguage` argument in signal-desktop/default.nix.
-The nix script assumes that all possible couple values of (`shortName`, `dictFileName`) are of the form `("aa-bb", "aa_BB")`, like `("de-de", "de_DE")`, which is not true: french variants doesn't follow this rule: `("fr-any", "fr-toutesvariantes")`.
-Given this assumtion, the nix script cuts the `aa_bb` on the `_` then reassembles them with a `-` and lowercases the second value.
-Giving `fr-toutesvariantes`, I got `error: list index 1 is out of bounds` because the split on `_` could not happen.
-I had to give `fr_ANY` (or `fr_any`) for having as a result `fr-any`.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-A possible solution would be to change the argument value `spellcheckerLanguage` to the `shortName` of the dictionary instead of its `dictFileName` attribute.
-Maybe we could add another argument like this to override the already-in-place one and deprecate it.
+Result of `nixpkgs-review pr 113235` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm new to NixOS and Nix so I'm not sure how to do it.
+37 packages built:
 
-### Steps to reproduce
-Lookup pkgs/development/libraries/hunspell/dictionaries.nix, L556-L600
-Lookup pkgs/applications/networking/instant-messengers/signal-desktop/default.nix, L10-L25
-
-Try this overlay to nixpkgs : (which will work even if "fr_ANY" doesn't match anything)
-```
-      signal-desktop = super.signal-desktop.override { spellcheckerLanguage = "fr_ANY"; };
-```
-
-Try this overlay to nixpkgs : (which will not work even if "fr-toutesvariantes" matches a `dictFileName`)
-```
-      signal-desktop = super.signal-desktop.override { spellcheckerLanguage = "fr-toutesvariantes"; };
-```
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.93, NixOS, 20.09.2839.8230a316357 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.2839.8230a316357"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/113346
+- bashup-events32
+- bashup-events44
+- certbot (python38Packages.certbot)
+- coursera-dl
+- keepkey_agent (python38Packages.keepkey_agent)
+- ledger_agent (python38Packages.ledger_agent)
+- linkchecker
+- python37Packages.ConfigArgParse
+- python37Packages.certbot
+- python37Packages.certbot-dns-cloudflare
+- python37Packages.certbot-dns-rfc2136
+- python37Packages.certbot-dns-route53
+- python37Packages.keepkey_agent
+- python37Packages.ledger_agent
+- python37Packages.libagent
+- python37Packages.trezor_agent
+- python37Packages.xml2rfc
+- python38Packages.ConfigArgParse
+- python38Packages.certbot-dns-cloudflare
+- python38Packages.certbot-dns-rfc2136
+- python38Packages.certbot-dns-route53
+- python38Packages.libagent
+- trezor_agent (python38Packages.trezor_agent)
+- xml2rfc (python38Packages.xml2rfc)
+- python39Packages.ConfigArgParse
+- python39Packages.certbot
+- python39Packages.certbot-dns-cloudflare
+- python39Packages.certbot-dns-rfc2136
+- python39Packages.certbot-dns-route53
+- python39Packages.keepkey_agent
+- python39Packages.ledger_agent
+- python39Packages.libagent
+- python39Packages.trezor_agent
+- resholve
+- snakemake
+- styx
+- yle-dl
