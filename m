@@ -1,54 +1,54 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] sourcehut: tests
-Date: Tue, 16 Feb 2021 00:38:31 +0000
-Message-ID: <113244.patch.277e35acd5a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] nixos/sourcehut: adopt StateDirectory
+Date: Tue, 16 Feb 2021 00:38:32 +0000
+Message-ID: <113244.patch.a2b5a4697d6d@nixpkgs.nixlore.dev>
 In-Reply-To: <113244@nixpkgs.nixlore.dev>
 References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244/commits/277e35acd5a4151350ffbe6674faae751b0e1d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244/commits/a2b5a4697d6d2a024c74e0fca6b7eed7d109f40d
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/sourcehut.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 nixos/tests/sourcehut.nix
+ nixos/modules/services/misc/sourcehut/default.nix | 7 +++++--
+ nixos/modules/services/misc/sourcehut/service.nix | 5 ++++-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/sourcehut.nix b/nixos/tests/sourcehut.nix
-new file mode 100644
-index 000000000000..b56a14ebf85e
---- /dev/null
-+++ b/nixos/tests/sourcehut.nix
-@@ -0,0 +1,29 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+
-+{
-+  name = "sourcehut";
-+
-+  meta.maintainers = [ pkgs.lib.maintainers.tomberek ];
-+
-+  machine = { config, pkgs, ... }: {
-+    virtualisation.memorySize = 2048;
-+    networking.firewall.allowedTCPPorts = [ 80 ];
-+
-+    services.sourcehut = {
-+      enable = true;
-+      services = [ "meta" ];
-+      originBase = "sourcehut";
-+      settings."sr.ht".service-key =   "8888888888888888888888888888888888888888888888888888888888888888";
-+      settings."sr.ht".network-key = "0000000000000000000000000000000000000000000=";
-+      settings.webhooks.private-key = "0000000000000000000000000000000000000000000=";
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_unit("metasrht.service")
-+    machine.wait_for_open_port(5000)
-+    machine.succeed("curl -sL http://localhost:5000 | grep meta.sourcehut")
-+  '';
-+})
+diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+index 49c258587b13..9630537b3e79 100644
+--- a/nixos/modules/services/misc/sourcehut/default.nix
++++ b/nixos/modules/services/misc/sourcehut/default.nix
+@@ -95,9 +95,12 @@ in
+ 
+     statePath = mkOption {
+       type = types.path;
+-      default = "/var/sourcehut";
++      default = "/var/lib/sourcehut";
+       description = ''
+-        Root state path for the sourcehut network.
++        Root state path for the sourcehut network. If left as the default value
++        this directory will automatically be created before the MPD server
++        starts, otherwise the sysadmin is responsible for ensuring the
++        directory exists with appropriate ownership and permissions.
+       '';
+     };
+ 
+diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
+index c1f18a6b8e9f..65b4ad020f9a 100644
+--- a/nixos/modules/services/misc/sourcehut/service.nix
++++ b/nixos/modules/services/misc/sourcehut/service.nix
+@@ -22,7 +22,10 @@ with serviceCfg; with lib; recursiveUpdate
+     Group = user;
+     Restart = "always";
+     WorkingDirectory = statePath;
+-  };
++  } // (if (cfg.statePath == "/var/lib/sourcehut/${serviceDrv.pname}") then {
++          StateDirectory = [ "sourcehut/${serviceDrv.pname}" ];
++        } else {})
++  ;
+ 
+   preStart = ''
+     if ! test -e ${statePath}/db; then
