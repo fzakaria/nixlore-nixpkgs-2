@@ -1,44 +1,40 @@
 From: "roblabla" <unfiltered@roblab.la>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] redis-desktop-manager: Fix 'missing plugin "xcb"'
-Date: Tue, 16 Feb 2021 11:01:16 +0000
-Message-ID: <113293.patch.960dd59612ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] redis-desktop-manager: Add missing qtquikctrl2 dep
+Date: Tue, 16 Feb 2021 11:01:17 +0000
+Message-ID: <113293.patch.c062f1c886e8@nixpkgs.nixlore.dev>
 In-Reply-To: <113293@nixpkgs.nixlore.dev>
 References: <113293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113293/commits/960dd59612ada2cfde37e800ddc74e0e419c223e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113293/commits/c062f1c886e87d639947c5a938b7ece6fa379a72
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current redis-desktop-manager derivation fails to start with the
-following error:
-
-  Could not find the Qt platform plugin "xcb" in ""
-
-The error seems to be that stdenv.mkDerivation is used instead of
-whatever override is used by qt5.callPackage.
+Adds a missing dependency on qtquickcontrols2. Fixes runtime failure.
 ---
  pkgs/applications/misc/redis-desktop-manager/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/redis-desktop-manager/default.nix b/pkgs/applications/misc/redis-desktop-manager/default.nix
-index 844fd19e22cc..8f57894eab3d 100644
+index 8f57894eab3d..222d89ee1294 100644
 --- a/pkgs/applications/misc/redis-desktop-manager/default.nix
 +++ b/pkgs/applications/misc/redis-desktop-manager/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, fetchFromGitiles, pkg-config, libssh2
-+{ mkDerivation, lib, fetchFromGitHub, fetchFromGitiles, pkg-config, libssh2
+@@ -1,6 +1,6 @@
+ { mkDerivation, lib, fetchFromGitHub, fetchFromGitiles, pkg-config, libssh2
  , qtbase, qtdeclarative, qtgraphicaleffects, qtimageformats, qtquickcontrols
- , qtsvg, qttools, qtquick1, qtcharts
+-, qtsvg, qttools, qtquick1, qtcharts
++, qtquickcontrols2, qtsvg, qttools, qtquick1, qtcharts
  , qmake
-@@ -13,7 +13,7 @@ let
+ }:
  
- in
+@@ -28,7 +28,7 @@ mkDerivation rec {
+   nativeBuildInputs = [ pkg-config qmake ];
+   buildInputs = [
+     libssh2 qtbase qtdeclarative qtgraphicaleffects qtimageformats
+-    qtquick1 qtquickcontrols qtsvg qttools qtcharts
++    qtquick1 qtquickcontrols qtquickcontrols2 qtsvg qttools qtcharts
+   ];
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "redis-desktop-manager";
-   version = "0.9.1";
- 
+   dontUseQmakeConfigure = true;
