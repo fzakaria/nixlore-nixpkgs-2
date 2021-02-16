@@ -1,59 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gnome-autoar: 0.2.4 -> 0.3.0
-Date: Tue, 16 Feb 2021 18:01:12 +0000
-Message-ID: <113326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gnome-autoar: 0.2.4 -> 0.3.0
+Date: Tue, 16 Feb 2021 18:01:13 +0000
+Message-ID: <113326.patch.58c379c19e9e@nixpkgs.nixlore.dev>
+In-Reply-To: <113326@nixpkgs.nixlore.dev>
+References: <113326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113326/commits/58c379c19e9e66a7b8cafdf566ee8858b086282e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2020-36241.
-Changes: https://gitlab.gnome.org/GNOME/gnome-autoar/-/blob/0.3.0/NEWS
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  20 packages built:
-
-- adapta-gtk-theme
-- chrome-gnome-shell
-- dropbox-cli
-- gnome-recipes
-- gnome3.file-roller
-- gnome3.gnome-autoar
-- gnome3.gnome-control-center
-- gnome3.gnome-session
-- gnome3.gnome-shell
-- gnome3.gnome-terminal
-- gnome3.gnome-tweak-tool
-- gnome3.gnome-user-share
-- gnome3.nautilus
-- gnome3.nautilus-python
-- gnome3.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- pantheon.elementary-session-settings
-- pantheon.extra-elementary-contracts
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113326
-base-commit: cb6d8368a3f6484c1c7f27475b8b4ebe0275dc1a
+ pkgs/desktops/gnome-3/misc/gnome-autoar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-autoar/default.nix b/pkgs/desktops/gnome-3/misc/gnome-autoar/default.nix
+index db7a6ba09205..0ea59c3fc425 100644
+--- a/pkgs/desktops/gnome-3/misc/gnome-autoar/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gnome-autoar/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-autoar";
+-  version = "0.2.4";
++  version = "0.3.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-autoar/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0yk56ch46n3wfy633mq31kif9n7v06rlij4vqbsbn6l4z1vw6d0a";
++    sha256 = "0ssqckfkyldwld88zizy446y2359rg40lnrcm3sjpjhc2b015hgj";
+   };
+ 
+   passthru = {
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     platforms = platforms.linux;
+     maintainers = teams.gnome.members;
+-    license = licenses.lgpl21;
++    license = licenses.lgpl21Plus;
+     description = "Library to integrate compressed files management with GNOME";
+   };
+ }
