@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tools: make desktopConfiguation types.listOf types.lines
-Date: Tue, 16 Feb 2021 20:17:01 +0000
-Message-ID: <113064.c780091811@nixpkgs.nixlore.dev>
-In-Reply-To: <113064@nixpkgs.nixlore.dev>
-References: <113064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Tue, 16 Feb 2021 20:17:23 +0000
+Message-ID: <113230.rc577109082@nixpkgs.nixlore.dev>
+In-Reply-To: <113230.rc576483328@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev> <113230.rc576483328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113064#issuecomment-780091811
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r577109082
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thx @stigtsp
+> diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+> @@ -11,9 +11,9 @@ let
+> [...]
+>    inherit (lib) optionals optionalString;
+>  
+> -  go_bootstrap = callPackage ./bootstrap.nix {
+> -    inherit Security;
+> -  };
+> +  version = "1.15.8";
+> +
+> +  go_bootstrap = callPackage ./bootstrap.nix { };
+
+Updated (including `darwin-arm64`).
