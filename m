@@ -1,70 +1,51 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/33] pythonPackages.PyRMVtransport: fix tests
-Date: Tue, 16 Feb 2021 22:27:27 +0000
-Message-ID: <113345.patch.f182ce88b8e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/33] pythonPackages.aiorun: switch to pytestCheckHook, add import check
+Date: Tue, 16 Feb 2021 22:27:28 +0000
+Message-ID: <113345.patch.9df68ae7ea40@nixpkgs.nixlore.dev>
 In-Reply-To: <113345@nixpkgs.nixlore.dev>
 References: <113345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113345/commits/f182ce88b8e4c3c7077a82ebd7d2967da68a6998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113345/commits/9df68ae7ea40c8b9e10c33f522b67c02503b7d70
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/PyRMVtransport/default.nix | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/aiorun/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/PyRMVtransport/default.nix b/pkgs/development/python-modules/PyRMVtransport/default.nix
-index 86fb75f14548..62ea5546ed16 100644
---- a/pkgs/development/python-modules/PyRMVtransport/default.nix
-+++ b/pkgs/development/python-modules/PyRMVtransport/default.nix
-@@ -1,8 +1,14 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, flit
--, lxml, httpx
--, pytest, pytestcov, pytest-asyncio, pytest-mock, aresponses
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
- , pythonOlder
-+, flit
-+, async-timeout
-+, lxml
-+, httpx
+diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
+index a0a3d74e5780..9c6776505554 100644
+--- a/pkgs/development/python-modules/aiorun/default.nix
++++ b/pkgs/development/python-modules/aiorun/default.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ , isPy27
+ , pygments
+-, pytest
 +, pytestCheckHook
-+, pytest-asyncio
-+, pytest-httpx
+ , pytestcov
+ , uvloop
  }:
- 
- buildPythonPackage rec {
-@@ -23,24 +29,18 @@ buildPythonPackage rec {
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
    ];
- 
-   propagatedBuildInputs = [
-+    async-timeout
-     httpx
-     lxml
-   ];
- 
--  # requires pytest-httpx
--  doCheck = false;
-+  pythonImportsCheck = [ "RMVtransport" ];
  
    checkInputs = [
 -    pytest
--    pytestcov
 +    pytestCheckHook
-     pytest-asyncio
--    pytest-mock
--    # pytest-httpx is missing
--    aresponses
-+    pytest-httpx
+     pytestcov
+     uvloop
    ];
+@@ -37,9 +37,7 @@ buildPythonPackage rec {
+     export HOME=$TMPDIR
+   '';
+ 
 -  checkPhase = ''
--    pytest --cov=RMVtransport tests
+-     pytest
 -  '';
++  pythonImportsCheck = [ "aiorun" ];
  
    meta = with lib; {
-     homepage = "https://github.com/cgtobi/PyRMVtransport";
+     description = "Boilerplate for asyncio applications";
