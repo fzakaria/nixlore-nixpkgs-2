@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-compute-config: Reintroduce fetch-ssh-keys
-Date: Mon, 15 Feb 2021 21:20:17 +0000
-Message-ID: <110784.c779452589@nixpkgs.nixlore.dev>
-In-Reply-To: <110784@nixpkgs.nixlore.dev>
-References: <110784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
+Date: Tue, 16 Feb 2021 06:49:19 +0000
+Message-ID: <110843.c779626483@nixpkgs.nixlore.dev>
+In-Reply-To: <110843@nixpkgs.nixlore.dev>
+References: <110843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#issuecomment-779452589
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#issuecomment-779626483
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, `oslogin` certianly is recommended, as that's not run once during startup, but for each connection - but even where oslogin isn't possible, I'd prefer using a somewhat more maintained tool over our own bashscripts ;-)
+I just triggered this by accident by commenting on a PR with `Updated{slash}rebased on master`, we may need to change it to use something a bit more specific.
