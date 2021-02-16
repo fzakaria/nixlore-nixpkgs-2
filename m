@@ -1,23 +1,32 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildRustPackage: factor out cargoCheckHook and cargoInstallHook
-Date: Tue, 16 Feb 2021 07:13:39 +0000
-Message-ID: <113193.rc576593082@nixpkgs.nixlore.dev>
-In-Reply-To: <113193.rc576572802@nixpkgs.nixlore.dev>
-References: <113193@nixpkgs.nixlore.dev> <113193.rc576572802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2pd: 2.35.0 -> 2.36.0
+Date: Tue, 16 Feb 2021 07:13:47 +0000
+Message-ID: <113268.c779637874@nixpkgs.nixlore.dev>
+In-Reply-To: <113268@nixpkgs.nixlore.dev>
+References: <113268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r576593082
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113268#issuecomment-779637874
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -196,7 +196,7 @@ sometimes it may be necessary to disable this so the tests run consecutively.
->  ```nix
->  rustPlatform.buildRustPackage {
->    /* ... */
-> -  cargoParallelTestThreads = false;
-> +  dontUseCargoParallelTests = true;
+Result of `nixpkgs-review pr 113268` at c3c31582 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I agree. There was another API change (removal of the `target` argument of `buildRustPackage`). I can do a PR for the release notes after this one that summarizes all the changes.
+  1 package built:
+
+- i2pd <https://gist.github.com/b4ae4807b0d98d993701b3a562a286e4>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/networking/i2pd/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
