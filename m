@@ -1,76 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-manager: support building on darwin
-Date: Tue, 16 Feb 2021 13:56:21 +0000
-Message-ID: <113306.c779852416@nixpkgs.nixlore.dev>
-In-Reply-To: <113306@nixpkgs.nixlore.dev>
-References: <113306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.uucp: 11.0.0 -> 13.0.0
+Date: Tue, 16 Feb 2021 14:11:32 +0000
+Message-ID: <113311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113306#issuecomment-779852416
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113311
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113306` at b88422cc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built:
+<https://github.com/dbuenzli/uucp/blob/master/CHANGES.md#v1300-2020-03-10-la-forclaz-vs>
 
-- gnome3.gnome-boxes <https://gist.github.com/05688018ec05472e3da1eee2223191c0>
-- libvirt-glib <https://gist.github.com/e89f7b4dac775204ac6c4d16b31200b7>
-- virt-manager <https://gist.github.com/865736a24028d1138ecf0fd2e3979c3b>
-- virt-viewer <https://gist.github.com/73788c178df876c42afeffe2651a15e4>
+Fixed up #112347 and enabled tests.
 
-  2 suggestions:
+###### Things done
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/libvirt-glib/default.nix:25:3:
-```
-   |
-25 |   meta = with lib; {
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `glib`.
-Near pkgs/applications/virtualization/virt-manager/default.nix:4:30:
-```
-  |
-4 | , gsettings-desktop-schemas, glib, libosinfo, gnome3
-  |                              ^
-```
---------
-
-Result of `nixpkgs-review pr 113306` at b88422cc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- gnome3.gnome-boxes <https://gist.github.com/4ea0a7c49dad2e96324e6db2969e9aa8>
-- libvirt-glib <https://gist.github.com/f03a202a6605ea0f06702d88c9b077b0>
-- virt-manager <https://gist.github.com/3ef298aea0cd3de0afcbdd77b63d0ad7>
-- virt-viewer <https://gist.github.com/4731b9c12eb96cbafb36091c6621ac48>
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/libvirt-glib/default.nix:25:3:
-```
-   |
-25 |   meta = with lib; {
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `glib`.
-Near pkgs/applications/virtualization/virt-manager/default.nix:4:30:
-```
-  |
-4 | , gsettings-desktop-schemas, glib, libosinfo, gnome3
-  |                              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113311
+base-commit: ad051a97da225950ae9ac35e4ac6ef4c74ef6b97
