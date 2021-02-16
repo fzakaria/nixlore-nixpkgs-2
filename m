@@ -1,27 +1,27 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cqrlog: init at 2.5.2
-Date: Tue, 16 Feb 2021 11:47:39 +0000
-Message-ID: <113228.rc576762914@nixpkgs.nixlore.dev>
-In-Reply-To: <113228.rc576588253@nixpkgs.nixlore.dev>
-References: <113228@nixpkgs.nixlore.dev> <113228.rc576588253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.hadolint: fix build by disabling static linking
+Date: Tue, 16 Feb 2021 12:02:36 +0000
+Message-ID: <113287.rc576771403@nixpkgs.nixlore.dev>
+In-Reply-To: <113287.patch.2d33a57799bb@nixpkgs.nixlore.dev>
+References: <113287@nixpkgs.nixlore.dev> <113287.patch.2d33a57799bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113228#discussion_r576762914
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113287#discussion_r576771403
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/cqrlog/default.nix b/pkgs/applications/radio/cqrlog/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    "FPC=fpc"
-> +    "PP=fpc"
-> +    "DESTDIR=$(out)"
-> +  ];
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -808,4 +808,6 @@ self: super: builtins.intersectAttrs super {
+>  
+>    # tests depend on a specific version of solc
+>    hevm = dontCheck (doJailbreak super.hevm);
 > +
-> +  postFixup = ''
-> +    # Needed for sqldb to find and load libmysqlclient
-> +    patchelf --add-needed "${mysql57}/lib/libmysqlclient.so.20" "$out/bin/.cqrlog-wrapped"
+> +  hadolint = disableCabalFlag super.hadolint "static";
 
-I don't know if this was what you were looking for https://github.com/NixOS/nixpkgs/blob/64890ee669b7e41d0761348e3961dd0186b1d2ca/pkgs/applications/radio/cqrlog/default.nix#L90-L92
+```suggestion
+  # hadolint enables static linking by default in the cabal file, so we have to explicitly disable it.
+  # https://github.com/hadolint/hadolint/commit/e1305042c62d52c2af4d77cdce5d62f6a0a3ce7b
+  hadolint = disableCabalFlag super.hadolint "static";
+```
