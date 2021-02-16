@@ -1,27 +1,24 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: hardwire path to libGL.so.1 the intended way
-Date: Tue, 16 Feb 2021 22:13:38 +0000
-Message-ID: <111689.rc577175788@nixpkgs.nixlore.dev>
-In-Reply-To: <111689.patch.682da86024e6@nixpkgs.nixlore.dev>
-References: <111689@nixpkgs.nixlore.dev> <111689.patch.682da86024e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage1: chroot stage 2 init exists check so symlink resolve
+Date: Tue, 16 Feb 2021 23:27:35 +0000
+Message-ID: <111802.c780184133@nixpkgs.nixlore.dev>
+In-Reply-To: <111802@nixpkgs.nixlore.dev>
+References: <111802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111689#discussion_r577175788
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111802#issuecomment-780184133
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-> @@ -22,11 +22,11 @@ stdenv.mkDerivation rec {
-> [...]
-> -  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
-> -
-> -  preConfigure  = lib.optional (!stdenv.isDarwin) ''
-> -    substituteInPlace src/glx_context.c --replace "libGL.so.1" "${lib.getLib libGL}/lib/libGL.so.1"
-> -  '';
-> +  cmakeFlags = [
-> +    "-DBUILD_SHARED_LIBS=ON"
-> +  ] ++ lib.optional (!stdenv.isDarwin) [
+Did some even more thinking about this. The current code accepts a final symlink without verifying it. I could also just relax this to accept a symlink at any level in not too many lines
 
-This should be `lib.optionals` since it's a list.
+```
+if ! ( IFS=/ target=$targetRoot; for next in "$stage2Init"; do
+           target+=/$next; [ -L "$target" ] && break || [ -e "$target" ]
+       end ); then
+    echo "stage 2 init script ($targetRoot/$stage2Init) not found"	
+    fail
+fi
+```
