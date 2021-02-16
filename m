@@ -1,13 +1,13 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 16 Feb 2021 20:08:10 +0000
-Message-ID: <113244.rc577104014@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 20:14:15 +0000
+Message-ID: <113244.rc577107305@nixpkgs.nixlore.dev>
 In-Reply-To: <113244.rc577070405@nixpkgs.nixlore.dev>
 References: <113244@nixpkgs.nixlore.dev> <113244.rc577070405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r577104014
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r577107305
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          preStart = let
 > +              pkgs_unstable= builtins.fetchGit {
 
-oh, and just use the nix correct path rather than `/var/lib/images`...
+I'd definitely say make it an option. Note that modules have access to `pkgs`, so we don't need to import packages *again* (as this will get stale very quickly).
