@@ -1,27 +1,15 @@
-From: "maxhbr" <maxhbr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gopass-jsonapi: init at 1.11.1
-Date: Tue, 16 Feb 2021 07:56:30 +0000
-Message-ID: <113273.rc576613205@nixpkgs.nixlore.dev>
-In-Reply-To: <113273.rc576609733@nixpkgs.nixlore.dev>
-References: <113273@nixpkgs.nixlore.dev> <113273.rc576609733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zfs: 2.0.2 -> 2.0.3
+Date: Tue, 16 Feb 2021 07:56:53 +0000
+Message-ID: <113173.c779656364@nixpkgs.nixlore.dev>
+In-Reply-To: <113173@nixpkgs.nixlore.dev>
+References: <113173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113273#discussion_r576613205
-X-GitHub-Login: maxhbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113173#issuecomment-779656364
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5848,6 +5848,12 @@
-> [...]
->      name = "Maxine Aubrey";
->    };
-> +  maxhbr = {
-> +    email = "nixos@maxhbr.dev";
-> +    github = "maxhbr";
-> +    githubId = 1187050;
-> +    name = "Maximilian Huber";
-> +  }
-
-:facepalm:
+cc @cdepillabout above https://github.com/NixOS/nixpkgs/pull/113173#issuecomment-779415833
