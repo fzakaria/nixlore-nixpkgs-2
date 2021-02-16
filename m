@@ -1,13 +1,13 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
-Date: Tue, 16 Feb 2021 06:30:29 +0000
-Message-ID: <113230.rc576576845@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 06:32:02 +0000
+Message-ID: <113230.rc576577408@nixpkgs.nixlore.dev>
 In-Reply-To: <113230.rc576483328@nixpkgs.nixlore.dev>
 References: <113230@nixpkgs.nixlore.dev> <113230.rc576483328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r576576845
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r576577408
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  go_bootstrap = callPackage ./bootstrap.nix { };
 
-We'll definitely need it for `aarch64-darwin`, since no release other than 1.16 can bootstrap it. Having the same version for everything else is probably nice for consistency.
-
-Either way, that doesn't really change the number of rebuilds required with this PR.
+Ahh I see, yea that makes sense. I'm ok waiting till we get 1.16 merged before merging this. No harm keeping it aside for now...
