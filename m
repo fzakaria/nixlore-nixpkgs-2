@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Security: please update connman to 1.39 or apply patches to fix CVE-2021-26675, CVE-2021-26676
-Date: Tue, 16 Feb 2021 11:57:28 +0000
-Message-ID: <112420.closed.1613476648@nixpkgs.nixlore.dev>
-In-Reply-To: <112420@nixpkgs.nixlore.dev>
-References: <112420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
+Date: Tue, 16 Feb 2021 11:58:33 +0000
+Message-ID: <112322.c779790657@nixpkgs.nixlore.dev>
+In-Reply-To: <112322@nixpkgs.nixlore.dev>
+References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112420
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-779790657
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ok, I was too tired. using `$src` in the install phase obviously references the non-patched version...
+Thanks for testing though @Church-
