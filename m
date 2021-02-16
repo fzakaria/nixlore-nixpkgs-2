@@ -1,21 +1,28 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.hadolint: fix build by disabling static linking
-Date: Tue, 16 Feb 2021 12:03:52 +0000
-Message-ID: <113287.r591159568@nixpkgs.nixlore.dev>
-In-Reply-To: <113287@nixpkgs.nixlore.dev>
-References: <113287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Tue, 16 Feb 2021 12:15:18 +0000
+Message-ID: <113244.rc576778359@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc576571472@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc576571472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113287#pullrequestreview-591159568
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r576778359
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +    # PostgreSQL server
+> +    services.postgresql.enable = true;
+> +    # Mail server
+> +    services.postfix.enable = mkOverride 999 true;
+> +    # Cron daemon
+> +    services.cron.enable = mkOverride 999 true;
+> +    # Redis server
+> +    services.redis = {
 
-Looks good, thanks for taking the time for fixing this!
-
-@sternenseemann Thanks for reviewing, makes my job easier :-)
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+It should be a conditional right?
+somethink like `if config.services.redis.enable then config.service.redis else { ... }`
