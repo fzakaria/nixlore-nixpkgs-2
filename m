@@ -1,29 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
-Date: Tue, 16 Feb 2021 20:31:20 +0000
-Message-ID: <113230.rc577117690@nixpkgs.nixlore.dev>
-In-Reply-To: <113230.patch.79302551aad7@nixpkgs.nixlore.dev>
-References: <113230@nixpkgs.nixlore.dev> <113230.patch.79302551aad7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Run userActivationScripts at login
+Date: Tue, 16 Feb 2021 20:34:46 +0000
+Message-ID: <113241.c780101722@nixpkgs.nixlore.dev>
+In-Reply-To: <113241@nixpkgs.nixlore.dev>
+References: <113241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r577117690
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113241#issuecomment-780101722
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/bootstrap.nix b/pkgs/development/compilers/go/bootstrap.nix
-> @@ -1,17 +1,15 @@
-> [...]
-> -    };
-> -  }
-> -else
-> -  callPackage ./1.4.nix {
-> -    inherit Security;
-> +{ callPackage }:
-> +callPackage ./binary.nix {
-> +  version = "1.13";
-
-```suggestion
-  version = "1.16";
-```
+@ofborg test user-activation-scripts
