@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dirdiff: init at 2.1
-Date: Tue, 16 Feb 2021 07:47:46 +0000
-Message-ID: <113177.rc576608849@nixpkgs.nixlore.dev>
-In-Reply-To: <113177.patch.fabe4e78acf6@nixpkgs.nixlore.dev>
-References: <113177@nixpkgs.nixlore.dev> <113177.patch.fabe4e78acf6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatoolkit-{6,6_5,7,7_5,8}: remove
+Date: Tue, 16 Feb 2021 07:47:52 +0000
+Message-ID: <113107.merged.1613461672@nixpkgs.nixlore.dev>
+In-Reply-To: <113107@nixpkgs.nixlore.dev>
+References: <113107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113177#discussion_r576608849
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113107
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/dirdiff/default.nix b/pkgs/tools/text/dirdiff/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  '';
-> +
-> +  # If we don't create the directories ourselves, then 'make install' creates
-> +  # files named 'bin' and 'lib'.
-> +  preInstall = ''
-> +    mkdir -p $out/bin $out/lib
-> +  '';
-> +  installFlags = [ "BINDIR=\${out}/bin" "LIBDIR=\${out}/lib" ];
-
-```suggestion
-  installFlags = [ "BINDIR=${placeholder "out"}/bin" "LIBDIR=${placeholder "out"}/lib" ];
-```
+Merged into master as b65dfb342c059f94cd09450d3e9904f930d82694.
