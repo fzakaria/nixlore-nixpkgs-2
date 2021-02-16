@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shhgit: init at 0.4-7e55062
-Date: Tue, 16 Feb 2021 10:25:05 +0000
-Message-ID: <113284.c779740334@nixpkgs.nixlore.dev>
-In-Reply-To: <113284@nixpkgs.nixlore.dev>
-References: <113284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muso: init at 2.0.0
+Date: Tue, 16 Feb 2021 10:27:26 +0000
+Message-ID: <113289.rc576713334@nixpkgs.nixlore.dev>
+In-Reply-To: <113289.rc576703055@nixpkgs.nixlore.dev>
+References: <113289@nixpkgs.nixlore.dev> <113289.rc576703055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113284#issuecomment-779740334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113289#discussion_r576713334
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/muso/default.nix b/pkgs/applications/audio/muso/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  '';
+> +
+> +  cargoSha256 = "06jgk54r3f8gq6iylv5rgsawss3hc5kmvk02y4gl8iwfnw4xrvmg";
+> +
+> +  meta = with lib; {
+> +    description = "An automatic music sorter (based on ID3 tags).";
+> +    homepage = "https://github.com/quebin31/muso";
+> +    license = with licenses; [ gpl3Only ];
 
-  1 package built:
-
-- shhgit
+Thanks, didn't noticed!
