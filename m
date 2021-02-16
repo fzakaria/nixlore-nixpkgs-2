@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinelerra: 2018-05-16 -> 2021-02-14
-Date: Tue, 16 Feb 2021 06:59:45 +0000
-Message-ID: <113249.merged.1613458785@nixpkgs.nixlore.dev>
-In-Reply-To: <113249@nixpkgs.nixlore.dev>
-References: <113249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cqrlog: init at 2.5.2
+Date: Tue, 16 Feb 2021 07:00:14 +0000
+Message-ID: <113228.rc576587802@nixpkgs.nixlore.dev>
+In-Reply-To: <113228.patch.055345eb8938@nixpkgs.nixlore.dev>
+References: <113228@nixpkgs.nixlore.dev> <113228.patch.055345eb8938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113228#discussion_r576587802
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6655478a5892b84607a9be52d668c4fc72262b59.
+> diff --git a/pkgs/applications/radio/cqrlog/default.nix b/pkgs/applications/radio/cqrlog/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +, cairo
+> +, gdk-pixbuf
+> +, glib
+> +, gtk2-x11
+> +, libX11
+> +, pango
+> +
+> +, hamlib
+
+```suggestion
+, pango
+, hamlib
+```
