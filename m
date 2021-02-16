@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maraino" <maraino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.transmission-rpc: 0.11 -> 3.2.2
-Date: Tue, 16 Feb 2021 23:02:17 +0000
-Message-ID: <112237.rc577199898@nixpkgs.nixlore.dev>
-In-Reply-To: <112237.patch.5c2a8eec4ac6@nixpkgs.nixlore.dev>
-References: <112237@nixpkgs.nixlore.dev> <112237.patch.5c2a8eec4ac6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
+Date: Tue, 16 Feb 2021 23:10:57 +0000
+Message-ID: <112322.rc577203855@nixpkgs.nixlore.dev>
+In-Reply-To: <112322.rc576970803@nixpkgs.nixlore.dev>
+References: <112322@nixpkgs.nixlore.dev> <112322.rc576970803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112237#discussion_r577199898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r577203855
+X-GitHub-Login: maraino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/transmission-rpc/default.nix b/pkgs/development/python-modules/transmission-rpc/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
+> @@ -2,30 +2,39 @@
 > [...]
-> +    six
-> +    typing-extensions
-> +    requests
-> +    yarl
-> +  ];
-> +
-> +  # no tests
-> +  doCheck = false;
+>  
+> -  vendorSha256 = "0w0phyqymcg2h2jjasxmkf4ryn4y1bqahcy94rs738cqr5ifyfbg";
+> +  vendorSha256 = "WDZhXxS7gqgmnZiafnJhw66EbhjPfL9AHvo3OtJI1D4=";
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>  
+>    buildInputs =
+>      lib.optional stdenv.isLinux (lib.getDev pcsclite)
 
-```suggestion
-  doCheck = false;
-  pythonImportsCheck = [ "transmission_rpc" ];
-```
+`securityTokenSupport` won't be the right name, as we don't use those devices to 2FA, we use them to store keys, and do sign operations. @tashian what would be a proper name, `hsmSupport` (`hardwareSecurityModuleSupport`)?
