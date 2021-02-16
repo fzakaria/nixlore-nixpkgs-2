@@ -1,282 +1,67 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nodePackages: split into multiple directories
-Date: Tue, 16 Feb 2021 11:07:01 +0000
-Message-ID: <113294.patch.00eead38e4ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fix package override
+Date: Tue, 16 Feb 2021 11:07:02 +0000
+Message-ID: <113294.patch.155e39411495@nixpkgs.nixlore.dev>
 In-Reply-To: <113294@nixpkgs.nixlore.dev>
 References: <113294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113294/commits/00eead38e4ab6f4e08e2edc9af7827ace7072be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113294/commits/155e394114956f10a1ed624ffdfb1e7a49fde752
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../node-packages/antora/composition.nix      |    17 +
- .../node-packages/antora/generate.sh          |    14 +
- .../node-packages/antora/node-env.nix         |   567 +
- .../node-packages/antora/node-packages.json   |     4 +
- .../node-packages/antora/node-packages.nix    |  2118 +
- .../node-packages/coc/composition.nix         |    17 +
- .../development/node-packages/coc/generate.sh |    14 +
- .../node-packages/coc/node-env.nix            |   567 +
- .../node-packages/coc/node-packages.json      |    37 +
- .../node-packages/coc/node-packages.nix       |  9983 ++
- .../node-packages/css/composition.nix         |    17 +
- .../development/node-packages/css/generate.sh |    14 +
- .../node-packages/css/node-env.nix            |   567 +
- .../node-packages/css/node-packages.json      |     6 +
- .../node-packages/css/node-packages.nix       |  1245 +
- pkgs/development/node-packages/default.nix    |    70 +-
- .../node-packages/git/composition.nix         |    17 +
- .../development/node-packages/git/generate.sh |    14 +
- .../node-packages/git/node-env.nix            |   567 +
- .../node-packages/git/node-packages.json      |     7 +
- .../node-packages/git/node-packages.nix       |  4107 +
- .../node-packages/graphql/composition.nix     |    17 +
- .../node-packages/graphql/generate.sh         |    14 +
- .../node-packages/graphql/node-env.nix        |   567 +
- .../node-packages/graphql/node-packages.json  |     4 +
- .../node-packages/graphql/node-packages.nix   |  4120 +
- .../node-packages/gulp/composition.nix        |    17 +
- .../node-packages/gulp/generate.sh            |    14 +
- .../node-packages/gulp/node-env.nix           |   567 +
- .../node-packages/gulp/node-packages.json     |     4 +
- .../node-packages/gulp/node-packages.nix      |  3479 +
- .../node-packages/json/composition.nix        |    17 +
- .../node-packages/json/generate.sh            |    14 +
- .../node-packages/json/node-env.nix           |   567 +
- .../node-packages/json/node-packages.json     |     8 +
- .../node-packages/json/node-packages.nix      |  2478 +
- .../node-packages/node-packages.json          |   100 -
- .../node-packages/node-packages.nix           | 76142 ++++++----------
- .../node-packages/purescript/composition.nix  |    17 +
- .../node-packages/purescript/generate.sh      |    14 +
- .../node-packages/purescript/node-env.nix     |   567 +
- .../purescript/node-packages.json             |     4 +
- .../purescript/node-packages.nix              |   148 +
- .../node-packages/react/composition.nix       |    17 +
- .../node-packages/react/generate.sh           |    14 +
- .../node-packages/react/node-env.nix          |   567 +
- .../node-packages/react/node-packages.json    |     6 +
- .../node-packages/react/node-packages.nix     |  1622 +
- .../node-packages/ssb/composition.nix         |    17 +
- .../development/node-packages/ssb/generate.sh |    14 +
- .../node-packages/ssb/node-env.nix            |   567 +
- .../node-packages/ssb/node-packages.json      |     4 +
- .../node-packages/ssb/node-packages.nix       |  7016 ++
- .../node-packages/textlint/composition.nix    |    17 +
- .../node-packages/textlint/generate.sh        |    14 +
- .../node-packages/textlint/node-env.nix       |   567 +
- .../node-packages/textlint/node-packages.json |    16 +
- .../node-packages/textlint/node-packages.nix  |  5305 ++
- .../node-packages/typescript/composition.nix  |    17 +
- .../node-packages/typescript/generate.sh      |    14 +
- .../node-packages/typescript/node-env.nix     |   567 +
- .../typescript/node-packages.json             |     5 +
- .../typescript/node-packages.nix              |   844 +
- .../node-packages/vega/composition.nix        |    17 +
- .../node-packages/vega/generate.sh            |    14 +
- .../node-packages/vega/node-env.nix           |   567 +
- .../node-packages/vega/node-packages.json     |     4 +
- .../node-packages/vega/node-packages.nix      |  1654 +
- .../node-packages/vscode/composition.nix      |    17 +
- .../node-packages/vscode/generate.sh          |    14 +
- .../node-packages/vscode/node-env.nix         |   567 +
- .../node-packages/vscode/node-packages.json   |     8 +
- .../node-packages/vscode/node-packages.nix    |  7557 ++
- .../node-packages/vue/composition.nix         |    17 +
- .../development/node-packages/vue/generate.sh |    14 +
- .../node-packages/vue/node-env.nix            |   567 +
- .../node-packages/vue/node-packages.json      |     5 +
- .../node-packages/vue/node-packages.nix       | 16527 ++++
- .../webassemblyjs/composition.nix             |    17 +
- .../node-packages/webassemblyjs/generate.sh   |    14 +
- .../node-packages/webassemblyjs/node-env.nix  |   567 +
- .../webassemblyjs/node-packages.json          |     7 +
- .../webassemblyjs/node-packages.nix           |   710 +
- .../node-packages/webpack/composition.nix     |    17 +
- .../node-packages/webpack/generate.sh         |    14 +
- .../node-packages/webpack/node-env.nix        |   567 +
- .../node-packages/webpack/node-packages.json  |     6 +
- .../node-packages/webpack/node-packages.nix   |  5037 +
- 88 files changed, 110505 insertions(+), 50058 deletions(-)
- create mode 100644 pkgs/development/node-packages/antora/composition.nix
- create mode 100755 pkgs/development/node-packages/antora/generate.sh
- create mode 100644 pkgs/development/node-packages/antora/node-env.nix
- create mode 100644 pkgs/development/node-packages/antora/node-packages.json
- create mode 100644 pkgs/development/node-packages/antora/node-packages.nix
- create mode 100644 pkgs/development/node-packages/coc/composition.nix
- create mode 100755 pkgs/development/node-packages/coc/generate.sh
- create mode 100644 pkgs/development/node-packages/coc/node-env.nix
- create mode 100644 pkgs/development/node-packages/coc/node-packages.json
- create mode 100644 pkgs/development/node-packages/coc/node-packages.nix
- create mode 100644 pkgs/development/node-packages/css/composition.nix
- create mode 100755 pkgs/development/node-packages/css/generate.sh
- create mode 100644 pkgs/development/node-packages/css/node-env.nix
- create mode 100644 pkgs/development/node-packages/css/node-packages.json
- create mode 100644 pkgs/development/node-packages/css/node-packages.nix
- create mode 100644 pkgs/development/node-packages/git/composition.nix
- create mode 100755 pkgs/development/node-packages/git/generate.sh
- create mode 100644 pkgs/development/node-packages/git/node-env.nix
- create mode 100644 pkgs/development/node-packages/git/node-packages.json
- create mode 100644 pkgs/development/node-packages/git/node-packages.nix
- create mode 100644 pkgs/development/node-packages/graphql/composition.nix
- create mode 100755 pkgs/development/node-packages/graphql/generate.sh
- create mode 100644 pkgs/development/node-packages/graphql/node-env.nix
- create mode 100644 pkgs/development/node-packages/graphql/node-packages.json
- create mode 100644 pkgs/development/node-packages/graphql/node-packages.nix
- create mode 100644 pkgs/development/node-packages/gulp/composition.nix
- create mode 100755 pkgs/development/node-packages/gulp/generate.sh
- create mode 100644 pkgs/development/node-packages/gulp/node-env.nix
- create mode 100644 pkgs/development/node-packages/gulp/node-packages.json
- create mode 100644 pkgs/development/node-packages/gulp/node-packages.nix
- create mode 100644 pkgs/development/node-packages/json/composition.nix
- create mode 100755 pkgs/development/node-packages/json/generate.sh
- create mode 100644 pkgs/development/node-packages/json/node-env.nix
- create mode 100644 pkgs/development/node-packages/json/node-packages.json
- create mode 100644 pkgs/development/node-packages/json/node-packages.nix
- create mode 100644 pkgs/development/node-packages/purescript/composition.nix
- create mode 100755 pkgs/development/node-packages/purescript/generate.sh
- create mode 100644 pkgs/development/node-packages/purescript/node-env.nix
- create mode 100644 pkgs/development/node-packages/purescript/node-packages.json
- create mode 100644 pkgs/development/node-packages/purescript/node-packages.nix
- create mode 100644 pkgs/development/node-packages/react/composition.nix
- create mode 100755 pkgs/development/node-packages/react/generate.sh
- create mode 100644 pkgs/development/node-packages/react/node-env.nix
- create mode 100644 pkgs/development/node-packages/react/node-packages.json
- create mode 100644 pkgs/development/node-packages/react/node-packages.nix
- create mode 100644 pkgs/development/node-packages/ssb/composition.nix
- create mode 100755 pkgs/development/node-packages/ssb/generate.sh
- create mode 100644 pkgs/development/node-packages/ssb/node-env.nix
- create mode 100644 pkgs/development/node-packages/ssb/node-packages.json
- create mode 100644 pkgs/development/node-packages/ssb/node-packages.nix
- create mode 100644 pkgs/development/node-packages/textlint/composition.nix
- create mode 100755 pkgs/development/node-packages/textlint/generate.sh
- create mode 100644 pkgs/development/node-packages/textlint/node-env.nix
- create mode 100644 pkgs/development/node-packages/textlint/node-packages.json
- create mode 100644 pkgs/development/node-packages/textlint/node-packages.nix
- create mode 100644 pkgs/development/node-packages/typescript/composition.nix
- create mode 100755 pkgs/development/node-packages/typescript/generate.sh
- create mode 100644 pkgs/development/node-packages/typescript/node-env.nix
- create mode 100644 pkgs/development/node-packages/typescript/node-packages.json
- create mode 100644 pkgs/development/node-packages/typescript/node-packages.nix
- create mode 100644 pkgs/development/node-packages/vega/composition.nix
- create mode 100755 pkgs/development/node-packages/vega/generate.sh
- create mode 100644 pkgs/development/node-packages/vega/node-env.nix
- create mode 100644 pkgs/development/node-packages/vega/node-packages.json
- create mode 100644 pkgs/development/node-packages/vega/node-packages.nix
- create mode 100644 pkgs/development/node-packages/vscode/composition.nix
- create mode 100755 pkgs/development/node-packages/vscode/generate.sh
- create mode 100644 pkgs/development/node-packages/vscode/node-env.nix
- create mode 100644 pkgs/development/node-packages/vscode/node-packages.json
- create mode 100644 pkgs/development/node-packages/vscode/node-packages.nix
- create mode 100644 pkgs/development/node-packages/vue/composition.nix
- create mode 100755 pkgs/development/node-packages/vue/generate.sh
- create mode 100644 pkgs/development/node-packages/vue/node-env.nix
- create mode 100644 pkgs/development/node-packages/vue/node-packages.json
- create mode 100644 pkgs/development/node-packages/vue/node-packages.nix
- create mode 100644 pkgs/development/node-packages/webassemblyjs/composition.nix
- create mode 100755 pkgs/development/node-packages/webassemblyjs/generate.sh
- create mode 100644 pkgs/development/node-packages/webassemblyjs/node-env.nix
- create mode 100644 pkgs/development/node-packages/webassemblyjs/node-packages.json
- create mode 100644 pkgs/development/node-packages/webassemblyjs/node-packages.nix
- create mode 100644 pkgs/development/node-packages/webpack/composition.nix
- create mode 100755 pkgs/development/node-packages/webpack/generate.sh
- create mode 100644 pkgs/development/node-packages/webpack/node-env.nix
- create mode 100644 pkgs/development/node-packages/webpack/node-packages.json
- create mode 100644 pkgs/development/node-packages/webpack/node-packages.nix
+ pkgs/development/node-packages/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-[nixlore: this patch is 6203903 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/antora/composition.nix b/pkgs/development/node-packages/antora/composition.nix
-diff --git a/pkgs/development/node-packages/antora/generate.sh b/pkgs/development/node-packages/antora/generate.sh
-diff --git a/pkgs/development/node-packages/antora/node-env.nix b/pkgs/development/node-packages/antora/node-env.nix
-diff --git a/pkgs/development/node-packages/antora/node-packages.json b/pkgs/development/node-packages/antora/node-packages.json
-diff --git a/pkgs/development/node-packages/antora/node-packages.nix b/pkgs/development/node-packages/antora/node-packages.nix
-diff --git a/pkgs/development/node-packages/coc/composition.nix b/pkgs/development/node-packages/coc/composition.nix
-diff --git a/pkgs/development/node-packages/coc/generate.sh b/pkgs/development/node-packages/coc/generate.sh
-diff --git a/pkgs/development/node-packages/coc/node-env.nix b/pkgs/development/node-packages/coc/node-env.nix
-diff --git a/pkgs/development/node-packages/coc/node-packages.json b/pkgs/development/node-packages/coc/node-packages.json
-diff --git a/pkgs/development/node-packages/coc/node-packages.nix b/pkgs/development/node-packages/coc/node-packages.nix
-diff --git a/pkgs/development/node-packages/css/composition.nix b/pkgs/development/node-packages/css/composition.nix
-diff --git a/pkgs/development/node-packages/css/generate.sh b/pkgs/development/node-packages/css/generate.sh
-diff --git a/pkgs/development/node-packages/css/node-env.nix b/pkgs/development/node-packages/css/node-env.nix
-diff --git a/pkgs/development/node-packages/css/node-packages.json b/pkgs/development/node-packages/css/node-packages.json
-diff --git a/pkgs/development/node-packages/css/node-packages.nix b/pkgs/development/node-packages/css/node-packages.nix
 diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-diff --git a/pkgs/development/node-packages/git/composition.nix b/pkgs/development/node-packages/git/composition.nix
-diff --git a/pkgs/development/node-packages/git/generate.sh b/pkgs/development/node-packages/git/generate.sh
-diff --git a/pkgs/development/node-packages/git/node-env.nix b/pkgs/development/node-packages/git/node-env.nix
-diff --git a/pkgs/development/node-packages/git/node-packages.json b/pkgs/development/node-packages/git/node-packages.json
-diff --git a/pkgs/development/node-packages/git/node-packages.nix b/pkgs/development/node-packages/git/node-packages.nix
-diff --git a/pkgs/development/node-packages/graphql/composition.nix b/pkgs/development/node-packages/graphql/composition.nix
-diff --git a/pkgs/development/node-packages/graphql/generate.sh b/pkgs/development/node-packages/graphql/generate.sh
-diff --git a/pkgs/development/node-packages/graphql/node-env.nix b/pkgs/development/node-packages/graphql/node-env.nix
-diff --git a/pkgs/development/node-packages/graphql/node-packages.json b/pkgs/development/node-packages/graphql/node-packages.json
-diff --git a/pkgs/development/node-packages/graphql/node-packages.nix b/pkgs/development/node-packages/graphql/node-packages.nix
-diff --git a/pkgs/development/node-packages/gulp/composition.nix b/pkgs/development/node-packages/gulp/composition.nix
-diff --git a/pkgs/development/node-packages/gulp/generate.sh b/pkgs/development/node-packages/gulp/generate.sh
-diff --git a/pkgs/development/node-packages/gulp/node-env.nix b/pkgs/development/node-packages/gulp/node-env.nix
-diff --git a/pkgs/development/node-packages/gulp/node-packages.json b/pkgs/development/node-packages/gulp/node-packages.json
-diff --git a/pkgs/development/node-packages/gulp/node-packages.nix b/pkgs/development/node-packages/gulp/node-packages.nix
-diff --git a/pkgs/development/node-packages/json/composition.nix b/pkgs/development/node-packages/json/composition.nix
-diff --git a/pkgs/development/node-packages/json/generate.sh b/pkgs/development/node-packages/json/generate.sh
-diff --git a/pkgs/development/node-packages/json/node-env.nix b/pkgs/development/node-packages/json/node-env.nix
-diff --git a/pkgs/development/node-packages/json/node-packages.json b/pkgs/development/node-packages/json/node-packages.json
-diff --git a/pkgs/development/node-packages/json/node-packages.nix b/pkgs/development/node-packages/json/node-packages.nix
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-diff --git a/pkgs/development/node-packages/purescript/composition.nix b/pkgs/development/node-packages/purescript/composition.nix
-diff --git a/pkgs/development/node-packages/purescript/generate.sh b/pkgs/development/node-packages/purescript/generate.sh
-diff --git a/pkgs/development/node-packages/purescript/node-env.nix b/pkgs/development/node-packages/purescript/node-env.nix
-diff --git a/pkgs/development/node-packages/purescript/node-packages.json b/pkgs/development/node-packages/purescript/node-packages.json
-diff --git a/pkgs/development/node-packages/purescript/node-packages.nix b/pkgs/development/node-packages/purescript/node-packages.nix
-diff --git a/pkgs/development/node-packages/react/composition.nix b/pkgs/development/node-packages/react/composition.nix
-diff --git a/pkgs/development/node-packages/react/generate.sh b/pkgs/development/node-packages/react/generate.sh
-diff --git a/pkgs/development/node-packages/react/node-env.nix b/pkgs/development/node-packages/react/node-env.nix
-diff --git a/pkgs/development/node-packages/react/node-packages.json b/pkgs/development/node-packages/react/node-packages.json
-diff --git a/pkgs/development/node-packages/react/node-packages.nix b/pkgs/development/node-packages/react/node-packages.nix
-diff --git a/pkgs/development/node-packages/ssb/composition.nix b/pkgs/development/node-packages/ssb/composition.nix
-diff --git a/pkgs/development/node-packages/ssb/generate.sh b/pkgs/development/node-packages/ssb/generate.sh
-diff --git a/pkgs/development/node-packages/ssb/node-env.nix b/pkgs/development/node-packages/ssb/node-env.nix
-diff --git a/pkgs/development/node-packages/ssb/node-packages.json b/pkgs/development/node-packages/ssb/node-packages.json
-diff --git a/pkgs/development/node-packages/ssb/node-packages.nix b/pkgs/development/node-packages/ssb/node-packages.nix
-diff --git a/pkgs/development/node-packages/textlint/composition.nix b/pkgs/development/node-packages/textlint/composition.nix
-diff --git a/pkgs/development/node-packages/textlint/generate.sh b/pkgs/development/node-packages/textlint/generate.sh
-diff --git a/pkgs/development/node-packages/textlint/node-env.nix b/pkgs/development/node-packages/textlint/node-env.nix
-diff --git a/pkgs/development/node-packages/textlint/node-packages.json b/pkgs/development/node-packages/textlint/node-packages.json
-diff --git a/pkgs/development/node-packages/textlint/node-packages.nix b/pkgs/development/node-packages/textlint/node-packages.nix
-diff --git a/pkgs/development/node-packages/typescript/composition.nix b/pkgs/development/node-packages/typescript/composition.nix
-diff --git a/pkgs/development/node-packages/typescript/generate.sh b/pkgs/development/node-packages/typescript/generate.sh
-diff --git a/pkgs/development/node-packages/typescript/node-env.nix b/pkgs/development/node-packages/typescript/node-env.nix
-diff --git a/pkgs/development/node-packages/typescript/node-packages.json b/pkgs/development/node-packages/typescript/node-packages.json
-diff --git a/pkgs/development/node-packages/typescript/node-packages.nix b/pkgs/development/node-packages/typescript/node-packages.nix
-diff --git a/pkgs/development/node-packages/vega/composition.nix b/pkgs/development/node-packages/vega/composition.nix
-diff --git a/pkgs/development/node-packages/vega/generate.sh b/pkgs/development/node-packages/vega/generate.sh
-diff --git a/pkgs/development/node-packages/vega/node-env.nix b/pkgs/development/node-packages/vega/node-env.nix
-diff --git a/pkgs/development/node-packages/vega/node-packages.json b/pkgs/development/node-packages/vega/node-packages.json
-diff --git a/pkgs/development/node-packages/vega/node-packages.nix b/pkgs/development/node-packages/vega/node-packages.nix
-diff --git a/pkgs/development/node-packages/vscode/composition.nix b/pkgs/development/node-packages/vscode/composition.nix
-diff --git a/pkgs/development/node-packages/vscode/generate.sh b/pkgs/development/node-packages/vscode/generate.sh
-diff --git a/pkgs/development/node-packages/vscode/node-env.nix b/pkgs/development/node-packages/vscode/node-env.nix
-diff --git a/pkgs/development/node-packages/vscode/node-packages.json b/pkgs/development/node-packages/vscode/node-packages.json
-diff --git a/pkgs/development/node-packages/vscode/node-packages.nix b/pkgs/development/node-packages/vscode/node-packages.nix
-diff --git a/pkgs/development/node-packages/vue/composition.nix b/pkgs/development/node-packages/vue/composition.nix
-diff --git a/pkgs/development/node-packages/vue/generate.sh b/pkgs/development/node-packages/vue/generate.sh
-diff --git a/pkgs/development/node-packages/vue/node-env.nix b/pkgs/development/node-packages/vue/node-env.nix
-diff --git a/pkgs/development/node-packages/vue/node-packages.json b/pkgs/development/node-packages/vue/node-packages.json
-diff --git a/pkgs/development/node-packages/vue/node-packages.nix b/pkgs/development/node-packages/vue/node-packages.nix
-diff --git a/pkgs/development/node-packages/webassemblyjs/composition.nix b/pkgs/development/node-packages/webassemblyjs/composition.nix
-diff --git a/pkgs/development/node-packages/webassemblyjs/generate.sh b/pkgs/development/node-packages/webassemblyjs/generate.sh
-diff --git a/pkgs/development/node-packages/webassemblyjs/node-env.nix b/pkgs/development/node-packages/webassemblyjs/node-env.nix
-diff --git a/pkgs/development/node-packages/webassemblyjs/node-packages.json b/pkgs/development/node-packages/webassemblyjs/node-packages.json
-diff --git a/pkgs/development/node-packages/webassemblyjs/node-packages.nix b/pkgs/development/node-packages/webassemblyjs/node-packages.nix
-diff --git a/pkgs/development/node-packages/webpack/composition.nix b/pkgs/development/node-packages/webpack/composition.nix
-diff --git a/pkgs/development/node-packages/webpack/generate.sh b/pkgs/development/node-packages/webpack/generate.sh
-diff --git a/pkgs/development/node-packages/webpack/node-env.nix b/pkgs/development/node-packages/webpack/node-env.nix
-diff --git a/pkgs/development/node-packages/webpack/node-packages.json b/pkgs/development/node-packages/webpack/node-packages.json
-diff --git a/pkgs/development/node-packages/webpack/node-packages.nix b/pkgs/development/node-packages/webpack/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/00eead38e4ab6f4e08e2edc9af7827ace7072be5.patch
+index 24b733c773ae..88e6582ab1da 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -95,7 +95,7 @@ let
+       '';
+     };
+ 
+-    coc-imselect = super.coc-imselect.override {
++    coc-imselect = coc.coc-imselect.override {
+       meta.broken = since "10";
+     };
+ 
+@@ -141,7 +141,7 @@ let
+       dependencies = builtins.filter (d: d.packageName != "@expo/traveling-fastlane-${if stdenv.isLinux then "darwin" else "linux"}") attrs.dependencies;
+     });
+ 
+-    git-ssb = super.git-ssb.override {
++    git-ssb = ssb.git-ssb.override {
+       buildInputs = [ self.node-gyp-build ];
+       meta.broken = since "10";
+     };
+@@ -264,7 +264,7 @@ let
+       '';
+     };
+ 
+-    ssb-server = super.ssb-server.override {
++    ssb-server = ssb.ssb-server.override {
+       buildInputs = [ pkgs.automake pkgs.autoconf self.node-gyp-build ];
+       meta.broken = since "10";
+     };
+@@ -297,7 +297,7 @@ let
+       '';
+     };
+ 
+-    vega-cli = super.vega-cli.override {
++    vega-cli = vega.vega-cli.override {
+       nativeBuildInputs = [ pkgs.pkg-config ];
+       buildInputs = with pkgs; [
+         super.node-pre-gyp
+@@ -308,7 +308,7 @@ let
+       ];
+     };
+ 
+-    vega-lite = super.vega-lite.override {
++    vega-lite = vega.vega-lite.override {
+         # npx tries to install vega from scratch at vegalite runtime if it
+         # can't find it. We thus replace it with a direct call to the nix
+         # derivation. This might not be necessary anymore in future vl
