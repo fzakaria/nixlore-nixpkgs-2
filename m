@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] connman: 1.38 -> 1.39
-Date: Tue, 16 Feb 2021 11:57:14 +0000
-Message-ID: <112931.merged.1613476634@nixpkgs.nixlore.dev>
-In-Reply-To: <112931@nixpkgs.nixlore.dev>
-References: <112931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2020.7 -> 2021.1
+Date: Tue, 16 Feb 2021 12:21:39 +0000
+Message-ID: <112740.c779802331@nixpkgs.nixlore.dev>
+In-Reply-To: <112740@nixpkgs.nixlore.dev>
+References: <112740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112931
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112740#issuecomment-779802331
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as d2fa871519bc3c2ba402ddf1889196100bac3529.
+This PR was first :upside_down_face:
