@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 16 Feb 2021 01:05:02 +0000
-Message-ID: <113244.r590822717@nixpkgs.nixlore.dev>
-In-Reply-To: <113244@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Tue, 16 Feb 2021 01:05:41 +0000
+Message-ID: <113230.rc576490840@nixpkgs.nixlore.dev>
+In-Reply-To: <113230.rc576483328@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev> <113230.rc576483328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#pullrequestreview-590822717
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#discussion_r576490840
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+> @@ -11,9 +11,9 @@ let
+> [...]
+>    inherit (lib) optionals optionalString;
+>  
+> -  go_bootstrap = callPackage ./bootstrap.nix {
+> -    inherit Security;
+> -  };
+> +  version = "1.15.8";
+> +
+> +  go_bootstrap = callPackage ./bootstrap.nix { };
+
+Another reason to keep separate bootstraps for now: just updating the bootstrap to add `go_1_16` (without changing the default `go` version) will cause a rebuild of all go packages.
