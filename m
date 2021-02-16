@@ -1,27 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.stdint: 0.6.0 -> 0.7.0
-Date: Tue, 16 Feb 2021 15:08:57 +0000
-Message-ID: <113315.c779898707@nixpkgs.nixlore.dev>
-In-Reply-To: <113315@nixpkgs.nixlore.dev>
-References: <113315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ajour: 0.7.0 -> 0.7.1
+Date: Tue, 16 Feb 2021 15:09:20 +0000
+Message-ID: <113312.merged.1613488160@nixpkgs.nixlore.dev>
+In-Reply-To: <113312@nixpkgs.nixlore.dev>
+References: <113312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113315#issuecomment-779898707
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113312
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113315` at cb15bdad run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fstar <https://gist.github.com/785c68ebf9b3d14313407e44bde60168>
-
---------
-
-Result of `nixpkgs-review pr 113315` at cb15bdad run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fstar <https://gist.github.com/2f1b59bddc8f49cebc3725f7645f18de>
+Merged into master as 6f3517b533b9c5c53cb81f9ad646f467bd81f500.
