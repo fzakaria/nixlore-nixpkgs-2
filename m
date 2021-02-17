@@ -1,22 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gambit: refactor
-Date: Wed, 17 Feb 2021 15:12:20 +0000
-Message-ID: <113405.rc577692507@nixpkgs.nixlore.dev>
-In-Reply-To: <113405.patch.51d59ef7d7d0@nixpkgs.nixlore.dev>
-References: <113405@nixpkgs.nixlore.dev> <113405.patch.51d59ef7d7d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaformatter: init at 1.3.4
+Date: Wed, 17 Feb 2021 15:15:51 +0000
+Message-ID: <113407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#discussion_r577692507
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113407
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -25,10 +25,11 @@ gccStdenv.mkDerivation rec {
->    inherit src version git-version;
->    bootstrap = gambit-support.gambit-bootstrap;
->  
-> +  nativeBuildInputs = [ git autoconf ];
+###### Motivation for this change
 
-Do we need git here or do we need to fake the information it exctracts?
+luaformatter is a code formatter for lua.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113407
+base-commit: 6fa4ecd56f9611e306ba430c80e51c68f2e5ea70
