@@ -1,17 +1,43 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.labgrid: init at 0.3.1
-Date: Wed, 17 Feb 2021 14:08:36 +0000
-Message-ID: <110717.r592230462@nixpkgs.nixlore.dev>
-In-Reply-To: <110717@nixpkgs.nixlore.dev>
-References: <110717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwup: 1.5.2 -> 1.8.3
+Date: Wed, 17 Feb 2021 14:27:44 +0000
+Message-ID: <111006.c780592704@nixpkgs.nixlore.dev>
+In-Reply-To: <111006@nixpkgs.nixlore.dev>
+References: <111006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110717#pullrequestreview-592230462
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111006#issuecomment-780592704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Result of `nixpkgs-review pr 111006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- fwup
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+fwup:
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/misc/fwup/default.nix:34:15:
+```
+   |
+34 |   patches = [ ./fix-testrunner-darwin.patch ];
+   |               ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md
+Unused argument: `darwin`.
+Near pkgs/tools/misc/fwup/default.nix:5:3:
+```
+  |
+5 | , darwin
+  |   ^
+```
