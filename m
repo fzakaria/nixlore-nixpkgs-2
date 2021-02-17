@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postrunner: init at 1.0.5
-Date: Wed, 17 Feb 2021 01:01:22 +0000
-Message-ID: <113317.rc577248267@nixpkgs.nixlore.dev>
-In-Reply-To: <113317.patch.484cf053176d@nixpkgs.nixlore.dev>
-References: <113317@nixpkgs.nixlore.dev> <113317.patch.484cf053176d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Wayland miscellany
+Date: Wed, 17 Feb 2021 01:03:33 +0000
+Message-ID: <113319.rc577249045@nixpkgs.nixlore.dev>
+In-Reply-To: <113319.patch.baa730958207@nixpkgs.nixlore.dev>
+References: <113319@nixpkgs.nixlore.dev> <113319.patch.baa730958207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113317#discussion_r577248267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113319#discussion_r577249045
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/postrunner/default.nix b/pkgs/applications/misc/postrunner/default.nix
-> @@ -0,0 +1,16 @@
-> +{ lib, bundlerApp }:
-> +
-> +bundlerApp {
-> +  pname = "postrunner";
+> diff --git a/pkgs/tools/wayland/wl-clipboard/default.nix b/pkgs/tools/wayland/wl-clipboard/default.nix
+> @@ -16,10 +23,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -    license = licenses.gpl3;
+> +    description = "Command-line copy/paste utilities for Wayland";
+> +    license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ dywedir ];
+>      platforms = platforms.linux;
+>    };
+>  }
+> +# TODO: is wayland-protocols a nativeBuildInput or a buildInput?
 
-version is missing.
+Is it a binary?
