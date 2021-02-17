@@ -1,34 +1,30 @@
-From: "disposable8347" <disposable8347@users.noreply.github.com>
+From: "tom" <tom@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcrypt: remove unwanted info from patch
-Date: Wed, 17 Feb 2021 03:22:54 +0000
-Message-ID: <113359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcrypt: remove patch author
+Date: Wed, 17 Feb 2021 03:22:55 +0000
+Message-ID: <113359.patch.4b790b41f589@nixpkgs.nixlore.dev>
+In-Reply-To: <113359@nixpkgs.nixlore.dev>
+References: <113359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113359/commits/4b790b41f5899503c449cf1b623fb2ce0740c9ec
 X-GitHub-Login: disposable8347
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Removes unwanted personally identifiable info so that it is not searchable on GitHub.
-
-###### Things done
-Anonymizes email and name on the particular patch
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Removes my info so that it is not searchable on GitHub.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113359
-base-commit: 7260e7c1e81358bb2ba415413495b8b738612ac8
+ pkgs/tools/misc/mcrypt/malloc_to_stdlib.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/mcrypt/malloc_to_stdlib.patch b/pkgs/tools/misc/mcrypt/malloc_to_stdlib.patch
+index e92f5a46ae7e..6bead60dc56b 100755
+--- a/pkgs/tools/misc/mcrypt/malloc_to_stdlib.patch
++++ b/pkgs/tools/misc/mcrypt/malloc_to_stdlib.patch
+@@ -1,5 +1,5 @@
+ From e295844e8ef5c13487996ab700e5f12a7fadb1a6 Mon Sep 17 00:00:00 2001
+-From: Nima Vasseghi <nmv@fb.com>
++From: Private <private@private.priv>
+ Date: Wed, 30 Dec 2020 16:06:46 -0800
+ Subject: [PATCH] malloc.h to stdlib.h in rfc2440.c
+ 
