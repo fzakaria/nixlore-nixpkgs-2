@@ -1,37 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authy: init at 1.8.3
-Date: Wed, 17 Feb 2021 01:29:08 +0000
-Message-ID: <113307.c780231785@nixpkgs.nixlore.dev>
-In-Reply-To: <113307@nixpkgs.nixlore.dev>
-References: <113307@nixpkgs.nixlore.dev>
+Subject: enable automerge in GitHub settings?
+Date: Wed, 17 Feb 2021 01:29:32 +0000
+Message-ID: <113354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113307#issuecomment-780231785
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113354
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+GitHub repos recently gained a setting that you can enable to show a button for [automatically merging PRs when CI passes](https://github.blog/changelog/2020-12-16-pull-request-auto-merge-public-beta/).
 
-Result of `nixpkgs-review pr 113307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It would be nice to turn this on in Nixpkgs.  
 
-1 package built:
+## What is this setting?
 
-- authy
+In the "Merge Button" GitHub settings, there is a option "Allow auto-merge":
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+![image](https://user-images.githubusercontent.com/64804/108141578-59c93380-7107-11eb-9c6d-7adfcaa1a5f8.png)
 
-authy:
+If you tick this, then you get a new "Enable auto-merge" button on the PR screen:
 
-gcc-unwrapped is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+![image](https://user-images.githubusercontent.com/64804/108143077-5be0c180-710a-11eb-8467-e8af54b62e79.png)
 
-Near pkgs/applications/misc/authy/default.nix:51:10:
-```
-   |
-51 |   inherit buildInputs pname version;
-   |          ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+If you click this button, then the PR will automatically be merged after CI passes.
+
+## Why is this useful?
+
+Sometimes I'll make small changes to PRs submitted by other users (usually just adding comments).  I'd like to immediately merge in these PRs, but just to be safe I wait for ofborg to make sure the PR still evaluates.  I have to keep the github tab open and remember to check on it in a few minutes.  This is somewhat annoying.
+
+If we had the automerge option enabled, I could just click "Enable auto-merge" and close the browser tab.
+
+## Who could enable this?
+
+It looks like an Admin would be needed to enable this.  Possibly someone like @domenkozar or @peti?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113354
