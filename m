@@ -1,35 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authy: init at 1.8.3
-Date: Wed, 17 Feb 2021 00:49:19 +0000
-Message-ID: <113307.rc577242544@nixpkgs.nixlore.dev>
-In-Reply-To: <113307.patch.8e372cdfab65@nixpkgs.nixlore.dev>
-References: <113307@nixpkgs.nixlore.dev> <113307.patch.8e372cdfab65@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxMainline: 1.19.6 -> 1.19.7
+Date: Wed, 17 Feb 2021 00:49:59 +0000
+Message-ID: <113350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113307#discussion_r577242544
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113350
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/authy/default.nix b/pkgs/applications/misc/authy/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +
-> +    libdir="$out/lib/"
-> +    mkdir -p $libdir
-> +
-> +    cp -r ./* $out/ && rm -R ./*
-> +
-> +    # The snap package has the `ffmpeg.so` file which is copied over with other .so files
-> +    mv $out/*.so $libdir
+###### Motivation for this change
+https://nginx.org/en/CHANGES
 
-```suggestion
-    mkdir -p $out/lib/
+###### Things done
 
-    cp -r ./* $out/
-    rm -R ./*
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    # The snap package has the `ffmpeg.so` file which is copied over with other .so files
-    mv $out/*.so $out/lib/
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113350
+base-commit: 6bad00b75ed0a05c0e6928d2bf80768c939960e8
