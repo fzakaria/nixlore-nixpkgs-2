@@ -1,23 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildRustPackage: factor out cargoCheckHook and cargoInstallHook
-Date: Wed, 17 Feb 2021 15:47:48 +0000
-Message-ID: <113193.rc577723044@nixpkgs.nixlore.dev>
-In-Reply-To: <113193.rc576574481@nixpkgs.nixlore.dev>
-References: <113193@nixpkgs.nixlore.dev> <113193.rc576574481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zasm: 4.2.6 -> 4.4.7, fix darwin build and cross-compilation
+Date: Wed, 17 Feb 2021 15:47:58 +0000
+Message-ID: <113402.rc577723191@nixpkgs.nixlore.dev>
+In-Reply-To: <113402.patch.05ce344fe1e6@nixpkgs.nixlore.dev>
+References: <113402@nixpkgs.nixlore.dev> <113402.patch.05ce344fe1e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r577723044
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113402#discussion_r577723191
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
-> @@ -14,7 +14,7 @@ rustPlatform.buildRustPackage {
->  
->    preBuild = ''
->      # client tests are flaky
-> -    rm tests/client.rs
-> +    rm $buildAndTestSubdir/tests/client.rs
+> diff --git a/pkgs/development/compilers/zasm/default.nix b/pkgs/development/compilers/zasm/default.nix
+> @@ -23,22 +25,23 @@ stdenv.mkDerivation {
+> [...]
+> -    description = "Z80 / 8080 assembler (for unix-style OS)";
+> +    description = "Z80 / 8080 / Z180 assembler (for unix-style OS)";
+>      homepage = "https://k1.spdns.de/Develop/Projects/zasm/Distributions/";
+>      license = licenses.bsd2;
+>      maintainers = [ maintainers.turbomack ];
+> -    platforms = platforms.linux;
+> +    platforms = platforms.unix;
+>      badPlatforms = platforms.aarch64;
 
-Now uses string interpolation to make this a bit more explicit. Does that address your concern?
+if you want to try aarch please remove the badPlatforms from here and we can try it using OfBorg build
