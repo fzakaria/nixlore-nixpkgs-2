@@ -1,63 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.execnet: switch to pytestCheckHook
-Date: Wed, 17 Feb 2021 09:27:09 +0000
-Message-ID: <113383.patch.fba95098eaf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pytest-xdist: 2.1.0 -> 2.2.1
+Date: Wed, 17 Feb 2021 09:27:10 +0000
+Message-ID: <113383.patch.042c824fef14@nixpkgs.nixlore.dev>
 In-Reply-To: <113383@nixpkgs.nixlore.dev>
 References: <113383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113383/commits/fba95098eaf91cfd89be1b4bca9d831e73d2e59b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113383/commits/042c824fef14ac9427a936a7a5171cdec9b69b93
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/execnet/default.nix           | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../python-modules/pytest-xdist/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/execnet/default.nix b/pkgs/development/python-modules/execnet/default.nix
-index c9bf9aa59850..b66c8a28128c 100644
---- a/pkgs/development/python-modules/execnet/default.nix
-+++ b/pkgs/development/python-modules/execnet/default.nix
-@@ -2,8 +2,8 @@
- , buildPythonPackage
- , isPyPy
- , fetchPypi
--, pytest
--, setuptools_scm
-+, pytestCheckHook
-+, setuptools-scm
- , apipkg
- }:
+diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+index 30e43c17c919..f383f6cbddc3 100644
+--- a/pkgs/development/python-modules/pytest-xdist/default.nix
++++ b/pkgs/development/python-modules/pytest-xdist/default.nix
+@@ -1,19 +1,19 @@
+ { lib, fetchPypi, buildPythonPackage, execnet, pytest_6
+-, setuptools_scm, pytest-forked, filelock, psutil, six, isPy3k }:
++, setuptools_scm, pytest-forked, filelock, psutil, isPy3k }:
  
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
-     sha256 = "sha256-tzxVZeUX8kti3qilzqwXjGYcQwnTqgw+QghWwHLEEbQ=";
+ buildPythonPackage rec {
+   pname = "pytest-xdist";
+-  version = "2.1.0";
++  version = "2.2.1";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0wh6pn66nncfs6ay0n863bgyriwsgppn8flx5l7551j1lbqkinc2";
++    sha256 = "sha256-cYiHKWiS+SaD9qUfJaOuWEmTsG9wds4eH9SC5ZqCIKI=";
    };
  
--  checkInputs = [ pytest ];
--  nativeBuildInputs = [ setuptools_scm ];
-+  checkInputs = [ pytestCheckHook ];
-+  nativeBuildInputs = [ setuptools-scm ];
-   propagatedBuildInputs = [ apipkg ];
+   nativeBuildInputs = [ setuptools_scm pytest_6 ];
+   checkInputs = [ pytest_6 filelock ];
+-  propagatedBuildInputs = [ execnet pytest-forked psutil six ];
++  propagatedBuildInputs = [ execnet pytest-forked psutil ];
  
-   # remove vbox tests
-@@ -29,15 +29,13 @@ buildPythonPackage rec {
-     ${lib.optionalString isPyPy "rm -v testing/test_multi.py"}
+   # pytest6 doesn't allow for new lines
+   # capture_deprecated not compatible with latest pytest6
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
    '';
  
--  checkPhase = ''
--    py.test testing
--  '';
-+  pythonImportsCheck = [ "execnet" ];
- 
-   __darwinAllowLocalNetworking = true;
- 
    meta = with lib; {
--    description = "Rapid multi-Python deployment";
--    license = licenses.gpl2;
-+    description = "Distributed Python deployment and communication";
-+    license = licenses.mit;
-     homepage = "https://execnet.readthedocs.io/";
-     maintainers = with maintainers; [ nand0p ];
-   };
+-    description = "py.test xdist plugin for distributed testing and loop-on-failing modes";
++    description = "pytest xdist plugin for distributed testing and loop-on-failing modes";
+     homepage = "https://github.com/pytest-dev/pytest-xdist";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
