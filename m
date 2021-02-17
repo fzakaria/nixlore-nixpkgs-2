@@ -1,20 +1,26 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] implement fscrypt for PAM
-Date: Wed, 17 Feb 2021 17:14:14 +0000
-Message-ID: <101604.r592389090@nixpkgs.nixlore.dev>
-In-Reply-To: <101604@nixpkgs.nixlore.dev>
-References: <101604@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 17:46:30 +0000
+Message-ID: <101604.rc577816087@nixpkgs.nixlore.dev>
+In-Reply-To: <101604.patch.36a3b9d6b131@nixpkgs.nixlore.dev>
+References: <101604@nixpkgs.nixlore.dev> <101604.patch.36a3b9d6b131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#pullrequestreview-592389090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#discussion_r577816087
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -886,6 +904,7 @@ in
+>          vlock = {};
+>          xlock = {};
+>          xscreensaver = {};
+> +        fscrypt = {};
 
-Sorry for the delay...
-I added a few style nitpicks/improvements but overall the diff LGTM (though unfortunately I also realized how unfamiliar I'm with PAM and our NixOS module for it).
+```suggestion
+        fscrypt.text = "auth        required    pam_unix.so";
+```
 
-**Edit:** https://github.com/google/fscrypt/releases/tag/v0.3.0 is also relevant now.
+Maybe this would be better (https://github.com/google/fscrypt#allowing-fscrypt-to-check-your-login-passphrase)?
