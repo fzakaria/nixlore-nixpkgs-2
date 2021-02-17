@@ -1,47 +1,29 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mastodon: fix group membership for nginx
-Date: Wed, 17 Feb 2021 01:31:36 +0000
-Message-ID: <113355.patch.f835c72098a8@nixpkgs.nixlore.dev>
-In-Reply-To: <113355@nixpkgs.nixlore.dev>
-References: <113355@nixpkgs.nixlore.dev>
+Subject: Re: enable automerge in GitHub settings?
+Date: Wed, 17 Feb 2021 01:43:23 +0000
+Message-ID: <113354.c780236713@nixpkgs.nixlore.dev>
+In-Reply-To: <113354@nixpkgs.nixlore.dev>
+References: <113354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113355/commits/f835c72098a8350e51bd8a4b47eefcecc83bf2d3
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113354#issuecomment-780236713
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4255954d972a67d2e50104cb4c72a0f22e1234dd set the StateDirectory to 0750,
-but nginx wasn't in the Mastodon group. This commit also deletes a line,
-that probably was intended to serve this purpose, but makes no sense.
-Why should the Mastodon user be added as an extraGroup to the nginx
-user?
----
- nixos/modules/services/web-apps/mastodon.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Hmm, it appears that there is a big problem in order for Nixpkgs to enable automerge.
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 24aea356de4e..ea7aebc3b12d 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -111,7 +111,6 @@ in {
-       group = lib.mkOption {
-         description = ''
-           Group under which mastodon runs.
--          If it is set to "mastodon", a group will be created.
-         '';
-         type = lib.types.str;
-         default = "mastodon";
-@@ -555,10 +554,9 @@ in {
-         };
-       })
-       (lib.attrsets.setAttrByPath [ cfg.user "packages" ] [ cfg.package mastodonEnv ])
--      (lib.mkIf cfg.configureNginx {${config.services.nginx.user}.extraGroups = [ cfg.user ];})
-     ];
- 
--    users.groups.mastodon = lib.mkIf (cfg.group == "mastodon") { };
-+    users.groups.${cfg.group}.members = lib.optional cfg.configureNginx config.services.nginx.user;
-   };
- 
-   meta.maintainers = with lib.maintainers; [ happy-river erictapen ];
+In order to be able to use automerge, you _must_ have branch protection rules set for the branch being merged into.
+
+Here's what the branch protection rules setting looks like:
+
+![image](https://user-images.githubusercontent.com/64804/108144250-a400e380-710c-11eb-9b13-8325fd107410.png)
+
+I don't think Nixpkgs has any required CI tasks?  That means that even if we enable automerge here in Nixpkgs, you can't actually use it.  The button doesn't appear on the PR screen.
+
+---------------------------------------
+
+I guess this means that for now we won't be able to use automerge.
+
+However, hopefully at some point GitHub would change the implementation, and automerge would be usable in the situation I described above.  I guess I'll leave this open for now.
