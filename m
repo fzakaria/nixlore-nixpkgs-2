@@ -1,23 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos: reduce build time dependency graph
-Date: Wed, 17 Feb 2021 08:57:25 +0000
-Message-ID: <113378.c780406488@nixpkgs.nixlore.dev>
-In-Reply-To: <113378@nixpkgs.nixlore.dev>
-References: <113378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
+Date: Wed, 17 Feb 2021 09:00:53 +0000
+Message-ID: <113382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113378#issuecomment-780406488
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113378` at 28440717 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 6.2.2
 
-  5 packages built:
+Change log: https://github.com/pytest-dev/pytest/releases/tag/6.2.2
 
-- knightos-genkfs <https://gist.github.com/480726f8188306540e5574ebc6743100>
-- knightos-kimg <https://gist.github.com/ea2fce744d26ff80dbc0238d721ba6af>
-- knightos-kpack <https://gist.github.com/76cb6ea103d20aa530eed33737a42501>
-- knightos-mktiupgrade <https://gist.github.com/c780f77f4fecd92cfb8fa1610ce4e386>
-- knightos-patchrom <https://gist.github.com/4c13a9a9dbb1dcad497b3e286cc6478b>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113382
+base-commit: 69b16f1251281c1bcbd2f56ad3c895f8b80dcfd4
