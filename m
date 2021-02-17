@@ -1,21 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-auth-ldap: 2.2.0 -> 2.3.0
-Date: Wed, 17 Feb 2021 19:02:16 +0000
-Message-ID: <113482.c780779121@nixpkgs.nixlore.dev>
-In-Reply-To: <113482@nixpkgs.nixlore.dev>
-References: <113482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyeight: init at 0.1.5
+Date: Wed, 17 Feb 2021 19:18:20 +0000
+Message-ID: <113486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113482#issuecomment-780779121
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113486
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113482` at d158476f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python library to interface with the Eight Sleep API
 
-  3 packages built:
+https://github.com/mezz64/pyEight
 
-- python37Packages.django-auth-ldap <https://gist.github.com/c3fba60ce6258210d023572c732e88ee>
-- python38Packages.django-auth-ldap <https://gist.github.com/9ee6de6b27e714026399f302b6a1acb1>
-- python39Packages.django-auth-ldap <https://gist.github.com/dcf45d0370565f61d5244739b703b4c7>
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113486
+base-commit: 7ab270206fb0899d07dcc0ae1e0cc3d9bef98b63
