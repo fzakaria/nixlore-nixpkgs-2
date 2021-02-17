@@ -1,13 +1,13 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] knightos: reduce build time dependency graph
-Date: Wed, 17 Feb 2021 09:13:32 +0000
-Message-ID: <113378.rc577442322@nixpkgs.nixlore.dev>
-In-Reply-To: <113378.patch.d03a9c48fba6@nixpkgs.nixlore.dev>
-References: <113378@nixpkgs.nixlore.dev> <113378.patch.d03a9c48fba6@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 09:15:14 +0000
+Message-ID: <113378.rc577443718@nixpkgs.nixlore.dev>
+In-Reply-To: <113378.rc577442322@nixpkgs.nixlore.dev>
+References: <113378@nixpkgs.nixlore.dev> <113378.rc577442322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113378#discussion_r577442322
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113378#discussion_r577443718
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  strictDeps = true;
 
-Currently fails, since `knightos-scas` is in `nativeBuildInputs`, the headers/libraries are not visible during the build.
+Right. I'll remove that. I can't test this build due to SDL2 failing to cross-compile to raspberryPi
