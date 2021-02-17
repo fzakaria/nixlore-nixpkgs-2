@@ -1,22 +1,26 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 99: hadoop-2.7.7: 1 advisory [8.8]
-Date: Wed, 17 Feb 2021 18:11:44 +0000
-Message-ID: <113447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: add targetPrefix to hardcoded references to CC=cc
+Date: Wed, 17 Feb 2021 18:11:53 +0000
+Message-ID: <113295.rc577834083@nixpkgs.nixlore.dev>
+In-Reply-To: <113295.patch.4b2c44c0a7ad@nixpkgs.nixlore.dev>
+References: <113295@nixpkgs.nixlore.dev> <113295.patch.4b2c44c0a7ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113447
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113295#discussion_r577834083
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=hadoop&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=hadoop+in%3Apath&type=Code)
+> diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
+> @@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+>  
+>    fontsPath = lib.optionalString tileMode dejavu_fonts;
+>  
+> -  makeFlags = [ "prefix=${placeholder "out"}" "FORCE_CC=cc" "FORCE_CXX=c++" "HOSTCXX=c++"
+> +  makeFlags = [ "prefix=${placeholder "out"}" "FORCE_CC=${stdenv.cc.targetPrefix}cc" "FORCE_CXX=${stdenv.cc.targetPrefix}c++" "HOSTCXX=${stdenv.cc.targetPrefix}c++"
 
-* [ ] [CVE-2020-9492](https://nvd.nist.gov/vuln/detail/CVE-2020-9492) CVSSv3=8.8 (nixos-20.09, nixos-unstable)
-
-Scanned versions: nixos-20.09: 95ce0f52ec1; nixos-unstable: 64b46178838.
-
-Cc @volth
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/113447
+```suggestion
+  makeFlags = [ "prefix=${placeholder "out"}" "FORCE_CC=${stdenv.cc.targetPrefix}cc" "FORCE_CXX=${stdenv.cc.targetPrefix}c++" "HOSTCXX=${buildPackages.stdenv.cc.targetPrefix}c++"
+```
+pretty sure `HOSTCXX` is the build->build one.
