@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.19.6 -> 1.19.7
-Date: Wed, 17 Feb 2021 14:53:14 +0000
-Message-ID: <113350.merged.1613573594@nixpkgs.nixlore.dev>
-In-Reply-To: <113350@nixpkgs.nixlore.dev>
-References: <113350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Wed, 17 Feb 2021 14:53:29 +0000
+Message-ID: <113244.rc577676221@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.patch.609d7f3706b2@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.patch.609d7f3706b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113350
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r577676221
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d1c6ae99ef374472a2d505368cc368a83e6c004.
+> diff --git a/nixos/modules/services/misc/sourcehut/meta.nix b/nixos/modules/services/misc/sourcehut/meta.nix
+> @@ -0,0 +1,196 @@
+> [...]
+> +              '')
+> +              (builtins.attrNames (filterAttrs
+> +                (k: v: !(hasInfix "::" k) && builtins.hasAttr "oauth-client-id" v && v.oauth-client-id != null)
+> +                cfg.settings))}
+> +          '';
+> +
+> +          serviceConfig.ExecStart = "${pkgs.sourcehut.metasrht}/bin/metasrht-api -b :5100";
+> +          # "${cfg.python}/bin/gunicorn ${drv.pname}.app:app -b ${cfg.address}:${toString port}";
+
+What's this dangling comment?
