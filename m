@@ -1,33 +1,36 @@
-From: "kidd" <kidd@users.noreply.github.com>
+From: "Raimon Grau" <raimonster@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metabase: 0.37.8 -> 0.38.0
-Date: Wed, 17 Feb 2021 15:58:55 +0000
-Message-ID: <113411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metabase: 0.37.8 -> 0.38.0
+Date: Wed, 17 Feb 2021 15:58:56 +0000
+Message-ID: <113411.patch.1ba30cfcd7e9@nixpkgs.nixlore.dev>
+In-Reply-To: <113411@nixpkgs.nixlore.dev>
+References: <113411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113411/commits/1ba30cfcd7e955364c56aa2f2f3734ad7d85158d
 X-GitHub-Login: kidd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113411
-base-commit: f1bb633034222cc151d92dffe9dba438016c9e68
+ pkgs/servers/metabase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
+index 48b5a7195b5b..d64279bf7e17 100644
+--- a/pkgs/servers/metabase/default.nix
++++ b/pkgs/servers/metabase/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "metabase";
+-  version = "0.37.8";
++  version = "0.38.0";
+ 
+   src = fetchurl {
+     url = "https://downloads.metabase.com/v${version}/metabase.jar";
+-    sha256 = "sha256-T3isJcnDUvN4TCd9tZA1p46pamhdPSwIKKAOr6+1F30=";
++    sha256 = "170fj2cc7drh6c1dgl60f9n79vfrsw2v57lmds677naxnq254jhp";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
