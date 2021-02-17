@@ -1,56 +1,68 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alt-ergo: use Dune 2
-Date: Wed, 17 Feb 2021 17:06:09 +0000
-Message-ID: <113417.patch.16e4e48b2d27@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.psmt2-frontend:_0.2_=E2=86=92_0.3.1?=
+Date: Wed, 17 Feb 2021 17:06:10 +0000
+Message-ID: <113417.patch.4673f5290af0@nixpkgs.nixlore.dev>
 In-Reply-To: <113417@nixpkgs.nixlore.dev>
 References: <113417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113417/commits/16e4e48b2d278337ec04c8aa964814393de7b8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113417/commits/4673f5290af08caff29b89d649cc569be98c0173
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/alt-ergo/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../ocaml-modules/psmt2-frontend/default.nix  | 28 +++++++------------
+ 1 file changed, 10 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
-index 519b1f98138e..dd72d148e297 100644
---- a/pkgs/applications/science/logic/alt-ergo/default.nix
-+++ b/pkgs/applications/science/logic/alt-ergo/default.nix
-@@ -9,20 +9,22 @@ let
-     sha256 = "124k2a4ikk4wdpmvgjpgl97x9skvr9qznk8m68dzsynzpv6yksaj";
+diff --git a/pkgs/development/ocaml-modules/psmt2-frontend/default.nix b/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
+index 30fb5de7cb8e..dbdf3970f636 100644
+--- a/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
++++ b/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
+@@ -1,35 +1,27 @@
+-{ stdenv, lib, fetchFromGitHub, autoreconfHook, ocaml, findlib, menhir }:
++{ lib, fetchFromGitHub, buildDunePackage, menhir }:
+ 
+-if !lib.versionAtLeast ocaml.version "4.03"
+-then throw "psmt2-frontend is not available for OCaml ${ocaml.version}"
+-else
+-
+-stdenv.mkDerivation rec {
+-  version = "0.2";
+-  name = "ocaml${ocaml.version}-psmt2-frontend-${version}";
++buildDunePackage rec {
++  version = "0.3.1";
++  pname = "psmt2-frontend";
+ 
+   src = fetchFromGitHub {
+-    owner = "Coquera";
+-    repo = "psmt2-frontend";
++    owner = "ACoquereau";
++    repo = pname;
+     rev = version;
+-    sha256 = "097zmbrx4gp2gnrxdmsm9lkkp5450gwi0blpxqy3833m6k5brx3n";
++    sha256 = "038jrfsq09nhnzpjiishg4adk09w3aw1bpczgbj66lqqilkd6gci";
    };
  
+-  prefixKey = "-prefix ";
+-
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ ocaml findlib menhir ];
 +  useDune2 = true;
-+
-   nativeBuildInputs = [ which ];
  
- in
+-  createFindlibDestdir = true;
++  minimumOCamlVersion = "4.03";
  
- let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
-   pname = "alt-ergo-lib";
--  inherit version src nativeBuildInputs;
-+  inherit version src useDune2 nativeBuildInputs;
-   configureFlags = pname;
-   propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex stdlib-shims zarith ];
- }; in
+-  installFlags = [ "LIBDIR=$(OCAMLFIND_DESTDIR)" ];
++  buildInputs = [ menhir ];
  
- let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
-   pname = "alt-ergo-parsers";
--  inherit version src nativeBuildInputs;
-+  inherit version src useDune2 nativeBuildInputs;
-   configureFlags = pname;
-   buildInputs = with ocamlPackages; [ menhir ];
-   propagatedBuildInputs = [ alt-ergo-lib ] ++ (with ocamlPackages; [ camlzip psmt2-frontend ]);
-@@ -30,7 +32,7 @@ let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
+   meta = {
+     description = "A simple parser and type-checker for polomorphic extension of the SMT-LIB 2 language";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.vbgl ];
+     inherit (src.meta) homepage;
+-    inherit (ocaml.meta) platforms;
+   };
  
- ocamlPackages.buildDunePackage {
- 
--  inherit pname version src nativeBuildInputs;
-+  inherit pname version src useDune2 nativeBuildInputs;
- 
-   configureFlags = pname;
- 
+ }
