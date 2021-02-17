@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ETH2 Validator node support
-Date: Wed, 17 Feb 2021 14:39:14 +0000
-Message-ID: <106063.rc577664124@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 14:39:21 +0000
+Message-ID: <106063.rc577664231@nixpkgs.nixlore.dev>
 In-Reply-To: <106063.r592262694@nixpkgs.nixlore.dev>
 References: <106063@nixpkgs.nixlore.dev> <106063.r592262694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106063#discussion_r577664124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106063#discussion_r577664231
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,6 +17,8 @@ Content-Transfer-Encoding: 8bit
 >    cargoBuildFlags = [ "--features final" ];
 >  
 >    # test result: FAILED. 88 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out
+> -  doCheck = false;
+> +  #doCheck = false;
 
 ```suggestion
 ```
