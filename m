@@ -1,36 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.requests: 2.25.0 -> 2.25.1
-Date: Wed, 17 Feb 2021 20:59:57 +0000
-Message-ID: <113515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.requests: 2.25.0 -> 2.25.1
+Date: Wed, 17 Feb 2021 20:59:58 +0000
+Message-ID: <113515.patch.b44a2395ca2f@nixpkgs.nixlore.dev>
+In-Reply-To: <113515@nixpkgs.nixlore.dev>
+References: <113515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113515/commits/b44a2395ca2fc55d1a3a2df830ef632cde00866a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.25.1
-
-Change log: https://github.com/psf/requests/blob/master/HISTORY.md#2251-2020-12-16
-
-Tests are now partially enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113515
-base-commit: e5bb19173e2efcd9eec1c61f589b4d97f0fce4a6
+ .../python-modules/requests/default.nix       | 55 +++++++++++++++----
+ 1 file changed, 45 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+index e0dfb9a24a64..169583586a1c 100644
+--- a/pkgs/development/python-modules/requests/default.nix
++++ b/pkgs/development/python-modules/requests/default.nix
+@@ -1,24 +1,59 @@
+-{ lib, fetchPypi, buildPythonPackage
+-, urllib3, idna, chardet, certifi
+-, pytest }:
++{ lib
++, buildPythonPackage
++, certifi
++, chardet
++, fetchPypi
++, idna
++, pytest-mock
++, pytest-xdist
++, pytestCheckHook
++, urllib3
++}:
+ 
+ buildPythonPackage rec {
+   pname = "requests";
+-  version = "2.25.0";
++  version = "2.25.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1y6mb8c0ipd64d5axq2p368yxndp3f966hmabjka2q2a5y9hn6kz";
++    sha256 = "sha256-J5c91KkEpPE7JjoZyGbBO5KjntHJZGVfAl8/jT11uAQ=";
+   };
+ 
+-  nativeBuildInputs = [ pytest ];
+-  propagatedBuildInputs = [ urllib3 idna chardet certifi ];
+-  # sadly, tests require networking
+-  doCheck = false;
++  propagatedBuildInputs = [
++    certifi
++    chardet
++    idna
++    urllib3
++  ];
++
++  checkInputs = [
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Disable tests that require network access and use httpbin
++    "requests.api.request"
++    "requests.models.PreparedRequest"
++    "requests.sessions.Session"
++    "requests"
++    "test_redirecting_to_bad_url"
++    "test_requests_are_updated_each_time"
++    "test_should_bypass_proxies_pass_only_hostname"
++    "test_urllib3_pool_connection_closed"
++    "test_urllib3_retries"
++    "test_use_proxy_from_environment"
++    "TestRequests"
++    "TestTimeout"
++  ];
++
++  pythonImportsCheck = [ "requests" ];
+ 
+   meta = with lib; {
+-    description = "An Apache2 licensed HTTP library, written in Python, for human beings";
++    description = "Simple HTTP library for Python";
+     homepage = "http://docs.python-requests.org/en/latest/";
+     license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
+   };
+ }
