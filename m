@@ -1,13 +1,13 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Wed, 17 Feb 2021 07:28:29 +0000
-Message-ID: <109561.rc577379788@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 07:30:11 +0000
+Message-ID: <109561.rc577380649@nixpkgs.nixlore.dev>
 In-Reply-To: <109561.rc562225463@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev> <109561.rc562225463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r577379788
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r577380649
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ]);
 > +          ExecReload = "${pkgs.util-linux}/bin/kill -HUP $MAINPID";
 
-Yeah, I'm saying currently (without the full path) reload doesn't work for me.
+So `${pkgs.util-linux}/bin/kill` works, but does `kill` doesn't by itself?
