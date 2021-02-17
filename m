@@ -1,32 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.qtest: 2.11.1 -> 2.11.2
-Date: Wed, 17 Feb 2021 12:24:42 +0000
-Message-ID: <113395.c780521776@nixpkgs.nixlore.dev>
-In-Reply-To: <113395@nixpkgs.nixlore.dev>
-References: <113395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: clarify staging
+Date: Wed, 17 Feb 2021 12:26:48 +0000
+Message-ID: <113358.rc577569841@nixpkgs.nixlore.dev>
+In-Reply-To: <113358.patch.9c4839fe86f3@nixpkgs.nixlore.dev>
+References: <113358@nixpkgs.nixlore.dev> <113358.patch.9c4839fe86f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113395#issuecomment-780521776
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113358#discussion_r577569841
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113395` at 1f63d667 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -174,10 +174,13 @@ digraph {
+> [...]
+>      "staging" -> "staging-next" [color="#E85EB0"] [label="stabilization starts"] [fontcolor="#E85EB0"]
+>  
+> -    master -> "staging-next" -> staging [color="#5F5EE8"] [label="every six hours/any time"] [fontcolor="#5F5EE8"]
+> +    master -> "staging-next" -> staging [color="#5F5EE8"] [label="every six hours (GitHub Action)"] [fontcolor="#5F5EE8"]
+>  }
+>  ```
+>  
+> +The [GitHub Action](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/merge-staging.yml) brings changes from master to staging-next and from staging-next to staging every 6 hours.
 
-  1 package marked as broken and skipped:
+Feels clearer to read to me
 
-- flow
-
-  1 package failed to build:
-
-- stog <https://gist.github.com/6494b8a133fc62ebe6be301c0cc6e3de>
-
-  6 packages built:
-
-- beluga <https://gist.github.com/83d2a7dac49e3fe1b3a5c2871e4b25a8>
-- libbap <https://gist.github.com/4dbfc1ea78ff391db704bf792cfd8903>
-- liquidsoap <https://gist.github.com/e75f5652493b746aba4da82b9f890004>
-- python37Packages.bap <https://gist.github.com/3a19b0347c87002806f3cd10006145e9>
-- python38Packages.bap <https://gist.github.com/0f0d2ec8112eb27f2f7b681ddeee2fdd>
-- python39Packages.bap <https://gist.github.com/1a129b759c8d4f9c4db3b75025356819>
+```suggestion
+[This GitHub Action](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/merge-staging.yml) brings changes from master to staging-next and from staging-next to staging every 6 hours.
+```
