@@ -1,43 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwup: 1.5.2 -> 1.8.3
-Date: Wed, 17 Feb 2021 14:27:44 +0000
-Message-ID: <111006.c780592704@nixpkgs.nixlore.dev>
-In-Reply-To: <111006@nixpkgs.nixlore.dev>
-References: <111006@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 14:27:59 +0000
+Message-ID: <111006.rc577654651@nixpkgs.nixlore.dev>
+In-Reply-To: <111006.patch.4630d6f37b5d@nixpkgs.nixlore.dev>
+References: <111006@nixpkgs.nixlore.dev> <111006.patch.4630d6f37b5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111006#issuecomment-780592704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111006#discussion_r577654651
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
+> @@ -1,27 +1,69 @@
+> -{ stdenv, lib, fetchFromGitHub, autoreconfHook, makeWrapper, pkg-config
+> -, zlib, lzma, bzip2, mtools, dosfstools, zip, unzip, libconfuse, libsodium
+> -, libarchive, darwin, coreutils }:
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, autoreconfHook
+> +, darwin
 
-Result of `nixpkgs-review pr 111006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- fwup
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-fwup:
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/misc/fwup/default.nix:34:15:
-```
-   |
-34 |   patches = [ ./fix-testrunner-darwin.patch ];
-   |               ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md
-Unused argument: `darwin`.
-Near pkgs/tools/misc/fwup/default.nix:5:3:
-```
-  |
-5 | , darwin
-  |   ^
+```suggestion
 ```
