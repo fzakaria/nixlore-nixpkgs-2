@@ -1,15 +1,16 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: openldap-2.4.56: 10 advisories [7.5]
-Date: Wed, 17 Feb 2021 19:45:27 +0000
-Message-ID: <113490.c780806015@nixpkgs.nixlore.dev>
-In-Reply-To: <113490@nixpkgs.nixlore.dev>
-References: <113490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: init at 1.3.4
+Date: Wed, 17 Feb 2021 19:51:10 +0000
+Message-ID: <113407.c780809912@nixpkgs.nixlore.dev>
+In-Reply-To: <113407@nixpkgs.nixlore.dev>
+References: <113407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113490#issuecomment-780806015
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113407#issuecomment-780809912
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR has not landed in nixos-20.09 yet. It's perhaps time to merge staging-20.09...
+have you tried adding it to the list of generated lua packages ? that way updates could be automated 
+https://github.com/Koihik/LuaFormatter/blob/master/luaformatter-scm-1.rockspec
