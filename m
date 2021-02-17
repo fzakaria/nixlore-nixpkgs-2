@@ -1,27 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.astroid: 2.4.2 -> 2.5.0
-Date: Wed, 17 Feb 2021 09:21:12 +0000
-Message-ID: <112908.rc577448045@nixpkgs.nixlore.dev>
-In-Reply-To: <112908.patch.b79f09557ef0@nixpkgs.nixlore.dev>
-References: <112908@nixpkgs.nixlore.dev> <112908.patch.b79f09557ef0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: add option to enable jemalloc
+Date: Wed, 17 Feb 2021 10:21:58 +0000
+Message-ID: <112941.merged.1613557318@nixpkgs.nixlore.dev>
+In-Reply-To: <112941@nixpkgs.nixlore.dev>
+References: <112941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112908#discussion_r577448045
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112941
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-> @@ -1,29 +1,39 @@
-> [...]
-> -
->    # From astroid/__pkginfo__.py
-> -  propagatedBuildInputs = [ lazy-object-proxy six wrapt ]
-> -    ++ lib.optional (pythonOlder "3.5") typing
-> -    ++ lib.optional (!isPyPy) typed-ast;
-> +  propagatedBuildInputs = [
-> +    lazy-object-proxy
-> +    six
-
-`six` was removed from dependencies.
+Merged into master as 68ab562d23dabf39b101be8464397578f24e91ee.
