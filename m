@@ -1,37 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] pythonPackages.yapsy: mark broken on darwin
-Date: Wed, 17 Feb 2021 22:15:19 +0000
-Message-ID: <113522.patch.e20952b3112e@nixpkgs.nixlore.dev>
-In-Reply-To: <113522@nixpkgs.nixlore.dev>
-References: <113522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stressapptest: init at 1.0.9
+Date: Wed, 17 Feb 2021 22:15:59 +0000
+Message-ID: <113523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113522/commits/e20952b3112e706cfa91290bfb7a8255edef146d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113523
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yapsy/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Userspace memory and IO stress test tool
 
-diff --git a/pkgs/development/python-modules/yapsy/default.nix b/pkgs/development/python-modules/yapsy/default.nix
-index e60b0a114731..a6471d8f07ef 100644
---- a/pkgs/development/python-modules/yapsy/default.nix
-+++ b/pkgs/development/python-modules/yapsy/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
- }:
-@@ -16,6 +17,7 @@ buildPythonPackage rec {
-     homepage = "http://yapsy.sourceforge.net/";
-     description = "Yet another plugin system";
-     license = licenses.bsd0;
-+    # tests fail and are not using pytest to easily disable them
-+    broken = stdenv.isDarwin;
-   };
--
- }
+https://github.com/stressapptest/stressapptest
+
+Fixes #113403
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113523
+base-commit: e0f6e514b1194dab73a627bced804805252befd1
