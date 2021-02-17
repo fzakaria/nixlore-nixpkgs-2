@@ -1,43 +1,95 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.yarn-lock: fix build by jailbreaking
-Date: Wed, 17 Feb 2021 10:35:45 +0000
-Message-ID: <113391.patch.6365c5e28e27@nixpkgs.nixlore.dev>
-In-Reply-To: <113391@nixpkgs.nixlore.dev>
-References: <113391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fop: 2.1 -> 2.6
+Date: Wed, 17 Feb 2021 10:45:46 +0000
+Message-ID: <113175.c780469523@nixpkgs.nixlore.dev>
+In-Reply-To: <113175@nixpkgs.nixlore.dev>
+References: <113175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113391/commits/6365c5e28e274daf30b88db0810e14e3af5c6796
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113175#issuecomment-780469523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 3 insertions(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f03f4a6dcc0d..559bde0c1c1f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1581,4 +1581,7 @@ self: super: {
-   # Test suite fails, upstream not reachable for simple fix (not responsive on github)
-   vivid-osc = dontCheck super.vivid-osc;
-   vivid-supercollider = dontCheck super.vivid-supercollider;
-+
-+  # Overly strict version bounds: https://github.com/Profpatsch/yarn-lock/issues/8
-+  yarn-lock = doJailbreak super.yarn-lock;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index c0a3379a9e15..fd7b097cd334 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -11539,7 +11539,6 @@ broken-packages:
-   - yandex-translate
-   - yaop
-   - yap
--  - yarn-lock
-   - yarn2nix
-   - yarr
-   - yarr-image-io
+Result of `nixpkgs-review pr 113175` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- btrbk
+- udiskie
+
+9 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- ccache
+- ccacheStdenv
+- fop
+- knightos-genkfs
+- knightos-kimg
+- knightos-mktiupgrade
+- rep
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+asciidoc-full-with-plugins:
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/tools/typesetting/asciidoc/default.nix:160:3:
+```
+    |
+160 |   patchPhase = with lib; ''
+    |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md
+
+asciidoc-full:
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/tools/typesetting/asciidoc/default.nix:160:3:
+```
+    |
+160 |   patchPhase = with lib; ''
+    |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md
+
+ccache:
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/development/tools/misc/ccache/default.nix:38:3:
+```
+   |
+38 |   checkPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+
+fop:
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/tools/typesetting/fop/default.nix:15:3:
+```
+   |
+15 |   buildPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/typesetting/fop/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
