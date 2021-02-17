@@ -1,17 +1,25 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] octant: 0.16.0 -> 0.17.0
-Date: Wed, 17 Feb 2021 09:06:14 +0000
-Message-ID: <113379.c780411396@nixpkgs.nixlore.dev>
-In-Reply-To: <113379@nixpkgs.nixlore.dev>
-References: <113379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos: reduce build time dependency graph
+Date: Wed, 17 Feb 2021 09:06:52 +0000
+Message-ID: <113378.rc577437568@nixpkgs.nixlore.dev>
+In-Reply-To: <113378.rc577424385@nixpkgs.nixlore.dev>
+References: <113378@nixpkgs.nixlore.dev> <113378.rc577424385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113379#issuecomment-780411396
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113378#discussion_r577437568
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> warning: missing-phase-hooks 
+> diff --git a/pkgs/development/tools/knightos/kpack/default.nix b/pkgs/development/tools/knightos/kpack/default.nix
+> @@ -12,9 +12,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "1l6bm2j45946i80qgwhrixg9sckazwb5x4051s76d3mapq9bara8";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> -
+> -  buildInputs = [ asciidoc libxslt.bin docbook_xsl ];
+> +  nativeBuildInputs = [ cmake asciidoc libxslt.bin ];
 
-Resolved
+Done.
