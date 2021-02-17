@@ -1,23 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: add targetPrefix to hardcoded references to CC=cc
-Date: Wed, 17 Feb 2021 19:28:53 +0000
-Message-ID: <113295.rc577885766@nixpkgs.nixlore.dev>
-In-Reply-To: <113295.patch.4b2c44c0a7ad@nixpkgs.nixlore.dev>
-References: <113295@nixpkgs.nixlore.dev> <113295.patch.4b2c44c0a7ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Package.mocket: 3.9.39 -> 3.9.40
+Date: Wed, 17 Feb 2021 19:29:03 +0000
+Message-ID: <113406.rc577885867@nixpkgs.nixlore.dev>
+In-Reply-To: <113406.patch.296d47d9f2c6@nixpkgs.nixlore.dev>
+References: <113406@nixpkgs.nixlore.dev> <113406.patch.296d47d9f2c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113295#discussion_r577885766
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406#discussion_r577885867
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-> @@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
->  
->    fontsPath = lib.optionalString tileMode dejavu_fonts;
->  
-> -  makeFlags = [ "prefix=${placeholder "out"}" "FORCE_CC=cc" "FORCE_CXX=c++" "HOSTCXX=c++"
-> +  makeFlags = [ "prefix=${placeholder "out"}" "FORCE_CC=${stdenv.cc.targetPrefix}cc" "FORCE_CXX=${stdenv.cc.targetPrefix}c++" "HOSTCXX=${buildPackages.stdenv.cc.targetPrefix}c++"
+> diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+> @@ -1,10 +1,9 @@
+> -{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy27
+> +{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k
+>  , decorator
+>  , http-parser
+>  , importlib-metadata
 
-You need to import `buildPackages` too, right? :)
+```suggestion
+```
