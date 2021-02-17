@@ -1,15 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: sympa-6.2.60: 1 advisory [6.1]
-Date: Wed, 17 Feb 2021 19:40:38 +0000
-Message-ID: <113503.closed.1613590838@nixpkgs.nixlore.dev>
-In-Reply-To: <113503@nixpkgs.nixlore.dev>
-References: <113503@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: terraform-0.14.6: 1 advisory [9.8]
+Date: Wed, 17 Feb 2021 19:41:44 +0000
+Message-ID: <113504.c780803831@nixpkgs.nixlore.dev>
+In-Reply-To: <113504@nixpkgs.nixlore.dev>
+References: <113504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113504#issuecomment-780803831
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+false positive
