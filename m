@@ -1,40 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-doc: 1.33.1 -> 1.33.2
-Date: Wed, 17 Feb 2021 01:22:21 +0000
-Message-ID: <113353.patch.3c064dc3a071@nixpkgs.nixlore.dev>
-In-Reply-To: <113353@nixpkgs.nixlore.dev>
-References: <113353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.26.0 -> 1.27.0
+Date: Wed, 17 Feb 2021 01:23:19 +0000
+Message-ID: <113309.r591765614@nixpkgs.nixlore.dev>
+In-Reply-To: <113309@nixpkgs.nixlore.dev>
+References: <113309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113353/commits/3c064dc3a0713d5672aaf8ce9283b2b0fb6087f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113309#pullrequestreview-591765614
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index d82c288e5aad..e9085ee0240b 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -14,7 +14,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gtk-doc";
--  version = "1.33.1";
-+  version = "1.33.2";
- 
-   format = "other";
- 
-@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "L9CjhZ60F42xbo50x7cdKfJrav/9mf38pff8S4xkEVo=";
-+    sha256 = "A6OXpazrJ05SUIO1ZPVN0xHTXOSov8UnPvUolZAv/Iw=";
-   };
- 
-   patches = [
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
