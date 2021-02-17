@@ -1,39 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Package.mocket: 3.9.39 -> 3.9.40
-Date: Wed, 17 Feb 2021 15:03:51 +0000
-Message-ID: <113406@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gerbil: remove unused bash input
+Date: Wed, 17 Feb 2021 15:03:52 +0000
+Message-ID: <113405.patch.bca95e104e20@nixpkgs.nixlore.dev>
+In-Reply-To: <113405@nixpkgs.nixlore.dev>
+References: <113405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405/commits/bca95e104e2063f92f81943a68cf837b4ee7c406
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.9.40
-
-Change log: https://github.com/mindflayer/python-mocket/releases/tag/3.9.40
-
-- Add `python3Packages.pook` to be able to run more tests
-- Python 2 compatibility layer was removed with 3.9.35
-
-Depends on #112854.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113406
-base-commit: c00f738dbb3aa30be3898f7aa3b7ac6d8889f6f0
+ pkgs/development/compilers/gerbil/build.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
+index 8297dafff8e2..3d2fd7551e67 100644
+--- a/pkgs/development/compilers/gerbil/build.nix
++++ b/pkgs/development/compilers/gerbil/build.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, gccStdenv, lib, coreutils, bash, # makeStaticLibraries,
++{ pkgs, gccStdenv, lib, coreutils,
+   openssl, zlib, sqlite, libxml2, libyaml, libmysqlclient, lmdb, leveldb, postgresql,
+   version, git-version,
+   gambit-support,
