@@ -1,29 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: add targetPrefix to hardcoded references to CC=cc
+Subject: [PATCH 0/4] hdfview: 2.14 -> 3.1.2
 Date: Wed, 17 Feb 2021 00:13:40 +0000
-Message-ID: <113295.rc577228420@nixpkgs.nixlore.dev>
-In-Reply-To: <113295.patch.223f25cf4a2c@nixpkgs.nixlore.dev>
-References: <113295@nixpkgs.nixlore.dev> <113295.patch.223f25cf4a2c@nixpkgs.nixlore.dev>
+Message-ID: <113349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113295#discussion_r577228420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113349
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/unar/default.nix b/pkgs/tools/archivers/unar/default.nix
-> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
->    postPatch = ''
->      for f in Makefile.linux ../UniversalDetector/Makefile.linux ; do
->        substituteInPlace $f \
-> -        --replace "= gcc" "=cc" \
-> +        --replace "= gcc" "=${stdenv.cc.targetPrefix}cc" \
->          --replace "= g++" "=c++" \
+###### Motivation for this change
 
-```suggestion
-        --replace "= g++" "=c++" \
-```
-```suggestion
-        --replace "= g++" "=${stdenv.cc.targetPrefix}c++" \
-```
+Major version update
+
+Open questions:
+* hdfview was the only package depending on hdf_java. Remove it?
+* Enable hdf4/hdf5's `javaSupport` by default?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113349
+base-commit: e5bb19173e2efcd9eec1c61f589b4d97f0fce4a6
