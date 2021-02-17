@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 0.9.1 -> 0.9.3
-Date: Wed, 17 Feb 2021 16:15:29 +0000
-Message-ID: <113399.c780669997@nixpkgs.nixlore.dev>
-In-Reply-To: <113399@nixpkgs.nixlore.dev>
-References: <113399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zasm: 4.2.6 -> 4.4.7, fix darwin build and cross-compilation
+Date: Wed, 17 Feb 2021 16:15:33 +0000
+Message-ID: <113402.c780670043@nixpkgs.nixlore.dev>
+In-Reply-To: <113402@nixpkgs.nixlore.dev>
+References: <113402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113399#issuecomment-780669997
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113402#issuecomment-780670043
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the bot hit an issue with cvxpy on aarch64: https://hydra.nixos.org/job/nixpkgs/trunk/python38Packages.cvxpy.aarch64-linux. ~We may need to disable a test there.~ (When I wrote that I only saw the one test that was off by only a very small amount. I agree the first failure is more concerning).
+I believe I have a compromise. `libs-src` will be fetched with `fetchFromGitHub` but `src` will be fetched with `fetchurl`.
