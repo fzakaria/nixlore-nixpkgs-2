@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: minor cleanup
-Date: Wed, 17 Feb 2021 15:05:38 +0000
-Message-ID: <113400.rc577686841@nixpkgs.nixlore.dev>
-In-Reply-To: <113400.patch.6cebd9e1508a@nixpkgs.nixlore.dev>
-References: <113400@nixpkgs.nixlore.dev> <113400.patch.6cebd9e1508a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wget2: init at 1.99.2
+Date: Wed, 17 Feb 2021 15:05:58 +0000
+Message-ID: <113079.merged.1613574358@nixpkgs.nixlore.dev>
+In-Reply-To: <113079@nixpkgs.nixlore.dev>
+References: <113079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113400#discussion_r577686841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113079
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/logrotate/default.nix b/pkgs/tools/system/logrotate/default.nix
-> @@ -14,27 +14,21 @@ stdenv.mkDerivation rec {
-> [...]
-> -    sed -i -e 's,[a-z/]\+mail,${mailutils}/bin/mail,' configure.ac
-> -    ''}
-> -  '';
-> -
-> -  autoreconfPhase = ''
-> -    ./autogen.sh
-> -  '';
-> +  configureFlags = [
-
-Maybe we should add strictDeps?
+Merged into master as 6e442e963343469bf4ed3915bfa9090b9cbdd026.
