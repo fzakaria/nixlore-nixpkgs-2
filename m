@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwanalyzer: init at 1.4.3
-Date: Wed, 17 Feb 2021 13:17:17 +0000
-Message-ID: <109842.merged.1613567837@nixpkgs.nixlore.dev>
-In-Reply-To: <109842@nixpkgs.nixlore.dev>
-References: <109842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] cawbird: 1.2.1 -> 1.3.2
+Date: Wed, 17 Feb 2021 15:52:15 +0000
+Message-ID: <109946.r592345801@nixpkgs.nixlore.dev>
+In-Reply-To: <109946@nixpkgs.nixlore.dev>
+References: <109946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109946#pullrequestreview-592345801
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc3adcc21fab63bc05e14ee1c34a15c8e511a128.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 109946 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- cawbird
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
