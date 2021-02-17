@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 99: nomad-0.11.8: 1 advisory [7.5]
-Date: Wed, 17 Feb 2021 18:29:34 +0000
-Message-ID: <113476@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 99: nomad-0.12.9: 1 advisory [7.5]
+Date: Wed, 17 Feb 2021 18:29:35 +0000
+Message-ID: <113477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113477
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Cc @pradeepchhetri
 Cc @rushmorem
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113476
+GitHub: https://github.com/NixOS/nixpkgs/issues/113477
