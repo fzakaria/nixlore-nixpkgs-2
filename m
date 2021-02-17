@@ -1,18 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gambit: refactor
+Subject: Vulnerability roundup 99: samba-4.12.11: 2 advisories [8.8]
 Date: Wed, 17 Feb 2021 19:33:48 +0000
-Message-ID: <113405.rc577888727@nixpkgs.nixlore.dev>
-In-Reply-To: <113405.patch.51d59ef7d7d0@nixpkgs.nixlore.dev>
-References: <113405@nixpkgs.nixlore.dev> <113405.patch.51d59ef7d7d0@nixpkgs.nixlore.dev>
+Message-ID: <113499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#discussion_r577888727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113499
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -83,15 +84,15 @@ gccStdenv.mkDerivation rec {
+[search](https://search.nix.gsc.io/?q=samba&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=samba+in%3Apath&type=Code)
 
-/usr/local/opt/openssl@1.1/lib 3 lines above here does not match anything and should be removed or fixed.
+* [ ] [CVE-2018-1057](https://nvd.nist.gov/vuln/detail/CVE-2018-1057) CVSSv3=8.8 (nixos-20.09)
+* [ ] [CVE-2018-1050](https://nvd.nist.gov/vuln/detail/CVE-2018-1050) CVSSv3=4.3 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 95ce0f52ec1.
+
+Cc @aneeshusa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113499
