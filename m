@@ -1,97 +1,31 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.hashicorp.terraform: init at 2.6.0
-Date: Wed, 17 Feb 2021 15:40:30 +0000
-Message-ID: <113409.patch.dcc609c9b1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <113409@nixpkgs.nixlore.dev>
-References: <113409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipses.plugins.freemarker: init at 1.5.305
+Date: Wed, 17 Feb 2021 15:42:26 +0000
+Message-ID: <113410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113409/commits/dcc609c9b1ddbdf4ff9b0bfce7c3093bc5454cac
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113410
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix       |  2 ++
- .../vscode-extensions/terraform/default.nix   | 25 +++++++++++++++++++
- .../terraform/fix-terraform-ls.patch          | 25 +++++++++++++++++++
- 3 files changed, 52 insertions(+)
- create mode 100644 pkgs/misc/vscode-extensions/terraform/default.nix
- create mode 100644 pkgs/misc/vscode-extensions/terraform/fix-terraform-ls.patch
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 60048e16192d..8c8e646964d7 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -357,6 +357,8 @@ let
-         };
-       };
- 
-+      hashicorp.terraform = callPackage ./terraform {};
-+
-       hookyqr.beautify = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "beautify";
-diff --git a/pkgs/misc/vscode-extensions/terraform/default.nix b/pkgs/misc/vscode-extensions/terraform/default.nix
-new file mode 100644
-index 000000000000..16a3c7477cdc
---- /dev/null
-+++ b/pkgs/misc/vscode-extensions/terraform/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchurl, vscode-utils, terraform-ls }:
-+vscode-utils.buildVscodeMarketplaceExtension rec {
-+  mktplcRef = {
-+    name = "terraform";
-+    publisher = "hashicorp";
-+    version = "2.6.0";
-+  };
-+
-+  vsix = fetchurl {
-+    name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
-+    url = "https://github.com/hashicorp/vscode-terraform/releases/download/v${mktplcRef.version}/terraform-${mktplcRef.version}.vsix";
-+    sha256 = "1zg90x2asl6gakd2w8fn4imllqgrzdb1dn3728s63blmml42a1xp";
-+  };
-+
-+  patches = [ ./fix-terraform-ls.patch ];
-+
-+  postPatch = ''
-+    substituteInPlace out/extension.js --replace TERRAFORM-LS-PATH ${terraform-ls}/bin/terraform-ls
-+  '';
-+
-+  meta = with lib; {
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rhoriguchi ];
-+  };
-+}
-diff --git a/pkgs/misc/vscode-extensions/terraform/fix-terraform-ls.patch b/pkgs/misc/vscode-extensions/terraform/fix-terraform-ls.patch
-new file mode 100644
-index 000000000000..84a626b17deb
---- /dev/null
-+++ b/pkgs/misc/vscode-extensions/terraform/fix-terraform-ls.patch
-@@ -0,0 +1,25 @@
-+diff --git a/out/extension.js b/out/extension.js
-+index 1de8aab..e2b3a3e 100644
-+--- a/out/extension.js
-++++ b/out/extension.js
-+@@ -204,19 +204,7 @@ function pathToBinary() {
-+         if (!_pathToBinaryPromise) {
-+             let command = vscodeUtils_1.config('terraform').get('languageServer.pathToBinary');
-+             if (!command) { // Skip install/upgrade if user has set custom binary path
-+-                const installDir = `${extensionPath}/lsp`;
-+-                const installer = new languageServerInstaller_1.LanguageServerInstaller();
-+-                try {
-+-                    yield installer.install(installDir);
-+-                }
-+-                catch (err) {
-+-                    vscode.window.showErrorMessage(err);
-+-                    throw err;
-+-                }
-+-                finally {
-+-                    yield installer.cleanupZips(installDir);
-+-                }
-+-                command = `${installDir}/terraform-ls`;
-++                command = 'TERRAFORM-LS-PATH';
-+             }
-+             _pathToBinaryPromise = Promise.resolve(command);
-+         }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113410
+base-commit: 3df15d03be45792e669c54619bde9341771cd821
