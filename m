@@ -1,33 +1,32 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boringssl: fix aarch64-linux build
-Date: Wed, 17 Feb 2021 08:12:14 +0000
-Message-ID: <113377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boringssl: fix aarch64-linux build
+Date: Wed, 17 Feb 2021 08:12:15 +0000
+Message-ID: <113377.patch.a9e51112e8d4@nixpkgs.nixlore.dev>
+In-Reply-To: <113377@nixpkgs.nixlore.dev>
+References: <113377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113377/commits/a9e51112e8d45d241158c4485a55b91fc5d43b98
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's nice to have boringssl not broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113377
-base-commit: e3a0547536548e379ad9782dd0aa82c08e2411e4
+ pkgs/development/libraries/boringssl/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
+index 7019d39b16c7..aa3eeef48a55 100644
+--- a/pkgs/development/libraries/boringssl/default.nix
++++ b/pkgs/development/libraries/boringssl/default.nix
+@@ -15,6 +15,9 @@ stdenv.mkDerivation {
+ 
+   makeFlags = [ "GOCACHE=$(TMPDIR)/go-cache" ];
+ 
++  # CMAKE_OSX_ARCHITECTURES is set to x86_64 by Nix, but it confuses boringssl on aarch64-linux.
++  cmakeFlags = lib.optionals (stdenv.isLinux) [ "-DCMAKE_OSX_ARCHITECTURES=" ];
++
+   installPhase = ''
+     mkdir -p $bin/bin $out/include $out/lib
+ 
