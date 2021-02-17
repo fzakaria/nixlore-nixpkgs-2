@@ -1,23 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 99: kanboard-1.2.18: 1 advisory [4.3]
-Date: Wed, 17 Feb 2021 18:29:16 +0000
-Message-ID: <113459@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 99: keycloak-11.0.3: 1 advisory [5.4]
+Date: Wed, 17 Feb 2021 18:29:17 +0000
+Message-ID: <113460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113460
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=kanboard&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kanboard+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=keycloak&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=keycloak+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-1003020](https://nvd.nist.gov/vuln/detail/CVE-2019-1003020) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2020-1725](https://nvd.nist.gov/vuln/detail/CVE-2020-1725) CVSSv3=5.4 (nixos-20.09)
 
-Scanned versions: nixos-unstable: 64b46178838.
+Scanned versions: nixos-20.09: 95ce0f52ec1.
 
-Cc @fpletz
-Cc @lheckemann
+Cc @ngerstle
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113459
+GitHub: https://github.com/NixOS/nixpkgs/issues/113460
