@@ -1,21 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gambit: refactor
-Date: Wed, 17 Feb 2021 19:33:21 +0000
-Message-ID: <113405.rc577888419@nixpkgs.nixlore.dev>
-In-Reply-To: <113405.patch.51d59ef7d7d0@nixpkgs.nixlore.dev>
-References: <113405@nixpkgs.nixlore.dev> <113405.patch.51d59ef7d7d0@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 99: oauth2-proxy-6.0.0: 1 advisory [6.1]
+Date: Wed, 17 Feb 2021 19:33:37 +0000
+Message-ID: <113489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#discussion_r577888419
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113489
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -25,10 +25,11 @@ gccStdenv.mkDerivation rec {
->    inherit src version git-version;
+[search](https://search.nix.gsc.io/?q=oauth2-proxy&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=oauth2-proxy+in%3Apath&type=Code)
 
-```suggestion
-  inherit version git-version;
-```
+* [ ] [CVE-2021-21291](https://nvd.nist.gov/vuln/detail/CVE-2021-21291) CVSSv3=6.1 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 95ce0f52ec1.
+
+Cc @kalbasit
+Cc @knl
+Cc @yorickvp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113489
