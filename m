@@ -1,27 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: minor cleanup
-Date: Wed, 17 Feb 2021 20:08:07 +0000
-Message-ID: <113400.rc577909867@nixpkgs.nixlore.dev>
-In-Reply-To: <113400.rc577686841@nixpkgs.nixlore.dev>
-References: <113400@nixpkgs.nixlore.dev> <113400.rc577686841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.linode-api: 4.1.8b1 -> 5.0.0
+Date: Wed, 17 Feb 2021 20:10:52 +0000
+Message-ID: <113511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113400#discussion_r577909867
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/logrotate/default.nix b/pkgs/tools/system/logrotate/default.nix
-> @@ -14,27 +14,21 @@ stdenv.mkDerivation rec {
-> [...]
-> -    sed -i -e 's,[a-z/]\+mail,${mailutils}/bin/mail,' configure.ac
-> -    ''}
-> -  '';
-> -
-> -  autoreconfPhase = ''
-> -    ./autogen.sh
-> -  '';
-> +  configureFlags = [
+###### Motivation for this change
+Update to latest upstream release 5.0.0
 
-@SuperSandro2000 sorry, busy day... I'll have to look into `strictDeps` as I haven't worked with them yet. Thanks for the suggestion and merge!
+Switch to `pytestCheckHook` additionally.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113511
+base-commit: ab82f50e87e97fc29c6c706f1783067ed50fb6da
