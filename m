@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
-Date: Wed, 17 Feb 2021 07:23:15 +0000
-Message-ID: <113304.c780361334@nixpkgs.nixlore.dev>
-In-Reply-To: <113304@nixpkgs.nixlore.dev>
-References: <113304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailnag: 2.1.0 -> 2.2.0
+Date: Wed, 17 Feb 2021 07:25:58 +0000
+Message-ID: <113277.merged.1613546758@nixpkgs.nixlore.dev>
+In-Reply-To: <113277@nixpkgs.nixlore.dev>
+References: <113277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#issuecomment-780361334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113277
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you mark the package broken on aarch64? Or not. Not sure why ofborg failed and the other bot not.
-
-There ware a issue with the tests on Darwin. Could be the same now with aarch64.
+Merged into master as 43e4e676967a7372fb5f880ce58a28cfabf68052.
