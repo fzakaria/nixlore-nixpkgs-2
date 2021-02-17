@@ -1,32 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] refind: 0.12.0 -> 0.13.0
-Date: Wed, 17 Feb 2021 01:08:03 +0000
-Message-ID: <113328.rc577250967@nixpkgs.nixlore.dev>
-In-Reply-To: <113328.patch.a68097f579d2@nixpkgs.nixlore.dev>
-References: <113328@nixpkgs.nixlore.dev> <113328.patch.a68097f579d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtrt: init at 61884fb
+Date: Wed, 17 Feb 2021 01:15:42 +0000
+Message-ID: <113352.c780226750@nixpkgs.nixlore.dev>
+In-Reply-To: <113352@nixpkgs.nixlore.dev>
+References: <113352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113328#discussion_r577250967
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113352#issuecomment-780226750
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
-> @@ -14,17 +14,17 @@ in
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "refind";
-> -  version = "0.12.0";
-> +  version = "0.13.0";
->    srcName = "refind-src-${version}";
->  
->    src = fetchurl {
->      url = "mirror://sourceforge/project/refind/${version}/${srcName}.tar.gz";
+Result of `nixpkgs-review pr 113352` at 9e742f5a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    url = "mirror://sourceforge/project/refind/${version}/${srcName}.tar.gz";
+  1 package built:
+
+- xtrt <https://gist.github.com/e81bfc80a9d72a735246ac343c4a0adb>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/archivers/xtrt/default.nix:23:3:
 ```
-```suggestion
-    url = "mirror://sourceforge/project/refind/${version}/refind-src-${version}".tar.gz";
+   |
+23 |   installPhase = ''
+   |   ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/tools/archivers/xtrt/default.nix:14:3:
+```
+   |
+14 |   patchPhase = ''
+   |   ^
 ```
