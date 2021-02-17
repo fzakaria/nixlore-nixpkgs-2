@@ -1,17 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: add targetPrefix to hardcoded references to CC=cc
-Date: Wed, 17 Feb 2021 18:10:14 +0000
-Message-ID: <113295.r592484308@nixpkgs.nixlore.dev>
-In-Reply-To: <113295@nixpkgs.nixlore.dev>
-References: <113295@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 18:10:45 +0000
+Message-ID: <113295.rc577833396@nixpkgs.nixlore.dev>
+In-Reply-To: <113295.rc577228019@nixpkgs.nixlore.dev>
+References: <113295@nixpkgs.nixlore.dev> <113295.rc577228019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113295#pullrequestreview-592484308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113295#discussion_r577833396
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/java/junixsocket/default.nix b/pkgs/development/libraries/java/junixsocket/default.nix
+> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+>    ANT_ARGS =
+>      # Note that our OpenJDK on Darwin is currently 32-bit, so we have to build a 32-bit dylib.
+>      (if stdenv.is64bit then [ "-Dskip32=true" ] else [ "-Dskip64=true" ])
+> -    ++ [ "-Dgcc=cc" "-Dant.build.javac.source=1.6" ]
+> +    ++ [ "-Dgcc=${stdenv.cc.targetPrefix}cc" "-Dant.build.javac.source=1.6" ]
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+I  think it's fine. :)
