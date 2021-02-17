@@ -1,15 +1,27 @@
 From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kubernetes-helm: support plugins
-Date: Wed, 17 Feb 2021 20:27:17 +0000
-Message-ID: <106901.r592595456@nixpkgs.nixlore.dev>
-In-Reply-To: <106901@nixpkgs.nixlore.dev>
-References: <106901@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 20:28:18 +0000
+Message-ID: <106901.rc577921473@nixpkgs.nixlore.dev>
+In-Reply-To: <106901.rc577920627@nixpkgs.nixlore.dev>
+References: <106901@nixpkgs.nixlore.dev> <106901.rc577920627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106901#pullrequestreview-592595456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106901#discussion_r577921473
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/default.nix b/pkgs/applications/networking/cluster/helm/plugins/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  helm-diff = buildHelmPlugin {
+> +    name = "helm-diff";
+> +    url = "https://github.com/databus23/helm-diff/releases/download/v3.1.3/helm-diff-linux.tgz";
+> +    sha256 = "sha256-oGmBPcCyUgq2YD4+CkGrbf6/JhzXJjmkaiqX/3a03aE=";
+> +  };
+> +
+> +  helm-secrets = buildHelmPlugin {
+
+Removing `hooks` might be unnecessary but we should wrap `getopt` and `sops`.
