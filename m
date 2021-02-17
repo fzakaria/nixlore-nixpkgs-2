@@ -1,19 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] taskwarrior: 2.5.2 -> 2.5.3
-Date: Wed, 17 Feb 2021 22:04:09 +0000
-Message-ID: <113056.c780884713@nixpkgs.nixlore.dev>
-In-Reply-To: <113056@nixpkgs.nixlore.dev>
-References: <113056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 1.5.0 -> 1.6.0
+Date: Wed, 17 Feb 2021 22:05:06 +0000
+Message-ID: <113518.merged.1613599506@nixpkgs.nixlore.dev>
+In-Reply-To: <113518@nixpkgs.nixlore.dev>
+References: <113518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113056#issuecomment-780884713
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113518
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also the test fails because the program behind `/usr/bin/env` in run_all script is not available.
-> 
-> That is still not fixed.
-
-Yeah, there's actually a bunch of files in the test folder with usr/bin/env shebangs and were only working because I'm not using sandboxes yet.  I'll re-request review when I think I have it fixed.
+Merged into master as a7251011a677cee38eb81d0b57a28f82f0f84253.
