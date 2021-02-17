@@ -1,17 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses.plugins.freemarker: init at 1.5.305
-Date: Wed, 17 Feb 2021 20:39:40 +0000
-Message-ID: <113410.c780838880@nixpkgs.nixlore.dev>
-In-Reply-To: <113410@nixpkgs.nixlore.dev>
-References: <113410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topgrade: 6.5.1 -> 6.5.2
+Date: Wed, 17 Feb 2021 20:40:22 +0000
+Message-ID: <113512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113410#issuecomment-780838880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113512
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! I simplified the description and rebased to master in [1692303](https://github.com/NixOS/nixpkgs/commit/1692303551f117aba278a4cae338c147aab40ab8).
+###### Motivation for this change
 
-I really don't like that practice of you. If you do a typo or something wrong in meta you break ofborg for a lot of people. Force pushing to PRs is a better solution.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113512
+base-commit: 29acad708dc8e8ef10ec7811e154f14924302e34
