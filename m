@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtpms: init at 0.7.4
-Date: Wed, 17 Feb 2021 08:04:06 +0000
-Message-ID: <113361.c780379295@nixpkgs.nixlore.dev>
-In-Reply-To: <113361@nixpkgs.nixlore.dev>
-References: <113361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ponyc: 0.38.1 -> 0.38.3
+Date: Wed, 17 Feb 2021 08:04:11 +0000
+Message-ID: <113234.r591922089@nixpkgs.nixlore.dev>
+In-Reply-To: <113234@nixpkgs.nixlore.dev>
+References: <113234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113361#issuecomment-780379295
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113234#pullrequestreview-591922089
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is part of #113362 as https://github.com/NixOS/nixpkgs/pull/113362/commits/97d29044a88eedd8e6b342b60d73e44836bdf36d
+Approved.
+
+LGTM. Thanks for fixing the unquoted URLs as well!
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
