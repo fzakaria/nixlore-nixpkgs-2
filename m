@@ -1,25 +1,24 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] knightos: reduce build time dependency graph
-Date: Wed, 17 Feb 2021 09:06:52 +0000
-Message-ID: <113378.rc577437568@nixpkgs.nixlore.dev>
-In-Reply-To: <113378.rc577424385@nixpkgs.nixlore.dev>
-References: <113378@nixpkgs.nixlore.dev> <113378.rc577424385@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 09:07:00 +0000
+Message-ID: <113378.rc577437707@nixpkgs.nixlore.dev>
+In-Reply-To: <113378.rc577433966@nixpkgs.nixlore.dev>
+References: <113378@nixpkgs.nixlore.dev> <113378.rc577433966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113378#discussion_r577437568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113378#discussion_r577437707
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/knightos/kpack/default.nix b/pkgs/development/tools/knightos/kpack/default.nix
-> @@ -12,9 +12,7 @@ stdenv.mkDerivation rec {
->      sha256 = "1l6bm2j45946i80qgwhrixg9sckazwb5x4051s76d3mapq9bara8";
+> diff --git a/pkgs/development/tools/knightos/kimg/default.nix b/pkgs/development/tools/knightos/kimg/default.nix
+> @@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "040782k3rh2a5mhbfgr9gnbfis0wgxvi27vhfn7l35vrr12sw1l3";
 >    };
 >  
-> -  nativeBuildInputs = [ cmake ];
-> -
-> -  buildInputs = [ asciidoc libxslt.bin docbook_xsl ];
-> +  nativeBuildInputs = [ cmake asciidoc libxslt.bin ];
+> -  nativeBuildInputs = [ cmake asciidoc ];
+> +  strictDeps = true;
+> +  nativeBuildInputs = [ cmake libxslt.bin asciidoc ];
 
 Done.
