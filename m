@@ -1,27 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microscheme: refactor, fix build on darwin and cross-compilation
-Date: Wed, 17 Feb 2021 07:37:14 +0000
-Message-ID: <113369.rc577383876@nixpkgs.nixlore.dev>
-In-Reply-To: <113369.rc577381305@nixpkgs.nixlore.dev>
-References: <113369@nixpkgs.nixlore.dev> <113369.rc577381305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.uucp: 11.0.0 -> 13.0.0
+Date: Wed, 17 Feb 2021 07:38:05 +0000
+Message-ID: <113311.rc577384365@nixpkgs.nixlore.dev>
+In-Reply-To: <113311.patch.83f9f271afe9@nixpkgs.nixlore.dev>
+References: <113311@nixpkgs.nixlore.dev> <113311.patch.83f9f271afe9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113369#discussion_r577383876
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113311#discussion_r577384365
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/microscheme/default.nix b/pkgs/development/compilers/microscheme/default.nix
-> @@ -1,21 +1,24 @@
+> diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
+> @@ -1,30 +1,45 @@
 > [...]
-> -
-> -  installPhase = ''
-> -    make install PREFIX=$out
-> +  postPatch = ''
-> +    substituteInPlace makefile --replace gcc ${stdenv.cc.targetPrefix}cc
->    '';
+>    webpage = "https://erratique.ch/software/${pname}";
+> +  minimumOCamlVersion = "4.03";
+> +  doCheck = true;
+>  in
 >  
-> +  nativeBuildInputs = [ makeWrapper vim ];
+> -assert lib.versionAtLeast ocaml.version "4.01";
+> +assert lib.assertMsg (lib.versionAtLeast ocaml.version minimumOCamlVersion)
+> +  "${pname} needs at least OCaml ${minimumOCamlVersion}";
 
-Yeah the build script calls `xxd`. Is there a more minimal way to provide this?
+It seems that now `nix-env -qaP` unconditionally outputs:
+
+> trace: uucp needs at least OCaml 4.03
