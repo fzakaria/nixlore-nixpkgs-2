@@ -1,41 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.vyper: 0.2.8 -> 0.2.10
-Date: Wed, 17 Feb 2021 23:21:58 +0000
-Message-ID: <113529.c780919379@nixpkgs.nixlore.dev>
-In-Reply-To: <113529@nixpkgs.nixlore.dev>
-References: <113529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upwork: 5.4.9.6 -> 5.5.0.1
+Date: Wed, 17 Feb 2021 23:22:09 +0000
+Message-ID: <113532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113529#issuecomment-780919379
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113532
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113529` at b1b9b921 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+###### Things done
 
-- python37Packages.vyper <https://gist.github.com/8b10e40c34dedb16378ce18e5388e06f>
-- vyper <https://gist.github.com/a9b044c9ce2fabfa0159ad0c6d82dcb2> (python38Packages.vyper)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `pytest_xdist`.
-Near pkgs/development/compilers/vyper/default.nix:2:17:
-```
-  |
-2 | , pycryptodome, pytest_xdist, pytestcov, recommonmark, semantic-version, sphinx
-  |                 ^
-```
-- warning: unused-argument
-
-Unused argument: `pytestcov`.
-Near pkgs/development/compilers/vyper/default.nix:2:31:
-```
-  |
-2 | , pycryptodome, pytest_xdist, pytestcov, recommonmark, semantic-version, sphinx
-  |                               ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113532
+base-commit: c085a3f1d0aff41026edad2709920c7736e6773c
