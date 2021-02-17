@@ -1,39 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] pythonPackages.intake: disable failing test on darwin
-Date: Wed, 17 Feb 2021 22:15:16 +0000
-Message-ID: <113522.patch.d14fd98e799e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] pythonPackages.jupyterhub: mark broken on darwin
+Date: Wed, 17 Feb 2021 22:15:17 +0000
+Message-ID: <113522.patch.c3fa2657af5c@nixpkgs.nixlore.dev>
 In-Reply-To: <113522@nixpkgs.nixlore.dev>
 References: <113522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113522/commits/d14fd98e799e16876a1fd434f16bf27e76baf78e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113522/commits/c3fa2657af5c0b6faea923f00c4824735c142b8c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/intake/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/jupyterhub/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-index f3f8c96a6f44..32a56c3e95d7 100644
---- a/pkgs/development/python-modules/intake/default.nix
-+++ b/pkgs/development/python-modules/intake/default.nix
-@@ -24,7 +24,6 @@
- buildPythonPackage rec {
-   pname = "intake";
-   version = "0.6.0";
--
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-@@ -73,7 +72,7 @@ buildPythonPackage rec {
-     "http"
- 
-     # broken test
--    "test_read_pattern_with"
-+    "test_read_pattern"
-   ];
- 
-   meta = with lib; {
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+index 85f07b182d8b..108d11853f05 100644
+--- a/pkgs/development/python-modules/jupyterhub/default.nix
++++ b/pkgs/development/python-modules/jupyterhub/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , pythonOlder
+ , fetchPypi
+@@ -155,5 +156,7 @@ buildPythonPackage rec {
+     homepage = "https://jupyter.org/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ixxie cstrahan ];
++    # E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
++    broken = stdenv.isDarwin;
+   };
+ }
