@@ -1,27 +1,53 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cliff: 3.6.0 -> 3.7.0
-Date: Wed, 17 Feb 2021 21:08:33 +0000
-Message-ID: <113514.c780854402@nixpkgs.nixlore.dev>
-In-Reply-To: <113514@nixpkgs.nixlore.dev>
-References: <113514@nixpkgs.nixlore.dev>
+Subject: mysqltuner: add basic_passwords.txt
+Date: Wed, 17 Feb 2021 21:10:42 +0000
+Message-ID: <113517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113514#issuecomment-780854402
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113517
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113514` at 1d62ff78 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+When running mysqltuner, it says:
 
-  4 packages marked as broken and skipped:
+```
+-------- Security Recommendations ------------------------------------------------------------------
+...
+[!!] There is no basic password file list!
+```
 
-- python37Packages.optuna
-- python38Packages.optuna
-- python39Packages.cliff
-- python39Packages.optuna
+So i suggest to add `basic_passwords.txt` to the package that in included in the projects repo.
 
-  2 packages built:
+https://github.com/major/MySQLTuner-perl/blob/master/basic_passwords.txt
 
-- python37Packages.cliff <https://gist.github.com/ed13053b8063891ff344f0a8b3335ce3>
-- python38Packages.cliff <https://gist.github.com/413de40d702a204d7f561dcb1615ac68>
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@peterhoeg
+
+**Metadata**
+used with `nix run -f channel:nixos-unstable mysqltuner -c mysqltuner`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113517
