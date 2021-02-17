@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Racket CS
-Date: Mon, 15 Feb 2021 02:59:06 +0000
-Message-ID: <102704.closed.1613357946@nixpkgs.nixlore.dev>
-In-Reply-To: <102704@nixpkgs.nixlore.dev>
-References: <102704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: restore ability to easily view the container output in the logs
+Date: Wed, 17 Feb 2021 12:54:48 +0000
+Message-ID: <102769.c780537130@nixpkgs.nixlore.dev>
+In-Reply-To: <102769@nixpkgs.nixlore.dev>
+References: <102769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102704
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102769#issuecomment-780537130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please do not merge master into a PR.
