@@ -1,37 +1,34 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.uucp: use throw instead of lib.assertMsg
-Date: Wed, 17 Feb 2021 17:04:37 +0000
-Message-ID: <113416.patch.c521f3a70bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <113416@nixpkgs.nixlore.dev>
-References: <113416@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.psmt2-frontend:_0.2_=E2=86=92_0.3.1?=
+Date: Wed, 17 Feb 2021 17:06:08 +0000
+Message-ID: <113417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113416/commits/c521f3a70bfc9e3cede90bc68cc296d90cafa491
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113417
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the uucp evaluation fail silently for nix-env -qaP
-ocaml-ng.ocamlPackages_4_02, as throw messages are not printed to
-stderr.
----
- pkgs/development/ocaml-modules/uucp/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
-index 433e3f9cb106..bb70ff6a4b7e 100644
---- a/pkgs/development/ocaml-modules/uucp/default.nix
-+++ b/pkgs/development/ocaml-modules/uucp/default.nix
-@@ -8,8 +8,9 @@ let
-   doCheck = true;
- in
- 
--assert lib.assertMsg (lib.versionAtLeast ocaml.version minimumOCamlVersion)
--  "${pname} needs at least OCaml ${minimumOCamlVersion}";
-+if !(lib.versionAtLeast ocaml.version minimumOCamlVersion)
-+then builtins.throw "${pname} needs at least OCaml ${minimumOCamlVersion}"
-+else
- 
- stdenv.mkDerivation {
- 
+Use Dune 2.
+Required by latest version of alt-ergo.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113417
+base-commit: 29acad708dc8e8ef10ec7811e154f14924302e34
