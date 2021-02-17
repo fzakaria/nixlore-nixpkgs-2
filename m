@@ -1,27 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kidd" <kidd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.uucp: 11.0.0 -> 13.0.0
-Date: Wed, 17 Feb 2021 15:58:28 +0000
-Message-ID: <113311.rc577732453@nixpkgs.nixlore.dev>
-In-Reply-To: <113311.rc577384365@nixpkgs.nixlore.dev>
-References: <113311@nixpkgs.nixlore.dev> <113311.rc577384365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metabase: 0.37.8 -> 0.38.0
+Date: Wed, 17 Feb 2021 15:58:55 +0000
+Message-ID: <113411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113311#discussion_r577732453
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113411
+X-GitHub-Login: kidd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
-> @@ -1,30 +1,45 @@
-> [...]
->    webpage = "https://erratique.ch/software/${pname}";
-> +  minimumOCamlVersion = "4.03";
-> +  doCheck = true;
->  in
->  
-> -assert lib.versionAtLeast ocaml.version "4.01";
-> +assert lib.assertMsg (lib.versionAtLeast ocaml.version minimumOCamlVersion)
-> +  "${pname} needs at least OCaml ${minimumOCamlVersion}";
+###### Motivation for this change
 
-What about `nix-env -qaP -f ~/src/nix/nixpkgs -A ocaml-ng.ocamlPackages_4_02 > /dev/null`?
+update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113411
+base-commit: f1bb633034222cc151d92dffe9dba438016c9e68
