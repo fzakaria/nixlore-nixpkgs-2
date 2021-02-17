@@ -1,26 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: properly configure mariadb for galera recovery
-Date: Wed, 17 Feb 2021 20:50:49 +0000
-Message-ID: <113487.rc577934215@nixpkgs.nixlore.dev>
-In-Reply-To: <113487.rc577925952@nixpkgs.nixlore.dev>
-References: <113487@nixpkgs.nixlore.dev> <113487.rc577925952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 2.0 -> 2.1
+Date: Wed, 17 Feb 2021 20:52:04 +0000
+Message-ID: <113488.c780845421@nixpkgs.nixlore.dev>
+In-Reply-To: <113488@nixpkgs.nixlore.dev>
+References: <113488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113487#discussion_r577934215
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113488#issuecomment-780845421
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -375,6 +375,18 @@ in
->            fi
->          '';
->  
-> +        script = ''
-> +          # https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/#systemd-and-galera-recovery
-> +          if test -n "''${_WSREP_START_POSITION}"; then
-> +            if test -e "${cfg.package}/bin/galera_recovery"; then
-> +              VAR=`cd ${cfg.package}/bin/..; ${cfg.package}/bin/galera_recovery`; [ $? -eq 0 ] && export _WSREP_START_POSITION=$VAR || exit 1
+Result of `nixpkgs-review pr 113488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the suggestion @SuperSandro2000. I have applied, tested, and pushed it :+1:
+  1 package built:
+
+- oneDNN
