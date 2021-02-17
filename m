@@ -1,31 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-sha: init at 1.13
-Date: Wed, 17 Feb 2021 12:14:39 +0000
-Message-ID: <113221.rc577562377@nixpkgs.nixlore.dev>
-In-Reply-To: <113221.patch.ab441379e173@nixpkgs.nixlore.dev>
-References: <113221@nixpkgs.nixlore.dev> <113221.patch.ab441379e173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyserial: patches for RFC2217
+Date: Wed, 17 Feb 2021 12:17:23 +0000
+Message-ID: <113388.r592132192@nixpkgs.nixlore.dev>
+In-Reply-To: <113388@nixpkgs.nixlore.dev>
+References: <113388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113221#discussion_r577562377
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113388#pullrequestreview-592132192
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/sha/default.nix b/pkgs/development/ocaml-modules/sha/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  doCheck = true;
-> +  checkInputs = [ ounit ];
-> +
-> +  meta = with lib; {
-> +    description = "Binding for SHA interface code in OCaml";
-> +    maintainers = [ arthurteisseire ];
+Approved.
 
-Otherwise evaluation fails:
+Absolutely approve for reasons mentioned in IRC a while. Downstreams are free to patch in fixes that upstream doesn't or hasn't merged yet.
 
-```suggestion
-    maintainers = [ maintainers.arthurteisseire ];
-```
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
