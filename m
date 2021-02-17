@@ -1,77 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.furl: fix build
-Date: Wed, 17 Feb 2021 15:03:56 +0000
-Message-ID: <113406.patch.af7571fab41d@nixpkgs.nixlore.dev>
-In-Reply-To: <113406@nixpkgs.nixlore.dev>
-References: <113406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: minor cleanup
+Date: Wed, 17 Feb 2021 15:05:38 +0000
+Message-ID: <113400.rc577686841@nixpkgs.nixlore.dev>
+In-Reply-To: <113400.patch.6cebd9e1508a@nixpkgs.nixlore.dev>
+References: <113400@nixpkgs.nixlore.dev> <113400.patch.6cebd9e1508a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406/commits/af7571fab41d58751222cafa17571906115f57cc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113400#discussion_r577686841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/furl/default.nix           | 40 +++++++++++++++----
- 1 file changed, 32 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/tools/system/logrotate/default.nix b/pkgs/tools/system/logrotate/default.nix
+> @@ -14,27 +14,21 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sed -i -e 's,[a-z/]\+mail,${mailutils}/bin/mail,' configure.ac
+> -    ''}
+> -  '';
+> -
+> -  autoreconfPhase = ''
+> -    ./autogen.sh
+> -  '';
+> +  configureFlags = [
 
-diff --git a/pkgs/development/python-modules/furl/default.nix b/pkgs/development/python-modules/furl/default.nix
-index 72089da11e10..da52bfb8fbcd 100644
---- a/pkgs/development/python-modules/furl/default.nix
-+++ b/pkgs/development/python-modules/furl/default.nix
-@@ -1,4 +1,12 @@
--{ lib, buildPythonPackage, fetchPypi, flake8, six, orderedmultidict, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, flake8
-+, orderedmultidict
-+, pytestCheckHook
-+, six
-+}:
- 
- buildPythonPackage rec {
-   pname = "furl";
-@@ -9,17 +17,33 @@ buildPythonPackage rec {
-     sha256 = "08dnw3bs1mk0f1ccn466a5a7fi1ivwrp0jspav9arqpf3wd27q60";
-   };
- 
--  checkInputs = [ flake8 pytest ];
-+  patches = [
-+    (fetchpatch {
-+      name = "tests_overcome_bpo42967.patch";
-+      url = "https://github.com/gruns/furl/files/6030371/tests_overcome_bpo42967.patch.txt";
-+      sha256 = "1l0lxmcp9x73kxy0ky2bh7zxa4n1cf1qxyyax97n90d1s3dc7k2q";
-+    })
-+  ];
- 
--  propagatedBuildInputs = [ six orderedmultidict ];
-+  propagatedBuildInputs = [
-+    orderedmultidict
-+    six
-+  ];
- 
--  # see https://github.com/gruns/furl/issues/121
--  checkPhase = ''
--    pytest -k 'not join'
--  '';
-+  checkInputs = [
-+    flake8
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+     # see https://github.com/gruns/furl/issues/121
-+    "join"
-+  ];
-+
-+  pythonImportsCheck = [ "furl" ];
- 
-   meta = with lib; {
--    description = "furl is a small Python library that makes parsing and manipulating URLs easy";
-+    description = "Python library that makes parsing and manipulating URLs easy";
-     homepage = "https://github.com/gruns/furl";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [ vanzef ];
+Maybe we should add strictDeps?
