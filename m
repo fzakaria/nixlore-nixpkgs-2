@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] perl532: 5.32.0 -> 5.32.1, perl-cross: 4c55233 -> 1.3.5
-Date: Wed, 17 Feb 2021 02:52:53 +0000
-Message-ID: <110654.c780261223@nixpkgs.nixlore.dev>
-In-Reply-To: <110654@nixpkgs.nixlore.dev>
-References: <110654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
+Date: Wed, 17 Feb 2021 07:41:27 +0000
+Message-ID: <110615.merged.1613547687@nixpkgs.nixlore.dev>
+In-Reply-To: <110615@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110654#issuecomment-780261223
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As always, thank you @stigtsp!
+Merged into master as 9783fa9554b7d67620b22dc99cd044cd96e274aa.
