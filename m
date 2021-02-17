@@ -1,15 +1,15 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Wed, 17 Feb 2021 19:42:38 +0000
-Message-ID: <112322.reopened.1613590958@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 19:42:48 +0000
+Message-ID: <112322.c780804466@nixpkgs.nixlore.dev>
 In-Reply-To: <112322@nixpkgs.nixlore.dev>
 References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-780804466
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Checks ~~have~~ <ins>had</ins> issues.
