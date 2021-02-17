@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hdfview: 2.14 -> 3.1.2
-Date: Wed, 17 Feb 2021 22:26:52 +0000
-Message-ID: <113349.c780895822@nixpkgs.nixlore.dev>
-In-Reply-To: <113349@nixpkgs.nixlore.dev>
-References: <113349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmap-unfree: init at 7.91
+Date: Wed, 17 Feb 2021 22:30:48 +0000
+Message-ID: <113381.rc577991079@nixpkgs.nixlore.dev>
+In-Reply-To: <113381.rc577526631@nixpkgs.nixlore.dev>
+References: <113381@nixpkgs.nixlore.dev> <113381.rc577526631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113349#issuecomment-780895822
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113381#discussion_r577991079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do not want to become the hdfview maintainer unless strictly necessary. There was none before.
+> diff --git a/pkgs/tools/security/nmap-unfree/default.nix b/pkgs/tools/security/nmap-unfree/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Open source utility for network discovery and security auditing";
+> +    homepage = "http://www.nmap.org";
+> +    # Nmap Public Source License Version 0.93
+> +    # https://github.com/nmap/nmap/blob/master/LICENSE
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ fab ];
 
-That is alright. We added that to make people aware that packages have no maintainer and that they might pick it up if the package is important for them.
-
-> I do not know how to document the preexisting hdf5 patch.
-
-Thats alright, too.
+Thanks for the offer. You are added now.
