@@ -1,19 +1,15 @@
-From: "thelegy" <thelegy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botamusique: init at unstable-2021-01-02
-Date: Wed, 17 Feb 2021 20:29:29 +0000
-Message-ID: <112972.r592600272@nixpkgs.nixlore.dev>
-In-Reply-To: <112972@nixpkgs.nixlore.dev>
-References: <112972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.7.4 -> 13.8.4
+Date: Wed, 17 Feb 2021 21:55:15 +0000
+Message-ID: <112836.merged.1613598915@nixpkgs.nixlore.dev>
+In-Reply-To: <112836@nixpkgs.nixlore.dev>
+References: <112836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112972#pullrequestreview-592600272
-X-GitHub-Login: thelegy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112836
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm, but i cant say much about the node part. also built it and tried a couple of things out, and everything i tested worked fine.
-
-Reviewed-by: thelegy <thelegy@users.noreply.github.com>
+Merged into master as bd4b22a87afb3822704bfab30c08dfa256b63d5a.
