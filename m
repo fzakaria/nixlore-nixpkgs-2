@@ -1,15 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libthai: Fix cross & make multi output
-Date: Wed, 17 Feb 2021 07:51:42 +0000
-Message-ID: <113332.merged.1613548302@nixpkgs.nixlore.dev>
-In-Reply-To: <113332@nixpkgs.nixlore.dev>
-References: <113332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution: 3.38.3 -> 3.38.4
+Date: Wed, 17 Feb 2021 07:52:04 +0000
+Message-ID: <113329.r591914347@nixpkgs.nixlore.dev>
+In-Reply-To: <113329@nixpkgs.nixlore.dev>
+References: <113329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113332
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113329#pullrequestreview-591914347
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1afd76b098580824e329d879e3dfaff4cff04c4c.
+Approved.
+
+Builds and functions as expected, did minimal testing on the various apps.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
