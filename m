@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 99: php-calendar-7.3.27: 1 advisory [6.1]
-Date: Wed, 17 Feb 2021 19:33:39 +0000
-Message-ID: <113492@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 99: php-calendar-7.4.15: 1 advisory [6.1]
+Date: Wed, 17 Feb 2021 19:33:40 +0000
+Message-ID: <113493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113493
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Cc @ma27
 Cc @talyz
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113492
+GitHub: https://github.com/NixOS/nixpkgs/issues/113493
