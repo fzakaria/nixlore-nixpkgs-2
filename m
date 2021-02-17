@@ -1,23 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
-Date: Wed, 17 Feb 2021 07:44:13 +0000
-Message-ID: <113304.c780370306@nixpkgs.nixlore.dev>
-In-Reply-To: <113304@nixpkgs.nixlore.dev>
-References: <113304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrzip: 0.631 -> 0.640
+Date: Wed, 17 Feb 2021 07:45:09 +0000
+Message-ID: <113327.c780370680@nixpkgs.nixlore.dev>
+In-Reply-To: <113327@nixpkgs.nixlore.dev>
+References: <113327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#issuecomment-780370306
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113327#issuecomment-780370680
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There ware a issue with the tests on Darwin. 
+Result of `nixpkgs-review pr 113327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tests are still broken on darwin:
-```
-# github.com/dundee/gdu/cmd [github.com/dundee/gdu/cmd.test]
-cmd/run_test.go:101:12: undefined: device.LinuxDevicesInfoGetter
-cmd/run_test.go:136:12: undefined: device.LinuxDevicesInfoGetter
-FAIL    github.com/dundee/gdu/cmd [build failed]
-```
+  4 packages built:
+
+- libsForQt5.ark (libsForQt515.ark ,plasma5Packages.ark)
+- libsForQt512.ark
+- libsForQt514.ark
+- lrzip
