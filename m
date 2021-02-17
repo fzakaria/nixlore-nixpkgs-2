@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thelegy" <thelegy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.installer: fix non-zfs grub tests
-Date: Wed, 17 Feb 2021 20:19:06 +0000
-Message-ID: <112961.c780827244@nixpkgs.nixlore.dev>
-In-Reply-To: <112961@nixpkgs.nixlore.dev>
-References: <112961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] botamusique: init at unstable-2021-01-02
+Date: Wed, 17 Feb 2021 20:29:29 +0000
+Message-ID: <112972.r592600272@nixpkgs.nixlore.dev>
+In-Reply-To: <112972@nixpkgs.nixlore.dev>
+References: <112972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112961#issuecomment-780827244
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112972#pullrequestreview-592600272
+X-GitHub-Login: thelegy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+lgtm, but i cant say much about the node part. also built it and tried a couple of things out, and everything i tested worked fine.
+
+Reviewed-by: thelegy <thelegy@users.noreply.github.com>
