@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 99: hadoop-2.9.1: 1 advisory [8.8]
-Date: Wed, 17 Feb 2021 18:29:04 +0000
-Message-ID: <113449@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 99: hadoop-3.0.3: 1 advisory [8.8]
+Date: Wed, 17 Feb 2021 18:29:05 +0000
+Message-ID: <113450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113450
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Scanned versions: nixos-20.09: 95ce0f52ec1; nixos-unstable: 64b46178838.
 Cc @volth
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113449
+GitHub: https://github.com/NixOS/nixpkgs/issues/113450
