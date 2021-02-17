@@ -1,36 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyeight: init at 0.1.5
-Date: Wed, 17 Feb 2021 19:18:20 +0000
-Message-ID: <113486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyeight: init at 0.1.5
+Date: Wed, 17 Feb 2021 19:18:21 +0000
+Message-ID: <113486.patch.c3d8f2223c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <113486@nixpkgs.nixlore.dev>
+References: <113486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113486/commits/c3d8f2223c6e5624f6198dd3e75ce2f22e8c4f4f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library to interface with the Eight Sleep API
-
-https://github.com/mezz64/pyEight
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113486
-base-commit: 7ab270206fb0899d07dcc0ae1e0cc3d9bef98b63
+ .../python-modules/pyeight/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyeight/default.nix
+
+diff --git a/pkgs/development/python-modules/pyeight/default.nix b/pkgs/development/python-modules/pyeight/default.nix
+new file mode 100644
+index 000000000000..b3a2de5ed404
+--- /dev/null
++++ b/pkgs/development/python-modules/pyeight/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, aiohttp
++, async-timeout
++, buildPythonPackage
++, fetchFromGitHub
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "pyeight";
++  version = "0.1.5";
++  disabled = !isPy3k;
++
++  src = fetchFromGitHub {
++    owner = "mezz64";
++    repo = "pyEight";
++    rev = version;
++    sha256 = "1wzmjqs8zx611b71ip7a0phyas96vxpq8xpnhrirfi9l09kdjgsw";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    async-timeout
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pyeight" ];
++
++  meta = with lib; {
++    description = "Python library to interface with the Eight Sleep API";
++    homepage = "https://github.com/mezz64/pyEight";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 276dc923acc6..d500e2ad4d75 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5398,6 +5398,8 @@ in {
+ 
+   pyee = callPackage ../development/python-modules/pyee { };
+ 
++  pyeight = callPackage ../development/python-modules/pyeight { };
++
+   pyelftools = callPackage ../development/python-modules/pyelftools { };
+ 
+   pyemd = callPackage ../development/python-modules/pyemd { };
