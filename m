@@ -1,35 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-systemd-exporter: Init at 0.4.0
-Date: Wed, 17 Feb 2021 07:46:19 +0000
-Message-ID: <113370.c780371240@nixpkgs.nixlore.dev>
-In-Reply-To: <113370@nixpkgs.nixlore.dev>
-References: <113370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pylint: 2.6.0 -> 2.6.2
+Date: Wed, 17 Feb 2021 07:47:33 +0000
+Message-ID: <113372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113370#issuecomment-780371240
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113370` at 5332ccea run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 2.6.2
 
-  1 package blacklisted:
+###### Things done
 
-- tests.nixos-functions.nixos-test
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package built:
-
-- prometheus-systemd-exporter <https://gist.github.com/8d8f674a2e4170c868e1541d6ca7cc0c>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `nixosTests`.
-Near pkgs/servers/monitoring/prometheus/systemd-exporter.nix:1:40:
-```
-  |
-1 | { lib, buildGoModule, fetchFromGitHub, nixosTests }:
-  |                                        ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113372
+base-commit: c0bda1dd9c4b9abe35181e4c1d3cb475115ce50f
