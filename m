@@ -1,17 +1,15 @@
-From: "lordcirth" <lordcirth@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Tue, 16 Feb 2021 21:53:36 +0000
-Message-ID: <100871.c780141508@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 13:54:13 +0000
+Message-ID: <100871.c780571333@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-780141508
-X-GitHub-Login: lordcirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-780571333
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any updates on this PR, please?
-
-Yeah, sorry. I'm going to rebase and try to test that minimal functionality is working.
+Would there be a way to write a test for this service?
