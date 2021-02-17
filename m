@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: 0.22.4 -> 0.22.5
-Date: Wed, 17 Feb 2021 09:43:10 +0000
-Message-ID: <113385.patch.9b4fa5a54b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <113385@nixpkgs.nixlore.dev>
-References: <113385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.09] gitlab: 13.6.1 -> 13.6.7
+Date: Wed, 17 Feb 2021 09:43:15 +0000
+Message-ID: <113386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113385/commits/9b4fa5a54b1b6768e4178fca53e77336cd5a7283
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113386
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index b34f62074915..9af9ddd66eda 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -114,13 +114,13 @@ let
- 
-     in stdenv.mkDerivation rec {
-       pname = "mpd";
--      version = "0.22.4";
-+      version = "0.22.5";
- 
-       src = fetchFromGitHub {
-         owner  = "MusicPlayerDaemon";
-         repo   = "MPD";
-         rev    = "v${version}";
--        sha256 = "sha256-CVi+fcmFMJMv7X4okALlVsxqsuUsirHgQT61IHdrBNE=";
-+        sha256 = "sha256-CKNw3K/z5UrTIp9ryWq7UaTz768AigaoCIcoJ4iW1j4=";
-       };
- 
-       buildInputs = [
+Gitlab is missing security updates on the 20.09 branch. I've updated the gitlab-runner to 13.6 and gitlab to the latest minor version in 13.6. This should be minimally impacting to users.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - nixos/tests/gitlab
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113386
+base-commit: 5c53c720ff690ef82a9fe4849e7b70c104e1c82f
