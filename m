@@ -1,31 +1,43 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.yarn-lock: fix build by jailbreaking
-Date: Wed, 17 Feb 2021 10:35:44 +0000
-Message-ID: <113391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.yarn-lock: fix build by jailbreaking
+Date: Wed, 17 Feb 2021 10:35:45 +0000
+Message-ID: <113391.patch.6365c5e28e27@nixpkgs.nixlore.dev>
+In-Reply-To: <113391@nixpkgs.nixlore.dev>
+References: <113391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113391/commits/6365c5e28e274daf30b88db0810e14e3af5c6796
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113391
-base-commit: d34725d7f70bc9dcd37806f37e2eb2dcf75c7f06
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f03f4a6dcc0d..559bde0c1c1f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1581,4 +1581,7 @@ self: super: {
+   # Test suite fails, upstream not reachable for simple fix (not responsive on github)
+   vivid-osc = dontCheck super.vivid-osc;
+   vivid-supercollider = dontCheck super.vivid-supercollider;
++
++  # Overly strict version bounds: https://github.com/Profpatsch/yarn-lock/issues/8
++  yarn-lock = doJailbreak super.yarn-lock;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index c0a3379a9e15..fd7b097cd334 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -11539,7 +11539,6 @@ broken-packages:
+   - yandex-translate
+   - yaop
+   - yap
+-  - yarn-lock
+   - yarn2nix
+   - yarr
+   - yarr-image-io
