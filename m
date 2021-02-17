@@ -1,37 +1,27 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-systemd-exporter: fix typo, reference vm test
-Date: Wed, 17 Feb 2021 07:30:01 +0000
-Message-ID: <113370.patch.344b02919ee4@nixpkgs.nixlore.dev>
-In-Reply-To: <113370@nixpkgs.nixlore.dev>
-References: <113370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microscheme: refactor, fix build on darwin and cross-compilation
+Date: Wed, 17 Feb 2021 07:30:47 +0000
+Message-ID: <113369.rc577380918@nixpkgs.nixlore.dev>
+In-Reply-To: <113369.patch.f40849784af0@nixpkgs.nixlore.dev>
+References: <113369@nixpkgs.nixlore.dev> <113369.patch.f40849784af0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113370/commits/344b02919ee4d4b9ffbd7ebca44f99a8202f9749
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113369#discussion_r577380918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/systemd-exporter.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/microscheme/default.nix b/pkgs/development/compilers/microscheme/default.nix
+> @@ -1,21 +1,24 @@
+> [...]
+> -  src = fetchzip {
+> -    name = "${pname}-${version}-src";
+> -    url = "https://github.com/ryansuchocki/microscheme/archive/v${version}.tar.gz";
+> -    sha256 = "1r3ng4pw1s9yy1h5rafra1rq19d3vmb5pzbpcz1913wz22qdd976";
+> +  src = fetchFromGitHub {
+> +    owner = "ryansuchocki";
+> +    repo = "microscheme";
+> +    rev = "b80901f4c7f42a372d51d92fe501263f6f54fd1a";
 
-diff --git a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-index 75a36236aa48..96029c99d8c6 100644
---- a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGittHub, }:
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
- 
- buildGoModule rec {
-   pname = "systemd_exporter";
-@@ -13,6 +13,8 @@ buildGoModule rec {
-     sha256 = "sha256-JDfRHczFnTP9sxA7polUE9qzJhSPIiAU58GBNDYkX4c=";
-   };
- 
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) systemd; };
-+
-   meta = with lib; {
-     description = "Exporter for systemd unit metrics";
-     homepage = "https://github.com/povilasv/systemd_exporter";
+Does upstream not tag releases?
