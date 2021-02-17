@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stressapptest: init at 1.0.9
-Date: Wed, 17 Feb 2021 22:19:17 +0000
-Message-ID: <113523.c780892258@nixpkgs.nixlore.dev>
-In-Reply-To: <113523@nixpkgs.nixlore.dev>
-References: <113523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: ps and eps import
+Date: Wed, 17 Feb 2021 22:22:58 +0000
+Message-ID: <113513.r592680913@nixpkgs.nixlore.dev>
+In-Reply-To: <113513@nixpkgs.nixlore.dev>
+References: <113513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113523#issuecomment-780892258
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113513#pullrequestreview-592680913
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- stressapptest
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
