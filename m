@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
-Date: Wed, 17 Feb 2021 11:34:47 +0000
-Message-ID: <113382.reopened.1613561687@nixpkgs.nixlore.dev>
-In-Reply-To: <113382@nixpkgs.nixlore.dev>
-References: <113382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytest-xdist: 2.1.0 -> 2.2.1
+Date: Wed, 17 Feb 2021 11:34:56 +0000
+Message-ID: <113383.reopened.1613561696@nixpkgs.nixlore.dev>
+In-Reply-To: <113383@nixpkgs.nixlore.dev>
+References: <113383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113383
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
