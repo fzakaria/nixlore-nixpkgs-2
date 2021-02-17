@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swtpm: init at 0.5.2
-Date: Wed, 17 Feb 2021 07:17:25 +0000
-Message-ID: <113362.c780358798@nixpkgs.nixlore.dev>
-In-Reply-To: <113362@nixpkgs.nixlore.dev>
-References: <113362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
+Date: Wed, 17 Feb 2021 07:23:15 +0000
+Message-ID: <113304.c780361334@nixpkgs.nixlore.dev>
+In-Reply-To: <113304@nixpkgs.nixlore.dev>
+References: <113304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113362#issuecomment-780358798
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#issuecomment-780361334
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Can you mark the package broken on aarch64? Or not. Not sure why ofborg failed and the other bot not.
+
+There ware a issue with the tests on Darwin. Could be the same now with aarch64.
