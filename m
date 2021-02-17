@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: wire-0.5.0: 3 advisories [9.8]
-Date: Wed, 17 Feb 2021 19:42:40 +0000
-Message-ID: <113507.closed.1613590960@nixpkgs.nixlore.dev>
-In-Reply-To: <113507@nixpkgs.nixlore.dev>
-References: <113507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger2beancount: 2.1 -> 2.5
+Date: Wed, 17 Feb 2021 19:43:17 +0000
+Message-ID: <113255.merged.1613590997@nixpkgs.nixlore.dev>
+In-Reply-To: <113255@nixpkgs.nixlore.dev>
+References: <113255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113507
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6cd09e9ffdee2d88622a41972b3b390bb01f317f.
