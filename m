@@ -1,15 +1,27 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ezquake: 3.2.2 -> 3.2.3
-Date: Wed, 17 Feb 2021 15:40:25 +0000
-Message-ID: <112788.merged.1613576425@nixpkgs.nixlore.dev>
-In-Reply-To: <112788@nixpkgs.nixlore.dev>
-References: <112788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.astroid: 2.4.2 -> 2.5.0
+Date: Wed, 17 Feb 2021 15:57:36 +0000
+Message-ID: <112908.rc577731650@nixpkgs.nixlore.dev>
+In-Reply-To: <112908.rc577448045@nixpkgs.nixlore.dev>
+References: <112908@nixpkgs.nixlore.dev> <112908.rc577448045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112788
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112908#discussion_r577731650
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3df15d03be45792e669c54619bde9341771cd821.
+> diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+> @@ -1,29 +1,39 @@
+> [...]
+> -
+>    # From astroid/__pkginfo__.py
+> -  propagatedBuildInputs = [ lazy-object-proxy six wrapt ]
+> -    ++ lib.optional (pythonOlder "3.5") typing
+> -    ++ lib.optional (!isPyPy) typed-ast;
+> +  propagatedBuildInputs = [
+> +    lazy-object-proxy
+> +    six
+
+Removed. Thanks!
