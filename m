@@ -1,25 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos: reduce build time dependency graph
-Date: Wed, 17 Feb 2021 08:47:27 +0000
-Message-ID: <113378.rc577424385@nixpkgs.nixlore.dev>
-In-Reply-To: <113378.patch.d03a9c48fba6@nixpkgs.nixlore.dev>
-References: <113378@nixpkgs.nixlore.dev> <113378.patch.d03a9c48fba6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microscheme: refactor, fix build on darwin and cross-compilation
+Date: Wed, 17 Feb 2021 08:49:04 +0000
+Message-ID: <113369.rc577425450@nixpkgs.nixlore.dev>
+In-Reply-To: <113369.rc577381305@nixpkgs.nixlore.dev>
+References: <113369@nixpkgs.nixlore.dev> <113369.rc577381305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113378#discussion_r577424385
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113369#discussion_r577425450
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/knightos/kpack/default.nix b/pkgs/development/tools/knightos/kpack/default.nix
-> @@ -12,9 +12,7 @@ stdenv.mkDerivation rec {
->      sha256 = "1l6bm2j45946i80qgwhrixg9sckazwb5x4051s76d3mapq9bara8";
->    };
->  
-> -  nativeBuildInputs = [ cmake ];
+> diff --git a/pkgs/development/compilers/microscheme/default.nix b/pkgs/development/compilers/microscheme/default.nix
+> @@ -1,21 +1,24 @@
+> [...]
 > -
-> -  buildInputs = [ asciidoc libxslt.bin docbook_xsl ];
-> +  nativeBuildInputs = [ cmake asciidoc libxslt.bin ];
+> -  installPhase = ''
+> -    make install PREFIX=$out
+> +  postPatch = ''
+> +    substituteInPlace makefile --replace gcc ${stdenv.cc.targetPrefix}cc
+>    '';
+>  
+> +  nativeBuildInputs = [ makeWrapper vim ];
 
-when you fix buildInputs vs nativeBuildInputs it probably deserves strictDeps = true, to avoid potential regressions.
+Yeah, https://github.com/NixOS/nixpkgs/blob/0b7f4e404c23a3f4526166d029e3c59813721fbf/pkgs/top-level/unixtools.nix#L175-L178
