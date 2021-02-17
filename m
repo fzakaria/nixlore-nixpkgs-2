@@ -1,33 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "JakDar" <JakDar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.uucp: 11.0.0 -> 13.0.0
-Date: Wed, 17 Feb 2021 16:52:18 +0000
-Message-ID: <113311.rc577776165@nixpkgs.nixlore.dev>
-In-Reply-To: <113311.rc577384365@nixpkgs.nixlore.dev>
-References: <113311@nixpkgs.nixlore.dev> <113311.rc577384365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zap: 2.7.0 -> 2.10.0
+Date: Wed, 17 Feb 2021 16:54:02 +0000
+Message-ID: <113164.rc577777557@nixpkgs.nixlore.dev>
+In-Reply-To: <113164.rc577637857@nixpkgs.nixlore.dev>
+References: <113164@nixpkgs.nixlore.dev> <113164.rc577637857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113311#discussion_r577776165
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113164#discussion_r577777557
+X-GitHub-Login: JakDar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
-> @@ -1,30 +1,45 @@
+> diff --git a/pkgs/tools/networking/zap/default.nix b/pkgs/tools/networking/zap/default.nix
+> @@ -1,31 +1,26 @@
 > [...]
->    webpage = "https://erratique.ch/software/${pname}";
-> +  minimumOCamlVersion = "4.03";
-> +  doCheck = true;
->  in
->  
-> -assert lib.versionAtLeast ocaml.version "4.01";
-> +assert lib.assertMsg (lib.versionAtLeast ocaml.version minimumOCamlVersion)
-> +  "${pname} needs at least OCaml ${minimumOCamlVersion}";
+> -    repo = "zaproxy";
+> -    rev =version;
+> -    sha256 = "1bz4pgq66v6kxmgj99llacm1d85vj8z78jlgc2z9hv0ha5i57y32";
+> +  version = "2.10.0";
+> +
+> +  src = fetchTarball {
+> +    url =
+> +      "https://github.com/zaproxy/zaproxy/releases/download/v${version}/ZAP_${version}_Linux.tar.gz";
 
-> Completely silent for me and lists uucp.
-
-This is the behavior before this PR. After, the `uucp` attribute should be gone.
-
-> There's no reason why qaP would evaluate uucp right? it doesn't need meta or similar afaik…
-
-In order to print the names of the derivations, `nix-env` must evaluate their `name` attribute, hence go through the failing assert.
+fixed
