@@ -1,29 +1,29 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "JakDar" <JakDar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.21.3.4021-5a0a3e4b2 -> 1.21.3.4046-3c1c83ba4
-Date: Wed, 17 Feb 2021 21:20:01 +0000
-Message-ID: <113480.c780861536@nixpkgs.nixlore.dev>
-In-Reply-To: <113480@nixpkgs.nixlore.dev>
-References: <113480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argocd: 1.8.3 -> 1.8.4
+Date: Wed, 17 Feb 2021 21:24:42 +0000
+Message-ID: <113519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113480#issuecomment-780861536
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113519
+X-GitHub-Login: JakDar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> 
-> Ah right, for overrides it would make things more consistent. Alltho I don't see much of a usecase for that here since it's an unfree package.
+Bump argocd to [1.8.4](https://github.com/argoproj/argo-cd/releases/tag/v1.8.4). Includes fix for [auth issue](https://github.com/argoproj/argo-cd/issues/5381).
 
-While I do agree on the last part, I think it would be a good idea to just add them:
-- more consistent to other packages
-- it doesn't have a disadvantage (correct me if I'm wrong)
-- nixpkgs-review won't throw a suggestion anymore
-- it being best practice
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I don't know how adding it would work in terms of "best practices":
-Adding 2 lines is pretty easy.
-- Is this something to do in it's own commit / pull request?
-- Is this something to just add with the next version bumb? They are pretty frequent & I'm trying to keep track of them.
-- Is this something you would first create a issue for, discussing if it's even wanted?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113519
+base-commit: 606d881f49d7bde3883e76770a4c062751bc3e03
