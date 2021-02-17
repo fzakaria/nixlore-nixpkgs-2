@@ -1,35 +1,35 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] swtpm: adds a variation with tpm2 support
-Date: Wed, 17 Feb 2021 04:06:59 +0000
-Message-ID: <113362.patch.831e6dfd147f@nixpkgs.nixlore.dev>
-In-Reply-To: <113362@nixpkgs.nixlore.dev>
-References: <113362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] raspberrypi: update kernel, firmware, eeprom and userland
+Date: Wed, 17 Feb 2021 04:10:46 +0000
+Message-ID: <113363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113362/commits/831e6dfd147f0612a543c770204d186b4d5096a3
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113363
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- pkgs/top-level/all-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf5836fef407..b553d88c4a32 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8222,6 +8222,11 @@ in
-   swec = callPackage ../tools/networking/swec { };
- 
-   swtpm = callPackage ../tools/security/swtpm { };
-+  swtpm-tpm2 = swtpm.override {
-+    libtpms = libtpms.override {
-+      tpm2Support = true;
-+    };
-+  };
- 
-   svn2git = callPackage ../applications/version-management/git-and-tools/svn2git {
-     git = gitSVN;
+The kernel went from 5.4 to 5.10, I'm still building things and have not tested everything yet.
+
+If someone beats me to it that is totally fine.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113363
+base-commit: 2bb5ff0da2fc8a37ffb81ffe99b8552bbe5abf83
