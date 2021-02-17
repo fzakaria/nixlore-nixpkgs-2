@@ -1,13 +1,13 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Wed, 17 Feb 2021 12:26:42 +0000
-Message-ID: <112322.rc577569773@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 12:37:07 +0000
+Message-ID: <112322.rc577576303@nixpkgs.nixlore.dev>
 In-Reply-To: <112322.rc576970803@nixpkgs.nixlore.dev>
 References: <112322@nixpkgs.nixlore.dev> <112322.rc576970803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r577569773
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#discussion_r577576303
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 >    buildInputs =
 >      lib.optional stdenv.isLinux (lib.getDev pcsclite)
 
-@mohe2015 
+@tashian @maraino  Any estimations how many users use the yubikey support?
 
-> @midchildan I should probably add a package option now?
+@midchildan We could also enable it by default so users don't have to rebuild. It may be a larger attack surface though although I don't think that's actually relevant. Edit: About 60 packages depend on pcslite so I think this is fine.
 
-I think that would be nice.
-
-As to whether yubikey support should be enabled by default or not, that would depend on the number of users willing to use it. We can disable it for now and enable it later on if it becomes a popular feature, but I personally won't mind if we just enable it now because there's probably already a gazillion packages that depends on pcsclite anyways.
+I personally don't really have an opinion on it but I don't use yubikey support myself.
