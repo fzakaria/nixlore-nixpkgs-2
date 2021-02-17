@@ -1,35 +1,66 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] raspberrypi: update kernel, firmware, eeprom and userland
-Date: Wed, 17 Feb 2021 04:10:46 +0000
-Message-ID: <113363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] linux_rpi: 5.4.79 -> 5.10.11
+Date: Wed, 17 Feb 2021 04:10:47 +0000
+Message-ID: <113363.patch.0b2043f7b63f@nixpkgs.nixlore.dev>
+In-Reply-To: <113363@nixpkgs.nixlore.dev>
+References: <113363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113363/commits/0b2043f7b63fb7f57014eada5224c2f6ced4680c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The kernel went from 5.4 to 5.10, I'm still building things and have not tested everything yet.
-
-If someone beats me to it that is totally fine.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113363
-base-commit: 2bb5ff0da2fc8a37ffb81ffe99b8552bbe5abf83
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index 176c2180f359..373984298cca 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -2,8 +2,8 @@
+ 
+ let
+   # NOTE: raspberrypifw & raspberryPiWirelessFirmware should be updated with this
+-  modDirVersion = "5.4.79";
+-  tag = "1.20201201";
++  modDirVersion = "5.10.11";
++  tag = "1.20210201";
+ in
+ lib.overrideDerivation (buildLinux (args // {
+   version = "${modDirVersion}-${tag}";
+@@ -13,7 +13,7 @@ lib.overrideDerivation (buildLinux (args // {
+     owner = "raspberrypi";
+     repo = "linux";
+     rev = "raspberrypi-kernel_${tag}-1";
+-    sha256 = "093p5kh5f27djkhbcw371w079lhhihvg3s4by3wzsd40di4fcgn9";
++    sha256 = "0n4zq47k9bmkgmarrhwvivp10v5ga8y2bphsx0il3kmcpf0c1m3q";
+   };
+ 
+   defconfig = {
+@@ -23,15 +23,18 @@ lib.overrideDerivation (buildLinux (args // {
+     "4" = "bcm2711_defconfig";
+   }.${toString rpiVersion};
+ 
+-  extraConfig = ''
+-    # ../drivers/pci/controller/pcie-altera.c:679:8: error: too few arguments to function 'devm_of_pci_get_host_bridge_resources'
+-    PCIE_ALTERA n
+-  '';
+-
+   features = {
+     efiBootStub = false;
+   } // (args.features or {});
+ 
++  extraConfig = ''
++    # ../drivers/gpu/drm/ast/ast_mode.c:851:18: error: initialization of 'void (*)(struct drm_crtc *, struct drm_atomic_state *)' from incompatible pointer type 'void (*)(struct drm_crtc *, struct drm_crtc_state *)' [-Werror=incompatible-pointer-types]
++    #   851 |  .atomic_flush = ast_crtc_helper_atomic_flush,
++    #       |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
++    # ../drivers/gpu/drm/ast/ast_mode.c:851:18: note: (near initialization for 'ast_crtc_helper_funcs.atomic_flush')
++    DRM_AST n
++  '';
++
+   extraMeta = if (rpiVersion < 3) then {
+     platforms = with lib.platforms; [ arm ];
+     hydraPlatforms = [];
