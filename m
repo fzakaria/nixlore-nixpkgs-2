@@ -1,15 +1,73 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.21.3.4021-5a0a3e4b2 -> 1.21.3.4046-3c1c83ba4
-Date: Wed, 17 Feb 2021 21:12:53 +0000
-Message-ID: <113480.c780857316@nixpkgs.nixlore.dev>
-In-Reply-To: <113480@nixpkgs.nixlore.dev>
-References: <113480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: ps and eps import
+Date: Wed, 17 Feb 2021 21:13:45 +0000
+Message-ID: <113513.c780857828@nixpkgs.nixlore.dev>
+In-Reply-To: <113513@nixpkgs.nixlore.dev>
+References: <113513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113480#issuecomment-780857316
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113513#issuecomment-780857828
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right, for overrides it would make things more consistent. Alltho I don't see much of a usecase for that here since it's an unfree package.
+Result of `nixpkgs-review pr 113513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- gnome3.gnome-documents
+
+  2 packages failed to build:
+
+- spring
+- springLobby
+
+  46 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidocFull (asciidoc-full)
+- asciidoc-full-with-plugins
+- bibata-cursors
+- bibata-cursors-translucent
+- bibata-extra-cursors
+- btrbk
+- capitaine-cursors
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- chrome-gnome-shell
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- dblatexFull
+- disorderfs
+- emojione
+- fim
+- gnome3.gnome-session
+- gnome3.gnome-shell
+- gnome3.gnome-terminal
+- gnome3.gnome-tweak-tool
+- gnome3.pomodoro
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- herbstluftwm
+- inkscape
+- inkscape-with-extensions
+- iso-flags
+- luksmeta
+- mate.mate-utils
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- pantheon.elementary-session-settings
+- plata-theme
+- pop-gtk-theme
+- rep
+- tang
+- udiskie
+- wpa_supplicant_gui
