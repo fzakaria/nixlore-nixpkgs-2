@@ -1,15 +1,15 @@
-From: "pjjw" <pjjw@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: fix bluestore by using bundled rocksdb
-Date: Wed, 17 Feb 2021 02:08:46 +0000
-Message-ID: <113137.c780246177@nixpkgs.nixlore.dev>
-In-Reply-To: <113137@nixpkgs.nixlore.dev>
-References: <113137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/58] remove many unused input, add many pythonImportsCheck, others cleanups
+Date: Wed, 17 Feb 2021 02:14:49 +0000
+Message-ID: <113265.merged.1613528089@nixpkgs.nixlore.dev>
+In-Reply-To: <113265@nixpkgs.nixlore.dev>
+References: <113265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113137#issuecomment-780246177
-X-GitHub-Login: pjjw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for fixing this!
+Merged into master as 0d44c7989cf20384b67d51b862d2aba05ddd2821.
