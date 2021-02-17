@@ -1,35 +1,55 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boundary: 0.1.6 -> 0.1.7
-Date: Wed, 17 Feb 2021 07:46:04 +0000
-Message-ID: <113371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boundary: 0.1.6 -> 0.1.7
+Date: Wed, 17 Feb 2021 07:46:05 +0000
+Message-ID: <113371.patch.9e53477ee49e@nixpkgs.nixlore.dev>
+In-Reply-To: <113371@nixpkgs.nixlore.dev>
+References: <113371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113371/commits/9e53477ee49ed997db0ef489cca3ef1b6f0c4ebd
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Bump boundary to `0.1.7`
 Also add installCheck
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113371
-base-commit: c0bda1dd9c4b9abe35181e4c1d3cb475115ce50f
+ pkgs/tools/networking/boundary/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+index 304972717df9..37cb23f9876f 100644
+--- a/pkgs/tools/networking/boundary/default.nix
++++ b/pkgs/tools/networking/boundary/default.nix
+@@ -14,12 +14,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "boundary";
+-  version = "0.1.6";
++  version = "0.1.7";
+ 
+   src = fetchsrc version {
+-    x86_64-linux = "sha256-6Pwl8smp6ZX57hzPc7e8gVSqnPHse+RvhU2xprG/2dg=";
+-    aarch64-linux = "sha256-/ZhLZ/Sj0h4HvOJthe83Y5Hqpz1UYiaQZxuyR8loI44=";
+-    x86_64-darwin = "sha256-s+XoEmup/jvIf+jGI3OPIGFDwsWbgE1yuySLWsC3jJE=";
++    x86_64-linux = "sha256-cSD9V/Hj/eEc6k+LMNRnSEA94fA6bQUfCgA+XdqAR4k=";
++    aarch64-linux = "sha256-MG97PhG/t1rdmTF3n2YHYsTo8VODCaY3cfnv8YHgAY8=";
++    x86_64-darwin = "sha256-p60UiIy9DGx7AaEvmyo4FLa0Z67MQRNJkw1nHaM6eww=";
+   };
+ 
+   dontConfigure = true;
+@@ -29,6 +29,14 @@ stdenv.mkDerivation rec {
+     install -D boundary $out/bin/boundary
+   '';
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/boundary --help
++    $out/bin/boundary version
++    runHook postInstallCheck
++  '';
++
+   dontPatchELF = true;
+   dontPatchShebangs = true;
+ 
