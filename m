@@ -1,39 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] raspberrypi-eeprom: 2020-12-11 -> 2021-01-11
-Date: Wed, 17 Feb 2021 04:10:49 +0000
-Message-ID: <113363.patch.9d6df5f6fe3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] raspberrypifw: 1.20201201 -> 1.20210201
+Date: Wed, 17 Feb 2021 04:10:50 +0000
+Message-ID: <113363.patch.82dadb9f06ac@nixpkgs.nixlore.dev>
 In-Reply-To: <113363@nixpkgs.nixlore.dev>
 References: <113363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113363/commits/9d6df5f6fe3ac3e4dc7b6dee2e589585b5615670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113363/commits/82dadb9f06ac0f11970bfe52d0d0e3385cef0819
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/raspberrypi-eeprom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-index ee5ead73bc13..b0fd6b354b90 100644
---- a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-+++ b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index 3561916fd6f9..8a19e6b8584c 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
 @@ -3,13 +3,13 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "raspberrypi-eeprom";
--  version = "2020-12-11";
-+  version = "2021-01-11";
+ stdenvNoCC.mkDerivation rec {
+   # NOTE: this should be updated with linux_rpi
+   pname = "raspberrypi-firmware";
+-  version = "1.20201201";
++  version = "1.20210201";
  
    src = fetchFromGitHub {
      owner = "raspberrypi";
-     repo = "rpi-eeprom";
--    rev = "54a9796abbee59067bff9da6b90c1014178f2c21";
--    sha256 = "0yp7bn444n6yisp4hiblrm00rrvrf213amzb4sh96mlb5nhxspqk";
-+    rev = "54cadc816ba739afd08ead6d679e647de028a65c";
-+    sha256 = "0zlacr4z6h40h0g47195xsbss29gaa7kf8r31h372sxsn8srlnjf";
+     repo = "firmware";
+     rev = version;
+-    sha256 = "09yha3k72yqx29rwnv2j2zm73lzc4jgmcbmcc6yrl1i07x84lx3n";
++    sha256 = "0frmsixzy9nd8nfg15jsz037522h4gq1hca666cyaf9zg2sa1i7i";
    };
  
-   buildInputs = [ python3 ];
+   installPhase = ''
