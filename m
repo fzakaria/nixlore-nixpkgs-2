@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
-Date: Wed, 17 Feb 2021 00:17:53 +0000
-Message-ID: <113304.c780202688@nixpkgs.nixlore.dev>
-In-Reply-To: <113304@nixpkgs.nixlore.dev>
-References: <113304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages: add @swc in separate directory
+Date: Wed, 17 Feb 2021 00:21:46 +0000
+Message-ID: <113294.c780204093@nixpkgs.nixlore.dev>
+In-Reply-To: <113294@nixpkgs.nixlore.dev>
+References: <113294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#issuecomment-780202688
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113294#issuecomment-780204093
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you mark the package broken on aarch64? Or not. Not sure why ofborg failed and the other bot not.
+To give some data point for this discussion I tried to split the nodePackages into directories of packages that go together.
+- Only make a new directory with at least 2 packages
+- Put things with similar dependencies together
+
+Looking at git, this adds 110k lines but removes 50k.
+Running a generate.sh in the main directory now takes about 15 min.
+In each of the sub-directories it takes less than a minute.
+
+How do you feel about this intermediary step of splitting by theme?
+- I personally it makes it easier to contribute a new packages. Which is ultimately what we want if we want to grow the community.
+- Potentially updating and maintaining a package becomes much easier.
+- I definitely think it's not a solution for the long term, but it seems to me that it would make the situation with nodePackages easier for the next year or so, at least until we make a better solution happen.
+
+Curious to have feedback.
+
+(of course, I took the mechanical approach of copy pasting generate.sh, it can probably be abstracted into a single script. Many improvements can surely be made. I'm more interested to know if you think this is a viable alternative.)
