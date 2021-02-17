@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Second login session immidiatly terminated
-Date: Wed, 30 Dec 2020 14:50:56 +0000
-Message-ID: <89757.c752648141@nixpkgs.nixlore.dev>
-In-Reply-To: <89757@nixpkgs.nixlore.dev>
-References: <89757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
+Date: Wed, 17 Feb 2021 22:08:23 +0000
+Message-ID: <89572.c780886771@nixpkgs.nixlore.dev>
+In-Reply-To: <89572@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89757#issuecomment-752648141
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#issuecomment-780886771
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak doesn't affect me but was wondering if it still affects @uzytkownik
+Any news on this?
