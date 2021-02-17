@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
-Date: Wed, 17 Feb 2021 13:34:56 +0000
-Message-ID: <110663.c780559629@nixpkgs.nixlore.dev>
-In-Reply-To: <110663@nixpkgs.nixlore.dev>
-References: <110663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.labgrid: init at 0.3.1
+Date: Wed, 17 Feb 2021 14:08:36 +0000
+Message-ID: <110717.r592230462@nixpkgs.nixlore.dev>
+In-Reply-To: <110717@nixpkgs.nixlore.dev>
+References: <110717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-780559629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110717#pullrequestreview-592230462
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wahjava please fix the merge conflitct.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
