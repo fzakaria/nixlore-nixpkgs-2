@@ -1,12 +1,12 @@
 From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kubernetes-helm: support plugins
-Date: Wed, 17 Feb 2021 20:23:17 +0000
-Message-ID: <106901.rc577918572@nixpkgs.nixlore.dev>
-In-Reply-To: <106901.patch.d87a39df1598@nixpkgs.nixlore.dev>
-References: <106901@nixpkgs.nixlore.dev> <106901.patch.d87a39df1598@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 20:25:44 +0000
+Message-ID: <106901.rc577919966@nixpkgs.nixlore.dev>
+In-Reply-To: <106901.rc577918572@nixpkgs.nixlore.dev>
+References: <106901@nixpkgs.nixlore.dev> <106901.rc577918572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106901#discussion_r577918572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106901#discussion_r577919966
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,21 @@ Content-Transfer-Encoding: 8bit
 > +    name = "helm-diff";
 > +    url = "https://github.com/databus23/helm-diff/releases/download/v3.1.3/helm-diff-linux.tgz";
 
-need to support darwin here too
+I've been using this:
+```nix
+buildGoModule {
+  # ...
+  nativeBuildInputs = [
+    yq
+  ];
+  postPatch = ''
+    ${yq}/bin/yq -Y -i -S 'del(.hooks)' plugin.yaml
+  '';
+  postInstall = ''
+    install -dm755 $out/plugin
+    mv $out/bin $out/plugin/
+    mv $out/plugin/bin/{helm-,}diff
+    install -m644 -Dt $out/plugin LICENSE plugin.yaml
+  '';
+  # ...
+}
