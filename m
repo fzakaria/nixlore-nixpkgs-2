@@ -1,19 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
-Date: Wed, 17 Feb 2021 23:44:10 +0000
-Message-ID: <110843.c780927777@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 23:56:38 +0000
+Message-ID: <110843.c780933014@nixpkgs.nixlore.dev>
 In-Reply-To: <110843@nixpkgs.nixlore.dev>
 References: <110843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#issuecomment-780927777
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#issuecomment-780933014
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's disabled it to simplify the action as the merge-base and change base API commands aren't needed in that case.
+The API calls could be conditional on whether the branches aren't the same, no?
 
-The action is intended to cover the more complicated cases that also require additional steps: an API call or manually changing the base branch.
+I know this is an afterthought, but It would be an amazing convenience feature, allowing the bot to take care of rebasing to HEAD to let the CI reevaluate with fixes that are on the target branch.
 
-TBH I don't think it's worthwhile having support for the same branch as the action only works for committers and it's simple (and quicker) to rebase a branch on HEAD as it only needs `git` commands.
+The benefit of the command is that it is lazy, it can be issued when you see the necessity and you don't have to open a shell, fetch and checkout the relevant branch. I believe there is little harm in allowing this.
+
+Granted the whole action is getting quite complex, but we're talking about incremental improvements here.
