@@ -1,18 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: please don't force push to haskell-updates
-Date: Wed, 17 Feb 2021 07:50:36 +0000
-Message-ID: <113374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bmap-tools: 3.4 -> 3.6
+Date: Wed, 17 Feb 2021 07:50:41 +0000
+Message-ID: <113254.merged.1613548241@nixpkgs.nixlore.dev>
+In-Reply-To: <113254@nixpkgs.nixlore.dev>
+References: <113254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113374
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113254
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It just unnecessarily creates a lot of merge conflicts.
-The commit in question: https://github.com/NixOS/nixpkgs/commit/d4d82d63fa9109374cfd10abfafed21933553a6c
-cc @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/113374
+Merged into master as 07022c8f10cf1ad202a37a998b35d12248b9a920.
