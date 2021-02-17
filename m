@@ -1,32 +1,85 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] collection: remove unused inputs, stale substituteInPlace, mark some python packages broken for darwin
-Date: Wed, 17 Feb 2021 22:15:01 +0000
-Message-ID: <113522@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] micronucleus: format, remove pkgs from inputs
+Date: Wed, 17 Feb 2021 22:15:02 +0000
+Message-ID: <113522.patch.43743be96016@nixpkgs.nixlore.dev>
+In-Reply-To: <113522@nixpkgs.nixlore.dev>
+References: <113522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113522/commits/43743be96016c8e749504e719c4b0f328d4d0fd9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cleanup things and make my darwin machine not attempt to build some broken python packages. Feel free to fix them.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113522
-base-commit: c085a3f1d0aff41026edad2709920c7736e6773c
+ .../tools/misc/micronucleus/default.nix       | 51 +++++++++----------
+ 1 file changed, 24 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/micronucleus/default.nix b/pkgs/development/tools/misc/micronucleus/default.nix
+index 2999b741888a..2d4dba61b872 100644
+--- a/pkgs/development/tools/misc/micronucleus/default.nix
++++ b/pkgs/development/tools/misc/micronucleus/default.nix
+@@ -1,38 +1,35 @@
+-{
+-  pkgs
+-, stdenv
++{ stdenv
+ , libusb-compat-0_1
+ , fetchFromGitHub
+ , lib
+ }:
+ stdenv.mkDerivation rec {
+-   pname = "micronucleus";
+-   version = "2.04";
++  pname = "micronucleus";
++  version = "2.04";
+ 
+-   sourceRoot = "source/commandline";
++  sourceRoot = "source/commandline";
+ 
+-   src = fetchFromGitHub {
+-     owner = "micronucleus";
+-     repo = "micronucleus";
+-     rev = version;
+-     sha256 = "14msy9amlbflw5mqrbs57b7bby3nsgx43srr7215zyhfdgsla0in";
+-   };
++  src = fetchFromGitHub {
++    owner = "micronucleus";
++    repo = "micronucleus";
++    rev = version;
++    sha256 = "14msy9amlbflw5mqrbs57b7bby3nsgx43srr7215zyhfdgsla0in";
++  };
+ 
+-   buildInputs = [ libusb-compat-0_1 ];
+-   makeFlags = lib.optionals stdenv.isDarwin [ "CC=cc" ];
++  buildInputs = [ libusb-compat-0_1 ];
++  makeFlags = lib.optionals stdenv.isDarwin [ "CC=cc" ];
+ 
+-   installPhase = ''
+-     mkdir -p $out/bin
+-     mkdir -p $out/lib/udev
+-     cp micronucleus $out/bin
+-     cp 49-micronucleus.rules $out/lib/udev
+-   '';
+-
+-   meta = with lib; {
+-     description = "Upload tool for micronucleus";
+-     homepage = "https://github.com/micronucleus/micronucleus";
+-     license = licenses.gpl3;
+-     maintainers = [ maintainers.cab404 ];
+-   };
++  installPhase = ''
++    mkdir -p $out/bin
++    mkdir -p $out/lib/udev
++    cp micronucleus $out/bin
++    cp 49-micronucleus.rules $out/lib/udev
++  '';
+ 
++  meta = with lib; {
++    description = "Upload tool for micronucleus";
++    homepage = "https://github.com/micronucleus/micronucleus";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.cab404 ];
++  };
+ }
