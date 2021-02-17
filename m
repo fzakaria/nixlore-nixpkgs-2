@@ -1,13 +1,13 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Wed, 17 Feb 2021 13:56:39 +0000
-Message-ID: <100871.rc577629802@nixpkgs.nixlore.dev>
-In-Reply-To: <100871.patch.97fdc3d91502@nixpkgs.nixlore.dev>
-References: <100871@nixpkgs.nixlore.dev> <100871.patch.97fdc3d91502@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 13:59:14 +0000
+Message-ID: <100871.rc577631932@nixpkgs.nixlore.dev>
+In-Reply-To: <100871.rc577629802@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev> <100871.rc577629802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r577629802
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r577631932
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStart =
 > +          [ "" "${pkgs.ipfs-cluster}/bin/ipfs-cluster-service daemon" ];
 
-What is the reason for this empty value in the array?
+An empty value signifies to systemd to clear the exec list rather than append following values to it
