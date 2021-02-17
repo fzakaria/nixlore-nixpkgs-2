@@ -1,17 +1,15 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 327.0.0 -> 328.0.0
-Date: Wed, 17 Feb 2021 04:44:29 +0000
-Message-ID: <113336.r591834021@nixpkgs.nixlore.dev>
-In-Reply-To: <113336@nixpkgs.nixlore.dev>
-References: <113336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcrypt: remove unwanted info from patch
+Date: Wed, 17 Feb 2021 04:45:52 +0000
+Message-ID: <113359.merged.1613537152@nixpkgs.nixlore.dev>
+In-Reply-To: <113359@nixpkgs.nixlore.dev>
+References: <113359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113336#pullrequestreview-591834021
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113359
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iAmMrinal0 <iAmMrinal0@users.noreply.github.com>
+Merged into master as 12e90794975d7a6aacc189c751fe20b069446297.
