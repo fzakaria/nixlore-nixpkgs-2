@@ -1,96 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pook: init at 1.0.1
-Date: Wed, 17 Feb 2021 15:03:54 +0000
-Message-ID: <113406.patch.27714804779c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.mocket: 3.9.39 -> 3.9.40
+Date: Wed, 17 Feb 2021 15:03:55 +0000
+Message-ID: <113406.patch.296d47d9f2c6@nixpkgs.nixlore.dev>
 In-Reply-To: <113406@nixpkgs.nixlore.dev>
 References: <113406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406/commits/27714804779cf3edada5350305fb6596dbd001bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406/commits/296d47d9f2c6b627f9f02700deee5028347c6a88
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pook/default.nix           | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/pook/default.nix
+ .../python-modules/mocket/default.nix         | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pook/default.nix b/pkgs/development/python-modules/pook/default.nix
-new file mode 100644
-index 000000000000..480dc7dcba64
---- /dev/null
-+++ b/pkgs/development/python-modules/pook/default.nix
-@@ -0,0 +1,57 @@
+diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+index 6a9301d61e37..76b64be7430b 100644
+--- a/pkgs/development/python-modules/mocket/default.nix
++++ b/pkgs/development/python-modules/mocket/default.nix
+@@ -1,10 +1,11 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy27
 +{ lib
-+, aiohttp
 +, buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, furl
-+, jsonschema
-+, nose
-+, pytestCheckHook
++, fetchPypi
 +, pythonOlder
-+, requests
-+, xmltodict
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pook";
-+  version = "1.0.1";
-+  disabled = pythonOlder "3.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "h2non";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0z48vswj07kr2sdvq5qzrwqyijpmj2rlnh2z2b32id1mckr6nnz8";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      # Will be fixed with the new release, https://github.com/h2non/pook/issues/69
-+      name = "use-match-keyword-in-pytest.patch";
-+      url = "https://github.com/h2non/pook/commit/2071da27701c82ce02b015e01e2aa6fd203e7bb5.patch";
-+      sha256 = "0i3qcpbdqqsnbygi46dyqamgkh9v8rhpbm4lkl75riw48j4n080k";
-+    })
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    furl
-+    jsonschema
-+    requests
-+    xmltodict
-+  ];
-+
-+  checkInputs = [
-+    nose
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pook" ];
-+
-+  meta = with lib; {
-+    description = "HTTP traffic mocking and testing made simple in Python";
-+    homepage = "https://github.com/h2non/pook";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ada815948ff3..12e9c4ee9fe3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5072,6 +5072,8 @@ in {
++, isPy3k
+ , decorator
+ , http-parser
+-, importlib-metadata
+-, python
+ , python_magic
+-, six
+ , urllib3
+ , pytestCheckHook
+ , pytest-mock
+@@ -13,15 +14,17 @@
+ , redis
+ , requests
+ , sure
++, pook
+ }:
  
-   pooch = callPackage ../development/python-modules/pooch { };
+ buildPythonPackage rec {
+   pname = "mocket";
+   version = "3.9.40";
++  disabled = !isPy3k;
  
-+  pook = callPackage ../development/python-modules/pook { };
-+
-   poolsense = callPackage ../development/python-modules/poolsense { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "dbe4349a0ed30ed0c5d04684dd5d98517f8d1e4585fe0da4832747e2f01f3c18";
++    sha256 = "061w3zqf4ir7hfj0vzl58lg8szsik1fxv126s32x03nk1sd39r6v";
+   };
  
-   poppler-qt5 = callPackage ../development/python-modules/poppler-qt5 {
+   propagatedBuildInputs = [
+@@ -29,8 +32,7 @@ buildPythonPackage rec {
+     http-parser
+     python_magic
+     urllib3
+-    six
+-  ] ++ lib.optionals (isPy27) [ six ];
++  ];
+ 
+   checkInputs = [
+     pytestCheckHook
+@@ -40,13 +42,14 @@ buildPythonPackage rec {
+     redis
+     requests
+     sure
++    pook
+   ];
+ 
+   pytestFlagsArray = [
+-    "--ignore=tests/main/test_pook.py" # pook is not packaged
+-    "--ignore=tests/main/test_redis.py" # requires a live redis instance
++    # Requires a live Redis instance
++    "--ignore=tests/main/test_redis.py"
+   ] ++ lib.optionals (pythonOlder "3.8") [
+-    # uses IsolatedAsyncioTestCase which is only available >= 3.8
++    # Uses IsolatedAsyncioTestCase which is only available >= 3.8
+     "--ignore=tests/tests38/test_http_aiohttp.py"
+   ];
+ 
+@@ -61,6 +64,7 @@ buildPythonPackage rec {
+     "test_truesendall_with_recording_https"
+     "test_truesendall_after_mocket_session"
+     "test_real_request_session"
++    "test_asyncio_record_replay"
+   ];
+ 
+   pythonImportsCheck = [ "mocket" ];
