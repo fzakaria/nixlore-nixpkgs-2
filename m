@@ -1,73 +1,32 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: ps and eps import
-Date: Wed, 17 Feb 2021 23:23:57 +0000
-Message-ID: <113513.c780920209@nixpkgs.nixlore.dev>
-In-Reply-To: <113513@nixpkgs.nixlore.dev>
-References: <113513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.29 -> 6.0.30
+Date: Wed, 17 Feb 2021 23:26:58 +0000
+Message-ID: <113531.c780921374@nixpkgs.nixlore.dev>
+In-Reply-To: <113531@nixpkgs.nixlore.dev>
+References: <113531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113513#issuecomment-780920209
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113531#issuecomment-780921374
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113531` at e750106e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  1 package built:
 
-- gnome3.gnome-documents
+- metasploit <https://gist.github.com/89c140b7a181484e6f430400bba5637d>
 
-  2 packages failed to build:
+  1 suggestion:
 
-- spring
-- springLobby
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  46 packages built:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- adapta-gtk-theme
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- bibata-cursors
-- bibata-cursors-translucent
-- bibata-extra-cursors
-- btrbk
-- capitaine-cursors
-- ccache
-- ccacheStdenv
-- ccacheWrapper
-- chrome-gnome-shell
-- cinnamon.cinnamon-screensaver
-- cinnamon.iso-flags-png-320x420
-- cinnamon.iso-flags-svg
-- clevis
-- dblatexFull
-- disorderfs
-- emojione
-- fim
-- gnome3.gnome-session (gnome3.gnome_session)
-- gnome3.gnome-shell (gnome3.gnome_shell)
-- gnome3.gnome-terminal (gnome3.gnome_terminal)
-- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
-- gnome3.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- herbstluftwm
-- inkscape
-- inkscape-with-extensions
-- iso-flags
-- luksmeta
-- mate.mate-utils
-- mojave-gtk-theme
-- numix-cursor-theme
-- numix-solarized-gtk-theme
-- pantheon.elementary-session-settings
-- plata-theme
-- pop-gtk-theme
-- rep
-- tang
-- udiskie
-- wpa_supplicant_gui
+Near pkgs/tools/security/metasploit/default.nix:24:3:
+```
+   |
+24 |   installPhase = ''
+   |   ^
+```
