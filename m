@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ETH2 Validator node support
-Date: Wed, 17 Feb 2021 14:39:33 +0000
-Message-ID: <106063.r592262694@nixpkgs.nixlore.dev>
-In-Reply-To: <106063@nixpkgs.nixlore.dev>
-References: <106063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 1.7.5 -> 1.8.7
+Date: Wed, 17 Feb 2021 14:41:30 +0000
+Message-ID: <106074.c780601769@nixpkgs.nixlore.dev>
+In-Reply-To: <106074@nixpkgs.nixlore.dev>
+References: <106074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106063#pullrequestreview-592262694
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106074#issuecomment-780601769
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/349
