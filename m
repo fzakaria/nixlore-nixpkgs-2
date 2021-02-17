@@ -1,42 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 6.5.1 -> 6.5.2
-Date: Wed, 17 Feb 2021 20:40:23 +0000
-Message-ID: <113512.patch.95c1fb063b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <113512@nixpkgs.nixlore.dev>
-References: <113512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkscape: ps and eps import
+Date: Wed, 17 Feb 2021 20:42:01 +0000
+Message-ID: <113513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113512/commits/95c1fb063b6c6042cadac1d56cd960376e37e032
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113513
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/topgrade/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
-index 98551193afa9..014fdad13dca 100644
---- a/pkgs/tools/misc/topgrade/default.nix
-+++ b/pkgs/tools/misc/topgrade/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topgrade";
--  version = "6.5.1";
-+  version = "6.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "r-darwish";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5S9mKmnrycrL7DFq8duWVbzEHQfiXAXQYcc3bdiVu1k=";
-+    sha256 = "sha256-7tgYVxZ4E6qi/HLgfC0ZreHuXgtd3JMg4ENQL50YWr4=";
-   };
- 
--  cargoSha256 = "0sbkqdwfsfb7q52a9vh5lmggrc8ny2l0xr4qx3m42xm0h64f3y6n";
-+  cargoSha256 = "sha256-xxJfNFegvtHJno7o54Rqai9DvvffrkxTFci673Yq/NI=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Foundation;
- 
+There are a number of extensions, like the eps import,
+that only become available when ps2pdf is available.
+https://gitlab.com/inkscape/extensions/-/blob/master/eps_input.inx#L6
+
+This is not so obvious, and this PR adds ghostscript (which provides ps2pdf)
+explicitly so those extensions are always available and using a stable
+version instead of relying on the PATH.
+
+###### Things done
+
+This will increase the inkscape closure by about 60MB,
+which is quite a chunk, but perhaps not too bad on a
+total of 1100MB.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113513
+base-commit: e0f6e514b1194dab73a627bced804805252befd1
