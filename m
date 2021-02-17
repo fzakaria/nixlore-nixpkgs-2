@@ -1,13 +1,13 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Wed, 17 Feb 2021 07:32:16 +0000
-Message-ID: <109561.rc577381552@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 07:37:45 +0000
+Message-ID: <109561.rc577384159@nixpkgs.nixlore.dev>
 In-Reply-To: <109561.rc562225463@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev> <109561.rc562225463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r577381552
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r577384159
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ]);
 > +          ExecReload = "${pkgs.util-linux}/bin/kill -HUP $MAINPID";
 
-(sorry ninja edit)
+I didn't try to fix it, but `kill` by itself is definitely not enough in this instance.
