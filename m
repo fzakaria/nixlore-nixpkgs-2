@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: replace overrideDerivation with overrideAttr
-Date: Wed, 17 Feb 2021 15:30:11 +0000
-Message-ID: <107344.r592320786@nixpkgs.nixlore.dev>
-In-Reply-To: <107344@nixpkgs.nixlore.dev>
-References: <107344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: avoid nontermination in fhs like setups
+Date: Wed, 17 Feb 2021 19:31:30 +0000
+Message-ID: <107258.merged.1613590290@nixpkgs.nixlore.dev>
+In-Reply-To: <107258@nixpkgs.nixlore.dev>
+References: <107258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107344#pullrequestreview-592320786
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107258
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-was able to build and launch clion.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as cf3e8a7352ebcc83b45c800c9e3ca759804b2676.
