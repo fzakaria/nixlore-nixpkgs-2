@@ -1,51 +1,35 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mysql: properly configure mariadb for galera recovery
-Date: Wed, 17 Feb 2021 19:23:27 +0000
-Message-ID: <113487.patch.4b9262786d76@nixpkgs.nixlore.dev>
-In-Reply-To: <113487@nixpkgs.nixlore.dev>
-References: <113487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oneDNN: 2.0 -> 2.1
+Date: Wed, 17 Feb 2021 19:24:50 +0000
+Message-ID: <113488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113487/commits/4b9262786d7666b53a087fc345486c64151ce4c2
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113488
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/mysql.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 7d0a3f9afc48..cf105daeb04e 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -375,6 +375,18 @@ in
-           fi
-         '';
- 
-+        script = ''
-+          # https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/#systemd-and-galera-recovery
-+          if test -n "''${_WSREP_START_POSITION}"; then
-+            if test -e "${cfg.package}/bin/galera_recovery"; then
-+              VAR=$(cd ${cfg.package}/bin/..; ${cfg.package}/bin/galera_recovery); [[ $? -eq 0 ]] && export _WSREP_START_POSITION=$VAR || exit 1
-+            fi
-+          fi
-+
-+          # The last two environment variables are used for starting Galera clusters
-+          exec ${cfg.package}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION
-+        '';
-+
-         postStart = let
-           # The super user account to use on *first* run of MySQL server
-           superUser = if isMariaDB then cfg.user else "root";
-@@ -481,8 +493,7 @@ in
-           Type = if hasNotify then "notify" else "simple";
-           Restart = "on-abort";
-           RestartSec = "5s";
--          # The last two environment variables are used for starting Galera clusters
--          ExecStart = "${cfg.package}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION";
-+
-           # User and group
-           User = cfg.user;
-           Group = cfg.group;
+Changelog:
+
+https://github.com/oneapi-src/oneDNN/releases/tag/v2.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113488
+base-commit: 7ab270206fb0899d07dcc0ae1e0cc3d9bef98b63
