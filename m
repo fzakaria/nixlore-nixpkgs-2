@@ -1,17 +1,19 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 88.0.4324.150 -> 88.0.4324.182
-Date: Wed, 17 Feb 2021 07:08:43 +0000
-Message-ID: <113368.r591889972@nixpkgs.nixlore.dev>
-In-Reply-To: <113368@nixpkgs.nixlore.dev>
-References: <113368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
+Date: Wed, 17 Feb 2021 07:14:27 +0000
+Message-ID: <113304.c780357409@nixpkgs.nixlore.dev>
+In-Reply-To: <113304@nixpkgs.nixlore.dev>
+References: <113304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113368#pullrequestreview-591889972
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#issuecomment-780357409
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 113304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
+  1 package built:
+
+- gdu
