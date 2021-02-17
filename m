@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grub2: fix cross-compilation
-Date: Wed, 17 Feb 2021 20:06:19 +0000
-Message-ID: <112857.rc577908751@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 20:18:10 +0000
+Message-ID: <112857.rc577915572@nixpkgs.nixlore.dev>
 In-Reply-To: <112857.rc577904233@nixpkgs.nixlore.dev>
 References: <112857@nixpkgs.nixlore.dev> <112857.rc577904233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112857#discussion_r577908751
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112857#discussion_r577915572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,10 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.tests = {
 
-I disagree. Testing goes before cross compiling. Especially for grub, and especially when a fix is provided in https://github.com/NixOS/nixpkgs/pull/112961
+> Can you explain why these would block cross-compiling?
+
+Because they are failing.
+
+> Especially for grub
+
+also true.
