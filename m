@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: add targetPrefix to hardcoded references to CC=cc
-Date: Wed, 17 Feb 2021 18:12:32 +0000
-Message-ID: <113295.r592486281@nixpkgs.nixlore.dev>
-In-Reply-To: <113295@nixpkgs.nixlore.dev>
-References: <113295@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: asterisk-13.38.0: 1 advisory [7.5]
+Date: Wed, 17 Feb 2021 18:13:04 +0000
+Message-ID: <113419.c780748177@nixpkgs.nixlore.dev>
+In-Reply-To: <113419@nixpkgs.nixlore.dev>
+References: <113419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113295#pullrequestreview-592486281
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113419#issuecomment-780748177
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just the `HOSTCXX` one
+Error in version matching.
