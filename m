@@ -1,15 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
-Date: Wed, 17 Feb 2021 09:50:23 +0000
-Message-ID: <107784.c780436674@nixpkgs.nixlore.dev>
-In-Reply-To: <107784@nixpkgs.nixlore.dev>
-References: <107784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openldap: fix build if openssl or cyrus_sasl are overridden to null, add flag for cyrus_sasl, require openssl
+Date: Wed, 17 Feb 2021 10:16:35 +0000
+Message-ID: <108046.rc577487838@nixpkgs.nixlore.dev>
+In-Reply-To: <108046.rc577280905@nixpkgs.nixlore.dev>
+References: <108046@nixpkgs.nixlore.dev> <108046.rc577280905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#issuecomment-780436674
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108046#discussion_r577487838
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed conflicts.
+> diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+> @@ -54,19 +56,21 @@ stdenv.mkDerivation rec {
+> [...]
+>    #    is in Nixpkgs patchelf.
+> +  # 2. Fixup broken libtool for openssl and cyrus_sasl (if it is not disabled)
+>    preFixup = ''
+> -    sed -e 's,-lsasl2,-L${cyrus_sasl.out}/lib -lsasl2,' \
+> -        -e 's,-lssl,-L${openssl.out}/lib -lssl,' \
+> -        -i $out/lib/libldap.la -i $out/lib/libldap_r.la
+> -
+>      rm -rf $out/var
+
+idk, but doesn't hurt either.
