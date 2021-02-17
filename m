@@ -1,67 +1,37 @@
 From: "James Fleming" <james@electronic-quill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] sbcl: Small fixes around the phase definitions
-Date: Wed, 17 Feb 2021 10:30:27 +0000
-Message-ID: <113390.patch.89d450493911@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sbcl: Remove substution of 'gcc' with 'cc'
+Date: Wed, 17 Feb 2021 10:30:28 +0000
+Message-ID: <113390.patch.6aa7dbe16116@nixpkgs.nixlore.dev>
 In-Reply-To: <113390@nixpkgs.nixlore.dev>
 References: <113390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113390/commits/89d450493911948489d8334a0d815e8ff2b46c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113390/commits/6aa7dbe16116076ed5206fa77b0bfccd5642db65
 X-GitHub-Login: equill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove some debugging output at the start of the `patchPhase` section,
-  which appears to have outlived its value.
-- Rename `patchPhase` to `postPatch`, to avoid preventing people adding
-  patches via the `patches` variable.
-- Add `preBuild` and `postBuild` run-hooks to the `buildPhase` section.
-- Add `preInstall` and `postInstall` run-hooks to the `installPhase`
-  section.
+This substitution produces a nix-build warning, because the target
+string was removed in commit 7b225df9a492977b8fff0948ce93c5ab31766f64
+in 2016.
+
+Remove the substition from the `postPatch` phase in `sbcl/common.nix`.
 ---
- pkgs/development/compilers/sbcl/common.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/sbcl/common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/sbcl/common.nix b/pkgs/development/compilers/sbcl/common.nix
-index 2e162ed5a2ef..fac39d6c2ce1 100644
+index fac39d6c2ce1..669b9bc480bd 100644
 --- a/pkgs/development/compilers/sbcl/common.nix
 +++ b/pkgs/development/compilers/sbcl/common.nix
-@@ -22,11 +22,7 @@ stdenv.mkDerivation rec {
+@@ -40,9 +40,6 @@ stdenv.mkDerivation rec {
+     sed -e '5,$d' -i contrib/sb-bsd-sockets/tests.lisp
+     sed -e '5,$d' -i contrib/sb-simple-streams/*test*.lisp
  
-   buildInputs = [texinfo];
- 
--  patchPhase = ''
--    echo '"${version}.nixos"' > version.lisp-expr
+-    # Use whatever `cc` the stdenv provides
+-    substituteInPlace src/runtime/Config.x86-64-darwin --replace gcc cc
 -
--    pwd
--
-+  postPatch = ''
-     # SBCL checks whether files are up-to-date in many places..
-     # Unfortunately, same timestamp is not good enough
-     sed -e 's@> x y@>= x y@' -i contrib/sb-aclrepl/repl.lisp
-@@ -81,16 +77,24 @@ stdenv.mkDerivation rec {
-     optionals disableImmobileSpace [ "immobile-space" "immobile-code" "compact-instance-header" ];
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-     sh make.sh --prefix=$out --xc-host="${sbclBootstrapHost}" ${
-                   lib.concatStringsSep " "
-                     (builtins.map (x: "--with-${x}") enableFeatures ++
-                      builtins.map (x: "--without-${x}") disableFeatures)
-                 }
-     (cd doc/manual ; make info)
-+
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     INSTALL_ROOT=$out sh install.sh
-+
-+    runHook postInstall
+     substituteInPlace src/runtime/Config.x86-64-darwin \
+       --replace mmacosx-version-min=10.4 mmacosx-version-min=10.5
    ''
-   + lib.optionalString (!purgeNixReferences) ''
-     cp -r src $out/lib/sbcl
