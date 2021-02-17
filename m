@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 99: cassandra-2.1.22: 1 advisory [7.5]
-Date: Wed, 17 Feb 2021 18:11:18 +0000
-Message-ID: <113421@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 99: cassandra-2.2.14: 1 advisory [7.5]
+Date: Wed, 17 Feb 2021 18:11:19 +0000
+Message-ID: <113422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113422
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Scanned versions: nixos-20.09: 95ce0f52ec1; nixos-unstable: 64b46178838.
 Cc @roberth
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/113421
+GitHub: https://github.com/NixOS/nixpkgs/issues/113422
