@@ -1,29 +1,19 @@
 From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] todoist: move to official electron app
-Date: Thu, 18 Feb 2021 05:21:36 +0000
-Message-ID: <113544.rc578140449@nixpkgs.nixlore.dev>
-In-Reply-To: <113544.patch.483114e7616c@nixpkgs.nixlore.dev>
-References: <113544@nixpkgs.nixlore.dev> <113544.patch.483114e7616c@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 05:23:06 +0000
+Message-ID: <113544.r592860266@nixpkgs.nixlore.dev>
+In-Reply-To: <113544@nixpkgs.nixlore.dev>
+References: <113544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113544#discussion_r578140449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113544#pullrequestreview-592860266
 X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
-> @@ -1,65 +1,51 @@
-> [...]
-> -    homepage = "https://github.com/KryDos/todoist-linux";
-> -    description = "The Linux wrapper for Todoist web version";
-> +    homepage = "https://todoist.com";
-> +    description = "The official Todoist electron app";
->      platforms = [ "x86_64-linux" ];
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ i077 ];
-> +    license = lib.licenses.unfree;
+Changes requested.
 
-```suggestion
-    license = licenses.unfree;
-```
+LGTM aside from those 2 small comments. Package builds and runs, ~~app icon seems to show up on GNOME~~, and I even get a little system tray icon.
+
+EDIT: Oops, looks that app icon was from an already existing install of the `todoist-electron` package (strange how that works). Removing it and re-running this build, I no longer have an app icon.
