@@ -1,343 +1,624 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python37: 3.7.9 -> 3.7.10
-Date: Thu, 18 Feb 2021 23:46:51 +0000
-Message-ID: <113659.patch.80783f546e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python38, python39, python310: Fix CVE-2021-3177
+Date: Thu, 18 Feb 2021 23:46:52 +0000
+Message-ID: <113659.patch.319940b21c32@nixpkgs.nixlore.dev>
 In-Reply-To: <113659@nixpkgs.nixlore.dev>
 References: <113659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113659/commits/80783f546e785a17ef2044b6982f2f00e3a39eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113659/commits/319940b21c32369a10f2b9fd37113b0daef89890
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python/cpython/3.6/find_library.patch     | 105 ++++++++++++++++++
- .../python/cpython/3.7/find_library.patch     | 105 ------------------
- .../python/cpython/3.7/no-ldconfig.patch      |  30 +++--
- .../interpreters/python/cpython/default.nix   |   4 +-
- .../interpreters/python/default.nix           |   4 +-
- 5 files changed, 128 insertions(+), 120 deletions(-)
- create mode 100644 pkgs/development/interpreters/python/cpython/3.6/find_library.patch
- delete mode 100644 pkgs/development/interpreters/python/cpython/3.7/find_library.patch
+Backports the following patches:
+- https://github.com/python/cpython/commit/916610ef90a0d0761f08747f7b0905541f0977c7 (master)
+- https://github.com/python/cpython/commit/c347cbe694743cee120457aa6626712f7799a932 (3.9)
+- https://github.com/python/cpython/commit/ece5dfd403dac211f8d3c72701fe7ba7b7aa5b5f (3.8)
 
-diff --git a/pkgs/development/interpreters/python/cpython/3.6/find_library.patch b/pkgs/development/interpreters/python/cpython/3.6/find_library.patch
+Commit references courtesy of the Debian Security Team:
+https://security-tracker.debian.org/tracker/CVE-2021-3177
+---
+ .../python/cpython/3.10/CVE-2021-3177.patch   | 183 +++++++++++++++++
+ .../python/cpython/3.8/CVE-2021-3177.patch    | 189 ++++++++++++++++++
+ .../python/cpython/3.9/CVE-2021-3177.patch    | 189 ++++++++++++++++++
+ .../interpreters/python/cpython/default.nix   |   3 +
+ 4 files changed, 564 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/cpython/3.10/CVE-2021-3177.patch
+ create mode 100644 pkgs/development/interpreters/python/cpython/3.8/CVE-2021-3177.patch
+ create mode 100644 pkgs/development/interpreters/python/cpython/3.9/CVE-2021-3177.patch
+
+diff --git a/pkgs/development/interpreters/python/cpython/3.10/CVE-2021-3177.patch b/pkgs/development/interpreters/python/cpython/3.10/CVE-2021-3177.patch
 new file mode 100644
-index 000000000000..97fb66662d03
+index 000000000000..5eb957194372
 --- /dev/null
-+++ b/pkgs/development/interpreters/python/cpython/3.6/find_library.patch
-@@ -0,0 +1,105 @@
-+From 9b5a023a5dc3127da15253f7acad71019395ebe1 Mon Sep 17 00:00:00 2001
-+From: Pablo Galindo <Pablogsal@gmail.com>
-+Date: Thu, 8 Oct 2020 19:50:37 +0100
-+Subject: [PATCH] [3.7] bpo-41976: Fix the fallback to gcc of
-+ ctypes.util.find_library when using gcc>9 (GH-22598). (GH-22601)
++++ b/pkgs/development/interpreters/python/cpython/3.10/CVE-2021-3177.patch
+@@ -0,0 +1,183 @@
++From 916610ef90a0d0761f08747f7b0905541f0977c7 Mon Sep 17 00:00:00 2001
++From: Benjamin Peterson <benjamin@python.org>
++Date: Mon, 18 Jan 2021 14:47:05 -0600
++Subject: [PATCH] closes bpo-42938: Replace snprintf with Python unicode
++ formatting in ctypes param reprs. (24239)
 +
-+(cherry picked from commit 27ac19cca2c639caaf6fedf3632fe6beb265f24f)
-+
-+Co-authored-by: Pablo Galindo <Pablogsal@gmail.com>
 +---
-+ Lib/ctypes/test/test_find.py                  | 12 ++++++-
-+ Lib/ctypes/util.py                            | 32 +++++++++++++++----
-+ .../2020-10-08-18-22-28.bpo-41976.Svm0wb.rst  |  3 ++
-+ 3 files changed, 39 insertions(+), 8 deletions(-)
-+ create mode 100644 Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst
++ Lib/ctypes/test/test_parameters.py            | 43 ++++++++++++++++
++ .../2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst  |  2 +
++ Modules/_ctypes/callproc.c                    | 51 +++++++------------
++ 3 files changed, 64 insertions(+), 32 deletions(-)
++ create mode 100644 Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
 +
-+diff --git a/Lib/ctypes/test/test_find.py b/Lib/ctypes/test/test_find.py
-+index b99fdcba7b28f..92ac1840ad7d4 100644
-+--- a/Lib/ctypes/test/test_find.py
-++++ b/Lib/ctypes/test/test_find.py
-+@@ -1,4 +1,5 @@
-+ import unittest
-++import unittest.mock
-+ import os.path
-+ import sys
-+ import test.support
-+@@ -72,7 +73,7 @@ def test_shell_injection(self):
++diff --git a/Lib/ctypes/test/test_parameters.py b/Lib/ctypes/test/test_parameters.py
++index e4c25fd880..531894fdec 100644
++--- a/Lib/ctypes/test/test_parameters.py
+++++ b/Lib/ctypes/test/test_parameters.py
++@@ -201,6 +201,49 @@ def __dict__(self):
++         with self.assertRaises(ZeroDivisionError):
++             WorseStruct().__setstate__({}, b'foo')
 + 
-+ @unittest.skipUnless(sys.platform.startswith('linux'),
-+                      'Test only valid for Linux')
-+-class LibPathFindTest(unittest.TestCase):
-++class FindLibraryLinux(unittest.TestCase):
-+     def test_find_on_libpath(self):
-+         import subprocess
-+         import tempfile
-+@@ -111,6 +112,15 @@ def test_find_on_libpath(self):
-+                 # LD_LIBRARY_PATH)
-+                 self.assertEqual(find_library(libname), 'lib%s.so' % libname)
-+ 
-++    def test_find_library_with_gcc(self):
-++        with unittest.mock.patch("ctypes.util._findSoname_ldconfig", lambda *args: None):
-++            self.assertNotEqual(find_library('c'), None)
+++    def test_parameter_repr(self):
+++        from ctypes import (
+++            c_bool,
+++            c_char,
+++            c_wchar,
+++            c_byte,
+++            c_ubyte,
+++            c_short,
+++            c_ushort,
+++            c_int,
+++            c_uint,
+++            c_long,
+++            c_ulong,
+++            c_longlong,
+++            c_ulonglong,
+++            c_float,
+++            c_double,
+++            c_longdouble,
+++            c_char_p,
+++            c_wchar_p,
+++            c_void_p,
+++        )
+++        self.assertRegex(repr(c_bool.from_param(True)), r"^<cparam '\?' at 0x[A-Fa-f0-9]+>$")
+++        self.assertEqual(repr(c_char.from_param(97)), "<cparam 'c' ('a')>")
+++        self.assertRegex(repr(c_wchar.from_param('a')), r"^<cparam 'u' at 0x[A-Fa-f0-9]+>$")
+++        self.assertEqual(repr(c_byte.from_param(98)), "<cparam 'b' (98)>")
+++        self.assertEqual(repr(c_ubyte.from_param(98)), "<cparam 'B' (98)>")
+++        self.assertEqual(repr(c_short.from_param(511)), "<cparam 'h' (511)>")
+++        self.assertEqual(repr(c_ushort.from_param(511)), "<cparam 'H' (511)>")
+++        self.assertRegex(repr(c_int.from_param(20000)), r"^<cparam '[li]' \(20000\)>$")
+++        self.assertRegex(repr(c_uint.from_param(20000)), r"^<cparam '[LI]' \(20000\)>$")
+++        self.assertRegex(repr(c_long.from_param(20000)), r"^<cparam '[li]' \(20000\)>$")
+++        self.assertRegex(repr(c_ulong.from_param(20000)), r"^<cparam '[LI]' \(20000\)>$")
+++        self.assertRegex(repr(c_longlong.from_param(20000)), r"^<cparam '[liq]' \(20000\)>$")
+++        self.assertRegex(repr(c_ulonglong.from_param(20000)), r"^<cparam '[LIQ]' \(20000\)>$")
+++        self.assertEqual(repr(c_float.from_param(1.5)), "<cparam 'f' (1.5)>")
+++        self.assertEqual(repr(c_double.from_param(1.5)), "<cparam 'd' (1.5)>")
+++        self.assertEqual(repr(c_double.from_param(1e300)), "<cparam 'd' (1e+300)>")
+++        self.assertRegex(repr(c_longdouble.from_param(1.5)), r"^<cparam ('d' \(1.5\)|'g' at 0x[A-Fa-f0-9]+)>$")
+++        self.assertRegex(repr(c_char_p.from_param(b'hihi')), "^<cparam 'z' \(0x[A-Fa-f0-9]+\)>$")
+++        self.assertRegex(repr(c_wchar_p.from_param('hihi')), "^<cparam 'Z' \(0x[A-Fa-f0-9]+\)>$")
+++        self.assertRegex(repr(c_void_p.from_param(0x12)), r"^<cparam 'P' \(0x0*12\)>$")
 ++
-++    def test_find_library_with_ld(self):
-++        with unittest.mock.patch("ctypes.util._findSoname_ldconfig", lambda *args: None), \
-++             unittest.mock.patch("ctypes.util._findLib_gcc", lambda *args: None):
-++            self.assertNotEqual(find_library('c'), None)
-++
-+ 
-+ if __name__ == "__main__":
-+     unittest.main()
-+diff --git a/Lib/ctypes/util.py b/Lib/ctypes/util.py
-+index 97973bce001d9..0c2510e1619c8 100644
-+--- a/Lib/ctypes/util.py
-++++ b/Lib/ctypes/util.py
-+@@ -93,6 +93,12 @@ def find_library(name):
-+     # Andreas Degert's find functions, using gcc, /sbin/ldconfig, objdump
-+     import re, tempfile
-+ 
-++    def _is_elf(filename):
-++        "Return True if the given file is an ELF file"
-++        elf_header = b'\x7fELF'
-++        with open(filename, 'br') as thefile:
-++            return thefile.read(4) == elf_header
-++
-+     def _findLib_gcc(name):
-+         # Run GCC's linker with the -t (aka --trace) option and examine the
-+         # library name it prints out. The GCC command will fail because we
-+@@ -299,17 +312,22 @@ def _findLib_ld(name):
-+                                      stderr=subprocess.PIPE,
-+                                      universal_newlines=True)
-+                 out, _ = p.communicate()
-+-                res = re.search(expr, os.fsdecode(out))
-+-                if res:
-+-                    result = res.group(0)
-+-            except Exception as e:
-++                res = re.findall(expr, os.fsdecode(out))
-++                for file in res:
-++                    # Check if the given file is an elf file: gcc can report
-++                    # some files that are linker scripts and not actual
-++                    # shared objects. See bpo-41976 for more details
-++                    if not _is_elf(file):
-++                        continue
-++                    return os.fsdecode(file)
-++            except Exception:
-+                 pass  # result will be None
-+             return result
-+ 
-+         def find_library(name):
-+             # See issue #9998
-+             return _findSoname_ldconfig(name) or \
-+-                   _get_soname(_findLib_gcc(name) or _findLib_ld(name))
-++                   _get_soname(_findLib_gcc(name)) or _get_soname(_findLib_ld(name))
-+ 
 + ################################################################
-+ # test code
-+diff --git a/Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst b/Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst
++ 
++ if __name__ == '__main__':
++diff --git a/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst b/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
 +new file mode 100644
-+index 0000000000000..c8b3fc771845e
++index 0000000000..7df65a156f
 +--- /dev/null
-++++ b/Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst
-+@@ -0,0 +1,3 @@
-++Fixed a bug that was causing :func:`ctypes.util.find_library` to return
-++``None`` when triying to locate a library in an environment when gcc>=9 is
-++available and ``ldconfig`` is not. Patch by Pablo Galindo
-diff --git a/pkgs/development/interpreters/python/cpython/3.7/find_library.patch b/pkgs/development/interpreters/python/cpython/3.7/find_library.patch
-deleted file mode 100644
-index 97fb66662d03..000000000000
---- a/pkgs/development/interpreters/python/cpython/3.7/find_library.patch
-+++ /dev/null
-@@ -1,105 +0,0 @@
--From 9b5a023a5dc3127da15253f7acad71019395ebe1 Mon Sep 17 00:00:00 2001
--From: Pablo Galindo <Pablogsal@gmail.com>
--Date: Thu, 8 Oct 2020 19:50:37 +0100
--Subject: [PATCH] [3.7] bpo-41976: Fix the fallback to gcc of
-- ctypes.util.find_library when using gcc>9 (GH-22598). (GH-22601)
--
--(cherry picked from commit 27ac19cca2c639caaf6fedf3632fe6beb265f24f)
--
--Co-authored-by: Pablo Galindo <Pablogsal@gmail.com>
-----
-- Lib/ctypes/test/test_find.py                  | 12 ++++++-
-- Lib/ctypes/util.py                            | 32 +++++++++++++++----
-- .../2020-10-08-18-22-28.bpo-41976.Svm0wb.rst  |  3 ++
-- 3 files changed, 39 insertions(+), 8 deletions(-)
-- create mode 100644 Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst
--
--diff --git a/Lib/ctypes/test/test_find.py b/Lib/ctypes/test/test_find.py
--index b99fdcba7b28f..92ac1840ad7d4 100644
----- a/Lib/ctypes/test/test_find.py
--+++ b/Lib/ctypes/test/test_find.py
--@@ -1,4 +1,5 @@
-- import unittest
--+import unittest.mock
-- import os.path
-- import sys
-- import test.support
--@@ -72,7 +73,7 @@ def test_shell_injection(self):
-- 
-- @unittest.skipUnless(sys.platform.startswith('linux'),
--                      'Test only valid for Linux')
---class LibPathFindTest(unittest.TestCase):
--+class FindLibraryLinux(unittest.TestCase):
--     def test_find_on_libpath(self):
--         import subprocess
--         import tempfile
--@@ -111,6 +112,15 @@ def test_find_on_libpath(self):
--                 # LD_LIBRARY_PATH)
--                 self.assertEqual(find_library(libname), 'lib%s.so' % libname)
-- 
--+    def test_find_library_with_gcc(self):
--+        with unittest.mock.patch("ctypes.util._findSoname_ldconfig", lambda *args: None):
--+            self.assertNotEqual(find_library('c'), None)
--+
--+    def test_find_library_with_ld(self):
--+        with unittest.mock.patch("ctypes.util._findSoname_ldconfig", lambda *args: None), \
--+             unittest.mock.patch("ctypes.util._findLib_gcc", lambda *args: None):
--+            self.assertNotEqual(find_library('c'), None)
--+
-- 
-- if __name__ == "__main__":
--     unittest.main()
--diff --git a/Lib/ctypes/util.py b/Lib/ctypes/util.py
--index 97973bce001d9..0c2510e1619c8 100644
----- a/Lib/ctypes/util.py
--+++ b/Lib/ctypes/util.py
--@@ -93,6 +93,12 @@ def find_library(name):
--     # Andreas Degert's find functions, using gcc, /sbin/ldconfig, objdump
--     import re, tempfile
-- 
--+    def _is_elf(filename):
--+        "Return True if the given file is an ELF file"
--+        elf_header = b'\x7fELF'
--+        with open(filename, 'br') as thefile:
--+            return thefile.read(4) == elf_header
--+
--     def _findLib_gcc(name):
--         # Run GCC's linker with the -t (aka --trace) option and examine the
--         # library name it prints out. The GCC command will fail because we
--@@ -299,17 +312,22 @@ def _findLib_ld(name):
--                                      stderr=subprocess.PIPE,
--                                      universal_newlines=True)
--                 out, _ = p.communicate()
---                res = re.search(expr, os.fsdecode(out))
---                if res:
---                    result = res.group(0)
---            except Exception as e:
--+                res = re.findall(expr, os.fsdecode(out))
--+                for file in res:
--+                    # Check if the given file is an elf file: gcc can report
--+                    # some files that are linker scripts and not actual
--+                    # shared objects. See bpo-41976 for more details
--+                    if not _is_elf(file):
--+                        continue
--+                    return os.fsdecode(file)
--+            except Exception:
--                 pass  # result will be None
--             return result
-- 
--         def find_library(name):
--             # See issue #9998
--             return _findSoname_ldconfig(name) or \
---                   _get_soname(_findLib_gcc(name) or _findLib_ld(name))
--+                   _get_soname(_findLib_gcc(name)) or _get_soname(_findLib_ld(name))
-- 
-- ################################################################
-- # test code
--diff --git a/Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst b/Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst
--new file mode 100644
--index 0000000000000..c8b3fc771845e
----- /dev/null
--+++ b/Misc/NEWS.d/next/Library/2020-10-08-18-22-28.bpo-41976.Svm0wb.rst
--@@ -0,0 +1,3 @@
--+Fixed a bug that was causing :func:`ctypes.util.find_library` to return
--+``None`` when triying to locate a library in an environment when gcc>=9 is
--+available and ``ldconfig`` is not. Patch by Pablo Galindo
-diff --git a/pkgs/development/interpreters/python/cpython/3.7/no-ldconfig.patch b/pkgs/development/interpreters/python/cpython/3.7/no-ldconfig.patch
-index a1f9d68eb166..4324fc5ea61f 100644
---- a/pkgs/development/interpreters/python/cpython/3.7/no-ldconfig.patch
-+++ b/pkgs/development/interpreters/python/cpython/3.7/no-ldconfig.patch
-@@ -1,18 +1,18 @@
--From 597e73f2a4b2f0b508127931b36d5540d6941823 Mon Sep 17 00:00:00 2001
-+From ba458f33f335b217d078fdce56e9c6f9f93adb49 Mon Sep 17 00:00:00 2001
- From: Frederik Rietdijk <fridh@fridh.nl>
- Date: Mon, 28 Aug 2017 09:24:06 +0200
- Subject: [PATCH] Don't use ldconfig
- 
- ---
-- Lib/ctypes/util.py | 70 ++----------------------------------------------------
-- 1 file changed, 2 insertions(+), 68 deletions(-)
-+ Lib/ctypes/util.py | 78 ++--------------------------------------------
-+ 1 file changed, 2 insertions(+), 76 deletions(-)
- 
- diff --git a/Lib/ctypes/util.py b/Lib/ctypes/util.py
--index 5e8b31a854..7b45ce6c15 100644
-+index 0c2510e..79635a8 100644
- --- a/Lib/ctypes/util.py
- +++ b/Lib/ctypes/util.py
--@@ -94,46 +94,7 @@ elif os.name == "posix":
--     import re, tempfile
-+@@ -100,54 +100,7 @@ elif os.name == "posix":
-+             return thefile.read(4) == elf_header
-  
-      def _findLib_gcc(name):
- -        # Run GCC's linker with the -t (aka --trace) option and examine the
-@@ -51,15 +51,23 @@ index 5e8b31a854..7b45ce6c15 100644
- -                # Raised if the file was already removed, which is the normal
- -                # behaviour of GCC if linking fails
- -                pass
---        res = re.search(expr, trace)
-+-        res = re.findall(expr, trace)
- -        if not res:
- -            return None
---        return os.fsdecode(res.group(0))
+++++ b/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
++@@ -0,0 +1,2 @@
+++Avoid static buffers when computing the repr of :class:`ctypes.c_double` and
+++:class:`ctypes.c_longdouble` values.
++diff --git a/Modules/_ctypes/callproc.c b/Modules/_ctypes/callproc.c
++index 40a05a44ed..56ccc2f1e0 100644
++--- a/Modules/_ctypes/callproc.c
+++++ b/Modules/_ctypes/callproc.c
++@@ -487,58 +487,47 @@ is_literal_char(unsigned char c)
++ static PyObject *
++ PyCArg_repr(PyCArgObject *self)
++ {
++-    char buffer[256];
++     switch(self->tag) {
++     case 'b':
++     case 'B':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.b);
++-        break;
++     case 'h':
++     case 'H':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.h);
++-        break;
++     case 'i':
++     case 'I':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.i);
++-        break;
++     case 'l':
++     case 'L':
++-        sprintf(buffer, "<cparam '%c' (%ld)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%ld)>",
++             self->tag, self->value.l);
++-        break;
++ 
++     case 'q':
++     case 'Q':
++-        sprintf(buffer,
++-#ifdef MS_WIN32
++-            "<cparam '%c' (%I64d)>",
++-#else
++-            "<cparam '%c' (%lld)>",
++-#endif
+++        return PyUnicode_FromFormat("<cparam '%c' (%lld)>",
++             self->tag, self->value.q);
++-        break;
++     case 'd':
++-        sprintf(buffer, "<cparam '%c' (%f)>",
++-            self->tag, self->value.d);
++-        break;
++-    case 'f':
++-        sprintf(buffer, "<cparam '%c' (%f)>",
++-            self->tag, self->value.f);
++-        break;
 +-
-+-        for file in res:
-+-            # Check if the given file is an elf file: gcc can report
-+-            # some files that are linker scripts and not actual
-+-            # shared objects. See bpo-41976 for more details
-+-            if not _is_elf(file):
-+-                continue
-+-            return os.fsdecode(file)
-+-
- +        return None
-  
-- 
-      if sys.platform == "sunos5":
--@@ -255,34 +216,7 @@ elif os.name == "posix":
-+         # use /usr/ccs/bin/dump on solaris
-+@@ -268,34 +221,7 @@ elif os.name == "posix":
-      else:
-  
-          def _findSoname_ldconfig(name):
-@@ -96,5 +104,5 @@ index 5e8b31a854..7b45ce6c15 100644
-          def _findLib_ld(name):
-              # See issue #9998 for why this is needed
- -- 
--2.15.0
+++    case 'f': {
+++        PyObject *f = PyFloat_FromDouble((self->tag == 'f') ? self->value.f : self->value.d);
+++        if (f == NULL) {
+++            return NULL;
+++        }
+++        PyObject *result = PyUnicode_FromFormat("<cparam '%c' (%R)>", self->tag, f);
+++        Py_DECREF(f);
+++        return result;
+++    }
++     case 'c':
++         if (is_literal_char((unsigned char)self->value.c)) {
++-            sprintf(buffer, "<cparam '%c' ('%c')>",
+++            return PyUnicode_FromFormat("<cparam '%c' ('%c')>",
++                 self->tag, self->value.c);
++         }
++         else {
++-            sprintf(buffer, "<cparam '%c' ('\\x%02x')>",
+++            return PyUnicode_FromFormat("<cparam '%c' ('\\x%02x')>",
++                 self->tag, (unsigned char)self->value.c);
++         }
++-        break;
++ 
++ /* Hm, are these 'z' and 'Z' codes useful at all?
++    Shouldn't they be replaced by the functionality of c_string
++@@ -547,22 +536,20 @@ PyCArg_repr(PyCArgObject *self)
++     case 'z':
++     case 'Z':
++     case 'P':
++-        sprintf(buffer, "<cparam '%c' (%p)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%p)>",
++             self->tag, self->value.p);
++         break;
++ 
++     default:
++         if (is_literal_char((unsigned char)self->tag)) {
++-            sprintf(buffer, "<cparam '%c' at %p>",
+++            return PyUnicode_FromFormat("<cparam '%c' at %p>",
++                 (unsigned char)self->tag, (void *)self);
++         }
++         else {
++-            sprintf(buffer, "<cparam 0x%02x at %p>",
+++            return PyUnicode_FromFormat("<cparam 0x%02x at %p>",
++                 (unsigned char)self->tag, (void *)self);
++         }
++-        break;
++     }
++-    return PyUnicode_FromString(buffer);
++ }
++ 
++ static PyMemberDef PyCArgType_members[] = {
++-- 
 +2.30.0
- 
++
+diff --git a/pkgs/development/interpreters/python/cpython/3.8/CVE-2021-3177.patch b/pkgs/development/interpreters/python/cpython/3.8/CVE-2021-3177.patch
+new file mode 100644
+index 000000000000..b782f88054f4
+--- /dev/null
++++ b/pkgs/development/interpreters/python/cpython/3.8/CVE-2021-3177.patch
+@@ -0,0 +1,189 @@
++From ece5dfd403dac211f8d3c72701fe7ba7b7aa5b5f Mon Sep 17 00:00:00 2001
++From: "Miss Islington (bot)"
++ <31488909+miss-islington@users.noreply.github.com>
++Date: Mon, 18 Jan 2021 13:28:52 -0800
++Subject: [PATCH] closes bpo-42938: Replace snprintf with Python unicode
++ formatting in ctypes param reprs. (GH-24248)
++
++(cherry picked from commit 916610ef90a0d0761f08747f7b0905541f0977c7)
++
++Co-authored-by: Benjamin Peterson <benjamin@python.org>
++
++Co-authored-by: Benjamin Peterson <benjamin@python.org>
++---
++ Lib/ctypes/test/test_parameters.py            | 43 ++++++++++++++++
++ .../2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst  |  2 +
++ Modules/_ctypes/callproc.c                    | 51 +++++++------------
++ 3 files changed, 64 insertions(+), 32 deletions(-)
++ create mode 100644 Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
++
++diff --git a/Lib/ctypes/test/test_parameters.py b/Lib/ctypes/test/test_parameters.py
++index e4c25fd880..531894fdec 100644
++--- a/Lib/ctypes/test/test_parameters.py
+++++ b/Lib/ctypes/test/test_parameters.py
++@@ -201,6 +201,49 @@ class SimpleTypesTestCase(unittest.TestCase):
++         with self.assertRaises(ZeroDivisionError):
++             WorseStruct().__setstate__({}, b'foo')
++ 
+++    def test_parameter_repr(self):
+++        from ctypes import (
+++            c_bool,
+++            c_char,
+++            c_wchar,
+++            c_byte,
+++            c_ubyte,
+++            c_short,
+++            c_ushort,
+++            c_int,
+++            c_uint,
+++            c_long,
+++            c_ulong,
+++            c_longlong,
+++            c_ulonglong,
+++            c_float,
+++            c_double,
+++            c_longdouble,
+++            c_char_p,
+++            c_wchar_p,
+++            c_void_p,
+++        )
+++        self.assertRegex(repr(c_bool.from_param(True)), r"^<cparam '\?' at 0x[A-Fa-f0-9]+>$")
+++        self.assertEqual(repr(c_char.from_param(97)), "<cparam 'c' ('a')>")
+++        self.assertRegex(repr(c_wchar.from_param('a')), r"^<cparam 'u' at 0x[A-Fa-f0-9]+>$")
+++        self.assertEqual(repr(c_byte.from_param(98)), "<cparam 'b' (98)>")
+++        self.assertEqual(repr(c_ubyte.from_param(98)), "<cparam 'B' (98)>")
+++        self.assertEqual(repr(c_short.from_param(511)), "<cparam 'h' (511)>")
+++        self.assertEqual(repr(c_ushort.from_param(511)), "<cparam 'H' (511)>")
+++        self.assertRegex(repr(c_int.from_param(20000)), r"^<cparam '[li]' \(20000\)>$")
+++        self.assertRegex(repr(c_uint.from_param(20000)), r"^<cparam '[LI]' \(20000\)>$")
+++        self.assertRegex(repr(c_long.from_param(20000)), r"^<cparam '[li]' \(20000\)>$")
+++        self.assertRegex(repr(c_ulong.from_param(20000)), r"^<cparam '[LI]' \(20000\)>$")
+++        self.assertRegex(repr(c_longlong.from_param(20000)), r"^<cparam '[liq]' \(20000\)>$")
+++        self.assertRegex(repr(c_ulonglong.from_param(20000)), r"^<cparam '[LIQ]' \(20000\)>$")
+++        self.assertEqual(repr(c_float.from_param(1.5)), "<cparam 'f' (1.5)>")
+++        self.assertEqual(repr(c_double.from_param(1.5)), "<cparam 'd' (1.5)>")
+++        self.assertEqual(repr(c_double.from_param(1e300)), "<cparam 'd' (1e+300)>")
+++        self.assertRegex(repr(c_longdouble.from_param(1.5)), r"^<cparam ('d' \(1.5\)|'g' at 0x[A-Fa-f0-9]+)>$")
+++        self.assertRegex(repr(c_char_p.from_param(b'hihi')), "^<cparam 'z' \(0x[A-Fa-f0-9]+\)>$")
+++        self.assertRegex(repr(c_wchar_p.from_param('hihi')), "^<cparam 'Z' \(0x[A-Fa-f0-9]+\)>$")
+++        self.assertRegex(repr(c_void_p.from_param(0x12)), r"^<cparam 'P' \(0x0*12\)>$")
+++
++ ################################################################
++ 
++ if __name__ == '__main__':
++diff --git a/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst b/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
++new file mode 100644
++index 0000000000..7df65a156f
++--- /dev/null
+++++ b/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
++@@ -0,0 +1,2 @@
+++Avoid static buffers when computing the repr of :class:`ctypes.c_double` and
+++:class:`ctypes.c_longdouble` values.
++diff --git a/Modules/_ctypes/callproc.c b/Modules/_ctypes/callproc.c
++index a9b8675cd9..de75918d49 100644
++--- a/Modules/_ctypes/callproc.c
+++++ b/Modules/_ctypes/callproc.c
++@@ -484,58 +484,47 @@ is_literal_char(unsigned char c)
++ static PyObject *
++ PyCArg_repr(PyCArgObject *self)
++ {
++-    char buffer[256];
++     switch(self->tag) {
++     case 'b':
++     case 'B':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.b);
++-        break;
++     case 'h':
++     case 'H':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.h);
++-        break;
++     case 'i':
++     case 'I':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.i);
++-        break;
++     case 'l':
++     case 'L':
++-        sprintf(buffer, "<cparam '%c' (%ld)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%ld)>",
++             self->tag, self->value.l);
++-        break;
++ 
++     case 'q':
++     case 'Q':
++-        sprintf(buffer,
++-#ifdef MS_WIN32
++-            "<cparam '%c' (%I64d)>",
++-#else
++-            "<cparam '%c' (%lld)>",
++-#endif
+++        return PyUnicode_FromFormat("<cparam '%c' (%lld)>",
++             self->tag, self->value.q);
++-        break;
++     case 'd':
++-        sprintf(buffer, "<cparam '%c' (%f)>",
++-            self->tag, self->value.d);
++-        break;
++-    case 'f':
++-        sprintf(buffer, "<cparam '%c' (%f)>",
++-            self->tag, self->value.f);
++-        break;
++-
+++    case 'f': {
+++        PyObject *f = PyFloat_FromDouble((self->tag == 'f') ? self->value.f : self->value.d);
+++        if (f == NULL) {
+++            return NULL;
+++        }
+++        PyObject *result = PyUnicode_FromFormat("<cparam '%c' (%R)>", self->tag, f);
+++        Py_DECREF(f);
+++        return result;
+++    }
++     case 'c':
++         if (is_literal_char((unsigned char)self->value.c)) {
++-            sprintf(buffer, "<cparam '%c' ('%c')>",
+++            return PyUnicode_FromFormat("<cparam '%c' ('%c')>",
++                 self->tag, self->value.c);
++         }
++         else {
++-            sprintf(buffer, "<cparam '%c' ('\\x%02x')>",
+++            return PyUnicode_FromFormat("<cparam '%c' ('\\x%02x')>",
++                 self->tag, (unsigned char)self->value.c);
++         }
++-        break;
++ 
++ /* Hm, are these 'z' and 'Z' codes useful at all?
++    Shouldn't they be replaced by the functionality of c_string
++@@ -544,22 +533,20 @@ PyCArg_repr(PyCArgObject *self)
++     case 'z':
++     case 'Z':
++     case 'P':
++-        sprintf(buffer, "<cparam '%c' (%p)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%p)>",
++             self->tag, self->value.p);
++         break;
++ 
++     default:
++         if (is_literal_char((unsigned char)self->tag)) {
++-            sprintf(buffer, "<cparam '%c' at %p>",
+++            return PyUnicode_FromFormat("<cparam '%c' at %p>",
++                 (unsigned char)self->tag, (void *)self);
++         }
++         else {
++-            sprintf(buffer, "<cparam 0x%02x at %p>",
+++            return PyUnicode_FromFormat("<cparam 0x%02x at %p>",
++                 (unsigned char)self->tag, (void *)self);
++         }
++-        break;
++     }
++-    return PyUnicode_FromString(buffer);
++ }
++ 
++ static PyMemberDef PyCArgType_members[] = {
++-- 
++2.30.0
++
+diff --git a/pkgs/development/interpreters/python/cpython/3.9/CVE-2021-3177.patch b/pkgs/development/interpreters/python/cpython/3.9/CVE-2021-3177.patch
+new file mode 100644
+index 000000000000..5850febb51be
+--- /dev/null
++++ b/pkgs/development/interpreters/python/cpython/3.9/CVE-2021-3177.patch
+@@ -0,0 +1,189 @@
++From c347cbe694743cee120457aa6626712f7799a932 Mon Sep 17 00:00:00 2001
++From: "Miss Islington (bot)"
++ <31488909+miss-islington@users.noreply.github.com>
++Date: Mon, 18 Jan 2021 13:29:31 -0800
++Subject: [PATCH] closes bpo-42938: Replace snprintf with Python unicode
++ formatting in ctypes param reprs. (GH-24247)
++
++(cherry picked from commit 916610ef90a0d0761f08747f7b0905541f0977c7)
++
++Co-authored-by: Benjamin Peterson <benjamin@python.org>
++
++Co-authored-by: Benjamin Peterson <benjamin@python.org>
++---
++ Lib/ctypes/test/test_parameters.py            | 43 ++++++++++++++++
++ .../2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst  |  2 +
++ Modules/_ctypes/callproc.c                    | 51 +++++++------------
++ 3 files changed, 64 insertions(+), 32 deletions(-)
++ create mode 100644 Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
++
++diff --git a/Lib/ctypes/test/test_parameters.py b/Lib/ctypes/test/test_parameters.py
++index e4c25fd880..531894fdec 100644
++--- a/Lib/ctypes/test/test_parameters.py
+++++ b/Lib/ctypes/test/test_parameters.py
++@@ -201,6 +201,49 @@ class SimpleTypesTestCase(unittest.TestCase):
++         with self.assertRaises(ZeroDivisionError):
++             WorseStruct().__setstate__({}, b'foo')
++ 
+++    def test_parameter_repr(self):
+++        from ctypes import (
+++            c_bool,
+++            c_char,
+++            c_wchar,
+++            c_byte,
+++            c_ubyte,
+++            c_short,
+++            c_ushort,
+++            c_int,
+++            c_uint,
+++            c_long,
+++            c_ulong,
+++            c_longlong,
+++            c_ulonglong,
+++            c_float,
+++            c_double,
+++            c_longdouble,
+++            c_char_p,
+++            c_wchar_p,
+++            c_void_p,
+++        )
+++        self.assertRegex(repr(c_bool.from_param(True)), r"^<cparam '\?' at 0x[A-Fa-f0-9]+>$")
+++        self.assertEqual(repr(c_char.from_param(97)), "<cparam 'c' ('a')>")
+++        self.assertRegex(repr(c_wchar.from_param('a')), r"^<cparam 'u' at 0x[A-Fa-f0-9]+>$")
+++        self.assertEqual(repr(c_byte.from_param(98)), "<cparam 'b' (98)>")
+++        self.assertEqual(repr(c_ubyte.from_param(98)), "<cparam 'B' (98)>")
+++        self.assertEqual(repr(c_short.from_param(511)), "<cparam 'h' (511)>")
+++        self.assertEqual(repr(c_ushort.from_param(511)), "<cparam 'H' (511)>")
+++        self.assertRegex(repr(c_int.from_param(20000)), r"^<cparam '[li]' \(20000\)>$")
+++        self.assertRegex(repr(c_uint.from_param(20000)), r"^<cparam '[LI]' \(20000\)>$")
+++        self.assertRegex(repr(c_long.from_param(20000)), r"^<cparam '[li]' \(20000\)>$")
+++        self.assertRegex(repr(c_ulong.from_param(20000)), r"^<cparam '[LI]' \(20000\)>$")
+++        self.assertRegex(repr(c_longlong.from_param(20000)), r"^<cparam '[liq]' \(20000\)>$")
+++        self.assertRegex(repr(c_ulonglong.from_param(20000)), r"^<cparam '[LIQ]' \(20000\)>$")
+++        self.assertEqual(repr(c_float.from_param(1.5)), "<cparam 'f' (1.5)>")
+++        self.assertEqual(repr(c_double.from_param(1.5)), "<cparam 'd' (1.5)>")
+++        self.assertEqual(repr(c_double.from_param(1e300)), "<cparam 'd' (1e+300)>")
+++        self.assertRegex(repr(c_longdouble.from_param(1.5)), r"^<cparam ('d' \(1.5\)|'g' at 0x[A-Fa-f0-9]+)>$")
+++        self.assertRegex(repr(c_char_p.from_param(b'hihi')), "^<cparam 'z' \(0x[A-Fa-f0-9]+\)>$")
+++        self.assertRegex(repr(c_wchar_p.from_param('hihi')), "^<cparam 'Z' \(0x[A-Fa-f0-9]+\)>$")
+++        self.assertRegex(repr(c_void_p.from_param(0x12)), r"^<cparam 'P' \(0x0*12\)>$")
+++
++ ################################################################
++ 
++ if __name__ == '__main__':
++diff --git a/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst b/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
++new file mode 100644
++index 0000000000..7df65a156f
++--- /dev/null
+++++ b/Misc/NEWS.d/next/Security/2021-01-18-09-27-31.bpo-42938.4Zn4Mp.rst
++@@ -0,0 +1,2 @@
+++Avoid static buffers when computing the repr of :class:`ctypes.c_double` and
+++:class:`ctypes.c_longdouble` values.
++diff --git a/Modules/_ctypes/callproc.c b/Modules/_ctypes/callproc.c
++index b0a36a3024..f2506de544 100644
++--- a/Modules/_ctypes/callproc.c
+++++ b/Modules/_ctypes/callproc.c
++@@ -489,58 +489,47 @@ is_literal_char(unsigned char c)
++ static PyObject *
++ PyCArg_repr(PyCArgObject *self)
++ {
++-    char buffer[256];
++     switch(self->tag) {
++     case 'b':
++     case 'B':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.b);
++-        break;
++     case 'h':
++     case 'H':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.h);
++-        break;
++     case 'i':
++     case 'I':
++-        sprintf(buffer, "<cparam '%c' (%d)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%d)>",
++             self->tag, self->value.i);
++-        break;
++     case 'l':
++     case 'L':
++-        sprintf(buffer, "<cparam '%c' (%ld)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%ld)>",
++             self->tag, self->value.l);
++-        break;
++ 
++     case 'q':
++     case 'Q':
++-        sprintf(buffer,
++-#ifdef MS_WIN32
++-            "<cparam '%c' (%I64d)>",
++-#else
++-            "<cparam '%c' (%lld)>",
++-#endif
+++        return PyUnicode_FromFormat("<cparam '%c' (%lld)>",
++             self->tag, self->value.q);
++-        break;
++     case 'd':
++-        sprintf(buffer, "<cparam '%c' (%f)>",
++-            self->tag, self->value.d);
++-        break;
++-    case 'f':
++-        sprintf(buffer, "<cparam '%c' (%f)>",
++-            self->tag, self->value.f);
++-        break;
++-
+++    case 'f': {
+++        PyObject *f = PyFloat_FromDouble((self->tag == 'f') ? self->value.f : self->value.d);
+++        if (f == NULL) {
+++            return NULL;
+++        }
+++        PyObject *result = PyUnicode_FromFormat("<cparam '%c' (%R)>", self->tag, f);
+++        Py_DECREF(f);
+++        return result;
+++    }
++     case 'c':
++         if (is_literal_char((unsigned char)self->value.c)) {
++-            sprintf(buffer, "<cparam '%c' ('%c')>",
+++            return PyUnicode_FromFormat("<cparam '%c' ('%c')>",
++                 self->tag, self->value.c);
++         }
++         else {
++-            sprintf(buffer, "<cparam '%c' ('\\x%02x')>",
+++            return PyUnicode_FromFormat("<cparam '%c' ('\\x%02x')>",
++                 self->tag, (unsigned char)self->value.c);
++         }
++-        break;
++ 
++ /* Hm, are these 'z' and 'Z' codes useful at all?
++    Shouldn't they be replaced by the functionality of c_string
++@@ -549,22 +538,20 @@ PyCArg_repr(PyCArgObject *self)
++     case 'z':
++     case 'Z':
++     case 'P':
++-        sprintf(buffer, "<cparam '%c' (%p)>",
+++        return PyUnicode_FromFormat("<cparam '%c' (%p)>",
++             self->tag, self->value.p);
++         break;
++ 
++     default:
++         if (is_literal_char((unsigned char)self->tag)) {
++-            sprintf(buffer, "<cparam '%c' at %p>",
+++            return PyUnicode_FromFormat("<cparam '%c' at %p>",
++                 (unsigned char)self->tag, (void *)self);
++         }
++         else {
++-            sprintf(buffer, "<cparam 0x%02x at %p>",
+++            return PyUnicode_FromFormat("<cparam 0x%02x at %p>",
++                 (unsigned char)self->tag, (void *)self);
++         }
++-        break;
++     }
++-    return PyUnicode_FromString(buffer);
++ }
++ 
++ static PyMemberDef PyCArgType_members[] = {
++-- 
++2.30.0
++
 diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 7bc6084f61dd..1ae8d19ac58e 100644
+index 1ae8d19ac58e..357ae78fc960 100644
 --- a/pkgs/development/interpreters/python/cpython/default.nix
 +++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -222,9 +222,9 @@ in with passthru; stdenv.mkDerivation {
-       else
-         ./3.7/fix-finding-headers-when-cross-compiling.patch
-     )
--  ] ++ optionals (isPy36 || isPy37) [
-+  ] ++ optionals (isPy36) [
+@@ -225,6 +225,9 @@ in with passthru; stdenv.mkDerivation {
+   ] ++ optionals (isPy36) [
      # Backport a fix for ctypes.util.find_library.
--    ./3.7/find_library.patch
-+    ./3.6/find_library.patch
+     ./3.6/find_library.patch
++  ] ++ optionals (isPy38 || isPy39 || isPy310) [
++    # CVE-2021-3177: Buffer overflow in the PyCArg_repr() function in _ctypes/callproc.c.
++    (./. + "/${sourceVersion.major}.${sourceVersion.minor}/CVE-2021-3177.patch")
    ];
  
    postPatch = ''
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index e9b9f20f8dc9..723c54163413 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -141,10 +141,10 @@ in {
-     sourceVersion = {
-       major = "3";
-       minor = "7";
--      patch = "9";
-+      patch = "10";
-       suffix = "";
-     };
--    sha256 = "008v6g1jkrjrdmiqlgjlq6msbbj848bvkws6ppwva1ahn03k14li";
-+    sha256 = "0szf0q1rh6w27hw0qh5g0cigs9010kjsl9w6bkawjvn8f9sjxn7q";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
