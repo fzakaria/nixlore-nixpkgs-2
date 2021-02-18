@@ -1,33 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.19.4 -> 1.19.6
-Date: Thu, 18 Feb 2021 22:29:46 +0000
-Message-ID: <113653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.19.4 -> 1.19.6
+Date: Thu, 18 Feb 2021 22:29:47 +0000
+Message-ID: <113653.patch.28f5b52af1bf@nixpkgs.nixlore.dev>
+In-Reply-To: <113653@nixpkgs.nixlore.dev>
+References: <113653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113653/commits/28f5b52af1bf1f15465fed1b2cd41611124b9d70
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/buildah/releases/tag/v1.19.6
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113653
-base-commit: 54b9a9429fc3628888613bc3cdf878a3154ea38e
+ pkgs/development/tools/buildah/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index c25d66ddaafa..24ee987099b4 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildGoModule rec {
+   pname = "buildah";
+-  version = "1.19.4";
++  version = "1.19.6";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "buildah";
+     rev = "v${version}";
+-    sha256 = "0hyjyk3yw2yjb47j9kd6as5bsa2wkjricnx0803sg2p4qc8rb72f";
++    sha256 = "sha256-YTguBkQcMNjHMVMEN3/P+8fOC5eqmQvlRd1ny9umS/4=";
+   };
+ 
+   outputs = [ "out" "man" ];
