@@ -1,41 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 6.7.5 -> 7.0.0
-Date: Thu, 18 Feb 2021 08:25:55 +0000
-Message-ID: <113562.c781150411@nixpkgs.nixlore.dev>
-In-Reply-To: <113562@nixpkgs.nixlore.dev>
-References: <113562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Adding various vim plugins
+Date: Thu, 18 Feb 2021 08:27:40 +0000
+Message-ID: <113563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113562#issuecomment-781150411
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113563
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113562` at 802d394f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Adding `vifm` neovin plugin
 
-  1 package built:
+###### Things done
 
-- fly <https://gist.github.com/07e16e74a23587796d3ddfb10d97ae9c>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/development/tools/continuous-integration/fly/default.nix:20:3:
-```
-   |
-20 |   buildFlagsArray = ''
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `writeText`.
-Near pkgs/development/tools/continuous-integration/fly/default.nix:1:48:
-```
-  |
-1 | { buildGoModule, fetchFromGitHub, stdenv, lib, writeText }:
-  |                                                ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113563
+base-commit: 8d007abd0b2fe88dafd15bdeb8e494b20c79be6a
