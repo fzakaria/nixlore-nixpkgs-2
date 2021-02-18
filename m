@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nasyxx" <nasyxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiledb: 2.2.3 -> 2.2.4
-Date: Thu, 18 Feb 2021 17:33:13 +0000
-Message-ID: <113619.patch.0a75bb208a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <113619@nixpkgs.nixlore.dev>
-References: <113619@nixpkgs.nixlore.dev>
+Subject: Re: rustc 1.49.0 install failed on macOS
+Date: Thu, 18 Feb 2021 17:41:21 +0000
+Message-ID: <113607.c781518556@nixpkgs.nixlore.dev>
+In-Reply-To: <113607@nixpkgs.nixlore.dev>
+References: <113607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113619/commits/0a75bb208a0d120b5b25868bc1e8efcab06e25ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113607#issuecomment-781518556
+X-GitHub-Login: nasyxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tiledb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi @turboMaCk, I tried to update the channel, but still not work.  Thanok you anyway!
 
-diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-index 4e6e49d68c45..0fa1ea8bd392 100644
---- a/pkgs/development/libraries/tiledb/default.nix
-+++ b/pkgs/development/libraries/tiledb/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tiledb";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "TileDB-Inc";
-     repo = "TileDB";
-     rev = version;
--    sha256 = "sha256-QYJ5dJQyVy0GLVKRcwb2WBK4IE1q/jXl1OQGau0HBSg=";
-+    sha256 = "sha256-xzzWB20vhnneiqJqZAeSUjZouqhPPg2bGaot1IQDMEo=";
-   };
- 
-   # (bundled) blosc headers have a warning on some archs that it will be using
+Looks like there is something breaking the binary cache of the rustc on my mac.  I'm going to clean all about rust and reinstall it.
