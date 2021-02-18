@@ -1,35 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mbrola: init at 3.3
-Date: Wed, 17 Feb 2021 19:20:56 +0000
-Message-ID: <93401.c780791509@nixpkgs.nixlore.dev>
-In-Reply-To: <93401@nixpkgs.nixlore.dev>
-References: <93401@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 02:51:37 +0000
+Message-ID: <93401.rc578091044@nixpkgs.nixlore.dev>
+In-Reply-To: <93401.patch.5d4cb57ad10c@nixpkgs.nixlore.dev>
+References: <93401@nixpkgs.nixlore.dev> <93401.patch.5d4cb57ad10c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93401#issuecomment-780791509
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93401#discussion_r578091044
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased and tested again.
+> diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "numediart";
+> +    repo = "MBROLA";
+> +    rev = version;
+> +    sha256 = "1w86gv6zs2cbr0731n49z8v6xxw0g8b0hzyv2iqb9mqcfh38l8zy";
+> +  };
+> +
+> +  voices = fetchFromGitHub {
 
-@SuperSandro2000 can you merge quickly before it diverges again?
-
-To test:
-
-```
-[davidak@gaming:~/code/nixpkgs]$ nix run -f /home/davidak/code/nixpkgs/ espeak
-
-[davidak@gaming:~/code/nixpkgs]$ for i in {1..8}; do echo "mb/mb-de$i"; espeak -v mb/mb-de$i "Er hat übermächtige Käsefüße!"; done
-mb/mb-de1
-mb/mb-de2
-mb/mb-de3
-mb/mb-de4
-mb/mb-de5
-mb/mb-de6
-mb/mb-de7
-mb/mb-de8
-```
-
-You should hear different voices.
+Generally we move second fetches into a let in.
