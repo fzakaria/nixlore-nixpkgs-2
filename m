@@ -1,24 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.convertdate: 2.3.0 -> 2.3.1
-Date: Thu, 18 Feb 2021 01:29:58 +0000
-Message-ID: <113538.c780971805@nixpkgs.nixlore.dev>
-In-Reply-To: <113538@nixpkgs.nixlore.dev>
-References: <113538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ashuffle: 3.4.0 -> 3.10.1
+Date: Thu, 18 Feb 2021 01:36:40 +0000
+Message-ID: <113413.c780974825@nixpkgs.nixlore.dev>
+In-Reply-To: <113413@nixpkgs.nixlore.dev>
+References: <113413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113538#issuecomment-780971805
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113413#issuecomment-780974825
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113538` at 22cc9fa9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-  6 packages built:
+Result of `nixpkgs-review pr 113413` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- python37Packages.convertdate <https://gist.github.com/14eba8377d4fd3fa666ce7eeeb170ca8>
-- python37Packages.holidays <https://gist.github.com/0c811a892120ccd029fe553f77934b0a>
-- python38Packages.convertdate <https://gist.github.com/bf30a39544209aeb1ad13ae304ddde18>
-- python38Packages.holidays <https://gist.github.com/0292c727c1a61744db17460408205d22>
-- python39Packages.convertdate <https://gist.github.com/882ceb9416098d8eceeb4b7e539fab2e>
-- python39Packages.holidays <https://gist.github.com/c86f6de914f50961826abe5887be0f93>
+1 package built:
+
+- ashuffle
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+ashuffle:
+
+Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
+
+Near pkgs/applications/audio/ashuffle/default.nix:24:3:
+```
+   |
+24 |   nativeBuildInputs = [ cmake pkg-config meson ninja ];
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md
