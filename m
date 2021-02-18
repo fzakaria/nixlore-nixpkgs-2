@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.papermill: 2.2.2 -> 2.3.2
-Date: Thu, 18 Feb 2021 12:52:44 +0000
-Message-ID: <112687.c781322603@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 13:38:21 +0000
+Message-ID: <112687.c781349567@nixpkgs.nixlore.dev>
 In-Reply-To: <112687@nixpkgs.nixlore.dev>
 References: <112687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112687#issuecomment-781322603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112687#issuecomment-781349567
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -37,22 +37,22 @@ Result of `nixpkgs-review pr 112687` run on x86_64-linux [1](https://github.com/
 - python39Packages.oauthenticator
 - python39Packages.skein
 
-  3 packages failed to build and already failed to build on hydra master:
+  5 packages failed to build and already failed to build on hydra master:
 
+- ansible-lint: plain log <https://termbin.com/j0p1>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/559680e0eb8188176ce6414ed3494950/raw/index.html>
 - (python38Packages.ansible-lint): log was empty
-- python37Packages.lammps-cython: plain log <https://termbin.com/0wvg>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/8645a2a5a0d735821aff880b040e177f/raw/index.html>
-- python38Packages.lammps-cython: plain log <https://termbin.com/f8gr>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/1ed35c84ec84b99d125aab9940b05197/raw/index.html>
+- python37Packages.ansible-lint: plain log <https://termbin.com/ocmt>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/5fcd8f9d3f3e701630597d402da0aa57/raw/index.html>
+- python37Packages.lammps-cython: plain log <https://termbin.com/ag5q>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/aac11b5356e42801f04bf56a8091f3e1/raw/index.html>
+- python38Packages.lammps-cython: plain log <https://termbin.com/uqzv>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/99060f30dd754b19cee5146cfa1acc26/raw/index.html>
 
-  8 packages failed to build and are new build failures:
+  6 packages failed to build and are new build failures:
 
-- ansible-lint: log https://termbin.com/1w1xe <https://termbin.com/1w1xe>
-- python37Packages.ansible-lint: log https://termbin.com/pckg <https://termbin.com/pckg>
 - python37Packages.jupyterlab-git: log was empty
-- python37Packages.nbdime: log https://termbin.com/h5d1 <https://termbin.com/h5d1>
+- python37Packages.nbdime: log https://termbin.com/7tfx7 <https://termbin.com/7tfx7>
 - python38Packages.jupyterlab-git: log was empty
-- python38Packages.nbdime: log https://termbin.com/q2kg <https://termbin.com/q2kg>
+- python38Packages.nbdime: log https://termbin.com/0n9v <https://termbin.com/0n9v>
 - python39Packages.jupyterlab-git: log was empty
-- python39Packages.nbdime: log https://termbin.com/39hb <https://termbin.com/39hb>
+- python39Packages.nbdime: log https://termbin.com/0oba <https://termbin.com/0oba>
 
 180 packages built:
 
