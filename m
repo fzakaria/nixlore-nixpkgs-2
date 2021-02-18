@@ -1,38 +1,28 @@
-From: "Thomas Watson" <twatson52@icloud.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] g2o: 20200410 -> 20201223
-Date: Thu, 18 Feb 2021 02:05:46 +0000
-Message-ID: <113539.patch.0d5188323aef@nixpkgs.nixlore.dev>
-In-Reply-To: <113539@nixpkgs.nixlore.dev>
-References: <113539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.adb-shell: 0.3.0 -> 0.3.1
+Date: Thu, 18 Feb 2021 02:06:24 +0000
+Message-ID: <113393.rc578075316@nixpkgs.nixlore.dev>
+In-Reply-To: <113393.patch.873476ed9caa@nixpkgs.nixlore.dev>
+References: <113393@nixpkgs.nixlore.dev> <113393.patch.873476ed9caa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113539/commits/0d5188323aef5bcc478f0c23d34ee2c4c3919efc
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113393#discussion_r578075316
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/g2o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+> @@ -1,9 +1,21 @@
+> [...]
+> +, fetchFromGitHub
+> +, isPy3k
+> +, libusb1
+> +, mock
+> +, pyasn1
+> +, pycryptodome
+> +, pytestCheckHook
+> +, python
 
-diff --git a/pkgs/development/libraries/g2o/default.nix b/pkgs/development/libraries/g2o/default.nix
-index b3c4fa8a8949..2469e17efecb 100644
---- a/pkgs/development/libraries/g2o/default.nix
-+++ b/pkgs/development/libraries/g2o/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "g2o";
--  version = "20200410";
-+  version = "20201223";
- 
-   src = fetchFromGitHub {
-     owner = "RainerKuemmerle";
-     repo = pname;
-     rev = "${version}_git";
--    sha256 = "11rgj2g9mmwajlr69pjkjvxjyn88afa0r4bchjyvmxswjccizlg2";
-+    sha256 = "sha256-Ik6uBz4Z4rc5+mPNdT8vlNZSBom4Tvt8Y6myBC/s0m8=";
-   };
- 
-   # Removes a reference to gcc that is only used in a debug message
+```suggestion
+```
