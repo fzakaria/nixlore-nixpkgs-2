@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
-Date: Thu, 18 Feb 2021 13:21:15 +0000
-Message-ID: <107784.merged.1613654475@nixpkgs.nixlore.dev>
-In-Reply-To: <107784@nixpkgs.nixlore.dev>
-References: <107784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
+Date: Thu, 18 Feb 2021 14:53:47 +0000
+Message-ID: <107652.c781398853@nixpkgs.nixlore.dev>
+In-Reply-To: <107652@nixpkgs.nixlore.dev>
+References: <107652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#issuecomment-781398853
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 05b0e49fd94918b515b7462648326466eb944a46.
+> Added `platforms = platforms.linux`.
+
+Does it build on Darwin now with #108876? If so, is this ready to land (without `platforms = platforms.linux`, of course)?
