@@ -1,15 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.scipy: 1.6.0 -> 1.6.1
-Date: Thu, 18 Feb 2021 19:50:00 +0000
-Message-ID: <113545.closed.1613677800@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 19:50:01 +0000
+Message-ID: <113545.c781594455@nixpkgs.nixlore.dev>
 In-Reply-To: <113545@nixpkgs.nixlore.dev>
 References: <113545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113545#issuecomment-781594455
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased, please reopen the pull request to restart CI
