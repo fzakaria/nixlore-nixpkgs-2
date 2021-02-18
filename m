@@ -1,37 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite-utils: 3.4.1 -> 3.5
-Date: Thu, 18 Feb 2021 16:38:54 +0000
-Message-ID: <113611.patch.5308b4a927a7@nixpkgs.nixlore.dev>
-In-Reply-To: <113611@nixpkgs.nixlore.dev>
-References: <113611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-local: 1.0.20 -> 1.0.21
+Date: Thu, 18 Feb 2021 16:42:54 +0000
+Message-ID: <113609.c781478006@nixpkgs.nixlore.dev>
+In-Reply-To: <113609@nixpkgs.nixlore.dev>
+References: <113609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113611/commits/5308b4a927a78cccac2910f9f13e9f6e6467545e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113609#issuecomment-781478006
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlite-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113609` at 44f65027 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-index 1c49e1f4a026..3ec4246cd02c 100644
---- a/pkgs/development/python-modules/sqlite-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlite-utils/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "sqlite-utils";
--  version = "3.4.1";
-+  version = "3.5";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LJuvUTbsL2anQENEuW1oaSUsMEiXnSgLEAhZ6EP5bNs=";
-+    sha256 = "sha256-i9SnT+DcQOcujV25bD/SNV1uRA2IgfiSWhEWlQC5TiA=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- sd-local <https://gist.github.com/120b09cee086bd33d7a52939b76eb3ab>
