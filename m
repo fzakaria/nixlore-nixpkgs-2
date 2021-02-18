@@ -1,36 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
-Date: Thu, 18 Feb 2021 23:14:09 +0000
-Message-ID: <107652.c781697041@nixpkgs.nixlore.dev>
-In-Reply-To: <107652@nixpkgs.nixlore.dev>
-References: <107652@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 23:14:23 +0000
+Message-ID: <107652.rc578813334@nixpkgs.nixlore.dev>
+In-Reply-To: <107652.patch.cb086e1e17c9@nixpkgs.nixlore.dev>
+References: <107652@nixpkgs.nixlore.dev> <107652.patch.cb086e1e17c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#issuecomment-781697041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#discussion_r578813334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/science/math/mathics/default.nix b/pkgs/applications/science/math/mathics/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +        wrapProgram $manage --set PYTHONPATH "$PYTHONPATH:${pythonEnv}/${pythonEnv.sitePackages}"
+> +      done
+> +    '';
+> +
+> +    disabled = !isPy3k;
+> +    meta = with lib; {
+> +      description = "A free, light-weight alternative to Mathematica";
+> +      homepage = https://mathics.github.io/;
 
-Result of `nixpkgs-review pr 107652` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- mathics
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-mathics:
-
-URI literals are deprecated.
-Near pkgs/applications/science/math/mathics/default.nix:49:18:
+```suggestion
+      homepage = "https://mathics.github.io/";
 ```
-   |
-49 |       homepage = https://mathics.github.io/;
-   |                  ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md
