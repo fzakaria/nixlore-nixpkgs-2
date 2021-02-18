@@ -1,37 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgmatic: init at 1.5.12
+Subject: Re: [PATCH 0/1] tweeny: 3.1.1 -> 3.2.0
 Date: Thu, 18 Feb 2021 19:09:33 +0000
-Message-ID: <113620.c781571512@nixpkgs.nixlore.dev>
-In-Reply-To: <113620@nixpkgs.nixlore.dev>
-References: <113620@nixpkgs.nixlore.dev>
+Message-ID: <113623.c781571509@nixpkgs.nixlore.dev>
+In-Reply-To: <113623@nixpkgs.nixlore.dev>
+References: <113623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113620#issuecomment-781571512
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113623#issuecomment-781571509
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 113623` at e6cc5f9e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 113620` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  2 packages built:
 
-1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-1 package built:
-
-- borgmatic
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-borgmatic:
-
-Zero tests run by pytest got detected: 'Ran 0 tests in 0.000s'
-You have the following options to fix this:
-  - Tell pytest(CheckHook) where to find the tests included in the package
-  - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
-  - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
+- nheko <https://gist.github.com/e63870ddf94896b59df9aa1a88ff42e9>
+- tweeny <https://gist.github.com/159d92e9504a988e5420fccb55a60906>
