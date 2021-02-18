@@ -1,42 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] golangci-lint: 1.36.0 -> 1.37.0
-Date: Thu, 18 Feb 2021 09:10:50 +0000
-Message-ID: <113568.c781198033@nixpkgs.nixlore.dev>
-In-Reply-To: <113568@nixpkgs.nixlore.dev>
-References: <113568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libetpan: Fix CVE-2020-15953
+Date: Thu, 18 Feb 2021 09:17:19 +0000
+Message-ID: <113569.c781202204@nixpkgs.nixlore.dev>
+In-Reply-To: <113569@nixpkgs.nixlore.dev>
+References: <113569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113568#issuecomment-781198033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113569#issuecomment-781202204
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113568` at 4e924dac run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113569` at 2b344e02 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- golangci-lint <https://gist.github.com/066a375f0e367aadbc855e94287cb030>
+- claws-mail <https://gist.github.com/0dc98662d7d8278425d57f37c93388b3>
+- claws-mail-gtk3 <https://gist.github.com/60ecb4473fd678f71c0541554873adcb>
+- libetpan <https://gist.github.com/81f250c12f1dc32b2164c3c7ff26efd9>
 
-  2 suggestions:
+--------
 
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+Result of `nixpkgs-review pr 113569` at 2b344e02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+  4 packages built:
 
-Near pkgs/development/tools/golangci-lint/default.nix:22:3:
-```
-   |
-22 |   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version} -X main.commit=${src.rev} -X main.date=19700101-00:00:00" ];
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/tools/golangci-lint/default.nix:34:5:
-```
-   |
-34 |     license = licenses.gpl3;
-   |     ^
-```
+- claws-mail <https://gist.github.com/557d3369a5932dc04fd017ff77f60fcf>
+- claws-mail-gtk3 <https://gist.github.com/53d4c37d854ef30a3fd92b9d0e41c963>
+- libetpan <https://gist.github.com/1c0de8b89bb9cbbef6a1eeb5a98dd0e5>
+- mailcore2 <https://gist.github.com/e660aa86ce45f70ca407c11660afa299>
