@@ -1,82 +1,128 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixosTests.gitlab: Test pages and mailroom service start
-Date: Thu, 18 Feb 2021 19:11:14 +0000
-Message-ID: <113635.patch.f38c601b5461@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/gitlab: Add `gitlab.target`
+Date: Thu, 18 Feb 2021 19:11:15 +0000
+Message-ID: <113635.patch.ca725e7fcdde@nixpkgs.nixlore.dev>
 In-Reply-To: <113635@nixpkgs.nixlore.dev>
 References: <113635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113635/commits/f38c601b54613b13d1ad50f26fb3b5037685b165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113635/commits/ca725e7fcdde8ec5cfcd9b470eb96fcae2ec720d
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure that the `gitlab-pages` and `gitlab-mailroom` services at
-least start.
+To make it easier to start and stop all GitLab services, introduce
+`gitlab.target` which wants all services (meaning they will start with
+it) and which all services are part of (meaning they will stop with
+it).
 ---
- nixos/tests/gitlab.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ nixos/modules/services/misc/gitlab.nix | 32 ++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index ba085338944a..baad675229cc 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -11,6 +11,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 37073bfd3866..1d45af36349c 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -641,6 +641,11 @@ in {
  
-   nodes = {
-     gitlab = { ... }: {
-+      imports = [ common/user-account.nix ];
-+
-       virtualisation.memorySize = if pkgs.stdenv.is64bit then 4096 else 2047;
-       systemd.services.gitlab.serviceConfig.Restart = mkForce "no";
-       systemd.services.gitlab-workhorse.serviceConfig.Restart = mkForce "no";
-@@ -27,11 +29,31 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
-         };
-       };
+     environment.systemPackages = [ pkgs.git gitlab-rake gitlab-rails cfg.packages.gitlab-shell ];
  
-+      services.dovecot2 = {
-+        enable = true;
-+        enableImap = true;
-+      };
++    systemd.targets.gitlab = {
++      description = "Common target for all GitLab services.";
++      wantedBy = [ "multi-user.target" ];
++    };
 +
-       services.gitlab = {
-         enable = true;
-         databasePasswordFile = pkgs.writeText "dbPassword" "xo0daiF4";
-         initialRootPasswordFile = pkgs.writeText "rootPassword" initialRootPassword;
-         smtp.enable = true;
-+        extraConfig = {
-+          incoming_email = {
-+            enabled = true;
-+            mailbox = "inbox";
-+            address = "alice@localhost";
-+            user = "alice";
-+            password = "foobar";
-+            host = "localhost";
-+            port = 143;
-+          };
-+          pages = {
-+            enabled = true;
-+            host = "localhost";
-+          };
-+        };
-         secrets = {
-           secretFile = pkgs.writeText "secret" "r8X9keSKynU7p4aKlh4GO1Bo77g5a7vj";
-           otpFile = pkgs.writeText "otpsecret" "Zu5hGx3YvQx40DvI8WoZJQpX2paSDOlG";
-@@ -64,12 +86,16 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
-   in
-   ''
-     gitlab.start()
-+
-     gitlab.wait_for_unit("gitaly.service")
-     gitlab.wait_for_unit("gitlab-workhorse.service")
-+    gitlab.wait_for_unit("gitlab-pages.service")
-+    gitlab.wait_for_unit("gitlab-mailroom.service")
-     gitlab.wait_for_unit("gitlab.service")
-     gitlab.wait_for_unit("gitlab-sidekiq.service")
-     gitlab.wait_for_file("/var/gitlab/state/tmp/sockets/gitlab.socket")
-     gitlab.wait_until_succeeds("curl -sSf http://gitlab/users/sign_in")
-+
-     gitlab.succeed(
-         "curl -isSf http://gitlab | grep -i location | grep -q http://gitlab/users/sign_in"
-     )
+     # Redis is required for the sidekiq queue runner.
+     services.redis.enable = mkDefault true;
+ 
+@@ -656,7 +661,8 @@ in {
+     systemd.services.gitlab-postgresql = let pgsql = config.services.postgresql; in mkIf databaseActuallyCreateLocally {
+       after = [ "postgresql.service" ];
+       bindsTo = [ "postgresql.service" ];
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       path = [
+         pgsql.package
+         pkgs.util-linux
+@@ -737,7 +743,8 @@ in {
+ 
+ 
+     systemd.services.gitlab-config = {
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       path = with pkgs; [
+         jq
+         openssl
+@@ -845,7 +852,8 @@ in {
+         "gitlab-config.service"
+       ] ++ optional (cfg.databaseHost == "") "postgresql.service"
+         ++ optional databaseActuallyCreateLocally "gitlab-postgresql.service";
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       serviceConfig = {
+         Type = "oneshot";
+         User = cfg.user;
+@@ -879,7 +887,8 @@ in {
+         "gitlab-config.service"
+         "gitlab-db-config.service"
+       ] ++ optional (cfg.databaseHost == "") "postgresql.service";
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       environment = gitlabEnv;
+       path = with pkgs; [
+         postgresqlPackage
+@@ -907,7 +916,8 @@ in {
+     systemd.services.gitaly = {
+       after = [ "network.target" "gitlab-config.service" ];
+       bindsTo = [ "gitlab-config.service" ];
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       path = with pkgs; [
+         openssh
+         procps  # See https://gitlab.com/gitlab-org/gitaly/issues/1562
+@@ -932,7 +942,8 @@ in {
+       description = "GitLab static pages daemon";
+       after = [ "network.target" "gitlab-config.service" ];
+       bindsTo = [ "gitlab-config.service" ];
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+ 
+       path = [ pkgs.unzip ];
+ 
+@@ -951,7 +962,8 @@ in {
+ 
+     systemd.services.gitlab-workhorse = {
+       after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       path = with pkgs; [
+         exiftool
+         git
+@@ -982,7 +994,8 @@ in {
+       description = "GitLab incoming mail daemon";
+       after = [ "network.target" "redis.service" "gitlab-config.service" ];
+       bindsTo = [ "gitlab-config.service" ];
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       environment = gitlabEnv;
+       serviceConfig = {
+         Type = "simple";
+@@ -1009,7 +1022,8 @@ in {
+         "gitlab-config.service"
+         "gitlab-db-config.service"
+       ] ++ optional (cfg.databaseHost == "") "postgresql.service";
+-      wantedBy = [ "multi-user.target" ];
++      wantedBy = [ "gitlab.target" ];
++      partOf = [ "gitlab.target" ];
+       environment = gitlabEnv;
+       path = with pkgs; [
+         postgresqlPackage
