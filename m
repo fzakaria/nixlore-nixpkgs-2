@@ -1,40 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: 0.12.0 -> 0.12.2
-Date: Thu, 18 Feb 2021 20:19:26 +0000
-Message-ID: <113639.c781610241@nixpkgs.nixlore.dev>
-In-Reply-To: <113639@nixpkgs.nixlore.dev>
-References: <113639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-cli: 9.5.0 -> 9.6.0
+Date: Thu, 18 Feb 2021 20:24:09 +0000
+Message-ID: <113643.c781612730@nixpkgs.nixlore.dev>
+In-Reply-To: <113643@nixpkgs.nixlore.dev>
+References: <113643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113639#issuecomment-781610241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113643#issuecomment-781612730
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113639` at c7040598 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113643` at 3d014208 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- gonic <https://gist.github.com/1497190b90dfeca31e335501290b5f51>
+- atlassian-cli <https://gist.github.com/f6825703b9307c13c8ed2f037b8b09f1>
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unused-argument
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Unused argument: `ffmpeg`.
-Near pkgs/servers/gonic/default.nix:10:30:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/office/atlassian-cli/default.nix:27:3:
 ```
    |
-10 | , transcodingSupport ? true, ffmpeg }:
-   |                              ^
-```
-- warning: unused-argument
-
-Unused argument: `transcodingSupport`.
-Near pkgs/servers/gonic/default.nix:10:3:
-```
-   |
-10 | , transcodingSupport ? true, ffmpeg }:
+27 |   installPhase = ''
    |   ^
 ```
