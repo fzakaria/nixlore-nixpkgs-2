@@ -1,22 +1,15 @@
-From: "tgunnoe" <tgunnoe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Thu, 18 Feb 2021 18:45:33 +0000
-Message-ID: <113244.rc578663319@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.r593509684@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.r593509684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zap: 2.7.0 -> 2.10.0
+Date: Thu, 18 Feb 2021 18:48:01 +0000
+Message-ID: <113164.merged.1613674081@nixpkgs.nixlore.dev>
+In-Reply-To: <113164@nixpkgs.nixlore.dev>
+References: <113164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r578663319
-X-GitHub-Login: tgunnoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
-> @@ -23,6 +23,7 @@ buildPythonPackage rec {
->  
->    preBuild = ''
->      export PKGVER=${version}
-> +    export SRHT_PATH=${srht}/${python.sitePackages}/srht
-
-Python dependency
+Merged into master as ec97ea5e9bfe6cb2b15edefe34328d7daf83c2a1.
