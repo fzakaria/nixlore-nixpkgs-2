@@ -1,25 +1,15 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluetooth module failing - Missing argument for -f
-Date: Thu, 18 Feb 2021 19:16:49 +0000
-Message-ID: <113628.c781575446@nixpkgs.nixlore.dev>
-In-Reply-To: <113628@nixpkgs.nixlore.dev>
-References: <113628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnijfilter2: 5.70 -> 5.90
+Date: Thu, 18 Feb 2021 19:17:21 +0000
+Message-ID: <113615.c781575779@nixpkgs.nixlore.dev>
+In-Reply-To: <113615@nixpkgs.nixlore.dev>
+References: <113615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113628#issuecomment-781575446
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113615#issuecomment-781575779
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed in #113600, should be making the rounds to the nixos-unstable* channels soon.
-
-Problem was that arguments to the systemd service were
-```
-[ "-f /etc/bluetooth/main.conf" ]
-```
-instead of
-```
-[ "-f" "/etc/bluetooth/main.conf" ]
-```
-so the space in the first list was being escaped.
+Sure, done.
