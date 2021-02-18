@@ -1,31 +1,21 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.hnix fails to build on macOS
-Date: Thu, 18 Feb 2021 22:40:14 +0000
-Message-ID: <111562.c781682771@nixpkgs.nixlore.dev>
-In-Reply-To: <111562@nixpkgs.nixlore.dev>
-References: <111562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add keepassxc
+Date: Thu, 18 Feb 2021 23:15:55 +0000
+Message-ID: <111642.c781697788@nixpkgs.nixlore.dev>
+In-Reply-To: <111642@nixpkgs.nixlore.dev>
+References: <111642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111562#issuecomment-781682771
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111642#issuecomment-781697788
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thought a bit and started to crank the situation from the Stackage.
+**Reminder: Please review!**
 
-`hnix-store-core` a year ago was at once published by someone to the `stackage` and submitted and accepted to the `stackage` LTS.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-And the person that submitted it there - never after seems done anything to maintain it.
+---
 
-When we have 3 interlinked projects `hnix{,-store-{core,remote}}`, 2 of them Hackage, one of them somehow got directly into LTS.
-
-Which, you know, created https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&query=hnix-store-core and so - overloads.
-
-So unwrapping the situation from the Stackage: https://github.com/commercialhaskell/stackage/issues/5872, so the Haskell-Nix & Nixpkgs maintainers would have a much easier time to releasing and supporting the release.
-
-After that again would discuss the expansion of the release team.
-
-After that - we can do &, more importantly, *release* & ship macOS support.
-
-With the CI deployed, the active maintenance, release team and the flowing stream, can promise some attention to macOS.
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
