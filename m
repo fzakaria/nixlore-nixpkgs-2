@@ -1,33 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbar: 0.23.1 -> 0.23.90
-Date: Thu, 18 Feb 2021 20:17:23 +0000
-Message-ID: <113638.c781609175@nixpkgs.nixlore.dev>
-In-Reply-To: <113638@nixpkgs.nixlore.dev>
-References: <113638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.ganache-cli: init at 6.12.2
+Date: Thu, 18 Feb 2021 20:18:31 +0000
+Message-ID: <113644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113638#issuecomment-781609175
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113644
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113638` at 0172521d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+Will be required for the https://github.com/sigp/lighthouse package that I'm packaging.
 
-- gnome-keysign <https://gist.github.com/d1fca7e7f0e860ffc0955d47c3ec9763>
-- zbar <https://gist.github.com/d4cf2cace600a3ef469a846b0e2b51b2>
+It seems like nodePackages causes lot of merge conflicts so I want to bring this to master while still working on the lightouse to avoid conflicts.
 
-  1 suggestion:
+###### Things done
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/graphics/zbar/default.nix:93:5:
-```
-   |
-93 |     license = licenses.lgpl21;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113644
+base-commit: 2a45569a38d8abaf0f3ff03fec4b8c01eae7b030
