@@ -1,17 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartmontools: drop mailutils dependency by default
-Date: Thu, 18 Feb 2021 14:13:34 +0000
-Message-ID: <113303.c781371846@nixpkgs.nixlore.dev>
-In-Reply-To: <113303@nixpkgs.nixlore.dev>
-References: <113303@nixpkgs.nixlore.dev>
+Subject: Re: Caddy: import Error during parsing: File to import not found
+Date: Thu, 18 Feb 2021 14:37:51 +0000
+Message-ID: <113534.c781387945@nixpkgs.nixlore.dev>
+In-Reply-To: <113534@nixpkgs.nixlore.dev>
+References: <113534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113303#issuecomment-781371846
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113534#issuecomment-781387945
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The mailer is specified through the NixOS option `services.smartd.notifications.mail.mailer`:
+@symphorien Hi, module maintainer here. I was the person who made the original PR for adapting `Caddyfile`s for Caddy 2, and I had no idea about the `import` directive at the time.
 
-Are you sure that this is what smartd uses mailutils for? The package provides way more feature than just mail injection.
+The motivation was to generate TLS settings from the module options and merge them with JSON-ified `Caddyfile`. Please use `builtins.readFile` as @aanderse suggested for now, and I'll see how I can make this easier in the future.
