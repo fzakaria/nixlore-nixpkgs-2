@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.arrayqueues: 1.2.0b0 -> 1.3.1
-Date: Thu, 18 Feb 2021 00:03:06 +0000
-Message-ID: <113533.patch.81f3b062992e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.arrayqueues: 1.2.0b0 -> 1.3.1
+Date: Thu, 18 Feb 2021 00:19:56 +0000
+Message-ID: <113533.c780941963@nixpkgs.nixlore.dev>
 In-Reply-To: <113533@nixpkgs.nixlore.dev>
 References: <113533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113533/commits/81f3b062992ec9103331920039c0eb96d95ac757
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113533#issuecomment-780941963
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arrayqueues/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113533` at 81f3b062 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/arrayqueues/default.nix b/pkgs/development/python-modules/arrayqueues/default.nix
-index 82c8fc93267f..79a44ad42cdd 100644
---- a/pkgs/development/python-modules/arrayqueues/default.nix
-+++ b/pkgs/development/python-modules/arrayqueues/default.nix
-@@ -4,12 +4,12 @@
- 
- buildPythonPackage rec {
-   pname = "arrayqueues";
--  version = "1.2.0b0";
-+  version = "1.3.1";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1gvrxb2rw0dk469wq5azylar7hhanfp07gl5mc6ajdbgz9gsd6ln";
-+    sha256 = "a955df768e39d459de28c7ea10ee02f67b1c70996cfa229846ab98df77a6fb69";
-   };
- 
-   propagatedBuildInputs = [
+  6 packages built:
+
+- python37Packages.arrayqueues <https://gist.github.com/1c00c17179335dc272f3ca13ff86a896>
+- python37Packages.stytra <https://gist.github.com/017191feb28eae50e311b717888b803b>
+- python38Packages.arrayqueues <https://gist.github.com/0aeda5b350ac5bccf3b6e37125812437>
+- python38Packages.stytra <https://gist.github.com/d9cc15f3867ac3ff559032bcc06da186>
+- python39Packages.arrayqueues <https://gist.github.com/dc6855c8ea7e79d10792a712f410c297>
+- python39Packages.stytra <https://gist.github.com/2727bb683d629680c31988f5afe98462>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pkgs`.
+Near pkgs/development/python-modules/arrayqueues/default.nix:1:8:
+```
+  |
+1 | { lib, pkgs, buildPythonPackage, fetchPypi, isPy3k
+  |        ^
+```
