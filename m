@@ -1,23 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ncompress: 4.2.4.6 -> 5.0
-Date: Thu, 18 Feb 2021 18:25:29 +0000
-Message-ID: <113590.rc578650291@nixpkgs.nixlore.dev>
-In-Reply-To: <113590.patch.9e8284afd5b4@nixpkgs.nixlore.dev>
-References: <113590@nixpkgs.nixlore.dev> <113590.patch.9e8284afd5b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimpPlugins.farbfeld: init at 2019-08-12
+Date: Thu, 18 Feb 2021 18:26:13 +0000
+Message-ID: <113585.rc578650853@nixpkgs.nixlore.dev>
+In-Reply-To: <113585.patch.883d6ef6e982@nixpkgs.nixlore.dev>
+References: <113585@nixpkgs.nixlore.dev> <113585.patch.883d6ef6e982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113590#discussion_r578650291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113585#discussion_r578650853
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/ncompress/default.nix b/pkgs/tools/compression/ncompress/default.nix
-> @@ -1,15 +1,13 @@
->  {lib, stdenv, fetchurl}:
->  
->  stdenv.mkDerivation rec {
-> -  name = "ncompress-4.2.4.6";
-> +  name = "ncompress-5.0";
+> diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+> @@ -81,6 +81,26 @@ in
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "ids1024";
+> +      repo = "gimp-farbfeld";
+> +      rev = "5feacebf61448bd3c550dda03cd08130fddc5af4";
+> +      sha256 = "1vmw7k773vrndmfffj0m503digdjmkpcqy2r3p3i5x0qw9vkkkc6";
+> +    };
+> +
+> +    installPhase = "installPlugin farbfeld";
 
-that could be converted to pname + version.
+```suggestion
+    installPhase = ''
+      installPlugin farbfeld
+    '';
+```
