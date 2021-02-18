@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests: 2.25.0 -> 2.25.1
-Date: Thu, 18 Feb 2021 21:54:53 +0000
-Message-ID: <113515.merged.1613685293@nixpkgs.nixlore.dev>
-In-Reply-To: <113515@nixpkgs.nixlore.dev>
-References: <113515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Thu, 18 Feb 2021 22:41:40 +0000
+Message-ID: <113230.c781683362@nixpkgs.nixlore.dev>
+In-Reply-To: <113230@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-781683362
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 02422c4d1653afa6a697c4336f49151d7e46b4ef.
+I'll wait a bit to see if @zimbatm has any more failed builds but I think we're good to merge.
