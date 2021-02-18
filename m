@@ -1,43 +1,47 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cassandra: Invoke install hooks
-Date: Thu, 18 Feb 2021 22:00:36 +0000
-Message-ID: <113652.patch.c65af3f1e182@nixpkgs.nixlore.dev>
-In-Reply-To: <113652@nixpkgs.nixlore.dev>
-References: <113652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.packageurl: init at 0.9.4
+Date: Thu, 18 Feb 2021 22:14:45 +0000
+Message-ID: <113597.rc578782192@nixpkgs.nixlore.dev>
+In-Reply-To: <113597.rc578649179@nixpkgs.nixlore.dev>
+References: <113597@nixpkgs.nixlore.dev> <113597.rc578649179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113652/commits/c65af3f1e1825c7f69a3663498d4610b29b3902a
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113597#discussion_r578782192
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @r-rmcgibbo for pointing that out
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -734,6 +734,12 @@
+>      githubId = 1296771;
+>      name = "Anders Riutta";
+>    };
+> +  armijnhemel = {
 
-(cherry picked from commit d18e47b7609fba0d71a55dfec077a5d0c1a176bc)
----
- pkgs/servers/nosql/cassandra/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+```
+❯ git reset --soft HEAD~6
+❯ git status
+HEAD detached from FETCH_HEAD
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   maintainers/maintainer-list.nix
+	new file:   pkgs/development/python-modules/packageurl-python/default.nix
+	modified:   pkgs/top-level/python-packages.nix
+❯ git restore --staged pkgs
+❯ git status
+HEAD detached from FETCH_HEAD
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   maintainers/maintainer-list.nix
 
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index f89b61217184..df1fb37992d5 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper coreutils ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir $out
-     mv * $out
- 
-@@ -86,6 +88,8 @@ stdenv.mkDerivation rec {
-     done
- 
-     wrapProgram $out/bin/cqlsh --prefix PATH : ${python}/bin
-+
-+    runHook postInstall
-     '';
- 
-   passthru = {
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   pkgs/top-level/python-packages.nix
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	pkgs/development/python-modules/packageurl-python/
+```
+And then start committing things one by one again.
