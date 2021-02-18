@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "VanCoding" <VanCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pypy,_pypy3:_7.3.1_=E2=86=92_7.3.2?=
-Date: Sat, 13 Feb 2021 12:48:06 +0000
-Message-ID: <104150.merged.1613220486@nixpkgs.nixlore.dev>
-In-Reply-To: <104150@nixpkgs.nixlore.dev>
-References: <104150@nixpkgs.nixlore.dev>
+Subject: Re: Replace insync-portable 1.x with insync-headless 3.x
+Date: Thu, 18 Feb 2021 11:55:48 +0000
+Message-ID: <104515.c781291823@nixpkgs.nixlore.dev>
+In-Reply-To: <104515@nixpkgs.nixlore.dev>
+References: <104515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104150
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104515#issuecomment-781291823
+X-GitHub-Login: VanCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28adb5b0c132d0aaa203a91e4a92d47b6cb429b2.
+@cawilliamson Your derivation works for me, thanks :)
