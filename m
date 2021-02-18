@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankisyncd: 2.1.0 -> 2.2.0
-Date: Thu, 18 Feb 2021 01:58:55 +0000
-Message-ID: <111755.rc578072727@nixpkgs.nixlore.dev>
-In-Reply-To: <111755.rc569421230@nixpkgs.nixlore.dev>
-References: <111755@nixpkgs.nixlore.dev> <111755.rc569421230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: init at 0.10.1
+Date: Thu, 18 Feb 2021 02:19:46 +0000
+Message-ID: <112004.rc578080009@nixpkgs.nixlore.dev>
+In-Reply-To: <112004.rc578069964@nixpkgs.nixlore.dev>
+References: <112004@nixpkgs.nixlore.dev> <112004.rc578069964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111755#discussion_r578072727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112004#discussion_r578080009
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
-> @@ -60,7 +60,7 @@ python3.pkgs.buildPythonApplication rec {
->    meta = with lib; {
->      description = "Self-hosted Anki sync server";
->      maintainers = with maintainers; [ matt-snider ];
-> -    homepage = "https://github.com/tsudoko/anki-sync-server";
-> +    homepage = "https://github.com/ankicommunity/anki-sync-server";
->      license = licenses.agpl3;
+> diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = "tremor-runtime";
+> +    rev = "v${version}";
+> +    sha256 = "1z1khxfdj2j0xf7dp0x2cd9kl6r4qicp7kc4p4sdky2yib66512y";
+> +  };
+> +
+> +  cargoSha256 = "sha256-rN/d6BL2d0D0ichQR6v0543Bh/Y2ktz8ExMH50M8B8c=";
+> +
+> +  nativeBuildInputs = [ cmake pkg-config clang gcc installShellFiles ];
 
-If they somewhere mention that you can use aGPL3 or at your option any later version it is Plus. I can't find anything like that so it is only.
+It was failing with some weird linker errors without it.
