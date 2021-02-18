@@ -1,15 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/moinmoin: fix module by switching to eventlet worker
-Date: Thu, 18 Feb 2021 18:45:39 +0000
-Message-ID: <113608.c781557807@nixpkgs.nixlore.dev>
-In-Reply-To: <113608@nixpkgs.nixlore.dev>
-References: <113608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.2.1 -> 0.2.2
+Date: Thu, 18 Feb 2021 18:47:42 +0000
+Message-ID: <113629.c781559093@nixpkgs.nixlore.dev>
+In-Reply-To: <113629@nixpkgs.nixlore.dev>
+References: <113629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113608#issuecomment-781557807
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113629#issuecomment-781559093
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test moinmoin
+Result of `nixpkgs-review pr 113629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- waypoint
