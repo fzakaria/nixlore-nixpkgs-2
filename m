@@ -1,10 +1,12 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bluetooth: more fallout from #112493
-Date: Thu, 18 Feb 2021 14:10:09 +0000
-Message-ID: <113600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bluetooth: fix more stupidity on my part
+Date: Thu, 18 Feb 2021 14:10:10 +0000
+Message-ID: <113600.patch.dc971f70c843@nixpkgs.nixlore.dev>
+In-Reply-To: <113600@nixpkgs.nixlore.dev>
+References: <113600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113600/commits/dc971f70c843d8294f4b69d2b2eec24a8c1415e2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,25 +46,20 @@ Say this 10 times so I don't forget:
    it looks OK. test, test, test.
 
 I'm sorry guys.
-
-Thanks @betaboon
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113600
-base-commit: 2e9689d0557d1cc5580ae649461454ce3b1c701d
+ nixos/modules/services/hardware/bluetooth.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+index da36ae68b3fc..08ad90126b1d 100644
+--- a/nixos/modules/services/hardware/bluetooth.nix
++++ b/nixos/modules/services/hardware/bluetooth.nix
+@@ -104,7 +104,7 @@ in
+           # will in fact load the configuration file at /etc/bluetooth/main.conf
+           # so force it here to avoid any ambiguity and things suddenly breaking
+           # if/when the bluez derivation is changed.
+-          args = [ "-f /etc/bluetooth/main.conf" ]
++          args = [ "-f" "/etc/bluetooth/main.conf" ]
+             ++ optional hasDisabledPlugins
+             "--noplugin=${concatStringsSep "," cfg.disabledPlugins}";
+         in
