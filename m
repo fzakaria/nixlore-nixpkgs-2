@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keyctl_read_alloc: permission denied
-Date: Thu, 18 Feb 2021 03:28:09 +0000
-Message-ID: <95928.c781021980@nixpkgs.nixlore.dev>
-In-Reply-To: <95928@nixpkgs.nixlore.dev>
-References: <95928@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi crashes on startup when Widevine is enabled
+Date: Thu, 18 Feb 2021 03:28:14 +0000
+Message-ID: <95829.c781022014@nixpkgs.nixlore.dev>
+In-Reply-To: <95829@nixpkgs.nixlore.dev>
+References: <95829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95928#issuecomment-781021980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95829#issuecomment-781022014
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
