@@ -1,15 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 1.12.0 -> 1.13.0
-Date: Thu, 18 Feb 2021 21:26:10 +0000
-Message-ID: <113646.merged.1613683570@nixpkgs.nixlore.dev>
-In-Reply-To: <113646@nixpkgs.nixlore.dev>
-References: <113646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openethereum: fix tests
+Date: Thu, 18 Feb 2021 21:28:10 +0000
+Message-ID: <113649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113646
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113649
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 268e43a005e36d1aa8202276aada980223d3beb7.
+###### Motivation for this change
+
+Exclude just the tests that don't work in the sanbox instead of completely disabling them.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113649
+base-commit: 268e43a005e36d1aa8202276aada980223d3beb7
