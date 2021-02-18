@@ -1,19 +1,17 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] installer: split sd cards -> base for bespoke sd images
-Date: Thu, 18 Feb 2021 14:03:12 +0000
-Message-ID: <110827.rc578441050@nixpkgs.nixlore.dev>
-In-Reply-To: <110827.patch.3c744bf68d0d@nixpkgs.nixlore.dev>
-References: <110827@nixpkgs.nixlore.dev> <110827.patch.3c744bf68d0d@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 14:05:57 +0000
+Message-ID: <110827.r593243967@nixpkgs.nixlore.dev>
+In-Reply-To: <110827@nixpkgs.nixlore.dev>
+References: <110827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110827#discussion_r578441050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110827#pullrequestreview-593243967
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/sd-card/sd-image-aarch64-new-kernel-installer.nix b/nixos/modules/installer/sd-card/sd-image-aarch64-new-kernel-installer.nix
-> @@ -0,0 +1,6 @@
-> +{
+Didn't test it but otherwise LGTM. Also seems to be backward compatible and a change I also have thought about.
 
-shouldn't this file be in the previous commit?
+Edit: Hint: Look at the commit-wise diff. Github messes up the whole PR diff.
