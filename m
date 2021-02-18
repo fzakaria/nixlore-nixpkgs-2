@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-direnv: 1.2.1 -> 1.2.3
-Date: Thu, 18 Feb 2021 12:24:12 +0000
-Message-ID: <113586.patch.9a73f86cadc7@nixpkgs.nixlore.dev>
-In-Reply-To: <113586@nixpkgs.nixlore.dev>
-References: <113586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.librouteros: init at 3.1.0
+Date: Thu, 18 Feb 2021 12:26:33 +0000
+Message-ID: <113587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113586/commits/9a73f86cadc7cfe86bab93f8a7fc9c0825506ab7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113587
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nix-direnv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python implementation of the MikroTik RouterOS API
 
-diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
-index efacd87d9a44..6aaf8cc8a523 100644
---- a/pkgs/tools/misc/nix-direnv/default.nix
-+++ b/pkgs/tools/misc/nix-direnv/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nix-direnv";
--  version = "1.2.1";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nix-direnv";
-     rev = version;
--    sha256 = "sha256-D31ORVdS8P1OkPShsfjEFLVCcv8Bff9OyexUKKHdguQ=";
-+    sha256 = "sha256-a0OyIONKtVWh9g/FZ6H0JSRuA1U48HSOX53G9z/h7t8=";
-   };
- 
-   # Substitute instead of wrapping because the resulting file is
+https://librouteros.readthedocs.io/
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113587
+base-commit: 266b6cdea3203ae0164c9974cfb4d58c6ff3b3fe
