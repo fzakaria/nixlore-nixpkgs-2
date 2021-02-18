@@ -1,39 +1,28 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "tmountain" <tmountain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: 1.19.4 -> 1.19.6
-Date: Thu, 18 Feb 2021 22:29:47 +0000
-Message-ID: <113653.patch.28f5b52af1bf@nixpkgs.nixlore.dev>
-In-Reply-To: <113653@nixpkgs.nixlore.dev>
-References: <113653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uchess: init at 0.2.1
+Date: Thu, 18 Feb 2021 22:44:49 +0000
+Message-ID: <113654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113653/commits/28f5b52af1bf1f15465fed1b2cd41611124b9d70
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113654
+X-GitHub-Login: tmountain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/buildah/releases/tag/v1.19.6
----
- pkgs/development/tools/buildah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index c25d66ddaafa..24ee987099b4 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule rec {
-   pname = "buildah";
--  version = "1.19.4";
-+  version = "1.19.6";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "buildah";
-     rev = "v${version}";
--    sha256 = "0hyjyk3yw2yjb47j9kd6as5bsa2wkjricnx0803sg2p4qc8rb72f";
-+    sha256 = "sha256-YTguBkQcMNjHMVMEN3/P+8fOC5eqmQvlRd1ny9umS/4=";
-   };
- 
-   outputs = [ "out" "man" ];
+Initial import. I am the author of this software.
+
+###### Things done
+
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113654
+base-commit: 54b9a9429fc3628888613bc3cdf878a3154ea38e
