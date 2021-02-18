@@ -1,36 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python36: 3.6.12 -> 3.6.13; python37: 3.7.9 -> 3.7.10; python27/38/39/310: fix CVE-2021-3177
-Date: Thu, 18 Feb 2021 23:46:49 +0000
-Message-ID: <113659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python36: 3.6.12 -> 3.6.13
+Date: Thu, 18 Feb 2021 23:46:50 +0000
+Message-ID: <113659.patch.5086b062630a@nixpkgs.nixlore.dev>
+In-Reply-To: <113659@nixpkgs.nixlore.dev>
+References: <113659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113659/commits/5086b062630a814fa43055eea6a9bf9acba779aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: CVE-2021-3177
-
-https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-3177
-https://bugs.python.org/issue42938
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113659
-base-commit: 3dab05726482e810d205cd140d8c3b7b98b357c4
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index d6030a4bf1d7..e9b9f20f8dc9 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -128,10 +128,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "6";
+-      patch = "12";
++      patch = "13";
+       suffix = "";
+     };
+-    sha256 = "cJU6m11okdkuZdGEw1EhJqFYFL7hXh7/LdzOBDNOmpk=";
++    sha256 = "03qsrsw4y6khqvr1plg8cjg1nwanzx1m75hi5im2hhmv7ajl6ym4";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };
