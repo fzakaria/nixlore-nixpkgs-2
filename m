@@ -1,25 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: fix grub-kbdcomp
-Date: Wed, 17 Feb 2021 20:18:39 +0000
-Message-ID: <100078.rc577915863@nixpkgs.nixlore.dev>
-In-Reply-To: <100078.rc568797509@nixpkgs.nixlore.dev>
-References: <100078@nixpkgs.nixlore.dev> <100078.rc568797509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
+Date: Thu, 18 Feb 2021 11:00:16 +0000
+Message-ID: <100057.c781262134@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100078#discussion_r577915863
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-781262134
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-> @@ -53,6 +55,13 @@ stdenv.mkDerivation rec {
->      ./fix-bash-completion.patch
->    ];
->  
-> +  postPatch = if kbdcompSupport then ''
-> +    sed -i util/grub-kbdcomp.in -e 's@\bckbcomp\b@${ckbcomp}/bin/ckbcomp@'
-> +  '' else ''
-> +    echo '#! ${stdenv.shell}' > util/grub-kbdcomp.in
-
-Fyi @mdevlamynck it's as easy as e.g. `pkgsCross.aarch64-multiplatform.grub2`. And if you don't have a non-x86 machine for testing you can "cross-compile" to 32-bit and test locally with `pkgsCross.gnu32` :)
+Also, a weird issue occurs when using the wayland session: sometimes the right click menu appears as a new window,complete with titlebar decoration.
