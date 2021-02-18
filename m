@@ -1,32 +1,52 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gimpPlugins.farbfeld: init at 2019-08-12
-Date: Thu, 18 Feb 2021 12:06:28 +0000
-Message-ID: <113585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimpPlugins.farbfeld: init at 2019-08-12
+Date: Thu, 18 Feb 2021 12:06:29 +0000
+Message-ID: <113585.patch.883d6ef6e982@nixpkgs.nixlore.dev>
+In-Reply-To: <113585@nixpkgs.nixlore.dev>
+References: <113585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113585/commits/883d6ef6e982aaf11aa0b73300efafde51dedbae
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* [Farbfeld format](http://tools.suckless.org/farbfeld/)
-* [Gimp plug-in for the farbfeld image format](https://github.com/ids1024/gimp-farbfeld)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113585
-base-commit: 493e7f24413bfabb4150f900ee92bd11a6825f1e
+ .../graphics/gimp/plugins/default.nix         | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index db3bd494b6b1..307866c377ad 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -81,6 +81,29 @@ in
+     };
+   };
+ 
++  farbfeld = pluginDerivation rec {
++    pname = "farbfeld";
++    version = "unstable-2019-08-12";
++
++    src = fetchFromGitHub {
++      owner = "ids1024";
++      repo = "gimp-farbfeld";
++      rev = "5feacebf61448bd3c550dda03cd08130fddc5af4";
++      sha256 = "1vmw7k773vrndmfffj0m503digdjmkpcqy2r3p3i5x0qw9vkkkc6";
++    };
++
++    installPhase = ''
++      installPlugin farbfeld
++    '';
++
++    meta = {
++      description = "Gimp plug-in for the farbfeld image format";
++      homepage = "https://github.com/ids1024/gimp-farbfeld";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ sikmir ];
++    };
++  };
++
+   fourier = pluginDerivation rec {
+     /* menu:
+        Filters/Generic/FFT Forward
