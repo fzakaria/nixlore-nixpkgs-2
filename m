@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.28.5 -> 0.28.6
-Date: Thu, 18 Feb 2021 09:27:31 +0000
-Message-ID: <113573.c781208450@nixpkgs.nixlore.dev>
-In-Reply-To: <113573@nixpkgs.nixlore.dev>
-References: <113573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.0.11 -> 1.0.12
+Date: Thu, 18 Feb 2021 09:29:43 +0000
+Message-ID: <113557.r593010161@nixpkgs.nixlore.dev>
+In-Reply-To: <113557@nixpkgs.nixlore.dev>
+References: <113557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113573#issuecomment-781208450
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113557#pullrequestreview-593010161
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113573` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+changelog lookd okay
 
-- terragrunt
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
