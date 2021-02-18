@@ -1,16 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mysqltuner: add basic_passwords.txt
-Date: Thu, 18 Feb 2021 03:57:22 +0000
-Message-ID: <113517.c781031381@nixpkgs.nixlore.dev>
-In-Reply-To: <113517@nixpkgs.nixlore.dev>
-References: <113517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernelPackages.ena: 2.3.0 -> 2.4.1
+Date: Thu, 18 Feb 2021 04:02:47 +0000
+Message-ID: <113365.c781032994@nixpkgs.nixlore.dev>
+In-Reply-To: <113365@nixpkgs.nixlore.dev>
+References: <113365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113517#issuecomment-781031381
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113365#issuecomment-781032994
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not now, maybe later. But it's fine if someone else does it.
-Should be pretty easy, so good first issue.
+Good question, I have no idea what is the expectation for Amazon services. I was only thinking about backwards-incompatible change in current stable.
+
+Note that this is **if** whatever is on 20.09 right now worked fine with 4.4.
