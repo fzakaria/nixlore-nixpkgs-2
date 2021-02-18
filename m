@@ -1,13 +1,13 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Thu, 18 Feb 2021 08:23:06 +0000
-Message-ID: <109561.rc578216316@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 10:18:25 +0000
+Message-ID: <109561.rc578295239@nixpkgs.nixlore.dev>
 In-Reply-To: <109561.rc577042416@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev> <109561.rc577042416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r578216316
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r578295239
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            "--tls-key ${cfg.tlsKey}"
 > +          ]);
 
-Maybe turn it into a shell script that generates each of those files separately when missing. Or you could just simplify the whole thing and remove TLS generation which I think was discussed previously in the PR. Self-signed certs are not very useful anyway and most people will use LetsEncrypt. In that case the `ConditionPathExists` trick would work.
+I think anyone deploying this is going to be bringing their own certs anyway? I'd be keen to simplify
