@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.multiline: init at 0.6.3
-Date: Thu, 18 Feb 2021 03:02:20 +0000
-Message-ID: <111914.merged.1613617340@nixpkgs.nixlore.dev>
-In-Reply-To: <111914@nixpkgs.nixlore.dev>
-References: <111914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-launchers: 0.4.3 -> 0.4.4
+Date: Thu, 18 Feb 2021 04:29:03 +0000
+Message-ID: <111790.r592843477@nixpkgs.nixlore.dev>
+In-Reply-To: <111790@nixpkgs.nixlore.dev>
+References: <111790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111914
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111790#pullrequestreview-592843477
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e260c3c5c8862be32146f92c0541ad73d432a10.
+Approved.
+
+Builds and runs fine.
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
