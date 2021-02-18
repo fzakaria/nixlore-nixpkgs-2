@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubectl-example: init at 1.0.1
-Date: Thu, 18 Feb 2021 02:58:13 +0000
-Message-ID: <99348.rc578093160@nixpkgs.nixlore.dev>
-In-Reply-To: <99348.patch.1c1aa069272c@nixpkgs.nixlore.dev>
-References: <99348@nixpkgs.nixlore.dev> <99348.patch.1c1aa069272c@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 04:36:44 +0000
+Message-ID: <99348.rc578127268@nixpkgs.nixlore.dev>
+In-Reply-To: <99348.rc578093160@nixpkgs.nixlore.dev>
+References: <99348@nixpkgs.nixlore.dev> <99348.rc578093160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99348#discussion_r578093160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99348#discussion_r578127268
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "seredot";
 > +    repo = pname;
 
-```suggestion
-    owner = "seredot";
-    repo = pname;
-    rev = "v${version}";
-```
+Done.
