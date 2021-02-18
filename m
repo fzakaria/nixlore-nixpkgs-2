@@ -1,34 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.ftputil: 4.0.0 -> 5.0.0
-Date: Thu, 18 Feb 2021 02:43:30 +0000
-Message-ID: <113542.c781003536@nixpkgs.nixlore.dev>
-In-Reply-To: <113542@nixpkgs.nixlore.dev>
-References: <113542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Thu, 18 Feb 2021 02:51:05 +0000
+Message-ID: <113230.c781006000@nixpkgs.nixlore.dev>
+In-Reply-To: <113230@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113542#issuecomment-781003536
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-781006000
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113542` at 4f672424 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Ah, I think I see the issue. Testing docker-tools.nix with this and it seems to be working.
 
-  3 packages built:
+```diff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5496ce4cf9a..a8ad091cdff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -282,7 +282,7 @@ in
+   grsync = callPackage ../applications/misc/grsync { };
+ 
+   dockerTools = callPackage ../build-support/docker {
+-    go = go_1_15;
++    go = buildPackages.go_1_15;
+     writePython3 = buildPackages.writers.writePython3;
+   };
+ ```
 
-- python37Packages.ftputil <https://gist.github.com/3f410827daa7276cb3087e1dbd3feefe>
-- python38Packages.ftputil <https://gist.github.com/b90158742430764a07eedbe1347aeff5>
-- python39Packages.ftputil <https://gist.github.com/b389dc314650cb0f564221fa6a319198>
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/ftputil/default.nix:27:3:
-```
-   |
-27 |   meta = with lib; {
-   |   ^
-```
+Args to callPackage aren't spliced so you have to manually specify the package set. This is like the main cause of cross-compilation papercuts in my experience, it's super annoying
