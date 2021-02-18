@@ -1,20 +1,29 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: precompile all trampolines
+Subject: Re: [PATCH 0/1] tfsec: 0.38.3 -> 0.38.4
 Date: Thu, 18 Feb 2021 19:17:45 +0000
-Message-ID: <113592.c781575987@nixpkgs.nixlore.dev>
-In-Reply-To: <113592@nixpkgs.nixlore.dev>
-References: <113592@nixpkgs.nixlore.dev>
+Message-ID: <113617.r593563608@nixpkgs.nixlore.dev>
+In-Reply-To: <113617@nixpkgs.nixlore.dev>
+References: <113617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113592#issuecomment-781575987
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113617#pullrequestreview-593563608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This build failed for me with,
-```
-emacs: emacs: Trying to load incoherent dumped eln file /build/source/native-lisp/28.0.50-d62dbcae/georgian-8daa6ed6-12e39745.eln
+Approved.
+
+- [x] package build (see https://github.com/NixOS/nixpkgs/pull/113617#issuecomment-781575448)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-113617]$ ./results/tfsec/bin/tfsec -v
+0.38.4
+[...]
 ```
 
-I am probably using a different commit of the emacs overlay (rev `ee268d7ce7a1f659be7136f82014feaa4b832dfc`).
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
