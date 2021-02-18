@@ -1,19 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: 1.6.3 -> 1.6.4
-Date: Thu, 18 Feb 2021 05:20:58 +0000
-Message-ID: <113548.c781062840@nixpkgs.nixlore.dev>
-In-Reply-To: <113548@nixpkgs.nixlore.dev>
-References: <113548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist: move to official electron app
+Date: Thu, 18 Feb 2021 05:21:27 +0000
+Message-ID: <113544.rc578140419@nixpkgs.nixlore.dev>
+In-Reply-To: <113544.patch.483114e7616c@nixpkgs.nixlore.dev>
+References: <113544@nixpkgs.nixlore.dev> <113544.patch.483114e7616c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113548#issuecomment-781062840
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113544#discussion_r578140419
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
+> @@ -1,65 +1,51 @@
+> [...]
+> +  '';
+>  
+> -    # Desktop item
+> -    mkdir -p "$out/share"
+> -    rm -r "$out/share/applications"
+> -    cp -r "${desktopItem}/share/applications" "$out/share/applications"
+> +  postFixup = ''
+> +    makeWrapper ${electron_10}/bin/electron $out/bin/${pname} \
 
-  1 package built:
-
-- zerotierone
+Is there a reason you're using `electron_10` instead of `electron` here?
