@@ -1,16 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Strange kernel config merging behaviour
-Date: Thu, 18 Feb 2021 20:47:16 +0000
-Message-ID: <113612.c781624447@nixpkgs.nixlore.dev>
-In-Reply-To: <113612@nixpkgs.nixlore.dev>
-References: <113612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.elpi: 1.12.0 -> 1.13.0
+Date: Thu, 18 Feb 2021 20:53:29 +0000
+Message-ID: <113646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113612#issuecomment-781624447
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113646
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already reported. This MR doesn't work but you can follow the linked issues https://github.com/NixOS/nixpkgs/pull/106395 
-Bottomline is the default merging strategy is not a good idea after all. Someone proposed to remove it altogether. Maybe it's best to disable it by default but it risks to break a few configs so it needs some thought.
+###### Motivation for this change
+
+Updating ocamlPackages.elpi and packages that depend on it:
+- coqPackages.coq-elpi
+- coqPackages.hierarchy-builder
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113646
+base-commit: 2f5e4503524906e4b973e7af45c5145ef0f08d52
