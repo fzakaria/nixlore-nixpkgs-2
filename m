@@ -1,33 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/{networkd,dhcpcd}: remove udev-settle hack
-Date: Thu, 18 Feb 2021 22:24:50 +0000
-Message-ID: <107382.rc578787275@nixpkgs.nixlore.dev>
-In-Reply-To: <107382.patch.8e59a682a5e9@nixpkgs.nixlore.dev>
-References: <107382@nixpkgs.nixlore.dev> <107382.patch.8e59a682a5e9@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 22:37:55 +0000
+Message-ID: <107382.rc578796607@nixpkgs.nixlore.dev>
+In-Reply-To: <107382.rc578785928@nixpkgs.nixlore.dev>
+References: <107382@nixpkgs.nixlore.dev> <107382.rc578785928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382#discussion_r578787275
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382#discussion_r578796607
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -202,12 +202,22 @@ in
+> diff --git a/nixos/doc/manual/configuration/renaming-interfaces.xml b/nixos/doc/manual/configuration/renaming-interfaces.xml
+> @@ -0,0 +1,67 @@
 > [...]
-> +          be written into file <filename>99-local.rules</filename>. Thus
-> +          they are read and applied after all other rules.
-> +        '';
-> +      };
+> + <link linkend="opt-services.udev.initrdRules">services.udev.initrdRules</link> = ''
+> +  SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", \
+> +  ATTR{address}=="52:54:00:12:01:01", KERNEL=="eth*", NAME="wan"
+> + '';
+> +  </programlisting>
 > +
-> +      extraRules = mkOption {
-> +        default = "";
-> +        type = types.lines;
+> +  <warning><para>
+> +    Unless the initrd has been entirely disabled, the rule must be installed
 
-We probably should still keep an example here. Maybe
-
-```
-ENV{ID_VENDOR_ID}=="046d", ENV{ID_MODEL_ID}=="0825", ENV{PULSE_IGNORE}="1"
-```
-
-?
+It can technically be done since https://github.com/NixOS/nixpkgs/pull/80114, which simply makes configurable what was hardcoded to (!isContainer), but I'm not sure how safe it is on a real system. You probably have to know what you're doing pretty well.
