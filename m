@@ -1,15 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: 3.22.0 -> 3.22.1
-Date: Thu, 18 Feb 2021 07:08:43 +0000
-Message-ID: <113554.merged.1613632123@nixpkgs.nixlore.dev>
-In-Reply-To: <113554@nixpkgs.nixlore.dev>
-References: <113554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calc: 2.12.7.6 -> 2.12.8.1
+Date: Thu, 18 Feb 2021 07:10:53 +0000
+Message-ID: <113552.c781110376@nixpkgs.nixlore.dev>
+In-Reply-To: <113552@nixpkgs.nixlore.dev>
+References: <113552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113554
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113552#issuecomment-781110376
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ef6da455e926b87d1923c324306e9dc1da8e371.
+Result of `nixpkgs-review pr 113552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- calc
