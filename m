@@ -1,54 +1,29 @@
-From: "Valentin Chassignol" <Vinetosdev@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vifm-vim: init at 2021-02-11
-Date: Thu, 18 Feb 2021 08:27:42 +0000
-Message-ID: <113563.patch.168ed7bd1326@nixpkgs.nixlore.dev>
-In-Reply-To: <113563@nixpkgs.nixlore.dev>
-References: <113563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry2nix: 1.15.4 -> 1.15.5
+Date: Thu, 18 Feb 2021 08:28:46 +0000
+Message-ID: <113564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113563/commits/168ed7bd13268d6aa7b2068281b3785f73211b44
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113564
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Things done
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index aedb3e211580..07a73a0f9710 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4382,6 +4382,18 @@ let
-     meta.homepage = "https://github.com/vhda/verilog_systemverilog.vim/";
-   };
- 
-+  vifm-vim = buildVimPluginFrom2Nix {
-+    pname = "vifm-vim";
-+    version = "2021-02-11";
-+    src = fetchFromGitHub {
-+      owner = "vifm";
-+      repo = "vifm.vim";
-+      rev = "122e1941328070346083fa380dd6fba892fbb836";
-+      sha256 = "0mqjcrdjcps8r60p958szbvwzxsqxa98c8r9hc42f0k8vwpfscq6";
-+    };
-+    meta.homepage = "https://github.com/vifm/vifm.vim/";
-+  };
-+
-   vim-abolish = buildVimPluginFrom2Nix {
-     pname = "vim-abolish";
-     version = "2020-10-30";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c52f27884750..fa9a1ccc1f25 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -632,6 +632,7 @@ urbit/hoon.vim
- Valloric/MatchTagAlways
- Valodim/deoplete-notmuch
- vhda/verilog_systemverilog.vim
-+vifm/vifm.vim
- vigoux/LanguageTool.nvim
- vim-airline/vim-airline
- vim-airline/vim-airline-themes
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113564
+base-commit: 8d007abd0b2fe88dafd15bdeb8e494b20c79be6a
