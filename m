@@ -1,27 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: init at 0.10.1
-Date: Thu, 18 Feb 2021 02:19:46 +0000
-Message-ID: <112004.rc578080009@nixpkgs.nixlore.dev>
-In-Reply-To: <112004.rc578069964@nixpkgs.nixlore.dev>
-References: <112004@nixpkgs.nixlore.dev> <112004.rc578069964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.multiline: init at 0.6.3
+Date: Thu, 18 Feb 2021 03:02:20 +0000
+Message-ID: <111914.merged.1613617340@nixpkgs.nixlore.dev>
+In-Reply-To: <111914@nixpkgs.nixlore.dev>
+References: <111914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112004#discussion_r578080009
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111914
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    repo = "tremor-runtime";
-> +    rev = "v${version}";
-> +    sha256 = "1z1khxfdj2j0xf7dp0x2cd9kl6r4qicp7kc4p4sdky2yib66512y";
-> +  };
-> +
-> +  cargoSha256 = "sha256-rN/d6BL2d0D0ichQR6v0543Bh/Y2ktz8ExMH50M8B8c=";
-> +
-> +  nativeBuildInputs = [ cmake pkg-config clang gcc installShellFiles ];
-
-It was failing with some weird linker errors without it.
+Merged into master as 5e260c3c5c8862be32146f92c0541ad73d432a10.
