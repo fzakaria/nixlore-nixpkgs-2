@@ -1,33 +1,56 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "Armijn Hemel" <armijn@tjaldur.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.packageurl: init at 0.9.4
-Date: Thu, 18 Feb 2021 13:08:21 +0000
-Message-ID: <113597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] packageurl-python: init at 0.9.4
+Date: Thu, 18 Feb 2021 13:08:22 +0000
+Message-ID: <113597.patch.8f7ff0021334@nixpkgs.nixlore.dev>
+In-Reply-To: <113597@nixpkgs.nixlore.dev>
+References: <113597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113597/commits/8f7ff0021334ac4346cc00c9244238e992bff7d0
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-packageurl (AKA purl) is an upcoming standard to describe packages in a more uniform way across operating systems and Linux distributions
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113597
-base-commit: 2e9689d0557d1cc5580ae649461454ce3b1c701d
+ .../packageurl-python/default.nix               | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/python-modules/packageurl-python/default.nix
+
+diff --git a/pkgs/development/python-modules/packageurl-python/default.nix b/pkgs/development/python-modules/packageurl-python/default.nix
+new file mode 100644
+index 000000000000..40fef26d24a7
+--- /dev/null
++++ b/pkgs/development/python-modules/packageurl-python/default.nix
+@@ -0,0 +1,17 @@
++{ buildPythonPackage, fetchPypi, lib }:
++
++buildPythonPackage rec {
++  pname = "packageurl-python";
++  version = "0.9.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0mpvj8imsaqhrgfq1cxx16flc5201y78kqa7bh2i5zxsc29843mx";
++  };
++
++  meta = with lib; {
++    description = "A parser and builder for purl aka. Package URLs for Python 2 and 3.";
++    homepage = "https://github.com/package-url/packageurl-python";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 45dbfbb01170..09e76dba4c8f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4642,6 +4642,8 @@ in {
+ 
+   oyaml = callPackage ../development/python-modules/oyaml { };
+ 
++  packageurl-python = callPackage ../development/python-modules/packageurl-python { };
++
+   packaging = if isPy3k
+     then callPackage ../development/python-modules/packaging { }
+     else callPackage ../development/python-modules/packaging/2.nix { };
