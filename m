@@ -1,17 +1,20 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen fails to build on unstable
-Date: Thu, 18 Feb 2021 15:52:54 +0000
-Message-ID: <108479.c781441971@nixpkgs.nixlore.dev>
-In-Reply-To: <108479@nixpkgs.nixlore.dev>
-References: <108479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dbeaver: 7.3.2 -> 7.3.5, build from source and add darwin build
+Date: Thu, 18 Feb 2021 17:58:18 +0000
+Message-ID: <108417.c781528862@nixpkgs.nixlore.dev>
+In-Reply-To: <108417@nixpkgs.nixlore.dev>
+References: <108417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108479#issuecomment-781441971
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108417#issuecomment-781528862
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guys with the fix of Vagrant (Libguestfs) I did not check Xen anymore, did anyone advance with that?
+I'm not sure, but that's likely. Github tells you somewhere in the UI which issues will be closed, when the messages are formatted "correctly". I generally end-up making a list like what follows, otherwise Github sometimes doesn't do the right thing.
 
-If not I can *try* to mess with it, but somebody will need to test since I don't use Xen at all.
+```markdown
+ - Fixes #xxx
+ - Fixes #xxy
+```
