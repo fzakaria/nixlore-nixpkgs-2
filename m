@@ -1,19 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gambit: refactor
-Date: Thu, 18 Feb 2021 14:38:30 +0000
-Message-ID: <113405.rc578469613@nixpkgs.nixlore.dev>
-In-Reply-To: <113405.rc577888419@nixpkgs.nixlore.dev>
-References: <113405@nixpkgs.nixlore.dev> <113405.rc577888419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartmontools: drop mailutils dependency by default
+Date: Thu, 18 Feb 2021 14:48:22 +0000
+Message-ID: <113303.c781394950@nixpkgs.nixlore.dev>
+In-Reply-To: <113303@nixpkgs.nixlore.dev>
+References: <113303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#discussion_r578469613
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113303#issuecomment-781394950
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -25,10 +25,11 @@ gccStdenv.mkDerivation rec {
->    inherit src version git-version;
+> Are you sure that this is what smartd uses mailutils for? The package provides way more feature than just mail injection.
 
-It is necessary to inherit src.
+Yes. After reading the [documentation](https://www.smartmontools.org/browser/trunk/smartmontools/smartd.conf.5.in) and [code](https://github.com/smartmontools/smartmontools/blob/master/smartmontools), I've concluded that smartmontools doesn't use mailutils for any other purpose besides sending emails. In fact, it only uses the `mail(1)` command as the default mailer inside a simple [200 line shell script ](https://github.com/smartmontools/smartmontools/blob/master/smartmontools/smartd_warning.sh.in) and doesn't have any dependency on mailutils in particular.
