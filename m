@@ -1,19 +1,19 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartmontools: drop mailutils dependency by default
-Date: Thu, 18 Feb 2021 13:03:42 +0000
-Message-ID: <113303.c781328925@nixpkgs.nixlore.dev>
-In-Reply-To: <113303@nixpkgs.nixlore.dev>
-References: <113303@nixpkgs.nixlore.dev>
+Subject: Re: Caddy: import Error during parsing: File to import not found
+Date: Thu, 18 Feb 2021 13:18:58 +0000
+Message-ID: <113534.c781337752@nixpkgs.nixlore.dev>
+In-Reply-To: <113534@nixpkgs.nixlore.dev>
+References: <113534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113303#issuecomment-781328925
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113534#issuecomment-781337752
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What makes you say that the NixOS module does not require smartd to be built with the mailutils dependency?
+@aanderse what exactly do you want to see?
 
-The mailer is specified through the NixOS option `services.smartd.notifications.mail.mailer`:
+For a workaround, i just copied everything into the NixOS option: https://codeberg.org/davidak/nixos-config/src/commit/72097b257c91d9f03a9d58d36a476d3c343be5d4/machines/atomic/configuration.nix#L223-L380
 
-https://search.nixos.org/options?channel=20.09&show=services.smartd.notifications.mail.mailer&from=0&size=50&sort=relevance&query=smartd
+But in some cases, it's nice to have the webserver config. together with the website sourcecode: https://codeberg.org/davidak/webseite/src/commit/15dbc025bb6b175b7f26e10fbe088ae18970be10/files/Caddyfile
