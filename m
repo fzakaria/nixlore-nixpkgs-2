@@ -1,31 +1,41 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] signal-desktop: 1.39.4 -> 1.40.0
-Date: Thu, 18 Feb 2021 14:44:17 +0000
-Message-ID: <113602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] signal-desktop: 1.39.4 -> 1.39.5
+Date: Thu, 18 Feb 2021 14:44:18 +0000
+Message-ID: <113602.patch.dff1f18c2e60@nixpkgs.nixlore.dev>
+In-Reply-To: <113602@nixpkgs.nixlore.dev>
+References: <113602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113602/commits/dff1f18c2e606fe2716052b97e63ee92df51479b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 69dc4dc2c130575a679a851d6bc759fe6ee0fe39)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113602
-base-commit: 9a39215cae6865400cfdae048bc25184d2c1f3e8
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 44df5f6be687..535a356bbaa2 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -25,7 +25,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "1.39.4"; # Please backport all updates to the stable channel.
++  version = "1.39.5"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "11rjz0vawwyny4rpdqsqyfh8pi177xykm69xxcj6kgcncxaxg0vb";
++    sha256 = "1x29ri4jxd1q2wbv5gf26x986x9sms4rxnhj7d5rhm6pz2ihzb2a";
+   };
+ 
+   nativeBuildInputs = [
