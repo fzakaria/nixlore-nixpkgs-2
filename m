@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_11: 11.0.1 -> 11.1.0
-Date: Thu, 18 Feb 2021 21:21:29 +0000
-Message-ID: <110631.merged.1613683289@nixpkgs.nixlore.dev>
-In-Reply-To: <110631@nixpkgs.nixlore.dev>
-References: <110631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-compute-config: Reintroduce fetch-ssh-keys
+Date: Thu, 18 Feb 2021 21:42:54 +0000
+Message-ID: <110784.c781653632@nixpkgs.nixlore.dev>
+In-Reply-To: <110784@nixpkgs.nixlore.dev>
+References: <110784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110631
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110784#issuecomment-781653632
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6231ed4455634349e44bd88cef58659dd52ed8a6.
+> Anything pending in this PR ? I'd like to use it once merged to generate some images for Google cloud.
+> Btw I assume backporting to 20.09 wouldn't be an issue ?
+
+This looks fine from an overview, and assuming @talyz sufficiently test this on Google Cloud, this is probably fine to merge.
+
+I quickly wondered if we could add coverage for this in the google-oslogin test (and by this make it a more generic google metadata server test), but considering this is not in a module, but just in the profile directly, we can't easily add it there without pulling in other unwanted stuff.
+
+So I'd say if you want to merge this, we can, but we have no way of ensuring it keeps working as long as there is no test ;-)
