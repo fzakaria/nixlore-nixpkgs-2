@@ -1,43 +1,32 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moinmoin: 1.9.10 -> 1.9.11
-Date: Thu, 18 Feb 2021 15:16:24 +0000
-Message-ID: <113605.patch.2d7dd20d8ea8@nixpkgs.nixlore.dev>
-In-Reply-To: <113605@nixpkgs.nixlore.dev>
-References: <113605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.8.0 -> 0.8.1
+Date: Thu, 18 Feb 2021 15:17:55 +0000
+Message-ID: <113604.c781416245@nixpkgs.nixlore.dev>
+In-Reply-To: <113604@nixpkgs.nixlore.dev>
+References: <113604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113605/commits/2d7dd20d8ea89a4f4f6182c65684e2da6f980e6d
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113604#issuecomment-781416245
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-25074 and CVE-2020-15275:
+Result of `nixpkgs-review pr 113604` at 127ada73 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/moinwiki/moin-1.9/blob/1.9.11/docs/CHANGES#L13
-(cherry picked from commit 83aadda3b55d76d1c6cfc66ca3db93b55bed63d8)
----
- pkgs/development/python-modules/moinmoin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/moinmoin/default.nix b/pkgs/development/python-modules/moinmoin/default.nix
-index cc00643b71ae..b4ecf28724a4 100644
---- a/pkgs/development/python-modules/moinmoin/default.nix
-+++ b/pkgs/development/python-modules/moinmoin/default.nix
-@@ -4,14 +4,14 @@
- 
- buildPythonPackage rec {
-   pname = "moinmoin";
--  version = "1.9.10";
-+  version = "1.9.11";
- 
-   # SyntaxError in setup.py
-   disabled = isPy3k;
- 
-   src = fetchurl {
-     url = "http://static.moinmo.in/files/moin-${version}.tar.gz";
--    sha256 = "0g05lnl1s8v61phi3z1g3b6lfj4g98grj9kw8nyjl246x0c489ja";
-+    sha256 = "sha256-Ar4x1V851P4MYlPfi0ngG3bQlWNMvRtW0YX2bh4MPPU=";
-   };
- 
-   patches = [
+- fluxcd <https://gist.github.com/8d8c885bc2ffea36b6e6b64c110e0388>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/applications/networking/cluster/fluxcd/default.nix:22:3:
+```
+   |
+22 |   buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
+   |   ^
+```
