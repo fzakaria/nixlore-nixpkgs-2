@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: django is causing diskcache to be disabled in Python
-Date: Tue, 16 Feb 2021 07:30:50 +0000
-Message-ID: <95725.c779645037@nixpkgs.nixlore.dev>
-In-Reply-To: <95725@nixpkgs.nixlore.dev>
-References: <95725@nixpkgs.nixlore.dev>
+Subject: Re: keyctl_read_alloc: permission denied
+Date: Thu, 18 Feb 2021 03:28:09 +0000
+Message-ID: <95928.c781021980@nixpkgs.nixlore.dev>
+In-Reply-To: <95928@nixpkgs.nixlore.dev>
+References: <95928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95725#issuecomment-779645037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95928#issuecomment-781021980
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
