@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: updates
-Date: Thu, 18 Feb 2021 08:53:12 +0000
-Message-ID: <112809.merged.1613638392@nixpkgs.nixlore.dev>
-In-Reply-To: <112809@nixpkgs.nixlore.dev>
-References: <112809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal: 0.36 -> 0.36.1
+Date: Thu, 18 Feb 2021 09:11:05 +0000
+Message-ID: <112710.c781198171@nixpkgs.nixlore.dev>
+In-Reply-To: <112710@nixpkgs.nixlore.dev>
+References: <112710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112809
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112710#issuecomment-781198171
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8199872bba4fdb836c093b58ee4092266fec5592.
+> Crystal has a dependency on previous versions so crystal on darwin would be broken.
+
+Sure, but it's already broken. There is no change to any of the dependencies in this, so bumping 0.36 to 0.36.1 cannot be the cause of breakage.
