@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 5.20 -> 5.21 / wineStable: 5.0.2 -> 5.0.3 / airwave: mark as broken
-Date: Fri, 05 Feb 2021 14:07:44 +0000
-Message-ID: <103233.closed.1612534064@nixpkgs.nixlore.dev>
-In-Reply-To: <103233@nixpkgs.nixlore.dev>
-References: <103233@nixpkgs.nixlore.dev>
+Subject: Re: Wine (with mingw support)
+Date: Thu, 18 Feb 2021 10:04:42 +0000
+Message-ID: <103102.closed.1613642682@nixpkgs.nixlore.dev>
+In-Reply-To: <103102@nixpkgs.nixlore.dev>
+References: <103102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
