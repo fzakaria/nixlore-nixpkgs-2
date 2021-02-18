@@ -1,19 +1,32 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: 1.4.43 -> 1.4.72
-Date: Thu, 18 Feb 2021 07:03:41 +0000
-Message-ID: <113516.c781106970@nixpkgs.nixlore.dev>
-In-Reply-To: <113516@nixpkgs.nixlore.dev>
-References: <113516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: 3.22.0 -> 3.22.1
+Date: Thu, 18 Feb 2021 07:07:33 +0000
+Message-ID: <113554.c781108885@nixpkgs.nixlore.dev>
+In-Reply-To: <113554@nixpkgs.nixlore.dev>
+References: <113554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113516#issuecomment-781106970
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113554#issuecomment-781108885
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113516` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113554` at 6ba00ae0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- nxpmicro-mfgtools
+- doppler <https://gist.github.com/db7c173bcdd933422137449c199b0634>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/tools/security/doppler/default.nix:16:3:
+```
+   |
+16 |   buildFlagsArray = "-ldflags=-X github.com/DopplerHQ/cli/pkg/version.ProgramVersion=v${version}";
+   |   ^
+```
