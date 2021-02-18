@@ -1,32 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 4.3.2 -> 4.6.2
-Date: Thu, 18 Feb 2021 08:45:02 +0000
-Message-ID: <113565.c781181791@nixpkgs.nixlore.dev>
-In-Reply-To: <113565@nixpkgs.nixlore.dev>
-References: <113565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmfuse: init at 0.1.1
+Date: Thu, 18 Feb 2021 08:49:51 +0000
+Message-ID: <113567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113565#issuecomment-781181791
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113567
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113565` at 2e20907c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+So I can access files in [Remarkable](https://remarkable.com) Cloud using a sane interface.
 
-  1 package built:
+###### Things done
 
-- gdu <https://gist.github.com/590cec985f65d2c41eafe5fcc483aa97>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/tools/system/gdu/default.nix:20:3:
-```
-   |
-20 |   buildFlagsArray = [ "-ldflags=-s -w -X github.com/dundee/gdu/build.Version=${version}" ];
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113567
+base-commit: 8199872bba4fdb836c093b58ee4092266fec5592
