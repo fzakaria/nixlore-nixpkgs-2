@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 0.38.3 -> 0.38.4
-Date: Thu, 18 Feb 2021 17:19:27 +0000
-Message-ID: <113617.patch.329b71aeb69e@nixpkgs.nixlore.dev>
-In-Reply-To: <113617@nixpkgs.nixlore.dev>
-References: <113617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.17.2 -> 1.17.3
+Date: Thu, 18 Feb 2021 17:22:20 +0000
+Message-ID: <113613.c781505256@nixpkgs.nixlore.dev>
+In-Reply-To: <113613@nixpkgs.nixlore.dev>
+References: <113613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113617/commits/329b71aeb69ea075c6e262ba87eb58e15d32b1a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113613#issuecomment-781505256
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113613` at cdf4905c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 8401e4b7ee11..1c26f64b21a1 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.38.3";
-+  version = "0.38.4";
- 
-   src = fetchFromGitHub {
-     owner = "tfsec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0vw62cagggqpv3q68ypz3wykhyghz6dzl59hxsahy8lr9b1npy8a";
-+    sha256 = "sha256-BWWW54AXj/aV+Yar0EVZPl9fN2l29SgzpRDin1Y76BA=";
-   };
- 
-   goPackagePath = "github.com/tfsec/tfsec";
+  1 package built:
+
+- telegraf <https://gist.github.com/142eebe3b070d5eac5b11a6bb9945dbd>
+
+  2 suggestions:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/servers/monitoring/telegraf/default.nix:20:3:
+```
+   |
+20 |   buildFlagsArray = [ ''-ldflags=
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/servers/monitoring/telegraf/default.nix:1:52:
+```
+  |
+1 | { lib, buildGoModule, fetchFromGitHub, nixosTests, fetchpatch }:
+  |                                                    ^
+```
