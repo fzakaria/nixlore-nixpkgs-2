@@ -1,32 +1,21 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.8.0 -> 0.8.1
-Date: Thu, 18 Feb 2021 15:17:55 +0000
-Message-ID: <113604.c781416245@nixpkgs.nixlore.dev>
-In-Reply-To: <113604@nixpkgs.nixlore.dev>
-References: <113604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.librouteros: init at 3.1.0
+Date: Thu, 18 Feb 2021 15:18:26 +0000
+Message-ID: <113587.c781416628@nixpkgs.nixlore.dev>
+In-Reply-To: <113587@nixpkgs.nixlore.dev>
+References: <113587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113604#issuecomment-781416245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113587#issuecomment-781416628
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113604` at 127ada73 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113587` at 184733cf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- fluxcd <https://gist.github.com/8d8c885bc2ffea36b6e6b64c110e0388>
-
-  1 suggestion:
-
-- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
-
-`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
-
-Near pkgs/applications/networking/cluster/fluxcd/default.nix:22:3:
-```
-   |
-22 |   buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
-   |   ^
-```
+- python37Packages.librouteros <https://gist.github.com/b68cd811b11a55c7315d430bcd319999>
+- python38Packages.librouteros <https://gist.github.com/7b7f99282d188a90bffbdf8a6042dcfe>
+- python39Packages.librouteros <https://gist.github.com/0d279e83e4cd954392053db868af96ab>
