@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 10081 packages disapeared from packages.json
-Date: Thu, 18 Feb 2021 06:26:03 +0000
-Message-ID: <110348.c781089891@nixpkgs.nixlore.dev>
-In-Reply-To: <110348@nixpkgs.nixlore.dev>
-References: <110348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/libinput: change mouse device defaults
+Date: Thu, 18 Feb 2021 07:31:44 +0000
+Message-ID: <110350.c781120711@nixpkgs.nixlore.dev>
+In-Reply-To: <110350@nixpkgs.nixlore.dev>
+References: <110350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110348#issuecomment-781089891
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110350#issuecomment-781120711
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Sorry for taking so long.
 
-https://discourse.nixos.org/t/nixpkgs-has-been-the-largest-repository-for-months/10667/15
+An unrelated change seems to have sneaked in to d726fc9717e406fdd361aeda25972265631cfc91.
+
+I don't have the energy to review the main content currently, sorry.
