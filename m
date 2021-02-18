@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-googlecloudprint: remove, service discontinued
-Date: Thu, 18 Feb 2021 01:20:27 +0000
-Message-ID: <112912.c780967759@nixpkgs.nixlore.dev>
-In-Reply-To: <112912@nixpkgs.nixlore.dev>
-References: <112912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: enable brotli by default
+Date: Thu, 18 Feb 2021 01:47:28 +0000
+Message-ID: <112947.c780979415@nixpkgs.nixlore.dev>
+In-Reply-To: <112947@nixpkgs.nixlore.dev>
+References: <112947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112912#issuecomment-780967759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112947#issuecomment-780979415
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch! Changing that in the next collection PR.
+> I wonder how many paths this adds to the derivation of iso_minimal?
+
+I would guess only brotli and maybe idn or gss.
