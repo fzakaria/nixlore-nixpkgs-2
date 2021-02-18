@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashuffle: 3.4.0 -> 3.10.1
-Date: Thu, 18 Feb 2021 20:06:53 +0000
-Message-ID: <113413.merged.1613678813@nixpkgs.nixlore.dev>
-In-Reply-To: <113413@nixpkgs.nixlore.dev>
-References: <113413@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: nomad-0.12.9: 1 advisory [7.5]
+Date: Thu, 18 Feb 2021 20:17:40 +0000
+Message-ID: <113477.c781609324@nixpkgs.nixlore.dev>
+In-Reply-To: <113477@nixpkgs.nixlore.dev>
+References: <113477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113477#issuecomment-781609324
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1951304e6797021675d696c23f57d3a48a8da10d.
+#112683 is already waiting for a review and merge.
