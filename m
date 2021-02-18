@@ -1,37 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashuffle: 3.4.0 -> 3.10.1
-Date: Thu, 18 Feb 2021 01:36:40 +0000
-Message-ID: <113413.c780974825@nixpkgs.nixlore.dev>
-In-Reply-To: <113413@nixpkgs.nixlore.dev>
-References: <113413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.4.0 -> 1.4.1
+Date: Thu, 18 Feb 2021 01:43:51 +0000
+Message-ID: <113183.merged.1613612631@nixpkgs.nixlore.dev>
+In-Reply-To: <113183@nixpkgs.nixlore.dev>
+References: <113183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113413#issuecomment-780974825
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113183
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 113413` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- ashuffle
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-ashuffle:
-
-Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
-
-Near pkgs/applications/audio/ashuffle/default.nix:24:3:
-```
-   |
-24 |   nativeBuildInputs = [ cmake pkg-config meson ninja ];
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md
+Merged into master as af6f2b8290dd6ecde7538010a54c132050de7443.
