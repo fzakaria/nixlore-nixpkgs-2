@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pkgsCross.musl32: fix a few basic package
-Date: Thu, 18 Feb 2021 06:44:49 +0000
-Message-ID: <112939.merged.1613630689@nixpkgs.nixlore.dev>
-In-Reply-To: <112939@nixpkgs.nixlore.dev>
-References: <112939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.installer: fix non-zfs grub tests
+Date: Thu, 18 Feb 2021 08:13:20 +0000
+Message-ID: <112961.c781140723@nixpkgs.nixlore.dev>
+In-Reply-To: <112961@nixpkgs.nixlore.dev>
+References: <112961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112939
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112961#issuecomment-781140723
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 009d4570d8515e9be9e447de620c9071273b8500.
+code looks good to me, but on ofborg it seems to be failing
