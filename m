@@ -1,39 +1,28 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openethereum: fix tests
-Date: Thu, 18 Feb 2021 21:28:11 +0000
-Message-ID: <113649.patch.b079e2e93cdf@nixpkgs.nixlore.dev>
-In-Reply-To: <113649@nixpkgs.nixlore.dev>
-References: <113649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cassandra updates
+Date: Thu, 18 Feb 2021 21:31:27 +0000
+Message-ID: <113578.c781648130@nixpkgs.nixlore.dev>
+In-Reply-To: <113578@nixpkgs.nixlore.dev>
+References: <113578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113649/commits/b079e2e93cdf1da86ccd118ac9f01bbb8ebce52a
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113578#issuecomment-781648130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/openethereum/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/blockchains/openethereum/default.nix b/pkgs/applications/blockchains/openethereum/default.nix
-index 8ad7c8fdd6c9..5dc35e996bec 100644
---- a/pkgs/applications/blockchains/openethereum/default.nix
-+++ b/pkgs/applications/blockchains/openethereum/default.nix
-@@ -37,8 +37,14 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = [ "--features final" ];
- 
--  # test result: FAILED. 88 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out
--  doCheck = false;
-+  # Fix tests by preventing them from writing to /homeless-shelter.
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  # Exclude some tests that don't work in the sandbox
-+  # - Nat test requires network access
-+  checkFlags = "--skip configuration::tests::should_resolve_external_nat_hosts";
- 
-   meta = with lib; {
-     description = "Fast, light, robust Ethereum implementation";
+Result of `nixpkgs-review pr 113578` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- cassandra_2_1
+- cassandra_2_2
+
+2 packages built:
+
+- cassandra (cassandra_3_11)
+- cassandra_3_0
