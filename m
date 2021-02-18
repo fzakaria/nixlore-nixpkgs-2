@@ -1,27 +1,33 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maturin, python3Packages.setuptools-rust: add passthru test
-Date: Thu, 18 Feb 2021 19:08:13 +0000
-Message-ID: <113566.rc578677738@nixpkgs.nixlore.dev>
-In-Reply-To: <113566.rc578672634@nixpkgs.nixlore.dev>
-References: <113566@nixpkgs.nixlore.dev> <113566.rc578672634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fwupd: comment about 1.5.6 release
+Date: Thu, 18 Feb 2021 19:08:43 +0000
+Message-ID: <113634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113566#discussion_r578677738
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113634
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix b/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +{ lib
-> +, fetchFromGitHub
-> +, python3Packages
-> +, rustPlatform
-> +
-> +, nativeBuildInputs
-> +
-> +, buildAndTestSubdir ? null
+###### Motivation for this change
 
-Then `generic.nix` wouldn't work from the `setuptools-rust` test, since it does not pass (or require) `buildAndTestDir`.
+Warn about a regression present in 1.5.6.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113634
+base-commit: 05241564464f039e9e6b4f2b32588979747f756e
