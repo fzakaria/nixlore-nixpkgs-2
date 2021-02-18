@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natron: 2.1.9 -> 2.3.15
-Date: Thu, 18 Feb 2021 02:03:56 +0000
-Message-ID: <113314.r592789504@nixpkgs.nixlore.dev>
-In-Reply-To: <113314@nixpkgs.nixlore.dev>
-References: <113314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go: default to 1.16, use binary bootstrap for all platforms
+Date: Thu, 18 Feb 2021 02:04:20 +0000
+Message-ID: <113230.c780987610@nixpkgs.nixlore.dev>
+In-Reply-To: <113230@nixpkgs.nixlore.dev>
+References: <113230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113314#pullrequestreview-592789504
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113230#issuecomment-780987610
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@r-burns thanks, pushed it to the PR! Hope you don't mind me attaching you as the author.
+
+@zowoq, can you double check if it works for you? It breaks for me the same way `master` branch does: complaining about lack of KVM support in my VM.
