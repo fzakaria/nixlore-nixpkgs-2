@@ -1,17 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
-Date: Thu, 18 Feb 2021 21:10:16 +0000
-Message-ID: <112928.c781636664@nixpkgs.nixlore.dev>
+Date: Thu, 18 Feb 2021 22:01:31 +0000
+Message-ID: <112928.c781663211@nixpkgs.nixlore.dev>
 In-Reply-To: <112928@nixpkgs.nixlore.dev>
 References: <112928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-781636664
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-781663211
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah interesting. I assumed the profile data would be human-readable so you don't have to trust it. If that's not the case and gcc doesn't parse/sanitize the profile data, then you have no protection from adversarial input. Either way, if it has to be regenerated for every version bump, then that's certainly more effort than anyone would be willing to put in.
-
-Anyway I'd assume the 5% hit is well worth it for reproducibility. Just wanted to put the profile seed idea out there for consideration.
+Both approaches are worth considering. In the interest of incremental changes we can proceed with this change (take the perf hit on unstable, learn about any other perf consequences) and explore the “pre-seeded profiling” idea as a follow-on.
