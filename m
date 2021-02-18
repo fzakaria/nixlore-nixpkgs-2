@@ -1,54 +1,72 @@
-From: "Valentin Chassignol" <Vinetosdev@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.sonokai: init at 2021-02-14
-Date: Thu, 18 Feb 2021 07:58:29 +0000
-Message-ID: <113560.patch.f808a347aefa@nixpkgs.nixlore.dev>
-In-Reply-To: <113560@nixpkgs.nixlore.dev>
-References: <113560@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_acgtk:_1.5.1_=E2=86=92_1.5.2?=
+Date: Thu, 18 Feb 2021 08:04:48 +0000
+Message-ID: <113558.c781136209@nixpkgs.nixlore.dev>
+In-Reply-To: <113558@nixpkgs.nixlore.dev>
+References: <113558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113560/commits/f808a347aefa7b3672500e9480c0af1a9392bd0b
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113558#issuecomment-781136209
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+Result of `nixpkgs-review pr 113558` at ad1a02d0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index aedb3e211580..a61d9c9df307 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3815,6 +3815,18 @@ let
-     meta.homepage = "https://github.com/gorkunov/smartpairs.vim/";
-   };
- 
-+  sonokai = buildVimPluginFrom2Nix {
-+    pname = "sonokai";
-+    version = "2021-02-14";
-+    src = fetchFromGitHub {
-+      owner = "sainnhe";
-+      repo = "sonokai";
-+      rev = "522571a37d78afe13538a22cfecb8ed9cccb21a3";
-+      sha256 = "14jhx428lk4q0s6qgj97q4s03msqhnli8l71rw6541m7gcdhjvjj";
-+    };
-+    meta.homepage = "https://github.com/sainnhe/sonokai/";
-+  };
-+
-   sourcemap-vim = buildVimPluginFrom2Nix {
-     pname = "sourcemap-vim";
-     version = "2012-09-19";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c52f27884750..c438fdf16c2f 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -503,6 +503,7 @@ rstacruz/vim-closer
- rust-lang/rust.vim
- ryanoasis/vim-devicons
- ryvnf/readline.vim
-+sainnhe/sonokai
- sakhnik/nvim-gdb
- saltstack/salt-vim
- samoshkin/vim-mergetool
+  1 package built:
+
+- acgtk <https://gist.github.com/8d8590587920ed18e86652afb21d31e7>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/science/logic/acgtk/default.nix:17:3:
+```
+   |
+17 |   buildPhase = "dune build --profile=release";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/science/logic/acgtk/default.nix:19:3:
+```
+   |
+19 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 113558` at ad1a02d0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- acgtk <https://gist.github.com/6c40c103280104e649301b45f208e194>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/science/logic/acgtk/default.nix:17:3:
+```
+   |
+17 |   buildPhase = "dune build --profile=release";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/science/logic/acgtk/default.nix:19:3:
+```
+   |
+19 |   installPhase = ''
+   |   ^
+```
