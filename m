@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hpx: 1.5.1 -> 1.6.0
-Date: Thu, 18 Feb 2021 09:38:19 +0000
-Message-ID: <113574.patch.a390668fd348@nixpkgs.nixlore.dev>
-In-Reply-To: <113574@nixpkgs.nixlore.dev>
-References: <113574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.28.5 -> 0.28.6
+Date: Thu, 18 Feb 2021 09:42:23 +0000
+Message-ID: <113573.c781216953@nixpkgs.nixlore.dev>
+In-Reply-To: <113573@nixpkgs.nixlore.dev>
+References: <113573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113574/commits/a390668fd348e10a7c80ae176d02fc0b5f6bc161
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113573#issuecomment-781216953
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hpx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113573` at 4ab7e262 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/hpx/default.nix b/pkgs/development/libraries/hpx/default.nix
-index 329fa99fa1cd..da29c0e07e7a 100644
---- a/pkgs/development/libraries/hpx/default.nix
-+++ b/pkgs/development/libraries/hpx/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hpx";
--  version = "1.5.1";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "STEllAR-GROUP";
-     repo = "hpx";
-     rev = version;
--    sha256 = "1ld2k00500p107jarw379hsd1nlnm33972nv9c3ssfq619bj01c9";
-+    sha256 = "sha256-Fkntfk5AaWtS1x0fXfLSWW/9tvKcCBi1COqgNxurPmk=";
-   };
- 
-   buildInputs = [ boost hwloc gperftools ];
+  1 package built:
+
+- terragrunt <https://gist.github.com/8a2e3986f858888baa8cb154ccaf61eb>
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/applications/networking/cluster/terragrunt/default.nix:18:3:
+```
+   |
+18 |   buildFlagsArray = [
+   |   ^
+```
