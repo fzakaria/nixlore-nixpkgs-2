@@ -1,30 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.xnu: update and restructure
-Date: Thu, 18 Feb 2021 08:47:10 +0000
-Message-ID: <110840.c781183134@nixpkgs.nixlore.dev>
-In-Reply-To: <110840@nixpkgs.nixlore.dev>
-References: <110840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_11: 11.0.1 -> 11.1.0
+Date: Thu, 18 Feb 2021 12:34:24 +0000
+Message-ID: <110631.c781312131@nixpkgs.nixlore.dev>
+In-Reply-To: <110631@nixpkgs.nixlore.dev>
+References: <110631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110840#issuecomment-781183134
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110631#issuecomment-781312131
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Never mind, I think I was mistaken)
+> Unfortunately this laptop doesn't quite build `staging`, so I am a bit lost with the rest of the hashes. Feel free to build on this. Also why do the aarch64 builders present hash mismatches in a base64-like way and intel ones in a base32 style?
 
-Oh haha, the expand-response-params failure is a really easy fix, was just missing an include.
-```diff
-diff --git a/pkgs/build-support/expand-response-params/expand-response-params.c b/pkgs/build-support/expand-response-params/expand-response-params.c
-index 05b9c62b1e8..e569d539260 100644
---- a/pkgs/build-support/expand-response-params/expand-response-params.c
-+++ b/pkgs/build-support/expand-response-params/expand-response-params.c
-@@ -1,6 +1,7 @@
- #include <assert.h>
- #include <ctype.h>
- #include <stdio.h>
-+#include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-```
+If you can list the packages I should build I can check if there are more has mismatches.
