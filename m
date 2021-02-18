@@ -1,53 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.17.2 -> 1.17.3
-Date: Thu, 18 Feb 2021 17:02:34 +0000
-Message-ID: <113613.patch.41c93481cc0b@nixpkgs.nixlore.dev>
-In-Reply-To: <113613@nixpkgs.nixlore.dev>
-References: <113613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-utils: 3.4.1 -> 3.5
+Date: Thu, 18 Feb 2021 17:03:21 +0000
+Message-ID: <113611.c781492118@nixpkgs.nixlore.dev>
+In-Reply-To: <113611@nixpkgs.nixlore.dev>
+References: <113611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113613/commits/41c93481cc0b5215ee43a0e8612a14cefa031ca2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113611#issuecomment-781492118
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/telegraf/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 113611` at 5308b4a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index 55b0ab14af70..3a01acbb372b 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
-@@ -1,8 +1,8 @@
--{ lib, buildGoModule, fetchFromGitHub, nixosTests, fetchpatch }:
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.17.2";
-+  version = "1.17.3";
- 
-   excludedPackages = "test";
- 
-@@ -12,14 +12,14 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    sha256 = "sha256-R0RYiVVS1ce2xabPBTEmOxBNlknP4iXkbVy412whrFw=";
-+    sha256 = "sha256-DJvXGjh1FN6SHcfVUlbfoKgBD1ThaJMvKUqvIKCyzeI=";
-   };
- 
--  vendorSha256 = "sha256-3cELah9i2rY563QQOYt7ke0HEUR1By74vTgl+UbOHwc=";
-+  vendorSha256 = "sha256-UTdJT4cwRCqkn01YXB1KYc7hp1smpZFke9aAODd/2x0=";
- 
--  buildFlagsArray = [ ''-ldflags=
--    -w -s -X main.version=${version}
--  '' ];
-+  preBuild = ''
-+    buildFlagsArray+=("-ldflags=-w -s -X main.version=${version}")
-+  '';
- 
-   passthru.tests = { inherit (nixosTests) telegraf; };
- 
+  3 packages built:
+
+- python37Packages.sqlite-utils <https://gist.github.com/76703c7338d6a8749661a76cd8b99ba8>
+- sqlite-utils <https://gist.github.com/753057a1ea0099c1508f48b00f3cbf00> (python38Packages.sqlite-utils)
+- python39Packages.sqlite-utils <https://gist.github.com/d6822cd2b84ff5701471498ae73e2361>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `sqlite`.
+Near pkgs/development/python-modules/sqlite-utils/default.nix:13:3:
+```
+   |
+13 | , sqlite
+   |   ^
+```
