@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.ftputil: 4.0.0 -> 5.0.0
-Date: Thu, 18 Feb 2021 02:29:44 +0000
-Message-ID: <113542.patch.4f67242431d8@nixpkgs.nixlore.dev>
-In-Reply-To: <113542@nixpkgs.nixlore.dev>
-References: <113542@nixpkgs.nixlore.dev>
+Subject: Re: Doas and Sudo broken on nixos.
+Date: Thu, 18 Feb 2021 02:33:16 +0000
+Message-ID: <113530.c780999855@nixpkgs.nixlore.dev>
+In-Reply-To: <113530@nixpkgs.nixlore.dev>
+References: <113530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113542/commits/4f67242431d86c02e7b70826346b3bf7da88295e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113530#issuecomment-780999855
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ftputil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+What command are you running?
 
-diff --git a/pkgs/development/python-modules/ftputil/default.nix b/pkgs/development/python-modules/ftputil/default.nix
-index 883ff69c6d68..ed677466580a 100644
---- a/pkgs/development/python-modules/ftputil/default.nix
-+++ b/pkgs/development/python-modules/ftputil/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, lib, buildPythonPackage, fetchPypi, pythonOlder, pytest, freezegun }:
- 
- buildPythonPackage rec {
--  version = "4.0.0";
-+  version = "5.0.0";
-   pname = "ftputil";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d494c47f24fd3f8fbe92d40d90e0902c0e04288f200688af2b16d6b46fe441e1";
-+    sha256 = "0dc82fa0a8ea385e8222b72bedb1ec31caac07822b6a1a9139adc98b0b051d06";
-   };
- 
-   checkInputs = [ pytest freezegun ];
+What is the output of `echo $PATH`?
+
+EDIT: What happens if you run `PATH=/run/wrappers/bin:$PATH doas echo hi`?
