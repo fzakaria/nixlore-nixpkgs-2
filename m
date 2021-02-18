@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openldap: fix build if openssl or cyrus_sasl are overridden to null, add flag for cyrus_sasl, require openssl
-Date: Thu, 18 Feb 2021 01:56:53 +0000
-Message-ID: <108046.rc578071815@nixpkgs.nixlore.dev>
-In-Reply-To: <108046.rc577280905@nixpkgs.nixlore.dev>
-References: <108046@nixpkgs.nixlore.dev> <108046.rc577280905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] adoptopenjdk-bin, graalvm11-ce, graalvm8-ce, zulu, zulu8: add support for GTK+ Look and Feel
+Date: Thu, 18 Feb 2021 02:01:30 +0000
+Message-ID: <107784.rc578073553@nixpkgs.nixlore.dev>
+In-Reply-To: <107784.patch.26fb8f91106d@nixpkgs.nixlore.dev>
+References: <107784@nixpkgs.nixlore.dev> <107784.patch.26fb8f91106d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108046#discussion_r578071815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107784#discussion_r578073553
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-> @@ -54,19 +56,21 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+> @@ -136,32 +186,25 @@ let
 > [...]
->    #    is in Nixpkgs patchelf.
-> +  # 2. Fixup broken libtool for openssl and cyrus_sasl (if it is not disabled)
->    preFixup = ''
-> -    sed -e 's,-lsasl2,-L${cyrus_sasl.out}/lib -lsasl2,' \
-> -        -e 's,-lssl,-L${openssl.out}/lib -lssl,' \
-> -        -i $out/lib/libldap.la -i $out/lib/libldap_r.la
-> -
->      rm -rf $out/var
+>          dontStrip = true;
+>  
+> -        # copy-paste openjdk's preFixup
+>          preFixup = ''
+> +          # We cannot use -exec since wrapProgram is a function but not a
+> +          # command.
+> +          for bin in $( find "$out" -executable -type f -not -path '*/languages/ruby/lib/gems/*' ); do
+> +            if patchelf --print-interpreter "$bin" > /dev/null 2>&1 || head -n 1 "$bin" | grep '^#!' -q; then
 
-We usually do not want to silently ignore such things because it could mean upstream changed their layout which we missed.
+```suggestion
+            if patchelf --print-interpreter "$bin" &> /dev/null || head -n 1 "$bin" | grep '^#!' -q; then
+```
