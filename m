@@ -1,41 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 2.4.2 -> 2.4.3
-Date: Thu, 18 Feb 2021 17:50:54 +0000
-Message-ID: <113622.patch.36c0eb55589b@nixpkgs.nixlore.dev>
-In-Reply-To: <113622@nixpkgs.nixlore.dev>
-References: <113622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgmatic: init at 1.5.12
+Date: Thu, 18 Feb 2021 18:01:43 +0000
+Message-ID: <113620.rc578634365@nixpkgs.nixlore.dev>
+In-Reply-To: <113620.patch.c026da405631@nixpkgs.nixlore.dev>
+References: <113620@nixpkgs.nixlore.dev> <113620.patch.c026da405631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113622/commits/36c0eb55589b9030c4f4d6ba11d8ba03814f05cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113620#discussion_r578634365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/backup/borgmatic/default.nix b/pkgs/tools/backup/borgmatic/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    ruamel_yaml
+> +    requests
+> +    setuptools
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "Simple, configuration-driven backup software for servers and workstations";
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index d01252781768..e8282ec4c0ba 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "traefik";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    sha256 = "sha256-W6NtlIxeRg432RTiaJHu25Izv1VWNqYetzilCr2gPjU=";
-+    sha256 = "sha256-lCUwzd+ECi2g5jv6ksxrlDdx7cjLgBnaBdYbgzADkcg=";
-     stripRoot = false;
-   };
- 
--  vendorSha256 = "sha256-kwA0MtmlUEO1eQFr4NpdsMikEFQc3N3Meolw/xw9dgM=";
-+  vendorSha256 = "sha256-kCRXDEuaxFVZuP7PkmZIiXjhMUWjMYbOOtWl4V81DeI=";
- 
-   doCheck = false;
- 
+```suggestion
+    description = "Simple, configuration-driven backup software for servers and workstations";
+```
