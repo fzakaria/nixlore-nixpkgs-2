@@ -1,17 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathics: init at 1.1.1
-Date: Thu, 18 Feb 2021 14:53:47 +0000
-Message-ID: <107652.c781398853@nixpkgs.nixlore.dev>
-In-Reply-To: <107652@nixpkgs.nixlore.dev>
-References: <107652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moinmoin: fix module by switching to eventlet worker
+Date: Thu, 18 Feb 2021 15:10:32 +0000
+Message-ID: <108045.c781410934@nixpkgs.nixlore.dev>
+In-Reply-To: <108045@nixpkgs.nixlore.dev>
+References: <108045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107652#issuecomment-781398853
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108045#issuecomment-781410934
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Added `platforms = platforms.linux`.
-
-Does it build on Darwin now with #108876? If so, is this ready to land (without `platforms = platforms.linux`, of course)?
+@ofborg test moinmoin
