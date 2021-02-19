@@ -1,60 +1,110 @@
-From: =?utf-8?q?R=C3=A9my_Gr=C3=BCnblatt?= <remy@grunblatt.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] galene: 0.2 -> 0.3 and bugfix of the associated module
-Date: Fri, 19 Feb 2021 20:29:57 +0000
-Message-ID: <113722.patch.8f84dab8a12f@nixpkgs.nixlore.dev>
-In-Reply-To: <113722@nixpkgs.nixlore.dev>
-References: <113722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ma1sd: 2.1.1 -> 2.4.0
+Date: Fri, 19 Feb 2021 20:31:25 +0000
+Message-ID: <113720.c782326041@nixpkgs.nixlore.dev>
+In-Reply-To: <113720@nixpkgs.nixlore.dev>
+References: <113720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113722/commits/8f84dab8a12fbb43af107f73a8f921b9de1953c9
-X-GitHub-Login: rgrunbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113720#issuecomment-782326041
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/galene.nix | 6 ++++--
- pkgs/servers/web-apps/galene/default.nix   | 6 +++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 113720` at b58f5aa1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
-index 769490e915ac..dd63857a55c8 100644
---- a/nixos/modules/services/web-apps/galene.nix
-+++ b/nixos/modules/services/web-apps/galene.nix
-@@ -133,8 +133,10 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       preStart = ''
--        install -m 700 -o '${cfg.user}' -g '${cfg.group}' ${cfg.certFile} ${cfg.dataDir}/cert.pem
--        install -m 700 -o '${cfg.user}' -g '${cfg.group}' ${cfg.keyFile} ${cfg.dataDir}/key.pem
-+        ${optionalString (cfg.insecure != true) ''
-+           install -m 700 -o '${cfg.user}' -g '${cfg.group}' ${cfg.certFile} ${cfg.dataDir}/cert.pem
-+           install -m 700 -o '${cfg.user}' -g '${cfg.group}' ${cfg.keyFile} ${cfg.dataDir}/key.pem
-+        ''}
-       '';
- 
-       serviceConfig = mkMerge [
-diff --git a/pkgs/servers/web-apps/galene/default.nix b/pkgs/servers/web-apps/galene/default.nix
-index 1c2e16f76fc6..ae56fed52bd3 100644
---- a/pkgs/servers/web-apps/galene/default.nix
-+++ b/pkgs/servers/web-apps/galene/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "galene";
--  version = "0.2";
-+  version = "0.3";
- 
-   src = fetchFromGitHub {
-     owner = "jech";
-     repo = "galene";
-     rev = "galene-${version}";
--    sha256 = "0hpgqqv8mp1d3sk7dk49m3yv0cv4afa0v3vdd4w8mdnx6pcqdgy1";
-+    sha256 = "1pl3mnkmfqykhq55q36kvvnvn9fgsk72pfa7nii3hywzad0bj0ar";
-   };
- 
--  vendorSha256 = "12b7andpzsgzmd56gg4gc5ilkxvjrpwpmwbdmygfzgkd5jncmcgp";
-+  vendorSha256 = "0jrc6y5chkj25bnpzn6blvfb0vd09h6fdcz75g54605z8nqd397p";
- 
-   outputs = [ "out" "static" ];
- 
+  1 package built:
+
+- ma1sd <https://gist.github.com/f766f29b03069f1f9753b11263d6d189>
+
+  4 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/ma1sd/default.nix:47:15:
+```
+   |
+47 |   patches = [ ./0001-gradle.patch ];
+   |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/servers/ma1sd/default.nix:49:3:
+```
+   |
+49 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/ma1sd/default.nix:57:3:
+```
+   |
+57 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/ma1sd/default.nix:65:5:
+```
+   |
+65 |     license = licenses.agpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 113720` at b58f5aa1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ma1sd <https://gist.github.com/12845430049ecc325193871caefb7c3c>
+
+  4 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/ma1sd/default.nix:47:15:
+```
+   |
+47 |   patches = [ ./0001-gradle.patch ];
+   |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/servers/ma1sd/default.nix:49:3:
+```
+   |
+49 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/ma1sd/default.nix:57:3:
+```
+   |
+57 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/ma1sd/default.nix:65:5:
+```
+   |
+65 |     license = licenses.agpl3;
+   |     ^
+```
