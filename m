@@ -1,50 +1,68 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] cifs-utils: fix for CVE-2020-14342
-Date: Fri, 19 Feb 2021 14:09:40 +0000
-Message-ID: <113686.patch.88fd0ec3459d@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] systemd.services.*.startLimitBurst: minimal backport
+Date: Fri, 19 Feb 2021 14:09:41 +0000
+Message-ID: <113686.patch.070c5f8c3429@nixpkgs.nixlore.dev>
 In-Reply-To: <113686@nixpkgs.nixlore.dev>
 References: <113686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/88fd0ec3459df2f97eec0e4b0457034b293c6f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/070c5f8c342961a74867dd98497eebf6f5d59bbe
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did not backport 033208fd46e03178655f3c4a59add1d9dbf57731 because of
-some behavior changes in the CLIs.
+This is a backport of the new option introduced in
 
-The patch comes from the issue in the Samba bugtracker [0].
+    https://github.com/NixOS/nixpkgs/pull/97512
 
-[0] https://bugzilla.samba.org/show_bug.cgi?id=14442
+except without the changes to existing services and deprecation
+warning.
+
+It is not a full backport because
+
+> that [ServiceConfig] setting is deprecated and now undocumented
+> for the service section by systemd upstream, but still effective
+> and somewhat buggy there
+
+and do not know how many users rely on the old (buggy) behavior.
+
+This commit should not rule out a full backport.
 ---
- pkgs/os-specific/linux/cifs-utils/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ nixos/modules/system/boot/systemd-unit-options.nix | 9 +++++++++
+ nixos/modules/system/boot/systemd.nix              | 2 ++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/cifs-utils/default.nix b/pkgs/os-specific/linux/cifs-utils/default.nix
-index ad136b811df8..d48e541abfe7 100644
---- a/pkgs/os-specific/linux/cifs-utils/default.nix
-+++ b/pkgs/os-specific/linux/cifs-utils/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, autoreconfHook, docutils, pkgconfig
--, kerberos, keyutils, pam, talloc }:
-+, kerberos, keyutils, pam, talloc, fetchpatch }:
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index 5addc6f9ca44..faf1e60a42c2 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -219,6 +219,15 @@ in rec {
+        '';
+     };
  
- stdenv.mkDerivation rec {
-   pname = "cifs-utils";
-@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ kerberos keyutils pam talloc ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2020-14342.patch";
-+      url = "https://attachments.samba.org/attachment.cgi?id=16148";
-+      sha256 = "1xw3d11wb1l8a89jhdp6hhy987nq0gafxfhx5jdhcc5nazahc7s4";
-+    })
-+  ];
++    startLimitBurst = mkOption {
++       type = types.int;
++       description = ''
++         Configure unit start rate limiting. Units which are started
++         more than startLimitBurst times within an interval time
++         interval are not permitted to start any more.
++       '';
++    };
 +
-   makeFlags = [ "root_sbindir=$(out)/sbin" ];
+   };
  
-   meta = with stdenv.lib; {
+ 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 74d6957678f5..a8ff5614862b 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -243,6 +243,8 @@ let
+           OnFailure = toString config.onFailure; }
+         // optionalAttrs (options.startLimitIntervalSec.isDefined) {
+           StartLimitIntervalSec = toString config.startLimitIntervalSec;
++        } // optionalAttrs (options.startLimitBurst.isDefined) {
++          StartLimitBurst = toString config.startLimitBurst;
+         };
+     };
+   };
