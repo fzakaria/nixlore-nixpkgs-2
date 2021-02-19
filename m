@@ -1,32 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: etc
-Date: Fri, 19 Feb 2021 16:46:44 +0000
-Message-ID: <113661.rc579324691@nixpkgs.nixlore.dev>
-In-Reply-To: <113661.patch.096640eb24e3@nixpkgs.nixlore.dev>
-References: <113661@nixpkgs.nixlore.dev> <113661.patch.096640eb24e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sane: allow to disable enabled-by-default plugins
+Date: Fri, 19 Feb 2021 16:47:01 +0000
+Message-ID: <113703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#discussion_r579324691
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113703
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/versions.nix b/lib/versions.nix
-> @@ -35,15 +40,69 @@ rec {
-> [...]
->  
-> +  /* Get string of the first n parts of a version string.
-> +
-> +    Example:
-> +    - truncate 2 "1.2.3-stuff"
-> +      => "1.2"
-> +    - truncate 4 "1.2.3-stuff"
-> +      => "1.2.3.stuff"
+use case: disabling v4l plugin because I don't use my webcam as a
+scanner.
 
-Wouldn't it be?
+Tested by running the module on 20.09.
 
-```suggestion
-    - truncate 3 "1.2.3-stuff"
-      => "1.2.3-stuff"
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113703
+base-commit: cad32a90a193c09bfa431eda9119bf0ecf8e659f
