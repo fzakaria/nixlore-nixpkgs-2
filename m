@@ -1,31 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Fri, 19 Feb 2021 14:29:33 +0000
-Message-ID: <113690.patch.e4a759f5e8f3@nixpkgs.nixlore.dev>
-In-Reply-To: <113690@nixpkgs.nixlore.dev>
-References: <113690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.{FunctionParameters,TieHashMethod,TestPostgreSQL}: init
+Date: Fri, 19 Feb 2021 14:30:32 +0000
+Message-ID: <113687.rc579226076@nixpkgs.nixlore.dev>
+In-Reply-To: <113687.rc579213198@nixpkgs.nixlore.dev>
+References: <113687@nixpkgs.nixlore.dev> <113687.rc579213198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113690/commits/e4a759f5e8f3e6a5e6fb5342029edfc16f30d7a1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113687#discussion_r579226076
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -8449,6 +8449,20 @@ let
+> [...]
+> +    version = "2.001003";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/M/MA/MAUKE/Function-Parameters-2.001003.tar.gz";
+> +      sha256 = "eaa22c6b43c02499ec7db0758c2dd218a3b2ab47a714b2bdf8010b5ee113c242";
+> +    };
+> +    buildInputs = [ DirSelf TestFatal ];
+> +    meta = {
+> +      description = "Define functions and methods with parameter lists ("subroutine signatures")";
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index ce7fbfb60648..9fa5bab12ea7 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -894,7 +894,7 @@
-     "vacuum" = ps: with ps; [ ];
-     "vallox" = ps: with ps; [ ]; # missing inputs: vallox-websocket-api
-     "vasttrafik" = ps: with ps; [ ]; # missing inputs: vtjp
--    "velbus" = ps: with ps; [ ]; # missing inputs: python-velbus
-+    "velbus" = ps: with ps; [ python-velbus ];
-     "velux" = ps: with ps; [ pyvlx ];
-     "venstar" = ps: with ps; [ ]; # missing inputs: venstarcolortouch
-     "vera" = ps: with ps; [ pyvera ];
+Good catch, thanks!
