@@ -1,105 +1,119 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.git: 3.2.0 -> 3.3.0
-Date: Fri, 19 Feb 2021 19:55:20 +0000
-Message-ID: <113717.patch.6b705c7dfa95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.irmin: 2.4.0 -> 2.5.1
+Date: Fri, 19 Feb 2021 19:55:21 +0000
+Message-ID: <113717.patch.5d74743f7bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <113717@nixpkgs.nixlore.dev>
 References: <113717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113717/commits/6b705c7dfa95c5e383ad58d42b20434794e72048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113717/commits/5d74743f7bb6c978e725c9d3e9a2173baacf6c6d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* minor fixes to tests (while introducing new failures in the nix
-  sandbox we have to patch)
-* compatibility fixes to commit messages with git fsck and github at the
-  expense of potentially breaking older ocaml-git managed repositories.
+* irmin-graphql: enable tests as they now work without network
+* irmin-layers: tests were removed
+* ppx_irmin: tests were removed
 
-https://github.com/mirage/ocaml-git/releases/tag/3.3.0
+Compatibility with git 3.3.0 and improved performance.
+
+https://github.com/mirage/irmin/releases/tag/2.5.0
+https://github.com/mirage/irmin/releases/tag/2.5.1
 ---
- pkgs/development/ocaml-modules/git/default.nix |  9 ++++++---
- pkgs/development/ocaml-modules/git/unix.nix    | 18 ++++++++++--------
- 2 files changed, 16 insertions(+), 11 deletions(-)
+ pkgs/development/ocaml-modules/irmin/default.nix |  3 +--
+ pkgs/development/ocaml-modules/irmin/graphql.nix | 14 +++++++++++---
+ pkgs/development/ocaml-modules/irmin/layers.nix  |  3 ---
+ pkgs/development/ocaml-modules/irmin/ppx.nix     |  7 ++-----
+ 4 files changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/git/default.nix b/pkgs/development/ocaml-modules/git/default.nix
-index b493dbd5a062..9366e41e2865 100644
---- a/pkgs/development/ocaml-modules/git/default.nix
-+++ b/pkgs/development/ocaml-modules/git/default.nix
-@@ -1,23 +1,26 @@
- { stdenv, lib, fetchurl, buildDunePackage
- , alcotest, mtime, mirage-crypto-rng, tls, git-binary
- , angstrom, astring, cstruct, decompress, digestif, encore, duff, fmt, checkseum
--, fpath, ke, logs, lwt, ocamlgraph, uri, rresult
-+, fpath, ke, logs, lwt, ocamlgraph, uri, rresult, base64
- , result, bigstringaf, optint, mirage-flow, domain-name, emile
- , mimic, carton, carton-lwt, carton-git, ipaddr, psq, crowbar, alcotest-lwt
+diff --git a/pkgs/development/ocaml-modules/irmin/default.nix b/pkgs/development/ocaml-modules/irmin/default.nix
+index 166c4c6b853a..fe13377b3c2b 100644
+--- a/pkgs/development/ocaml-modules/irmin/default.nix
++++ b/pkgs/development/ocaml-modules/irmin/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildDunePackage
+-, astring, base64, digestif, fmt, jsonm, logs, ocaml_lwt, ocamlgraph, uri
++, astring, digestif, fmt, jsonm, logs, ocaml_lwt, ocamlgraph, uri
+ , repr, ppx_irmin, bheap
  }:
+ 
+@@ -13,7 +13,6 @@ buildDunePackage {
+ 
+   propagatedBuildInputs = [
+     astring
+-    base64
+     digestif
+     fmt
+     jsonm
+diff --git a/pkgs/development/ocaml-modules/irmin/graphql.nix b/pkgs/development/ocaml-modules/irmin/graphql.nix
+index 6e4598dd986a..ca205cac4e15 100644
+--- a/pkgs/development/ocaml-modules/irmin/graphql.nix
++++ b/pkgs/development/ocaml-modules/irmin/graphql.nix
+@@ -1,4 +1,6 @@
+-{ lib, buildDunePackage, cohttp-lwt, graphql-cohttp, graphql-lwt, irmin }:
++{ lib, buildDunePackage, cohttp-lwt, graphql-cohttp, graphql-lwt, irmin
++, alcotest, alcotest-lwt, logs, yojson, cohttp-lwt-unix
++}:
  
  buildDunePackage rec {
-   pname = "git";
--  version = "3.2.0";
-+  version = "3.3.0";
  
-   minimumOCamlVersion = "4.08";
-   useDune2 = true;
+@@ -10,8 +12,14 @@ buildDunePackage rec {
+ 
+   propagatedBuildInputs = [ cohttp-lwt graphql-cohttp graphql-lwt irmin ];
+ 
+-  # test requires network
+-  doCheck = false;
++  doCheck = true;
++  checkInputs = [
++    alcotest
++    alcotest-lwt
++    logs
++    cohttp-lwt-unix
++    yojson
++  ];
+ 
+   meta = irmin.meta // {
+     description = "GraphQL server for Irmin";
+diff --git a/pkgs/development/ocaml-modules/irmin/layers.nix b/pkgs/development/ocaml-modules/irmin/layers.nix
+index 9e6b237f1e23..40410b004ae7 100644
+--- a/pkgs/development/ocaml-modules/irmin/layers.nix
++++ b/pkgs/development/ocaml-modules/irmin/layers.nix
+@@ -12,9 +12,6 @@ buildDunePackage {
+     lwt
+   ];
+ 
+-  # mutual dependency on irmin-test
+-  doCheck = false;
+-
+   meta = irmin.meta // {
+     description = "Combine different Irmin stores into a single, layered store";
+   };
+diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
+index 91fd1155181e..c1071402f766 100644
+--- a/pkgs/development/ocaml-modules/irmin/ppx.nix
++++ b/pkgs/development/ocaml-modules/irmin/ppx.nix
+@@ -2,11 +2,11 @@
+ 
+ buildDunePackage rec {
+   pname = "ppx_irmin";
+-  version = "2.4.0";
++  version = "2.5.1";
  
    src = fetchurl {
-     url = "https://github.com/mirage/ocaml-git/releases/download/${version}/git-${version}.tbz";
--    sha256 = "14rq7h1n5v2n0507ycbac8sq21xnzhgirxmlmqv4j5k3aajdcj16";
-+    sha256 = "090b67e8f8a02fb52b4d0c7aa445b5ff7353fdb2da00fb37b908f089c6776cd0";
+     url = "https://github.com/mirage/irmin/releases/download/${version}/irmin-${version}.tbz";
+-    sha256 = "1b6lav5br1b83cwdc3gj9mqkzhlbfjrbyjx0107zvj54m82dbrxb";
++    sha256 = "131pcgmpys6danprcbxzf4pdsl0ka74bpmmxz8db4507cvxhsz3n";
    };
  
-+  buildInputs = [
-+    base64
-+  ];
-   propagatedBuildInputs = [
-     angstrom astring checkseum cstruct decompress digestif encore duff fmt fpath
-     ke logs lwt ocamlgraph uri rresult result bigstringaf optint mirage-flow
-diff --git a/pkgs/development/ocaml-modules/git/unix.nix b/pkgs/development/ocaml-modules/git/unix.nix
-index 37be4c68ad42..58ac0204b4b9 100644
---- a/pkgs/development/ocaml-modules/git/unix.nix
-+++ b/pkgs/development/ocaml-modules/git/unix.nix
-@@ -6,6 +6,7 @@
- , tcpip, awa-mirage, mirage-flow
- , alcotest, alcotest-lwt, base64, cstruct
- , ke, mirage-crypto-rng, ocurl, git-binary
-+, ptime
- }:
- 
- buildDunePackage {
-@@ -14,6 +15,14 @@ buildDunePackage {
- 
-   useDune2 = true;
- 
-+  patches = [
-+    # https://github.com/mirage/ocaml-git/pull/472
-+    (fetchpatch {
-+      url = "https://github.com/sternenseemann/ocaml-git/commit/54998331eb9d5c61afe8901fabe0c74c2877f096.patch";
-+      sha256 = "12kd45mlfaj4hxh33k9920a22mq1q2sdrin2j41w1angvg00d3my";
-+    })
-+  ];
-+
-   buildInputs = [
-     awa awa-mirage cmdliner git-cohttp-unix
-     mirage-clock mirage-clock-unix tcpip
-@@ -26,17 +35,10 @@ buildDunePackage {
+   minimumOCamlVersion = "4.08";
+@@ -18,9 +18,6 @@ buildDunePackage rec {
+     ppxlib
    ];
-   checkInputs = [
-     alcotest alcotest-lwt base64 cstruct ke
--    mirage-crypto-rng ocurl git-binary
-+    mirage-crypto-rng ocurl git-binary ptime
-   ];
-   doCheck = true;
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/mirage/ocaml-git/commit/09b41073fa869c0a595e1d8ed7224d539682af1c.patch";
--      sha256 = "1avbxv60gbrll9gny1pl6jwbx5b8282h3frhzy2ghb0fx1pggp6w";
--    })
--  ];
+-  # tests depend on irmin, would create mutual dependency
+-  doCheck = false;
 -
    meta = {
-     description = "Unix backend for the Git protocol(s)";
-     inherit (git.meta) homepage license maintainers;
+     homepage = "https://irmin.org/";
+     description = "PPX deriver for Irmin generics";
