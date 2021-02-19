@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: unzip buildInputs to nativeBuildInputs
-Date: Fri, 19 Feb 2021 16:11:11 +0000
-Message-ID: <112302.c782174275@nixpkgs.nixlore.dev>
-In-Reply-To: <112302@nixpkgs.nixlore.dev>
-References: <112302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.uucp: 11.0.0 -> 13.0.0
+Date: Fri, 19 Feb 2021 16:32:13 +0000
+Message-ID: <112347.closed.1613752333@nixpkgs.nixlore.dev>
+In-Reply-To: <112347@nixpkgs.nixlore.dev>
+References: <112347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112302#issuecomment-782174275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112347
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben I merged the makeWrapper treewide change. Give me a ping after this PR is rebased to get it merged before new merge conflicts are created.
+Closed without merging.
