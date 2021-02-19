@@ -1,44 +1,43 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] perlPackages.PDFBuilder: init at 3.021
-Date: Fri, 19 Feb 2021 23:06:38 +0000
-Message-ID: <113732.patch.c210176f786a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] perlPackages.ImagePNGLibpng: init at 0.56
+Date: Fri, 19 Feb 2021 23:06:39 +0000
+Message-ID: <113732.patch.151ee1e49960@nixpkgs.nixlore.dev>
 In-Reply-To: <113732@nixpkgs.nixlore.dev>
 References: <113732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113732/commits/c210176f786a26d3d2ad361e2e9b55a0040410cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113732/commits/151ee1e4996058b88a6f3637120ed5522db5878d
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 66e869dd873f..21f72623b753 100644
+index 21f72623b753..18bcc0f00f7b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16379,6 +16379,21 @@ let
+@@ -10014,6 +10014,20 @@ let
      };
    };
  
-+  PDFBuilder = buildPerlPackage {
-+    pname = "PDF-Builder";
-+    version = "3.021";
++  ImagePNGLibpng = buildPerlPackage {
++    pname = "Image-PNG-Libpng";
++    version = "0.56";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PM/PMPERRY/PDF-Builder-3.021.tar.gz";
-+      sha256 = "1hc22s5gdspr5nyfmix3cwdzcw7z66pcqxy422ksmbninbzv4z93";
++      url = "mirror://cpan/authors/id/B/BK/BKB/Image-PNG-Libpng-0.56.tar.gz";
++      sha256 = "1nf7qcql7b2w98i859f76q1vb4b2zd0k0ypjbsw7ngs2zzmvzyzs";
 +    };
-+    checkInputs = [ TestException TestMemoryCycle ];
-+    propagatedBuildInputs = [ FontTTF ];
++    buildInputs = [ pkgs.libpng ];
 +    meta = {
-+      description = "Facilitates the creation and modification of PDF files";
-+      license = lib.licenses.lgpl21Plus;
++      description = "Perl interface to the C library \"libpng\"";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   PDL = buildPerlPackage rec {
-     pname = "PDL";
-     version = "2.025";
+   Imager = buildPerlPackage {
+     pname = "Imager";
+     version = "1.012";
