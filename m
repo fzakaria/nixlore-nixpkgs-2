@@ -1,41 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/34] cinnamon-screensaver: remove unused input
-Date: Fri, 19 Feb 2021 09:39:10 +0000
-Message-ID: <113674.patch.164d19b24d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/34] gnome3.gnome-contacts: remove unused input
+Date: Fri, 19 Feb 2021 09:39:11 +0000
+Message-ID: <113674.patch.6065b9e15965@nixpkgs.nixlore.dev>
 In-Reply-To: <113674@nixpkgs.nixlore.dev>
 References: <113674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113674/commits/164d19b24d2332b748aab209fa980fea2a820332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113674/commits/6065b9e159650120c0579346cb893d3fdec3bf7c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-contacts/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-index 80a026e88361..0e8f6dbf8c3d 100644
---- a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-@@ -11,18 +11,10 @@
- , intltool
+diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
+index 3a7e21c65f54..ef5e564beb95 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
+@@ -2,7 +2,6 @@
+ , gettext
+ , fetchurl
+ , evolution-data-server
+-, fetchpatch
+ , pkg-config
  , libxslt
- , gtk3
--, libnotify
--, libxkbfile
--, cinnamon-menus
- , libgnomekbd
--, libxklavier
--, networkmanager
--, libwacom
- , gnome3
- , libtool
- , wrapGAppsHook
--, tzdata
--, glibc
- , gobject-introspection
- , python3
- , pam
+ , docbook_xsl
