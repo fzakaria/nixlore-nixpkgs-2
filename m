@@ -1,17 +1,15 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 10081 packages disapeared from packages.json
-Date: Thu, 18 Feb 2021 19:08:47 +0000
-Message-ID: <110348.c781571120@nixpkgs.nixlore.dev>
-In-Reply-To: <110348@nixpkgs.nixlore.dev>
-References: <110348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.utop: 2.6.0 -> 2.7.0
+Date: Fri, 19 Feb 2021 07:15:26 +0000
+Message-ID: <110130.merged.1613718926@nixpkgs.nixlore.dev>
+In-Reply-To: <110130@nixpkgs.nixlore.dev>
+References: <110130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110348#issuecomment-781571120
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110130
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it must've happened on January 16th so we could use one commit from the 15th and 17th and see if there are suspicious changes in the that json file in between.
-
-Using `git log --pretty=format:'%h %cD %s' --grep "Merge pull request"` we can pick a merge commit from the 15th e.g. 809dc63c16d1b0db8c0c7daf043bc9f81d19d33b and one from the 17th e.g. faed1fc0eb3104ecbe2079a3bb141a46c4e397d2
+Merged into master as 2f6523f96bbf62b3d18a6c24556199f986ad4a59.
