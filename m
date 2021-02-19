@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gambit: refactor
-Date: Fri, 19 Feb 2021 09:52:35 +0000
-Message-ID: <113405.rc579060325@nixpkgs.nixlore.dev>
-In-Reply-To: <113405.rc577888419@nixpkgs.nixlore.dev>
-References: <113405@nixpkgs.nixlore.dev> <113405.rc577888419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.adb-shell: 0.3.0 -> 0.3.1
+Date: Fri, 19 Feb 2021 09:56:08 +0000
+Message-ID: <113393.rc579062558@nixpkgs.nixlore.dev>
+In-Reply-To: <113393.rc578075316@nixpkgs.nixlore.dev>
+References: <113393@nixpkgs.nixlore.dev> <113393.rc578075316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#discussion_r579060325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113393#discussion_r579062558
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -25,10 +25,11 @@ gccStdenv.mkDerivation rec {
->    inherit src version git-version;
+> diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+> @@ -1,9 +1,21 @@
+> [...]
+> +, fetchFromGitHub
+> +, isPy3k
+> +, libusb1
+> +, mock
+> +, pyasn1
+> +, pycryptodome
+> +, pytestCheckHook
+> +, python
 
-~~Then this is a bug in hammering.~~ Or I should read the warning. I am creating an upstream issue with that.
+Removed, thanks.
