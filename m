@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: 1.10.6 -> 1.10.7
-Date: Thu, 18 Feb 2021 23:04:22 +0000
-Message-ID: <111313.merged.1613689462@nixpkgs.nixlore.dev>
-In-Reply-To: <111313@nixpkgs.nixlore.dev>
-References: <111313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: disable an impure test
+Date: Fri, 19 Feb 2021 00:34:35 +0000
+Message-ID: <111473.merged.1613694875@nixpkgs.nixlore.dev>
+In-Reply-To: <111473@nixpkgs.nixlore.dev>
+References: <111473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111313
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111473
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fcb8923f2b9b75255391b860fb997fb0315a62d4.
+Merged into staging as 78f333489ef6f6dfce40ff749e9d07c236cc74ef.
