@@ -1,49 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] claws-mail{,-gtk3}: set version for gtk3 to 3.99.0
-Date: Fri, 19 Feb 2021 00:53:52 +0000
-Message-ID: <113663.patch.c2349bf05245@nixpkgs.nixlore.dev>
-In-Reply-To: <113663@nixpkgs.nixlore.dev>
-References: <113663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koreader: 2021.01.1 -> 2021.02
+Date: Fri, 19 Feb 2021 00:56:25 +0000
+Message-ID: <113664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113663/commits/c2349bf052456733017396696286627fd061a800
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113664
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/claws-mail/default.nix            | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Version bump 2021.01.1 -> 2021.02
 
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-index 3d28300affc8..a9cea58902a1 100644
---- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-@@ -56,17 +56,15 @@
- with lib;
- 
- let
--  version = "3.17.8";
-+  version = if useGtk3 then "3.99.0" else "3.17.8";
- 
-   # The official release uses gtk2 and contains the version tag.
-   gtk2src = {
--    rev = version;
-     sha256 = "0l4f8q11iyj8pi120lrapgq51k5j64xf0jlczkzbm99rym752ch5";
-   };
- 
-   # The corresponding commit in the gtk3 branch.
-   gtk3src = {
--    rev = "3.99.0";
-     sha256 = "176h1swh1zx6dqyzfz470x4a1xicnv0zhy8ir47k7p23g6y17i2k";
-   };
- 
-@@ -119,6 +117,7 @@ in stdenv.mkDerivation rec {
-   inherit version;
- 
-   src = fetchgit ({
-+    rev = version;
-     url = "git://git.claws-mail.org/claws.git";
-   } // (if useGtk3 then gtk3src else gtk2src));
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113664
+base-commit: 2c25ed5dc37b4201067d5272ffc220660dfeac73
