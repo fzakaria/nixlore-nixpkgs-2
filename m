@@ -1,27 +1,36 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/gitlab: Clean config dir, switch to puma, split PreStart script and more
-Date: Fri, 19 Feb 2021 13:53:11 +0000
-Message-ID: <113635.rc579200537@nixpkgs.nixlore.dev>
-In-Reply-To: <113635.rc579102291@nixpkgs.nixlore.dev>
-References: <113635@nixpkgs.nixlore.dev> <113635.rc579102291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pychannels: init at 1.2.2
+Date: Fri, 19 Feb 2021 13:55:59 +0000
+Message-ID: <113685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113635#discussion_r579200537
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113685
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -655,36 +655,43 @@ in {
-> [...]
-> +        pkgs.util-linux
-> +      ];
->        script = ''
->          set -eu
->  
-> -        PSQL="${pkgs.util-linux}/bin/runuser -u ${pgsql.superUser} -- psql --port=${toString pgsql.port}"
-> +        PSQL() {
-> +            runuser -u ${pgsql.superUser} -- psql --port=${toString pgsql.port} "$@"
+###### Motivation for this change
+Python library for interacting with the Channels app
 
-Good point! It's fixed now.
+https://github.com/fancybits/pychannels
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113685
+base-commit: c2c24f194021881ccba73f5303e1aca41d9c2c2f
