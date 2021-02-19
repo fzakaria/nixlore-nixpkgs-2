@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.utop: 2.6.0 -> 2.7.0
-Date: Fri, 19 Feb 2021 07:15:26 +0000
-Message-ID: <110130.merged.1613718926@nixpkgs.nixlore.dev>
-In-Reply-To: <110130@nixpkgs.nixlore.dev>
-References: <110130@nixpkgs.nixlore.dev>
+Subject: Re: 10081 packages disapeared from packages.json
+Date: Fri, 19 Feb 2021 08:07:56 +0000
+Message-ID: <110348.c781908612@nixpkgs.nixlore.dev>
+In-Reply-To: <110348@nixpkgs.nixlore.dev>
+References: <110348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110130
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110348#issuecomment-781908612
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f6523f96bbf62b3d18a6c24556199f986ad4a59.
+We need to know the state of the unstable channel on those dates, it's days or sometimes even weeks behind master.
+
+Don't really have time for this right now but https://channels.nix.gsc.io/nixos-unstable/history is probably what we need.
