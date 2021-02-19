@@ -1,37 +1,38 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level/packages-config.nix: Correctly index package subsets delimited by dots
-Date: Fri, 19 Feb 2021 11:55:08 +0000
-Message-ID: <113680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level/packages-config.nix: Correctly index package subsets delimited by dots
+Date: Fri, 19 Feb 2021 11:55:09 +0000
+Message-ID: <113680.patch.4060a6d3cd16@nixpkgs.nixlore.dev>
+In-Reply-To: <113680@nixpkgs.nixlore.dev>
+References: <113680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113680/commits/4060a6d3cd167bfaa77d91a92fad0635bd24251d
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the issue discovered by @Atemu in https://github.com/NixOS/nixpkgs/issues/110348#issuecomment-782010897 where dot delimited subsets were not taken into account.
-
-Note: I haven't tested how this interacts with search at all, I've just assumed it's probably fine. This needs more testing to see what the implications are, hence I've marked it as draft.
-
-cc @garbas 
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113680
-base-commit: d45d19aa13082f32496d46ecc43bb19be05cf01d
+ pkgs/top-level/packages-config.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+index d0a71c43a962..d4532fe78251 100644
+--- a/pkgs/top-level/packages-config.nix
++++ b/pkgs/top-level/packages-config.nix
+@@ -8,10 +8,12 @@
+   # purposes of the index.
+   packageOverrides = super:
+   let
++    inherit (super) lib;
+     recurseIntoAttrs = sets:
+-      super.lib.genAttrs
+-        (builtins.filter (set: builtins.hasAttr set super) sets)
+-        (set: super.recurseIntoAttrs (builtins.getAttr set super));
++      lib.genAttrs
++        # Recursively filter sets delimited by dots
++        (builtins.filter (set: builtins.foldl' (super: attr: if builtins.hasAttr attr super then super.${attr} else { }) super (lib.splitString "." set) != { }) sets)
++        (set: super.recurseIntoAttrs (builtins.foldl' (super: attr: super.${attr}) super (lib.splitString "." set)));
+   in recurseIntoAttrs [
+     "roundcubePlugins"
+     "emscriptenfastcompPackages"
