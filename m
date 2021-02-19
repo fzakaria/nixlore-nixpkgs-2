@@ -1,19 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: 1.8.32 -> 1.8.34
-Date: Fri, 19 Feb 2021 01:54:27 +0000
-Message-ID: <113524.r593797691@nixpkgs.nixlore.dev>
-In-Reply-To: <113524@nixpkgs.nixlore.dev>
-References: <113524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Fri, 19 Feb 2021 02:06:08 +0000
+Message-ID: <113244.c781763216@nixpkgs.nixlore.dev>
+In-Reply-To: <113244@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113524#pullrequestreview-593797691
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-781763216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Just need to bring in a `python` dependency for the new `SRHT_PATH` env var on some of the packages
 
-Tested starting `mavproxy.py` and loading log file with `MAVExplorer.py`.
-
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+I probably removed those a couple of days ago because they where unused.
