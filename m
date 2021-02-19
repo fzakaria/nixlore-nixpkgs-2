@@ -1,23 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scipy: 1.6.0 -> 1.6.1
-Date: Fri, 19 Feb 2021 10:58:21 +0000
-Message-ID: <113668.r594079761@nixpkgs.nixlore.dev>
-In-Reply-To: <113668@nixpkgs.nixlore.dev>
-References: <113668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gitlab: Clean config dir, switch to puma, split PreStart script and more
+Date: Fri, 19 Feb 2021 10:59:30 +0000
+Message-ID: <113635.rc579101160@nixpkgs.nixlore.dev>
+In-Reply-To: <113635.patch.ca725e7fcdde@nixpkgs.nixlore.dev>
+References: <113635@nixpkgs.nixlore.dev> <113635.patch.ca725e7fcdde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113668#pullrequestreview-594079761
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113635#discussion_r579101160
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please update the description and add the [license](https://github.com/scipy/scipy/blob/master/LICENSE.txt) while you are on it?
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -424,7 +424,7 @@ in {
+>  
+>          port = mkOption {
+>            type = types.int;
+> -          default = 465;
+> +          default = 25;
 
-```bash
-  description = "SciPy (pronounced 'Sigh Pie') is open-source software for mathematics, science, and engineering";
-
-    license = licenses.bsd3;
-```
-
-Thanks.
+It's this going to break anyone's setup? If so are release notes appropriate?
