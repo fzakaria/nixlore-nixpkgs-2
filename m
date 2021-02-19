@@ -1,30 +1,42 @@
-From: "Travis Whitton" <travis@sharpspring.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fairymax: enable all platforms
-Date: Fri, 19 Feb 2021 22:10:19 +0000
-Message-ID: <113728.patch.87f151424f9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fairymax: enable clang/darwin build
+Date: Fri, 19 Feb 2021 22:28:25 +0000
+Message-ID: <113728.c782413811@nixpkgs.nixlore.dev>
 In-Reply-To: <113728@nixpkgs.nixlore.dev>
 References: <113728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113728/commits/87f151424f9c04a38c189da4deaec2af39c56019
-X-GitHub-Login: tmountain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113728#issuecomment-782413811
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/fairymax/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 113728` at 84740ec2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/fairymax/default.nix b/pkgs/games/fairymax/default.nix
-index ae6b85d7d677..d74339504514 100644
---- a/pkgs/games/fairymax/default.nix
-+++ b/pkgs/games/fairymax/default.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-     '';
-     license = lib.licenses.free ;
-     maintainers = [lib.maintainers.raskin];
-+    platforms = lib.platforms.all;
-     homepage = "http://home.hccnet.nl/h.g.muller/dwnldpage.html";
-   };
- }
+  1 package built:
+
+- fairymax <https://gist.github.com/6739792f49b09afd362f82f17b016cc6>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/games/fairymax/default.nix:17:3:
+```
+   |
+17 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/fairymax/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
