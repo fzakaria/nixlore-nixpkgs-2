@@ -1,15 +1,27 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: "calendar"
-Date: Fri, 19 Feb 2021 12:32:17 +0000
-Message-ID: <113483.c782046642@nixpkgs.nixlore.dev>
-In-Reply-To: <113483@nixpkgs.nixlore.dev>
-References: <113483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] natron: 2.1.9 -> 2.3.15
+Date: Fri, 19 Feb 2021 12:32:33 +0000
+Message-ID: <113314.rc579151806@nixpkgs.nixlore.dev>
+In-Reply-To: <113314.rc578074312@nixpkgs.nixlore.dev>
+References: <113314@nixpkgs.nixlore.dev> <113314.rc578074312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113483#issuecomment-782046642
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113314#discussion_r579151806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs openbsd make https://man.openbsd.org/make.
+> diff --git a/pkgs/applications/video/natron/default.nix b/pkgs/applications/video/natron/default.nix
+> @@ -65,32 +70,35 @@ let
+> [...]
+>    inherit version;
+> -  name = "natron-${version}";
+> +  pname = "natron";
+> 
+> -  src = fetchurl {
+> -    url = "https://github.com/MrKepzie/Natron/releases/download/${version}/Natron-${version}.tar.xz";
+> -    sha256 = "1wdc0zqriw2jhlrhzs6af3kagrv22cm086ffnbr1x43mgc9hfhjp";
+> +  src = fetchgit {
+
+There is an option for that.
