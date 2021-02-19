@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agate: 2.5.0 -> 2.5.2
-Date: Fri, 19 Feb 2021 09:52:55 +0000
-Message-ID: <112973.c781965917@nixpkgs.nixlore.dev>
-In-Reply-To: <112973@nixpkgs.nixlore.dev>
-References: <112973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skybellpy: init at 0.6.3
+Date: Fri, 19 Feb 2021 10:09:49 +0000
+Message-ID: <112991.c781975362@nixpkgs.nixlore.dev>
+In-Reply-To: <112991@nixpkgs.nixlore.dev>
+References: <112991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112973#issuecomment-781965917
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112991#issuecomment-781975362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated homepage and changelog to new location
+Depends on https://github.com/NixOS/nixpkgs/pull/112854 for Python 3.9.
