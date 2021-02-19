@@ -1,34 +1,36 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] bitcoin: 0.20.1 -> 0.21.0
-Date: Fri, 19 Feb 2021 14:09:32 +0000
-Message-ID: <113688@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] firefox-esr: 78.7.0esr -> 78.7.1esr
+Date: Fri, 19 Feb 2021 14:09:33 +0000
+Message-ID: <113686.patch.33c49df90b8a@nixpkgs.nixlore.dev>
+In-Reply-To: <113686@nixpkgs.nixlore.dev>
+References: <113686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/33c49df90b8a632fa24591735ba03ba573ec10cf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Repology treats it as outdated and dangerous/vulnerable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 093e65509b42cd3fdbaab43b0e6749b487ed292d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113688
-base-commit: a83ee7565fba56cf85d4aff63413320a50fbb936
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 3ff9d5f745c5..01b4ff468e0f 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -33,10 +33,10 @@ rec {
+ 
+   firefox-esr-78 = commonCP rec {
+     pname = "firefox-esr";
+-    ffversion = "78.7.0esr";
++    ffversion = "78.7.1esr";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "0606prndxfv9nvrpcnagwky04j4jhn1139gr72a0rydfagznsaqwy13gpzdf58ifycdln63052kchlh2dslz5m8hifp215ydcppv8xg";
++      sha512 = "138dcfpdkp78yqgygac212vg5fm5ich2a82p7258ch8hk6bpvpdxbws4sdqwljs92x831dblcsshwkl06vh48899489gx87mdkqd0nm";
+     };
+ 
+     meta = {
