@@ -1,41 +1,127 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ocamlPackages.janeStreet{,_0_9_0}: join the ocamlPackages fix point, allowing overriding to work as expected
-Date: Fri, 19 Feb 2021 15:35:42 +0000
-Message-ID: <113696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.janeStreet_0_9_0: join the ocamlPackages fix point
+Date: Fri, 19 Feb 2021 15:35:43 +0000
+Message-ID: <113696.patch.8c0b0fb19e79@nixpkgs.nixlore.dev>
+In-Reply-To: <113696@nixpkgs.nixlore.dev>
+References: <113696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113696/commits/8c0b0fb19e791490b013991c228fcd56a0f578df
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Internal dependencies in the janeStreet sets were always taken from the
+own rec attribute set. While this is pretty simple and convenient, it
+has the disadvantage that it doesn't play nice with overriding: If you'd
+override an attribute in a janeStreet set previously, it would be
+changed when referenced directly, but the other packages in that
+janeStreet set still would use the original, non-overridden version of
+the derivation.
 
-Fix long standing `ocamlPackages` issue #75485: The `janeStreet` package set is maintained as a sub set of `ocamlPackages`  and merged into it using `liftJaneStreet` in a second step. This is not an issue in itself, however inner-janestreet dependencies are done by using a `rec` set in the respective nix expressions. This means that `janeStreet` packages are oblivious to overrides being done in `ocamlPackages` to other `janeStreet` packages and use the original derivation regardless.
+This is easily fixed by passing janeStreet_0_9_0 itself from the fix
+point of ocamlPackages and using it to reference the dependencies.
 
-This is now fixed, see the commit message of ff40bbe for an example of this.
+Example showing it now works as expected:
 
-Another issue arising due to this is that `janeStreet` packages are both available via `ocamlPackages.package` and `ocamlPackages.janeStreet.package`. This creates an issue with overriding as overriding one the two attributes will always be ignored, as we only can use either `ocamlPackages` or `ocamlPackages.janeStreet` as the `self` fix point to get dependencies from.  Due to `liftJaneStreet` it feels more natural to use the top level attribute. To prevent confusion in the future we add a warning when using `ocamlPackages.janeStreet` instead of the top level attributes (2f413da).
+test-overlay.nix:
 
-cc @nomeata (original reporter) @vbgl
+    self: super: {
+      ocamlPackages = super.ocamlPackages.overrideScope (old: _: {
+        janeStreet_0_9_0 = old.janeStreet_0_9_0 // {
+          base = old.janeStreet_0_9_0.base.overrideAttrs (_: {
+            meta.broken = true;
+          });
+        };
+      });
+    }
 
-GitHub thingy: Resolves #75485.
+nix-repl> (import ./. {
+  overlays = [ (import ./test-overlay.nix) ];
+}).ocamlPackages.janeStreet_0_9_0.stdio
 
-###### Things done
+error: Package ‘ocaml4.10.0-base-0.9.4’ in /home/lukas/src/nix/nixpkgs/pkgs/development/ocaml-modules/janestreet/janePackage.nix:6 is marked as broken, refusing to evaluate.
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+a) To temporarily allow broken packages, you can use an environment variable
+   for a single invocation of the nix tools.
 
+     $ export NIXPKGS_ALLOW_BROKEN=1
+
+b) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113696
-base-commit: 2c8e88dabe0f0830d0dcbd94a23b0ad8f1145102
+ .../ocaml-modules/janestreet/old.nix          | 34 ++++++++++++++++---
+ pkgs/top-level/ocaml-packages.nix             | 12 ++++---
+ 2 files changed, 36 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/old.nix b/pkgs/development/ocaml-modules/janestreet/old.nix
+index 447a9cdf71f5..8b4a6ed52962 100644
+--- a/pkgs/development/ocaml-modules/janestreet/old.nix
++++ b/pkgs/development/ocaml-modules/janestreet/old.nix
+@@ -1,8 +1,32 @@
+-{ stdenv, lib, janePackage, ocaml, ocamlbuild, cryptokit, ctypes, magic-mime,
+-  ocaml-migrate-parsetree, octavius, ounit, ppx_deriving, re, zarith, num,
+-  openssl }:
+-
+-rec {
++{ self
++, super
++, lib
++, stdenv
++, openssl
++}:
++
++let
++  inherit (super)
++    janePackage
++    ocaml
++    ocamlbuild
++    cryptokit
++    ctypes
++    magic-mime
++    ocaml-migrate-parsetree
++    octavius
++    ounit
++    ppx_deriving
++    re
++    zarith
++    num
++    ;
++
++in
++
++with self;
++
++{
+ 
+   # Jane Street packages, up to ppx_core
+ 
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 87d4d52d3884..600c94ace9b2 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1276,11 +1276,13 @@ let
+     };
+ 
+     janeStreet_0_9_0 = import ../development/ocaml-modules/janestreet/old.nix {
+-      janePackage = callPackage ../development/ocaml-modules/janestreet/janePackage.nix { defaultVersion = "0.9.0"; };
+-      inherit lib ocaml ocamlbuild ctypes cryptokit;
+-      inherit magic-mime num ocaml-migrate-parsetree octavius ounit;
+-      inherit ppx_deriving re zarith;
+-      inherit (pkgs) stdenv openssl;
++      self = self.janeStreet_0_9_0;
++      super = self // {
++        janePackage = callPackage ../development/ocaml-modules/janestreet/janePackage.nix {
++          defaultVersion = "0.9.0";
++        };
++      };
++      inherit (pkgs) stdenv lib openssl;
+     };
+ 
+     js_build_tools = callPackage ../development/ocaml-modules/janestreet/js-build-tools.nix {};
