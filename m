@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2021.01.1 -> 2021.02
-Date: Fri, 19 Feb 2021 01:20:24 +0000
-Message-ID: <113664.c781747435@nixpkgs.nixlore.dev>
-In-Reply-To: <113664@nixpkgs.nixlore.dev>
-References: <113664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python36: 3.6.12 -> 3.6.13; python37: 3.7.9 -> 3.7.10; python27/38/39/310: fix CVE-2021-3177
+Date: Fri, 19 Feb 2021 01:23:45 +0000
+Message-ID: <113659.c781748828@nixpkgs.nixlore.dev>
+In-Reply-To: <113659@nixpkgs.nixlore.dev>
+References: <113659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113664#issuecomment-781747435
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113659#issuecomment-781748828
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113664` at 5027d988 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- koreader <https://gist.github.com/ab61ed056a4251ed4efb775a7863513e>
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/koreader/default.nix:30:3:
-```
-   |
-30 |   installPhase = ''
-   |   ^
-```
+Thanks for referencing the patch, I'll try to apply it and we'll see how it goes.
