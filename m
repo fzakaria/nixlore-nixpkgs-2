@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimlsp: init at 0.2.4
-Date: Wed, 06 Jan 2021 10:43:34 +0000
-Message-ID: <99474.closed.1609929814@nixpkgs.nixlore.dev>
-In-Reply-To: <99474@nixpkgs.nixlore.dev>
-References: <99474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacsPackages.magit-delta: add git as a build-time dependency
+Date: Fri, 19 Feb 2021 17:59:39 +0000
+Message-ID: <99485.merged.1613757579@nixpkgs.nixlore.dev>
+In-Reply-To: <99485@nixpkgs.nixlore.dev>
+References: <99485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99474
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99485
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f583732ec0194a8976bb1fa54500a3e9bb6de888.
