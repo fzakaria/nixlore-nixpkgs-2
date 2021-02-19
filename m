@@ -1,53 +1,32 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] element-desktop: 1.7.19 -> 1.7.20
-Date: Fri, 19 Feb 2021 14:08:29 +0000
-Message-ID: <113686.patch.6fcbef537255@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] checkinstall: mark as insecure
+Date: Fri, 19 Feb 2021 14:08:30 +0000
+Message-ID: <113686.patch.d0025b4596c0@nixpkgs.nixlore.dev>
 In-Reply-To: <113686@nixpkgs.nixlore.dev>
 References: <113686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/6fcbef537255f79ca002a441c89b011dd4c2dd84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/d0025b4596c0452075083929e83fb62aef06e3ba
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/element-desktop/releases/tag/v1.7.20
-(cherry picked from commit 4b6557cf63a06c562762aedcadcd1bd4a7bbb71e)
+(cherry picked from commit d8c9ecae89652d09756ecec5d0d12d778e4faca1)
 ---
- .../instant-messengers/element/element-desktop-package.json   | 2 +-
- .../networking/instant-messengers/element/element-desktop.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/package-management/checkinstall/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index b974b507980a..a5f21f11dfed 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "src/electron-main.js",
--  "version": "1.7.19",
-+  "version": "1.7.20",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index ea2e08efcadf..16118fb32e3b 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -8,12 +8,12 @@
- 
- let
-   executableName = "element-desktop";
--  version = "1.7.19";
-+  version = "1.7.20";
-   src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "element-desktop";
-     rev = "v${version}";
--    sha256 = "sha256-al49O13biReX1pCkmljUPLdV1uP//L3fdTLLsay0V1A=";
-+    sha256 = "sha256-kQMswcEGsefQ8HCWxYPgvxOKP5cgvXx8oCl5Inh6sOg=";
+diff --git a/pkgs/tools/package-management/checkinstall/default.nix b/pkgs/tools/package-management/checkinstall/default.nix
+index bd23da8efb51..3c33bc17eb1d 100644
+--- a/pkgs/tools/package-management/checkinstall/default.nix
++++ b/pkgs/tools/package-management/checkinstall/default.nix
+@@ -70,5 +70,8 @@ stdenv.mkDerivation {
+     maintainers = [ stdenv.lib.maintainers.eelco ];
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.gpl2;
++    knownVulnerabilities = [
++      "CVE-2020-25031"
++    ];
    };
-   electron = electron_9;
- 
+ }
