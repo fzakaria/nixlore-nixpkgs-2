@@ -1,32 +1,31 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "Karim Vergnes" <me@thesola.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainer: update email for thesola10
-Date: Fri, 19 Feb 2021 20:51:42 +0000
-Message-ID: <113725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainer: update email for thesola10
+Date: Fri, 19 Feb 2021 20:51:43 +0000
+Message-ID: <113725.patch.c79edb5eb0e1@nixpkgs.nixlore.dev>
+In-Reply-To: <113725@nixpkgs.nixlore.dev>
+References: <113725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113725/commits/c79edb5eb0e1ee60da6bacb55febcd15928b20b9
 X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I recently changed my domain name and primary e-mail address, and, as a maintainer, would like to reflect this change on the Nixpkgs repository.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113725
-base-commit: 2dd1c214babba8d563ea5c869eb8fefeaa862eef
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 747ce8475414..d9c43e61be1a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9324,7 +9324,7 @@
+     name = "Jan Beinke";
+   };
+   thesola10 = {
+-    email = "thesola10@bobile.fr";
++    email = "me@thesola.io";
+     github = "thesola10";
+     githubId = 7287268;
+     keys = [{
