@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Package.mocket: 3.9.39 -> 3.9.40
-Date: Fri, 19 Feb 2021 08:22:36 +0000
-Message-ID: <113406.rc579004823@nixpkgs.nixlore.dev>
-In-Reply-To: <113406.rc577885927@nixpkgs.nixlore.dev>
-References: <113406@nixpkgs.nixlore.dev> <113406.rc577885927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gambit: refactor
+Date: Fri, 19 Feb 2021 09:52:35 +0000
+Message-ID: <113405.rc579060325@nixpkgs.nixlore.dev>
+In-Reply-To: <113405.rc577888419@nixpkgs.nixlore.dev>
+References: <113405@nixpkgs.nixlore.dev> <113405.rc577888419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113406#discussion_r579004823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#discussion_r579060325
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-> @@ -1,10 +1,9 @@
-> -{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy27
-> +{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k
->  , decorator
->  , http-parser
->  , importlib-metadata
->  , python
+> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+> @@ -25,10 +25,11 @@ gccStdenv.mkDerivation rec {
+>    inherit src version git-version;
 
-Thanks
+~~Then this is a bug in hammering.~~ Or I should read the warning. I am creating an upstream issue with that.
