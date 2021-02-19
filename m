@@ -1,29 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.28.6 -> 0.28.7
-Date: Fri, 19 Feb 2021 07:50:05 +0000
-Message-ID: <113648.r593934097@nixpkgs.nixlore.dev>
-In-Reply-To: <113648@nixpkgs.nixlore.dev>
-References: <113648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvme-cli: add libuuid input
+Date: Fri, 19 Feb 2021 07:51:05 +0000
+Message-ID: <113660.rc578989257@nixpkgs.nixlore.dev>
+In-Reply-To: <113660.patch.db9ddab5bb28@nixpkgs.nixlore.dev>
+References: <113660@nixpkgs.nixlore.dev> <113660.patch.db9ddab5bb28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113648#pullrequestreview-593934097
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113660#discussion_r578989257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
+> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "1d538kp841bjh8h8d9q7inqz56rdcwb3m78zfx8607ddykv7wcqb";
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config libuuid ];
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113648#issuecomment-781898069)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-113648]$ ./results/terragrunt/bin/terragrunt -v
-terragrunt version v0.28.7
-[...]
+```suggestion
+  nativeBuildInputs = [ pkg-config ];
+  
+  buildInputs = [ libuuid ];
 ```
 
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+otherwise it won't work when cross compiling.
