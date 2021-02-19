@@ -1,23 +1,29 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Fri, 19 Feb 2021 00:08:54 +0000
-Message-ID: <113244.c781718141@nixpkgs.nixlore.dev>
-In-Reply-To: <113244@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] samba: fix cross-compilation
+Date: Fri, 19 Feb 2021 01:23:25 +0000
+Message-ID: <113263.rc578860583@nixpkgs.nixlore.dev>
+In-Reply-To: <113263.rc577907532@nixpkgs.nixlore.dev>
+References: <113263@nixpkgs.nixlore.dev> <113263.rc577907532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-781718141
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113263#discussion_r578860583
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: 
-- exposing images as a config option, needs a bit of review and more testing
-- cleaned up the state directory structures
-- tested Oauth integration between services
-- added better dependencies between buildsrht and buildsrht-worker for restarts
+> diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+> @@ -60,15 +64,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +    wafHook
+>      pkg-config
+>      bison
+>      flex
+>      perl
+>      perl.pkgs.ParseYapp
+>      libxslt
+> +    glibc # rpcgen
 
-Tested against `staging` as well. 
+I don't actually know why I added glibc there. We already have rpcsvc-proto, which provides `rpcgen` (on darwin as well?).
 
-Edit: apologies to pulling in more reviewers (accidentally pushed a merge with staging)
+I tried removing `netbsd.rpcgen` from the darwin build. Could someone see if it works?
