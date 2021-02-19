@@ -1,36 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pymysensors: init at 0.20.1
-Date: Fri, 19 Feb 2021 17:25:58 +0000
-Message-ID: <113706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.getmac: switch to pytestCheckHook and fix build
+Date: Fri, 19 Feb 2021 17:25:59 +0000
+Message-ID: <113706.patch.53b2a693f712@nixpkgs.nixlore.dev>
+In-Reply-To: <113706@nixpkgs.nixlore.dev>
+References: <113706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113706/commits/53b2a693f7124f1d839ab0a4fcdd74234c270eb5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python API for talking to a MySensors gateway
-
-https://github.com/theolind/pymysensors
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113706
-base-commit: 44864cd2efcce00eea1ee36f7265ab0b7d74f8a2
+ .../python-modules/getmac/default.nix         | 34 ++++++++++++++-----
+ 1 file changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/getmac/default.nix b/pkgs/development/python-modules/getmac/default.nix
+index 51ce0ef05031..483539bc221f 100644
+--- a/pkgs/development/python-modules/getmac/default.nix
++++ b/pkgs/development/python-modules/getmac/default.nix
+@@ -1,5 +1,10 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, pytest, pytest-benchmark, pytest-mock }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-benchmark
++, pytest-mock
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "getmac";
+@@ -7,19 +12,32 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "GhostofGoes";
+-    repo = "getmac";
++    repo = pname;
+     rev = version;
+     sha256 = "08d4iv5bjl1s4i9qhzf3pzjgj1rgbwi0x26qypf3ycgdj0a6gvh2";
+   };
+ 
+-  checkInputs = [ pytest pytest-benchmark pytest-mock ];
+-  checkPhase = ''
+-    pytest --ignore tests/test_cli.py
+-  '';
++  checkInputs = [
++    pytestCheckHook
++    pytest-benchmark
++    pytest-mock
++  ];
++
++  disabledTests = [
++    # Disable CLI tests
++    "test_cli_main_basic"
++    "test_cli_main_verbose"
++    "test_cli_main_debug"
++    "test_cli_multiple_debug_levels"
++    # Disable test that require network access
++    "test_uuid_lanscan_iface"
++  ];
++
++  pythonImportsCheck = [ "getmac" ];
+ 
+   meta = with lib; {
++    description = "Python package to get the MAC address of network interfaces and hosts on the local network";
+     homepage = "https://github.com/GhostofGoes/getmac";
+-    description = "Pure-Python package to get the MAC address of network interfaces and hosts on the local network.";
+     license = licenses.mit;
+     maintainers = with maintainers; [ colemickens ];
+   };
