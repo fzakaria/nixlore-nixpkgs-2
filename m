@@ -1,15 +1,27 @@
-From: "Kazimazi" <Kazimazi@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Fri, 19 Feb 2021 19:34:32 +0000
-Message-ID: <110615.c782295223@nixpkgs.nixlore.dev>
-In-Reply-To: <110615@nixpkgs.nixlore.dev>
-References: <110615@nixpkgs.nixlore.dev>
+Date: Fri, 19 Feb 2021 19:38:21 +0000
+Message-ID: <110615.rc579430804@nixpkgs.nixlore.dev>
+In-Reply-To: <110615.rc579241759@nixpkgs.nixlore.dev>
+References: <110615@nixpkgs.nixlore.dev> <110615.rc579241759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#issuecomment-782295223
-X-GitHub-Login: Kazimazi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r579430804
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've got my issue resolved... there was a symlink to a non-existent /nix/store/...pipewire3.18 in ~/.config/systemd/user and it was conflicting with the new one. Don't know when or why it got there so I deleted it.
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix b/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix
+> @@ -0,0 +1,340 @@
+> [...]
+> +  };
+> +
+> +  ###### interface
+> +  options = {
+> +    services.pipewire.media-session = {
+> +      enable = mkOption {
+> +        type = types.bool;
+> +        default = true;
+
+I'm open to better suggestions / instructions. The idea was that since pipewire-media-session is currently the only packaged session manager it has to be enabled by default. Of course it is not relevant when pipewire itself is not enabled.
