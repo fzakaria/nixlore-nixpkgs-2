@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "paulperegud" <paulperegud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.blinker: execute tests
-Date: Fri, 19 Feb 2021 15:37:09 +0000
-Message-ID: <113693.r594305790@nixpkgs.nixlore.dev>
-In-Reply-To: <113693@nixpkgs.nixlore.dev>
-References: <113693@nixpkgs.nixlore.dev>
+Subject: bee and bee-clef systemd units contain unpatched paths
+Date: Fri, 19 Feb 2021 15:38:00 +0000
+Message-ID: <113697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113693#pullrequestreview-594305790
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113697
+X-GitHub-Login: paulperegud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Both bee.service and bee-clef.service contain ExecStart and ExecStop paths pointing to `/usr/bin/...` instead of `/nix/store/...` 
 
-Diff looks good to me. At least the 50 % I checked.
+As a result, units can't be started successfully after installation.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@attila-lendvai
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113697
