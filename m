@@ -1,22 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmbc: 1.0.21 -> 1.0.23
-Date: Fri, 19 Feb 2021 13:26:59 +0000
-Message-ID: <113683.c782073163@nixpkgs.nixlore.dev>
-In-Reply-To: <113683@nixpkgs.nixlore.dev>
-References: <113683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Adding vim plugins
+Date: Fri, 19 Feb 2021 13:40:04 +0000
+Message-ID: <113640.rc579192047@nixpkgs.nixlore.dev>
+In-Reply-To: <113640.patch.8594e2969565@nixpkgs.nixlore.dev>
+References: <113640@nixpkgs.nixlore.dev> <113640.patch.8594e2969565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113683#issuecomment-782073163
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113640#discussion_r579192047
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113683` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -3827,6 +3827,18 @@ let
+>      meta.homepage = "https://github.com/sainnhe/sonokai/";
+>    };
+>  
+> +  sonokai = buildVimPluginFrom2Nix {
+> +    pname = "sonokai";
 
-  4 packages built:
-
-- python37Packages.pysmbc
-- python38Packages.pysmbc
-- python39Packages.pysmbc
-- system-config-printer (system_config_printer)
+This is still duplicated.
