@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/{networkd,dhcpcd}: remove udev-settle hack
-Date: Thu, 18 Feb 2021 23:29:37 +0000
-Message-ID: <107382.rc578819662@nixpkgs.nixlore.dev>
+Date: Fri, 19 Feb 2021 07:56:14 +0000
+Message-ID: <107382.rc578991731@nixpkgs.nixlore.dev>
 In-Reply-To: <107382.rc578786647@nixpkgs.nixlore.dev>
 References: <107382@nixpkgs.nixlore.dev> <107382.rc578786647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382#discussion_r578819662
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382#discussion_r578991731
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          be written into file <filename>99-local.rules</filename>. Thus
 > +          they are read and applied after all other rules.
 
-Okay, so the initrd udev rules are *only* added to the initrd, not the main system?
+Correct, I'll write it more clearly.
