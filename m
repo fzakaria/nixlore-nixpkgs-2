@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openldap: fix build if openssl or cyrus_sasl are overridden to null, add flag for cyrus_sasl, require openssl
-Date: Fri, 19 Feb 2021 12:37:20 +0000
-Message-ID: <108046.c782048909@nixpkgs.nixlore.dev>
-In-Reply-To: <108046@nixpkgs.nixlore.dev>
-References: <108046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: add currently compiling package dirs to load-path
+Date: Fri, 19 Feb 2021 16:59:43 +0000
+Message-ID: <107777.merged.1613753983@nixpkgs.nixlore.dev>
+In-Reply-To: <107777@nixpkgs.nixlore.dev>
+References: <107777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108046#issuecomment-782048909
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107777
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternatively, squash them locally to keep all descriptions and then push the squashed commit before merging. All extended descriptions that @sternenseemann wrote just went away.
-
-git sometimes takes 10 minutes to force push other peoples branches and runs out of memory. I am to lazy to wait for that.
+Merged into master as 44864cd2efcce00eea1ee36f7265ab0b7d74f8a2.
