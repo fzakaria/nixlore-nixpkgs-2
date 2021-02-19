@@ -1,42 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fairymax: enable clang/darwin build
-Date: Fri, 19 Feb 2021 22:28:25 +0000
-Message-ID: <113728.c782413811@nixpkgs.nixlore.dev>
-In-Reply-To: <113728@nixpkgs.nixlore.dev>
-References: <113728@nixpkgs.nixlore.dev>
+Subject: sshd: revisit default enabled KexAlgorithms, MACs, Ciphers, and hostkeyalgorithms
+Date: Fri, 19 Feb 2021 22:30:19 +0000
+Message-ID: <113729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113728#issuecomment-782413811
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113729
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113728` at 84740ec2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
 
-  1 package built:
+While looking at https://github.com/SchoofsKelvin/vscode-sshfs/issues/240, I started looking into NixOS's `sshd` settings. (The summary:
+* a VS Code extension had to disable `diffie-hellman-group-exchange` due to some electron bug
+* the SSH lib used in nodejs has a list of key exchanges that it will try by default
+* after disabling `diffie-hellman-group-exchange`, **there was no intersection between the nodejs ssh client's default key exchange options and the server's allowances (aka NixOS sshd's default allowances)**.
 
-- fairymax <https://gist.github.com/6739792f49b09afd362f82f17b016cc6>
+It looks like, based on the comments in the sshd module, that maybe some of these defaults are based on articles that are quite old (5+ years) at this point.
 
-  2 suggestions:
+Further, when I google for some of these things, I get newer articles that make me think some newer options for these settings might be safe to enable.
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+resources:
+* https://farrokhi.net/posts/2020/05/securing-sshd-configuration/
+* https://www.ssh.com/ssh/sshd_config/
+* https://www.ssh.com/manuals/server-zos-admin/65/ConfiguringPublicKeyAlgorithms.html
+* https://cryptsus.com/blog/how-to-secure-your-ssh-server-with-public-key-elliptic-curve-ed25519-crypto.html
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/games/fairymax/default.nix:17:3:
-```
-   |
-17 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/fairymax/default.nix:20:3:
-```
-   |
-20 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113729
