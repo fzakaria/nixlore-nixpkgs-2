@@ -1,48 +1,52 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] perlPackages.TestPostgreSQL: init at 1.27
-Date: Fri, 19 Feb 2021 14:09:05 +0000
-Message-ID: <113687.patch.4f07645f6f84@nixpkgs.nixlore.dev>
-In-Reply-To: <113687@nixpkgs.nixlore.dev>
-References: <113687@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/acme: update documentation and release notes
+Date: Fri, 19 Feb 2021 14:09:06 +0000
+Message-ID: <113686.patch.1803de501ab0@nixpkgs.nixlore.dev>
+In-Reply-To: <113686@nixpkgs.nixlore.dev>
+References: <113686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113687/commits/4f07645f6f84865ee0ce2fa6eea0b03b4d614534
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/1803de501ab04f181a7b8b9bae35722e0ef1d884
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+The instructions on recreating the cert were missing --what=state.
+Also added a note on ensuring the group of manual certs is correct.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8201b703d513..3fd80687afda 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14001,6 +14001,25 @@ let
-     };
-   };
- 
-+  TestPostgreSQL = buildPerlModule {
-+    pname = "Test-PostgreSQL";
-+    version = "1.27";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TJ/TJC/Test-PostgreSQL-1.27.tar.gz";
-+      sha256 = "b1bd231693100cc40905fb0ba3173173201621de9c8301f21c5b593b0a46f907";
-+    };
-+    buildInputs = [ ModuleBuildTiny TestSharedFork pkgs.postgresql ];
-+    propagatedBuildInputs = [ DBDPg DBI FileWhich FunctionParameters Moo TieHashMethod TryTiny TypeTiny ];
-+
-+    makeMakerFlags = "POSTGRES_HOME=${pkgs.postgresql}";
-+
-+    meta = {
-+      homepage = https://github.com/TJC/Test-postgresql;
-+      description = "PostgreSQL runner for tests";
-+      license = with lib.licenses; [ artistic2 ];
-+    };
-+  };
-+
-   TestUseAllModules = buildPerlPackage {
-     pname = "Test-UseAllModules";
-     version = "0.17";
+(cherry picked from commit e5913db0c946b0d3408fc902858cdc2a26f7ad36)
+---
+ nixos/modules/security/acme.xml | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
+index f24811291728..b34cbdafb2d3 100644
+--- a/nixos/modules/security/acme.xml
++++ b/nixos/modules/security/acme.xml
+@@ -162,6 +162,9 @@ services.httpd = {
+ <xref linkend="opt-security.acme.certs"/>."foo.example.com" = {
+   <link linkend="opt-security.acme.certs._name_.webroot">webroot</link> = "/var/lib/acme/.challenges";
+   <link linkend="opt-security.acme.certs._name_.email">email</link> = "foo@example.com";
++  # Ensure that the web server you use can read the generated certs
++  # Take a look at the <link linkend="opt-services.nginx.group">group</link> option for the web server you choose.
++  <link linkend="opt-security.acme.certs._name_.group">group</link> = "nginx";
+   # Since we have a wildcard vhost to handle port 80,
+   # we can generate certs for anything!
+   # Just make sure your DNS resolves them.
+@@ -257,10 +260,11 @@ chmod 400 /var/lib/secrets/certs.secret
+   <para>
+    Should you need to regenerate a particular certificate in a hurry, such
+    as when a vulnerability is found in Let's Encrypt, there is now a convenient
+-   mechanism for doing so. Running <literal>systemctl clean acme-example.com.service</literal>
+-   will remove all certificate files for the given domain, allowing you to then
+-   <literal>systemctl start acme-example.com.service</literal> to generate fresh
+-   ones.
++   mechanism for doing so. Running
++   <literal>systemctl clean --what=state acme-example.com.service</literal>
++   will remove all certificate files and the account data for the given domain,
++   allowing you to then <literal>systemctl start acme-example.com.service</literal>
++   to generate fresh ones.
+   </para>
+  </section>
+  <section xml:id="module-security-acme-fix-jws">
