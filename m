@@ -1,23 +1,36 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchgithub: support for sparse checkouts
-Date: Fri, 19 Feb 2021 14:53:23 +0000
-Message-ID: <113689.c782123894@nixpkgs.nixlore.dev>
-In-Reply-To: <113689@nixpkgs.nixlore.dev>
-References: <113689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mcstatus: init at 5.1.1
+Date: Fri, 19 Feb 2021 14:58:02 +0000
+Message-ID: <113692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113689#issuecomment-782123894
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113692
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SCOTT-HAMILTON What about:
-```bash
-git clone --filter=tree:0 --no-checkout --depth=1 https://github.com/openbsd/src.git
-cd src/
-git sparse-checkout init --cone
-git sparse-checkout set usr.bin/make
-git fetch --depth=1 origin e5d32326ca316ca97670d484b46db42e9d6da269
-git checkout e5d32326ca316ca97670d484b46db42e9d6da269
-```
+###### Motivation for this change
+Python library for checking the status of Minecraft servers
+
+https://github.com/Dinnerbone/mcstatus
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113692
+base-commit: 40652f8603bc9dea36c1b4c1c64da5320fccc554
