@@ -1,17 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misc/vscode-extensions: improve scripts for updating VSC extensions
-Date: Fri, 19 Feb 2021 12:40:44 +0000
-Message-ID: <113280.c782050471@nixpkgs.nixlore.dev>
-In-Reply-To: <113280@nixpkgs.nixlore.dev>
-References: <113280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartmontools: drop mailutils dependency by default
+Date: Fri, 19 Feb 2021 13:03:01 +0000
+Message-ID: <113303.rc579168775@nixpkgs.nixlore.dev>
+In-Reply-To: <113303.rc578056256@nixpkgs.nixlore.dev>
+References: <113303@nixpkgs.nixlore.dev> <113303.rc578056256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113280#issuecomment-782050471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113303#discussion_r579168775
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also need to make sure that the other shell scripts are called relative to the first file, not relative to the working directory. Or maybe it's OK to use relative paths here as long as it's mentioned in the Wiki and the script itself
+> diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
+> @@ -23,15 +22,17 @@ in stdenv.mkDerivation rec {
+>      sha256 = "1mlc25sd5rgj5xmzcllci47inmfdw7cp185fday6hc9rwqkqmnaw";
+>    };
+>  
+> -  patches = [ ./smartmontools.patch ];
+> +  patches = [
+> +    # fixes darwin build
 
-That should be documented in here https://github.com/NixOS/nixpkgs/tree/master/doc/languages-frameworks
+The suggestion is from nixpkgs-hammering.
