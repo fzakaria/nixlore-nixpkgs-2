@@ -1,68 +1,62 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Logan Glasson" <logan@glasson.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] systemd.services.*.startLimitBurst: minimal backport
-Date: Fri, 19 Feb 2021 14:09:41 +0000
-Message-ID: <113686.patch.070c5f8c3429@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] nixos/prometheus-nginx-exporter: only create service if nginx exporter is enabled
+Date: Fri, 19 Feb 2021 14:09:42 +0000
+Message-ID: <113686.patch.ca5bd0e00d2b@nixpkgs.nixlore.dev>
 In-Reply-To: <113686@nixpkgs.nixlore.dev>
 References: <113686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/070c5f8c342961a74867dd98497eebf6f5d59bbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/ca5bd0e00d2b9df8b2e0acf9f7d6cec579be95fb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of the new option introduced in
+On a system with nginx enabled but the prometheus exporter not enabled,
+the prometheus-nginx-exporter service should not be created.
 
-    https://github.com/NixOS/nixpkgs/pull/97512
-
-except without the changes to existing services and deprecation
-warning.
-
-It is not a full backport because
-
-> that [ServiceConfig] setting is deprecated and now undocumented
-> for the service section by systemd upstream, but still effective
-> and somewhat buggy there
-
-and do not know how many users rely on the old (buggy) behavior.
-
-This commit should not rule out a full backport.
+(cherry picked from commit c6ec272c78d49dfe7b232b3c63b25c98d069e462)
 ---
- nixos/modules/system/boot/systemd-unit-options.nix | 9 +++++++++
- nixos/modules/system/boot/systemd.nix              | 2 ++
- 2 files changed, 11 insertions(+)
+ nixos/modules/services/monitoring/prometheus/exporters.nix | 3 ---
+ .../services/monitoring/prometheus/exporters/nginx.nix     | 7 +++++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-index 5addc6f9ca44..faf1e60a42c2 100644
---- a/nixos/modules/system/boot/systemd-unit-options.nix
-+++ b/nixos/modules/system/boot/systemd-unit-options.nix
-@@ -219,6 +219,15 @@ in rec {
-        '';
-     };
- 
-+    startLimitBurst = mkOption {
-+       type = types.int;
-+       description = ''
-+         Configure unit start rate limiting. Units which are started
-+         more than startLimitBurst times within an interval time
-+         interval are not permitted to start any more.
-+       '';
-+    };
-+
-   };
- 
- 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 74d6957678f5..a8ff5614862b 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -243,6 +243,8 @@ let
-           OnFailure = toString config.onFailure; }
-         // optionalAttrs (options.startLimitIntervalSec.isDefined) {
-           StartLimitIntervalSec = toString config.startLimitIntervalSec;
-+        } // optionalAttrs (options.startLimitBurst.isDefined) {
-+          StartLimitBurst = toString config.startLimitBurst;
-         };
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index a5492d972f15..99d9a78fd127 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -225,9 +225,6 @@ in
+     services.prometheus.exporters.minio.minioAccessSecret = mkDefault config.services.minio.secretKey;
+   })] ++ [(mkIf config.services.rspamd.enable {
+     services.prometheus.exporters.rspamd.url = mkDefault "http://localhost:11334/stat";
+-  })] ++ [(mkIf config.services.nginx.enable {
+-    systemd.services.prometheus-nginx-exporter.after = [ "nginx.service" ];
+-    systemd.services.prometheus-nginx-exporter.requires = [ "nginx.service" ];
+   })] ++ (mapAttrsToList (name: conf:
+     mkExporterConf {
+       inherit name;
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
+index 56cddfc55b71..5ee8c346be1d 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
+@@ -42,7 +42,7 @@ in
+       '';
      };
    };
+-  serviceOpts = {
++  serviceOpts = mkMerge ([{
+     serviceConfig = {
+       ExecStart = ''
+         ${pkgs.prometheus-nginx-exporter}/bin/nginx-prometheus-exporter \
+@@ -54,7 +54,10 @@ in
+           ${concatStringsSep " \\\n  " cfg.extraFlags}
+       '';
+     };
+-  };
++  }] ++ [(mkIf config.services.nginx.enable {
++    after = [ "nginx.service" ];
++    requires = [ "nginx.service" ];
++  })]);
+   imports = [
+     (mkRenamedOptionModule [ "telemetryEndpoint" ] [ "telemetryPath" ])
+     (mkRemovedOptionModule [ "insecure" ] ''
