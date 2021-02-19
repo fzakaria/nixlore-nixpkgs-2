@@ -1,36 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] chromiumBeta: 89.0.4389.23 -> 89.0.4389.40
-Date: Fri, 19 Feb 2021 14:08:27 +0000
-Message-ID: <113686.patch.daf78430b302@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] element-web: 1.7.19 -> 1.7.20
+Date: Fri, 19 Feb 2021 14:08:28 +0000
+Message-ID: <113686.patch.2623d341a630@nixpkgs.nixlore.dev>
 In-Reply-To: <113686@nixpkgs.nixlore.dev>
 References: <113686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/daf78430b302ab774e28c00bf88418f1a6f64f8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/2623d341a63097f92a4ef4b847d9c45294feabeb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f0de2b0411489ccb4c5bf31e8672acbde9f4f13)
+https://github.com/vector-im/element-web/releases/tag/v1.7.20
+(cherry picked from commit f83ed25d0b5b03659734f53c19034a9f16da0c8c)
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/element/element-web.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7707776bb217..15fdceb644af 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "89.0.4389.23",
--    "sha256": "1d5pv4bhskh4l8x5ygccxwiryf05mwr1qzq1dzn6q82damr6dpq5",
--    "sha256bin64": "0swyx2a1gh9mi2jayymcvzwm9cb265ks43wg823abss4q3rskg84",
-+    "version": "89.0.4389.40",
-+    "sha256": "1da7l8i8hhsjnziyapynnwzfxjrj6m4p8076hg8bjqqv8alhg2zq",
-+    "sha256bin64": "17f9yhz1w0r7panvzavmx7zyaw0i8yarlxx4zb5ghxl8hs37sasr",
-     "deps": {
-       "gn": {
-         "version": "2021-01-07",
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index 1909edbdbb8e..db9ed6990354 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -12,11 +12,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "element-web";
+-  version = "1.7.19";
++  version = "1.7.20";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
+-    sha256 = "sha256-rHxHP3KneB9SrXRMvcq0pmFj6YnLmazw/pRxMsP2o/k=";
++    sha256 = "sha256-8R7l/Pmymd5+/Fri7z2/TDj1h2FL0QgLICoXajePing=";
+   };
+ 
+   installPhase = ''
