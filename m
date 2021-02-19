@@ -1,19 +1,35 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claws-mail{,-gtk3}: refactor and merge
-Date: Fri, 19 Feb 2021 09:46:19 +0000
-Message-ID: <113663.r594017139@nixpkgs.nixlore.dev>
-In-Reply-To: <113663@nixpkgs.nixlore.dev>
-References: <113663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 0.5.0 -> 0.6.0
+Date: Fri, 19 Feb 2021 09:51:56 +0000
+Message-ID: <113673.rc579059883@nixpkgs.nixlore.dev>
+In-Reply-To: <113673.patch.1f1f14f523d6@nixpkgs.nixlore.dev>
+References: <113673@nixpkgs.nixlore.dev> <113673.patch.1f1f14f523d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113663#pullrequestreview-594017139
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113673#discussion_r579059883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for continuing this Pull Request, I really appreciate it!
+> diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
+> @@ -27,25 +22,39 @@ buildGoModule rec {
+> [...]
+> +    in
+> +    [
+> +      "-ldflags="
+> +      "-w"
+> +      "-s"
+> +      "-X ${t}.Version=v${version}"
+> +      "-X ${t}.Revision=<unknown>"
+> +    ];
 
-I have successfully build both packages and tested them to some extent. Everything seems to work. However, I added one comment regarding the version of the GTK3 tag.
-
-Feel free to leave me on the maintainer list if you like, as I still use Claws as my backup mail client. Thanks again!
+```suggestion
+    [
+      "-ldflags="
+      "-w"
+      "-s"
+      "-X github.com/AkihiroSuda/nerdctl/pkg/version.Version=v${version}"
+      "-X github.com/AkihiroSuda/nerdctl/pkg/version.Revision=<unknown>"
+    ];
+```
