@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.5.0 -> 0.6.0
-Date: Fri, 19 Feb 2021 09:46:08 +0000
-Message-ID: <113673.c781962386@nixpkgs.nixlore.dev>
-In-Reply-To: <113673@nixpkgs.nixlore.dev>
-References: <113673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claws-mail{,-gtk3}: refactor and merge
+Date: Fri, 19 Feb 2021 09:46:19 +0000
+Message-ID: <113663.r594017139@nixpkgs.nixlore.dev>
+In-Reply-To: <113663@nixpkgs.nixlore.dev>
+References: <113663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113673#issuecomment-781962386
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113663#pullrequestreview-594017139
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thank you very much for continuing this Pull Request, I really appreciate it!
 
-  1 package built:
+I have successfully build both packages and tested them to some extent. Everything seems to work. However, I added one comment regarding the version of the GTK3 tag.
 
-- nerdctl
+Feel free to leave me on the maintainer list if you like, as I still use Claws as my backup mail client. Thanks again!
