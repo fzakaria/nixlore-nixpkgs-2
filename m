@@ -1,15 +1,35 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvme-cli: add libuuid input
-Date: Fri, 19 Feb 2021 18:58:53 +0000
-Message-ID: <113660.merged.1613761133@nixpkgs.nixlore.dev>
-In-Reply-To: <113660@nixpkgs.nixlore.dev>
-References: <113660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packages-config: refactor and simplification
+Date: Fri, 19 Feb 2021 19:06:02 +0000
+Message-ID: <113713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113660
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113713
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7722cb1b13c41b43edd742c2651644c85045023a.
+cc @adisbladis @davidak
+
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/110348
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113713
+base-commit: 6e5f2d2b0105aea7aa925dd9eaa61d59317fcefe
