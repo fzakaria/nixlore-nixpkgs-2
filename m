@@ -1,17 +1,27 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd-local: 1.0.20 -> 1.0.21
-Date: Fri, 19 Feb 2021 18:40:33 +0000
-Message-ID: <113609.r594463075@nixpkgs.nixlore.dev>
-In-Reply-To: <113609@nixpkgs.nixlore.dev>
-References: <113609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane-backends: 1.0.30 -> 1.0.32
+Date: Fri, 19 Feb 2021 18:43:31 +0000
+Message-ID: <113707.rc579399069@nixpkgs.nixlore.dev>
+In-Reply-To: <113707.rc579385695@nixpkgs.nixlore.dev>
+References: <113707@nixpkgs.nixlore.dev> <113707.rc579385695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113609#pullrequestreview-594463075
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113707#discussion_r579399069
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
+> @@ -1,10 +1,102 @@
+> [...]
+>  
+> -callPackage ./generic.nix (args // rec {
+> -  version = "1.0.30";
+> +# List of { src name backend } attibute sets - see installFirmware below:
+> +, extraFirmware ? []
+> +
+> +# For backwards compatibility with older setups; use extraFirmware instead:
+> +, gt68xxFirmware ? null, snapscanFirmware ? null
 
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+I'd rather not touch this stuff in this PR.
