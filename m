@@ -1,29 +1,31 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maturin, python3Packages.setuptools-rust: add passthru test
+Subject: [PATCH 2/2] home-assistant: update component-packages
 Date: Fri, 19 Feb 2021 13:56:01 +0000
-Message-ID: <113566.c782090369@nixpkgs.nixlore.dev>
-In-Reply-To: <113566@nixpkgs.nixlore.dev>
-References: <113566@nixpkgs.nixlore.dev>
+Message-ID: <113685.patch.bce61c2cd420@nixpkgs.nixlore.dev>
+In-Reply-To: <113685@nixpkgs.nixlore.dev>
+References: <113685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113566#issuecomment-782090369
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113685/commits/bce61c2cd42059fc8fee4084754de9b2b6169804
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tests for aarch64 fail.
+---
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-But not in maturin itself:
-
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/nfhilymalgcrr7m5dd3hyrq786mj7scd-which-2.21
-shrinking /nix/store/nfhilymalgcrr7m5dd3hyrq786mj7scd-which-2.21/bin/which
-gzipping man pages under /nix/store/nfhilymalgcrr7m5dd3hyrq786mj7scd-which-2.21/share/man/
-strip is /nix/store/s1l30mimnlvy08ix18z1wc1l6lvl3iyn-binutils-2.35.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nfhilymalgcrr7m5dd3hyrq786mj7scd-which-2.21/bin 
-patching script interpreter paths in /nix/store/nfhilymalgcrr7m5dd3hyrq786mj7scd-which-2.21
-checking for references to /build/ in /nix/store/nfhilymalgcrr7m5dd3hyrq786mj7scd-which-2.21...
-error: --- EndOfFile --- nix-build
-unexpected end-of-file
-```
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index ce7fbfb60648..dbeee40337bb 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -110,7 +110,7 @@
+     "canary" = ps: with ps; [ ha-ffmpeg ]; # missing inputs: py-canary
+     "cast" = ps: with ps; [ aiohttp-cors hass-nabucasa mutagen plexapi plexauth plexwebsocket PyChromecast zeroconf ];
+     "cert_expiry" = ps: with ps; [ ];
+-    "channels" = ps: with ps; [ ]; # missing inputs: pychannels
++    "channels" = ps: with ps; [ pychannels ];
+     "circuit" = ps: with ps; [ ]; # missing inputs: circuit-webhook
+     "cisco_ios" = ps: with ps; [ pexpect ];
+     "cisco_mobility_express" = ps: with ps; [ ciscomobilityexpress ];
