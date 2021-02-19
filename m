@@ -1,27 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jpas" <jpas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hol: 10 -> 14
-Date: Fri, 19 Feb 2021 21:06:20 +0000
-Message-ID: <113724.c782351823@nixpkgs.nixlore.dev>
-In-Reply-To: <113724@nixpkgs.nixlore.dev>
-References: <113724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 1.1.21 -> 1.1.25
+Date: Fri, 19 Feb 2021 21:09:45 +0000
+Message-ID: <113727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113724#issuecomment-782351823
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113727
+X-GitHub-Login: jpas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113724` at 45075335 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+update
 
-- hol <https://gist.github.com/4a35a6132d43236232c4625a5ac8c1d2>
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 113724` at 45075335 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- hol <https://gist.github.com/988021e0bd8905f8a9a7f9f8c96609fe>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113727
+base-commit: 8005587c64054d62a4564c9f4ede1083885f58b9
