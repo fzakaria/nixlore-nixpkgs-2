@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixops: Fix build by disabling the libvirt backend
-Date: Thu, 18 Feb 2021 22:05:42 +0000
-Message-ID: <112407.c781665324@nixpkgs.nixlore.dev>
-In-Reply-To: <112407@nixpkgs.nixlore.dev>
-References: <112407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: Support metric_relabel_configs in scrapeConfigs
+Date: Fri, 19 Feb 2021 08:24:51 +0000
+Message-ID: <112207.c781917297@nixpkgs.nixlore.dev>
+In-Reply-To: <112207@nixpkgs.nixlore.dev>
+References: <112207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112407#issuecomment-781665324
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112207#issuecomment-781917297
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 is this sure the right version of nixops, with that patch? I built `nixops` on nixpkgs-master, and get another hash at least.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/468
