@@ -1,33 +1,37 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "Ales Huzik" <ahuzik@atlassian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nxpmicro-mfgtools: add udev rules
-Date: Fri, 19 Feb 2021 13:01:24 +0000
-Message-ID: <113682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nxpmicro-mfgtools: add udev rules
+Date: Fri, 19 Feb 2021 13:01:25 +0000
+Message-ID: <113682.patch.5c51cf355940@nixpkgs.nixlore.dev>
+In-Reply-To: <113682@nixpkgs.nixlore.dev>
+References: <113682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113682/commits/5c51cf3559408ac39a4d6dda50b5d7de2a1f092a
 X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The package now contains udev rules that `uuu` generates, so you can set `services.udev.packages = [pkgs.nxpmicro-mfgtools]` and enable them. It is very useful, as otherwise flashing scripts for Librem 5 won't be able to access the phone.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113682
-base-commit: 0672f337c2d1d4fc9c867b4e52e9c27fba8921db
+ pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
+index a35cc57b8257..8b603fbc5ce5 100644
+--- a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
++++ b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
+@@ -25,6 +25,14 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = "echo ${version} > .tarball-version";
+ 
++  postInstall = ''
++    # rules printed by the following invocation are static,
++    # they come from hardcoded configs in libuuu/config.cpp:48
++    $out/bin/uuu -udev > udev-rules 2>stderr.txt
++    rules_file="$(cat stderr.txt|grep '1: put above udev run into'|sed 's|^.*/||')"
++    install -D udev-rules "$out/lib/udev/rules.d/$rules_file"
++  '';
++
+   meta = with lib; {
+     description = "Freescale/NXP I.MX chip image deploy tools";
+     longDescription = ''
