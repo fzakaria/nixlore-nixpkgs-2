@@ -1,33 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.5.0 -> 0.6.0
-Date: Fri, 19 Feb 2021 09:40:19 +0000
-Message-ID: <113673.rc579052250@nixpkgs.nixlore.dev>
-In-Reply-To: <113673.patch.1f1f14f523d6@nixpkgs.nixlore.dev>
-References: <113673@nixpkgs.nixlore.dev> <113673.patch.1f1f14f523d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claws-mail{,-gtk3}: refactor and merge
+Date: Fri, 19 Feb 2021 09:40:34 +0000
+Message-ID: <113663.rc579052411@nixpkgs.nixlore.dev>
+In-Reply-To: <113663.patch.c2349bf05245@nixpkgs.nixlore.dev>
+References: <113663@nixpkgs.nixlore.dev> <113663.patch.c2349bf05245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113673#discussion_r579052250
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113663#discussion_r579052411
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-> @@ -27,25 +22,43 @@ buildGoModule rec {
+> diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+> @@ -1,104 +1,167 @@
 > [...]
-> +    let
-> +      binPath = lib.makeBinPath ([ buildkit ] ++ extraPackages);
-> +    in
-> +    ''
-> +      wrapProgram $out/bin/nerdctl \
-> +        --prefix PATH : "${binPath}" \
-> +        --prefix CNI_PATH : "${cni-plugins}/bin"
-> +    '';
+> +    rev = version;
+> +    sha256 = "0l4f8q11iyj8pi120lrapgq51k5j64xf0jlczkzbm99rym752ch5";
+>    };
+>  
+> -  outputs = [ "out" "dev" ];
+> +  # The corresponding commit in the gtk3 branch.
+> +  gtk3src = {
+> +    rev = "3.99.0";
 
-```suggestion
-    ''
-      wrapProgram $out/bin/nerdctl \
-        --prefix PATH : "${lib.makeBinPath ([ buildkit ] ++ extraPackages)}" \
-        --prefix CNI_PATH : "${cni-plugins}/bin"
-    '';
-```
+This one bugs me a little due to the fact that the special 3.99 tag is not the GTK3 equivalent of the 3.17.8 release. Furthermore, a tagged GTK3 version is new and, as far as I read the mailing list correctly, the 3.99.x (?) releases will be used until version 4.0 is ready.
+
+So maybe the two packages should both use their git tag as versions, `claws-mail` with 3.17.8 and `claws-mail-gtk3` with 3.99.0?
