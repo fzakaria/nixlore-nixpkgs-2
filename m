@@ -1,27 +1,15 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natron: 2.1.9 -> 2.3.15
-Date: Fri, 19 Feb 2021 19:09:38 +0000
-Message-ID: <113314.rc579414961@nixpkgs.nixlore.dev>
-In-Reply-To: <113314.rc578074312@nixpkgs.nixlore.dev>
-References: <113314@nixpkgs.nixlore.dev> <113314.rc578074312@nixpkgs.nixlore.dev>
+Subject: Re: Package request: "calendar"
+Date: Fri, 19 Feb 2021 19:24:25 +0000
+Message-ID: <113483.c782289811@nixpkgs.nixlore.dev>
+In-Reply-To: <113483@nixpkgs.nixlore.dev>
+References: <113483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113314#discussion_r579414961
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113483#issuecomment-782289811
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/natron/default.nix b/pkgs/applications/video/natron/default.nix
-> @@ -65,32 +70,35 @@ let
-> [...]
->    inherit version;
-> -  name = "natron-${version}";
-> +  pname = "natron";
-> 
-> -  src = fetchurl {
-> -    url = "https://github.com/MrKepzie/Natron/releases/download/${version}/Natron-${version}.tar.xz";
-> -    sha256 = "1wdc0zqriw2jhlrhzs6af3kagrv22cm086ffnbr1x43mgc9hfhjp";
-> +  src = fetchgit {
-
-Didn't know it. Fixed
+I've got a working derivation here https://github.com/SCOTT-HAMILTON/nixpkgs/blob/openbsd-calendar/pkgs/tools/misc/openbsd-calendar/default.nix, waiting for https://github.com/NixOS/nixpkgs/pull/113689 to be merged.
