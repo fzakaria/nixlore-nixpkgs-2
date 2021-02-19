@@ -1,37 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbovnc: init at 2.2.5
+Subject: [PATCH 13/34] feedreader: remove unused input
 Date: Fri, 19 Feb 2021 09:39:07 +0000
-Message-ID: <113657.c781958684@nixpkgs.nixlore.dev>
-In-Reply-To: <113657@nixpkgs.nixlore.dev>
-References: <113657@nixpkgs.nixlore.dev>
+Message-ID: <113674.patch.1e866acd6bac@nixpkgs.nixlore.dev>
+In-Reply-To: <113674@nixpkgs.nixlore.dev>
+References: <113674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113657#issuecomment-781958684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113674/commits/1e866acd6bac953884dd860e62e2967be070e038
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+---
+ pkgs/applications/networking/feedreaders/feedreader/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Result of `nixpkgs-review pr 113657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- turbovnc
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-turbovnc:
-
-perl is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/admin/turbovnc/default.nix:49:3:
-```
-   |
-49 |   buildInputs = [
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+diff --git a/pkgs/applications/networking/feedreaders/feedreader/default.nix b/pkgs/applications/networking/feedreaders/feedreader/default.nix
+index d550a1265470..c9339601a4b3 100644
+--- a/pkgs/applications/networking/feedreaders/feedreader/default.nix
++++ b/pkgs/applications/networking/feedreaders/feedreader/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, nix-update-script, meson, ninja, pkg-config, vala, gettext, python3
+ , appstream-glib, desktop-file-utils, wrapGAppsHook, gnome-online-accounts
+-, gtk3, libgee, libpeas, librest, webkitgtk, gsettings-desktop-schemas, pantheon
++, gtk3, libgee, libpeas, librest, webkitgtk, gsettings-desktop-schemas
+ , curl, glib, gnome3, gst_all_1, json-glib, libnotify, libsecret, sqlite, gumbo, libxml2
+ }:
+ 
