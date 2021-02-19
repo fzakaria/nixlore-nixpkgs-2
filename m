@@ -1,15 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Merge branch 'release-20.09'
+Subject: [PATCH 0/3] perlPackages.{FunctionParameters,TieHashMethod,TestPostgreSQL}: init
 Date: Fri, 19 Feb 2021 14:09:02 +0000
-Message-ID: <113686.patch.4fb42f50cbaf@nixpkgs.nixlore.dev>
-In-Reply-To: <113686@nixpkgs.nixlore.dev>
-References: <113686@nixpkgs.nixlore.dev>
+Message-ID: <113687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113686/commits/4fb42f50cbaf31cf564707317d2eafc6115b388f
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113687
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4fb42f50cbaf31cf564707317d2eafc6115b388f is a merge and has no patch of its own.]
+###### Motivation for this change
+I wanted TestPostgreSQL available, and packaged its dependencies.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113687
+base-commit: e88bfd7c92849e4da5dd8dbed0f06b46261e3c72
