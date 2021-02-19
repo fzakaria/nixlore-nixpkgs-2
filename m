@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] powerdns-admin: init at 0.2.3
-Date: Fri, 19 Feb 2021 08:51:10 +0000
-Message-ID: <109841.r593973613@nixpkgs.nixlore.dev>
-In-Reply-To: <109841@nixpkgs.nixlore.dev>
-References: <109841@nixpkgs.nixlore.dev>
+Date: Fri, 19 Feb 2021 09:00:24 +0000
+Message-ID: <109841.rc579026939@nixpkgs.nixlore.dev>
+In-Reply-To: <109841.rc579020008@nixpkgs.nixlore.dev>
+References: <109841@nixpkgs.nixlore.dev> <109841.rc579020008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841#pullrequestreview-593973613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109841#discussion_r579026939
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  # https://github.com/mehcode/python-xmlsec/issues/84#issuecomment-632930116
+> +  patches = [
+> +    ./reset-lxml-in-tests.patch
+> +  ];
+> +
+> +  buildInputs = [
+> +    pkgs.xmlsec pkgs.libxslt pkgs.libxml2 pkgs.libtool
+
+Sorry, could you elaborate on what you mean by that?
