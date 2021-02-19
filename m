@@ -1,15 +1,18 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
-Date: Fri, 19 Feb 2021 15:42:45 +0000
-Message-ID: <107402.merged.1613749365@nixpkgs.nixlore.dev>
-In-Reply-To: <107402@nixpkgs.nixlore.dev>
-References: <107402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rakudo: 2020.11 -> 2020.12
+Date: Fri, 19 Feb 2021 17:04:48 +0000
+Message-ID: <107243.c782207159@nixpkgs.nixlore.dev>
+In-Reply-To: <107243@nixpkgs.nixlore.dev>
+References: <107243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107402
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107243#issuecomment-782207159
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56923181e9535fe2c142d16ba1ee717762abdb53.
+Besides "nixfy everything" approach, there is a weird issue about https://github.com/ugexe/Perl6-ecosystems repo lags behind `rakudo` progress.
+Many libraries are for older `rakudo`.
+
+`rakudo-packages.nix` can make a compatibility matrix of "`rakudo-XXXX.XX` and its packages"
