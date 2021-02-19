@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Haskell package set to Stackage Nightly 2021-02-12 (plus other fixes)
-Date: Fri, 19 Feb 2021 20:04:55 +0000
-Message-ID: <112936.merged.1613765095@nixpkgs.nixlore.dev>
-In-Reply-To: <112936@nixpkgs.nixlore.dev>
-References: <112936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: set knownVulnerabilities
+Date: Fri, 19 Feb 2021 22:10:00 +0000
+Message-ID: <113054.merged.1613772600@nixpkgs.nixlore.dev>
+In-Reply-To: <113054@nixpkgs.nixlore.dev>
+References: <113054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112936
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 391ac0467572f6264642b0c1eb029dc7fcdc2fe0.
+Merged into master as a86974cf908175889634b9d6f4e434cfdbd2d814.
