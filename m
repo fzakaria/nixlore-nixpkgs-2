@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.importlib-metadata: 1.7.0 -> 3.4.0
-Date: Fri, 19 Feb 2021 12:50:30 +0000
-Message-ID: <113028.c782054842@nixpkgs.nixlore.dev>
-In-Reply-To: <113028@nixpkgs.nixlore.dev>
-References: <113028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zsjed: init at 0.3
+Date: Fri, 19 Feb 2021 13:36:07 +0000
+Message-ID: <112959.c782079581@nixpkgs.nixlore.dev>
+In-Reply-To: <112959@nixpkgs.nixlore.dev>
+References: <112959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113028#issuecomment-782054842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112959#issuecomment-782079581
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You forgot to squash the commits. Also gimp still requires this in a python 2 version. Can you keep a version around for it?
+> I think `nix.useSandbox` is enabled by default in NixOS, so that is already done
+
+yes it is.
+
+> I'm unsure what "relevant documentation" in this case might be
+
+Not relevant for simple packages.
