@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.tests: test overriding functions
-Date: Fri, 19 Feb 2021 09:12:21 +0000
-Message-ID: <112978.merged.1613725941@nixpkgs.nixlore.dev>
-In-Reply-To: <112978@nixpkgs.nixlore.dev>
-References: <112978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sourcetrail: fix darwin build
+Date: Fri, 19 Feb 2021 09:48:03 +0000
+Message-ID: <112795.c781963386@nixpkgs.nixlore.dev>
+In-Reply-To: <112795@nixpkgs.nixlore.dev>
+References: <112795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112978
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112795#issuecomment-781963386
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e47264608de0d8742a1c39feaa8e4f5637f9b18.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
