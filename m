@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradm: 3.1-201903191516 -> 3.1-202012071814
-Date: Fri, 19 Feb 2021 10:13:42 +0000
-Message-ID: <113675.patch.649022af568c@nixpkgs.nixlore.dev>
-In-Reply-To: <113675@nixpkgs.nixlore.dev>
-References: <113675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] subsurface: 4.9.6 -> 4.9.10
+Date: Fri, 19 Feb 2021 10:19:25 +0000
+Message-ID: <113676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113675/commits/649022af568cae6b936b97b81323a4479e2519f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113676
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/gradm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/os-specific/linux/gradm/default.nix b/pkgs/os-specific/linux/gradm/default.nix
-index cdfc91a68372..7d2660ad26e9 100644
---- a/pkgs/os-specific/linux/gradm/default.nix
-+++ b/pkgs/os-specific/linux/gradm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gradm";
--  version = "3.1-201903191516";
-+  version = "3.1-202012071814";
- 
-   src  = fetchurl {
-     url    = "http://grsecurity.net/stable/${pname}-${version}.tar.gz";
--    sha256 = "1wszqwaswcf08s9zbvnqzmmfdykyfcy16w8xjia20ypr7wwbd86k";
-+    sha256 = "sha256-ghl9P2IYsSHcJsVxJbFwfFS1CTZ2xLxdvyhdk/1OZG4=";
-   };
- 
-   nativeBuildInputs = [ bison flex ];
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113676
+base-commit: ad4db3f4d8ae54482c63c31c14921cb73953548d
