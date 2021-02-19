@@ -1,68 +1,31 @@
-From: "ilian" <ilian@tuta.io>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/steam: Add port forwarding options
-Date: Fri, 19 Feb 2021 19:15:38 +0000
-Message-ID: <113714.patch.be9d37e2f083@nixpkgs.nixlore.dev>
-In-Reply-To: <113714@nixpkgs.nixlore.dev>
-References: <113714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: fix link to docs
+Date: Fri, 19 Feb 2021 19:16:18 +0000
+Message-ID: <113715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113714/commits/be9d37e2f08386b880329d18d1e16c0be3d78ca1
-X-GitHub-Login: ilian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113715
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/steam.nix | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index 6e9b7729ad6d..025ef617f10e 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -12,7 +12,25 @@ let
-       else [ package32 ] ++ extraPackages32;
-   };
- in {
--  options.programs.steam.enable = mkEnableOption "steam";
-+  options.programs.steam = {
-+    enable = mkEnableOption "steam";
-+
-+    remotePlay.openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Open ports in the firewall for Steam Remote Play.
-+      '';
-+    };
-+
-+    dedicatedServer.openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Open ports in the firewall for Source Dedicated Server.
-+      '';
-+    };
-+  };
- 
-   config = mkIf cfg.enable {
-     hardware.opengl = { # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
-@@ -26,6 +44,18 @@ in {
-     hardware.steam-hardware.enable = true;
- 
-     environment.systemPackages = [ steam steam.run ];
-+
-+    networking.firewall = lib.mkMerge [
-+      (mkIf cfg.remotePlay.openFirewall {
-+        allowedTCPPorts = [ 27036 ];
-+        allowedUDPPortRanges = [ { from = 27031; to = 27036; } ];
-+      })
-+
-+      (mkIf cfg.dedicatedServer.openFirewall {
-+        allowedTCPPorts = [ 27015 ]; # SRCDS Rcon port
-+        allowedUDPPorts = [ 27015 ]; # Gameplay traffic
-+      })
-+    ];
-   };
- 
-   meta.maintainers = with maintainers; [ mkg20001 ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113715
+base-commit: 9816b99e71c3504b0b4c1f8b2e004148460029d4
