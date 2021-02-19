@@ -1,17 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove system config kernel parameter
-Date: Fri, 19 Feb 2021 21:18:04 +0000
-Message-ID: <113570.c782358362@nixpkgs.nixlore.dev>
-In-Reply-To: <113570@nixpkgs.nixlore.dev>
-References: <113570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.git: 3.2.0 -> 3.3.0; ocamlPackages.irmin: 2.4.0 -> 2.5.1
+Date: Fri, 19 Feb 2021 21:19:24 +0000
+Message-ID: <113717.merged.1613769564@nixpkgs.nixlore.dev>
+In-Reply-To: <113717@nixpkgs.nixlore.dev>
+References: <113717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113570#issuecomment-782358362
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113717
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't you think that unindenting the generated bash code will make it harder to read the resulting script (which can become necessary when e.g. debugging a system)?
-
-ah right, I trusted the editorconfig plugin to do the right thing when normalizing. Feel free to revert the relevant commit (0e8d7f9b3dabef47226a63654d4bba08aa438972) for now, its not the important part of this pr.
+Merged into master as 85c606d097f4b397cee6b5f751c65976eba8e8d8.
