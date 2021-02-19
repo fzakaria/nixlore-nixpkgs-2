@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pymysensors: init at 0.20.1
-Date: Fri, 19 Feb 2021 17:28:34 +0000
-Message-ID: <113706.c782221013@nixpkgs.nixlore.dev>
-In-Reply-To: <113706@nixpkgs.nixlore.dev>
-References: <113706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] bitcoin: 0.20.1 -> 0.21.0
+Date: Fri, 19 Feb 2021 17:29:50 +0000
+Message-ID: <113688.c782221752@nixpkgs.nixlore.dev>
+In-Reply-To: <113688@nixpkgs.nixlore.dev>
+References: <113688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113706#issuecomment-782221013
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113688#issuecomment-782221752
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python37Packages.getmac
-- python37Packages.pymysensors
-- python38Packages.getmac
-- python38Packages.pymysensors
-- python39Packages.getmac
-- python39Packages.pymysensors
+No reason at all. I just cherry-picked all related commits to this modification.
