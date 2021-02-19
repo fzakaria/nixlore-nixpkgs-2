@@ -1,18 +1,19 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: precompile all trampolines
-Date: Fri, 19 Feb 2021 18:52:26 +0000
-Message-ID: <113592.c782271468@nixpkgs.nixlore.dev>
-In-Reply-To: <113592@nixpkgs.nixlore.dev>
-References: <113592@nixpkgs.nixlore.dev>
+Subject: Re: bee and bee-clef systemd units contain unpatched paths
+Date: Fri, 19 Feb 2021 18:53:42 +0000
+Message-ID: <113697.c782272207@nixpkgs.nixlore.dev>
+In-Reply-To: <113697@nixpkgs.nixlore.dev>
+References: <113697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113592#issuecomment-782271468
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113697#issuecomment-782272207
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pulled in this patch and the libgccjit10 one, and I'm back to the problem with the dot character not triggering `company-complete` in `lsp-completion` mode *unless* I re-evaluate `lsp-completion.el`. 
+ok, my understanding of systemd, especially its user services, is clearly lacking. i'll try to catch up with them.
 
-Edit 0: I'm digging into this as it's a ridiculously niche bug.
-Edit 1: The problem is in [`lsp-completion--looking-back-trigger-characterp`](https://github.com/emacs-lsp/lsp-mode/blob/master/lsp-completion.el#L158). The native compiled version of that function is not working properly. I can put point after a period, then evaluate `(lsp-completion--looking-back-trigger-characterp '("." ":"))` and it returns `nil`. If I evaluate the body of the `defun` in the mini-buffer, it works properly.
+meanwhile, more detailed instructions would help, or examples of such services in nixpkgs, or pointers to docs that i should read.
+
+until i can test it myself, i'll just blindly patch the bee.service and bee-clef.service files and hope that it'll be enough.
