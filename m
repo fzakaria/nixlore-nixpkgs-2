@@ -1,31 +1,213 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dap: init at 3.10
-Date: Fri, 19 Feb 2021 12:54:51 +0000
-Message-ID: <113681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] 1password-gui: rename
+Date: Fri, 19 Feb 2021 12:54:52 +0000
+Message-ID: <113681.patch.cf70751ffcba@nixpkgs.nixlore.dev>
+In-Reply-To: <113681@nixpkgs.nixlore.dev>
+References: <113681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113681/commits/cf70751ffcba0ee3e5859a0dda659058d13e4aed
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113681
-base-commit: b8f6a927f74fe541053db20bdc3cd64e2a65273b
+ .../misc/1password-gui/default.nix            | 70 +++++++++++++++++++
+ .../applications/misc/1password-gui/update.sh |  5 ++
+ pkgs/tools/security/1password-gui/default.nix | 70 -------------------
+ pkgs/tools/security/1password-gui/update.sh   |  5 --
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 5 files changed, 76 insertions(+), 76 deletions(-)
+ create mode 100644 pkgs/applications/misc/1password-gui/default.nix
+ create mode 100755 pkgs/applications/misc/1password-gui/update.sh
+ delete mode 100644 pkgs/tools/security/1password-gui/default.nix
+ delete mode 100755 pkgs/tools/security/1password-gui/update.sh
+
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+new file mode 100644
+index 000000000000..709d16672098
+--- /dev/null
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -0,0 +1,70 @@
++{ lib, stdenv
++, fetchurl
++, appimageTools
++, makeWrapper
++, electron_11
++, openssl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "1password";
++  version = "0.9.12-3";
++
++  src = fetchurl {
++    url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
++    hash = "sha256-IK4BuZKM2U8vz7m8waJhoh3tQ539wGLcIDNiYGUou24=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  appimageContents = appimageTools.extractType2 {
++    name = "${pname}-${version}";
++    inherit src;
++  };
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = let
++    runtimeLibs = [
++      openssl.out
++      stdenv.cc.cc
++    ];
++  in ''
++    mkdir -p $out/bin $out/share/1password
++
++    # Applications files.
++    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
++
++    # Desktop file.
++    install -Dt $out/share/applications ${appimageContents}/${pname}.desktop
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++
++    # Icons.
++    cp -a ${appimageContents}/usr/share/icons $out/share
++
++    # Wrap the application with Electron.
++    makeWrapper "${electron_11}/bin/electron" "$out/bin/${pname}" \
++      --add-flags "$out/share/${pname}/resources/app.asar" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = with lib; {
++    description = "Multi-platform password manager";
++    longDescription = ''
++      1Password is a multi-platform package manager.
++
++      The Linux version is currently a development preview and can
++      only be used to search, view, and copy items. However items
++      cannot be created or edited.
++    '';
++    homepage = "https://1password.com/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ danieldk timstott ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/applications/misc/1password-gui/update.sh b/pkgs/applications/misc/1password-gui/update.sh
+new file mode 100755
+index 000000000000..7703aba99847
+--- /dev/null
++++ b/pkgs/applications/misc/1password-gui/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnused common-updater-scripts
++
++version="$(curl -sL https://onepassword.s3.amazonaws.com/linux/debian/dists/edge/main/binary-amd64/Packages | sed -r -n 's/^Version: (.*)-[0-9]+/\1/p' | head -n1)"
++update-source-version _1password-gui "$version"
+diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
+deleted file mode 100644
+index 709d16672098..000000000000
+--- a/pkgs/tools/security/1password-gui/default.nix
++++ /dev/null
+@@ -1,70 +0,0 @@
+-{ lib, stdenv
+-, fetchurl
+-, appimageTools
+-, makeWrapper
+-, electron_11
+-, openssl
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "1password";
+-  version = "0.9.12-3";
+-
+-  src = fetchurl {
+-    url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
+-    hash = "sha256-IK4BuZKM2U8vz7m8waJhoh3tQ539wGLcIDNiYGUou24=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  appimageContents = appimageTools.extractType2 {
+-    name = "${pname}-${version}";
+-    inherit src;
+-  };
+-
+-  dontUnpack = true;
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  installPhase = let
+-    runtimeLibs = [
+-      openssl.out
+-      stdenv.cc.cc
+-    ];
+-  in ''
+-    mkdir -p $out/bin $out/share/1password
+-
+-    # Applications files.
+-    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
+-
+-    # Desktop file.
+-    install -Dt $out/share/applications ${appimageContents}/${pname}.desktop
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
+-
+-    # Icons.
+-    cp -a ${appimageContents}/usr/share/icons $out/share
+-
+-    # Wrap the application with Electron.
+-    makeWrapper "${electron_11}/bin/electron" "$out/bin/${pname}" \
+-      --add-flags "$out/share/${pname}/resources/app.asar" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
+-  '';
+-
+-  passthru.updateScript = ./update.sh;
+-
+-  meta = with lib; {
+-    description = "Multi-platform password manager";
+-    longDescription = ''
+-      1Password is a multi-platform package manager.
+-
+-      The Linux version is currently a development preview and can
+-      only be used to search, view, and copy items. However items
+-      cannot be created or edited.
+-    '';
+-    homepage = "https://1password.com/";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ danieldk timstott ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/tools/security/1password-gui/update.sh b/pkgs/tools/security/1password-gui/update.sh
+deleted file mode 100755
+index 7703aba99847..000000000000
+--- a/pkgs/tools/security/1password-gui/update.sh
++++ /dev/null
+@@ -1,5 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnused common-updater-scripts
+-
+-version="$(curl -sL https://onepassword.s3.amazonaws.com/linux/debian/dists/edge/main/binary-amd64/Packages | sed -r -n 's/^Version: (.*)-[0-9]+/\1/p' | head -n1)"
+-update-source-version _1password-gui "$version"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 610aa013e4ae..2f7aad4ac445 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -619,7 +619,7 @@ in
+ 
+   _1password = callPackage ../applications/misc/1password { };
+ 
+-  _1password-gui = callPackage ../tools/security/1password-gui { };
++  _1password-gui = callPackage ../applications/misc/1password-gui { };
+ 
+   _6tunnel = callPackage ../tools/networking/6tunnel { };
+ 
