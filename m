@@ -1,28 +1,37 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] far2l: remove unused input
-Date: Fri, 19 Feb 2021 09:39:06 +0000
-Message-ID: <113674.patch.251eb0889e91@nixpkgs.nixlore.dev>
-In-Reply-To: <113674@nixpkgs.nixlore.dev>
-References: <113674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turbovnc: init at 2.2.5
+Date: Fri, 19 Feb 2021 09:39:07 +0000
+Message-ID: <113657.c781958684@nixpkgs.nixlore.dev>
+In-Reply-To: <113657@nixpkgs.nixlore.dev>
+References: <113657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113674/commits/251eb0889e915efdf3ad0bb353e1bd5d9ae978bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113657#issuecomment-781958684
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/far2l/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-index b414cbdd0ed4..87eaed975352 100644
---- a/pkgs/applications/misc/far2l/default.nix
-+++ b/pkgs/applications/misc/far2l/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, makeWrapper, cmake, pkg-config, wxGTK30, glib, pcre, m4, bash
-+{ lib, stdenv, fetchFromGitHub, makeWrapper, cmake, pkg-config, wxGTK30, glib, pcre, m4, bash
- , xdg-utils, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz, imagemagick
- , libuchardet, spdlog, xercesc, fmt, openssl, libssh, samba, neon, libnfs, libarchive }:
- 
+Result of `nixpkgs-review pr 113657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- turbovnc
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+turbovnc:
+
+perl is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/admin/turbovnc/default.nix:49:3:
+```
+   |
+49 |   buildInputs = [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
