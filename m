@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal: 1.8.0 -> 1.8.1
-Date: Fri, 19 Feb 2021 16:23:38 +0000
-Message-ID: <113632.c782181590@nixpkgs.nixlore.dev>
-In-Reply-To: <113632@nixpkgs.nixlore.dev>
-References: <113632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.twitterapi: init 2.6.6
+Date: Fri, 19 Feb 2021 16:23:56 +0000
+Message-ID: <113701.c782181795@nixpkgs.nixlore.dev>
+In-Reply-To: <113701@nixpkgs.nixlore.dev>
+References: <113701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113632#issuecomment-782181590
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113701#issuecomment-782181795
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests were already broken so SNAFU.
+Depends on #112854 for Python 3.9.
