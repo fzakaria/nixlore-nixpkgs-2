@@ -1,23 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Platform config improvements
-Date: Thu, 18 Feb 2021 22:02:34 +0000
-Message-ID: <105294.rc578775840@nixpkgs.nixlore.dev>
-In-Reply-To: <105294.patch.04f697320095@nixpkgs.nixlore.dev>
-References: <105294@nixpkgs.nixlore.dev> <105294.patch.04f697320095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Fri, 19 Feb 2021 00:37:01 +0000
+Message-ID: <105153.c781730933@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105294#discussion_r578775840
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-781730933
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-> @@ -187,6 +187,7 @@ stdenv.mkDerivation {
->        else if targetPlatform.isAlpha then "alpha"
->        else if targetPlatform.isVc4 then "vc4"
->        else if targetPlatform.isOr1k then "or1k"
-> +      else if targetPlatform.isRiscV then "lriscv"
+~~An automatic merge [failed](https://github.com/NixOS/nixpkgs/actions/runs/579899012).~~
 
-Did you test this? I tried to build NixOS on RISC-V a few months ago and I added "riscv" which seemed to work.
-I'm now rebasing my branch on top of master and I have a conflict here.
+3dab05726482e810d205cd140d8c3b7b98b357c4
