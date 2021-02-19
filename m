@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python36: 3.6.12 -> 3.6.13; python37: 3.7.9 -> 3.7.10; python27/38/39/310: fix CVE-2021-3177
-Date: Fri, 19 Feb 2021 01:23:45 +0000
-Message-ID: <113659.c781748828@nixpkgs.nixlore.dev>
-In-Reply-To: <113659@nixpkgs.nixlore.dev>
-References: <113659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 3.0.0 -> 3.0.1
+Date: Fri, 19 Feb 2021 01:40:51 +0000
+Message-ID: <113662.rc578866396@nixpkgs.nixlore.dev>
+In-Reply-To: <113662.patch.92f9b27c1273@nixpkgs.nixlore.dev>
+References: <113662@nixpkgs.nixlore.dev> <113662.patch.92f9b27c1273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113659#issuecomment-781748828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113662#discussion_r578866396
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for referencing the patch, I'll try to apply it and we'll see how it goes.
+> diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+> @@ -16,13 +16,13 @@
+> [...]
+> +  version = "3.0.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "containers";
+>      repo = "podman";
+>      rev = "v${version}";
+> -    sha256 = "1dsriw2vjzjaddxdhl3wbj2ppnsyi29f4bjwc8lzyz20wfwx4ay4";
+> +    sha256 = "sha256-+z28Z0KvaJa32+eTGFsNX8g/WVd3BohKoBnNPU/kpWM=";
+
+```suggestion
+    hash = "sha256-+z28Z0KvaJa32+eTGFsNX8g/WVd3BohKoBnNPU/kpWM=";
+```
