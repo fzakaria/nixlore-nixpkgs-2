@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.adb-shell: 0.3.0 -> 0.3.1
-Date: Fri, 19 Feb 2021 09:56:08 +0000
-Message-ID: <113393.rc579062558@nixpkgs.nixlore.dev>
-In-Reply-To: <113393.rc578075316@nixpkgs.nixlore.dev>
-References: <113393@nixpkgs.nixlore.dev> <113393.rc578075316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gambit: refactor
+Date: Fri, 19 Feb 2021 09:58:45 +0000
+Message-ID: <113405.c781969071@nixpkgs.nixlore.dev>
+In-Reply-To: <113405@nixpkgs.nixlore.dev>
+References: <113405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113393#discussion_r579062558
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113405#issuecomment-781969071
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
-> @@ -1,9 +1,21 @@
-> [...]
-> +, fetchFromGitHub
-> +, isPy3k
-> +, libusb1
-> +, mock
-> +, pyasn1
-> +, pycryptodome
-> +, pytestCheckHook
-> +, python
-
-Removed, thanks.
+Non-blocking, but asked downstream to release a new version https://github.com/gambit/gambit/issues/667 since it's been over 2 years.
