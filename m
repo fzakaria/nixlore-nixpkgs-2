@@ -1,21 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
-Date: Fri, 19 Feb 2021 00:02:23 +0000
-Message-ID: <112928.c781715346@nixpkgs.nixlore.dev>
-In-Reply-To: <112928@nixpkgs.nixlore.dev>
-References: <112928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapack: enable tests & remove python dependency
+Date: Fri, 19 Feb 2021 00:59:11 +0000
+Message-ID: <113021.c781739463@nixpkgs.nixlore.dev>
+In-Reply-To: <113021@nixpkgs.nixlore.dev>
+References: <113021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-781715346
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113021#issuecomment-781739463
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-burns as far as I can tell gcc stores those profile data in `.gcda` files
+If nobody has any objections and since this does not have any maintainer (and before anyone asks, no I won't add myself, I just want fewer things to depend on python2), I'll merge this in a few days.
 
-here is an example of such a file (hexdumped):
-https://gist.github.com/baloo/8e9285bfdf06ea34687f3c0e59cf9130
-
-I don't believe those are meant to be human readable.
-A single build of gcc produces 41MiB of such files.
+As for `-frecursive`: we didn't set the flag so far and @matthewbauer intended to enable the tests, so let's just keep that as is, actually enable the tests and hope for the best.
