@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subsurface: 4.9.6 -> 4.9.10
-Date: Fri, 19 Feb 2021 11:02:50 +0000
-Message-ID: <113676.merged.1613732570@nixpkgs.nixlore.dev>
-In-Reply-To: <113676@nixpkgs.nixlore.dev>
-References: <113676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gitlab: Clean config dir, switch to puma, split PreStart script and more
+Date: Fri, 19 Feb 2021 11:04:23 +0000
+Message-ID: <113635.r594080627@nixpkgs.nixlore.dev>
+In-Reply-To: <113635@nixpkgs.nixlore.dev>
+References: <113635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113676
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113635#pullrequestreview-594080627
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b310f4915d350853d66cf3cec2762a25e4168647.
+Justa few minor things I noticed. I didn't review the entire change in detail but I think this is a great change. Nice job!
