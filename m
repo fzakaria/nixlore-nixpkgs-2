@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.mcstatus: init at 5.1.1
-Date: Fri, 19 Feb 2021 14:58:02 +0000
-Message-ID: <113692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.asyncio-dgram: 1.1.1 -> 1.2.0
+Date: Fri, 19 Feb 2021 14:58:03 +0000
+Message-ID: <113692.patch.0fe18bce7432@nixpkgs.nixlore.dev>
+In-Reply-To: <113692@nixpkgs.nixlore.dev>
+References: <113692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113692/commits/0fe18bce743265e777faea889264e1334a559605
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for checking the status of Minecraft servers
-
-https://github.com/Dinnerbone/mcstatus
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113692
-base-commit: 40652f8603bc9dea36c1b4c1c64da5320fccc554
+ pkgs/development/python-modules/asyncio-dgram/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncio-dgram/default.nix b/pkgs/development/python-modules/asyncio-dgram/default.nix
+index 14c800f568b0..2360d170f38e 100644
+--- a/pkgs/development/python-modules/asyncio-dgram/default.nix
++++ b/pkgs/development/python-modules/asyncio-dgram/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "asyncio-dgram";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jsbronder";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1zkmjvq47zw2fsbnzhr5mh9rsazx0z1f8m528ash25jrxsza5crm";
++    sha256 = "sha256-wgcL/BdNjzitkkaGyRUQbW1uv1enLDnHk30YHClK58o=";
+   };
+ 
+   # OSError: AF_UNIX path too long
