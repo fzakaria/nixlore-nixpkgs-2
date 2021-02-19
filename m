@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_14: set knownVulnerabilities
-Date: Fri, 19 Feb 2021 22:19:23 +0000
-Message-ID: <113054.c782404984@nixpkgs.nixlore.dev>
-In-Reply-To: <113054@nixpkgs.nixlore.dev>
-References: <113054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: stop reading from /etc/systemd-mutable
+Date: Fri, 19 Feb 2021 22:25:36 +0000
+Message-ID: <112891.c782407893@nixpkgs.nixlore.dev>
+In-Reply-To: <112891@nixpkgs.nixlore.dev>
+References: <112891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054#issuecomment-782404984
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112891#issuecomment-782407893
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`20.09`: 38eaa62f28384bc5f6c394e2a99bd6a4913fc71f
+@arianvp Awesome, this is a great discovery! I'll investigate how this can be used.
+
+Maybe this can also help us to get rid of the other workarounds that we normally need to patch.
