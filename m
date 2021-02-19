@@ -1,17 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartmontools: drop mailutils dependency by default
-Date: Fri, 19 Feb 2021 10:37:28 +0000
-Message-ID: <113303.c781990782@nixpkgs.nixlore.dev>
-In-Reply-To: <113303@nixpkgs.nixlore.dev>
-References: <113303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.0.6574 -> 1.0.6659
+Date: Fri, 19 Feb 2021 12:30:18 +0000
+Message-ID: <113341.rc579150493@nixpkgs.nixlore.dev>
+In-Reply-To: <113341.rc577210457@nixpkgs.nixlore.dev>
+References: <113341@nixpkgs.nixlore.dev> <113341.rc577210457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113303#issuecomment-781990782
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113341#discussion_r579150493
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After reading the [documentation](https://www.smartmontools.org/browser/trunk/smartmontools/smartd.conf.5.in) and [code](https://github.com/smartmontools/smartmontools/blob/master/smartmontools), I've concluded that smartmontools doesn't use mailutils for any other purpose besides sending emails. In fact, it only uses the `mail(1)` command as the default mailer inside a simple [200 line shell script ](https://github.com/smartmontools/smartmontools/blob/master/smartmontools/smartd_warning.sh.in) and doesn't have any dependency on mailutils in particular.
+> diff --git a/pkgs/misc/emulators/ryujinx/updater.sh b/pkgs/misc/emulators/ryujinx/updater.sh
+> @@ -1,10 +1,33 @@
+> -#!/usr/bin/env nix-shell
+> -#!nix-shell -i bash -p curl jq common-updater-scripts dotnet-sdk_5
+> +#! /usr/bin/env nix-shell
+> +#! nix-shell -i bash -p common-updater-scripts nix-prefetch-git jq dotnet-sdk_5
 
-OK, that is good news. I use the NixOS smartd module on all my machines and I rely on receiving e-mail notifications in case of errors. My concern with this PR is that it might break that functionality. If you are certain that it doesn't, however, then I have no problem with the proposed changes.
+You are missing gnused.
