@@ -1,29 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Sat, 20 Feb 2021 03:55:58 +0000
-Message-ID: <105026.rc579589761@nixpkgs.nixlore.dev>
-In-Reply-To: <105026.patch.fe0d5a54c1d2@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev> <105026.patch.fe0d5a54c1d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
+Date: Sat, 20 Feb 2021 03:58:16 +0000
+Message-ID: <104712.rc579590057@nixpkgs.nixlore.dev>
+In-Reply-To: <104712.rc579194392@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev> <104712.rc579194392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#discussion_r579589761
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r579590057
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/tools/security/wordlists/dirbuster.nix b/pkgs/tools/security/wordlists/dirbuster.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +let
-> +  MacOSX-SDK = stdenvNoCC.mkDerivation rec {
-> +    pname = "MacOSX-SDK";
-> +    version = "11.0.0";
+> +    unzip -j $downloadedFile ${pname}-${version}/directory-list-\*.txt -d $out/share/${shared}
+> +  '';
 > +
-> +    # https://swscan.apple.com/content/catalogs/others/index-10.16.merged-1.sucatalog
-> +    src = fetchurl {
-> +      url = "http://swcdn.apple.com/content/downloads/58/37/001-75138-A_59RXKDS8YM/12ksm19hgzscfc7cau3yhecz4vpkps7wbq/CLTools_macOSNMOS_SDK.pkg";
+> +  passthru = { inherit shared; };
+> +
+> +  meta = with lib; {
+> +    homepage = "https://sourceforge.net/projects/dirbuster/";
+> +    license = licenses.gpl2;
 
-This link is now 404 🔍
-
-It should be http**s** either way.
+I noticed the software is GPL, but the wordlists included with dirbuster themselves seem to be a different license. They all have copyright headers with "Creative Commons Attribution-Share Alike 3.0"
