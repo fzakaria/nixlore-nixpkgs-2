@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.atpublic: 2.1.1 -> 2.1.3
-Date: Sat, 20 Feb 2021 08:08:08 +0000
-Message-ID: <113757.patch.7f9c38b53862@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.autopep8: 1.5.4 -> 1.5.5
+Date: Sat, 20 Feb 2021 08:08:09 +0000
+Message-ID: <113757.patch.2d207dfe914f@nixpkgs.nixlore.dev>
 In-Reply-To: <113757@nixpkgs.nixlore.dev>
 References: <113757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/7f9c38b53862897460faf2e8a79bcb4c39d5d38d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/2d207dfe914ff6204b2dff9051d7207ef1a0412e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/atpublic/default.nix | 4 ++--
+ pkgs/development/python-modules/autopep8/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
-index 41353598f895..f21733991044 100644
---- a/pkgs/development/python-modules/atpublic/default.nix
-+++ b/pkgs/development/python-modules/atpublic/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
+index c748c0cb8c1a..fa3482c07951 100644
+--- a/pkgs/development/python-modules/autopep8/default.nix
++++ b/pkgs/development/python-modules/autopep8/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "atpublic";
--  version = "2.1.1";
-+  version = "2.1.3";
-   disabled = !isPy3k;
+   pname = "autopep8";
+-  version = "1.5.4";
++  version = "1.5.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fa1d48bcb85bbed90f6ffee6936578f65ff0e93aa607397bd88eaeb408bd96d8";
-+    sha256 = "e0b274759bfbcb6eeb7c7b44a7a46391990a43ac77aa55359b075765b54d9f5d";
+-    sha256 = "d21d3901cb0da6ebd1e83fc9b0dfbde8b46afc2ede4fe32fbda0c7c6118ca094";
++    sha256 = "cae4bc0fb616408191af41d062d7ec7ef8679c7f27b068875ca3a9e2878d5443";
    };
  
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+   propagatedBuildInputs = [ pycodestyle toml ];
