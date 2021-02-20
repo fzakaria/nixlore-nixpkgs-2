@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deny: 0.8.5 -> 0.8.7
-Date: Sat, 20 Feb 2021 19:04:46 +0000
-Message-ID: <113814.patch.06e8cbf83f89@nixpkgs.nixlore.dev>
-In-Reply-To: <113814@nixpkgs.nixlore.dev>
-References: <113814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.3.5
+Date: Sat, 20 Feb 2021 19:09:18 +0000
+Message-ID: <113813.rc579695670@nixpkgs.nixlore.dev>
+In-Reply-To: <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
+References: <113813@nixpkgs.nixlore.dev> <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113814/commits/06e8cbf83f895d73c7d3084e18d361771ab4c886
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113813#discussion_r579695670
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+> @@ -23,16 +23,20 @@ mkDerivation rec {
+> [...]
+>  
+>    cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Release"
+>      "-DTDESKTOP_API_TEST=ON"
+> +    "-DDESKTOP_APP_USE_PACKAGED_GSL=OFF"
+>      "-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF"
+>      "-DDESKTOP_APP_USE_PACKAGED_VARIANT=OFF"
+> +    "-DTDESKTOP_USE_PACKAGED_TGVOIP=OFF"
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index ba126e57a145..ea7f01ada773 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.8.5";
-+  version = "0.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = pname;
-     rev = version;
--    sha256 = "01czsnhlvs78fpx1kpi75386657jmlrqpsj4474nxmgcs75igncx";
-+    sha256 = "sha256-LXc4PFJ1FbdF3yotqqOkhhe+MKGZ4sqJgxAvDml9GeA=";
-   };
- 
--  cargoSha256 = "1d5vh6cifkvqxmbgc2z9259q8879fjw016z959hfivv38rragqbr";
-+  cargoSha256 = "sha256-4FFyRhmMpzKmKrvU2bmGHWUnLAbTDU1bPv7RfhQfYeY=";
- 
-   doCheck = false;
- 
+Took it from here: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=kotatogram-desktop#n60
