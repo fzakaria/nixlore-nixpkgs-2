@@ -1,36 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.pyflunearyou: init at 2.0.0
-Date: Sat, 20 Feb 2021 18:27:15 +0000
-Message-ID: <113810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 1.8.4 -> 1.8.5
+Date: Sat, 20 Feb 2021 18:29:58 +0000
+Message-ID: <113805.c782728931@nixpkgs.nixlore.dev>
+In-Reply-To: <113805@nixpkgs.nixlore.dev>
+References: <113805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113805#issuecomment-782728931
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for retrieving UV-related information from Flu Near You
+Result of `nixpkgs-review pr 113805` at 467dd50c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/bachya/pyflunearyou
+  1 package built:
 
-This is a Home Assistant dependency.
+- argocd <https://gist.github.com/4230d2667839f87d21a2dd6752b82f9d>
 
-###### Things done
+  1 suggestion:
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/113810
-base-commit: b8ec6cfdd45b442ffae14447d1dbd7d87db47027
+`buildFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/applications/networking/cluster/argocd/default.nix:21:3:
+```
+   |
+21 |   buildFlagsArray = ''
+   |   ^
+```
