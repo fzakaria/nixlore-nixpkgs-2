@@ -1,15 +1,25 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: 1.1.1 -> 1.2.1
-Date: Sat, 20 Feb 2021 04:58:22 +0000
-Message-ID: <113181.closed.1613797102@nixpkgs.nixlore.dev>
-In-Reply-To: <113181@nixpkgs.nixlore.dev>
-References: <113181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: android: Fix prebuilt toolchain
+Date: Sat, 20 Feb 2021 05:30:34 +0000
+Message-ID: <113122.rc579599537@nixpkgs.nixlore.dev>
+In-Reply-To: <113122.rc575865499@nixpkgs.nixlore.dev>
+References: <113122@nixpkgs.nixlore.dev> <113122.rc575865499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113181
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#discussion_r579599537
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
+> @@ -50,9 +50,7 @@
+>        inherit lib;
+>        inherit (buildPackages)
+>          makeWrapper;
+> -      inherit (pkgs)
+> -        stdenv
+> -        runCommand wrapBintoolsWith wrapCCWith;
+> +      inherit pkgs;
+
+Friendly ping - are you able to fix the eval error?
