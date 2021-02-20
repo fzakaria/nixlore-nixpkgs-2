@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.hvac: 0.10.7 -> 0.10.8
-Date: Sat, 20 Feb 2021 08:08:44 +0000
-Message-ID: <113757.patch.02fd3b2c659c@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.importlib_resources: 3.3.0 -> 3.3.1
+Date: Sat, 20 Feb 2021 08:08:45 +0000
+Message-ID: <113757.patch.1f280eab73a7@nixpkgs.nixlore.dev>
 In-Reply-To: <113757@nixpkgs.nixlore.dev>
 References: <113757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/02fd3b2c659c95bc71ac020e3ee94e519afb728d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/1f280eab73a7c627622afd16a4719cd5b17bfefc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hvac/default.nix | 4 ++--
+ .../python-modules/importlib-resources/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hvac/default.nix b/pkgs/development/python-modules/hvac/default.nix
-index f7eb29484142..f67b5de7ee06 100644
---- a/pkgs/development/python-modules/hvac/default.nix
-+++ b/pkgs/development/python-modules/hvac/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
+index 22c05e3319c6..ccb2190cf045 100644
+--- a/pkgs/development/python-modules/importlib-resources/default.nix
++++ b/pkgs/development/python-modules/importlib-resources/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "hvac";
--  version = "0.10.7";
-+  version = "0.10.8";
+   pname = "importlib_resources";
+-  version = "3.3.0";
++  version = "3.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6ee2ba6002f11151472fa873b6637d902fc6045a2193aea08b39ae8147c230ba";
-+    sha256 = "cd74138994b1b99cdb75d34aadfd900352b3170bfc31c5e4cc0ff63eaa731cf9";
+-    sha256 = "7b51f0106c8ec564b1bef3d9c588bc694ce2b92125bbb6278f4f2f5b54ec3592";
++    sha256 = "0ed250dbd291947d1a298e89f39afcc477d5a6624770503034b72588601bcc05";
    };
  
-   propagatedBuildInputs = [ requests six ];
+   nativeBuildInputs = [ setuptools_scm toml ];
