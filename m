@@ -1,22 +1,21 @@
-From: "tmountain" <tmountain@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fairymax: enable clang/darwin build
-Date: Sat, 20 Feb 2021 14:26:06 +0000
-Message-ID: <113728.rc579663720@nixpkgs.nixlore.dev>
-In-Reply-To: <113728.rc579598409@nixpkgs.nixlore.dev>
-References: <113728@nixpkgs.nixlore.dev> <113728.rc579598409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-iotcentral: 4.0.0 -> 4.1.0
+Date: Sat, 20 Feb 2021 14:26:08 +0000
+Message-ID: <113783.c782685074@nixpkgs.nixlore.dev>
+In-Reply-To: <113783@nixpkgs.nixlore.dev>
+References: <113783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113728#discussion_r579663720
-X-GitHub-Login: tmountain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113783#issuecomment-782685074
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/fairymax/default.nix b/pkgs/games/fairymax/default.nix
-> @@ -34,7 +34,6 @@ stdenv.mkDerivation rec {
->      '';
->      license = lib.licenses.free ;
->      maintainers = [lib.maintainers.raskin];
-> -    platforms = lib.platforms.linux;
+Result of `nixpkgs-review pr 113783` at 9992929a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Should work, as it's a simple compile on a single file. I pushed the change.
+  3 packages built:
+
+- azure-cli <https://gist.github.com/0d24b85017518cc8e10406f4da343369>
+- python37Packages.azure-mgmt-iotcentral <https://gist.github.com/7e7e338ac3fb9ff9299df4de267f53db>
+- python38Packages.azure-mgmt-iotcentral <https://gist.github.com/36ed5cf5b6c4aaa24ea2c396c1a082f0>
