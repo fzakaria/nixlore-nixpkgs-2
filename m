@@ -1,90 +1,21 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spacevim: fix #110407
-Date: Sat, 20 Feb 2021 11:26:18 +0000
-Message-ID: <113762.c782610079@nixpkgs.nixlore.dev>
-In-Reply-To: <113762@nixpkgs.nixlore.dev>
-References: <113762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aqualogic: 2.3 -> 2.5
+Date: Sat, 20 Feb 2021 11:26:25 +0000
+Message-ID: <113763.c782610098@nixpkgs.nixlore.dev>
+In-Reply-To: <113763@nixpkgs.nixlore.dev>
+References: <113763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113762#issuecomment-782610079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113763#issuecomment-782610098
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113762` at b76056ae run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113763` at 23d566de run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- spacevim <https://gist.github.com/5461646efd03e80dbcbc2c46e2ac4a04>
-
-  3 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/editors/spacevim/default.nix:35:15:
-```
-   |
-35 |   patches = [ ./helptags.patch ];
-   |               ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/editors/spacevim/default.nix:30:3:
-```
-   |
-30 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/editors/spacevim/default.nix:37:3:
-```
-   |
-37 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 113762` at b76056ae run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- spacevim <https://gist.github.com/633a1e531a4f62508f8dd27a9cdf73f1>
-
-  3 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/editors/spacevim/default.nix:35:15:
-```
-   |
-35 |   patches = [ ./helptags.patch ];
-   |               ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/editors/spacevim/default.nix:30:3:
-```
-   |
-30 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/editors/spacevim/default.nix:37:3:
-```
-   |
-37 |   installPhase = ''
-   |   ^
-```
+- python37Packages.aqualogic <https://gist.github.com/a7d86be165519966de129c685d47c64c>
+- python38Packages.aqualogic <https://gist.github.com/46ee761d5ac9581f8b02eb2ad198258b>
+- python39Packages.aqualogic <https://gist.github.com/4e9aa6221da29c5f9f8677e68e9a760b>
