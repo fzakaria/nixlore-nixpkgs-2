@@ -1,31 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adb-enhanced: init at 2.5.9
-Date: Sat, 20 Feb 2021 22:56:38 +0000
-Message-ID: <113839.rc579720209@nixpkgs.nixlore.dev>
-In-Reply-To: <113839.patch.5590b2bacd48@nixpkgs.nixlore.dev>
-References: <113839@nixpkgs.nixlore.dev> <113839.patch.5590b2bacd48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: disable asm on aarch64-darwin
+Date: Sat, 20 Feb 2021 22:57:49 +0000
+Message-ID: <113752.rc579720375@nixpkgs.nixlore.dev>
+In-Reply-To: <113752.rc579719754@nixpkgs.nixlore.dev>
+References: <113752@nixpkgs.nixlore.dev> <113752.rc579719754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113839#discussion_r579720209
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113752#discussion_r579720375
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/adb-enhanced/default.nix b/pkgs/development/python-modules/adb-enhanced/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  pname = "adb-enhanced";
-> +  version = "2.5.9";
-> +
-> +  disabled = pythonOlder "3.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ashishb";
-> +    repo = "adb-enhanced";
+> diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+> @@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
+>      ++ lib.optional enableCapabilities libcap;
+>  
+>    configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ]
+> -   ++ lib.optional stdenv.hostPlatform.isMusl "--disable-asm";
+> +   ++ lib.optional stdenv.hostPlatform.isMusl "--disable-asm"
+> +   ++ lib.optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) "--disable-asm"; # https://dev.gnupg.org/T5157
 
-```suggestion
-    repo = pname;
-```
-
-Not a blocker.
+Amended.
