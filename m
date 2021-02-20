@@ -1,39 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-mgmt-storage: 16.0.0 -> 17.0.0
-Date: Sat, 20 Feb 2021 14:15:26 +0000
-Message-ID: <113784.patch.5c51b3f5cf6f@nixpkgs.nixlore.dev>
-In-Reply-To: <113784@nixpkgs.nixlore.dev>
-References: <113784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.twinkly-client: init at 0.0.2
+Date: Sat, 20 Feb 2021 14:16:18 +0000
+Message-ID: <113785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113784/commits/5c51b3f5cf6feb0f3322a9fee72d10216497e8ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113785
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python module to communicate with Twinkly LED strings
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index 2f1032c2bb9b..6f14ce174cd2 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -8,14 +8,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "16.0.0";
-+  version = "17.0.0";
-   pname = "azure-mgmt-storage";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "2f9d714d9722b1ef4bac6563676612e6e795c4e90f6f3cd323616fdadb0a99e5";
-+    sha256 = "c0e3fd99028d98c80dddabe1c22dfeb3d694e5c1393c6de80766eb240739e4bc";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/dr1rrb/py-twinkly-client
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113785
+base-commit: b8ec6cfdd45b442ffae14447d1dbd7d87db47027
