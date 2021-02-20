@@ -1,23 +1,53 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enable automerge in GitHub settings?
-Date: Sat, 20 Feb 2021 02:02:47 +0000
-Message-ID: <113354.c782521603@nixpkgs.nixlore.dev>
-In-Reply-To: <113354@nixpkgs.nixlore.dev>
-References: <113354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pragha: init at 1.3.4
+Date: Sat, 20 Feb 2021 03:21:09 +0000
+Message-ID: <113356.c782548970@nixpkgs.nixlore.dev>
+In-Reply-To: <113356@nixpkgs.nixlore.dev>
+References: <113356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113354#issuecomment-782521603
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113356#issuecomment-782548970
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 The GitHub settings let you pick which CI checks are required before auto-merge.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-The problem that if you make _all_ checks required, then you can no longer merge things where some checks fail/timeout.  This is a problem for things like the darwin checks.
+Result of `nixpkgs-review pr 113356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you instead make only some checks required, then I think auto-merge might merge the PR before all the checks have finished running.  There may be times you are actually really interested in the result of darwin ofborg.
+1 package built:
 
-Also, @domenkozar points out that if you make checks required, you can no longer commit directly to `master`.  (I'm assuming this means without making a PR.)
+- pragha
 
-Personally I feel like this is probably a good thing, but I imagine it might break some people's workflow, so we'd probably have to think long and hard about that before making this change.
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+pragha:
+
+A likely typo in `CPPFLAGS` argument was found, did you mean `CFLAGS` or `CXXFLAGS`?
+
+Near pkgs/applications/audio/pragha/default.nix:86:3:
+```
+   |
+86 |   CPPFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-typo.md
+desktop-file-utils is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/audio/pragha/default.nix:57:3:
+```
+   |
+57 |   buildInputs = with gst_all_1; [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+Unused argument: `which`.
+Near pkgs/applications/audio/pragha/default.nix:14:3:
+```
+   |
+14 | , which
+   |   ^
+```
