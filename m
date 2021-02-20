@@ -1,19 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/62] [treewide]: drop some packages that have been broken for over a year
-Date: Sat, 20 Feb 2021 14:11:29 +0000
-Message-ID: <106625.c782679714@nixpkgs.nixlore.dev>
+Date: Sat, 20 Feb 2021 16:20:27 +0000
+Message-ID: <106625.c782708653@nixpkgs.nixlore.dev>
 In-Reply-To: <106625@nixpkgs.nixlore.dev>
 References: <106625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625#issuecomment-782679714
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106625#issuecomment-782708653
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->(perhaps we should move conversation into a separate issue/RFC)
->
->I have a concern that it would make it harder to take advantage of previous packaging attempts. Perhaps a broken package only needs some tweaks to unbreak but removing it would make the past attempt harder to find.
+> (perhaps we should move conversation into a separate issue/RFC)
+> 
+> I have a concern that it would make it harder to take advantage of previous packaging attempts. Perhaps a broken package only needs some tweaks to unbreak but removing it would make the past attempt harder to find.
 
-Hm. Maybe it makes sense to create a separate nixpkgs-attic or something repository, with all the expressions that have been dropped?… But I am not going to write these scripts anytime soon.
+I think there is an easy fix. We could add the commit where a package was removed in the message of `nixpkgs/pkgs/top-level/aliases.nix` so that when somebody wants to repackage it, they could just checkout this commit.
