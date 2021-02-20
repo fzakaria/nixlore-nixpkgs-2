@@ -1,53 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pragha: init at 1.3.4
-Date: Sat, 20 Feb 2021 03:21:09 +0000
-Message-ID: <113356.c782548970@nixpkgs.nixlore.dev>
-In-Reply-To: <113356@nixpkgs.nixlore.dev>
-References: <113356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 1.1.1 -> 1.2.1
+Date: Sat, 20 Feb 2021 04:58:22 +0000
+Message-ID: <113181.closed.1613797102@nixpkgs.nixlore.dev>
+In-Reply-To: <113181@nixpkgs.nixlore.dev>
+References: <113181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113356#issuecomment-782548970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113181
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 113356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- pragha
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-pragha:
-
-A likely typo in `CPPFLAGS` argument was found, did you mean `CFLAGS` or `CXXFLAGS`?
-
-Near pkgs/applications/audio/pragha/default.nix:86:3:
-```
-   |
-86 |   CPPFLAGS = [ "-DHAVE_PARANOIA_NEW_INCLUDES" ];
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-typo.md
-desktop-file-utils is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/audio/pragha/default.nix:57:3:
-```
-   |
-57 |   buildInputs = with gst_all_1; [
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
-Unused argument: `which`.
-Near pkgs/applications/audio/pragha/default.nix:14:3:
-```
-   |
-14 | , which
-   |   ^
-```
+Closed without merging.
