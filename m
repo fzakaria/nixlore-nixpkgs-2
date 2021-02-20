@@ -1,25 +1,32 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hol: 10 -> 14
-Date: Sat, 20 Feb 2021 16:03:01 +0000
-Message-ID: <113724.c782705800@nixpkgs.nixlore.dev>
-In-Reply-To: <113724@nixpkgs.nixlore.dev>
-References: <113724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abseil-cpp: Factor out version specific attrs
+Date: Sat, 20 Feb 2021 16:05:02 +0000
+Message-ID: <113796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113724#issuecomment-782705800
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113796
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-> If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-> 
-> Result of `nixpkgs-review pr 113724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package built:
-> 
-> The following issues got detected with the above build packages.
-> Please fix at least the ones listed with your changed packages:
-> hol:
+###### Motivation for this change
+This is an attempt at solving the issues with abseil-cpp described described in #110323 and #107846 by providing multiple versions of the package.
 
-okay, gotta fix the dot
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113796
+base-commit: ea395846971659c9fd01d82c76ae863badb07149
