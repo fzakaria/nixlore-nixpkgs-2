@@ -1,27 +1,72 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyflume: init at 0.6.2
-Date: Sat, 20 Feb 2021 17:57:32 +0000
-Message-ID: <113802.c782723505@nixpkgs.nixlore.dev>
-In-Reply-To: <113802@nixpkgs.nixlore.dev>
-References: <113802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 1.11.2 -> 1.16.0
+Date: Sat, 20 Feb 2021 17:58:41 +0000
+Message-ID: <113803.c782723714@nixpkgs.nixlore.dev>
+In-Reply-To: <113803@nixpkgs.nixlore.dev>
+References: <113803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113802#issuecomment-782723505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113803#issuecomment-782723714
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113802` at 412690ab run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113803` at 4b1655f4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  1 package built:
 
-- python39Packages.pyflume
+- sumneko-lua-language-server <https://gist.github.com/bc7bd7233792439b68915fe33b19bd97>
 
-  5 packages built:
+  2 suggestions:
 
-- python37Packages.pyflume <https://gist.github.com/3e16b034f1c0fc02bdaef23e777b9ba7>
-- python37Packages.ratelimit <https://gist.github.com/fa931626bcf11052052f3439f05ea6d0>
-- python38Packages.pyflume <https://gist.github.com/0e68f2adc19048ff9c1c4b7aa07f6a8e>
-- python38Packages.ratelimit <https://gist.github.com/45e01dd71620c6e1f8b8c6428f80c0f2>
-- python39Packages.ratelimit <https://gist.github.com/708b5d7cc0bc99c737bad6e770547a3d>
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`ninjaFlags` cannot contain spaces, please use `ninjaFlagsArray` in Bash.
+
+Near pkgs/development/tools/sumneko-lua-language-server/default.nix:24:3:
+```
+   |
+24 |   ninjaFlags = [
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/sumneko-lua-language-server/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 113803` at 4b1655f4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sumneko-lua-language-server <https://gist.github.com/d6ac00086845d6f0778e424ed1d756fc>
+
+  2 suggestions:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`ninjaFlags` cannot contain spaces, please use `ninjaFlagsArray` in Bash.
+
+Near pkgs/development/tools/sumneko-lua-language-server/default.nix:24:3:
+```
+   |
+24 |   ninjaFlags = [
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/sumneko-lua-language-server/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
