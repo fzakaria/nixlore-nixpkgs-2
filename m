@@ -1,21 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teslajsonpy: fix tests
-Date: Sat, 20 Feb 2021 09:38:36 +0000
-Message-ID: <113736.r594734824@nixpkgs.nixlore.dev>
-In-Reply-To: <113736@nixpkgs.nixlore.dev>
-References: <113736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aqualogic: 2.3 -> 2.5
+Date: Sat, 20 Feb 2021 09:48:59 +0000
+Message-ID: <113763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113736#pullrequestreview-594734824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113763
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please update to [0.13.0](https://github.com/zabuldon/teslajsonpy/releases/tag/v0.13.0) in an additional commit of this PR?
+###### Motivation for this change
+Update to latest upstream release 2.5
 
-0.13.0 was release a couple of hours after this PR.
+###### Things done
 
-And it would be nice if you edit the commit messages to start with `python3Packages.teslajsonpy:`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Thank you.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113763
+base-commit: 5e19a1f495a323dd9763d9534c22337461350e59
