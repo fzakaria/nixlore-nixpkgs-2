@@ -1,28 +1,19 @@
 From: "equill" <equill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sbcl: Small fixes around the phase definitions
-Date: Sat, 20 Feb 2021 09:35:53 +0000
-Message-ID: <113390.rc579630943@nixpkgs.nixlore.dev>
-In-Reply-To: <113390.rc577573183@nixpkgs.nixlore.dev>
-References: <113390@nixpkgs.nixlore.dev> <113390.rc577573183@nixpkgs.nixlore.dev>
+Date: Sat, 20 Feb 2021 09:45:10 +0000
+Message-ID: <113390.c782596657@nixpkgs.nixlore.dev>
+In-Reply-To: <113390@nixpkgs.nixlore.dev>
+References: <113390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113390#discussion_r579630943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113390#issuecomment-782596657
 X-GitHub-Login: equill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/sbcl/common.nix b/pkgs/development/compilers/sbcl/common.nix
-> @@ -22,11 +22,7 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [texinfo];
->  
-> -  patchPhase = ''
-> -    echo '"${version}.nixos"' > version.lisp-expr
+I'm confused by the issue with substituting 'mmacosx-version-min=10.4' - that string doesn't exist in that file, so the substitution failure is valid. It hasn't existed in that file at least since 2.0.8, though it's present in the x86 (non-64) and ppc variants of this file.
+What confuses me is why it's turned up as a warning now, when it didn't (and I assume should have) previously. I'm guessing it's because the Nixos build system only just acquired this feature.
+I'll remove that substitution as another historical artifact, unless anybody points out what I missed.
 
-I see what you mean.
-I was about to revert that part, but it didn't seem to cause a problem with the build, so I checked how it's used.
-In (doc/GIT-WORKFLOW.MD)[https://github.com/sbcl/sbcl/blob/master/doc/GIT-WORKFLOW.md] it says that this ceased to be useful after switching from CVS to a decentralised, branching VCS.
-Thus, "in Git workflow, version.lisp-expr no longer exists in the repository, nor is the version number prepended to commit messages." 
-There's more explanation in that file, but the upshot is that its use is deprecated if you're building from `git`.
-`doc/GIT-WORKFLOW.md` is about 10 years old, and `sbc/default.nix` dates back 11 years to 2009, so I think this is a historical artifact that's survived until now simply because it didn't break anything.
+Now double-checking the gcc/cc issue, which I suspect to be the same thing, and then I'll see if I can figure out what broke `fricas`.
