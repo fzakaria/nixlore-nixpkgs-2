@@ -1,13 +1,13 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pipewire: 0.3.18 -> 0.3.21
-Date: Sat, 20 Feb 2021 11:50:58 +0000
-Message-ID: <110615.rc579646474@nixpkgs.nixlore.dev>
+Date: Sat, 20 Feb 2021 12:40:07 +0000
+Message-ID: <110615.rc579651980@nixpkgs.nixlore.dev>
 In-Reply-To: <110615.rc579241759@nixpkgs.nixlore.dev>
 References: <110615@nixpkgs.nixlore.dev> <110615.rc579241759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r579646474
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110615#discussion_r579651980
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.bool;
 > +        default = true;
 
-@minijackson suggestion sounds reasonable to me. that would prevent pulling in pipewire into a system when not even being used.
+fixed in https://github.com/NixOS/nixpkgs/pull/113772
