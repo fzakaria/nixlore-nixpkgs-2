@@ -1,51 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.flufl_i18n: 3.1.4 -> 3.1.5
-Date: Sat, 20 Feb 2021 07:44:41 +0000
-Message-ID: <113755.c782580746@nixpkgs.nixlore.dev>
-In-Reply-To: <113755@nixpkgs.nixlore.dev>
-References: <113755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python36: 3.6.12 -> 3.6.13; python37: 3.7.9 -> 3.7.10; python27/38/39/310: fix CVE-2021-3177
+Date: Sat, 20 Feb 2021 07:44:42 +0000
+Message-ID: <113659.rc579617066@nixpkgs.nixlore.dev>
+In-Reply-To: <113659.patch.b94dc44b7e1e@nixpkgs.nixlore.dev>
+References: <113659@nixpkgs.nixlore.dev> <113659.patch.b94dc44b7e1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113755#issuecomment-782580746
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113659#discussion_r579617066
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113755` at c66d4ebf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -225,7 +225,7 @@ in with passthru; stdenv.mkDerivation {
+>    ] ++ optionals (isPy36) [
+>      # Backport a fix for ctypes.util.find_library.
+>      ./3.6/find_library.patch
+> -  ] ++ optionals (isPy38 || isPy39 || isPy310) [
+> +  ] ++ optionals (isPy27 || isPy38 || isPy39 || isPy310) [
 
-  10 packages built:
-
-- mailman
-- python37Packages.flufl_i18n <https://gist.github.com/dabd0c7bcc00ec93dae0111cae56e593>
-- python37Packages.mailman <https://gist.github.com/f227ddc920a865a095d5d4ba9fe3b3e6>
-- python37Packages.mailman-hyperkitty <https://gist.github.com/4b6733ebc7801a8bd8fbe24ffdba5b1e>
-- python38Packages.flufl_i18n <https://gist.github.com/c60a9feee7b694647fae3b6da6504284>
-- python38Packages.mailman <https://gist.github.com/c27c476cbae7c11d5fd75f0d2fb9a841>
-- python38Packages.mailman-hyperkitty <https://gist.github.com/ffcb8dfbdf86d99802f603e8d813332f>
-- python39Packages.flufl_i18n <https://gist.github.com/111386af2b1866cecf7b0dc84c75fa78>
-- python39Packages.mailman <https://gist.github.com/7b8a8beec12595968c0d5f7fb20b276a>
-- python39Packages.mailman-hyperkitty <https://gist.github.com/c334c1e35acc7f8c2cfb9a69f8c3aad7>
-
-  2 suggestions:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license
-
-Near pkgs/development/python-modules/flufl/i18n.nix:9:3:
-```
-  |
-9 |   doCheck = false;
-  |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/flufl/i18n.nix:9:3:
-```
-  |
-9 |   doCheck = false;
-  |   ^
-```
+This expression is not used by Python 2.
