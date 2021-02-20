@@ -1,27 +1,33 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krapslog: init at 0.1.2
-Date: Sat, 20 Feb 2021 13:40:19 +0000
-Message-ID: <113748.rc579658751@nixpkgs.nixlore.dev>
-In-Reply-To: <113748.rc579596841@nixpkgs.nixlore.dev>
-References: <113748@nixpkgs.nixlore.dev> <113748.rc579596841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webcamoid: 8.7.1 -> 8.8.0
+Date: Sat, 20 Feb 2021 13:42:00 +0000
+Message-ID: <113779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113748#discussion_r579658751
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113779
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/krapslog/default.nix b/pkgs/tools/misc/krapslog/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = "krapslog-rs";
-> +    rev = "${version}";
-> +    sha256 = "1yllvy3z3115aqxhnjn9rq2z67rgf2w53naygnl6ixpjhpafcr3k";
-> +  };
-> +
-> +  cargoSha256 = "05gvl6yiyibcdscdf9a6k28xizdr5kfqbhynfbjny2hpqqjmnxzl";
-> +
-> +  nativeBuildInputs = [ ];
+###### Motivation for this change
 
-Thanks for reviewing.
+Update akvcam virtual camera driver and webcamoid app
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113779
+base-commit: 7a47055a0f00b224e9fc4d555834b2dea66dcfa8
