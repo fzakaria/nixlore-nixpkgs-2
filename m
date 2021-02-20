@@ -1,52 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gomuks: 0.2.2 -> 0.2.3
-Date: Sat, 20 Feb 2021 10:58:26 +0000
-Message-ID: <113760.c782606347@nixpkgs.nixlore.dev>
-In-Reply-To: <113760@nixpkgs.nixlore.dev>
-References: <113760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] keycloak 11.0.3 -> 12.0.3
+Date: Sat, 20 Feb 2021 11:00:32 +0000
+Message-ID: <113765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113760#issuecomment-782606347
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113765
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113760` at 830a5fc7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Backport #111132 and #113357 to stable.
 
-  1 package built:
+###### Things done
 
-- gomuks <https://gist.github.com/3fbe0be674fc40bfa4b7af149fbe4272>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/networking/instant-messengers/gomuks/default.nix:57:5:
-```
-   |
-57 |     license = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 113760` at 830a5fc7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gomuks <https://gist.github.com/66182b13909dd84e82c19f0c46ec463a>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/networking/instant-messengers/gomuks/default.nix:57:5:
-```
-   |
-57 |     license = licenses.gpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113765
+base-commit: 38eaa62f28384bc5f6c394e2a99bd6a4913fc71f
