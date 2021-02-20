@@ -1,22 +1,19 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make derivation fix error message on missing pname or version
-Date: Sat, 20 Feb 2021 19:49:34 +0000
-Message-ID: <113774.rc579700667@nixpkgs.nixlore.dev>
-In-Reply-To: <113774.rc579696999@nixpkgs.nixlore.dev>
-References: <113774@nixpkgs.nixlore.dev> <113774.rc579696999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cointop: 1.6.0 -> 1.6.2
+Date: Sat, 20 Feb 2021 19:51:16 +0000
+Message-ID: <113821.c782739885@nixpkgs.nixlore.dev>
+In-Reply-To: <113821@nixpkgs.nixlore.dev>
+References: <113821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113774#discussion_r579700667
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113821#issuecomment-782739885
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -91,6 +91,7 @@ in rec {
->  
->      , ... } @ attrs:
->  
-> +      assert !lib.hasAttr "name" attrs -> lib.assertMsg (lib.hasAttrs [ "pname" "version" ] attrs ) "Derivation needs a pname and a version";
+Result of `nixpkgs-review pr 113821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed ? https://github.com/NixOS/nixpkgs/blob/b239ace3264d5ed92ab13dd45087db3345da8e6e/pkgs/stdenv/generic/make-derivation.nix#L192
+  1 package built:
+
+- cointop
