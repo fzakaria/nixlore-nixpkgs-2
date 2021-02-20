@@ -1,31 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bzip2: add homepage + changelog
-Date: Sat, 20 Feb 2021 19:10:51 +0000
-Message-ID: <113815.patch.10fafe98ffed@nixpkgs.nixlore.dev>
-In-Reply-To: <113815@nixpkgs.nixlore.dev>
-References: <113815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.3.5
+Date: Sat, 20 Feb 2021 19:15:08 +0000
+Message-ID: <113813.rc579696605@nixpkgs.nixlore.dev>
+In-Reply-To: <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
+References: <113813@nixpkgs.nixlore.dev> <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113815/commits/10fafe98ffed5a39c682265979bbc80273f961d1
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113813#discussion_r579696605
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/bzip2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+> @@ -23,16 +23,20 @@ mkDerivation rec {
+> [...]
+>    ];
+>  
+>    qtWrapperArgs = [
+>      "--prefix PATH : ${xdg-utils}/bin"
+>    ];
+>  
+>    cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Release"
 
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index 245441c760bf..da37cf9fbd8c 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
-@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "High-quality data compression program";
-+    homepage = "https://www.sourceware.org/bzip2";
-+    changelog = "https://sourceware.org/git/?p=bzip2.git;a=blob;f=CHANGES;hb=HEAD";
-     license = licenses.bsdOriginal;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ mic92 ];
+Isn't it automatically set by Nix?
