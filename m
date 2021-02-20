@@ -1,31 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component-packages
-Date: Sat, 20 Feb 2021 17:41:26 +0000
-Message-ID: <113802.patch.412690ab43fa@nixpkgs.nixlore.dev>
-In-Reply-To: <113802@nixpkgs.nixlore.dev>
-References: <113802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sumneko-lua-language-server: 1.11.2 -> 1.16.0
+Date: Sat, 20 Feb 2021 17:43:14 +0000
+Message-ID: <113803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113802/commits/412690ab43fac88704b50838b6d97f21ca4965fb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113803
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3c244696f1fc..537d137f7873 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -264,7 +264,7 @@
-     "flick_electric" = ps: with ps; [ ]; # missing inputs: PyFlick
-     "flo" = ps: with ps; [ aioflo ];
-     "flock" = ps: with ps; [ ];
--    "flume" = ps: with ps; [ ]; # missing inputs: pyflume
-+    "flume" = ps: with ps; [ pyflume ];
-     "flunearyou" = ps: with ps; [ ]; # missing inputs: pyflunearyou
-     "flux" = ps: with ps; [ ];
-     "flux_led" = ps: with ps; [ flux-led ];
+Sumneko had some issues with intermediate releases (and the version numbering changes quite quickly), but this latest release seems solid
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113803
+base-commit: 6d771e5330157de230a8431577edb20a8733112b
