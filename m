@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmware-horizon-client crashes upon attempting to connect
-Date: Sat, 20 Feb 2021 04:20:10 +0000
-Message-ID: <109312.c782556941@nixpkgs.nixlore.dev>
-In-Reply-To: <109312@nixpkgs.nixlore.dev>
-References: <109312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-mock: 3.3.1 -> 3.5.1
+Date: Sat, 20 Feb 2021 10:37:35 +0000
+Message-ID: <109430.merged.1613817455@nixpkgs.nixlore.dev>
+In-Reply-To: <109430@nixpkgs.nixlore.dev>
+References: <109430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109312#issuecomment-782556941
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109430
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how you're getting it to crash, can you describe your setup briefly (WM/DE, default browser, type of login supported on the server you're using) and ill see if it happens on my end?
+Merged into python-unstable as dc15c834dcf6aa67192193361cde3ee1a37aa165.
