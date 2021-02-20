@@ -1,21 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.twinkly-client: init at 0.0.2
-Date: Sat, 20 Feb 2021 14:30:26 +0000
-Message-ID: <113785.c782689344@nixpkgs.nixlore.dev>
-In-Reply-To: <113785@nixpkgs.nixlore.dev>
-References: <113785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyvolumio: init 0.1.3
+Date: Sat, 20 Feb 2021 14:30:27 +0000
+Message-ID: <113788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113785#issuecomment-782689344
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113788
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113785` at 2d7784c9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python module to control Volumio
 
-  3 packages built:
+https://github.com/OnFreund/PyVolumio
 
-- python37Packages.twinkly-client <https://gist.github.com/829508c816cebb5992896e9090cf21d5>
-- python38Packages.twinkly-client <https://gist.github.com/e0bd529dce49c76cbf75b8fabc37648a>
-- python39Packages.twinkly-client <https://gist.github.com/0f8d716343f077d6abb02c87b4ceb08e>
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113788
+base-commit: e1eb2c16b99d83d69fd9a8d8e73fb1f385189c51
