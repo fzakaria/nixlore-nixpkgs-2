@@ -1,66 +1,38 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] dwl: 0.1 -> 0.2
-Date: Sat, 20 Feb 2021 09:19:38 +0000
-Message-ID: <113761.patch.7dc5a5c96c13@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] libofx: 0.9.15 -> 0.10.0
+Date: Sat, 20 Feb 2021 09:19:39 +0000
+Message-ID: <113761.patch.4cc0d67280e2@nixpkgs.nixlore.dev>
 In-Reply-To: <113761@nixpkgs.nixlore.dev>
 References: <113761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/7dc5a5c96c13db6ad7b5375d9c6a02c6e945c237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/4cc0d67280e28f9cefeb6de3f2cb891559ec303e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/dwl/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libofx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
-index 9a56f865c348..52c0a6ae04d1 100644
---- a/pkgs/applications/window-managers/dwl/default.nix
-+++ b/pkgs/applications/window-managers/dwl/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , fetchFromGitHub
- , pkg-config
-+, libinput
- , libxcb
- , libxkbcommon
- , wayland
-@@ -15,27 +16,32 @@
+diff --git a/pkgs/development/libraries/libofx/default.nix b/pkgs/development/libraries/libofx/default.nix
+index 10197bd8db09..f46a20394646 100644
+--- a/pkgs/development/libraries/libofx/default.nix
++++ b/pkgs/development/libraries/libofx/default.nix
+@@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "dwl";
--  version = "0.1";
-+  version = "0.2";
+   pname = "libofx";
+-  version = "0.9.15";
++  version = "0.10.0";
  
    src = fetchFromGitHub {
-     owner = "djpohly";
+     owner = "LibOFX";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "QoKaeF5DbSX0xciwc/0VKpubn/001cJjoZ+UzVDX4qE=";
-+    sha256 = "gUaFTkpIQDswEubllMgvxPfCaEYFO7mODzjPyW7XsGQ=";
+     rev = version;
+-    sha256 = "1jx56ma351p8af8dvavygjwf6ipa7qbgq7bpdsymwj27apdnixfy";
++    sha256 = "sha256-gdLh5ZUciN4FCJwTCaJSKJ5RjXgNDXnDOUWkyTZwf2c=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-+    libinput
-     libxcb
-     libxkbcommon
-     wayland
-     wayland-protocols
-     wlroots
--  ] ++ lib.optionals enable-xwayland [ xwayland libX11 ];
-+  ] ++ lib.optionals enable-xwayland [
-+    libX11
-+    xwayland
-+  ];
- 
-   # Allow users to set their own list of patches
-   inherit patches;
- 
-+  # Last line of config.mk enables XWayland
-   prePatch = lib.optionalString enable-xwayland ''
-     sed -i -e '$ s|^#||' config.mk
-   '';
+   preConfigure = "./autogen.sh";
