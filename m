@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsclite: 1.9.0 -> 1.9.1
-Date: Sat, 20 Feb 2021 01:05:12 +0000
-Message-ID: <113741.patch.6cac5b99f203@nixpkgs.nixlore.dev>
-In-Reply-To: <113741@nixpkgs.nixlore.dev>
-References: <113741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-local: 1.0.20 -> 1.0.21
+Date: Sat, 20 Feb 2021 01:06:15 +0000
+Message-ID: <113609.merged.1613783175@nixpkgs.nixlore.dev>
+In-Reply-To: <113609@nixpkgs.nixlore.dev>
+References: <113609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113741/commits/6cac5b99f2031449f70282d0d90c70248ff5ca35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113609
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pcsclite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index 1d874a16da64..3d966c575cf2 100644
---- a/pkgs/tools/security/pcsclite/default.nix
-+++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pcsclite";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   outputs = [ "bin" "out" "dev" "doc" "man" ];
- 
-   src = fetchurl {
-     url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
--    sha256 = "1y9f9zipnrmgiw0mxrvcgky8vfrcmg6zh40gbln5a93i2c1x8j01";
-+    sha256 = "sha256-c8R4m3h2qDOnD0k82iFlXf6FaJ2bfilwHCQyduVeaDo=";
-   };
- 
-   patches = [ ./no-dropdir-literals.patch ];
+Merged into master as a343107f341b204780a6209d58d2f88761dbd244.
