@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-tools: 2020.2.1 -> 2020.2.2
-Date: Sat, 20 Feb 2021 22:06:32 +0000
-Message-ID: <113836.patch.cf01dc5cbd32@nixpkgs.nixlore.dev>
-In-Reply-To: <113836@nixpkgs.nixlore.dev>
-References: <113836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysqltuner: add password list to output
+Date: Sat, 20 Feb 2021 22:07:11 +0000
+Message-ID: <113798.rc579715394@nixpkgs.nixlore.dev>
+In-Reply-To: <113798.patch.4f1e0c7ec06b@nixpkgs.nixlore.dev>
+References: <113798@nixpkgs.nixlore.dev> <113798.patch.4f1e0c7ec06b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113836/commits/cf01dc5cbd325e278f16fabc98143b6c12df3e2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113798#discussion_r579715394
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/mysqltuner/default.nix b/pkgs/tools/misc/mysqltuner/default.nix
+> @@ -14,14 +14,19 @@ stdenv.mkDerivation rec {
+> [...]
+>    installPhase = ''
+> -    mkdir -p $out/bin
+> -    install -m0755 mysqltuner.pl $out/bin/mysqltuner
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/bin"
+> +    install -Dm 0755 mysqltuner.pl "$out/bin/mysqltuner"
+> +    install -Dm 0644 basic_passwords.txt "$out/bin/basic_passwords.txt"
 
-diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
-index 57e836d8f4ed..91841dab50b1 100644
---- a/pkgs/development/tools/go-tools/default.nix
-+++ b/pkgs/development/tools/go-tools/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "go-tools";
--  version = "2020.2.1";
-+  version = "2020.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "dominikh";
-     repo = "go-tools";
-     rev = version;
--    sha256 = "0a1a4dhz33grwg892436bjhgp8sygrg8yhdhy8dh6i3l6n9dalfh";
-+    sha256 = "sha256-wTdAbzZmPAPLvdOvonkZtDNdy2Kg6ewn/COirSFhae4=";
-   };
- 
--  vendorSha256 = "081p008sb3lkc8j6sa6n42qi04za4a631kihrd4ca6aigwkgl3ak";
-+  vendorSha256 = "sha256-Uw36Jn9RGcVIyzDOMIwi6hMQsSDWKG0kYpOOpREANyA=";
- 
-   doCheck = false;
- 
+You are sure this should go under bin? Isn't share or var more appropriate?
