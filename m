@@ -1,15 +1,24 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shebangs of some perl packages have several duplicates
-Date: Sat, 20 Feb 2021 17:14:53 +0000
-Message-ID: <113330.c782717331@nixpkgs.nixlore.dev>
-In-Reply-To: <113330@nixpkgs.nixlore.dev>
-References: <113330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartmontools: drop mailutils dependency by default
+Date: Sat, 20 Feb 2021 17:58:06 +0000
+Message-ID: <113303.rc579687675@nixpkgs.nixlore.dev>
+In-Reply-To: <113303.rc578056256@nixpkgs.nixlore.dev>
+References: <113303@nixpkgs.nixlore.dev> <113303.rc578056256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113330#issuecomment-782717331
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113303#discussion_r579687675
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks @veprbl @aanderse for all the help! I have submitted a PR changing `addToSearchPath`, it seems like the sensible option. Assuming it does not break anything, of course. If the change works well, I will undo the unnecessary `shortenPerlShebang`.
+> diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
+> @@ -23,15 +22,17 @@ in stdenv.mkDerivation rec {
+>      sha256 = "1mlc25sd5rgj5xmzcllci47inmfdw7cp185fday6hc9rwqkqmnaw";
+>    };
+>  
+> -  patches = [ ./smartmontools.patch ];
+> +  patches = [
+> +    # fixes darwin build
+
+Today I learned
