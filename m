@@ -1,37 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.pyflunearyou: init at 2.0.0
-Date: Sat, 20 Feb 2021 18:48:05 +0000
-Message-ID: <113810.c782731510@nixpkgs.nixlore.dev>
-In-Reply-To: <113810@nixpkgs.nixlore.dev>
-References: <113810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.3.5
+Date: Sat, 20 Feb 2021 19:00:55 +0000
+Message-ID: <113813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113810#issuecomment-782731510
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113813
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113810` at e72ee226 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  6 packages built:
+Many new features and bugfixes: https://github.com/kotatogram/kotatogram-desktop/releases/tag/k1.3.5
 
-- python37Packages.aiocache <https://gist.github.com/d07e29050a28c9fcfd41acd9e5353599>
-- python37Packages.pyflunearyou <https://gist.github.com/1e07e2b4745110540e02acebfb6874de>
-- python38Packages.aiocache <https://gist.github.com/c7ef8ee20a14b4b05e86a37d4a221a37>
-- python38Packages.pyflunearyou <https://gist.github.com/be9e9df8f294e5bfd2542a9166dce567>
-- python39Packages.aiocache <https://gist.github.com/9dd63127fd062433903f39a158c756d1>
-- python39Packages.pyflunearyou <https://gist.github.com/ffc69c183418c67773a42b6682d9b907>
+Based on AUR recipe: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=kotatogram-desktop
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 113810` at e72ee226 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  6 packages built:
-
-- python37Packages.aiocache <https://gist.github.com/ab3604fb1f84985de15c23cefa97ab9f>
-- python37Packages.pyflunearyou <https://gist.github.com/17b53fe4d716aeb2b1efe056cfc5b399>
-- python38Packages.aiocache <https://gist.github.com/5f2d417491de950efffdfec1470dde99>
-- python38Packages.pyflunearyou <https://gist.github.com/52a6d3405002cb1a3dcfeac54a65d2d6>
-- python39Packages.aiocache <https://gist.github.com/f825bc77db9bf55f1a897326c67bce3c>
-- python39Packages.pyflunearyou <https://gist.github.com/f1fe885d8bfe80338aa8359032368dd5>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113813
+base-commit: 2210eb352bca997658dd3d7221ec6f3f7b8db457
