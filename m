@@ -1,21 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "414owen" <414owen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cornice: 5.0.3 -> 5.1.0
-Date: Sat, 20 Feb 2021 03:46:39 +0000
-Message-ID: <113749.c782552748@nixpkgs.nixlore.dev>
-In-Reply-To: <113749@nixpkgs.nixlore.dev>
-References: <113749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cen64: init at unstable-2020-02-20
+Date: Sat, 20 Feb 2021 03:53:00 +0000
+Message-ID: <113750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113749#issuecomment-782552748
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113750
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113749` at 82376ee8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+cen64 is an emulator that's useful for n64 development
 
-- python37Packages.cornice <https://gist.github.com/0b65b62dbb16536da555a3db925ed08a>
-- python38Packages.cornice <https://gist.github.com/f8c9316acd1fc107f139ede0d2aad4ea>
-- python39Packages.cornice <https://gist.github.com/bcf86ae682622052051f35d38c3fc8eb>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113750
+base-commit: e59a33db58feb4d4c0c58cee6d859a85324110dc
