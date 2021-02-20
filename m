@@ -1,31 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xandikos: 0.2.3 -> 0.2.5
-Date: Sat, 20 Feb 2021 16:39:09 +0000
-Message-ID: <113795.r594766648@nixpkgs.nixlore.dev>
-In-Reply-To: <113795@nixpkgs.nixlore.dev>
-References: <113795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysqltuner: add password list to output
+Date: Sat, 20 Feb 2021 16:47:34 +0000
+Message-ID: <113798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113795#pullrequestreview-594766648
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113798
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/113517
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113795#issuecomment-782711599)
-- [ ] all depending packages build
-- [x] tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-113795]$ ./results/xandikos/bin/xandikos -d .
-WARNING:root:default user principal /user/ does not exist. Run xandikos with --autocreate?
-INFO:root:Listening on localhost:8080
-======== Running on http://localhost:8080 ========
-(Press CTRL+C to quit)[...]
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Update looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113798
+base-commit: 037936b7a307c7399cf0f3d9fabe37ea5b0b8534
