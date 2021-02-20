@@ -1,25 +1,33 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix missing timespec_get on darwin
-Date: Sat, 20 Feb 2021 18:18:21 +0000
-Message-ID: <113754.c782726994@nixpkgs.nixlore.dev>
-In-Reply-To: <113754@nixpkgs.nixlore.dev>
-References: <113754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geant4: 10.7.0 -> 10.7.1
+Date: Sat, 20 Feb 2021 18:19:24 +0000
+Message-ID: <113808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113754#issuecomment-782726994
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113808
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR needs to target `staging` (I can help you with that if you want).
+###### Motivation for this change
 
-I've updated it to only target `aarch64-darwin` stdenv to avoid any rebuilds any allow it to target `master` instead. Let me know if you'd still like me to retarget `staging`.
+Updating to fix Qt packaging and get the latest patch version (and datasets)
 
-> And could you please document the reason for this PR a bit better (also in the commit message)? I.e. does this fix the build on aarch64-darwin or is it something else (/more).
+###### Things done
 
-Expanded the comment and the a commit message.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> And did you verify that this doesn't break x86_64-darwin?
-
-Not even touching `x86_64-darwin` with the latest update to be 100% sure.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113808
+base-commit: 6d771e5330157de230a8431577edb20a8733112b
