@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.Flask-JWT-Extended: 3.25.0 -> 3.25.1
-Date: Sat, 20 Feb 2021 09:20:48 +0000
-Message-ID: <113761.patch.e93ea6bc21eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.flower: 0.9.5 -> 0.9.7
+Date: Sat, 20 Feb 2021 09:20:49 +0000
+Message-ID: <113761.patch.80fced7f2d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <113761@nixpkgs.nixlore.dev>
 References: <113761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/e93ea6bc21eb0bb47718e28704ae3289c29daf5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/80fced7f2d6b60ffebbcbd175bf794cc53e6c43d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/flask-jwt-extended/default.nix | 4 ++--
+ pkgs/development/python-modules/flower/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-jwt-extended/default.nix b/pkgs/development/python-modules/flask-jwt-extended/default.nix
-index 580cd1f89f7b..dd018d84a6d3 100644
---- a/pkgs/development/python-modules/flask-jwt-extended/default.nix
-+++ b/pkgs/development/python-modules/flask-jwt-extended/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/flower/default.nix b/pkgs/development/python-modules/flower/default.nix
+index 605d08d1258e..09368552966f 100644
+--- a/pkgs/development/python-modules/flower/default.nix
++++ b/pkgs/development/python-modules/flower/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "Flask-JWT-Extended";
--  version = "3.25.0";
-+  version = "3.25.1";
+   pname = "flower";
+-  version = "0.9.5";
++  version = "0.9.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b2e4dba91661e4697b30269106386c2b29e416a00d9ff66b26c462edddc10078";
-+    sha256 = "bbf4467f41c56cf1fd8a5870d2556f419c572aad2b4085757581c3f9b4d7767a";
+-    sha256 = "171zckhk9ni14f1d82wf62hhciy0gx13fd02sr9m9qlj50fnv4an";
++    sha256 = "cf27a254268bb06fd4972408d0518237fcd847f7da4b4cd8055e228150ace8f3";
    };
  
-   propagatedBuildInputs = [ dateutil flask pyjwt werkzeug ];
+   postPatch = ''
