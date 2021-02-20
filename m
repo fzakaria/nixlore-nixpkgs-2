@@ -1,15 +1,26 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_adoptopenjdk-bin:_11.0.9_->_11.0.10,_15.0.1_->_?= =?utf-8?q?15.0.2,_8.0.272_->_8.0=E2=80=A6?=
-Date: Sat, 20 Feb 2021 07:12:37 +0000
-Message-ID: <113120.c782576802@nixpkgs.nixlore.dev>
-In-Reply-To: <113120@nixpkgs.nixlore.dev>
-References: <113120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
+Date: Sat, 20 Feb 2021 07:33:05 +0000
+Message-ID: <113382.rc579615755@nixpkgs.nixlore.dev>
+In-Reply-To: <113382.patch.84d6dfc4aa22@nixpkgs.nixlore.dev>
+References: <113382@nixpkgs.nixlore.dev> <113382.patch.84d6dfc4aa22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113120#issuecomment-782576802
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382#discussion_r579615755
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.  Please rebase on `staging` because this PR triggers mass-rebuilds.
+> diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+> @@ -75,13 +75,12 @@ buildPythonPackage rec {
+>      preDistPhases+=" pytestcachePhase"
+>    '';
+>  
+> -  pythonImportsCheck = [
+> -    "pytest"
+> -  ];
+> +  pythonImportsCheck = [ "pytest" ];
+
+Please undo this change.
+Having items on a separate line is preferable as it makes merge conflicts easier to resolve.
