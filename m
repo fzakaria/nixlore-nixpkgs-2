@@ -1,33 +1,48 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netdata: remove unused imports, fix suggestions
-Date: Sat, 20 Feb 2021 10:33:43 +0000
-Message-ID: <113764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netdata: remove unused imports, fix suggestions
+Date: Sat, 20 Feb 2021 10:33:44 +0000
+Message-ID: <113764.patch.df790a962678@nixpkgs.nixlore.dev>
+In-Reply-To: <113764@nixpkgs.nixlore.dev>
+References: <113764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113764/commits/df790a9626787df163dfc378cb49d8fb3f552226
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow on to #113738, just fixing suggestions highlighted during the review - does not impact the build
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113764
-base-commit: 62a94d2c40c8b3dc333fcd2b7a4c0018373379a1
+ pkgs/tools/system/netdata/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index 6fd15d3d20d7..09050868826c 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkg-config
+ , CoreFoundation, IOKit, libossp_uuid
+-, curl, libcap,  libuuid, lm_sensors, zlib, fetchpatch
++, curl, libcap,  libuuid, lm_sensors, zlib
+ , nixosTests
+ , withCups ? false, cups
+ , withDBengine ? true, libuv, lz4, judy
+@@ -36,6 +36,8 @@ in stdenv.mkDerivation rec {
+     ++ optionals withSsl [ openssl.dev ];
+ 
+   patches = [
++    # required to prevent plugins from relying on /etc
++    # and /var
+     ./no-files-in-etc-and-var.patch
+   ];
+ 
+@@ -77,7 +79,7 @@ in stdenv.mkDerivation rec {
+   meta = {
+     description = "Real-time performance monitoring tool";
+     homepage = "https://www.netdata.cloud/";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.lethalman ];
+   };
