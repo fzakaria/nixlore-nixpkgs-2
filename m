@@ -1,42 +1,36 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] spidermonkey: use LLVM 11
-Date: Sat, 20 Feb 2021 08:07:37 +0000
-Message-ID: <113757.patch.87768f2fed8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] man: 2.9.3 -> 2.9.4
+Date: Sat, 20 Feb 2021 08:07:38 +0000
+Message-ID: <113757.patch.e7cf30d1920e@nixpkgs.nixlore.dev>
 In-Reply-To: <113757@nixpkgs.nixlore.dev>
 References: <113757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/87768f2fed8f0e5c39fcb2333c3397e4455f64b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/e7cf30d1920e800ecbc875c42bb7c5981ba52da6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that rustc has moved to LLVM 11, this prevent needing to build two LLVM
-versions.
 ---
- pkgs/development/interpreters/spidermonkey/78.nix | 4 ++--
+ pkgs/tools/misc/man-db/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
-index 81ebcedf7bc0..e04069f6aecc 100644
---- a/pkgs/development/interpreters/spidermonkey/78.nix
-+++ b/pkgs/development/interpreters/spidermonkey/78.nix
-@@ -15,7 +15,7 @@
- , rustc
- , rust-cbindgen
- , yasm
--, llvmPackages
-+, llvmPackages_11
- , nspr
- }:
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index 44cb6962b8e6..4ac11aa62c1b 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, pkg-config, libpipeline, db, groff, libiconv, makeWrapper, buildPackages }:
  
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoconf213
-     cargo
--    llvmPackages.llvm # for llvm-objdump
-+    llvmPackages_11.llvm # for llvm-objdump
-     perl
-     pkg-config
-     python3
+ stdenv.mkDerivation rec {
+-  name = "man-db-2.9.3";
++  name = "man-db-2.9.4";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/man-db/${name}.tar.xz";
+-    sha256 = "1f4palf5bdyf3f8sa0981cqxn9cjcr2pz53ngrrsybb9n0da2nps";
++    sha256 = "sha256-tmyZ7frRatkoyIn4fPdjgCY8FgkyPCgLOp5pY/2xZ1Y=";
+   };
+ 
+   outputs = [ "out" "doc" ];
