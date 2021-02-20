@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.hdbscan: 0.8.26 -> 0.8.27
-Date: Sat, 20 Feb 2021 08:08:40 +0000
-Message-ID: <113757.patch.0e44e904ab45@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.hickle: 4.0.1 -> 4.0.4
+Date: Sat, 20 Feb 2021 08:08:41 +0000
+Message-ID: <113757.patch.78b38d2d7e83@nixpkgs.nixlore.dev>
 In-Reply-To: <113757@nixpkgs.nixlore.dev>
 References: <113757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/0e44e904ab45b56833667524be8a631532246177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/78b38d2d7e8353810dacbdc21135e9fcde39e28d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hdbscan/default.nix | 4 ++--
+ pkgs/development/python-modules/hickle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 6ee76e5271a7..6e381794cff5 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
+index 0806573d7bec..036122f702b4 100644
+--- a/pkgs/development/python-modules/hickle/default.nix
++++ b/pkgs/development/python-modules/hickle/default.nix
+@@ -19,12 +19,12 @@
  
  buildPythonPackage rec {
-   pname = "hdbscan";
--  version = "0.8.26";
-+  version = "0.8.27";
+   pname   = "hickle";
+-  version = "4.0.1";
++  version = "4.0.4";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0zlj2y42f0hrklviv21j9m895259ad8273dxgh7b44702781r9l1";
-+    sha256 = "e3a418d0d36874f7b6a1bf0b7461f3857fc13a525fd48ba34caed2fe8973aa26";
+-    sha256 = "fcf2c4f9e4b7f0d9dae7aa6c59a58473884017875d3b17898d56eaf8a9c1da96";
++    sha256 = "0d35030a76fe1c7fa6480088cde932689960ed354a2539ffaf5f3c90c578c06f";
    };
  
-   checkInputs = [ nose ];
+   postPatch = ''
