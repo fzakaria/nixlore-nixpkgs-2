@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.Eve: 1.1.4 -> 1.1.5
-Date: Sat, 20 Feb 2021 09:20:46 +0000
-Message-ID: <113761.patch.89fed49290d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.eventlet: 0.30.0 -> 0.30.1
+Date: Sat, 20 Feb 2021 09:20:47 +0000
+Message-ID: <113761.patch.ec8766ae1ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <113761@nixpkgs.nixlore.dev>
 References: <113761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/89fed49290d067b79476dca3ab969c2e5a3e2f97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/ec8766ae1ab2f0834176eb586fa75aad6e6be9fe
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eve/default.nix | 4 ++--
+ pkgs/development/python-modules/eventlet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eve/default.nix b/pkgs/development/python-modules/eve/default.nix
-index 4d5c6173cd79..32f531e4ff59 100644
---- a/pkgs/development/python-modules/eve/default.nix
-+++ b/pkgs/development/python-modules/eve/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
+index 93b058859858..9966dd81d2ee 100644
+--- a/pkgs/development/python-modules/eventlet/default.nix
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "Eve";
--  version = "1.1.4";
-+  version = "1.1.5";
+   pname = "eventlet";
+-  version = "0.30.0";
++  version = "0.30.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3a057277bba7144a0c15ab8c737dc8a1002e87e7284847aa011ce122e353418e";
-+    sha256 = "5647ee7dd6e063b967276e49f564cd4f96decdd0a218482bdf86c404a2be1fbf";
+-    sha256 = "19d6f3aa9525221ba60d0ec31b570508021af7ad5497fb77f77501fe9a7c34d3";
++    sha256 = "d00649a7e17de0bcddff1a96311ed3baf1b295b3223d4b71aceafe7b45e6d6f8";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ dnspython greenlet monotonic six ]
