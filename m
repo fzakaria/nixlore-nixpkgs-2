@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.gradient: 1.4.0 -> 1.4.2
-Date: Sat, 20 Feb 2021 08:08:39 +0000
-Message-ID: <113757.patch.38ea50f73573@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.hdbscan: 0.8.26 -> 0.8.27
+Date: Sat, 20 Feb 2021 08:08:40 +0000
+Message-ID: <113757.patch.0e44e904ab45@nixpkgs.nixlore.dev>
 In-Reply-To: <113757@nixpkgs.nixlore.dev>
 References: <113757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/38ea50f73573804591f1032ce42da9b9fb00368f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113757/commits/0e44e904ab45b56833667524be8a631532246177
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gradient/default.nix | 4 ++--
+ pkgs/development/python-modules/hdbscan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
-index 14df3b882bba..c4c6e3b356c6 100644
---- a/pkgs/development/python-modules/gradient/default.nix
-+++ b/pkgs/development/python-modules/gradient/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+index 6ee76e5271a7..6e381794cff5 100644
+--- a/pkgs/development/python-modules/hdbscan/default.nix
++++ b/pkgs/development/python-modules/hdbscan/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "gradient";
--  version = "1.4.0";
-+  version = "1.4.2";
+   pname = "hdbscan";
+-  version = "0.8.26";
++  version = "0.8.27";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "15s21945hg342195ig7nchap5mdnsw931iis92pr7hy8ff0rks3n";
-+    sha256 = "2ed10db306d4c8632b7d04d71d44a04331a6e80e5ebab7296a98e67e8a50fb71";
+-    sha256 = "0zlj2y42f0hrklviv21j9m895259ad8273dxgh7b44702781r9l1";
++    sha256 = "e3a418d0d36874f7b6a1bf0b7461f3857fc13a525fd48ba34caed2fe8973aa26";
    };
  
-   postPatch = ''
+   checkInputs = [ nose ];
