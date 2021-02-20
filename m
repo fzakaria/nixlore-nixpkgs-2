@@ -1,29 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wpa_supplicant: allow both imperative and declarative networks
-Date: Sat, 20 Feb 2021 00:30:14 +0000
-Message-ID: <113716.c782477917@nixpkgs.nixlore.dev>
-In-Reply-To: <113716@nixpkgs.nixlore.dev>
-References: <113716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: 0.7.1 -> 0.7.2
+Date: Sat, 20 Feb 2021 00:30:20 +0000
+Message-ID: <113740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113716#issuecomment-782477917
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113740
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this should be solved at wpa_gui side not at wpa_supplicant side
+###### Motivation for this change
+https://github.com/alacritty/alacritty/releases/tag/v0.7.2
 
-The thing is, both `wpa_cli` and `wpa_gui` send a `SAVE_CONFIG` to `wpa_supplicant` with a payload, so the actual logic regarding how changes are persisted is implement in `wpa_supplicant`. Or am I misunderstanding the approach you're thinking of? :) 
+###### Things done
 
-> It is against declarative nature of the service if config is read from an external file
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Yes. OTOH I think that a boundary of declarativity is reached: while I like to configure frequently used networks declaratively, I don't want to rebuild my system for let's say a hotel wifi.
-
-Would you prefer a solution where this behavior is opt-in?
-
-> It may crash if the external file is incorrectly formatted et
-
-That's a valid concern!
-
-Please note that I don't expect this to be merged kinda soon. This was mostly intended as an "experiment" for now. Before this hits upstream master, a few more people should review this (especially the C patch). To give this some kind of basic test coverage, I'll use this on my laptop for now to see if I encounter any issues.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113740
+base-commit: cb2bce709f4767db4b38e3920d0baa35336c4c57
