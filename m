@@ -1,31 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 20 Feb 2021 15:23:04 +0000
-Message-ID: <113793.patch.e81a4a4f9fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <113793@nixpkgs.nixlore.dev>
-References: <113793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.canopen: 1.2.0 -> 1.2.1
+Date: Sat, 20 Feb 2021 15:23:17 +0000
+Message-ID: <113792.c782697942@nixpkgs.nixlore.dev>
+In-Reply-To: <113792@nixpkgs.nixlore.dev>
+References: <113792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113793/commits/e81a4a4f9fcbf9f6778c0f766f198bbec5a1ac5e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113792#issuecomment-782697942
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 113792` at 3560fcbf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3c244696f1fc..d972276d4314 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -865,7 +865,7 @@
-     "travisci" = ps: with ps; [ ]; # missing inputs: TravisPy
-     "trend" = ps: with ps; [ numpy ];
-     "tts" = ps: with ps; [ aiohttp-cors mutagen ];
--    "tuya" = ps: with ps; [ ]; # missing inputs: tuyaha
-+    "tuya" = ps: with ps; [ tuyaha ];
-     "twentemilieu" = ps: with ps; [ ]; # missing inputs: twentemilieu
-     "twilio" = ps: with ps; [ aiohttp-cors twilio ];
-     "twilio_call" = ps: with ps; [ aiohttp-cors twilio ];
+  3 packages built:
+
+- python37Packages.canopen <https://gist.github.com/1a81d996da2315e9ee9c2ba328d5f6b5>
+- python38Packages.canopen <https://gist.github.com/f0a18f13e93c8f89056ac838008edc50>
+- python39Packages.canopen <https://gist.github.com/14a81629ae953746b574a45781ba23e5>
