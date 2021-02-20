@@ -1,32 +1,41 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spacevim: fix #110407
-Date: Sat, 20 Feb 2021 09:33:31 +0000
-Message-ID: <113762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spacevim: fix #110407
+Date: Sat, 20 Feb 2021 09:33:32 +0000
+Message-ID: <113762.patch.b76056aebcdd@nixpkgs.nixlore.dev>
+In-Reply-To: <113762@nixpkgs.nixlore.dev>
+References: <113762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113762/commits/b76056aebcdddf7e68170a57314c4c6afd599d49
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix bug in derivation
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113762
-base-commit: 5e19a1f495a323dd9763d9534c22337461350e59
+ pkgs/applications/editors/spacevim/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
+index c32130986b84..88d185732402 100644
+--- a/pkgs/applications/editors/spacevim/default.nix
++++ b/pkgs/applications/editors/spacevim/default.nix
+@@ -1,5 +1,5 @@
+ { ripgrep, git, fzf, makeWrapper, vim_configurable, vimPlugins, fetchFromGitHub
+-, lib, stdenv, formats, spacevim_config ? import ./init.nix }:
++, lib, stdenv, formats, runCommand, spacevim_config ? import ./init.nix }:
+ 
+ let
+   format = formats.toml {};
+@@ -10,7 +10,10 @@ let
+     # ~/.cache/vimfiles/repos
+     vimrcConfig.packages.myVimPackage = with vimPlugins; { start = [ ]; };
+   };
+-  spacevimdir = format.generate "init.toml" spacevim_config;
++  spacevimdir = runCommand "SpaceVim.d" { } ''
++    mkdir -p $out
++    cp ${format.generate "init.toml" spacevim_config} $out/init.toml
++  '';
+ in stdenv.mkDerivation rec {
+   pname = "spacevim";
+   version = "1.5.0";
