@@ -1,24 +1,22 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: disable asm on aarch64-darwin
-Date: Sat, 20 Feb 2021 22:57:49 +0000
-Message-ID: <113752.rc579720375@nixpkgs.nixlore.dev>
-In-Reply-To: <113752.rc579719754@nixpkgs.nixlore.dev>
-References: <113752@nixpkgs.nixlore.dev> <113752.rc579719754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gomuks: 0.2.2 -> 0.2.3
+Date: Sat, 20 Feb 2021 22:59:12 +0000
+Message-ID: <113760.rc579720498@nixpkgs.nixlore.dev>
+In-Reply-To: <113760.patch.b34443194624@nixpkgs.nixlore.dev>
+References: <113760@nixpkgs.nixlore.dev> <113760.patch.b34443194624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113752#discussion_r579720375
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113760#discussion_r579720498
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-> @@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
->      ++ lib.optional enableCapabilities libcap;
->  
->    configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ]
-> -   ++ lib.optional stdenv.hostPlatform.isMusl "--disable-asm";
-> +   ++ lib.optional stdenv.hostPlatform.isMusl "--disable-asm"
-> +   ++ lib.optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) "--disable-asm"; # https://dev.gnupg.org/T5157
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1711,6 +1705,12 @@
+>      githubId = 2245737;
+>      name = "Christopher Mark Poole";
+>    };
+> +  chvp = {
 
-Amended.
+Please change the commit message to ``maintainers: rename charvp to chvp``.
