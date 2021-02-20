@@ -1,25 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: android: Fix prebuilt toolchain
-Date: Sat, 20 Feb 2021 05:30:34 +0000
-Message-ID: <113122.rc579599537@nixpkgs.nixlore.dev>
-In-Reply-To: <113122.rc575865499@nixpkgs.nixlore.dev>
-References: <113122@nixpkgs.nixlore.dev> <113122.rc575865499@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_adoptopenjdk-bin:_11.0.9_->_11.0.10,_15.0.1_->_?= =?utf-8?q?15.0.2,_8.0.272_->_8.0=E2=80=A6?=
+Date: Sat, 20 Feb 2021 07:12:37 +0000
+Message-ID: <113120.c782576802@nixpkgs.nixlore.dev>
+In-Reply-To: <113120@nixpkgs.nixlore.dev>
+References: <113120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#discussion_r579599537
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113120#issuecomment-782576802
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
-> @@ -50,9 +50,7 @@
->        inherit lib;
->        inherit (buildPackages)
->          makeWrapper;
-> -      inherit (pkgs)
-> -        stdenv
-> -        runCommand wrapBintoolsWith wrapCCWith;
-> +      inherit pkgs;
-
-Friendly ping - are you able to fix the eval error?
+LGTM.  Please rebase on `staging` because this PR triggers mass-rebuilds.
