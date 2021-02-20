@@ -1,33 +1,36 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: Factor out version specific attrs
-Date: Sat, 20 Feb 2021 17:06:56 +0000
-Message-ID: <113796.c782716125@nixpkgs.nixlore.dev>
-In-Reply-To: <113796@nixpkgs.nixlore.dev>
-References: <113796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: ignore duplicates in addToSearchPath
+Date: Sat, 20 Feb 2021 17:07:38 +0000
+Message-ID: <113800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113796#issuecomment-782716125
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113800
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not too familiar with `nixpkgs-review` but it looks like reverse dependencies are all building? Maybe I've done something wrong since previously it looked like there were some packages other than or-tools that couldn't have abseil-cpp upgraded: https://github.com/NixOS/nixpkgs/pull/107846#issuecomment-762076560
+###### Motivation for this change
+`addToSearchPath` may be called several times with the same parameters, causing the involved variable to contain duplicate entries. A side effect is that some Perl scripts end up with very long shebangs, which break on macOS #113330.
+
+This PR is a two-line change to avoid duplicates directly in `addToSearchPath`. Assuming that all search paths are scanned left to right, since `addToSearchPath` appends the new entries to the end, this change should not have any practical effect beyond reducing the size of the variables.
+
+###### Things done
+
+I have only tested manually that the new `addToSearchPath` behaves as intended, and I have built *some* of the bootstrap derivations on macOS successfully.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-Result of `nixpkgs-review pr 113796` [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built:
-
-- abseil-cpp
-- abseil-cpp-20200225-3
-- bear
-- murmur (murmur_git)
-- or-tools
-- python37Packages.ortools
-- python38Packages.ortools
-- python39Packages.ortools
-- qv2ray
-- rippled
-- rippled-validator-keys-tool
+GitHub: https://github.com/NixOS/nixpkgs/pull/113800
+base-commit: d3c0bb58c85a3332025629322f66f7fc4eaae9e5
