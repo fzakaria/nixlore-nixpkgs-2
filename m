@@ -1,18 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/console: fix console setting reloading
-Date: Sat, 20 Feb 2021 17:57:15 +0000
-Message-ID: <113804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/console: fix console setting reloading
+Date: Sat, 20 Feb 2021 17:57:16 +0000
+Message-ID: <113804.patch.9be052921004@nixpkgs.nixlore.dev>
+In-Reply-To: <113804@nixpkgs.nixlore.dev>
+References: <113804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113804/commits/9be052921004f45a34af2e7a42bd88078b480502
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Hope you enjoy long commit messages.
 
 It's a dull and boring day, it's cold outside and I'm stuck at home: let
 me tell you the story of systemd-vconsole-setup.
@@ -79,16 +77,32 @@ The End?
 [6]: https://web.archive.org/web/20180603130107/https://github.com/NixOS/nixpkgs/issues/22470#issuecomment-330930456
 [7]: https://github.com/NixOS/nixpkgs/commit/f76d2aa6e3b4ed6ca9da1e761b1ef2ec36b227c8
 [8]: https://github.com/NixOS/nixpkgs/issues/107341
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- [x] Tested `console.font` and `console.packages` trigger a reload
-- [x] Tested reloading doesn't mess with Xorg server
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113804
-base-commit: 5a42ea569aa3cfb1cbfe0b9cec2f2ccc66790276
+ nixos/modules/config/console.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+index 1339227f1e02..84ad76246fdb 100644
+--- a/nixos/modules/config/console.nix
++++ b/nixos/modules/config/console.nix
+@@ -144,11 +144,16 @@ in
+           ''}
+         '';
+ 
+-        systemd.services.systemd-vconsole-setup =
+-          {
+-            before = optional config.services.xserver.enable "display-manager.service";
+-            after = [ "systemd-udev-settle.service" ];
++        systemd.services.reload-systemd-vconsole-setup =
++          { description = "Reset console on configuration changes";
++            wantedBy = [ "multi-user.target" ];
+             restartTriggers = [ vconsoleConf consoleEnv ];
++            reloadIfChanged = true;
++            serviceConfig =
++              { RemainAfterExit = true;
++                ExecStart = "${pkgs.coreutils}/bin/true";
++                ExecReload = "/run/current-system/systemd/bin/systemctl restart systemd-vconsole-setup";
++              };
+           };
+       }
+ 
