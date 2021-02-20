@@ -1,27 +1,22 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.3.5
-Date: Sat, 20 Feb 2021 19:15:08 +0000
-Message-ID: <113813.rc579696605@nixpkgs.nixlore.dev>
-In-Reply-To: <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
-References: <113813@nixpkgs.nixlore.dev> <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make derivation fix error message on missing pname or version
+Date: Sat, 20 Feb 2021 19:17:50 +0000
+Message-ID: <113774.rc579696999@nixpkgs.nixlore.dev>
+In-Reply-To: <113774.patch.e68c885aee69@nixpkgs.nixlore.dev>
+References: <113774@nixpkgs.nixlore.dev> <113774.patch.e68c885aee69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113813#discussion_r579696605
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113774#discussion_r579696999
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-> @@ -23,16 +23,20 @@ mkDerivation rec {
-> [...]
->    ];
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -91,6 +91,7 @@ in rec {
 >  
->    qtWrapperArgs = [
->      "--prefix PATH : ${xdg-utils}/bin"
->    ];
+>      , ... } @ attrs:
 >  
->    cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
+> +      assert !lib.hasAttr "name" attrs -> lib.assertMsg (lib.hasAttrs [ "pname" "version" ] attrs ) "Derivation needs a pname and a version";
 
-Isn't it automatically set by Nix?
+There are like a gazillion derivations in nixpkgs that do not use `pname` and `version`, many of them because they call `mkDerivation` through some wrapper.  This will never work and nixpkgs will just cease to evaluate altogether.  Sorry, but that's a :-1: from me.
