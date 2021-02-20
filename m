@@ -1,21 +1,34 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.3.5
-Date: Sat, 20 Feb 2021 19:26:56 +0000
-Message-ID: <113813.rc579698033@nixpkgs.nixlore.dev>
-In-Reply-To: <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
-References: <113813@nixpkgs.nixlore.dev> <113813.patch.0226cf06f1a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make derivation fix error message on missing pname or version
+Date: Sat, 20 Feb 2021 19:27:22 +0000
+Message-ID: <113774.rc579698106@nixpkgs.nixlore.dev>
+In-Reply-To: <113774.rc579677350@nixpkgs.nixlore.dev>
+References: <113774@nixpkgs.nixlore.dev> <113774.rc579677350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113813#discussion_r579698033
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113774#discussion_r579698106
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-> @@ -1,38 +1,42 @@
->  { mkDerivation, lib, fetchFromGitHub, pkg-config, python3, cmake, ninja
->  , qtbase, qtimageformats, libdbusmenu, hunspell, xdg-utils, ffmpeg_3, openalSoft
-> -, lzma, lz4, xxHash, zlib, minizip, openssl, libtgvoip, microsoft_gsl, tl-expected
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -91,6 +91,7 @@ in rec {
+>  
+>      , ... } @ attrs:
+>  
+> +      assert !lib.hasAttr "name" attrs -> lib.assertMsg (lib.hasAttrs [ "pname" "version" ] attrs ) "Derivation needs a pname and a version";
 
-Doesn't seem to be used with `-DDESKTOP_APP_USE_PACKAGED_GSL=OFF` (BTW, it doesn't build without this flag).
+I've made a quick test with this 
+```nix
+{ pkgs, ... }:
+{
+  doas-no-pam = pkgs.doas.override { withPAM = false; };
+  pgpdump-no-compressed-packets = pkgs.pgpdump.override { supportCompressedPackets = false; };
+  stoken-no-gtk3 = pkgs.stoken.override { withGTK3 = false; };
+  tpm2-tools-no-abrmd = pkgs.tpm2-tools.override { abrmdSupport = false; };
+}
+```
+
+And it seems to work fine.
+(all these derivations use stdenv.mkDerivation)
