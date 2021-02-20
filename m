@@ -1,32 +1,117 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "Aiken Cairncross" <acairncross@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abseil-cpp: Factor out version specific attrs
-Date: Sat, 20 Feb 2021 16:05:02 +0000
-Message-ID: <113796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abseil-cpp: Factor out version specific attrs
+Date: Sat, 20 Feb 2021 16:05:03 +0000
+Message-ID: <113796.patch.0ba9e3abae30@nixpkgs.nixlore.dev>
+In-Reply-To: <113796@nixpkgs.nixlore.dev>
+References: <113796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113796/commits/0ba9e3abae30c5ca706d1e19db0c1297fe90d14d
 X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is an attempt at solving the issues with abseil-cpp described described in #110323 and #107846 by providing multiple versions of the package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113796
-base-commit: ea395846971659c9fd01d82c76ae863badb07149
+ .../libraries/abseil-cpp/20200923.nix         |  4 +++
+ .../libraries/abseil-cpp/default.nix          | 27 -----------------
+ .../libraries/abseil-cpp/generic.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 4 files changed, 36 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/libraries/abseil-cpp/20200923.nix
+ delete mode 100644 pkgs/development/libraries/abseil-cpp/default.nix
+ create mode 100644 pkgs/development/libraries/abseil-cpp/generic.nix
+
+diff --git a/pkgs/development/libraries/abseil-cpp/20200923.nix b/pkgs/development/libraries/abseil-cpp/20200923.nix
+new file mode 100644
+index 000000000000..fee08ef99fe6
+--- /dev/null
++++ b/pkgs/development/libraries/abseil-cpp/20200923.nix
+@@ -0,0 +1,4 @@
++import ./generic.nix {
++  version = "20200923.3";
++  sha256 = "1p4djhm1f011ficbjjxx3n8428p8481p20j4glpaawnpsi362hkl";
++}
+diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
+deleted file mode 100644
+index f724c2e0acf1..000000000000
+--- a/pkgs/development/libraries/abseil-cpp/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "abseil-cpp";
+-  version = "20200923.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "abseil";
+-    repo = "abseil-cpp";
+-    rev = version;
+-    sha256 = "1p4djhm1f011ficbjjxx3n8428p8481p20j4glpaawnpsi362hkl";
+-  };
+-
+-  cmakeFlags = [
+-    "-DCMAKE_CXX_STANDARD=17"
+-  ];
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  meta = with lib; {
+-    description = "An open-source collection of C++ code designed to augment the C++ standard library";
+-    homepage = "https://abseil.io/";
+-    license = licenses.asl20;
+-    platforms = platforms.all;
+-    maintainers = [ maintainers.andersk ];
+-  };
+-}
+diff --git a/pkgs/development/libraries/abseil-cpp/generic.nix b/pkgs/development/libraries/abseil-cpp/generic.nix
+new file mode 100644
+index 000000000000..044f9fc97b89
+--- /dev/null
++++ b/pkgs/development/libraries/abseil-cpp/generic.nix
+@@ -0,0 +1,30 @@
++# Version specific attributes
++{ version, sha256 }:
++# Generic attributes
++{ lib, stdenv, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation rec {
++  pname = "abseil-cpp";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "abseil";
++    repo = "abseil-cpp";
++    rev = version;
++    inherit sha256;
++  };
++
++  cmakeFlags = [
++    "-DCMAKE_CXX_STANDARD=17"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "An open-source collection of C++ code designed to augment the C++ standard library";
++    homepage = "https://abseil.io/";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = [ maintainers.andersk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6dd2f6c42ac5..247398ae4d21 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13131,7 +13131,8 @@ in
+ 
+   aalib = callPackage ../development/libraries/aalib { };
+ 
+-  abseil-cpp = callPackage ../development/libraries/abseil-cpp { };
++  abseil-cpp_20200923 = callPackage ../development/libraries/abseil-cpp/20200923.nix { };
++  abseil-cpp = abseil-cpp_20200923;
+ 
+   accountsservice = callPackage ../development/libraries/accountsservice { };
+ 
