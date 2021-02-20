@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.google-cloud-bigquery: 2.8.0 -> 2.9.0
-Date: Sat, 20 Feb 2021 11:44:38 +0000
-Message-ID: <113770.patch.e76c06916346@nixpkgs.nixlore.dev>
-In-Reply-To: <113770@nixpkgs.nixlore.dev>
-References: <113770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: precompile trampolines in parallel
+Date: Sat, 20 Feb 2021 11:47:55 +0000
+Message-ID: <113730.c782612917@nixpkgs.nixlore.dev>
+In-Reply-To: <113730@nixpkgs.nixlore.dev>
+References: <113730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113770/commits/e76c069163465dcf8ac599f073914345b77e172d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113730#issuecomment-782612917
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nice!
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-index a26642651716..644c7ef91858 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "2.8.0";
-+  version = "2.9.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c4c43f7f440d6e5bb2895d21122af5de65b487ea2c69cea466a516bb826ab921";
-+    sha256 = "33fcbdf5567bdb7657fb3485f061e7f1b45361f65fdafc168ab9172117fd9a5a";
-   };
- 
-   propagatedBuildInputs = [
+On my test system this brings compilation times down from ~20 minutes to ~11.
