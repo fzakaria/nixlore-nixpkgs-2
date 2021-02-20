@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "equill" <equill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_adoptopenjdk-bin:_11.0.9_->_11.0.10,_15.0.1_->_?= =?utf-8?q?15.0.2,_8.0.272_->_8.0=E2=80=A6?=
-Date: Sat, 20 Feb 2021 12:07:24 +0000
-Message-ID: <113120.c782615648@nixpkgs.nixlore.dev>
-In-Reply-To: <113120@nixpkgs.nixlore.dev>
-References: <113120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbcl: Small fixes around the phase definitions
+Date: Sat, 20 Feb 2021 14:12:04 +0000
+Message-ID: <113390.rc579662217@nixpkgs.nixlore.dev>
+In-Reply-To: <113390.rc577573183@nixpkgs.nixlore.dev>
+References: <113390@nixpkgs.nixlore.dev> <113390.rc577573183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113120#issuecomment-782615648
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113390#discussion_r579662217
+X-GitHub-Login: equill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/584158203)
+> diff --git a/pkgs/development/compilers/sbcl/common.nix b/pkgs/development/compilers/sbcl/common.nix
+> @@ -22,11 +22,7 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [texinfo];
+>  
+> -  patchPhase = ''
+> -    echo '"${version}.nixos"' > version.lisp-expr
+
+It's not a hill I'm eager to die on, so I've reinstated that line.
