@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 98: password-store-1.7.3: 1 advisory [7.5]
-Date: Wed, 17 Feb 2021 15:01:32 +0000
-Message-ID: <109208.closed.1613574092@nixpkgs.nixlore.dev>
-In-Reply-To: <109208@nixpkgs.nixlore.dev>
-References: <109208@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 98: go-1.14.13: 1 advisory [5.6]
+Date: Sat, 20 Feb 2021 11:33:10 +0000
+Message-ID: <109173.c782610972@nixpkgs.nixlore.dev>
+In-Reply-To: <109173@nixpkgs.nixlore.dev>
+References: <109173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109208
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109173#issuecomment-782610972
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/commit/a86974cf908175889634b9d6f4e434cfdbd2d814
