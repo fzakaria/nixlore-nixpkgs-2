@@ -1,10 +1,12 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numactl: enable on all linux platforms
-Date: Sat, 20 Feb 2021 02:35:36 +0000
-Message-ID: <113746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numactl: enable on all linux platforms
+Date: Sat, 20 Feb 2021 02:35:37 +0000
+Message-ID: <113746.patch.d84c45d40763@nixpkgs.nixlore.dev>
+In-Reply-To: <113746@nixpkgs.nixlore.dev>
+References: <113746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113746/commits/d84c45d40763d9c622e885c87701e6fb71f7e604
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,28 @@ Content-Transfer-Encoding: 8bit
 This is a dependency of building VMs for e.g. ppc64 and riscv64 platform.
 
 Also fixed an issue with linking libatomic on riscv.
-
-Fixes `pkgsCross.riscv64.numactl`, `pkgsCross.powernv.numactl`.
-
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/101651
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113746
-base-commit: abe7db36a4b9ae716be47e73e62b021921a74e4f
+ pkgs/os-specific/linux/numactl/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/numactl/default.nix b/pkgs/os-specific/linux/numactl/default.nix
+index d796bf579f12..2f8a4feb0301 100644
+--- a/pkgs/os-specific/linux/numactl/default.nix
++++ b/pkgs/os-specific/linux/numactl/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+     patchShebangs test
+   '';
+ 
++  LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
++
+   # You probably shouldn't ever run these! They will reconfigure Linux
+   # NUMA settings, which on my build machine makes the rest of package
+   # building ~5% slower until reboot. Ugh!
+@@ -26,6 +28,6 @@ stdenv.mkDerivation rec {
+     description = "Library and tools for non-uniform memory access (NUMA) machines";
+     homepage = "https://github.com/numactl/numactl";
+     license = with licenses; [ gpl2 lgpl21 ]; # libnuma is lgpl21
+-    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
++    platforms = platforms.linux;
+   };
+ }
