@@ -1,24 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-cloud-container: 2.3.0 -> 2.3.1
-Date: Sat, 20 Feb 2021 17:21:59 +0000
-Message-ID: <113801.c782718313@nixpkgs.nixlore.dev>
-In-Reply-To: <113801@nixpkgs.nixlore.dev>
-References: <113801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphinEmuMaster: 5.0-13178 -> 5.0-13603
+Date: Sat, 20 Feb 2021 17:32:01 +0000
+Message-ID: <113767.r594770628@nixpkgs.nixlore.dev>
+In-Reply-To: <113767@nixpkgs.nixlore.dev>
+References: <113767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113801#issuecomment-782718313
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113767#pullrequestreview-594770628
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113801` at c14eb379 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+ah, i think i never got around to actually making the pr with this, i had the branch prepared and everything. thanks!
 
-- python39Packages.google-cloud-container
-
-  2 packages built:
-
-- python37Packages.google-cloud-container <https://gist.github.com/f837fa161315d0ddaca5bd9f505ae1bb>
-- python38Packages.google-cloud-container <https://gist.github.com/a9d939b09391d91223eef78225229577>
+Reviewed-by: ashkitten <ashkitten@users.noreply.github.com>
