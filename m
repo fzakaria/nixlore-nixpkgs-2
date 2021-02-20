@@ -1,19 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.0.30 -> 6.0.31
-Date: Sat, 20 Feb 2021 11:33:29 +0000
-Message-ID: <113766.c782611010@nixpkgs.nixlore.dev>
-In-Reply-To: <113766@nixpkgs.nixlore.dev>
-References: <113766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xknx: 0.16.3 -> 0.17.0
+Date: Sat, 20 Feb 2021 11:38:42 +0000
+Message-ID: <113769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113766#issuecomment-782611010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113769
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.17.0
 
-  1 package built:
+Change log: https://github.com/XKNX/xknx/blob/master/changelog.md#0170-route-back-2021-02-19
 
-- msf (metasploit)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113769
+base-commit: c62662c962ef4e5aa392896c611cf5e1ce683f68
