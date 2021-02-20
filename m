@@ -1,15 +1,33 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: precompile all trampolines
-Date: Sat, 20 Feb 2021 06:40:03 +0000
-Message-ID: <113592.c782572721@nixpkgs.nixlore.dev>
-In-Reply-To: <113592@nixpkgs.nixlore.dev>
-References: <113592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: fix missing timespec_get on darwin
+Date: Sat, 20 Feb 2021 06:57:05 +0000
+Message-ID: <113754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113592#issuecomment-782572721
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113754
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley Do you happen to have .eln files cached in .emacs.d?
+###### Motivation for this change
+
+Similar to #113751.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113754
+base-commit: 6d771e5330157de230a8431577edb20a8733112b
