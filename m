@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adb-enhanced: init at 2.5.9
-Date: Sat, 20 Feb 2021 23:01:22 +0000
-Message-ID: <113839.c782762378@nixpkgs.nixlore.dev>
-In-Reply-To: <113839@nixpkgs.nixlore.dev>
-References: <113839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: remove unused imports, fix suggestions
+Date: Sat, 20 Feb 2021 23:03:42 +0000
+Message-ID: <113764.rc579720820@nixpkgs.nixlore.dev>
+In-Reply-To: <113764.rc579643071@nixpkgs.nixlore.dev>
+References: <113764@nixpkgs.nixlore.dev> <113764.rc579643071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113839#issuecomment-782762378
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113764#discussion_r579720820
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -36,6 +36,8 @@ in stdenv.mkDerivation rec {
+>      ++ optionals withSsl [ openssl.dev ];
 
-  3 packages built:
-
-- python37Packages.adb-enhanced
-- python38Packages.adb-enhanced
-- python39Packages.adb-enhanced
+Also the .dev can be removed.
