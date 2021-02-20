@@ -1,33 +1,35 @@
-From: "414owen" <414owen@users.noreply.github.com>
+From: "Owen Shepherd" <owen@owen.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cen64: init at unstable-2020-02-20
-Date: Sat, 20 Feb 2021 03:53:00 +0000
-Message-ID: <113750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add _414owen
+Date: Sat, 20 Feb 2021 03:53:01 +0000
+Message-ID: <113750.patch.b0d4b68b44b6@nixpkgs.nixlore.dev>
+In-Reply-To: <113750@nixpkgs.nixlore.dev>
+References: <113750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113750/commits/b0d4b68b44b6730ef3e2bcc3d4575b66e2e38d95
 X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cen64 is an emulator that's useful for n64 development
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113750
-base-commit: e59a33db58feb4d4c0c58cee6d859a85324110dc
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 747ce8475414..b957f14cd6da 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -82,6 +82,12 @@
+     githubId = 882455;
+     name = "Elliot Cameron";
+   };
++  _414owen = {
++    email = "owen@owen.cafe";
++    github = "414owen";
++    githubId = 1714287;
++    name = "Owen Shepherd";
++  };
+   _6AA4FD = {
+     email = "f6442954@gmail.com";
+     github = "6AA4FD";
