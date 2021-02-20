@@ -1,53 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pycryptodomex: update style
+Subject: [PATCH 1/1] xandikos: 0.2.3 -> 0.2.5
 Date: Sat, 20 Feb 2021 15:39:14 +0000
-Message-ID: <113794.patch.dc20c75a8852@nixpkgs.nixlore.dev>
-In-Reply-To: <113794@nixpkgs.nixlore.dev>
-References: <113794@nixpkgs.nixlore.dev>
+Message-ID: <113795.patch.1aee33851998@nixpkgs.nixlore.dev>
+In-Reply-To: <113795@nixpkgs.nixlore.dev>
+References: <113795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113794/commits/dc20c75a88524e007a7b33b9c6afdcf3ae6cc6d6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113795/commits/1aee338519982431256d49c25d28a4c16b144a13
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycryptodomex/default.nix  | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/servers/xandikos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycryptodomex/default.nix b/pkgs/development/python-modules/pycryptodomex/default.nix
-index b350a3fb93b3..fae49e7be0a7 100644
---- a/pkgs/development/python-modules/pycryptodomex/default.nix
-+++ b/pkgs/development/python-modules/pycryptodomex/default.nix
-@@ -1,17 +1,23 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
+diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
+index 5241139cfa39..60480b3ac2bd 100644
+--- a/pkgs/servers/xandikos/default.nix
++++ b/pkgs/servers/xandikos/default.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-   pname = "pycryptodomex";
-   version = "3.10.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "xandikos";
+-  version = "0.2.3";
++  version = "0.2.5";
  
--  meta = {
--    description = "A self-contained cryptographic library for Python";
--    homepage = "https://www.pycryptodome.org";
--    license = lib.licenses.bsd2;
--  };
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-VBzT4+JS+xmntI9CC3mLU0gzArf+TZlUyUdgXQomPWI=";
+   src = fetchFromGitHub {
+     owner = "jelmer";
+     repo = "xandikos";
+     rev = "v${version}";
+-    sha256 = "1x0bylmdizirvlcn6ryd43lffpmlq0cklj3jz956scmxgq4p6wby";
++    sha256 = "sha256-/pr8ZqgYk24CdJNAETCDF4ZtufXkVEu1Zw25PcPEo7M=";
    };
-+
-+  pythonImportsCheck = [ "Cryptodome" ];
-+
-+  meta = with lib; {
-+    description = "A self-contained cryptographic library for Python";
-+    homepage = "https://www.pycryptodome.org";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ fab ];
-+  };
- }
+ 
+   propagatedBuildInputs = with python3Packages; [
