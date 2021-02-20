@@ -1,24 +1,50 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google-cloud-bigquery: 2.8.0 -> 2.9.0
-Date: Sat, 20 Feb 2021 12:07:33 +0000
-Message-ID: <113770.c782615663@nixpkgs.nixlore.dev>
-In-Reply-To: <113770@nixpkgs.nixlore.dev>
-References: <113770@nixpkgs.nixlore.dev>
+Subject: Re: sshd: revisit default enabled KexAlgorithms, MACs, Ciphers, and hostkeyalgorithms
+Date: Sat, 20 Feb 2021 12:07:51 +0000
+Message-ID: <113729.c782615694@nixpkgs.nixlore.dev>
+In-Reply-To: <113729@nixpkgs.nixlore.dev>
+References: <113729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113770#issuecomment-782615663
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113729#issuecomment-782615694
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113770` at e76c0691 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Current defaults (s. `nixos/modules/services/networking/ssh/sshd.nix`):
+```
+kexAlgorithms = [
+  "curve25519-sha256"
+  "curve25519-sha256@libssh.org"
+  "diffie-hellman-group-exchange-sha256"
+];
+macs = [
+  "hmac-sha2-512-etm@openssh.com"
+  "hmac-sha2-256-etm@openssh.com"
+  "umac-128-etm@openssh.com"
+  "hmac-sha2-512"
+  "hmac-sha2-256"
+  "umac-128@openssh.com"
+];
+ciphers = [
+  "chacha20-poly1305@openssh.com"
+  "aes256-gcm@openssh.com"
+  "aes128-gcm@openssh.com"
+  "aes256-ctr"
+  "aes192-ctr"
+  "aes128-ctr"
+];
+hostKeys = [
+  { type = "rsa"; bits = 4096; path = "/etc/ssh/ssh_host_rsa_key"; }
+  { type = "ed25519"; path = "/etc/ssh/ssh_host_ed25519_key"; }
+];
+```
 
-  1 package marked as broken and skipped:
+Tbh I was expecting that our defaults would be outdated but from a quick glance they look quite good/reasonable to me (personally I prefer modern/secure cryptography and I'm fine with sacrificing some compatibility for that).
 
-- python39Packages.google-cloud-bigquery
-
-  2 packages built:
-
-- python37Packages.google-cloud-bigquery <https://gist.github.com/53e3d855c23f27196415dd77d79757d8>
-- python38Packages.google-cloud-bigquery <https://gist.github.com/efc6c00964df9aacf4b2f232eb3c0066>
+Some other links that might be useful:
+- https://infosec.mozilla.org/guidelines/openssh.html
+- https://sshcheck.com/server/test.rebex.net/
+- https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-4.pdf (2020-04-02 - Personally I don't like that they don't seem to even mention Ed25519, I guess they're following NIST here)
+- https://www.keylength.com/ (not specific to SSH but might be useful regarding the algorithms and parameters)
