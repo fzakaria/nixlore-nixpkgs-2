@@ -1,12 +1,12 @@
 From: "qq" <0qqw0qqw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.nvim-lspfuzzy: init at 2020-12-14
-Date: Sat, 20 Feb 2021 12:39:48 +0000
-Message-ID: <113773.patch.2f6489afa5cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.indent-guides-nvim: init at 2021-02-20
+Date: Sat, 20 Feb 2021 12:39:49 +0000
+Message-ID: <113773.patch.5edc7229a838@nixpkgs.nixlore.dev>
 In-Reply-To: <113773@nixpkgs.nixlore.dev>
 References: <113773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113773/commits/2f6489afa5cf369c629a18199ad023c58e0a234c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113773/commits/5edc7229a8380bd047d3e33f9a6d729a0b5bdc55
 X-GitHub-Login: 0xKDI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 1013d62c54ee..9945cdf8920f 100644
+index 9945cdf8920f..429d07b9dd77 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3058,6 +3058,18 @@ let
-     meta.homepage = "https://github.com/neovim/nvim-lspconfig/";
+@@ -1869,6 +1869,18 @@ let
+     meta.homepage = "https://github.com/lukas-reineke/indent-blankline.nvim/";
    };
  
-+  nvim-lspfuzzy = buildVimPluginFrom2Nix {
-+    pname = "nvim-lspfuzzy";
-+    version = "2020-12-14";
++  indent-guides-nvim = buildVimPluginFrom2Nix {
++    pname = "indent-guides-nvim";
++    version = "2021-02-20";
 +    src = fetchFromGitHub {
-+      owner = "ojroques";
-+      repo = "nvim-lspfuzzy";
-+      rev = "6b5dc735709aa3c67268d1c310b35f65ee86c7ef";
-+      sha256 = "0jbx5mac95nnbm1jnzdhkgxidin17lwg9gyvsqn0qcdly4gl4iqk";
++      owner = "glepnir";
++      repo = "indent-guides.nvim";
++      rev = "4462f3d171de59ce4bbda1fefdda31d76057e096";
++      sha256 = "01zzc445sl1sznliggszsdg1bi4i10s0qnjqp9hmxz3p6a1wd8c6";
 +    };
-+    meta.homepage = "https://github.com/ojroques/nvim-lspfuzzy/";
++    meta.homepage = "https://github.com/glepnir/indent-guides.nvim/";
 +  };
 +
-   nvim-lsputils = buildVimPluginFrom2Nix {
-     pname = "nvim-lsputils";
-     version = "2021-02-05";
+   indentLine = buildVimPluginFrom2Nix {
+     pname = "indentLine";
+     version = "2021-01-28";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c4e1da940ae1..a8b42e9aca4e 100644
+index a8b42e9aca4e..f181e9e31c89 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -429,6 +429,7 @@ nvim-treesitter/nvim-treesitter-textobjects
- nvim-treesitter/playground
- ocaml/vim-ocaml
- octol/vim-cpp-enhanced-highlight
-+ojroques/nvim-lspfuzzy
- ojroques/vim-oscyank@main
- Olical/aniseed
- Olical/conjure
+@@ -135,6 +135,7 @@ gfanto/fzf-lsp.nvim@main
+ gibiansky/vim-textobj-haskell
+ gioele/vim-autoswap
+ glepnir/galaxyline.nvim@main
++glepnir/indent-guides.nvim
+ glepnir/lspsaga.nvim@main
+ glepnir/oceanic-material
+ glepnir/zephyr-nvim@main
