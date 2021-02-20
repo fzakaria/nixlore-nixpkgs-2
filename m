@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: stop reading from /etc/systemd-mutable
-Date: Fri, 19 Feb 2021 22:27:56 +0000
-Message-ID: <112891.c782413074@nixpkgs.nixlore.dev>
-In-Reply-To: <112891@nixpkgs.nixlore.dev>
-References: <112891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.importlib-metadata: 1.7.0 -> 3.4.0
+Date: Sat, 20 Feb 2021 00:18:00 +0000
+Message-ID: <113028.r594663072@nixpkgs.nixlore.dev>
+In-Reply-To: <113028@nixpkgs.nixlore.dev>
+References: <113028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112891#issuecomment-782413074
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113028#pullrequestreview-594663072
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svanderburg so far I haven't been able to get this to update after calling `systemctl daemon-reexec` (ie. it only works on boot), but I haven't dug in deep enough to know if that is really true or not.
+Changes requested.
 
-Please ping back here if you discover anything. Thanks!
+We need to split off the last version that supports python 2.7 which would be 2.1.1.
