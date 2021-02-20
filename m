@@ -1,33 +1,47 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "Ente" <ducksource@duckpond.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-electron: 1.3.0 -> 1.4.1
-Date: Sat, 20 Feb 2021 00:12:05 +0000
-Message-ID: <113737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-electron: 1.3.0 -> 1.4.1
+Date: Sat, 20 Feb 2021 00:12:06 +0000
+Message-ID: <113737.patch.9d9a8a0ce1db@nixpkgs.nixlore.dev>
+In-Reply-To: <113737@nixpkgs.nixlore.dev>
+References: <113737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113737/commits/9d9a8a0ce1dbd97f384c2e77a9466c31de41c6d6
 X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 * Also apply nixpkgs-fmt
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113737
-base-commit: cb2bce709f4767db4b38e3920d0baa35336c4c57
+ .../instant-messengers/deltachat-electron/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix
+index e58e73fdc85b..a18a5198d058 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix
+@@ -1,19 +1,19 @@
+ { lib, fetchurl, appimageTools }:
+-
+ let
+   pname = "deltachat-electron";
+-  version = "1.3.0";
++  version = "1.14.1";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url =
+       "https://download.delta.chat/desktop/v${version}/DeltaChat-${version}.AppImage";
+-    sha256 = "1xyp8cg11px8rras12sncjmq85alyvz7ycw1v1py8w8rlz60wkij";
++    sha256 = "0w00qr8wwrxwa2g71biyz42k8y5y766m6k876bnzq927vcjilq6b";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit name src; };
+ 
+-in appimageTools.wrapType2 {
++in
++appimageTools.wrapType2 {
+   inherit name src;
+ 
+   extraInstallCommands = ''
