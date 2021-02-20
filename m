@@ -1,17 +1,15 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-applet-virtual-desktop-bar
-Date: Sat, 20 Feb 2021 14:19:37 +0000
-Message-ID: <107151.c782681583@nixpkgs.nixlore.dev>
-In-Reply-To: <107151@nixpkgs.nixlore.dev>
-References: <107151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/{networkd,dhcpcd}: remove udev-settle hack
+Date: Sat, 20 Feb 2021 19:49:19 +0000
+Message-ID: <107382.merged.1613850559@nixpkgs.nixlore.dev>
+In-Reply-To: <107382@nixpkgs.nixlore.dev>
+References: <107382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107151#issuecomment-782681583
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107382
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I successfully ~~took~~ gave a stab. Please take a look. 
-
-Note: `1.5` came out, but was removed eventually. Unsure what to do here, I went for `2021-02-20`.
+Merged into master as 19d715c5734ead0c605d0f6baabd46b4851e7f25.
