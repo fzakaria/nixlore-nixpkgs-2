@@ -1,31 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 20 Feb 2021 13:40:10 +0000
-Message-ID: <113778.patch.71a1f1d8d9de@nixpkgs.nixlore.dev>
-In-Reply-To: <113778@nixpkgs.nixlore.dev>
-References: <113778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krapslog: init at 0.1.2
+Date: Sat, 20 Feb 2021 13:40:19 +0000
+Message-ID: <113748.rc579658751@nixpkgs.nixlore.dev>
+In-Reply-To: <113748.rc579596841@nixpkgs.nixlore.dev>
+References: <113748@nixpkgs.nixlore.dev> <113748.rc579596841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113778/commits/71a1f1d8d9de20396a5ad8088606a92a063f4a23
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113748#discussion_r579658751
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/krapslog/default.nix b/pkgs/tools/misc/krapslog/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = "krapslog-rs";
+> +    rev = "${version}";
+> +    sha256 = "1yllvy3z3115aqxhnjn9rq2z67rgf2w53naygnl6ixpjhpafcr3k";
+> +  };
+> +
+> +  cargoSha256 = "05gvl6yiyibcdscdf9a6k28xizdr5kfqbhynfbjny2hpqqjmnxzl";
+> +
+> +  nativeBuildInputs = [ ];
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3c244696f1fc..15940802806d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -950,7 +950,7 @@
-     "xiaomi" = ps: with ps; [ ha-ffmpeg ];
-     "xiaomi_aqara" = ps: with ps; [ pyxiaomigateway aiohttp-cors netdisco zeroconf ];
-     "xiaomi_miio" = ps: with ps; [ construct python-miio ];
--    "xiaomi_tv" = ps: with ps; [ ]; # missing inputs: pymitv
-+    "xiaomi_tv" = ps: with ps; [ pymitv ];
-     "xmpp" = ps: with ps; [ slixmpp ];
-     "xs1" = ps: with ps; [ ]; # missing inputs: xs1-api-client
-     "yale_smart_alarm" = ps: with ps; [ ]; # missing inputs: yalesmartalarmclient
+Thanks for reviewing.
