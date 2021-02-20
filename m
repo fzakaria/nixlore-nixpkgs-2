@@ -1,28 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cointop: 1.6.0 -> 1.6.2
-Date: Sat, 20 Feb 2021 19:53:58 +0000
-Message-ID: <113821.r594780855@nixpkgs.nixlore.dev>
-In-Reply-To: <113821@nixpkgs.nixlore.dev>
-References: <113821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make derivation fix error message on missing pname or version
+Date: Sat, 20 Feb 2021 19:57:11 +0000
+Message-ID: <113774.rc579701467@nixpkgs.nixlore.dev>
+In-Reply-To: <113774.rc579696999@nixpkgs.nixlore.dev>
+References: <113774@nixpkgs.nixlore.dev> <113774.rc579696999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113821#pullrequestreview-594780855
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113774#discussion_r579701467
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -91,6 +91,7 @@ in rec {
+>  
+>      , ... } @ attrs:
+>  
+> +      assert !lib.hasAttr "name" attrs -> lib.assertMsg (lib.hasAttrs [ "pname" "version" ] attrs ) "Derivation needs a pname and a version";
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113821#issuecomment-782739885)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-113821]$ ./results/cointop/bin/cointop -v
-v1.6.2
-```
-
-Looks good to me. UI works.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+That looks much better semantically, although I would really question the usefulness of `lib.hasAttrs [ "pname" "version" ] attrs` in contrast to `attrs ? pname && attrs ? version`, but these things are not up to me to decide.  I've removed my :-1:.
