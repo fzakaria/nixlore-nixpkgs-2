@@ -1,39 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "syncthing: pin to go 1.14"
-Date: Sat, 20 Feb 2021 18:25:08 +0000
-Message-ID: <113809.patch.5cf001528418@nixpkgs.nixlore.dev>
-In-Reply-To: <113809@nixpkgs.nixlore.dev>
-References: <113809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python3Packages.pyflunearyou: init at 2.0.0
+Date: Sat, 20 Feb 2021 18:27:15 +0000
+Message-ID: <113810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113809/commits/5cf00152841808d6ae5c77309a037ae5256bd474
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 384e56bbaac9938ede50fa45989a8f594ebf293f.
+###### Motivation for this change
+Python library for retrieving UV-related information from Flu Near You
 
-Fixed in the 1.9.0 release.
-https://github.com/syncthing/syncthing/releases/tag/v1.9.0
+https://github.com/bachya/pyflunearyou
 
-(cherry picked from commit dc19de6009db3d854239c6c7801c115eeebe5181)
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4c749cd4687..1b18ab8775b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23301,9 +23301,7 @@ in
-   # this can be changed to python3 once pyside2 is updated to support the latest python version
-   syncplay = python37.pkgs.callPackage ../applications/networking/syncplay { };
- 
--  inherit (callPackages ../applications/networking/syncthing {
--    buildGoModule = buildGo114Module;
--  })
-+  inherit (callPackages ../applications/networking/syncthing { })
-     syncthing
-     syncthing-cli
-     syncthing-discovery
+GitHub: https://github.com/NixOS/nixpkgs/pull/113810
+base-commit: b8ec6cfdd45b442ffae14447d1dbd7d87db47027
