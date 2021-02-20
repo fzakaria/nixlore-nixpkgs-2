@@ -1,15 +1,15 @@
-From: "superloach" <superloach@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GalliumOS Linux Kernel
-Date: Fri, 19 Feb 2021 23:45:23 +0000
-Message-ID: <110443.c782459515@nixpkgs.nixlore.dev>
-In-Reply-To: <110443@nixpkgs.nixlore.dev>
-References: <110443@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_makeself_failing_to_build_on_Hydra:_=E2=80=9CNot_enough_spa?= =?utf-8?q?ce_left_in_/build_(2546273408_KB)_to_decompress_./makeself-test?= =?utf-8?q?.run_(1_KB)=E2=80=9D?=
+Date: Sat, 20 Feb 2021 03:24:08 +0000
+Message-ID: <110149.c782549466@nixpkgs.nixlore.dev>
+In-Reply-To: <110149@nixpkgs.nixlore.dev>
+References: <110149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110443#issuecomment-782459515
-X-GitHub-Login: superloach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110149#issuecomment-782549466
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I recall, their tree contains a few patch files and a script for applying them. I'm not really sure what the status is on supported versions/branches/etc.
+This has blocked the last two nixos-unstable updates again (among other failures).
