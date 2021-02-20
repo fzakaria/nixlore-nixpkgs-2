@@ -1,27 +1,27 @@
-From: "debarshiray" <debarshiray@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
-Date: Sat, 20 Feb 2021 10:00:20 +0000
-Message-ID: <110473.c782598672@nixpkgs.nixlore.dev>
+Date: Sat, 20 Feb 2021 10:16:10 +0000
+Message-ID: <110473.c782600687@nixpkgs.nixlore.dev>
 In-Reply-To: <110473@nixpkgs.nixlore.dev>
 References: <110473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-782598672
-X-GitHub-Login: debarshiray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-782600687
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like it may need https://github.com/flatpak/flatpak-xdg-utils which we
-> don't have packaged, not sure how useful it would be on NixOS or how much
-> work it would be to to add/maintain.
+@debarshiray (thank you for your work!), responding to your comment on the issue re:  glibc here. 
 
-Toolbox only requires the `flatpak-spawn` tool from `flatpak-xdg-utils`, and that too only inside the Toolbox container itself. Not on the host operating system.
+I'm not sure if you're familiar with nix, but it's a little strange in that when we compile toolbox, the toolbox binary has a hardcoded path to glibc which points to a non-fhs compliant location (under /nix/store/hash-unique-to-version-glibc), which is also where toolbox is located (at /nix/store/hash-unique-to-version-toolbox). To allow the toolbox binary to run, I have to bind-mount both of these volumes upon creation of a new toolbox , the path to the toolbox binary is handled automatically, but the glibc path which I do so with an in-tree nixpkgs specific patch here: 
 
-The idea is to enable using `toolbox(1)` from inside a Toolbox container. eg., `toolbox create` can be called from inside a container. It works by using `flatpak-spawn` inside the container to forward the invocation to the host over D-Bus to the `flatpak-session-helper` service running on the host. The combination of `flatpak-spawn` and `flatpak-session-helper` wires the file descriptors in a way to make it look as if the command ran *as usual*, but in reality it actually ran on the host.
+https://github.com/NixOS/nixpkgs/pull/110473/files#diff-3d839f5910980c5b63dc9d0ca514bf81f91980f65943ae42285a1d81788cadcaR9-R18
 
-Note:
+Now we don't have the glibc or toolbox issue, and everything works perfectly!
 
-* This doesn't work (yet?) for rootful Toolbox containers because the session initiated by the likes of `sudo` doesn't have a D-Bus daemon running. So there's no communication channel to set up the host forwarding.
+However, there is one big caveat. When the nix version of glibc and toolbox update, the bind mount that is mapped to these locations is no longer valid, as those locations in the nix store can be garbage collected at will. This means after (most) system upgrades, all toolbox containers will break without users manually updating the bind mount paths to both glibc and toolbox (since the hash-unique-to-version has changed). I've investigated a couple solutions, namely wrapping the toolbox start command to automatically update these paths on each run which is hacky but I think will work, but was curious if you had any thoughts.
 
-* This isn't a hard requirement. If either `flatpak-spawn` is missing from the Toolbox container, or `flatpak-session-helper` is missing from the host, invoking `toolbox(1)` inside the container will fail. Other than that, things will continue to work as usual.
+Solving this issue and upstreaming https://github.com/containers/toolbox/pull/675 are the only two roadblocks to merging this (I believe) since you fixed and merged my other upstream pr.
+
+Also thank you so much for you work on toolbox, and stopping by to see how our packaging was going! :)
