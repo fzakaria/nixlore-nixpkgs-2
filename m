@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Sat, 20 Feb 2021 09:20:36 +0000
-Message-ID: <113761.patch.b271cd241fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.dask-jobqueue: 0.7.1 -> 0.7.2
+Date: Sat, 20 Feb 2021 09:20:37 +0000
+Message-ID: <113761.patch.66ea879e1809@nixpkgs.nixlore.dev>
 In-Reply-To: <113761@nixpkgs.nixlore.dev>
 References: <113761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/b271cd241fe78764da78a58c3c376024eedf2ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/66ea879e1809e0cb5ee7288d6742a053e65fd927
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cypari2/default.nix | 4 ++--
+ pkgs/development/python-modules/dask-jobqueue/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-index a7115d1e940d..8c189848fc3b 100644
---- a/pkgs/development/python-modules/cypari2/default.nix
-+++ b/pkgs/development/python-modules/cypari2/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/dask-jobqueue/default.nix b/pkgs/development/python-modules/dask-jobqueue/default.nix
+index f4f5c03858ae..8a3174fff3d7 100644
+--- a/pkgs/development/python-modules/dask-jobqueue/default.nix
++++ b/pkgs/development/python-modules/dask-jobqueue/default.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
  buildPythonPackage rec {
-   pname = "cypari2";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "2.1.1";
-+  version = "2.1.2";
+-  version = "0.7.1";
++  version = "0.7.2";
+   pname = "dask-jobqueue";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "df1ef62e771ec36e5a456f5fc8b51bc6745b70f0efdd0c7a30c3f0b5f1fb93db";
-+    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
+-    sha256 = "d32ddf3e3c7db29ace102037fa5f61c8db2d945176454dc316a6ffdb8bbfe88b";
++    sha256 = "1767f4146b2663d9d2eaef62b882a86e1df0bccdb8ae68ae3e5e546aa6796d35";
    };
  
-   # This differs slightly from the default python installPhase in that it pip-installs
+   checkInputs = [ pytest ];
