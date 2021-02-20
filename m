@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.geventhttpclient: 1.4.4 -> 1.4.5
-Date: Sat, 20 Feb 2021 09:20:52 +0000
-Message-ID: <113761.patch.32656aed7f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.gipc: 1.1.0 -> 1.1.1
+Date: Sat, 20 Feb 2021 09:20:53 +0000
+Message-ID: <113761.patch.493c2d043d3b@nixpkgs.nixlore.dev>
 In-Reply-To: <113761@nixpkgs.nixlore.dev>
 References: <113761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/32656aed7f8fd04d63aae7c7f891622c50fd2f09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761/commits/493c2d043d3ba85c5e717d184c8ed8561b1d995e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/geventhttpclient/default.nix | 4 ++--
+ pkgs/development/python-modules/gipc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/geventhttpclient/default.nix b/pkgs/development/python-modules/geventhttpclient/default.nix
-index c82da3c8a98e..c6ccf881156d 100644
---- a/pkgs/development/python-modules/geventhttpclient/default.nix
-+++ b/pkgs/development/python-modules/geventhttpclient/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/gipc/default.nix b/pkgs/development/python-modules/gipc/default.nix
+index 8df2808328fb..57db65268d5b 100644
+--- a/pkgs/development/python-modules/gipc/default.nix
++++ b/pkgs/development/python-modules/gipc/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "geventhttpclient";
--  version = "1.4.4";
-+  version = "1.4.5";
+   pname = "gipc";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f59e5153f22e4a0be27b48aece8e45e19c1da294f8c49442b1c9e4d152c5c4c3";
-+    sha256 = "3f0ab18d84ef26ba0c9df73ae2a41ba30a46072b447f2e36c740400de4a63d44";
+-    sha256 = "06116628e9cb7b2c34c8f248d0e4859fa5943e1e07381ad2b234ae9c7ed6f4cc";
++    sha256 = "f9a9d557e65e17bab8d7ff727ee3f1935e25bd52b01e63c23c7b3b52415728a5";
    };
  
-   buildInputs = [ pytest ];
+   propagatedBuildInputs = [ gevent ];
