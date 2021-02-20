@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey: use LLVM 11
-Date: Sat, 20 Feb 2021 07:54:25 +0000
-Message-ID: <113213.merged.1613807665@nixpkgs.nixlore.dev>
-In-Reply-To: <113213@nixpkgs.nixlore.dev>
-References: <113213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_adoptopenjdk-bin:_11.0.9_->_11.0.10,_15.0.1_->_?= =?utf-8?q?15.0.2,_8.0.272_->_8.0=E2=80=A6?=
+Date: Sat, 20 Feb 2021 07:55:02 +0000
+Message-ID: <113120.c782582100@nixpkgs.nixlore.dev>
+In-Reply-To: <113120@nixpkgs.nixlore.dev>
+References: <113120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113120#issuecomment-782582100
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 87768f2fed8f0e5c39fcb2333c3397e4455f64b6.
+/rebase-staging
