@@ -1,36 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pymfy: init at 0.9.4
-Date: Sat, 20 Feb 2021 17:04:57 +0000
-Message-ID: <113799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pymfy: init at 0.9.4
+Date: Sat, 20 Feb 2021 17:04:58 +0000
+Message-ID: <113799.patch.2430a647eb1f@nixpkgs.nixlore.dev>
+In-Reply-To: <113799@nixpkgs.nixlore.dev>
+References: <113799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113799/commits/2430a647eb1f6737e749b08c67c1f83023d2ce72
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for the Somfy Open API
-
-https://github.com/tetienne/somfy-open-api
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113799
-base-commit: 766246c6dfbd12eb730d383938a397bfef7037bd
+ .../python-modules/pymfy/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymfy/default.nix
+
+diff --git a/pkgs/development/python-modules/pymfy/default.nix b/pkgs/development/python-modules/pymfy/default.nix
+new file mode 100644
+index 000000000000..32483eea7b9a
+--- /dev/null
++++ b/pkgs/development/python-modules/pymfy/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, httpretty
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++, requests
++, requests_oauthlib
++}:
++
++buildPythonPackage rec {
++  pname = "pymfy";
++  version = "0.9.4";
++  format = "pyproject";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "tetienne";
++    repo = "somfy-open-api";
++    rev = "v${version}";
++    sha256 = "1ml536dvva2xd52jfgrd557h2sr5w6567sxnyq0blhkgpyz4m2av";
++  };
++
++  nativeBuildInputs = [ poetry-core ];
++
++  propagatedBuildInputs = [
++    requests
++    requests_oauthlib
++  ];
++
++  checkInputs = [
++    httpretty
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pymfy" ];
++
++  meta = with lib; {
++    description = "Python client for the Somfy Open API";
++    homepage = "https://github.com/tetienne/somfy-open-api";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c8229a8c61bf..8d51190bf976 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5710,6 +5710,8 @@ in {
+ 
+   pymitv = callPackage ../development/python-modules/pymitv { };
+ 
++  pymfy = callPackage ../development/python-modules/pymfy { };
++
+   pymodbus = callPackage ../development/python-modules/pymodbus { };
+ 
+   pymongo = callPackage ../development/python-modules/pymongo { };
