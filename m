@@ -1,38 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xandikos: 0.2.3 -> 0.2.5
-Date: Sat, 20 Feb 2021 15:39:14 +0000
-Message-ID: <113795.patch.1aee33851998@nixpkgs.nixlore.dev>
-In-Reply-To: <113795@nixpkgs.nixlore.dev>
-References: <113795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teslajsonpy: fix tests
+Date: Sat, 20 Feb 2021 15:39:29 +0000
+Message-ID: <113736.c782700469@nixpkgs.nixlore.dev>
+In-Reply-To: <113736@nixpkgs.nixlore.dev>
+References: <113736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113795/commits/1aee338519982431256d49c25d28a4c16b144a13
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113736#issuecomment-782700469
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/xandikos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oops yes sorry about the commit message, didn't get to it in time before merge.
 
-diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
-index 5241139cfa39..60480b3ac2bd 100644
---- a/pkgs/servers/xandikos/default.nix
-+++ b/pkgs/servers/xandikos/default.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "xandikos";
--  version = "0.2.3";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "jelmer";
-     repo = "xandikos";
-     rev = "v${version}";
--    sha256 = "1x0bylmdizirvlcn6ryd43lffpmlq0cklj3jz956scmxgq4p6wby";
-+    sha256 = "sha256-/pr8ZqgYk24CdJNAETCDF4ZtufXkVEu1Zw25PcPEo7M=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+More recent versions have new dependencies, working on that but likely better for the upgrade to be a separate change anyway. Will send a new PR.
