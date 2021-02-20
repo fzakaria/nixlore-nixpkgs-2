@@ -1,21 +1,46 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymitv: init at 1.4.3
-Date: Sat, 20 Feb 2021 13:55:28 +0000
-Message-ID: <113778.c782669050@nixpkgs.nixlore.dev>
-In-Reply-To: <113778@nixpkgs.nixlore.dev>
-References: <113778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.buildVenv: build a venv with Python
+Date: Sat, 20 Feb 2021 13:56:16 +0000
+Message-ID: <113780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113778#issuecomment-782669050
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113780
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113778` at 71a1f1d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This function behaves like `withPackages`, however, it installs wheels
+using `python3 -m venv`.
 
-  3 packages built:
+The following example installs the Nixpkgs pip and pytest in a venv:
 
-- python37Packages.pymitv <https://gist.github.com/c904b05c7f177fb5a16a504576190a72>
-- python38Packages.pymitv <https://gist.github.com/dd35319ac8e57e420ef5113e29fa44b6>
-- python39Packages.pymitv <https://gist.github.com/90e4eede2a990c324f7e8d08763c04fd>
+    nix-build -E "((import ./. {}).python3.pkgs.buildVenv(ps: with ps; [ pip pytest ]))"
+
+###### Motivation for this change
+
+Simple example showing how we could use venv. Downsides with this approach:
+- only wheels can be installed;
+- everything `postBuild` is not considered, so wrapper arguments are not considered. As soon as we have declarative wrappers, we could utilize it here;
+- wheels will be stored, taking extra space.
+- extra venv will take additional space.
+
+I don't think we should be using this in Nixpkgs, but it may be of use to users.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113780
+base-commit: e59a33db58feb4d4c0c58cee6d859a85324110dc
