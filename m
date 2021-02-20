@@ -1,21 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.casbin: 0.16.2 -> 0.17.0
-Date: Sat, 20 Feb 2021 14:56:56 +0000
-Message-ID: <113789.c782694006@nixpkgs.nixlore.dev>
-In-Reply-To: <113789@nixpkgs.nixlore.dev>
-References: <113789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.yalesmartalarmclient: init at 0.3.1
+Date: Sat, 20 Feb 2021 15:03:08 +0000
+Message-ID: <113791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113789#issuecomment-782694006
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113791
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113789` at d38e830c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python module to interface with Yale Smart Alarm Systems
 
-  3 packages built:
+https://github.com/domwillcode/yale-smart-alarm-client
 
-- python37Packages.casbin <https://gist.github.com/74536ec2aeb328545b873ce079c64fbd>
-- python38Packages.casbin <https://gist.github.com/193d50c49f4f6fe99f8a5bc78344786e>
-- python39Packages.casbin <https://gist.github.com/f823c8215a9c9e8556eb05cfd39c40a4>
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113791
+base-commit: 38c3cfe9e4cac6e667687b808d3e775fecf8dc95
