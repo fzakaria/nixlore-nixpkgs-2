@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.numpy-stl: 2.13.0 -> 2.15.1
-Date: Sat, 20 Feb 2021 09:22:56 +0000
-Message-ID: <112743.merged.1613812976@nixpkgs.nixlore.dev>
-In-Reply-To: <112743@nixpkgs.nixlore.dev>
-References: <112743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cbc: 2.10.3 -> 2.10.4
+Date: Sat, 20 Feb 2021 18:14:13 +0000
+Message-ID: <112951.r594773845@nixpkgs.nixlore.dev>
+In-Reply-To: <112951@nixpkgs.nixlore.dev>
+References: <112951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112743
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#pullrequestreview-594773845
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e19a1f495a323dd9763d9534c22337461350e59.
+Looks reasonable with one nit.
