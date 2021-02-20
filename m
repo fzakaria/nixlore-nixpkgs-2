@@ -1,18 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rakudo: 2020.11 -> 2020.12
-Date: Fri, 19 Feb 2021 17:04:48 +0000
-Message-ID: <107243.c782207159@nixpkgs.nixlore.dev>
-In-Reply-To: <107243@nixpkgs.nixlore.dev>
-References: <107243@nixpkgs.nixlore.dev>
+Subject: Re: plasma-applet-virtual-desktop-bar
+Date: Sat, 20 Feb 2021 14:19:37 +0000
+Message-ID: <107151.c782681583@nixpkgs.nixlore.dev>
+In-Reply-To: <107151@nixpkgs.nixlore.dev>
+References: <107151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107243#issuecomment-782207159
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107151#issuecomment-782681583
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides "nixfy everything" approach, there is a weird issue about https://github.com/ugexe/Perl6-ecosystems repo lags behind `rakudo` progress.
-Many libraries are for older `rakudo`.
+@peterhoeg I successfully ~~took~~ gave a stab. Please take a look. 
 
-`rakudo-packages.nix` can make a compatibility matrix of "`rakudo-XXXX.XX` and its packages"
+Note: `1.5` came out, but was removed eventually. Unsure what to do here, I went for `2021-02-20`.
