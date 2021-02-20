@@ -1,37 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-mgmt-iotcentral: 4.0.0 -> 4.1.0
-Date: Sat, 20 Feb 2021 14:11:38 +0000
-Message-ID: <113783.patch.9992929ae9cd@nixpkgs.nixlore.dev>
-In-Reply-To: <113783@nixpkgs.nixlore.dev>
-References: <113783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-twitch-client: init at 0.7.1
+Date: Sat, 20 Feb 2021 14:12:38 +0000
+Message-ID: <113781.c782680289@nixpkgs.nixlore.dev>
+In-Reply-To: <113781@nixpkgs.nixlore.dev>
+References: <113781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113783/commits/9992929ae9cdf949c68f2a56e16dfbc154e66553
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113781#issuecomment-782680289
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-iotcentral/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113781` at a73ab65d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
-index 2f368b826491..c7528dace274 100644
---- a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-iotcentral";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "ab793fde2b5eeb73ab37434013d4b5ba7750031220013edb3c1758c45a00a91a";
-+    sha256 = "e6d4810f454c0d63a5e816eaa7e54a073a3f70b2256162ff1c234cfe91783ae6";
-   };
- 
-   propagatedBuildInputs = [
+  3 packages built:
+
+- python37Packages.python-twitch-client <https://gist.github.com/e9c2d21e9c1941aac955650f52b2674b>
+- python38Packages.python-twitch-client <https://gist.github.com/2af910df52c8be11736d9d783a954a81>
+- python39Packages.python-twitch-client <https://gist.github.com/48caa86a9866c99ee088851ba82cd23b>
