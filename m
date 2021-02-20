@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_adoptopenjdk-bin:_11.0.9_->_11.0.10,_15.0.1_->_?= =?utf-8?q?15.0.2,_8.0.272_->_8.0=E2=80=A6?=
-Date: Sat, 20 Feb 2021 07:55:16 +0000
-Message-ID: <113120.c782582124@nixpkgs.nixlore.dev>
-In-Reply-To: <113120@nixpkgs.nixlore.dev>
-References: <113120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.libcst: 0.3.13 -> 0.3.17
+Date: Sat, 20 Feb 2021 09:12:49 +0000
+Message-ID: <113088.merged.1613812369@nixpkgs.nixlore.dev>
+In-Reply-To: <113088@nixpkgs.nixlore.dev>
+References: <113088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113120#issuecomment-782582124
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113088
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/583774287)
+Merged into python-unstable as 83c53dd9453baf49519961c1f74e9ff767056109.
