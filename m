@@ -1,21 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django_treebeard: 4.4 -> 4.5
-Date: Sat, 20 Feb 2021 06:33:43 +0000
-Message-ID: <113753.c782571894@nixpkgs.nixlore.dev>
-In-Reply-To: <113753@nixpkgs.nixlore.dev>
-References: <113753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: precompile all trampolines
+Date: Sat, 20 Feb 2021 06:36:37 +0000
+Message-ID: <113592.c782572269@nixpkgs.nixlore.dev>
+In-Reply-To: <113592@nixpkgs.nixlore.dev>
+References: <113592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113753#issuecomment-782571894
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113592#issuecomment-782572269
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113753` at e2b1cc5d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Ah, I'm not comfortable with the emacs dev list, and the skeleton of `report-emacs-bug` with nix is enormous due to the `load-path` shadows.
 
-  3 packages built:
+I further tracked the issue down to the behavior of `equal`. If, in that function I linked, the `equal` is changed to `string-equal`, then it behaves correctly with the native compiler, byte compiler, and interpreter. This does leave me in a bit of a pickle as it's not obviously a bug in `lsp-mode`, but the workaround there is so simple that this discrepancy is probably not critical for emacs itself.
 
-- python37Packages.django_treebeard <https://gist.github.com/29daf77fcb2520decd33d2f096e41726>
-- python38Packages.django_treebeard <https://gist.github.com/dc0d782179e637db22d87ba76af6fd04>
-- python39Packages.django_treebeard <https://gist.github.com/872bde4da5e1e6ba811ec6c47fae06e5>
+I also can't explain how these changes you've done with trampolines have been tickling this issue for me. If nobody else is seeing anything odd with `equal`, then it's probably something unique to nix + my configuration.
