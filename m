@@ -1,27 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libglvnd: disable asm on aarch64-darwin
-Date: Sat, 20 Feb 2021 17:57:21 +0000
-Message-ID: <113751.rc579687532@nixpkgs.nixlore.dev>
-In-Reply-To: <113751.rc579669834@nixpkgs.nixlore.dev>
-References: <113751@nixpkgs.nixlore.dev> <113751.rc579669834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyflume: init at 0.6.2
+Date: Sat, 20 Feb 2021 17:57:32 +0000
+Message-ID: <113802.c782723505@nixpkgs.nixlore.dev>
+In-Reply-To: <113802@nixpkgs.nixlore.dev>
+References: <113802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113751#discussion_r579687532
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113802#issuecomment-782723505
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
-> @@ -31,8 +31,11 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  # Indirectly: https://bugs.freedesktop.org/show_bug.cgi?id=35268
-> -  configureFlags  = lib.optional stdenv.hostPlatform.isMusl "--disable-tls";
-> +  configureFlags  = []
-> +    # Indirectly: https://bugs.freedesktop.org/show_bug.cgi?id=35268
-> +    ++ lib.optional stdenv.hostPlatform.isMusl "--disable-tls"
-> +    # Remove when aarch64-darwin asm support is upstream
-> +    ++ lib.optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) "--disable-asm";
+Result of `nixpkgs-review pr 113802` at 412690ab run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, I wasn't sure either, since the first comment is misaligned in that case.
+  1 package marked as broken and skipped:
+
+- python39Packages.pyflume
+
+  5 packages built:
+
+- python37Packages.pyflume <https://gist.github.com/3e16b034f1c0fc02bdaef23e777b9ba7>
+- python37Packages.ratelimit <https://gist.github.com/fa931626bcf11052052f3439f05ea6d0>
+- python38Packages.pyflume <https://gist.github.com/0e68f2adc19048ff9c1c4b7aa07f6a8e>
+- python38Packages.ratelimit <https://gist.github.com/45e01dd71620c6e1f8b8c6428f80c0f2>
+- python39Packages.ratelimit <https://gist.github.com/708b5d7cc0bc99c737bad6e770547a3d>
