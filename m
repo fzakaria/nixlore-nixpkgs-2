@@ -1,43 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 1.8.4 -> 1.8.5
-Date: Sat, 20 Feb 2021 18:09:44 +0000
-Message-ID: <113805.patch.467dd50cc25a@nixpkgs.nixlore.dev>
-In-Reply-To: <113805@nixpkgs.nixlore.dev>
-References: <113805@nixpkgs.nixlore.dev>
+Subject: Package DROID
+Date: Sat, 20 Feb 2021 18:11:00 +0000
+Message-ID: <113806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113805/commits/467dd50cc25ab960f77e92d3fff8763681791180
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113806
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argocd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
+(copied from their README)
+DROID is a software tool developed by The National Archives to perform automated batch identification of file formats. Developed by its Digital Preservation Department as part of its broader digital preservation activities, DROID is designed to meet the fundamental requirement of any digital repository to be able to identify the precise format of all stored digital objects, and to link that identification to a central registry of technical information about that format and its dependencies.
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index e369fec213a4..f1fb506ee9f3 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "argocd";
--  version = "1.8.4";
-+  version = "1.8.5";
-   commit = "28aea3dfdede00443b52cc584814d80e8f896200";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = "v${version}";
--    sha256 = "sha256:155396rnihha31jxy0zk1jykiirpv4dhc69w45y6nx3nx4k0gwhk";
-+    sha256 = "sha256-JjxibnGSDTjd0E9L3X2wnl9G713IYBs+O449RdrT19w=";
-   };
- 
--  vendorSha256 = "sha256-6DOay+aeXz7EQKe5SzQSmg/5KyUI0g6wzPgx/+F2RW4=";
-+  vendorSha256 = "sha256-rZ/ox180h9scocheYtMmKkoHY2/jH+I++vYX8R0fdlA=";
- 
-   doCheck = false;
- 
+**Metadata**
+
+* homepage URL: https://digital-preservation.github.io/droid/
+* source URL: https://github.com/digital-preservation/droid
+* license: bsd3
+* platforms: unix, linux, darwin
+I couldn't get mvn2nix to work, the test fails to run, I get this in the log files :
+```-------------------------------------------------------------------------------
+Test set: uk.gov.nationalarchives.droid.profile.ProfileDiskActionTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.001 s <<< FAILURE! - in uk.gov.nationalarchives.droid.profile.ProfileDiskActionTest
+uk.gov.nationalarchives.droid.profile.ProfileDiskActionTest.testSaveProfileToFile  Time elapsed: 0 s  <<< ERROR!
+java.lang.NoClassDefFoundError: uk/gov/nationalarchives/droid/results/handlers/ProgressObserver
+    at uk.gov.nationalarchives.droid.profile.ProfileDiskActionTest.testSaveProfileToFile(ProfileDiskActionTest.java:127)
+Caused by: java.lang.ClassNotFoundException: uk.gov.nationalarchives.droid.results.handlers.ProgressObserver
+    at uk.gov.nationalarchives.droid.profile.ProfileDiskActionTest.testSaveProfileToFile(ProfileDiskActionTest.java:127)
+
+uk.gov.nationalarchives.droid.profile.ProfileDiskActionTest.testLoadProfileFromFile  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError
+    at uk.gov.nationalarchives.droid.profile.ProfileDiskActionTest.testLoadProfileFromFile(ProfileDiskActionTest.java:168)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/113806
