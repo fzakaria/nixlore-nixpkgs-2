@@ -1,27 +1,22 @@
-From: "progval" <progval@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mrustc: init at 0.9
-Date: Sat, 20 Feb 2021 22:38:38 +0000
-Message-ID: <113817.rc579718582@nixpkgs.nixlore.dev>
-In-Reply-To: <113817.rc579717820@nixpkgs.nixlore.dev>
-References: <113817@nixpkgs.nixlore.dev> <113817.rc579717820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-bad: adds voaacenc support
+Date: Sat, 20 Feb 2021 22:40:16 +0000
+Message-ID: <113822.rc579718738@nixpkgs.nixlore.dev>
+In-Reply-To: <113822.patch.c406d55e699a@nixpkgs.nixlore.dev>
+References: <113822@nixpkgs.nixlore.dev> <113822.patch.c406d55e699a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113817#discussion_r579718582
-X-GitHub-Login: progval
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113822#discussion_r579718738
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +      echo "building $crate"
-> +      minicargo ${rustcDir}/src/vendor/$crate \
-> +        --vendor-dir ${rustcDir}/src/vendor \
-> +        --output-dir output/cargo-build -L output/
-> +    done
-> +
-> +    echo minicargo.mk: rustc
-> +    make -f minicargo.mk "''${flagsArray[@]}" output/rustc
+> diff --git a/pkgs/development/libraries/vo-aacenc/default.nix b/pkgs/development/libraries/vo-aacenc/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, stdenv, fetchurl
+> +}:
 
-No, minicargo is single-threaded
+```suggestion
+{ lib, stdenv, fetchurl }:
+```
