@@ -1,15 +1,16 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't detect Xbox controllers when already running
-Date: Sat, 20 Feb 2021 09:46:40 +0000
-Message-ID: <101281.c782596814@nixpkgs.nixlore.dev>
-In-Reply-To: <101281@nixpkgs.nixlore.dev>
-References: <101281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
+Date: Sat, 20 Feb 2021 22:28:47 +0000
+Message-ID: <101071.c782759033@nixpkgs.nixlore.dev>
+In-Reply-To: <101071@nixpkgs.nixlore.dev>
+References: <101071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101281#issuecomment-782596814
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-782759033
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The xow NixOS module is fixed now. The problem was that NixOS specifically bypasses the Install section of service files and the module wasn't setting WantedBy for the service explicitly.
+Tested in a vm and still works great,
+@Mic92 can you merge this please?
