@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tuyaha: init at 0.0.10
-Date: Sat, 20 Feb 2021 15:23:02 +0000
-Message-ID: <113793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tuyaha: init at 0.0.10
+Date: Sat, 20 Feb 2021 15:23:03 +0000
+Message-ID: <113793.patch.4c02c66275eb@nixpkgs.nixlore.dev>
+In-Reply-To: <113793@nixpkgs.nixlore.dev>
+References: <113793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113793/commits/4c02c66275eb6653da51479719affdfd17286ab1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module with the Tuya API
-
-https://github.com/PaulAnnekov/tuyaha
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113793
-base-commit: 5cfeebb8cb06daa58bb88b35d02415087e0fdbff
+ .../python-modules/tuyaha/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tuyaha/default.nix
+
+diff --git a/pkgs/development/python-modules/tuyaha/default.nix b/pkgs/development/python-modules/tuyaha/default.nix
+new file mode 100644
+index 000000000000..a53124783d18
+--- /dev/null
++++ b/pkgs/development/python-modules/tuyaha/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "tuyaha";
++  version = "0.0.10";
++
++  src = fetchFromGitHub {
++    owner = "PaulAnnekov";
++    repo = pname;
++    rev = version;
++    sha256 = "0n08mqrz76zv1cyqky6ibs6im1fqcywkiyvfmfabml0vzvr43awf";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "tuyaha" ];
++
++  meta = with lib; {
++    description = "Python module with the Tuya API";
++    homepage = "https://github.com/PaulAnnekov/tuyaha";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8e9824fe9016..6bd45f71fb11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7983,6 +7983,8 @@ in {
+ 
+   tumpa = callPackage ../development/python-modules/tumpa { };
+ 
++  tuyaha = callPackage ../development/python-modules/tuyaha { };
++
+   tvdb_api = callPackage ../development/python-modules/tvdb_api { };
+ 
+   tvnamer = callPackage ../development/python-modules/tvnamer { };
