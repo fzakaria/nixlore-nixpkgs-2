@@ -1,51 +1,21 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spacevim: best practices
-Date: Sat, 20 Feb 2021 09:33:33 +0000
-Message-ID: <113762.patch.92bc0f7bc61b@nixpkgs.nixlore.dev>
-In-Reply-To: <113762@nixpkgs.nixlore.dev>
-References: <113762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teslajsonpy: fix tests
+Date: Sat, 20 Feb 2021 09:38:36 +0000
+Message-ID: <113736.r594734824@nixpkgs.nixlore.dev>
+In-Reply-To: <113736@nixpkgs.nixlore.dev>
+References: <113736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113762/commits/92bc0f7bc61baf88e40a6c846f9ce352407f49a2
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113736#pullrequestreview-594734824
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/spacevim/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Could you please update to [0.13.0](https://github.com/zabuldon/teslajsonpy/releases/tag/v0.13.0) in an additional commit of this PR?
 
-diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
-index 88d185732402..930c8f919e46 100644
---- a/pkgs/applications/editors/spacevim/default.nix
-+++ b/pkgs/applications/editors/spacevim/default.nix
-@@ -28,13 +28,19 @@ in stdenv.mkDerivation rec {
-   buildInputs = [ vim-customized ];
- 
-   buildPhase = ''
-+    runHook preBuild
-     # generate the helptags
-     vim -u NONE -c "helptags $(pwd)/doc" -c q
-+    runHook postBuild
-   '';
- 
--  patches = [ ./helptags.patch ];
-+  patches = [
-+    # Don't generate helptags at runtime into read-only $SPACEVIMDIR
-+    ./helptags.patch
-+  ];
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin
- 
-     cp -r $(pwd) $out/SpaceVim
-@@ -43,6 +49,7 @@ in stdenv.mkDerivation rec {
-     makeWrapper "${vim-customized}/bin/vim" "$out/bin/spacevim" \
-         --add-flags "-u $out/SpaceVim/vimrc" --set SPACEVIMDIR "${spacevimdir}/" \
-         --prefix PATH : ${lib.makeBinPath [ fzf git ripgrep]}
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+0.13.0 was release a couple of hours after this PR.
+
+And it would be nice if you edit the commit messages to start with `python3Packages.teslajsonpy:`.
+
+Thank you.
