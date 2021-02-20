@@ -1,27 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
-Date: Thu, 18 Feb 2021 20:31:20 +0000
-Message-ID: <101071.rc578726388@nixpkgs.nixlore.dev>
-In-Reply-To: <101071.patch.05d334cfe265@nixpkgs.nixlore.dev>
-References: <101071@nixpkgs.nixlore.dev> <101071.patch.05d334cfe265@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't detect Xbox controllers when already running
+Date: Sat, 20 Feb 2021 09:46:40 +0000
+Message-ID: <101281.c782596814@nixpkgs.nixlore.dev>
+In-Reply-To: <101281@nixpkgs.nixlore.dev>
+References: <101281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#discussion_r578726388
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101281#issuecomment-782596814
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
-> @@ -34,6 +37,25 @@ in stdenv.mkDerivation rec {
-> [...]
-> +    install -D -m 644 /dev/stdin $apparmor/bin.ping <<EOF
-> +    include <tunables/global>
-> +    $out/bin/ping {
-> +      include <abstractions/base>
-> +      include <abstractions/consoles>
-> +      include <abstractions/nameservice>
-> +      include "${apparmorRulesFromClosure { name = "ping"; }
-> +       ([libcap] ++ optional (!stdenv.hostPlatform.isMusl) libidn2)}"
-
-ofborg complains that `optional` is not defined here. Probably should be `lib.optional`
+The xow NixOS module is fixed now. The problem was that NixOS specifically bypasses the Install section of service files and the module wasn't setting WantedBy for the service explicitly.
