@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "adsr" <adsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: keycloak-10.0.2: 1 advisory [7.5]
-Date: Sat, 20 Feb 2021 13:22:07 +0000
-Message-ID: <99794.closed.1613827327@nixpkgs.nixlore.dev>
-In-Reply-To: <99794@nixpkgs.nixlore.dev>
-References: <99794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
+Date: Sat, 20 Feb 2021 21:15:36 +0000
+Message-ID: <99581.c782750640@nixpkgs.nixlore.dev>
+In-Reply-To: <99581@nixpkgs.nixlore.dev>
+References: <99581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99794
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-782750640
+X-GitHub-Login: adsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/113831
