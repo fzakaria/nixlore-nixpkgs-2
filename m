@@ -1,21 +1,23 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
-Date: Sun, 21 Feb 2021 06:36:57 +0000
-Message-ID: <113382.c782809013@nixpkgs.nixlore.dev>
-In-Reply-To: <113382@nixpkgs.nixlore.dev>
-References: <113382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcsi: 7.0.12 -> 7.0.13
+Date: Sun, 21 Feb 2021 06:54:54 +0000
+Message-ID: <113184.rc579761117@nixpkgs.nixlore.dev>
+In-Reply-To: <113184.rc579369289@nixpkgs.nixlore.dev>
+References: <113184@nixpkgs.nixlore.dev> <113184.rc579369289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382#issuecomment-782809013
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113184#discussion_r579761117
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113382` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/video/vcsi/default.nix b/pkgs/tools/video/vcsi/default.nix
+> @@ -17,6 +17,9 @@ python3Packages.buildPythonApplication rec {
+>      parsedatetime
+>    ];
+>  
+> +  doCheck = false;
+> +  pythonImportCheck = [ "vcsi" ];
 
-  1 package failed to build:
-
-- python38Packages.pytest-subtests
-
-This package breaks reproducible with this change. There might be more.
+Well, I did another typo while correcting your typo...
