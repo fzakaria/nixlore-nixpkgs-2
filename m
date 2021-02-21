@@ -1,26 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs-fmt: 1.0.0 -> 1.1.0
-Date: Sun, 21 Feb 2021 19:11:48 +0000
-Message-ID: <113939.r594870992@nixpkgs.nixlore.dev>
-In-Reply-To: <113939@nixpkgs.nixlore.dev>
-References: <113939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2.pkgs.xmpppy: remove + dependent packages
+Date: Sun, 21 Feb 2021 19:12:26 +0000
+Message-ID: <113933.c782909411@nixpkgs.nixlore.dev>
+In-Reply-To: <113933@nixpkgs.nixlore.dev>
+References: <113933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113939#pullrequestreview-594870992
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113933#issuecomment-782909411
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113939#issuecomment-782908814)
-- [ ] all depending packages build
-- [x] tested on x86_64
+> > python2-only
+> 
+> If it is python 2 only it shouldn't contain python 3 in the commit message tbh.
+> 
+> > I will add aliases if everyone is ok with the change in general.
+> 
+> Fine for me. python packages usually do not get one but the top level entries need one.
 
-```bash
-...ew/pr-113939]$ ./results/nixpkgs-fmt/bin/nixpkgs-fmt -h
-nixpkgs-fmt 1.1.0
-Format Nix code
-[...]     
-```
-
-Looks good to me beside the unused import.
+there are some aliases for the xmpp transports so.
