@@ -1,15 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] kodi: 18.9 -> 19.0
-Date: Sat, 20 Feb 2021 16:48:52 +0000
-Message-ID: <105417.c782713324@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 03:59:04 +0000
+Message-ID: <105417.c782792178@nixpkgs.nixlore.dev>
 In-Reply-To: <105417@nixpkgs.nixlore.dev>
 References: <105417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105417#issuecomment-782713324
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105417#issuecomment-782792178
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kodi 19.0 was released: https://kodi.tv/article/kodi-190-matrix-release :tada:
+Thanks for the ping @minijackson. Anyone interested in some final testing?
+
+I still need to write release notes to mention that `python2` was dropped so there is a high chance all your plugins will break 😆
