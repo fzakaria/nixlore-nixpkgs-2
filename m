@@ -1,31 +1,27 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: try to shallow fetch commits when supported
-Date: Sun, 21 Feb 2021 20:35:56 +0000
-Message-ID: <113934.rc579861816@nixpkgs.nixlore.dev>
-In-Reply-To: <113934.patch.91ca97c0349c@nixpkgs.nixlore.dev>
-References: <113934@nixpkgs.nixlore.dev> <113934.patch.91ca97c0349c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
+Date: Sun, 21 Feb 2021 20:36:26 +0000
+Message-ID: <113932.rc579861878@nixpkgs.nixlore.dev>
+In-Reply-To: <113932.rc579858222@nixpkgs.nixlore.dev>
+References: <113932@nixpkgs.nixlore.dev> <113932.rc579858222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113934#discussion_r579861816
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#discussion_r579861878
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -148,7 +148,17 @@ checkout_hash(){
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -179,13 +179,8 @@ let
 > [...]
->      fi
->  
-> -    clean_git fetch -t ${builder:+--progress} origin || return 1
-> +    if [[ -n "$deepClone" ]]; then
-> +        clean_git fetch -t ${builder:+--progress} origin || return 1
-> +        # Try to shallow fetch specific hash if it doesn't exist in any ref.
-> +        # For example, if a ref was force-pushed but the server still exposes the old hash.
-> +        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null
+> -             "$out/share/fish/functions/type.fish"
+>        sed -e "s|\|cut|\|${coreutils}/bin/cut|"             \
+>            -i "$out/share/fish/functions/fish_prompt.fish"
+> -      sed -e "s|gettext |${gettext}/bin/gettext |"         \
+> -          -e "s|which |${which}/bin/which |"               \
+> -          -i "$out/share/fish/functions/_.fish"
+>        sed -e "s|uname|${coreutils}/bin/uname|"             \
+>            -i "$out/share/fish/functions/__fish_pwd.fish"   \
 
-Would this work? I noticed it keeps the hashes the same.
-
-```suggestion
-        clean_git fetch ${builder:+--progress} origin "$hash" 2> /dev/null
-```
+Thanks for your comment! I guess you're right for `coreutils` binaries as the package is part of the `propagatedBuildInputs`. On these grounds, patching `uname`, `seq`, etc. seems superfluous. Maybe @cole-h can shed some light on this.
