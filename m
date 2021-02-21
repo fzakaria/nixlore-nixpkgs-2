@@ -1,27 +1,26 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize-sops: init at 2.4.0
-Date: Sun, 21 Feb 2021 02:26:05 +0000
-Message-ID: <113857.rc579738156@nixpkgs.nixlore.dev>
-In-Reply-To: <113857.rc579737828@nixpkgs.nixlore.dev>
-References: <113857@nixpkgs.nixlore.dev> <113857.rc579737828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
+Date: Sun, 21 Feb 2021 02:26:25 +0000
+Message-ID: <113731.c782783750@nixpkgs.nixlore.dev>
+In-Reply-To: <113731@nixpkgs.nixlore.dev>
+References: <113731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113857#discussion_r579738156
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#issuecomment-782783750
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/kustomize-sops.nix b/pkgs/development/tools/kustomize/kustomize-sops.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    longDescription = ''
-> +      KSOPS can be used to decrypt any Kubernetes resource, but is most commonly
-> +      used to decrypt encrypted Kubernetes Secrets and ConfigMaps.
-> +    '';
-> +    homepage = "https://github.com/viaduct-ai/kustomize-sops";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ starcraft66 ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+> > NOTE: I'm not sure if adding libsecret directly to buildinputs is a good idea, but it was the way I managed to compile and use the package.
+> 
+> Why should it be a bad idea?
 
-Thanks, done.
+Is more a question than an affirmative, we already have this line:
+
+```nix
+  qtWrapperArgs = [
+    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
+  ];
+```
+And I tried to mess with it to make ld find libsecret but didn't work, the first time I put it in buildInputs it worked.
