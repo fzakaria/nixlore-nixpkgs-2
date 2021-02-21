@@ -1,27 +1,39 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: try to shallow fetch commits when supported
-Date: Sun, 21 Feb 2021 18:07:54 +0000
-Message-ID: <113934.rc579843291@nixpkgs.nixlore.dev>
-In-Reply-To: <113934.rc579842589@nixpkgs.nixlore.dev>
-References: <113934@nixpkgs.nixlore.dev> <113934.rc579842589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeplane: init at 1.8.11
+Date: Sun, 21 Feb 2021 18:08:50 +0000
+Message-ID: <113935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113934#discussion_r579843291
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113935
+X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -148,7 +148,17 @@ checkout_hash(){
-> [...]
->      fi
->  
-> -    clean_git fetch -t ${builder:+--progress} origin || return 1
-> +    if [[ -n "$deepClone" ]]; then
-> +        clean_git fetch -t ${builder:+--progress} origin || return 1
-> +        # Try to shallow fetch specific hash if it doesn't exist in any ref.
-> +        # For example, if a ref was force-pushed but the server still exposes the old hash.
-> +        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null
+Add Freeplane to nixpkgs.
 
-If it doesn't, it would probably be better to update `make_deterministic_repo` so it does. A regular git clone would be able to fetch these commits, so nix-prefetch-git should also be able to fetch them without failing.
+based on: https://github.com/NixOS/nixpkgs/pull/34752/files
+
+###### Motivation for this change
+
+Freeplane is the more advanced and more actively developed successor of [freemind](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/freemind/default.nix).
+
+Development take place at  https://github.com/freeplane/freeplane
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113935
+base-commit: 9552143266c0158917d94d88c4ed039e94d2d170
