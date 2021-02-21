@@ -1,38 +1,63 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] youtube-dl: 2020.11.21.1 -> 2020.11.24
-Date: Sun, 21 Feb 2021 06:04:30 +0000
-Message-ID: <113879.patch.af87b1b4830e@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] opensc: 0.20.0 -> 0.21.0
+Date: Sun, 21 Feb 2021 06:04:31 +0000
+Message-ID: <113879.patch.f900be57309f@nixpkgs.nixlore.dev>
 In-Reply-To: <113879@nixpkgs.nixlore.dev>
 References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/af87b1b4830efaf8f2f33e8e1589d40657c16ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/f900be57309f0063dcae6f926f2e69871547efbc
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.11.24
-(cherry picked from commit 5e2e5d0dafdc9179336a63b20ef64d4e42749139)
+(cherry picked from commit 19036e0ca0605d855066a10b650815b45cd76155)
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/opensc/default.nix | 21 +++------------------
+ 1 file changed, 3 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index c56862e5f09f..739de18c5c9f 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.11.21.1";
-+  version = "2020.11.24";
+diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
+index a9eea81c4e83..735f7558e7a8 100644
+--- a/pkgs/tools/security/opensc/default.nix
++++ b/pkgs/tools/security/opensc/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, zlib, readline, openssl
+-, libiconv, pcsclite, libassuan, libXt, fetchpatch
++, libiconv, pcsclite, libassuan, libXt
+ , docbook_xsl, libxslt, docbook_xml_dtd_412
+ , Carbon, PCSC, buildPackages
+ , withApplePCSC ? stdenv.isDarwin
+@@ -7,30 +7,15 @@
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0a9livib328z5j3kfndxys2193dvfs4hh38krx0idg0k26xp7cfl";
-+    sha256 = "0yjkzv47vspl3hgz0dpvyikjv0w9bk6l91s1iaa7qbdlsvig4w3x";
+ stdenv.mkDerivation rec {
+   pname = "opensc";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "OpenSC";
+     rev = version;
+-    sha256 = "0mg8qmhww3li1isfgvn5hang1hq58zra057ilvgci88csfziv5lv";
++    sha256 = "sha256-OjOfA1pIu8NeN+hPuow5UVMKsg0PrsLojw5h05/Qm+o=";
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+-  patches = [
+-    (fetchpatch {
+-      # https://nvd.nist.gov/vuln/detail/CVE-2020-26570
+-      name = "CVE-2020-26570.patch";
+-      url = "https://github.com/OpenSC/OpenSC/commit/6903aebfddc466d966c7b865fae34572bf3ed23e.patch";
+-      sha256 = "sha256-aB9iCVcdp9zFhZiSv5A399Ttj7NUHRVgXr0EfmMwKN4=";
+-    })
+-    (fetchpatch {
+-      # https://nvd.nist.gov/vuln/detail/CVE-2020-26572
+-      name = "CVE-2020-26572.patch";
+-      url = "https://github.com/OpenSC/OpenSC/commit/9d294de90d1cc66956389856e60b6944b27b4817.patch";
+-      sha256 = "sha256-gKJaR5K+NaXh4NeTkGpzHzHCdpt6n54Hnt1GAq0tA9o=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [
+     zlib readline openssl libassuan
