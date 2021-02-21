@@ -1,46 +1,21 @@
-From: "MetaDark" <kira.bruneau@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-git: try to shallow fetch commits when supported
-Date: Sun, 21 Feb 2021 17:52:49 +0000
-Message-ID: <113934.patch.91ca97c0349c@nixpkgs.nixlore.dev>
-In-Reply-To: <113934@nixpkgs.nixlore.dev>
-References: <113934@nixpkgs.nixlore.dev>
+Subject: Re: Syncthing relies on insecure version of go
+Date: Sun, 21 Feb 2021 17:57:06 +0000
+Message-ID: <113906.c782897609@nixpkgs.nixlore.dev>
+In-Reply-To: <113906@nixpkgs.nixlore.dev>
+References: <113906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113934/commits/91ca97c0349caf68d259d13d166bc726c2d70318
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113906#issuecomment-782897609
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix fetching commits that don't belong to any ref, and reduce fetch
-time by using a shallow fetch.
+This is because the NixOS 20.09 channel hasn't advanced to that version yet. Presumably it is waiting for some rebuilds to finish and be published to the binary cache.
 
-This requires `uploadpack.allowReachableSha1InWant` to be enabled on
-the git server, so we fallback to a full fetch if it fails.
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+You can see where the channel is at on the [nixos-20.09 branch](https://github.com/nixos/nixpkgs/tree/nixos-20.09) and the [changes yet to hit the channel using the GitHub compare feature](https://github.com/NixOS/nixpkgs/compare/nixos-20.09...release-20.09).
 
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index f2df9d9a8693..7e6f8b7c7aa7 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -148,7 +148,17 @@ checkout_hash(){
-         hash=$(hash_from_ref "$ref")
-     fi
- 
--    clean_git fetch -t ${builder:+--progress} origin || return 1
-+    if [[ -n "$deepClone" ]]; then
-+        clean_git fetch -t ${builder:+--progress} origin || return 1
-+        # Try to shallow fetch specific hash if it doesn't exist in any ref.
-+        # For example, if a ref was force-pushed but the server still exposes the old hash.
-+        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null
-+    else
-+        # Try to shallow fetch specific hash if server supports uploadpack.allowReachableSha1InWant.
-+        # Fallback to full fetch on failure.
-+        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null ||
-+        clean_git fetch -t ${builder:+--progress} origin || return 1
-+    fi
- 
-     local object_type=$(git cat-file -t "$hash")
-     if [[ "$object_type" == "commit" ]]; then
+I briefly checked on Hydra and the synctest builds are green again for `release-20.09`, so syncthing should be working again when the channel advances.
+
+All in all this backport caused unfortunate evaluation errors which could have been prevented for little gain as there were no actual known Vulnerabilities for Go 1.14 (afaik at least), so there was no immediate necessety to get it of people's machines.
