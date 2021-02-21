@@ -1,17 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycec: init at 0.5.1
-Date: Sun, 21 Feb 2021 12:54:11 +0000
-Message-ID: <113842.c782853620@nixpkgs.nixlore.dev>
-In-Reply-To: <113842@nixpkgs.nixlore.dev>
-References: <113842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchgithub: support for sparse checkouts
+Date: Sun, 21 Feb 2021 12:59:15 +0000
+Message-ID: <113689.rc579803866@nixpkgs.nixlore.dev>
+In-Reply-To: <113689.patch.4f709ba2456e@nixpkgs.nixlore.dev>
+References: <113689@nixpkgs.nixlore.dev> <113689.patch.4f709ba2456e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113842#issuecomment-782853620
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113689#discussion_r579803866
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome. Thanks.
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -13,7 +14,7 @@ let
+>    useFetchGit = fetchSubmodules || (leaveDotGit == true) || deepClone;
 
-I'm write to some release notes for `kodi` today and I think we are good to merge.
+```suggestion
+  useFetchGit = fetchSubmodules || (leaveDotGit == true) || deepClone || (sparseCheckout != null);
+```
