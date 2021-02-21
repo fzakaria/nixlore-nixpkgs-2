@@ -1,15 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.importlib-metadata: 1.7.0 -> 3.4.0
-Date: Sun, 21 Feb 2021 01:32:32 +0000
-Message-ID: <113028.c782777775@nixpkgs.nixlore.dev>
-In-Reply-To: <113028@nixpkgs.nixlore.dev>
-References: <113028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: 4.0.2 -> 4.0.3
+Date: Sun, 21 Feb 2021 01:33:39 +0000
+Message-ID: <112620.merged.1613871219@nixpkgs.nixlore.dev>
+In-Reply-To: <112620@nixpkgs.nixlore.dev>
+References: <112620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113028#issuecomment-782777775
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112620
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to note that this is functionality built-in in Python 3.8 and later, but this package is still usable (even if unnecessary) since the naming is different.
+Merged into master as e95220786b554d3ef6d395af6864057822ecee76.
