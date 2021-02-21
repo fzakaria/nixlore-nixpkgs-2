@@ -1,17 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
-Date: Sun, 21 Feb 2021 20:40:12 +0000
-Message-ID: <113932.c782922625@nixpkgs.nixlore.dev>
-In-Reply-To: <113932@nixpkgs.nixlore.dev>
-References: <113932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installer: fixup sd-card folder move from #110827
+Date: Sun, 21 Feb 2021 20:46:53 +0000
+Message-ID: <113944.r594879012@nixpkgs.nixlore.dev>
+In-Reply-To: <113944@nixpkgs.nixlore.dev>
+References: <113944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#issuecomment-782922625
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113944#pullrequestreview-594879012
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to work fine now on macOS 11.2.1 and NixOS. Unfortunately, I couldn't complete `nixpkgs-review pr 113932` as I don't have enough disk space (requires ~50GB) at the moment.
-
-I will update this PR as soon as 3.2.0 is officially released.
+Does https://github.com/NixOS/nixpkgs/blob/9710ecf15e5f6e7513894c9e592853f8c8c62196/nixos/modules/installer/sd-card/sd-image-aarch64-new-kernel-installer.nix also need the `installer.cloneConfig`?
