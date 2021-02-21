@@ -1,33 +1,105 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.authcaptureproxy: init at 0.4.2
-Date: Sun, 21 Feb 2021 01:00:23 +0000
-Message-ID: <113855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.authcaptureproxy: init at 0.4.2
+Date: Sun, 21 Feb 2021 01:00:24 +0000
+Message-ID: <113855.patch.47a260ce890b@nixpkgs.nixlore.dev>
+In-Reply-To: <113855@nixpkgs.nixlore.dev>
+References: <113855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113855/commits/47a260ce890b96f52255b23604e99e005c71fd21
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Required for new version of teslajsonpy (PR coming soon).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113855
-base-commit: fcaa370980fe6433713b85f44da0ac9f7de18c35
+ .../authcaptureproxy/default.nix              | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/authcaptureproxy/default.nix
+
+diff --git a/pkgs/development/python-modules/authcaptureproxy/default.nix b/pkgs/development/python-modules/authcaptureproxy/default.nix
+new file mode 100644
+index 000000000000..ed6f69df4af5
+--- /dev/null
++++ b/pkgs/development/python-modules/authcaptureproxy/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, isPy3k
++, aiohttp
++, beautifulsoup4
++, importlib-metadata
++, multidict
++, poetry
++, pytest-asyncio
++, pytestCheckHook
++, pythonAtLeast
++, pythonOlder
++, typer
++, yarl
++}:
++
++buildPythonPackage rec {
++  pname = "authcaptureproxy";
++  version = "0.4.2";
++  format = "pyproject";
++
++  # Fetch from Github because PyPI distribution does not include tests
++  src = fetchFromGitHub {
++    owner = "alandtse";
++    repo = "auth_capture_proxy";
++    rev = "v${version}";
++    sha256 = "1r22k5h35nrqcg128z2jyfa7shkf873d3l813fzfv7869c9msbs9";
++  };
++
++  disabled = !isPy3k;
++
++  # Lower importlib-metadata requirement and remove entirely Python >= 3.8 since
++  # it's built-in (and the code will use the built-in version)
++  #
++  # TODO: update once we have importlib-metadata >= 3.4.0 in nixpkgs
++  patchPhase = if pythonAtLeast "3.8" then ''
++    sed -i '/importlib-metadata/d' pyproject.toml
++  '' else ''
++    sed -i 's/importlib-metadata = "^3.4.0"/importlib-metadata = "^1.7.0"/' pyproject.toml
++  '';
++
++  nativeBuildInputs = [
++    poetry
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    beautifulsoup4
++    multidict
++    typer
++    yarl
++  ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/alandtse/auth_capture_proxy";
++    license = licenses.asl20;
++    description = "A Python project to create a proxy to capture authentication information from a webpage.";
++    maintainers = with maintainers; [ graham33 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d67b31e9c3d1..0f5e9c7f514b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -554,6 +554,8 @@ in {
+ 
+   auth0-python = callPackage ../development/python-modules/auth0-python { };
+ 
++  authcaptureproxy = callPackage ../development/python-modules/authcaptureproxy { };
++
+   authheaders = callPackage ../development/python-modules/authheaders { };
+ 
+   authlib = callPackage ../development/python-modules/authlib { };
