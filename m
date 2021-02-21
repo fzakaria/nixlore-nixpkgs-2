@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unbreak nixosTests.ec2-config
-Date: Sun, 21 Feb 2021 23:07:39 +0000
-Message-ID: <96069.c782945544@nixpkgs.nixlore.dev>
-In-Reply-To: <96069@nixpkgs.nixlore.dev>
-References: <96069@nixpkgs.nixlore.dev>
+Subject: Re: ocamlPackages.irmin-http tests broken on master
+Date: Sun, 21 Feb 2021 23:47:00 +0000
+Message-ID: <96090.c782952794@nixpkgs.nixlore.dev>
+In-Reply-To: <96090@nixpkgs.nixlore.dev>
+References: <96090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96069#issuecomment-782945544
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96090#issuecomment-782952794
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Has been resolved in the meantime, forgot to close :)
