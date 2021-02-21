@@ -1,56 +1,48 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] nixos/disnix: reorder startup to take MongoDB and InfluxDB into account, add option to add Disnix profile to the system PATH
-Date: Sun, 21 Feb 2021 06:05:05 +0000
-Message-ID: <113879.patch.eef6c116ad4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] x11vnc: fix CVE-2020-29074
+Date: Sun, 21 Feb 2021 06:05:06 +0000
+Message-ID: <113879.patch.96b08bd8e39a@nixpkgs.nixlore.dev>
 In-Reply-To: <113879@nixpkgs.nixlore.dev>
 References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/eef6c116ad4d6f5975db189f35117e069b87bee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/96b08bd8e39a7089b39ec975fe4d9fa438484600
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 336628268fd8306e5015bf8c5e8d4ef10f43625a)
----
- nixos/modules/services/misc/disnix.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+scan.c in x11vnc 0.9.16 uses IPC_CREAT|0777 in shmget calls, which allows
+access by actors other than the current user.
 
-diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
-index 69386cdbb381..41483d80a2dd 100644
---- a/nixos/modules/services/misc/disnix.nix
-+++ b/nixos/modules/services/misc/disnix.nix
-@@ -34,6 +34,14 @@ in
-         defaultText = "pkgs.disnix";
-       };
+Fixes: CVE-2020-29074
+(cherry picked from commit 1c414c565baeac77a81d781a51e1f3b34de5fc04)
+---
+ pkgs/tools/X11/x11vnc/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/x11vnc/default.nix b/pkgs/tools/X11/x11vnc/default.nix
+index 2f7b0d7697e5..5ed827b5a546 100644
+--- a/pkgs/tools/X11/x11vnc/default.nix
++++ b/pkgs/tools/X11/x11vnc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub,
++{ stdenv, fetchFromGitHub, fetchpatch,
+   openssl, zlib, libjpeg, xorg, coreutils, libvncserver,
+   autoreconfHook, pkgconfig }:
  
-+      enableProfilePath = mkEnableOption "exposing the Disnix profiles in the system's PATH";
-+
-+      profiles = mkOption {
-+        type = types.listOf types.string;
-+        default = [ "default" ];
-+        example = [ "default" ];
-+        description = "Names of the Disnix profiles to expose in the system's PATH";
-+      };
-     };
- 
+@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1g652mmi79pfq4p5p7spaswa164rpzjhc5rn2phy5pm71lm0vib1";
    };
-@@ -44,6 +52,7 @@ in
-     dysnomia.enable = true;
  
-     environment.systemPackages = [ pkgs.disnix ] ++ optional cfg.useWebServiceInterface pkgs.DisnixWebService;
-+    environment.variables.PATH = lib.optionals cfg.enableProfilePath (map (profileName: "/nix/var/nix/profiles/disnix/${profileName}/bin" ) cfg.profiles);
++  patches = [
++    (fetchpatch {
++      name = "CVE-2020-29074.patch";
++      url = "https://github.com/LibVNC/x11vnc/commit/69eeb9f7baa14ca03b16c9de821f9876def7a36a.patch";
++      sha256 = "0hdhp32g2i5m0ihmaxkxhsn3d5f2qasadvwpgxify4xnzabmyb2d";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
  
-     services.dbus.enable = true;
-     services.dbus.packages = [ pkgs.disnix ];
-@@ -68,7 +77,8 @@ in
-           ++ optional config.services.postgresql.enable "postgresql.service"
-           ++ optional config.services.tomcat.enable "tomcat.service"
-           ++ optional config.services.svnserve.enable "svnserve.service"
--          ++ optional config.services.mongodb.enable "mongodb.service";
-+          ++ optional config.services.mongodb.enable "mongodb.service"
-+          ++ optional config.services.influxdb.enable "influxdb.service";
- 
-         restartIfChanged = false;
- 
+   buildInputs =
