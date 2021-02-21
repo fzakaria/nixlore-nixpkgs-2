@@ -1,37 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "krobelus" <krobelus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2021.02.10 -> 2021.02.22
-Date: Sun, 21 Feb 2021 20:00:53 +0000
-Message-ID: <113943.patch.d0cc233b3536@nixpkgs.nixlore.dev>
-In-Reply-To: <113943@nixpkgs.nixlore.dev>
-References: <113943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
+Date: Sun, 21 Feb 2021 20:07:44 +0000
+Message-ID: <113932.rc579858222@nixpkgs.nixlore.dev>
+In-Reply-To: <113932.patch.641a8c02dad8@nixpkgs.nixlore.dev>
+References: <113932@nixpkgs.nixlore.dev> <113932.patch.641a8c02dad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113943/commits/d0cc233b35364a1c3e85bfe589a22f7160b28cfb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#discussion_r579858222
+X-GitHub-Login: krobelus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2021.02.22
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -179,13 +179,8 @@ let
+> [...]
+> -             "$out/share/fish/functions/type.fish"
+>        sed -e "s|\|cut|\|${coreutils}/bin/cut|"             \
+>            -i "$out/share/fish/functions/fish_prompt.fish"
+> -      sed -e "s|gettext |${gettext}/bin/gettext |"         \
+> -          -e "s|which |${which}/bin/which |"               \
+> -          -i "$out/share/fish/functions/_.fish"
+>        sed -e "s|uname|${coreutils}/bin/uname|"             \
+>            -i "$out/share/fish/functions/__fish_pwd.fish"   \
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 1fc8a3916bf9..497d928516ab 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2021.02.10";
-+  version = "2021.02.22";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "08liybkivqb32nbrzvvlv56yw6418zwmml7p6dbqcivhdgvas1yn";
-+    sha256 = "19j4kfqln1yk47dpid9j4z3zvgxy6xar1mpfsadifikfdgbmsq7x";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+Not really related to your changes but.. I've been wondering why these are necessary. Are binaries like `uname` not in PATH?
+
+Also some of these substitutions are likely out of date.
+The "awk" substitution below is missing at least `share/functions/__fish_complete_wireshark.fish`.
+You should probably add some checks that fail when new uses of sed and friends are added.
+
+Also it seems strange that you don't change the path of coreutils' `seq` which is used quite a lot in completions.
