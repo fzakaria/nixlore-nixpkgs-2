@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] enigma: init at 1.21
-Date: Sun, 21 Feb 2021 04:09:17 +0000
-Message-ID: <108902.rc579746701@nixpkgs.nixlore.dev>
-In-Reply-To: <108902.patch.725051e81cdd@nixpkgs.nixlore.dev>
-References: <108902@nixpkgs.nixlore.dev> <108902.patch.725051e81cdd@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 04:12:47 +0000
+Message-ID: <108902.rc579746918@nixpkgs.nixlore.dev>
+In-Reply-To: <108902.rc579746701@nixpkgs.nixlore.dev>
+References: <108902@nixpkgs.nixlore.dev> <108902.rc579746701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108902#discussion_r579746701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108902#discussion_r579746918
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rm -r $out/include
 > +    wrapProgram $out/bin/enigma --prefix PATH : "${stdenv.lib.makeBinPath [ xdg_utils ]}"
 
-ofborg didn't catch this because it runs the outpaths checks in the PR's tree. Since this PR was old(er than the `stdenv.lib` `trace` commit), it didn't fail, but this is causing newer PRs (with the `stdenv.lib` `trace` commit) to fail.
+Fixed in https://github.com/NixOS/nixpkgs/pull/113865.
