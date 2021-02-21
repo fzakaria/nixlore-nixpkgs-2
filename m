@@ -1,18 +1,41 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git error when running nix-prefetch-git on some repositories
-Date: Sun, 21 Feb 2021 17:12:57 +0000
-Message-ID: <113926.c782890932@nixpkgs.nixlore.dev>
-In-Reply-To: <113926@nixpkgs.nixlore.dev>
-References: <113926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] screen: apply patch for CVE-2021-26937
+Date: Sun, 21 Feb 2021 17:13:52 +0000
+Message-ID: <113929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113926#issuecomment-782890932
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113929
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also run into this problem with one of my NUR packages. This may fail on some git servers that don't have 
-`uploadpack.allowReachableSha1InWant` enabled, so it should fallback to a normal clone.
 
-I've been using this patch that also performs a shallow clone: https://github.com/MetaDark/nixpkgs/commit/ec5940e4149bc30c12520abb40571673b3e7286a. The only issue I've noticed is that `git branch -a --contains` & `git tag --contains` can be pretty slow on large repos.
+###### Motivation for this change
+
+> encoding.c in GNU Screen through 4.8.0 allows remote attackers to cause
+a denial of service (invalid write access and application crash) or
+possibly have unspecified other impact via a crafted UTF-8 character
+sequence.
+
+Fixes: CVE-2021-26937
+
+Patch sourced from Debians package, originating here: https://lists.gnu.org/archive/html/screen-devel/2021-02/msg00010.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113929
+base-commit: a8bd15b9f0d4839ecb7c5d7300310767d5771388
