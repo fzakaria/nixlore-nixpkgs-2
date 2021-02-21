@@ -1,41 +1,38 @@
-From: "nicoo" <nicoo@mur.at>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/manual/virtualbox-guest: Remove mentions of rngd
-Date: Sun, 21 Feb 2021 00:32:06 +0000
-Message-ID: <113850.patch.16b6c4b2d7b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] rl-2105: rngd
+Date: Sun, 21 Feb 2021 00:32:07 +0000
+Message-ID: <113850.patch.3c88820235fd@nixpkgs.nixlore.dev>
 In-Reply-To: <113850@nixpkgs.nixlore.dev>
 References: <113850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850/commits/16b6c4b2d7b0bb5e64492daf4e9adc185bbcf48d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850/commits/3c88820235fdd63f10d87eb120bd16fb2c7f7a96
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/installation/installing-virtualbox-guest.xml    | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ nixos/doc/manual/release-notes/rl-2105.xml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.xml b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-index 4957b700946e..019e5098a8e2 100644
---- a/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-+++ b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-@@ -83,17 +83,12 @@
-   VirtualBox settings (Machine / Settings / Shared Folders, then click on the
-   "Add" icon). Add the following to the
-   <literal>/etc/nixos/configuration.nix</literal> to auto-mount them. If you do
--  not add <literal>"nofail"</literal>, the system will not boot properly. The
--  same goes for disabling <literal>rngd</literal> which is normally used to get
--  randomness but this does not work in virtual machines.
-+  not add <literal>"nofail"</literal>, the system will not boot properly.
-  </para>
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 9894ab025000..9e7ea70b9e7f 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -509,6 +509,15 @@ self: super:
+      <varname>services.flashpolicyd</varname> module.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      The <literal>security.rngd</literal> module has been removed.
++      It was disabled by default in 20.09 as it was functionally redundent
++      with krngd in the linux kernel. It is not necessary for any device that the kernel recognises
++      as an hardware RNG, as it will automatically run the krngd task to periodically collect random
++      data from the device and mix it into the kernel's RNG.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
- <programlisting>
- { config, pkgs, ...} :
- {
--  security.rngd.enable = false; // otherwise vm will not boot
--  ...
--
-   fileSystems."/virtualboxshare" = {
-     fsType = "vboxsf";
-     device = "nameofthesharedfolder";
