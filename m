@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: only enable media-session if pipewire is enabled
-Date: Sun, 21 Feb 2021 21:15:56 +0000
-Message-ID: <113772.r594881545@nixpkgs.nixlore.dev>
-In-Reply-To: <113772@nixpkgs.nixlore.dev>
-References: <113772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2021.212.0 -> 2021.220.0
+Date: Sun, 21 Feb 2021 21:16:18 +0000
+Message-ID: <113860.merged.1613942178@nixpkgs.nixlore.dev>
+In-Reply-To: <113860@nixpkgs.nixlore.dev>
+References: <113860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113772#pullrequestreview-594881545
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113860
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approving since I verified it fixes the issue about it being enabled by default in an unconfigured system. Have not validated the behaviour is okay otherwise.
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+Merged into master as 3096fc6102c3809811110c01886930e6b032f54c.
