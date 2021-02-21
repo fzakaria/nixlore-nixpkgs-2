@@ -1,15 +1,31 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bootstrap-tools binaries crash on aarch64 with 64k page size
-Date: Sun, 21 Feb 2021 00:04:37 +0000
-Message-ID: <112086.c782768619@nixpkgs.nixlore.dev>
-In-Reply-To: <112086@nixpkgs.nixlore.dev>
-References: <112086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mat2: Init at 0.12.0
+Date: Sun, 21 Feb 2021 04:02:00 +0000
+Message-ID: <112413.rc579746094@nixpkgs.nixlore.dev>
+In-Reply-To: <112413.patch.14834cab2580@nixpkgs.nixlore.dev>
+References: <112413@nixpkgs.nixlore.dev> <112413.patch.14834cab2580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112086#issuecomment-782768619
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112413#discussion_r579746094
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, perhaps we can do something similar here.
+> diff --git a/pkgs/tools/misc/mat2/default.nix b/pkgs/tools/misc/mat2/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    bubblewrap
+> +    cairo
+> +    exiftool
+> +    ffmpeg
+> +  ];
+> +
+> +  # Ensures mat2 is executed with the right interpreter.
+> +  patchPhase = "patchShebangs ./mat2";
+
+```suggestion
+  postPatch = ''
+    patchShebangs mat2
+  '';
+```
