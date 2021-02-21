@@ -1,47 +1,92 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/rngd: Remove module entirely, leave an explanation
-Date: Sun, 21 Feb 2021 00:32:02 +0000
-Message-ID: <113850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/rngd: Remove module entirely, leave an explaination
+Date: Sun, 21 Feb 2021 00:32:03 +0000
+Message-ID: <113850.patch.39383a8494c5@nixpkgs.nixlore.dev>
+In-Reply-To: <113850@nixpkgs.nixlore.dev>
+References: <113850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850/commits/39383a8494c5a1f754899667e7e6058c0c9ff105
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@shlevy's [request] on #96092:
-
-> Perhaps we should remove rngd altogether, but this is the only hardware that rngd helps for anyway.
-> If someone explicitly enables it presumably they want it for their devices?
-
-TL;DR of the relevant discussions:
-
-- rngd was auto-enabled for devices that the kernel handles on its own anyhow.
-- The rngd module had no affordances to work with devices that the kernel doesn't automatically recognise as hardware RNGs, o it couldn't do anything useful for any user.
-- We disabled it by default, but the module is still hanging around; it's both technical debt and might mislead users.
-
-[request]: https://github.com/NixOS/nixpkgs/pull/96092#issuecomment-678826635
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] No NixOS test(s) for this module exist ~~if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] ~~Tested execution of all binary files~~ N/A
-- [x] ~~Determined the impact on package closure size~~  N/A
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-- [x] Removed uses of `rngd` in modules `hyperv-guest` and `swap`.
-- [x] Ensured that relevant documentation is up to date
-- [ ] Rebuilding/checking the manual.
-
+Per @shlevy's request on #96092.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113850
-base-commit: fcaa370980fe6433713b85f44da0ac9f7de18c35
+ nixos/modules/security/rngd.nix | 64 +++++++--------------------------
+ 1 file changed, 12 insertions(+), 52 deletions(-)
+
+diff --git a/nixos/modules/security/rngd.nix b/nixos/modules/security/rngd.nix
+index cb885c4762d0..8cca1c26d683 100644
+--- a/nixos/modules/security/rngd.nix
++++ b/nixos/modules/security/rngd.nix
+@@ -1,56 +1,16 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
++{ lib, ... }:
+ let
+-  cfg = config.security.rngd;
++  removed = k: lib.mkRemovedOptionModule [ "security" "rngd" k ];
+ in
+ {
+-  options = {
+-    security.rngd = {
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to enable the rng daemon.  Devices that the kernel recognises
+-          as entropy sources are handled automatically by krngd.
+-        '';
+-      };
+-      debug = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = "Whether to enable debug output (-d).";
+-      };
+-    };
+-  };
+-
+-  config = mkIf cfg.enable {
+-    systemd.services.rngd = {
+-      bindsTo = [ "dev-random.device" ];
+-
+-      after = [ "dev-random.device" ];
+-
+-      # Clean shutdown without DefaultDependencies
+-      conflicts = [ "shutdown.target" ];
+-      before = [
+-        "sysinit.target"
+-        "shutdown.target"
+-      ];
+-
+-      description = "Hardware RNG Entropy Gatherer Daemon";
+-
+-      # rngd may have to start early to avoid entropy starvation during boot with encrypted swap
+-      unitConfig.DefaultDependencies = false;
+-      serviceConfig = {
+-        ExecStart = "${pkgs.rng-tools}/sbin/rngd -f"
+-          + optionalString cfg.debug " -d";
+-        # PrivateTmp would introduce a circular dependency if /tmp is on tmpfs and swap is encrypted,
+-        # thus depending on rngd before swap, while swap depends on rngd to avoid entropy starvation.
+-        NoNewPrivileges = true;
+-        PrivateNetwork = true;
+-        ProtectSystem = "full";
+-        ProtectHome = true;
+-      };
+-    };
+-  };
++  imports = [
++    (removed "enable" ''
++       rngd is not necessary for any device that the kernel recognises
++       as an hardware RNG, as it will automatically run the krngd task
++       to periodically collect random data from the device and mix it
++       into the kernel's RNG.
++    '')
++    (removed "debug"
++      "The rngd module was removed, so its debug option does nothing.")
++  ];
+ }
