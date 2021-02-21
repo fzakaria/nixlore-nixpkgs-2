@@ -1,31 +1,19 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beancount: set gpl2 -> gpl2Only
-Date: Sun, 21 Feb 2021 13:36:59 +0000
-Message-ID: <113902.patch.f77c15ca3156@nixpkgs.nixlore.dev>
-In-Reply-To: <113902@nixpkgs.nixlore.dev>
-References: <113902@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.adguardhome has wrong platform attribute
+Date: Sun, 21 Feb 2021 13:37:21 +0000
+Message-ID: <113900.c782859525@nixpkgs.nixlore.dev>
+In-Reply-To: <113900@nixpkgs.nixlore.dev>
+References: <113900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113902/commits/f77c15ca31563e87b4eaf7372476f87c3dec72b2
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113900#issuecomment-782859525
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beancount/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I will try to get it [built from source](https://github.com/AdguardTeam/AdGuardHome) instead of pulling a pre-compiled binary, but I'm not sure whether I'll get this solved.
 
-diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
-index 2cadaece8c84..29d676ad62a1 100644
---- a/pkgs/development/python-modules/beancount/default.nix
-+++ b/pkgs/development/python-modules/beancount/default.nix
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-         financial transaction records in a text file, read them in memory,
-         generate a variety of reports from them, and provides a web interface.
-     '';
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     maintainers = with maintainers; [ bhipple ];
-   };
- }
+EDIT: Okay, that looks to be above my packaging skills, as the project consists of both a node component and a golang component, so it's nontrivial to package.
+
+An intermediate solution might be to use the architecture to determine the download URL, but that would make the src (and thus the hash) depend on the architecture. The downloads for different architectures [can be found here](https://github.com/AdguardTeam/AdGuardHome/wiki/Getting-Started#installation).
