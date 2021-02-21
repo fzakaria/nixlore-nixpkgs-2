@@ -1,47 +1,59 @@
-From: "Stijn DW" <stekke@airmail.cc>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nixos/factorio: add openFirewall option
-Date: Sun, 21 Feb 2021 06:04:21 +0000
-Message-ID: <113879.patch.d31c86b12431@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] webkitgtk: 2.29.91 -> 2.30.0
+Date: Sun, 21 Feb 2021 06:04:22 +0000
+Message-ID: <113879.patch.5bd372246c69@nixpkgs.nixlore.dev>
 In-Reply-To: <113879@nixpkgs.nixlore.dev>
 References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/d31c86b12431257c1fa4fbc6e997bd557240b4c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/5bd372246c696daf7cd162dfbdb471b781a542b5
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d93434458bc85a6ceed303f6b0c58fb3f99d6e29)
+https://webkitgtk.org/2020/08/14/webkitgtk2.29.90-released.html
+https://webkitgtk.org/2020/08/14/webkitgtk2.29.91-released.html
+https://webkitgtk.org/2020/07/29/webkitgtk2.29.4-released.html
+https://webkitgtk.org/2020/09/11/webkitgtk2.30.0-released.html
+(cherry picked from commit c1307a041a20a93ce7eea0025dd253dc6ed12b39)
 ---
- nixos/modules/services/games/factorio.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/webkitgtk/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
-index 4b2e1a3c07f0..7962a4c3baf9 100644
---- a/nixos/modules/services/games/factorio.nix
-+++ b/nixos/modules/services/games/factorio.nix
-@@ -49,8 +49,13 @@ in
-         default = 34197;
-         description = ''
-           The port to which the service should bind.
--
--          This option will also open up the UDP port in the firewall configuration.
-+        '';
-+      };
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to automatically open the specified UDP port in the firewall.
-         '';
-       };
-       saveName = mkOption {
-@@ -237,6 +242,6 @@ in
-       };
-     };
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index d60e56763a17..ff5e24624dca 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -49,6 +49,7 @@
+ , woff2
+ , bubblewrap
+ , libseccomp
++, systemd
+ , xdg-dbus-proxy
+ , substituteAll
+ , glib
+@@ -62,13 +63,13 @@ with stdenv.lib;
  
--    networking.firewall.allowedUDPPorts = [ cfg.port ];
-+    networking.firewall.allowedUDPPorts = if cfg.openFirewall then [ cfg.port ] else [];
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.28.4";
++  version = "2.30.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "0r4lkk21pny2g4mmsw0ds14m5hhjys1l47gvy59dfgihr7l546c2";
++    sha256 = "04axfmzsb9gnyqaz5v7ljapiycxnzwpiya1l9rhp4c1qsbrdpwya";
    };
- }
+ 
+   patches = optionals stdenv.isLinux [
+@@ -140,6 +141,7 @@ stdenv.mkDerivation rec {
+   ] ++ optionals stdenv.isLinux [
+     bubblewrap
+     libseccomp
++    systemd
+     wayland
+     xdg-dbus-proxy
+   ] ++ optional enableGeoLocation geoclue2
