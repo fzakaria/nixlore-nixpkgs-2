@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipset: 7.10 -> 7.11
-Date: Sun, 21 Feb 2021 19:28:13 +0000
-Message-ID: <113941.patch.3669ac9a89a2@nixpkgs.nixlore.dev>
-In-Reply-To: <113941@nixpkgs.nixlore.dev>
-References: <113941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 4.0.1 -> 4.2.1
+Date: Sun, 21 Feb 2021 19:30:16 +0000
+Message-ID: <113864.c782912024@nixpkgs.nixlore.dev>
+In-Reply-To: <113864@nixpkgs.nixlore.dev>
+References: <113864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113941/commits/3669ac9a89a2784d5b7646fac25db09ecea2080d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113864#issuecomment-782912024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ipset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/ipset/default.nix b/pkgs/os-specific/linux/ipset/default.nix
-index 6e64013464a0..213ae45f48f3 100644
---- a/pkgs/os-specific/linux/ipset/default.nix
-+++ b/pkgs/os-specific/linux/ipset/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ipset";
--  version = "7.10";
-+  version = "7.11";
- 
-   src = fetchurl {
-     url = "http://ipset.netfilter.org/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-skkGukPi/jIr1BhjR2dh10mkvd9c5MImW6BLA7x+nPY=";
-+    sha256 = "sha256-MVG6rTDx2eMXsqtPL1qnqfe03BH8+P5zrNDcC126v30=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+  1 package built:
+
+- pspg
