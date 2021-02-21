@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/rngd: Remove module entirely, leave an explanation
-Date: Sun, 21 Feb 2021 12:11:18 +0000
-Message-ID: <113850.c782847861@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 12:14:53 +0000
+Message-ID: <113850.c782848354@nixpkgs.nixlore.dev>
 In-Reply-To: <113850@nixpkgs.nixlore.dev>
 References: <113850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850#issuecomment-782847861
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850#issuecomment-782848354
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this @nbraud :sparkles:
+Thanks for reviewing, @shlevy and @worldofpeace :purple_heart:
