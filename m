@@ -1,51 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gexiv2: 0.12.1 -> 0.12.2
-Date: Sun, 21 Feb 2021 15:43:51 +0000
-Message-ID: <113915.r594853627@nixpkgs.nixlore.dev>
-In-Reply-To: <113915@nixpkgs.nixlore.dev>
-References: <113915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coc-pyright: init at 1.1.113
+Date: Sun, 21 Feb 2021 15:44:15 +0000
+Message-ID: <113922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113915#pullrequestreview-594853627
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113922
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/gexiv2/0.12/gexiv2-0.12.2.news) look okay:
+###### Things done
 
-> gexiv2 0.12.2 - 20 Feb 2021
->
->  * Introduce gexiv2_metadata_get_exif_data
->  * Clarify License of C/C++ code
->  * Documentation clean-up
->  * Fix filename handling for windows
->  * Fix _get_iptc_tags returning duplicates
->  * Add _get_multiple() for all tag domains
->  * Introduce a set of new functions that will pass on Exiv2's exception
->    instead of silently dropping a warning to the console
->  * Fix XMP tags sort order
->  * Fix xmpText/altLang handling for _get_tag_multiple()
->  * Add XMP namespace lookup
->  * Windows compatibility fixes
->
-> Bugs fixed in this release:
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/10
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/57
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/58
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/59
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/59
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/60
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/61
->  - https://gitlab.gnome.org/GNOME/gexiv2/issues/63
->
-> All contributors to this release:
->  - Jens Georg <mail@jensge.org>
->  - postscript-dev <43813-postscript-dev@users.noreply.gitlab.gnome.org>
->  - Jehan <jehan@girinstud.io>
->  - Olav Vitters <olav@vitters.nl>
->
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113922
+base-commit: 95b7f99014ca7abc8939c438c3a944303aca3201
