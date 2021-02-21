@@ -1,30 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packages-config: refactor and simplification
-Date: Sun, 21 Feb 2021 21:07:56 +0000
-Message-ID: <113713.rc579866022@nixpkgs.nixlore.dev>
-In-Reply-To: <113713.rc579420839@nixpkgs.nixlore.dev>
-References: <113713@nixpkgs.nixlore.dev> <113713.rc579420839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
+Date: Sun, 21 Feb 2021 21:10:24 +0000
+Message-ID: <113932.rc579866350@nixpkgs.nixlore.dev>
+In-Reply-To: <113932.rc579858222@nixpkgs.nixlore.dev>
+References: <113932@nixpkgs.nixlore.dev> <113932.rc579858222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113713#discussion_r579866022
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#discussion_r579866350
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
-> @@ -6,38 +6,33 @@
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -179,13 +179,8 @@ let
 > [...]
-> +      fusePackages
-> +      sourceHanPackages
-> +      atomPackages
-> +      steamPackages
-> +      ut2004Packages
-> +      zeroadPackages
-> +    ;
-> +      # inherit (emacs) pkgs;
+> -             "$out/share/fish/functions/type.fish"
+>        sed -e "s|\|cut|\|${coreutils}/bin/cut|"             \
+>            -i "$out/share/fish/functions/fish_prompt.fish"
+> -      sed -e "s|gettext |${gettext}/bin/gettext |"         \
+> -          -e "s|which |${which}/bin/which |"               \
+> -          -i "$out/share/fish/functions/_.fish"
+>        sed -e "s|uname|${coreutils}/bin/uname|"             \
+>            -i "$out/share/fish/functions/__fish_pwd.fish"   \
 
-Yeah, that's what I've been thinking too but I'm still looking for an even cleaner solution.  
-Handling nested subsets separately like this would be good enough though.
-
-I think we'd also need to set recurseIntoAttrs on emacs don't we? It wouldn't recurse int emacs to be able to get to the pkgs subset otherwise if I understand it correctly.
+I'm just guessing, but I think referring to the absolute paths is more pure. If you built an environment with multiple packages depending on different versions of coreutils, they might pick up the wrong ones if they just pick up the first one that's available on the PATH. Setting the absolute paths here ensures they always refer to the build input coreutils at runtime.
