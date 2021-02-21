@@ -1,27 +1,17 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: try to shallow fetch commits when supported
-Date: Sun, 21 Feb 2021 18:49:35 +0000
-Message-ID: <113934.rc579848556@nixpkgs.nixlore.dev>
-In-Reply-To: <113934.patch.91ca97c0349c@nixpkgs.nixlore.dev>
-References: <113934@nixpkgs.nixlore.dev> <113934.patch.91ca97c0349c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grub: fix whitespace in install-grub
+Date: Sun, 21 Feb 2021 18:50:07 +0000
+Message-ID: <113887.c782906103@nixpkgs.nixlore.dev>
+In-Reply-To: <113887@nixpkgs.nixlore.dev>
+References: <113887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113934#discussion_r579848556
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113887#issuecomment-782906103
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -148,7 +148,17 @@ checkout_hash(){
-> [...]
-> +        # For example, if a ref was force-pushed but the server still exposes the old hash.
-> +        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null
-> +    else
-> +        # Try to shallow fetch specific hash if server supports uploadpack.allowReachableSha1InWant.
-> +        # Fallback to full fetch on failure.
-> +        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null ||
-> +        clean_git fetch -t ${builder:+--progress} origin || return 1
-> +    fi
+Diff against the commit before formatting changes where introduced: https://termbin.com/g3woz
 
-Assuming the shallow fetch succeeds, won't the derivation's output hash change from that of a full fetch? So, if someone uses `leaveDotGit = true` they'll also have to change their sha256 field?
+The hunk at ``@@ -356,11 +356,11 @@`` was my indented change.
