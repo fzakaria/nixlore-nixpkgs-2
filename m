@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-rime: 5.0.3 -> 5.0.4
-Date: Sun, 21 Feb 2021 14:10:57 +0000
-Message-ID: <113907.patch.5f24a13cbfe8@nixpkgs.nixlore.dev>
-In-Reply-To: <113907@nixpkgs.nixlore.dev>
-References: <113907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpython: Pull in the mime-types database
+Date: Sun, 21 Feb 2021 14:11:04 +0000
+Message-ID: <113908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113907/commits/5f24a13cbfe86e0de62b80ca4f715cc1e196470a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113908
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-index 8e5254b75c43..f8601a64e2ac 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-rime";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-rime";
-     rev = version;
--    sha256 = "sha256-mPNZ/B5bpxua+E1T+oz9v2QKAzGraA2cfT8oJacC35U=";
-+    sha256 = "sha256-WB+bWvJxL2yywictNN8Zy0OYxiCRErQGL2dGH4zQPp8=";
-   };
- 
-   cmakeFlags = [
+Fix #113901
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113908
+base-commit: aed173ff9707387b238c1c7e143152ca9d8878e9
