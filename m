@@ -1,33 +1,47 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: fix tests
-Date: Sun, 21 Feb 2021 00:24:10 +0000
-Message-ID: <113849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: fix tests
+Date: Sun, 21 Feb 2021 00:24:11 +0000
+Message-ID: <113849.patch.93ad10e16bf6@nixpkgs.nixlore.dev>
+In-Reply-To: <113849@nixpkgs.nixlore.dev>
+References: <113849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113849/commits/93ad10e16bf6fa416b222ecbc21b74b01f187882
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-For some reason the tests still don't run correctly. cc maintainers @thoughtpolice and @happysalada
-hydra failures: https://hydra.nixos.org/build/136738848/nixlog/2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113849
-base-commit: 6b94367448cabc0da1cef82bdac1cc93de69fb1e
+ pkgs/tools/misc/vector/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+index f207eda0de89..32e822437e29 100644
+--- a/pkgs/tools/misc/vector/default.nix
++++ b/pkgs/tools/misc/vector/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, rustPlatform
+ , openssl, pkg-config, protobuf
+ , Security, libiconv, rdkafka
+-, tzdata
++, tzdata, fetchpatch
+ 
+ , features ?
+     ((if stdenv.isAarch64
+@@ -26,6 +26,15 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "0q6x3fvwwh18iyznqlr09n3zppzgw9jaz973s8haz54hnxj16wx0";
+   };
+ 
++  patches = [
++    # Changes tests not to assume the current year is 2020. Should be included
++    # In the next release after v0.11.1
++    (fetchpatch {
++      url = "https://github.com/timberio/vector/commit/1ff96dc57ea8bff0aad29c107335947f612c21b2.patch";
++      sha256 = "0kx01wk8jl3xjrk4s0syn2pjm4sfykqyz35l28lqx2v1q8mac3qd";
++    })
++  ];
++
+   cargoSha256 = "Y/vDYXWQ65zZ86vTwP4aCZYCMZuqbz6tpfv4uRkFAzc=";
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl protobuf rdkafka ]
