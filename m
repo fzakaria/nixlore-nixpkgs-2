@@ -1,33 +1,45 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taskwarrior-tui: 0.9.10 -> 0.10.3
-Date: Sun, 21 Feb 2021 12:04:33 +0000
-Message-ID: <113895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taskwarrior-tui: 0.9.10 -> 0.9.15
+Date: Sun, 21 Feb 2021 12:04:34 +0000
+Message-ID: <113895.patch.27a35cba249f@nixpkgs.nixlore.dev>
+In-Reply-To: <113895@nixpkgs.nixlore.dev>
+References: <113895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113895/commits/27a35cba249fa599893c3cce6991616adc382a93
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Submitted by @matthiasbeyer via [mail](https://lists.sr.ht/~andir/nixpkgs-dev/patches/20225).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113895
-base-commit: 95b7f99014ca7abc8939c438c3a944303aca3201
+ pkgs/applications/misc/taskwarrior-tui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
+index 530d60c76313..ace76016115c 100644
+--- a/pkgs/applications/misc/taskwarrior-tui/default.nix
++++ b/pkgs/applications/misc/taskwarrior-tui/default.nix
+@@ -5,19 +5,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "taskwarrior-tui";
+-  version = "0.9.10";
++  version = "0.9.15";
+ 
+   src = fetchFromGitHub {
+     owner = "kdheepak";
+     repo = "taskwarrior-tui";
+     rev = "v${version}";
+-    sha256 = "sha256-NQzZhWoLeDF7iTgIljbVi0ULAe7DeIn45Cu6bgFCfKQ=";
++    sha256 = "0jcqla93f4akmf05afdppv5cma346ci6nmwn4wkyxi53jx49x4n7";
+   };
+ 
+   # Because there's a test that requires terminal access
+   doCheck = false;
+ 
+-  cargoSha256 = "sha256-9qfqQ7zFw+EwY7o35Y6RhBJ8h5eXnTAsdbqo/w0zO5w=";
++  cargoSha256 = "1izzb0x1m0yni7861p99zs5ayxy9r72ad1mbrji42gqw3vx8c75p";
+ 
+   meta = with lib; {
+     description = "A terminal user interface for taskwarrior ";
