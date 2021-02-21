@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hidepid: remove module, it's broken
-Date: Sun, 21 Feb 2021 12:54:11 +0000
-Message-ID: <111635.c782853621@nixpkgs.nixlore.dev>
-In-Reply-To: <111635@nixpkgs.nixlore.dev>
-References: <111635@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia failed to build for linux-5.10.11
+Date: Sun, 21 Feb 2021 15:54:41 +0000
+Message-ID: <111727.c782879686@nixpkgs.nixlore.dev>
+In-Reply-To: <111727@nixpkgs.nixlore.dev>
+References: <111727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111635#issuecomment-782853621
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111727#issuecomment-782879686
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be good now
+I am closing the issue as seems kernel moved up the version
