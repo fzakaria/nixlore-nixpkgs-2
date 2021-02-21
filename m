@@ -1,38 +1,17 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] rl-2105: rngd
-Date: Sun, 21 Feb 2021 00:32:07 +0000
-Message-ID: <113850.patch.3c88820235fd@nixpkgs.nixlore.dev>
-In-Reply-To: <113850@nixpkgs.nixlore.dev>
-References: <113850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-limit: 0.0.5 -> 0.0.6, shellhub-agent: 0.5.1 -> 0.5.2
+Date: Sun, 21 Feb 2021 00:36:40 +0000
+Message-ID: <113847.c782771951@nixpkgs.nixlore.dev>
+In-Reply-To: <113847@nixpkgs.nixlore.dev>
+References: <113847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850/commits/3c88820235fdd63f10d87eb120bd16fb2c7f7a96
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113847#issuecomment-782771951
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> I looked at the proposed suggestion to avoid using buildFlagsArray however, I did not find an alternative. Looking at similar packages, which also use Go ldflags build options, they do the same.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 9894ab025000..9e7ea70b9e7f 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -509,6 +509,15 @@ self: super:
-      <varname>services.flashpolicyd</varname> module.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <literal>security.rngd</literal> module has been removed.
-+      It was disabled by default in 20.09 as it was functionally redundent
-+      with krngd in the linux kernel. It is not necessary for any device that the kernel recognises
-+      as an hardware RNG, as it will automatically run the krngd task to periodically collect random
-+      data from the device and mix it into the kernel's RNG.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+Yes, my understanding is also that there's not a good fix for this for golang yet, other than perhaps using `buildFlags` rather than `buildFlagsArray`. Sorry for the non-actionable noise with the bot.
