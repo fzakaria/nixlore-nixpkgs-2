@@ -1,21 +1,28 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/hidepid: remove module, it's broken
-Date: Sun, 21 Feb 2021 11:59:14 +0000
-Message-ID: <111635.c782846189@nixpkgs.nixlore.dev>
-In-Reply-To: <111635@nixpkgs.nixlore.dev>
-References: <111635@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 12:25:39 +0000
+Message-ID: <111635.rc579799624@nixpkgs.nixlore.dev>
+In-Reply-To: <111635.patch.893d911b5535@nixpkgs.nixlore.dev>
+References: <111635@nixpkgs.nixlore.dev> <111635.patch.893d911b5535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111635#issuecomment-782846189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111635#discussion_r579799624
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hidepid` is sufficiently broken, doesn't work with cgroupsv2 (so is a dead end on that front already).
+> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+> @@ -71,6 +71,11 @@ with lib;
+>  
+>      (mkRemovedOptionModule [ "services" "seeks" ] "")
+>  
+> +    (mkRemovedOptionModule [ "security" "hideProcessInformation" ] ''
+> +        The hidepid module was removed, since the underlying machinery
+> +        is broken when using cgroups-v2 / systemd.
 
-It breaks userspace, like gdm. Having it in the hardened profile is yet another footgun.
+```suggestion
+        is broken when using cgroups-v2.
+```
 
-Removing it from the module system entirely seems to be the right course of action - if people want to bring it back once these bugs are fixed, there's always the possibility to re-introduce, but we should probably ship less footguns.
-
-@xaverdh, can you update the PR, and add a small release note entry?
+cgroupv2 is a kernel feature, not a systemd feature. systemd is only one thing mounting the cgroup hierarchy.
