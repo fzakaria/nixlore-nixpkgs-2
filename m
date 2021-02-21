@@ -1,19 +1,15 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vapoursynth: add withPlugins interface
-Date: Sun, 21 Feb 2021 20:33:48 +0000
-Message-ID: <110365.r594877833@nixpkgs.nixlore.dev>
-In-Reply-To: <110365@nixpkgs.nixlore.dev>
-References: <110365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitmproxy: 5.3.0 -> 6.0.2
+Date: Sun, 21 Feb 2021 21:39:57 +0000
+Message-ID: <110091.c782931499@nixpkgs.nixlore.dev>
+In-Reply-To: <110091@nixpkgs.nixlore.dev>
+References: <110091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110365#pullrequestreview-594877833
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110091#issuecomment-782931499
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with vspipe and vsedit again to be sure, looks good and works well.
-
-Reviewed-by: tadeokondrak <tadeokondrak@users.noreply.github.com>
+Closed in favor of #113948.
