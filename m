@@ -1,48 +1,34 @@
-From: "foolnotion" <foolnotion@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mingwW64: rhash 1.4.0 derivation fails to install
-Date: Sun, 21 Feb 2021 13:36:53 +0000
-Message-ID: <113742.c782859473@nixpkgs.nixlore.dev>
-In-Reply-To: <113742@nixpkgs.nixlore.dev>
-References: <113742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beancount: add myself to maintainers
+Date: Sun, 21 Feb 2021 13:36:57 +0000
+Message-ID: <113902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113742#issuecomment-782859473
-X-GitHub-Login: foolnotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113902
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem seems to be that `rhash` uses a non-standard configure script and it fails to detect that we are building for MinGW (thus the binary is called `rhash.exe` and not `rhash`. My lazy fix was to patch `./configure` to check if `HOST_OS` is already set before attempting to autodetect it.
+Saw it's unmaintained; since I use this regularly, happy to help maintain. Also
+fixing a broken URL.
 
-```nix
-  rhash = pkgs.rhash.overrideAttrs (old: rec {
-    patches = [ ./set_host_os.patch ];
+###### Motivation for this change
 
-    configurePhase = ''
-      export HOST_OS=MINGW64
-      ./configure --prefix=$out
-    '';
-  });
-```
+###### Things done
 
-`set_host_os.patch`:
-```patch
-diff --git a/configure b/configure
-index 43f1401..f9800eb 100755
---- a/configure
-+++ b/configure
-@@ -361,7 +361,10 @@ EOF
- 
- # detect host and target OS
- start_check "target OS"
--HOST_OS=$(uname -s 2>&1)
-+
-+if [[ -z "${HOST_OS+set}" ]]; then
-+    HOST_OS=$(uname -s 2>&1)
-+fi
- case "$HOST_OS" in
-   Linux|FreeBSD|NetBSD|OpenBSD|DragonFly|BSD/OS|Darwin|SunOS|QNX|GNU|MorphOS|AIX|AmigaOS|Haiku)
-     ;;
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-There is probably a better way to do it but this is working for me now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113902
+base-commit: 037936b7a307c7399cf0f3d9fabe37ea5b0b8534
