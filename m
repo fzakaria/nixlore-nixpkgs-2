@@ -1,30 +1,36 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing relies on insecure version of go
-Date: Sun, 21 Feb 2021 15:00:46 +0000
-Message-ID: <113906.c782871410@nixpkgs.nixlore.dev>
-In-Reply-To: <113906@nixpkgs.nixlore.dev>
-References: <113906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/gnome3: enable uresourced
+Date: Sun, 21 Feb 2021 15:01:37 +0000
+Message-ID: <113913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113906#issuecomment-782871410
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113913
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I'm getting the same issue on release actually:
+###### Motivation for this change
+Uresourced was created to fix https://github.com/systemd/systemd/issues/15028, and is used in Fedora.
 
-[error.txt](https://github.com/NixOS/nixpkgs/files/6017924/error.txt)
+I've added a patch that has been sent upstream https://gitlab.freedesktop.org/benzea/uresourced/-/merge_requests/7
 
-System info:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.60, NixOS, 20.09.3157.95ce0f52ec1 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.3223.38eaa62f283"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+Currently need to test that it actually does anything with https://fedoraproject.org/wiki/Changes/Reserve_resources_for_active_user_WS#How_To_Test
 
-There was a [recent merge](https://github.com/NixOS/nixpkgs/pull/113809) which I hoped it'd fix the 20.09 at least, apparently not.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113913
+base-commit: aed173ff9707387b238c1c7e143152ca9d8878e9
