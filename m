@@ -1,31 +1,43 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enigma: stdenv.lib -> lib
-Date: Sun, 21 Feb 2021 04:12:34 +0000
-Message-ID: <113865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enigma: stdenv.lib -> lib
+Date: Sun, 21 Feb 2021 04:12:35 +0000
+Message-ID: <113865.patch.67e2ec150710@nixpkgs.nixlore.dev>
+In-Reply-To: <113865@nixpkgs.nixlore.dev>
+References: <113865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113865/commits/67e2ec150710b540355913d3c0c69f4ae0787ebd
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113865
-base-commit: bec87490745aeba6dc1cf10a70d3a1de5424f2f9
+ pkgs/games/enigma/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/enigma/default.nix b/pkgs/games/enigma/default.nix
+index 1912f8702750..1c623e36ad89 100644
+--- a/pkgs/games/enigma/default.nix
++++ b/pkgs/games/enigma/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, makeWrapper, pkg-config, gettext, imagemagick, curl, libpng, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, xercesc, xdg_utils, hicolor-icon-theme }:
++{ lib, stdenv, fetchurl, makeWrapper, pkg-config, gettext, imagemagick, curl, libpng, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, xercesc, xdg_utils, hicolor-icon-theme }:
+ stdenv.mkDerivation rec {
+   pname = "enigma";
+   version = "1.30-alpha";
+@@ -18,12 +18,12 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     rm -r $out/include
+-    wrapProgram $out/bin/enigma --prefix PATH : "${stdenv.lib.makeBinPath [ xdg_utils ]}"
++    wrapProgram $out/bin/enigma --prefix PATH : "${lib.makeBinPath [ xdg_utils ]}"
+   '';
+ 
+   meta = with lib; {
+     description = "Puzzle game inspired by Oxyd on the Atari ST and Rock'n'Roll on the Amiga";
+-    license = with licenses; [ gpl2 free ];  # source + bundles libs + art
++    license = with licenses; [ gpl2 free ]; # source + bundles libs + art
+     platforms = platforms.unix;
+     broken = stdenv.targetPlatform.isDarwin;
+     maintainers = with maintainers; [ iblech ];
