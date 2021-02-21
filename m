@@ -1,15 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] installer: split sd cards -> base for bespoke sd images
-Date: Sun, 21 Feb 2021 17:34:47 +0000
-Message-ID: <110827.merged.1613928887@nixpkgs.nixlore.dev>
-In-Reply-To: <110827@nixpkgs.nixlore.dev>
-References: <110827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 8.0.0 -> 9.0.0
+Date: Sun, 21 Feb 2021 18:34:00 +0000
+Message-ID: <110663.c782903833@nixpkgs.nixlore.dev>
+In-Reply-To: <110663@nixpkgs.nixlore.dev>
+References: <110663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110827
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110663#issuecomment-782903833
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92b1ef601c9a5032e877e09c52085978b2b56a9c.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 110663` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- kak-lsp
