@@ -1,25 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packages-config: refactor and simplification
-Date: Sun, 21 Feb 2021 23:04:33 +0000
-Message-ID: <113713.c782944960@nixpkgs.nixlore.dev>
-In-Reply-To: <113713@nixpkgs.nixlore.dev>
-References: <113713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.awkward: 1.0.2 -> 1.1.2
+Date: Sun, 21 Feb 2021 23:05:16 +0000
+Message-ID: <113953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113713#issuecomment-782944960
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113953
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why this is needed at all.
+###### Motivation for this change
 
-Cant we just say: `import any package from pkgs/`
+###### Things done
 
-There is the thing that Nix don't know about packages. Would it help to add such a concept?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And even when there are good reasons why that don't work, we have all packages collected in `pkgs/top-level/all-packages.nix`, why do we have to list them here a second time?
-
-It all feels like bad design. More complicated than needed, which causes errors like this over and over again.
-
-Do you mind explaining it shortly for my understanding?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113953
+base-commit: f2ed6d87a40ad55c5b71dd95bbf3287900e42ae9
