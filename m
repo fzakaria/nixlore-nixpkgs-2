@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Pop shell (Pop!_OS's tiling windows manager extension for GNOME shell)
-Date: Fri, 12 Feb 2021 05:36:02 +0000
-Message-ID: <92769.c777985459@nixpkgs.nixlore.dev>
-In-Reply-To: <92769@nixpkgs.nixlore.dev>
-References: <92769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: Evolution with plugins
+Date: Sun, 21 Feb 2021 15:29:28 +0000
+Message-ID: <92775.closed.1613921368@nixpkgs.nixlore.dev>
+In-Reply-To: <92775@nixpkgs.nixlore.dev>
+References: <92775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92769#issuecomment-777985459
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92775
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
