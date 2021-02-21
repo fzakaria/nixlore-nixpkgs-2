@@ -1,31 +1,57 @@
-From: "rpgwaiter" <rpgwaiter@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] cyberpunk-neon: init at b4b293c
-Date: Sun, 21 Feb 2021 06:04:00 +0000
-Message-ID: <113879@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] referencesByPopularity: Don't use buildPackages at call-site
+Date: Sun, 21 Feb 2021 06:04:01 +0000
+Message-ID: <113879.patch.13f19ce5d43e@nixpkgs.nixlore.dev>
+In-Reply-To: <113879@nixpkgs.nixlore.dev>
+References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/13f19ce5d43edd43dd8efc8166105003e74ad520
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to add the desktop theme I use to nixpkgs
+It's cleaner to reference buildPackages directly in
+build-support/docker directly.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Edit: Also, seems like I screwed something up in the PR since it's saying there's thousands of commits to merge. This is my first time contributing to another project, I'm not really sure what I gotta do to fix it.
-
+(cherry picked from commit 6847a5c12dd59e29dbc939967646ba5ee3fe4537)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113879
-base-commit: 2bfa7597bf4a71c64e501d2150588c322df77b04
+ pkgs/build-support/docker/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix       | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index e4e8f794bc4c..4da26ba7cfda 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -15,7 +15,6 @@
+   moreutils,
+   nix,
+   pigz,
+-  referencesByPopularity,
+   rsync,
+   runCommand,
+   runtimeShell,
+@@ -772,7 +771,7 @@ rec {
+             then tag
+             else
+               lib.head (lib.strings.splitString "-" (baseNameOf conf.outPath));
+-        paths = referencesByPopularity overallClosure;
++        paths = buildPackages.referencesByPopularity overallClosure;
+         nativeBuildInputs = [ jq ];
+       } ''
+         ${if (tag == null) then ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 337a604b5ce5..7cfb4ee0c2af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -494,7 +494,7 @@ in
+ 
+   nukeReferences = callPackage ../build-support/nuke-references { };
+ 
+-  referencesByPopularity = buildPackages.callPackage ../build-support/references-by-popularity { };
++  referencesByPopularity = callPackage ../build-support/references-by-popularity { };
+ 
+   removeReferencesTo = callPackage ../build-support/remove-references-to { };
+ 
