@@ -1,19 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swego: 0.9 -> 0.91
-Date: Sun, 21 Feb 2021 08:55:54 +0000
-Message-ID: <113873.c782822514@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 08:57:52 +0000
+Message-ID: <113873.r594820354@nixpkgs.nixlore.dev>
 In-Reply-To: <113873@nixpkgs.nixlore.dev>
 References: <113873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113873#issuecomment-782822514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113873#pullrequestreview-594820354
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113873#issuecomment-782822514)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-- swego
+```bash
+...ew/pr-113873]$ ./results/swego/bin/swego 
+Sharing /home/fab/.cache/nixpkgs-review/pr-113873 on 0.0.0.0:8080 ...
+Sharing private /home/fab/.cache/nixpkgs-review/pr-113873/private on 0.0.0.0:8080 ...
+[...]     
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
