@@ -1,15 +1,23 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] whitebophir: 1.7.0 -> 1.9.1
-Date: Sun, 21 Feb 2021 11:16:11 +0000
-Message-ID: <112689.c782840417@nixpkgs.nixlore.dev>
-In-Reply-To: <112689@nixpkgs.nixlore.dev>
-References: <112689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: set knownVulnerabilities
+Date: Sun, 21 Feb 2021 13:27:23 +0000
+Message-ID: <113054.c782858157@nixpkgs.nixlore.dev>
+In-Reply-To: <113054@nixpkgs.nixlore.dev>
+References: <113054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112689#issuecomment-782840417
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054#issuecomment-782858157
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a further commit for bumping to the new release 1.9.0.
+> Most of the packages didn't break this time.
+
+This is good to hear! Maybe we just overreacted ^^'
+
+> We can open an issue and ping package maintainers to fix them (triaging this would more work for the go maintainers) but what about things that aren't fixed in time?
+
+Yes, that's a good idea. Even better if we can automate it so that go maintainers don't have to worry too much about it.
+
+For remaining issues, there is probably no perfect solution (even if we had more resources). That being said having less of them also means less unhappy people.
