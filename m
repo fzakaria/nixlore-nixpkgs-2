@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/plymouth: Add label plugin and a font to the initrd
-Date: Sun, 21 Feb 2021 16:27:30 +0000
-Message-ID: <99011.c782884427@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 16:44:01 +0000
+Message-ID: <99011.c782886678@nixpkgs.nixlore.dev>
 In-Reply-To: <99011@nixpkgs.nixlore.dev>
 References: <99011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99011#issuecomment-782884427
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99011#issuecomment-782886678
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Does your reservation on using those patches still stand from https://github.com/NixOS/nixpkgs/pull/84158#discussion_r407623151 with this in context? If so, I'd defer to that decision and merge this with a `font` option
+5 MB increase does not sound that bad to me so I would still prefer the upstream label solution over unmerged patches. But initrd maintainers will have final say. We can try to slim down cairo as suggested above it they see it as a problem.
