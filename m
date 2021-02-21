@@ -1,13 +1,13 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geth: initial service
-Date: Sun, 21 Feb 2021 19:41:48 +0000
-Message-ID: <106983.rc579855084@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 20:45:51 +0000
+Message-ID: <106983.rc579863132@nixpkgs.nixlore.dev>
 In-Reply-To: <106983.rc579584021@nixpkgs.nixlore.dev>
 References: <106983@nixpkgs.nixlore.dev> <106983.rc579584021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106983#discussion_r579855084
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106983#discussion_r579863132
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      package = mkOption {
 > +        default = pkgs.go-ethereum;
 
-fair enough. i don't have a strong opinion on which of the two should it be, but i think being the same is preferable.
+The `go-ethereum` package is now renamed to `geth`.
+
+Pinging maintainers for approval @adisbladis @lionello @xrelkd @RaghavSood
