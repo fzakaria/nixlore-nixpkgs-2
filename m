@@ -1,166 +1,77 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] uresourced: init at 0.3.0
-Date: Sun, 21 Feb 2021 15:01:38 +0000
-Message-ID: <113913.patch.c182baeefd9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/uresourced: init
+Date: Sun, 21 Feb 2021 15:01:39 +0000
+Message-ID: <113913.patch.a9a58f1059a1@nixpkgs.nixlore.dev>
 In-Reply-To: <113913@nixpkgs.nixlore.dev>
 References: <113913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113913/commits/c182baeefd9b2a4dac5593837dc177b2fa8c1977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113913/commits/a9a58f1059a100c8be40e881941066ba4e5f9168
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a service that is designed as a temporary
+solution to https://github.com/systemd/systemd/issues/15028
 ---
- ...1-build-add-systemd-unit-dir-options.patch | 49 ++++++++++++++++++
- pkgs/os-specific/linux/uresourced/default.nix | 51 +++++++++++++++++++
- .../linux/uresourced/fix-paths.patch          | 11 ++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 113 insertions(+)
- create mode 100644 pkgs/os-specific/linux/uresourced/0001-build-add-systemd-unit-dir-options.patch
- create mode 100644 pkgs/os-specific/linux/uresourced/default.nix
- create mode 100644 pkgs/os-specific/linux/uresourced/fix-paths.patch
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/services/system/uresourced.nix | 37 ++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/modules/services/system/uresourced.nix
 
-diff --git a/pkgs/os-specific/linux/uresourced/0001-build-add-systemd-unit-dir-options.patch b/pkgs/os-specific/linux/uresourced/0001-build-add-systemd-unit-dir-options.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3055459e7818..39fc1e5bd520 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -859,6 +859,7 @@
+   ./services/system/nscd.nix
+   ./services/system/saslauthd.nix
+   ./services/system/uptimed.nix
++  ./services/system/uresourced.nix
+   ./services/torrent/deluge.nix
+   ./services/torrent/flexget.nix
+   ./services/torrent/magnetico.nix
+diff --git a/nixos/modules/services/system/uresourced.nix b/nixos/modules/services/system/uresourced.nix
 new file mode 100644
-index 000000000000..22555ac54ba5
+index 000000000000..ff140371b0f5
 --- /dev/null
-+++ b/pkgs/os-specific/linux/uresourced/0001-build-add-systemd-unit-dir-options.patch
-@@ -0,0 +1,49 @@
-+From fba01d7b4d5927f511afc8be0699eb5439cc6b86 Mon Sep 17 00:00:00 2001
-+From: WORLDofPEACE <worldofpeace@protonmail.ch>
-+Date: Sun, 21 Feb 2021 09:07:59 -0500
-+Subject: [PATCH] build: add systemd unit dir options
++++ b/nixos/modules/services/system/uresourced.nix
+@@ -0,0 +1,37 @@
++{ config, lib, pkgs, ... }:
 +
-+Also use define variable only for systemdunitdir.
-+---
-+ meson.build       | 15 +++++++++++++--
-+ meson_options.txt |  2 ++
-+ 2 files changed, 15 insertions(+), 2 deletions(-)
-+ create mode 100644 meson_options.txt
++with lib;
 +
-+diff --git a/meson.build b/meson.build
-+index fa3a5de..8d29bb9 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -26,8 +26,19 @@ libexecdir = join_paths(get_option('prefix'), get_option('libexecdir'))
-+ gnome  = import('gnome')
-+ 
-+ systemd_dep = dependency('systemd')
-+-systemd_userunitdir = systemd_dep.get_pkgconfig_variable('systemduserunitdir')
-+-systemd_systemunitdir = systemd_dep.get_pkgconfig_variable('systemdsystemunitdir')
-++
-++if get_option('systemdsystemunitdir') != ''
-++  systemd_systemunitdir = get_option('systemdsystemunitdir')
-++else
-++  systemd_systemunitdir = systemd_dep.get_pkgconfig_variable('systemdsystemunitdir')
-++endif
-++
-++if get_option('systemduserunitdir') != ''
-++  systemd_userunitdir = get_option('systemduserunitdir')
-++else
-++  systemd_userunitdir = systemd_dep.get_pkgconfig_variable('systemduserunitdir',
-++                                                           define_variable: ['prefix', get_option('prefix')])
-++endif
-+ 
-+ # Detect whether we have memory_recursiveprot
-+ if systemd_dep.version().version_compare('>=247')
-+diff --git a/meson_options.txt b/meson_options.txt
-+new file mode 100644
-+index 0000000..456d057
-+--- /dev/null
-++++ b/meson_options.txt
-+@@ -0,0 +1,2 @@
-++option('systemdsystemunitdir', type: 'string', value: '', description: 'Directory for systemd service files.')
-++option('systemduserunitdir', type: 'string', value: '', description: 'Directory for systemd user service files.')
-+-- 
-+2.30.0
++let
 +
-diff --git a/pkgs/os-specific/linux/uresourced/default.nix b/pkgs/os-specific/linux/uresourced/default.nix
-new file mode 100644
-index 000000000000..64da8df5f9c0
---- /dev/null
-+++ b/pkgs/os-specific/linux/uresourced/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, glib
-+, systemd
-+, meson
-+, ninja
-+, pkg-config
-+}:
++  cfg = config.services.uresourced;
 +
-+stdenv.mkDerivation rec {
-+  pname = "uresourced";
-+  version = "0.3.0";
++in
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "benzea";
-+    repo = "uresourced";
-+    rev = "v${version}";
-+    sha256 = "QYvCqoFIlP/nLNp/cf4zPjMgPAsMc9nVegS36sMloqQ=";
++{
++  options = {
++    services.uresourced = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Uresourced, a daemon that dynamically assigns a resource allocation to the active graphical user.
++          If the user has an active graphical session managed using systemd (e.g. GNOME), then the memory
++          allocation will be used to protect the sessions core processes (session.slice)";
++      '';
++      };
++    };
 +  };
 +
-+  patches = [
-+   ./0001-build-add-systemd-unit-dir-options.patch
-+   ./fix-paths.patch
-+  ];
++  config = mkIf cfg.enable {
++    systemd.packages = [
++      pkgs.uresourced
++    ];
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
++    services.dbus.packages = [
++      pkgs.uresourced
++    ];
 +
-+  buildInputs = [
-+    glib
-+    systemd
-+  ];
-+
-+  mesonFlags = [
-+    "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-+    "-Dsysconfdir=/etc"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Dynamically allocate resources to the active user";
-+    homepage = "https://gitlab.freedesktop.org/benzea/uresourced";
-+    license = licenses.lgpl2Plus;
-+    maintainers = with maintainers; [ worldofpeace ];
-+    platforms = platforms.linux;
++    environment.etc."uresourced.conf".source = "${pkgs.uresourced}/etc/uresourced.conf";
 +  };
 +}
-diff --git a/pkgs/os-specific/linux/uresourced/fix-paths.patch b/pkgs/os-specific/linux/uresourced/fix-paths.patch
-new file mode 100644
-index 000000000000..9d12859aed92
---- /dev/null
-+++ b/pkgs/os-specific/linux/uresourced/fix-paths.patch
-@@ -0,0 +1,11 @@
-+diff --git a/data/meson.build b/data/meson.build
-+index b95e997..12d76b4 100644
-+--- a/data/meson.build
-++++ b/data/meson.build
-+@@ -11,5 +11,5 @@ install_data(['org.freedesktop.UResourced.conf'],
-+ 
-+ install_data(
-+     'uresourced.conf',
-+-    install_dir: sysconfdir
-++    install_dir: join_paths(get_option('prefix'), 'etc')
-+ )
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9edb546f7969..9085946afe90 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8656,6 +8656,8 @@ in
- 
-   ursadb = callPackage ../servers/ursadb {};
- 
-+  uresourced = callPackage ../os-specific/linux/uresourced { };
-+
-   usbmuxd = callPackage ../tools/misc/usbmuxd {};
- 
-   usync = callPackage ../applications/misc/usync { };
