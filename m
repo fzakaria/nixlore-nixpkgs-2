@@ -1,42 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bmilanov" <bmilanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bdf2psf: 1.200 -> 1.201
-Date: Sun, 21 Feb 2021 08:21:15 +0000
-Message-ID: <113883.c782819075@nixpkgs.nixlore.dev>
-In-Reply-To: <113883@nixpkgs.nixlore.dev>
-References: <113883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: add udev rules
+Date: Sun, 21 Feb 2021 08:21:49 +0000
+Message-ID: <113682.c782819136@nixpkgs.nixlore.dev>
+In-Reply-To: <113682@nixpkgs.nixlore.dev>
+References: <113682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113883#issuecomment-782819075
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113682#issuecomment-782819136
+X-GitHub-Login: bmilanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113883` at 2e73ee0c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Looking good! The latest suggestion from Sandro to put the comment above the line is good as well.
 
-  1 package built:
+I don't know why the build failed.. I can build fine on my machine.
 
-- bdf2psf <https://gist.github.com/f06d0c19be8c5a60892b1b5553823a1e>
+Can anyone help with this message from the build? : 
 
-  2 suggestions:
+`
+anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/pkgs/games/enigma/default.nix:1:1 called without required argument 'xdg_utils', at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/lib/customisation.nix:69:16
+`
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/bdf2psf/default.nix:18:3:
-```
-   |
-18 |   installPhase = "
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/misc/bdf2psf/default.nix:29:5:
-```
-   |
-29 |     license = licenses.gpl2;
-   |     ^
-```
+FYI: I am keeping the review until the build from the bot passes. I need to check if this is the correct workflow or I can approve now, and sort bot build issues later.
