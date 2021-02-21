@@ -1,21 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lua: 5.0.2 -> 5.0.3
-Date: Sun, 21 Feb 2021 14:43:32 +0000
-Message-ID: <113910.c782869055@nixpkgs.nixlore.dev>
-In-Reply-To: <113910@nixpkgs.nixlore.dev>
-References: <113910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: Pull in the mime-types database
+Date: Sun, 21 Feb 2021 14:45:32 +0000
+Message-ID: <113908.c782869345@nixpkgs.nixlore.dev>
+In-Reply-To: <113908@nixpkgs.nixlore.dev>
+References: <113908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113910#issuecomment-782869055
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113908#issuecomment-782869345
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113910` at 2560e8a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Do we want to refer to mime-types purely, or impurely? To me this seems like something may want to load impurely, but not necessarily. https://wiki.debian.org/MIME/etc/mime.types
 
-  3 packages built:
+> I'm currently trying to do the required testing, but rebuilding everything involved is proving difficult.
 
-- fcitx5-chinese-addons <https://gist.github.com/13e1c3f251f32e8956f4530a828c423d>
-- fcitx5-lua <https://gist.github.com/89225ddc0a89c3c6284fbdb9fa5bb9a8>
-- fcitx5-with-addons
+Just building the interpreters is sufficient, this can't possibly break anything more.
+
+> PS: There seems to be unrelated breakage, when I try to evaluate the updated derivations:
+
+This eval error is because `python3` is needed for bootstrapping, and the bootstrapping closure can only use `builtins.fetchurl` for fetching. `mime-types` uses `fetchzip`, so this won't work. Maybe we do not need `fetchzip`.
