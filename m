@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] enigma: init at 1.21
-Date: Sun, 21 Feb 2021 04:12:47 +0000
-Message-ID: <108902.rc579746918@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 04:36:13 +0000
+Message-ID: <108902.rc579748835@nixpkgs.nixlore.dev>
 In-Reply-To: <108902.rc579746701@nixpkgs.nixlore.dev>
 References: <108902@nixpkgs.nixlore.dev> <108902.rc579746701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108902#discussion_r579746918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108902#discussion_r579748835
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rm -r $out/include
 > +    wrapProgram $out/bin/enigma --prefix PATH : "${stdenv.lib.makeBinPath [ xdg_utils ]}"
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/113865.
+`xdg_utils` is an alias to `xdg-utils` -- fixed in https://github.com/NixOS/nixpkgs/pull/113869.
