@@ -1,35 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] awscli: Remove patching PyYaml
-Date: Sun, 21 Feb 2021 23:06:40 +0000
-Message-ID: <113954.patch.b081d0d21145@nixpkgs.nixlore.dev>
-In-Reply-To: <113954@nixpkgs.nixlore.dev>
-References: <113954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sagemaker: 2.24.5 -> 2.25.1
+Date: Sun, 21 Feb 2021 23:07:10 +0000
+Message-ID: <113955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113954/commits/b081d0d21145127f600c393f0dd7e874afabfe48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113955
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awscli/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 7dc45b71f231..a3470214964f 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -36,11 +36,9 @@ with py.pkgs; buildPythonApplication rec {
-   };
- 
-   # https://github.com/aws/aws-cli/issues/4837
--  # https://github.com/aws/aws-cli/pull/5887
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "docutils>=0.10,<0.16" "docutils>=0.10" \
--      --replace "PyYAML>=3.10,<5.4" "PyYAML>=3.10"
-+      --replace "docutils>=0.10,<0.16" "docutils>=0.10"
-   '';
- 
-   # No tests included
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113955
+base-commit: 58c19a2b0bbf75e68b1946460737c3f8a74b0f33
