@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [aarch64]: haskellPackages.shellFor local hoogle index fails
-Date: Sun, 21 Feb 2021 23:07:42 +0000
-Message-ID: <96004.c782945557@nixpkgs.nixlore.dev>
-In-Reply-To: <96004@nixpkgs.nixlore.dev>
-References: <96004@nixpkgs.nixlore.dev>
+Subject: Re: multibootusb: `/bin/sh: parted: command not found`
+Date: Sun, 21 Feb 2021 23:07:43 +0000
+Message-ID: <96048.c782945559@nixpkgs.nixlore.dev>
+In-Reply-To: <96048@nixpkgs.nixlore.dev>
+References: <96048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96004#issuecomment-782945557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96048#issuecomment-782945559
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
