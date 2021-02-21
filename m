@@ -1,27 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.21.3.4046-3c1c83ba4 -> 1.21.4.4054-bab510e86
-Date: Sun, 21 Feb 2021 10:43:10 +0000
-Message-ID: <113891.c782836231@nixpkgs.nixlore.dev>
-In-Reply-To: <113891@nixpkgs.nixlore.dev>
-References: <113891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pyflunearyou: init at 2.0.0
+Date: Sun, 21 Feb 2021 11:21:27 +0000
+Message-ID: <113893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113891#issuecomment-782836231
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113893
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113891` at f32bd9e7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Successor of #113810
 
-  1 package built:
+Python library for retrieving UV-related information from Flu Near You
 
-- plexRaw <https://gist.github.com/8a700f19f0f9d514b58d61999882fdff>
+https://github.com/bachya/pyflunearyou
 
---------
+This is a Home Assistant dependency.
 
-Result of `nixpkgs-review pr 113891` at f32bd9e7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  1 package built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- plexRaw <https://gist.github.com/795411de3c97ab026049503dcaa525cd>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113893
+base-commit: b8ec6cfdd45b442ffae14447d1dbd7d87db47027
