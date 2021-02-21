@@ -1,70 +1,52 @@
-From: "Tristan Helmich" <fadenb@utzutzutz.net>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] graylog: 3.3.8 -> 3.3.9
-Date: Sun, 21 Feb 2021 06:04:40 +0000
-Message-ID: <113879.patch.c5cb77163956@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] grafana: 7.3.3 -> 7.3.4
+Date: Sun, 21 Feb 2021 06:04:41 +0000
+Message-ID: <113879.patch.debc958c3001@nixpkgs.nixlore.dev>
 In-Reply-To: <113879@nixpkgs.nixlore.dev>
 References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/c5cb771639565f978a0e259808347347fca9f49a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/debc958c3001275990e40318f3ae3e963ac33513
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps Graylog and integration plugins to version 3.3.9.
-
-(cherry picked from commit e617a3143244723cc640ebe18a42119da28a4489)
+https://github.com/grafana/grafana/releases/tag/v7.3.4
+(cherry picked from commit 4e4d498ffcb2a1578624b199616b5b3b644d9246)
 ---
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- pkgs/tools/misc/graylog/plugins.nix | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index e1575ae21274..bfdeacb2be7d 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index ea187c49ed9c..82c70b7f4693 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "graylog";
--  version = "3.3.8";
-+  version = "3.3.9";
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "7.3.3";
++  version = "7.3.4";
  
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "0y5c7sgdswh2p50plv78vkva0wwlyh2vh3qy3mymq48nqpzrbirp";
-+    sha256 = "1wl9j2jgjg5gwcsh92qr5f68wx12nvwadc9xkaa9wwd7x3z825jq";
+   excludedPackages = [ "release_publisher" ];
+ 
+@@ -10,15 +10,15 @@ buildGoModule rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "1891whg244s1lj8lm3sxsxaimjb1yr1n4v7kgjjz7hi9fkscswbw";
++    sha256 = "0vav3zhn4yw87z8xlcljs62xx4v3mxxvy0kgjh7w4njyqq1j3ayi";
    };
  
-   dontBuild = true;
-diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
-index 0499011cd111..5a9b692b1b8f 100644
---- a/pkgs/tools/misc/graylog/plugins.nix
-+++ b/pkgs/tools/misc/graylog/plugins.nix
-@@ -64,10 +64,10 @@ in {
-   enterprise-integrations = glPlugin rec {
-     name = "graylog-enterprise-integrations-${version}";
-     pluginName = "graylog-plugin-enterprise-integrations";
--    version = "3.3.8";
-+    version = "3.3.9";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-enterprise-integrations/graylog-enterprise-integrations-plugins-${version}.tgz";
--      sha256 = "1567q2pwgcwxvaa0qmbhgvnr9f9v3w7vgvnv8kvfvjhxlvm78g1q";
-+      sha256 = "0yr2lmf50w8qw5amimmym6y4jxga4d7s7cbiqs5sqzvipgsknbwj";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
-@@ -96,10 +96,10 @@ in {
-   integrations = glPlugin rec {
-     name = "graylog-integrations-${version}";
-     pluginName = "graylog-plugin-integrations";
--    version = "3.3.8";
-+    version = "3.3.9";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-integrations/graylog-integrations-plugins-${version}.tgz";
--      sha256 = "00ax3r24inzicak0dd77737qpfas455w5vmj980yfsz40vwnqlr2";
-+      sha256 = "0q858ffmkinngyqqsaszcrx93zc4fg43ny0xb7vm0p4wd48hjyqc";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "0ybzlnaq7j1v6valyb997wiydpbsgb2ycb8r92wyb901hd4frj7h";
++    sha256 = "1fmfscfbdg2wdzf5fbad83pln4azy2y3fcghcanafkvqr2vv4hwk";
+   };
+ 
+-  vendorSha256 = "09rb96fm7ij16r843lbwcxb26vmjyahs1bi5pnnqz0mnm0vvmsjb";
++  vendorSha256 = "0rn1zqczqa44k6g8rm9xdrd6hw5rbbvihcbzcdx758gv2lpbikxq";
+ 
+   postPatch = ''
+     substituteInPlace pkg/cmd/grafana-server/main.go \
