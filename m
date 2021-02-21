@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 1.16.0 -> 1.16.2
-Date: Sun, 21 Feb 2021 18:47:17 +0000
-Message-ID: <113912.c782905628@nixpkgs.nixlore.dev>
-In-Reply-To: <113912@nixpkgs.nixlore.dev>
-References: <113912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: try to shallow fetch commits when supported
+Date: Sun, 21 Feb 2021 18:49:35 +0000
+Message-ID: <113934.rc579848556@nixpkgs.nixlore.dev>
+In-Reply-To: <113934.patch.91ca97c0349c@nixpkgs.nixlore.dev>
+References: <113934@nixpkgs.nixlore.dev> <113934.patch.91ca97c0349c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113912#issuecomment-782905628
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113934#discussion_r579848556
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please remove fetchpatch from inputs.
+> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+> @@ -148,7 +148,17 @@ checkout_hash(){
+> [...]
+> +        # For example, if a ref was force-pushed but the server still exposes the old hash.
+> +        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null
+> +    else
+> +        # Try to shallow fetch specific hash if server supports uploadpack.allowReachableSha1InWant.
+> +        # Fallback to full fetch on failure.
+> +        clean_git fetch ${builder:+--progress} --depth 1 origin "$hash" 2> /dev/null ||
+> +        clean_git fetch -t ${builder:+--progress} origin || return 1
+> +    fi
+
+Assuming the shallow fetch succeeds, won't the derivation's output hash change from that of a full fetch? So, if someone uses `leaveDotGit = true` they'll also have to change their sha256 field?
