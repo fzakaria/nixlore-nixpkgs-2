@@ -1,12 +1,12 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-limit: 0.0.5 -> 0.0.6
-Date: Sun, 21 Feb 2021 00:06:51 +0000
-Message-ID: <113847.patch.882d0f06592e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shellhub-agent: 0.5.1 -> 0.5.2
+Date: Sun, 21 Feb 2021 00:06:52 +0000
+Message-ID: <113847.patch.f2d739f6f3a8@nixpkgs.nixlore.dev>
 In-Reply-To: <113847@nixpkgs.nixlore.dev>
 References: <113847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113847/commits/882d0f06592ee1bcf80ff0edea78ee6af765d89f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113847/commits/f2d739f6f3a821a1b308f7d8d210d2dc10ac0f4f
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
- pkgs/development/tools/rust/cargo-limit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/shellhub-agent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-limit/default.nix b/pkgs/development/tools/rust/cargo-limit/default.nix
-index 3b28af1097e2..37c905879bf0 100644
---- a/pkgs/development/tools/rust/cargo-limit/default.nix
-+++ b/pkgs/development/tools/rust/cargo-limit/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
+index 7e7206883d9f..7382e1aba4ac 100644
+--- a/pkgs/applications/networking/shellhub-agent/default.nix
++++ b/pkgs/applications/networking/shellhub-agent/default.nix
+@@ -7,13 +7,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-limit";
--  version = "0.0.5";
-+  version = "0.0.6";
+ buildGoModule rec {
+   pname = "shellhub-agent";
+-  version = "0.5.1";
++  version = "0.5.2";
  
    src = fetchFromGitHub {
-     owner = "alopatindev";
-     repo = "cargo-limit";
-     rev = version;
--    sha256 = "sha256-GYdWKRgdS9gCQRu1C8ht0wC1eBTtIMg585OuAfDn/+4=";
-+    sha256 = "sha256-2YngMRPNiUVqg82Ck/ovcMbZV+STGyowT9zlwBkcKok=";
+     owner = "shellhub-io";
+     repo = "shellhub";
+     rev = "v${version}";
+-    sha256 = "1vg236vc2v4g47lb68hb1vy3phamhsyb383fdbblh3vc4vf46j8a";
++    sha256 = "1g3sjkc6p9w3mm7lnr513zwjh7y945hx311b6g068q2lywisqf0x";
    };
  
--  cargoSha256 = "0381wgyb2xnsiick8invrkhcvp905rrfyikgv01w6qn9872z11s0";
-+  cargoSha256 = "sha256-4HQhBE4kNhOhO48PBiAxtppmaqy7jaV8p/jb/Uv7vJk=";
- 
-   passthru = {
-     updateScript = nix-update-script {
+   modRoot = "./agent";
