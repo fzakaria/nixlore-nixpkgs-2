@@ -1,44 +1,39 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] disnix: 0.9.1 -> 0.10
-Date: Sun, 21 Feb 2021 06:05:01 +0000
-Message-ID: <113879.patch.1c4a20161d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] disnixos: 0.8 -> 0.9
+Date: Sun, 21 Feb 2021 06:05:02 +0000
+Message-ID: <113879.patch.d4a97a03936e@nixpkgs.nixlore.dev>
 In-Reply-To: <113879@nixpkgs.nixlore.dev>
 References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/1c4a20161d1826c780cca6aa4064d41680d24667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/d4a97a03936edd835396dce8f62c6c80fa07fa70
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5f63596a97a31e96ed77f45459b7aa9911d1d6e)
+(cherry picked from commit d69472f1b4b6750b93995dbb0e8d3ffe1aaeb0ed)
 ---
- pkgs/tools/package-management/disnix/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/tools/package-management/disnix/disnixos/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/package-management/disnix/default.nix b/pkgs/tools/package-management/disnix/default.nix
-index cc6072eb6dc8..10a352381e10 100644
---- a/pkgs/tools/package-management/disnix/default.nix
-+++ b/pkgs/tools/package-management/disnix/default.nix
-@@ -1,17 +1,13 @@
- { stdenv, fetchurl, pkgconfig, glib, libxml2, libxslt, getopt, nixUnstable, dysnomia, libintl, libiconv }:
+diff --git a/pkgs/tools/package-management/disnix/disnixos/default.nix b/pkgs/tools/package-management/disnix/disnixos/default.nix
+index 709c5454e104..2fa7d3ed9d76 100644
+--- a/pkgs/tools/package-management/disnix/disnixos/default.nix
++++ b/pkgs/tools/package-management/disnix/disnixos/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, dysnomia, disnix, socat, pkgconfig, getopt }:
  
  stdenv.mkDerivation {
--  name = "disnix-0.9.1";
-+  name = "disnix-0.10";
- 
+-  name = "disnixos-0.8";
+-  
++  name = "disnixos-0.9";
++
    src = fetchurl {
--    url = "https://github.com/svanderburg/disnix/releases/download/disnix-0.9.1/disnix-0.9.1.tar.gz";
--    sha256 = "0bidln5xw3raqkvdks9aipis8aaza8asgyapmilnxkkrxgmw7rdf";
-+    url = "https://github.com/svanderburg/disnix/releases/download/disnix-0.10/disnix-0.10.tar.gz";
-+    sha256 = "0mciqbc2h60nc0i6pd36w0m2yr96v97ybrzrqzh5f67ac1f0gqwg";
+-    url = "https://github.com/svanderburg/disnixos/releases/download/disnixos-0.8/disnixos-0.8.tar.gz";
+-    sha256 = "186blirfx89i8hdp4a0djy4q9qr9wcl0ilwr66hlil0wxqj1sr91";
++    url = "https://github.com/svanderburg/disnixos/releases/download/disnixos-0.9/disnixos-0.9.tar.gz";
++    sha256 = "0vllm5a8d9dvz5cjiq1mmkc4r4vnljabq42ng0ml85sjn0w7xvm7";
    };
  
--  configureFlags = [
--    " --with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
--  ];
--
    nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ glib libxml2 libxslt getopt nixUnstable libintl libiconv dysnomia ];
- 
