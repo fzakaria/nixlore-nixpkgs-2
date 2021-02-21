@@ -1,57 +1,38 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] referencesByPopularity: Don't use buildPackages at call-site
-Date: Sun, 21 Feb 2021 06:04:01 +0000
-Message-ID: <113879.patch.13f19ce5d43e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_002/100]_ocamlPackages.camlp5:_7.12_=E2=86=92_7.13?=
+Date: Sun, 21 Feb 2021 06:04:02 +0000
+Message-ID: <113879.patch.d8363e7215b4@nixpkgs.nixlore.dev>
 In-Reply-To: <113879@nixpkgs.nixlore.dev>
 References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/13f19ce5d43edd43dd8efc8166105003e74ad520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/d8363e7215b416ae4f453973a3672842159f7bf9
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's cleaner to reference buildPackages directly in
-build-support/docker directly.
-
-(cherry picked from commit 6847a5c12dd59e29dbc939967646ba5ee3fe4537)
+(cherry picked from commit 5a6981654badf23e8c99c9c87bda6f60e46dde5f)
 ---
- pkgs/build-support/docker/default.nix | 3 +--
- pkgs/top-level/all-packages.nix       | 2 +-
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/tools/ocaml/camlp5/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index e4e8f794bc4c..4da26ba7cfda 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -15,7 +15,6 @@
-   moreutils,
-   nix,
-   pigz,
--  referencesByPopularity,
-   rsync,
-   runCommand,
-   runtimeShell,
-@@ -772,7 +771,7 @@ rec {
-             then tag
-             else
-               lib.head (lib.strings.splitString "-" (baseNameOf conf.outPath));
--        paths = referencesByPopularity overallClosure;
-+        paths = buildPackages.referencesByPopularity overallClosure;
-         nativeBuildInputs = [ jq ];
-       } ''
-         ${if (tag == null) then ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 337a604b5ce5..7cfb4ee0c2af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -494,7 +494,7 @@ in
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index 7e7c185fbc7a..5fb76a526016 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -2,11 +2,11 @@
  
-   nukeReferences = callPackage ../build-support/nuke-references { };
+ stdenv.mkDerivation {
  
--  referencesByPopularity = buildPackages.callPackage ../build-support/references-by-popularity { };
-+  referencesByPopularity = callPackage ../build-support/references-by-popularity { };
+-  name = "camlp5-7.12";
++  name = "camlp5-7.13";
  
-   removeReferencesTo = callPackage ../build-support/remove-references-to { };
+   src = fetchzip {
+-    url = "https://github.com/camlp5/camlp5/archive/rel712.tar.gz";
+-    sha256 = "12ix5g15bys932hyf9gs637iz76m0ji9075d83jfdmx85q30llgf";
++    url = "https://github.com/camlp5/camlp5/archive/rel713.tar.gz";
++    sha256 = "1d9spy3f5ahixm8nxxk086kpslzva669a5scn49am0s7vx4i71kp";
+   };
  
+   buildInputs = [ ocaml ];
