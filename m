@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rpgwaiter" <rpgwaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 2.4.3 -> 2.4.5
-Date: Sun, 21 Feb 2021 06:01:33 +0000
-Message-ID: <113878.patch.f7f54c254d24@nixpkgs.nixlore.dev>
-In-Reply-To: <113878@nixpkgs.nixlore.dev>
-References: <113878@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] cyberpunk-neon: init at b4b293c
+Date: Sun, 21 Feb 2021 06:04:00 +0000
+Message-ID: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113878/commits/f7f54c254d24775f385d2b31321767518ea35b18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879
+X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/traefik/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I wanted to add the desktop theme I use to nixpkgs
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index e8282ec4c0ba..7ad00f3ea7bd 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,11 +2,11 @@
- 
- buildGoModule rec {
-   pname = "traefik";
--  version = "2.4.3";
-+  version = "2.4.5";
- 
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    sha256 = "sha256-lCUwzd+ECi2g5jv6ksxrlDdx7cjLgBnaBdYbgzADkcg=";
-+    sha256 = "sha256-IERuRxpGt1+iyv4jbGRVOxVGZXdXQxzJZsepMTXGwm4=";
-     stripRoot = false;
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Edit: Also, seems like I screwed something up in the PR since it's saying there's thousands of commits to merge. This is my first time contributing to another project, I'm not really sure what I gotta do to fix it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113879
+base-commit: 2bfa7597bf4a71c64e501d2150588c322df77b04
