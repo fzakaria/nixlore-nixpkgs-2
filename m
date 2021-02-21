@@ -1,25 +1,33 @@
-From: "bmilanov" <bmilanov@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: add udev rules
-Date: Sun, 21 Feb 2021 08:21:49 +0000
-Message-ID: <113682.c782819136@nixpkgs.nixlore.dev>
-In-Reply-To: <113682@nixpkgs.nixlore.dev>
-References: <113682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/grub: fix whitespace in install-grub
+Date: Sun, 21 Feb 2021 08:29:07 +0000
+Message-ID: <113887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113682#issuecomment-782819136
-X-GitHub-Login: bmilanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113887
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good! The latest suggestion from Sandro to put the comment above the line is good as well.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/113570 accidentally changed the layout of the generated boot script, fix this.
+This is a revert of the relevant commit followed by redoing the changes, except for the places related to the boot script (so its easier to review by just looking at the new commit).
 
-I don't know why the build failed.. I can build fine on my machine.
+###### Things done
 
-Can anyone help with this message from the build? : 
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`
-anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/pkgs/games/enigma/default.nix:1:1 called without required argument 'xdg_utils', at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/lib/customisation.nix:69:16
-`
-
-FYI: I am keeping the review until the build from the bot passes. I need to check if this is the correct workflow or I can approve now, and sort bot build issues later.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113887
+base-commit: d920e9a8c59b302ce0e0cbb0d27103bcbbdfb950
