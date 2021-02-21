@@ -1,15 +1,21 @@
-From: "andreoss" <andreoss@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_adoptopenjdk-bin:_11.0.9_->_11.0.10,_15.0.1_->_?= =?utf-8?q?15.0.2,_8.0.272_->_8.0=E2=80=A6?=
-Date: Sun, 21 Feb 2021 06:33:31 +0000
-Message-ID: <113120.c782808751@nixpkgs.nixlore.dev>
-In-Reply-To: <113120@nixpkgs.nixlore.dev>
-References: <113120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
+Date: Sun, 21 Feb 2021 06:36:57 +0000
+Message-ID: <113382.c782809013@nixpkgs.nixlore.dev>
+In-Reply-To: <113382@nixpkgs.nixlore.dev>
+References: <113382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113120#issuecomment-782808751
-X-GitHub-Login: andreoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382#issuecomment-782809013
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taku0 It seems to be fine now.
+Result of `nixpkgs-review pr 113382` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python38Packages.pytest-subtests
+
+This package breaks reproducible with this change. There might be more.
