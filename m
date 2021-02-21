@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline-go: 1.20.0 -> 1.21.0
-Date: Sun, 21 Feb 2021 13:06:01 +0000
-Message-ID: <113862.c782855225@nixpkgs.nixlore.dev>
-In-Reply-To: <113862@nixpkgs.nixlore.dev>
-References: <113862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make derivation fix error message on missing pname or version
+Date: Sun, 21 Feb 2021 13:06:21 +0000
+Message-ID: <113774.c782855265@nixpkgs.nixlore.dev>
+In-Reply-To: <113774@nixpkgs.nixlore.dev>
+References: <113774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113862#issuecomment-782855225
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113774#issuecomment-782855265
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113862` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We could use the --show-trace option : 
 
-  1 package built:
+```sh
+nix-build -A nixosTests.override --show-trace 2>&1 | grep -E "^while evaluating anonymous function at" | sed -E "s=while evaluating anonymous function at (/.*)*:[0-9]*:[0-9],.*called from.*=Please fix \1=g"
+```
+Seems to do the trick, I get `Please fix /home/scott/GIT/NixPkgs/pkgs/tools/security/doas/default.nix`
 
-- powerline-go
+(this is the override test from above and I've manually removed the version attribute from doas' derivation)
