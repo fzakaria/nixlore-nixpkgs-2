@@ -1,26 +1,24 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
-Date: Sun, 21 Feb 2021 02:26:25 +0000
-Message-ID: <113731.c782783750@nixpkgs.nixlore.dev>
-In-Reply-To: <113731@nixpkgs.nixlore.dev>
-References: <113731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] syncthing: fix eval + 1.8.0 -> 1.9.0
+Date: Sun, 21 Feb 2021 02:35:26 +0000
+Message-ID: <113809.c782784557@nixpkgs.nixlore.dev>
+In-Reply-To: <113809@nixpkgs.nixlore.dev>
+References: <113809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#issuecomment-782783750
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113809#issuecomment-782784557
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > NOTE: I'm not sure if adding libsecret directly to buildinputs is a good idea, but it was the way I managed to compile and use the package.
-> 
-> Why should it be a bad idea?
+Result of `nixpkgs-review pr 113809` [1](https://github.com/Mic92/nixpkgs-review)
 
-Is more a question than an affirmative, we already have this line:
+  6 packages built:
 
-```nix
-  qtWrapperArgs = [
-    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
-  ];
-```
-And I tried to mess with it to make ld find libsecret but didn't work, the first time I put it in buildInputs it worked.
+- qsyncthingtray
+- syncthing
+- syncthing-cli
+- syncthing-discovery
+- syncthing-gtk
+- syncthing-relay
