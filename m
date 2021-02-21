@@ -1,36 +1,48 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.boto3: 1.17.5 -> 1.17.12
-Date: Sun, 21 Feb 2021 23:06:38 +0000
-Message-ID: <113954.patch.9b48ee2f9faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] awscli: 1.19.5 -> 1.19.12
+Date: Sun, 21 Feb 2021 23:06:39 +0000
+Message-ID: <113954.patch.e164f2116561@nixpkgs.nixlore.dev>
 In-Reply-To: <113954@nixpkgs.nixlore.dev>
 References: <113954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113954/commits/9b48ee2f9faa7eb7af32c756b8c5295aff928716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113954/commits/e164f21165612b8b128339daee21391486ab75cd
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index cfc222d2d2a1..2b256b07f85e 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index defb46b4443c..7dc45b71f231 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -4,7 +4,6 @@
+ , groff
+ , less
+ }:
+-
+ let
+   py = python3.override {
+     packageOverrides = self: super: {
+@@ -26,13 +25,14 @@ let
+     };
+   };
  
- buildPythonPackage rec {
-   pname = "boto3";
--  version = "1.17.5"; # N.B: if you change this, change botocore too
-+  version = "1.17.12"; # N.B: if you change this, change botocore too
+-in with py.pkgs; buildPythonApplication rec {
++in
++with py.pkgs; buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.19.5"; # N.B: if you change this, change botocore to a matching version too
++  version = "1.19.12"; # N.B: if you change this, change botocore to a matching version too
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-1qr7gE/KK2fGXdp4rYtK/tkB4AQHEgi4TIBNNFrZ67o=";
-+    sha256 = "sha256-YvBs0eenjYqqTlJ8MnZT6abBr0FbWYNgSKkMKKJ+Xwk=";
+-    sha256 = "sha256-SwYL2ViwazP2MDZbW9cRThvg6jVOMlkfsbpY6QDsjQY=";
++    sha256 = "sha256-Tj9+UtYSL5yls7AxV7shABcOMhS12VXlpDNdxz8Ns5w=";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   # https://github.com/aws/aws-cli/issues/4837
