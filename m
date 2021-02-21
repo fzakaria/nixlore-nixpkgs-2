@@ -1,30 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swego: 0.9 -> 0.91
-Date: Sun, 21 Feb 2021 08:57:52 +0000
-Message-ID: <113873.r594820354@nixpkgs.nixlore.dev>
-In-Reply-To: <113873@nixpkgs.nixlore.dev>
-References: <113873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.4.1 -> 1.4.2
+Date: Sun, 21 Feb 2021 09:01:37 +0000
+Message-ID: <113859.c782823211@nixpkgs.nixlore.dev>
+In-Reply-To: <113859@nixpkgs.nixlore.dev>
+References: <113859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113873#pullrequestreview-594820354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113859#issuecomment-782823211
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 113859` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113873#issuecomment-782822514)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  1 package built:
 
-```bash
-...ew/pr-113873]$ ./results/swego/bin/swego 
-Sharing /home/fab/.cache/nixpkgs-review/pr-113873 on 0.0.0.0:8080 ...
-Sharing private /home/fab/.cache/nixpkgs-review/pr-113873/private on 0.0.0.0:8080 ...
-[...]     
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- operator-sdk
