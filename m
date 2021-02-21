@@ -1,21 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycec: init at 0.5.1
-Date: Sun, 21 Feb 2021 12:52:27 +0000
-Message-ID: <113842.c782853347@nixpkgs.nixlore.dev>
-In-Reply-To: <113842@nixpkgs.nixlore.dev>
-References: <113842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartmontools: update drivedb to r5171
+Date: Sun, 21 Feb 2021 12:52:59 +0000
+Message-ID: <113897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113842#issuecomment-782853347
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113897
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we please bump this PR instead?
+###### Motivation for this change
 
-Yes, we should in that case.
+Not so much because newer is better, but it seems the behavior of the
+sourceforge raw download changed with respect to `$Id$`, so this gets
+things in sync again (#113894)
 
-> Am I missing anything, or does this sound like a good plan?
+###### Things done
 
-I don't think so. It doesn't make sense to keep 4.0.7 if it's not used any longer and Kodi 18.x seems to be the only package that would it require.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113897
+base-commit: 60450f6b8dd5566106e1bfb0e9946686f91ed8c6
