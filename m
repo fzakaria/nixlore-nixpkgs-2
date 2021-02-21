@@ -1,36 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bdf2psf: 1.200 -> 1.201
-Date: Sun, 21 Feb 2021 08:03:39 +0000
-Message-ID: <113883.patch.2e73ee0c4fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bdf2psf: fix license, run pre/post hooks
+Date: Sun, 21 Feb 2021 08:03:40 +0000
+Message-ID: <113883.patch.85b236e54a44@nixpkgs.nixlore.dev>
 In-Reply-To: <113883@nixpkgs.nixlore.dev>
 References: <113883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113883/commits/2e73ee0c4fdf1ac5a3e88d10327abafba7df4279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113883/commits/85b236e54a446ea136ca539c7bb3b36591e4cc08
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/bdf2psf/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index ff14f2d1a4e2..9da0933f94b5 100644
+index 9da0933f94b5..1a782661466a 100644
 --- a/pkgs/tools/misc/bdf2psf/default.nix
 +++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
+@@ -14,10 +14,16 @@ stdenv.mkDerivation rec {
+   dontConfigure = true;
+   dontBuild = true;
  
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.200";
-+  version = "1.201";
+-  unpackPhase = "dpkg-deb -x $src .";
++  unpackPhase = ''
++    runHook preUnpack
++    dpkg-deb -x $src .
++    runHook postUnpack
++  '';
+   installPhase = "
++    runHook preInstall
+     substituteInPlace usr/bin/bdf2psf --replace /usr/bin/perl ${perl}/bin/perl
+     mv usr $out
++    runHook postInstall
+   ";
  
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "07z686h2fv9b3446fcym0sfzxwgkm9cc4bd3zhpv6j8bdfadnjxw";
-+    sha256 = "sha256-XVaROIxyNBBFoXf+K1mv4mW8wWozqMcs1cgaWj8L8Q0=";
+   meta = with lib; {
+@@ -26,7 +32,7 @@ stdenv.mkDerivation rec {
+     longDescription = ''
+       Font converter to generate console fonts from BDF source fonts
+     '';
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ rnhmjoj vrthra ];
+     platforms = platforms.unix;
    };
- 
-   nativeBuildInputs = [ dpkg ];
