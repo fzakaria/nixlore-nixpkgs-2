@@ -1,8 +1,8 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libhandy: 1.0.3 -> 1.1.90
-Date: Sun, 21 Feb 2021 21:24:43 +0000
-Message-ID: <113946.closed.1613942683@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 21:24:49 +0000
+Message-ID: <113946.reopened.1613942689@nixpkgs.nixlore.dev>
 In-Reply-To: <113946@nixpkgs.nixlore.dev>
 References: <113946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
