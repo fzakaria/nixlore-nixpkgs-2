@@ -1,63 +1,41 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] opensc: 0.20.0 -> 0.21.0
-Date: Sun, 21 Feb 2021 06:04:31 +0000
-Message-ID: <113879.patch.f900be57309f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] git: 2.28.0 -> 2.29.0
+Date: Sun, 21 Feb 2021 06:04:32 +0000
+Message-ID: <113879.patch.5355d64def26@nixpkgs.nixlore.dev>
 In-Reply-To: <113879@nixpkgs.nixlore.dev>
 References: <113879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/f900be57309f0063dcae6f926f2e69871547efbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113879/commits/5355d64def26728af72e674faf9810a9fdb27637
 X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 19036e0ca0605d855066a10b650815b45cd76155)
+(cherry picked from commit 6f2e9937af189854b44ea5d4776a37dae4ef1902)
 ---
- pkgs/tools/security/opensc/default.nix | 21 +++------------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index a9eea81c4e83..735f7558e7a8 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, zlib, readline, openssl
--, libiconv, pcsclite, libassuan, libXt, fetchpatch
-+, libiconv, pcsclite, libassuan, libXt
- , docbook_xsl, libxslt, docbook_xml_dtd_412
- , Carbon, PCSC, buildPackages
- , withApplePCSC ? stdenv.isDarwin
-@@ -7,30 +7,15 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index b0042b2ee9e9..100a17e762a3 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -22,7 +22,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
  
- stdenv.mkDerivation rec {
-   pname = "opensc";
--  version = "0.20.0";
-+  version = "0.21.0";
+ let
+-  version = "2.28.0";
++  version = "2.29.0";
+   svn = subversionClient.override { perlBindings = perlSupport; };
  
-   src = fetchFromGitHub {
-     owner = "OpenSC";
-     repo = "OpenSC";
-     rev = version;
--    sha256 = "0mg8qmhww3li1isfgvn5hang1hq58zra057ilvgci88csfziv5lv";
-+    sha256 = "sha256-OjOfA1pIu8NeN+hPuow5UVMKsg0PrsLojw5h05/Qm+o=";
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "17a311vzimqn1glc9d7x82rhb1mb81m5rr4g8xji8idaafid39fz";
++    sha256 = "KEMtmVJXxGJv4PsgkfWI327tmOlXFBnnLIO8Izcua4k=";
    };
  
--  patches = [
--    (fetchpatch {
--      # https://nvd.nist.gov/vuln/detail/CVE-2020-26570
--      name = "CVE-2020-26570.patch";
--      url = "https://github.com/OpenSC/OpenSC/commit/6903aebfddc466d966c7b865fae34572bf3ed23e.patch";
--      sha256 = "sha256-aB9iCVcdp9zFhZiSv5A399Ttj7NUHRVgXr0EfmMwKN4=";
--    })
--    (fetchpatch {
--      # https://nvd.nist.gov/vuln/detail/CVE-2020-26572
--      name = "CVE-2020-26572.patch";
--      url = "https://github.com/OpenSC/OpenSC/commit/9d294de90d1cc66956389856e60b6944b27b4817.patch";
--      sha256 = "sha256-gKJaR5K+NaXh4NeTkGpzHzHCdpt6n54Hnt1GAq0tA9o=";
--    })
--  ];
--
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
-   buildInputs = [
-     zlib readline openssl libassuan
+   outputs = [ "out" ] ++ stdenv.lib.optional withManual "doc";
