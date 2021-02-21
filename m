@@ -1,15 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/rngd: Remove module entirely, leave an explanation
-Date: Sun, 21 Feb 2021 12:14:53 +0000
-Message-ID: <113850.c782848354@nixpkgs.nixlore.dev>
-In-Reply-To: <113850@nixpkgs.nixlore.dev>
-References: <113850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pycec: init at 0.5.1
+Date: Sun, 21 Feb 2021 12:39:12 +0000
+Message-ID: <113842.c782851440@nixpkgs.nixlore.dev>
+In-Reply-To: <113842@nixpkgs.nixlore.dev>
+References: <113842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113850#issuecomment-782848354
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113842#issuecomment-782851440
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing, @shlevy and @worldofpeace :purple_heart:
+In a day or two we won't need this anymore. `kodi` `19.x` has been released and [updated in our repos](https://github.com/NixOS/nixpkgs/pull/105417), merge pending.
+
+Can we please bump [this PR](https://github.com/NixOS/nixpkgs/pull/105003) instead?
+
+Am I missing anything, or does this sound like a good plan?
