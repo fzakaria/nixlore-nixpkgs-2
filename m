@@ -1,33 +1,63 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.jabberbot: remove
-Date: Sun, 21 Feb 2021 17:34:45 +0000
-Message-ID: <113931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.jabberbot: remove
+Date: Sun, 21 Feb 2021 17:34:46 +0000
+Message-ID: <113931.patch.e81a4170bd0b@nixpkgs.nixlore.dev>
+In-Reply-To: <113931@nixpkgs.nixlore.dev>
+References: <113931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113931/commits/e81a4170bd0b7d07c56dec3744eceaca5aa0f31f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 no update since 2016; python2 only due to xmpppy
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113931
-base-commit: a4d916ace393939e42d66cb2b187d33202bec49b
+ .../python-modules/jabberbot/default.nix      | 23 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/jabberbot/default.nix
+
+diff --git a/pkgs/development/python-modules/jabberbot/default.nix b/pkgs/development/python-modules/jabberbot/default.nix
+deleted file mode 100644
+index d00ccd06c8d6..000000000000
+--- a/pkgs/development/python-modules/jabberbot/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi, xmpppy }:
+-
+-buildPythonPackage rec {
+-  pname = "jabberbot";
+-  version = "0.16";
+-
+-  disabled = isPy3k;
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1qr7c5p9a0nzsvri1djnd5r3d7ilh2mdxvviqn1s2hcc70rha65d";
+-  };
+-
+-  propagatedBuildInputs = [ xmpppy ];
+-
+-  doCheck = false; # lol, it does not even specify dependencies properly
+-
+-  meta = with lib; {
+-    description = "A framework for writing Jabber/XMPP bots and services";
+-    homepage = "http://thp.io/2007/python-jabberbot/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ mic92 ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 88b66b1420e9..d4b1c9895f64 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3291,8 +3291,6 @@ in {
+ 
+   j2cli = callPackage ../development/python-modules/j2cli { };
+ 
+-  jabberbot = callPackage ../development/python-modules/jabberbot { };
+-
+   janus = callPackage ../development/python-modules/janus { };
+ 
+   jaraco_classes = callPackage ../development/python-modules/jaraco_classes { };
