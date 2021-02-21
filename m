@@ -1,30 +1,24 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dnscrypt-proxy2: reallow @sync syscalls
-Date: Sun, 21 Feb 2021 14:00:54 +0000
-Message-ID: <113904.patch.862481560c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <113904@nixpkgs.nixlore.dev>
-References: <113904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bup: Fix par2 path patching
+Date: Sun, 21 Feb 2021 14:01:21 +0000
+Message-ID: <113898.c782862837@nixpkgs.nixlore.dev>
+In-Reply-To: <113898@nixpkgs.nixlore.dev>
+References: <113898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113904/commits/862481560c3c9e5c4a7101cfb5b4dfb21c6c01a6
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113898#issuecomment-782862837
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/dnscrypt-proxy2.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 113898` at 442c0783 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-index afc2a6d1c757..72965c267a86 100644
---- a/nixos/modules/services/networking/dnscrypt-proxy2.nix
-+++ b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-@@ -113,7 +113,6 @@ in
-           "~@memlock"
-           "~@resources"
-           "~@setuid"
--          "~@sync"
-           "~@timer"
-         ];
-       };
+  6 packages built:
+
+- bup <https://gist.github.com/a3fcab30870f476c5228199dbee4c7a1>
+- git-annex <https://gist.github.com/3c3560960f88bf275d4b263a937966e4> (haskellPackages.git-annex)
+- git-annex-metadata-gui <https://gist.github.com/677d0e11b469a6d0304c9c60bbfc3a88>
+- python37Packages.git-annex-adapter <https://gist.github.com/dc2c81395992e3a50851f131ebf8a0fd>
+- python38Packages.git-annex-adapter <https://gist.github.com/21378e8580890fe2bb582509d24e0835>
+- python39Packages.git-annex-adapter <https://gist.github.com/b98fb9af9476b4428e46a889a58efb63>
