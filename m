@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cheetah3: 3.2.6 -> 3.2.6.post1
-Date: Mon, 22 Feb 2021 21:05:15 +0000
-Message-ID: <114034.patch.134fd292cd6d@nixpkgs.nixlore.dev>
-In-Reply-To: <114034@nixpkgs.nixlore.dev>
-References: <114034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.dracula-theme.theme-dracula: init at 2.22.3
+Date: Mon, 22 Feb 2021 21:07:23 +0000
+Message-ID: <114032.c783675072@nixpkgs.nixlore.dev>
+In-Reply-To: <114032@nixpkgs.nixlore.dev>
+References: <114032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114034/commits/134fd292cd6d4bd5bfd215fd0fa80acbe322432e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114032#issuecomment-783675072
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cheetah3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114032` at d4817985 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cheetah3/default.nix b/pkgs/development/python-modules/cheetah3/default.nix
-index a705bffa810a..5efb26290848 100644
---- a/pkgs/development/python-modules/cheetah3/default.nix
-+++ b/pkgs/development/python-modules/cheetah3/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "Cheetah3";
--  version = "3.2.6";
-+  version = "3.2.6.post1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f1c2b693cdcac2ded2823d363f8459ae785261e61c128d68464c8781dba0466b";
-+    sha256 = "58b5d84e5fbff6cf8e117414b3ea49ef51654c02ee887d155113c5b91d761967";
-   };
- 
-   doCheck = false; # Circular dependency
+  1 package built:
+
+- vscode-extensions.dracula-theme.theme-dracula <https://gist.github.com/24fbeb39aa59693a1a6c76a7d5e65bfb>
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/vscode-extensions/default.nix:193:9:
+```
+    |
+193 |         meta = with lib; {
+    |         ^
+```
