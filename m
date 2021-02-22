@@ -1,23 +1,19 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/68] Octave modules
-Date: Mon, 22 Feb 2021 19:08:18 +0000
-Message-ID: <108562.rc580516687@nixpkgs.nixlore.dev>
-In-Reply-To: <108562.patch.c45d56ab7e6e@nixpkgs.nixlore.dev>
-References: <108562@nixpkgs.nixlore.dev> <108562.patch.c45d56ab7e6e@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2021 19:10:08 +0000
+Message-ID: <108562.r595691385@nixpkgs.nixlore.dev>
+In-Reply-To: <108562@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r580516687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#pullrequestreview-595691385
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/octave-modules/symbolic/default.nix b/pkgs/development/octave-modules/symbolic/default.nix
-> @@ -0,0 +1,44 @@
-> +{ buildOctavePackage
-> +, lib
-> +, fetchurl
-> +, python
-> +, python2Packages
+Approved.
 
-avoid passing in both the interpreter and the package set. Choose one. Both contain each other.
+This looks good to me and I think we should merge it. Other (minor) changes can always be made after.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
