@@ -1,29 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/38] eclipse-mat: remove unused input
-Date: Mon, 22 Feb 2021 00:50:46 +0000
-Message-ID: <113965.patch.c8baf8f70990@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/38] cog: remove unused inputs
+Date: Mon, 22 Feb 2021 00:50:47 +0000
+Message-ID: <113965.patch.4f750251ab99@nixpkgs.nixlore.dev>
 In-Reply-To: <113965@nixpkgs.nixlore.dev>
 References: <113965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/c8baf8f709909dea786f82fed24223cdfc3daca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/4f750251ab99586324f3c40487ec348afcbce57a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/eclipse-mat/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/web/cog/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/tools/eclipse-mat/default.nix b/pkgs/development/tools/eclipse-mat/default.nix
-index 633e13d25f77..4f475440b048 100644
---- a/pkgs/development/tools/eclipse-mat/default.nix
-+++ b/pkgs/development/tools/eclipse-mat/default.nix
-@@ -1,5 +1,4 @@
--{ buildEnv
--, fetchurl
-+{ fetchurl
- , fontconfig
- , freetype
- , glib
+diff --git a/pkgs/development/web/cog/default.nix b/pkgs/development/web/cog/default.nix
+index a3639e559f1c..5344c1b833ca 100644
+--- a/pkgs/development/web/cog/default.nix
++++ b/pkgs/development/web/cog/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , lib
+-, fetchpatch
+ , fetchFromGitHub
+ , cmake
+ , pkg-config
+@@ -8,7 +7,6 @@
+ , wayland-protocols
+ , libwpe
+ , libwpe-fdo
+-, glib
+ , glib-networking
+ , webkitgtk
+ , makeWrapper
