@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "0xKDI" <0xKDI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Mon, 22 Feb 2021 19:28:55 +0000
-Message-ID: <114024.r595706457@nixpkgs.nixlore.dev>
-In-Reply-To: <114024@nixpkgs.nixlore.dev>
-References: <114024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.shapely: fix build
+Date: Mon, 22 Feb 2021 19:33:00 +0000
+Message-ID: <114027.c783619034@nixpkgs.nixlore.dev>
+In-Reply-To: <114027@nixpkgs.nixlore.dev>
+References: <114027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#pullrequestreview-595706457
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114027#issuecomment-783619034
+X-GitHub-Login: 0xKDI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Should be fixed when 1.8.0 is released. Toblerity/Shapely#1079
