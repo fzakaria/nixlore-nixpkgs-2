@@ -1,28 +1,26 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/38] fcitx5: remove unused input
-Date: Mon, 22 Feb 2021 00:50:48 +0000
-Message-ID: <113965.patch.0b703039ca06@nixpkgs.nixlore.dev>
-In-Reply-To: <113965@nixpkgs.nixlore.dev>
-References: <113965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bee: make it able to start n instances
+Date: Mon, 22 Feb 2021 00:52:05 +0000
+Message-ID: <113940.rc579896574@nixpkgs.nixlore.dev>
+In-Reply-To: <113940.patch.8b848a59b945@nixpkgs.nixlore.dev>
+References: <113940@nixpkgs.nixlore.dev> <113940.patch.8b848a59b945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/0b703039ca069713a80b151a956cff09b8d3931c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#discussion_r579896574
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/bee-clef.nix b/nixos/modules/services/networking/bee-clef.nix
+> @@ -14,21 +69,46 @@ in {
+>  
+>    options = {
+>      services.bee-clef = {
+> -      enable = mkEnableOption "clef external signer instance for Ethereum Swarm Bee";
+> +
+> +      package = mkOption {
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-index 0daeaa794cee..1b76cec554d8 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-@@ -1,5 +1,4 @@
- { lib, stdenv
--, fetchurl
- , fetchFromGitHub
- , cmake
- , extra-cmake-modules
+```suggestion
+      package = mkOption {
+```
