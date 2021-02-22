@@ -1,27 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mitmproxy: 5.3.0 -> 6.0.2
-Date: Mon, 22 Feb 2021 12:21:42 +0000
-Message-ID: <113948.rc580207845@nixpkgs.nixlore.dev>
-In-Reply-To: <113948.rc579881649@nixpkgs.nixlore.dev>
-References: <113948@nixpkgs.nixlore.dev> <113948.rc579881649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
+Date: Mon, 22 Feb 2021 12:22:17 +0000
+Message-ID: <113731.c783336302@nixpkgs.nixlore.dev>
+In-Reply-To: <113731@nixpkgs.nixlore.dev>
+References: <113731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113948#discussion_r580207845
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#issuecomment-783336302
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-> @@ -96,21 +87,39 @@ buildPythonPackage rec {
-> [...]
->      pytest-asyncio
-> +    pytest-timeout
-> +    pytest-xdist
-> +    pytestCheckHook
->      requests
->    ];
->  
-> +  doCheck = (!stdenv.isDarwin);
+> > > > NOTE: I'm not sure if adding libsecret directly to buildinputs is a good idea, but it was the way I managed to compile and use the package.
+> > > 
+> > > 
+> > > Why should it be a bad idea?
+> > 
+> > 
+> > Is more a question than an affirmative, we already have this line:
+> > ```nix
+> >   qtWrapperArgs = [
+> >     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
+> >   ];
+> > ```
+> > 
+> > 
+> > And I tried to mess with it to make ld find libsecret but didn't work, the first time I put it in buildInputs it worked.
+> 
+> I don't understand qt well, but maybe the `qtWrapperArgs` can be dropped now?
 
-Thanks, updated.
+Will try to build without it.
