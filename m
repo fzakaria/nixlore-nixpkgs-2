@@ -1,36 +1,64 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spidermonkey_78: 78.4.0 -> 78.8.0
-Date: Mon, 22 Feb 2021 20:04:19 +0000
-Message-ID: <114030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_78: 78.4.0 -> 78.8.0
+Date: Mon, 22 Feb 2021 20:04:20 +0000
+Message-ID: <114030.patch.0dcd780908e5@nixpkgs.nixlore.dev>
+In-Reply-To: <114030@nixpkgs.nixlore.dev>
+References: <114030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114030/commits/0dcd780908e5fdfb3e879ebfb4a42f030d531c5c
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This update is needed for an upcoming PR for `zeroad`. The attached patch will be needed for that. It also allows for other "external embedders" of spidermonkey as described in the linked bugreport.
-
-Should this rather go to staging?
-###### Notify Maintainers
-Cc: @abbradar @lostnet 
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114030
-base-commit: 2e1a7b94f3c85c982da8cd659e7a8d563fd3cbc0
+ .../interpreters/spidermonkey/78.nix            | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
+index e04069f6aecc..23f24ca8ba46 100644
+--- a/pkgs/development/interpreters/spidermonkey/78.nix
++++ b/pkgs/development/interpreters/spidermonkey/78.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchurl
+-, fetchpatch
+ , autoconf213
+ , pkg-config
+ , perl
+@@ -21,11 +20,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "spidermonkey";
+-  version = "78.4.0";
++  version = "78.8.0";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "1z3hj45bnd12z3g6ajv9qrgclca7fymi1sxj9l9nh9q6y6xz0g4f";
++    sha256 = "0451hhjrj9hb6limxim7sbhvw4gs6dd2gmnfxjjx07z3wbgdzwhw";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -96,9 +95,19 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  postPatch = ''
++    # This patch is a manually applied fix of
++    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1644600
++    # Once that bug is fixed, this can be removed.
++    # This is needed in, for example, `zeroad`.
++    substituteInPlace js/public/StructuredClone.h \
++         --replace "class SharedArrayRawBufferRefs {" \
++                   "class JS_PUBLIC_API SharedArrayRawBufferRefs {"
++  '';
++
+   meta = with lib; {
+     description = "Mozilla's JavaScript engine written in C/C++";
+-    homepage = "https://developer.mozilla.org/en/SpiderMonkey";
++    homepage = "https://spidermonkey.dev/";
+     license = licenses.gpl2; # TODO: MPL/GPL/LGPL tri-license.
+     maintainers = with maintainers; [ abbradar lostnet ];
+     platforms = platforms.linux;
