@@ -1,21 +1,25 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sourcetrail: fix darwin build
-Date: Mon, 22 Feb 2021 14:30:20 +0000
-Message-ID: <112795.c783415073@nixpkgs.nixlore.dev>
-In-Reply-To: <112795@nixpkgs.nixlore.dev>
-References: <112795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
+Date: Mon, 22 Feb 2021 15:40:58 +0000
+Message-ID: <112909.c783464383@nixpkgs.nixlore.dev>
+In-Reply-To: <112909@nixpkgs.nixlore.dev>
+References: <112909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112795#issuecomment-783415073
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909#issuecomment-783464383
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> Will continue to look into this when time permits.
+> 
+> `vscx/ms-vsliveshare-vsliveshare: 1.0.2902` does not work with vscode >= 1.53.0.
+> 
+> When attempting to authenticate:
+> 
+> ![image](https://user-images.githubusercontent.com/4519234/107990378-5e280c00-6fa2-11eb-9b3d-0d142cf90365.png)
+> 
+> `vscx/ms-vsliveshare-vsliveshare: 1.0.2902` still works on vscode 1.52.1.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I am getting the same error trying to use 1.53.1 with liveshare 1.0.3121.
