@@ -1,38 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulseaudio-ctl: 1.68 -> 1.69
-Date: Mon, 22 Feb 2021 10:23:35 +0000
-Message-ID: <113987.patch.df17229e0278@nixpkgs.nixlore.dev>
-In-Reply-To: <113987@nixpkgs.nixlore.dev>
-References: <113987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] matrix-appservice-irc: init at 0.25.0
+Date: Mon, 22 Feb 2021 10:24:52 +0000
+Message-ID: <113988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113987/commits/df17229e0278bdf3e184071408687d1736b0625b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113988
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pulseaudio-ctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/pulseaudio-ctl/default.nix b/pkgs/applications/audio/pulseaudio-ctl/default.nix
-index 843c131ea65b..9d1d6df1da50 100644
---- a/pkgs/applications/audio/pulseaudio-ctl/default.nix
-+++ b/pkgs/applications/audio/pulseaudio-ctl/default.nix
-@@ -7,13 +7,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
--  version = "1.68";
-+  version = "1.69";
- 
-   src = fetchFromGitHub {
-     owner = "graysky2";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0wrzfanwy18wyawpg8rfvfgjh3lwngqwmfpi4ww3530rfmi84cf0";
-+    sha256 = "sha256-5WRhVIQlSwWuyvkzrnNW0rdVet9ZzM47gISJpznM8mU=";
-   };
- 
-   postPatch = ''
+It's time for iteration 9 (:
+
+This PR:
+
+- Starts with @JJJollyjim's #95854
+- Does not update to the latest version. I don't want to introduce any more potential merge blockers. An update can easily be done in a future PR.
+- Fixes a few issues from the review of the previous (see the respective commit message).
+
+Thanks to all those whose work this is building on.
+
+CC @mweinelt @tklitschi
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113988
+base-commit: 5481589204cc2fb732d2c758879032118a371981
