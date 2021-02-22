@@ -1,39 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.claripy: 9.0.5739 -> 9.0.5903
-Date: Mon, 22 Feb 2021 23:05:43 +0000
-Message-ID: <114046.patch.1b608cb700e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pyvex: 9.0.5739 -> 9.0.5903
+Date: Mon, 22 Feb 2021 23:05:44 +0000
+Message-ID: <114046.patch.ccd6cd97c950@nixpkgs.nixlore.dev>
 In-Reply-To: <114046@nixpkgs.nixlore.dev>
 References: <114046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114046/commits/1b608cb700e42cdb10adca0478619617cd0dedab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114046/commits/ccd6cd97c950b4038239a1620e2129280a4507f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyvex/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index 1812ddff9520..61b72e8cf31f 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index ddec4f0f2397..13c54f6a41e6 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , archinfo
+ , bitstring
+ , fetchPypi
+@@ -10,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "claripy";
+   pname = "pyvex";
 -  version = "9.0.5739";
 +  version = "9.0.5903";
-   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1aym01f99zwb9w8qwy8gz631ka7g6akzdld0m4ykc5ip0rq70mki";
-+    sha256 = "sha256-NIKWUx1VT5TjnuqppuT6VzwNRwcBLc0xI5k3F2Nmj8A=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1jwxxw2kw7wkz7kh8m8vbavzw6m5k6xph7mazfn3k2qbsshh3lk3";
++    sha256 = "sha256-qhLlRlmb48zhjX2u9w6TVVv2gb0E9kSapabiv+u4J2s=";
    };
  
-   # Use upstream z3 implementation
+   propagatedBuildInputs = [
+@@ -35,5 +36,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/angr/pyvex";
+     license = with licenses; [ bsd2 gpl3Plus lgpl3Plus ];
+     maintainers = with maintainers; [ fab ];
++    # ERROR: pyvex-X-py3-none-manylinux1_aarch64.whl is not a supported wheel on this platform.
++    broken = stdenv.isAarch64;
+   };
+ }
