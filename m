@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] imagemagick: make 7.0 default
-Date: Mon, 22 Feb 2021 17:59:48 +0000
-Message-ID: <114007.rc580463726@nixpkgs.nixlore.dev>
-In-Reply-To: <114007.rc580446310@nixpkgs.nixlore.dev>
-References: <114007@nixpkgs.nixlore.dev> <114007.rc580446310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry,mindustry-server: 124.1 -> 125.1
+Date: Mon, 22 Feb 2021 18:00:39 +0000
+Message-ID: <114008.merged.1614016839@nixpkgs.nixlore.dev>
+In-Reply-To: <114008@nixpkgs.nixlore.dev>
+References: <114008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114007#discussion_r580463726
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdmtx/default.nix b/pkgs/development/libraries/libdmtx/default.nix
-> @@ -1,18 +1,27 @@
-> [...]
->  
->    meta = {
->      description = "An open source software for reading and writing Data Matrix barcodes";
-> -    homepage = "http://libdmtx.org";
-> +    homepage = "https://github.com/dmtx/libdmtx";
-> +    changelog = "https://github.com/dmtx/libdmtx/blob/v${version}/ChangeLog";
->      platforms = lib.platforms.all;
->      maintainers = [ ];
-
-No thanks.
+Merged into master as 22d5de6aada5fc7fa0c9353d25b37b80cbca0c0c.
