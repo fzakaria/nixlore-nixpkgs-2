@@ -1,25 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: specify license
-Date: Mon, 22 Feb 2021 17:56:16 +0000
-Message-ID: <113992.rc580461085@nixpkgs.nixlore.dev>
-In-Reply-To: <113992.rc580414721@nixpkgs.nixlore.dev>
-References: <113992@nixpkgs.nixlore.dev> <113992.rc580414721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.json-rpc: init at 1.13.0
+Date: Mon, 22 Feb 2021 17:57:20 +0000
+Message-ID: <114012.rc580461848@nixpkgs.nixlore.dev>
+In-Reply-To: <114012.rc580427560@nixpkgs.nixlore.dev>
+References: <114012@nixpkgs.nixlore.dev> <114012.rc580427560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113992#discussion_r580461085
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114012#discussion_r580461848
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/calc/default.nix b/pkgs/applications/science/math/calc/default.nix
-> @@ -41,7 +41,9 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      description = "C-style arbitrary precision calculator";
->      homepage = "http://www.isthe.com/chongo/tech/comp/calc/";
-> -    license = licenses.lgpl21Only;
-> +    # The licensing situation depends on readline (see section 3 of the LGPL)
-> +    # If linked against readline then GPLv2 otherwise LGPLv2.1
-> +    license = with licenses; [ gpl2Only lgpl21Only ];
+> diff --git a/pkgs/development/python-modules/json-rpc/default.nix b/pkgs/development/python-modules/json-rpc/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "12bmblnznk174hqg2irggx4hd3cq1nczbwkpsqqzr13hbg7xpw6y";
+> +  };
+> +
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +  nativeBuildInputs = lib.lists.optional isPy27 mock;
 
-This make much more sense. Thanks.
+Honestly, I am not sure. There are at least some references to `mock` for certain Python versions in the tests. Thus, I added `mock` for the checks. Thanks for noticing.
