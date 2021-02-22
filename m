@@ -1,24 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.keep: 2.10 -> 2.10.1
-Date: Mon, 22 Feb 2021 18:09:35 +0000
-Message-ID: <114019.c783565590@nixpkgs.nixlore.dev>
-In-Reply-To: <114019@nixpkgs.nixlore.dev>
-References: <114019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {partition-manager,libsForQt5.kpmcore}: 3.3.1 -> 4.2.0 and fix build
+Date: Mon, 22 Feb 2021 18:12:40 +0000
+Message-ID: <114016.rc580474914@nixpkgs.nixlore.dev>
+In-Reply-To: <114016.patch.2e024cb867c5@nixpkgs.nixlore.dev>
+References: <114016@nixpkgs.nixlore.dev> <114016.patch.2e024cb867c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114019#issuecomment-783565590
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114016#discussion_r580474914
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/kpmcore/default.nix b/pkgs/development/libraries/kpmcore/default.nix
+> @@ -1,33 +1,46 @@
+> [...]
+> +  buildInputs = [
+> +    qca-qt5
+> +    kauth
+>      kio
+> +    polkit-qt
+>  
+> -    util-linux # needs blkid (note that this is not provided by util-linux-compat)
+> +    util-linux # Needs `blkid` in configure script (note that this is not provided by util-linux-compat)
 
-  6 packages built:
-
-- python37Packages.howdoi
-- python37Packages.keep
-- python38Packages.howdoi
-- python38Packages.keep
-- python39Packages.howdoi
-- python39Packages.keep
+```suggestion
+    util-linux # Needs blkid in configure script (note that this is not provided by util-linux-compat)
+```
