@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Jake-Gillberg" <Jake-Gillberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2.pkgs.xmpppy: remove + dependent packages
-Date: Mon, 22 Feb 2021 14:20:35 +0000
-Message-ID: <113933.c783408649@nixpkgs.nixlore.dev>
-In-Reply-To: <113933@nixpkgs.nixlore.dev>
-References: <113933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fix idris with megaparsec override
+Date: Mon, 22 Feb 2021 14:20:52 +0000
+Message-ID: <114005.c783408860@nixpkgs.nixlore.dev>
+In-Reply-To: <114005@nixpkgs.nixlore.dev>
+References: <114005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113933#issuecomment-783408649
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114005#issuecomment-783408860
+X-GitHub-Login: Jake-Gillberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Thanks! Can you also add an alias for jabberbot here?
+@cdepillabout, thanks for the direction. Is there a way I can manually run the re-generation script? When testing this, I'm still getting that megaparsec_8_0_0 is missing.
