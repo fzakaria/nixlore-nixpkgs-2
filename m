@@ -1,34 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/38] pythonPackages.gpsoauth: add pythonImportsCheck
-Date: Mon, 22 Feb 2021 00:50:16 +0000
-Message-ID: <113965.patch.ef6de88e515e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/38] pythonPackages.lsassy: remove unused input
+Date: Mon, 22 Feb 2021 00:50:17 +0000
+Message-ID: <113965.patch.e16162f43a34@nixpkgs.nixlore.dev>
 In-Reply-To: <113965@nixpkgs.nixlore.dev>
 References: <113965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/ef6de88e515e6ba1cfa8155f0515068420229cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/e16162f43a342b5b89a6f76944033b814a29fb25
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gpsoauth/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/lsassy/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/gpsoauth/default.nix b/pkgs/development/python-modules/gpsoauth/default.nix
-index 1ad50642e2b9..3caa89d06f78 100644
---- a/pkgs/development/python-modules/gpsoauth/default.nix
-+++ b/pkgs/development/python-modules/gpsoauth/default.nix
-@@ -26,6 +26,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
+index 6b1d5ec2bb4c..ad9d09b32662 100644
+--- a/pkgs/development/python-modules/lsassy/default.nix
++++ b/pkgs/development/python-modules/lsassy/default.nix
+@@ -4,7 +4,6 @@
+ , impacket
+ , netaddr
+ , pypykatz
+-, pytestCheckHook
+ }:
  
-   propagatedBuildInputs = [ cffi cryptography enum34 idna ipaddress ndg-httpsclient pyopenssl pyasn1 pycparser pycryptodomex requests six ];
- 
-+  # no tests executed
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "gpsoauth" ];
-+
-   meta = with lib; {
-     description = "A python client library for Google Play Services OAuth";
-     homepage = "https://github.com/simon-weber/gpsoauth";
+ buildPythonPackage rec {
