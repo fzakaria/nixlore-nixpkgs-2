@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
-Date: Mon, 22 Feb 2021 12:27:28 +0000
-Message-ID: <107965.c783338870@nixpkgs.nixlore.dev>
-In-Reply-To: <107965@nixpkgs.nixlore.dev>
-References: <107965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby_3_0: init 3.0.0
+Date: Mon, 22 Feb 2021 15:03:11 +0000
+Message-ID: <107933.r595441309@nixpkgs.nixlore.dev>
+In-Reply-To: <107933@nixpkgs.nixlore.dev>
+References: <107933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#issuecomment-783338870
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107933#pullrequestreview-595441309
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will go ahead with this soon, at least before 21.05. Need to make some minor changes, and add release notes and docs.
+Approved.
+
+Tested a medium-sized project on x86_64-darwin and x86_64-linux. LGTM.
+
+Reviewed-by: thefloweringash <thefloweringash@users.noreply.github.com>
