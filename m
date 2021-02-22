@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
-Date: Mon, 22 Feb 2021 17:30:13 +0000
-Message-ID: <114000.rc580441455@nixpkgs.nixlore.dev>
-In-Reply-To: <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
-References: <114000@nixpkgs.nixlore.dev> <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-appservice-irc: init at 0.25.0
+Date: Mon, 22 Feb 2021 17:30:33 +0000
+Message-ID: <113988.rc580441693@nixpkgs.nixlore.dev>
+In-Reply-To: <113988.rc580434685@nixpkgs.nixlore.dev>
+References: <113988@nixpkgs.nixlore.dev> <113988.rc580434685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#discussion_r580441455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113988#discussion_r580441693
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-> @@ -1,64 +1,119 @@
+> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
->  
-> -  src = fetchurl {
-> -    url = "https://www.freedesktop.org/software/plymouth/releases/${pname}-${version}.tar.xz";
-> -    sha256 = "0l8kg7b2vfxgz9gnrn0v2w4jvysj2cirp0nxads5sy05397pl6aa";
-> +  outputs = [
-> +    "out"
-> +    "dev"
-> +  ];
+> +  ourNodePackages = import ./node-composition.nix {
+> +    inherit pkgs nodejs;
+> +    inherit (stdenv.hostPlatform) system;
+> +  };
+> +in
+> +ourNodePackages."${packageName}".override {
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ nodePackages.node-gyp-build ];
 
-```suggestion
-  outputs = [ "out" "dev" ];
-```
+Somebody with NodeJS packaging experience please confirm this.
