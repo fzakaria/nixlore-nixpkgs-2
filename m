@@ -1,30 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/38] pythonPackages.aioguardian: remove unused input
-Date: Mon, 22 Feb 2021 00:50:11 +0000
-Message-ID: <113965.patch.f445eca3ef52@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/38] tuijam: remove unused input
+Date: Mon, 22 Feb 2021 00:50:12 +0000
+Message-ID: <113965.patch.9d47b3ddc0a5@nixpkgs.nixlore.dev>
 In-Reply-To: <113965@nixpkgs.nixlore.dev>
 References: <113965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/f445eca3ef5243c5eb98270b11e238d2be899d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/9d47b3ddc0a5aaedc79c463eff64a8f295a5a9de
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioguardian/default.nix | 1 -
+ pkgs/applications/audio/tuijam/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
-index f6822ede08cd..8d3de12cd993 100644
---- a/pkgs/development/python-modules/aioguardian/default.nix
-+++ b/pkgs/development/python-modules/aioguardian/default.nix
-@@ -4,7 +4,6 @@
- , asyncio-dgram
- , asynctest
- , buildPythonPackage
--, cryptography
+diff --git a/pkgs/applications/audio/tuijam/default.nix b/pkgs/applications/audio/tuijam/default.nix
+index 8a08b64508d7..4a215528b7cd 100644
+--- a/pkgs/applications/audio/tuijam/default.nix
++++ b/pkgs/applications/audio/tuijam/default.nix
+@@ -2,7 +2,6 @@
  , fetchFromGitHub
- , poetry
- , pytest-aiohttp
+ , lib
+ , python3Packages
+-, youtube-dl
+ }:
+ 
+ buildPythonApplication rec {
