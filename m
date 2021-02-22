@@ -1,15 +1,31 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.2.4 -> 2.2.5
-Date: Mon, 22 Feb 2021 17:32:06 +0000
-Message-ID: <113930.c783541735@nixpkgs.nixlore.dev>
-In-Reply-To: <113930@nixpkgs.nixlore.dev>
-References: <113930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
+Date: Mon, 22 Feb 2021 17:33:41 +0000
+Message-ID: <114000.rc580443923@nixpkgs.nixlore.dev>
+In-Reply-To: <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
+References: <114000@nixpkgs.nixlore.dev> <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113930#issuecomment-783541735
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#discussion_r580443923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. What would be the best way to handle the assets on darwin though? Could one just use the unpatched assets for darwin? E.g. just not use autoPatchelfHook on darwin? I sadly have no darwin machine to test this on.
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,64 +1,119 @@
+> [...]
+> +  '';
+> +
+>    meta = with lib; {
+> -    homepage = "http://www.freedesktop.org/wiki/Software/Plymouth";
+> -    description = "A graphical boot animation";
+> +    homepage = "https://www.freedesktop.org/wiki/Software/Plymouth/";
+> +    description = "Boot splash and boot logger";
+>      license = licenses.gpl2;
+
+```suggestion
+    license = licenses.gpl2Plus;
+```
+
+see https://gitlab.freedesktop.org/plymouth/plymouth/-/blob/master/src/main.c#L8
