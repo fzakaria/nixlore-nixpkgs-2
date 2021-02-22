@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] imagemagick: make 7.0 default
-Date: Mon, 22 Feb 2021 15:52:28 +0000
-Message-ID: <114007.c783472593@nixpkgs.nixlore.dev>
-In-Reply-To: <114007@nixpkgs.nixlore.dev>
-References: <114007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: 6.1.0 -> 6.2.0
+Date: Mon, 22 Feb 2021 15:56:48 +0000
+Message-ID: <113974.r595501364@nixpkgs.nixlore.dev>
+In-Reply-To: <113974@nixpkgs.nixlore.dev>
+References: <113974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114007#issuecomment-783472593
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113974#pullrequestreview-595501364
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer @aanderse There are patches in the cataract git repo to make it work with imagemagick7. Can you look into that?
+Approved.
+
+Build, runs as expected on NixOS.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
