@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: fix substitution bug
-Date: Mon, 22 Feb 2021 01:23:55 +0000
-Message-ID: <113917.r594911411@nixpkgs.nixlore.dev>
-In-Reply-To: <113917@nixpkgs.nixlore.dev>
-References: <113917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last: 1178 -> 1179
+Date: Mon, 22 Feb 2021 01:25:23 +0000
+Message-ID: <113947.c782978780@nixpkgs.nixlore.dev>
+In-Reply-To: <113947@nixpkgs.nixlore.dev>
+References: <113947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113917#pullrequestreview-594911411
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113947#issuecomment-782978780
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 113947` [1](https://github.com/Mic92/nixpkgs-review)
 
-Please add quotes to the homepage.
+  2 packages built:
+
+- last
+- tebreak
