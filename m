@@ -1,27 +1,27 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
-Date: Mon, 22 Feb 2021 12:46:35 +0000
-Message-ID: <113731.rc580222724@nixpkgs.nixlore.dev>
-In-Reply-To: <113731.rc580110388@nixpkgs.nixlore.dev>
-References: <113731@nixpkgs.nixlore.dev> <113731.rc580110388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mitmproxy: 5.3.0 -> 6.0.2
+Date: Mon, 22 Feb 2021 12:53:24 +0000
+Message-ID: <113948.rc580226733@nixpkgs.nixlore.dev>
+In-Reply-To: <113948.rc580218218@nixpkgs.nixlore.dev>
+References: <113948@nixpkgs.nixlore.dev> <113948.rc580218218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#discussion_r580222724
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113948#discussion_r580226733
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -15,20 +15,22 @@
+> diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+> @@ -96,21 +87,39 @@ buildPythonPackage rec {
 > [...]
->      repo = "desktop";
->      rev = "v${version}";
-> -    sha256 = "0idh8i71jivdjjs2y62l22yl3qxwgcr0hf53dad587bzgkkkr223";
-> +    sha256 = "sha256-8Ql6tOvWOjAvMJA87WlT9TbpnbciBsjDxRuYlMVi/m8=";
->    };
+> +    pytest-xdist
+> +    pytestCheckHook
+>      requests
+>    ];
 >  
->    patches = [
-> +    # Explicitly copy dbus files into the store dir
+> +  doCheck = !stdenv.isDarwin;
+> +
+> +  postPatch = ''
 
-Yep, but it helps with bots and fmts.
+`nixpkgs-hammer` has complained about the ordering.
