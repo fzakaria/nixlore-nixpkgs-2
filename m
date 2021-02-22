@@ -1,48 +1,60 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "Benedikt Morbach" <benedikt.morbach@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Mon, 22 Feb 2021 19:04:34 +0000
-Message-ID: <114024@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] fhs-userenv-bubblewrap: Preserve symlinks
+Date: Mon, 22 Feb 2021 19:04:35 +0000
+Message-ID: <114024.patch.df4761d45082@nixpkgs.nixlore.dev>
+In-Reply-To: <114024@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024/commits/df4761d45082d94f6a469bbcab71cee1e31719da
 X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Preserve top-level symlinks such as /lib -> /usr/lib.
 
-As detailed in #100655, Proton 5.13 and onward, due to the addition of pressure-vessel, stopped working on NixOS. pressure-vessel implements its own wrapping and distribution logic, and assumes an FHS-compatible environment all across its inner workings. As such, the old way we wrapped Steam was no longer enough. It's still backwards compatible, to allow older Proton to work (maybe some optimization could be done with the knowledge learned here, though). This PR's purpose is to get newer Proton working, hopefully to the same extent it works on other typical FHS distributions.
+This allows nested containers such as Steam's new runtime to remount
+/usr if they need to and then run unmodified binaries that reference
+e.g. /lib/ld-linux-x86-64.so.2
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-----
-
-- Tested various 64 and 32 bit games on nvidia (@LuigiPiucco) and amdgpu (@ashkitten);
-- Used official (5.13 and Experimental) and unofficial (GE 5.21 and GE 6.1) Proton versions;
-
-###### Additional details
-
-A key component of how pressure-vessel works is `ld.so.cache`. Since neither NixOS nor our Steam bwrap provided one, it failed in multiple ways to find libraries. A cache was added to the bwrapping expression, along with a change to merge `share` folders of 32 and 64 bit packages, preferring 64 bit for conflicting files. This was to bring things like ICDs for both architectures. Environment variables and a few libraries were added to Steam's bwrap, and so were the system's graphics drivers. To this end, the `programs.steam` module was complemented, to add a version of Steam with appropriate drivers to `systemPackages`. As such, it is best to add Steam through `programs.steam.enable = true`, not by making it system-wide yourself.
-
-Possible improvements to this PR include trying to find a better way to pass the system's drivers in a way that pressure-vessel will find them, allowing steam to be added and work without activating the module, and checking documentation to see if already points to `programs.steam`.
-
-Fixes #100655.
-Fixes #106571.
-Fixes https://github.com/NixOS/nixpkgs/issues/103547
-
+Before, we would mount the fully resolved host directory at /lib and
+thus the dynamic loader would always be the one from the host filesystem.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114024
-base-commit: bb99ddeecb7121a1237592cd74c597f1a0177a21
+ .../build-fhs-userenv-bubblewrap/default.nix         | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+index 6592621570ce..dd945678e6f5 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+@@ -68,13 +68,18 @@ let
+   bwrapCmd = { initArgs ? "" }: ''
+     blacklist=(/nix /dev /proc /etc)
+     ro_mounts=()
++    symlinks=()
+     for i in ${env}/*; do
+       path="/''${i##*/}"
+       if [[ $path == '/etc' ]]; then
+-        continue
++        :
++      elif [[ -L $i ]]; then
++        symlinks+=(--symlink "$(readlink "$i")" "$path")
++        blacklist+=("$path")
++      else
++        ro_mounts+=(--ro-bind "$i" "$path")
++        blacklist+=("$path")
+       fi
+-      ro_mounts+=(--ro-bind "$i" "$path")
+-      blacklist+=("$path")
+     done
+ 
+     if [[ -d ${env}/etc ]]; then
+@@ -114,6 +119,7 @@ let
+       --ro-bind /nix /nix
+       ${etcBindFlags}
+       "''${ro_mounts[@]}"
++      "''${symlinks[@]}"
+       "''${auto_mounts[@]}"
+       ${init runScript}/bin/${name}-init ${initArgs}
+     )
