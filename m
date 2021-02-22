@@ -1,27 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: 1.0.30 -> 1.0.32
-Date: Mon, 22 Feb 2021 13:34:32 +0000
-Message-ID: <113707.rc580252541@nixpkgs.nixlore.dev>
-In-Reply-To: <113707.rc579386041@nixpkgs.nixlore.dev>
-References: <113707@nixpkgs.nixlore.dev> <113707.rc579386041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turbovnc: init at 2.2.5
+Date: Mon, 22 Feb 2021 13:36:53 +0000
+Message-ID: <113657.c783379114@nixpkgs.nixlore.dev>
+In-Reply-To: <113657@nixpkgs.nixlore.dev>
+References: <113657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113707#discussion_r580252541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113657#issuecomment-783379114
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-> @@ -1,10 +1,102 @@
-> [...]
-> +    libxml2
-> +    poppler
-> +  ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  configureFlags =
-> +    lib.optional (avahi != null)   "--with-avahi"
+> wrapProgram $out/bin/vncserver \
+>       --prefix PATH : ${stdenv.lib.makeBinPath (with xorg; [ xauth ]) }
 
-If you override anything to null anything can happen and which is untested.
+stdenv.lib is deprecated. Please use lib instead.
