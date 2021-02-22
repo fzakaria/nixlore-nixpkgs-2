@@ -1,37 +1,34 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qemu: fix wrong localstatedir
-Date: Mon, 22 Feb 2021 17:39:32 +0000
-Message-ID: <114017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qemu-guest-agent: Add socket
+Date: Mon, 22 Feb 2021 17:39:33 +0000
+Message-ID: <114017.patch.5194cf71930f@nixpkgs.nixlore.dev>
+In-Reply-To: <114017@nixpkgs.nixlore.dev>
+References: <114017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114017/commits/5194cf71930f402ea18b590ee4761a87769b4ba6
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes https://github.com/NixOS/nixpkgs/issues/113909
-
-###### Things done
-
-Not sure if this is the fix and I couldn't test it as the build runs out of space.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-The easiest way to see if the fix worked is to use
-`nix-build -A nixosTests.qemu-guest-agent`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114017
-base-commit: c3178c39b03aad91fe271dd336fe2e83938ae9f8
+ nixos/modules/virtualisation/qemu-guest-agent.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
+index 6a735f451a7e..7265ea13917a 100644
+--- a/nixos/modules/virtualisation/qemu-guest-agent.nix
++++ b/nixos/modules/virtualisation/qemu-guest-agent.nix
+@@ -35,6 +35,11 @@ in {
+           RestartSec = 0;
+         };
+       };
++      systemd.sockets.qemu-guest-agent = {
++        description = "QEMU Guest Agent socket";
++        wantedBy = [ "sockets.target" ];
++        listenStreams = [ "/run/qga.sock" ];
++      };
+     }
+   ]
+   );
