@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bind: 9.16.11 -> 9.16.12
-Date: Mon, 22 Feb 2021 07:17:24 +0000
-Message-ID: <113645.merged.1613978244@nixpkgs.nixlore.dev>
-In-Reply-To: <113645@nixpkgs.nixlore.dev>
-References: <113645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicy: init at unstable-2020-02-21
+Date: Mon, 22 Feb 2021 07:19:17 +0000
+Message-ID: <113950.merged.1613978357@nixpkgs.nixlore.dev>
+In-Reply-To: <113950@nixpkgs.nixlore.dev>
+References: <113950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113645
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9d88757ebbee47b82e5e8bdc8bb22a8273a4b00.
+Merged into master as 2bf2dfc98860ea9b8d20527701ded5aff450a85c.
