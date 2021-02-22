@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [reverted] python2 and python3: reproducible builds
-Date: Mon, 22 Feb 2021 11:41:59 +0000
-Message-ID: <107965.c783314893@nixpkgs.nixlore.dev>
-In-Reply-To: <107965@nixpkgs.nixlore.dev>
-References: <107965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby_3_0: init 3.0.0
+Date: Mon, 22 Feb 2021 12:26:59 +0000
+Message-ID: <107933.c783338676@nixpkgs.nixlore.dev>
+In-Reply-To: <107933@nixpkgs.nixlore.dev>
+References: <107933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107965#issuecomment-783314893
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107933#issuecomment-783338676
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I didn't have problems building with rdoc, but if you still do, I'll update the PR with `HOME=$TMPDIR`.
 
-https://discourse.nixos.org/t/what-are-your-goals-for-21-05/11559/4
+This is still a problem on darwin. The difference seems to be in rdoc's error handling on this line: 
+
+https://github.com/ruby/rdoc/blob/d23594ecd781ee1c79ef284eebfdfa2a0fde218a/lib/rdoc.rb#L139
+
+On linux, attempting to create `$HOME` throws `Errno::EACCES` but on darwin this throws `Errno::EROFS`. rdoc ignores the former and propagates the latter, resulting in build failure on darwin.
