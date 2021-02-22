@@ -1,29 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-{mainline,ea}: {517,1377} -> {546,1480}
-Date: Mon, 22 Feb 2021 00:49:38 +0000
-Message-ID: <113949.rc579896193@nixpkgs.nixlore.dev>
-In-Reply-To: <113949.patch.593c5a89ea4d@nixpkgs.nixlore.dev>
-References: <113949@nixpkgs.nixlore.dev> <113949.patch.593c5a89ea4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/38] remove many unused inputs and some stale substituteInPlace
+Date: Mon, 22 Feb 2021 00:50:10 +0000
+Message-ID: <113965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113949#discussion_r579896193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/yuzu/default.nix b/pkgs/misc/emulators/yuzu/default.nix
-> @@ -4,25 +4,25 @@ let
-> [...]
-> +    version = "1480";
->      branchName = branch;
->      src = fetchFromGitHub {
->        owner = "pineappleEA";
->        repo = "pineapple-src";
->        rev = "EA-${version}";
-> -      sha256 = "0jjddmcqbkns5iqjwqh51hpjviw5j12n49jwfq7xwrsns6vbpqkf";
-> +      sha256 = "09mlgflhvvjcffk9mczxfn972w87x90gys9gdp2w92xb7zm72v55";
+###### Motivation for this change
 
-```suggestion
-      sha256 = "0flc5mckmnr9gj8f78nh9nys96inlkqk3rvpgbpl0mhcg6lmlb2g";
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113965
+base-commit: a5c2b68d8b144343a0aaa4576e2dcfc85f0aa745
