@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blflash: init at 0.3.2
-Date: Mon, 22 Feb 2021 22:49:47 +0000
-Message-ID: <111602.c783732981@nixpkgs.nixlore.dev>
-In-Reply-To: <111602@nixpkgs.nixlore.dev>
-References: <111602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidepid: remove module, it's broken
+Date: Mon, 22 Feb 2021 23:20:30 +0000
+Message-ID: <111635.merged.1614036030@nixpkgs.nixlore.dev>
+In-Reply-To: <111635@nixpkgs.nixlore.dev>
+References: <111635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111602#issuecomment-783732981
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111635
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully flashed a Pinecone – BL602 Evaluation Board with [this](https://github.com/lupyuen/bl_iot_sdk/releases/tag/v3.0.0) firmware.
+Merged into master as f3af2df65855e852b16067d5b2ada7610e37c362.
