@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] aws-cli: 1.19.5 -> 1.19.12
-Date: Mon, 22 Feb 2021 07:44:13 +0000
-Message-ID: <113954.c783163699@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2021 07:44:19 +0000
+Message-ID: <113954.c783163761@nixpkgs.nixlore.dev>
 In-Reply-To: <113954@nixpkgs.nixlore.dev>
 References: <113954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113954#issuecomment-783163699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113954#issuecomment-783163761
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,74 +15,66 @@ Content-Transfer-Encoding: 8bit
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Result of `nixpkgs-review pr 113954` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-7 packages marked as broken and skipped:
+5 packages marked as broken and skipped:
 
 - mlflow-server
 - python37Packages.flower
 - python38Packages.flower
 - python39Packages.flower
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
 - python39Packages.tensorboardx
 
-  29 packages failed to build and already failed to build on hydra master:
+  16 packages failed to build and already failed to build on hydra master:
 
-- aws-adfs: log was empty
-- (python38Packages.aws-adfs): log was empty
-- aws-sam-cli: log was empty
 - mapproxy: log was empty
-- python37Packages.aws-adfs: log was empty
 - python37Packages.cartopy: log was empty
 - python37Packages.geopandas: log was empty
-- python37Packages.hass-nabucasa: log was empty
 - python37Packages.labelbox: log was empty
 - python37Packages.osmnx: log was empty
-- python37Packages.slack-sdk: plain log <https://termbin.com/5azc>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/9bedd59b6c0da93a54c9facf23c21e0e/raw/index.html>
-- python37Packages.tensorboardx: plain log <https://termbin.com/y72vy>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/6a3c53b2e115538442c0cd7146109471/raw/index.html>
-- python37Packages.tiros: plain log <https://termbin.com/zlmm>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/d3a40df5970ad424f7cb9e0cb56239fe/raw/index.html>
+- python37Packages.tiros: plain log <https://termbin.com/i5t6>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/7c7c2aa430b6603aa76869e7cdb6a1fe/raw/index.html>
 - python38Packages.cartopy: log was empty
 - python38Packages.geopandas: log was empty
-- python38Packages.hass-nabucasa: log was empty
 - python38Packages.labelbox: log was empty
 - python38Packages.osmnx: log was empty
-- python38Packages.slack-sdk: plain log <https://termbin.com/boap>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/f3cc86194f8422104750719d95664b78/raw/index.html>
-- python38Packages.tensorboardx: plain log <https://termbin.com/dkwz>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/48e494277f4a34d2f0c82572a856962e/raw/index.html>
-- python38Packages.tiros: plain log <https://termbin.com/vtun>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/49604def6cfd32fcdcaf528871c48398/raw/index.html>
-- python39Packages.aws-adfs: log was empty
+- python38Packages.tiros: plain log <https://termbin.com/6wrh>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/b70ad02b9f92480904deee32c63ce898/raw/index.html>
 - python39Packages.cartopy: log was empty
 - python39Packages.geopandas: log was empty
-- python39Packages.labelbox: log was empty
 - python39Packages.osmnx: log was empty
 - python39Packages.slicedimage: log was empty
-- python39Packages.tiros: plain log <https://termbin.com/e86s>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/f36a4853d3d77db050453408e584f560/raw/index.html>
-- streamlit: log was empty
+- python39Packages.tiros: plain log <https://termbin.com/dcsu>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/2ee40f0c241f59f61bc13d1ee1507d7f/raw/index.html>
 
-147 packages built:
+161 packages built:
 
+- aws-adfs (python38Packages.aws-adfs)
 - aws-google-auth
 - aws-mfa
+- aws-sam-cli
 - awscli
 - awsebcli
 - awslogs
 - barman
+- bash-my-aws
 - buildbot (python38Packages.buildbot)
 - buildbot-full (python38Packages.buildbot-full)
 - buildbot-ui (python38Packages.buildbot-ui)
+- certbot-full
 - checkov
 - cloud-custodian
 - credstash (python38Packages.credstash)
+- deja-dup
 - duplicity
 - duply
 - dvc-with-remotes
 - elasticsearch-curator
 - git-remote-codecommit
+- home-assistant
 - iceshelf
 - lexicon
 - luigi
 - nixops
 - python37Packages.aiobotocore
+- python37Packages.aws-adfs
 - python37Packages.aws-sam-translator
 - python37Packages.aws-xray-sdk
 - python37Packages.boto3
@@ -104,6 +96,7 @@ Result of `nixpkgs-review pr 113954` run on x86_64-darwin [1](https://github.com
 - python37Packages.fs-s3fs
 - python37Packages.gensim
 - python37Packages.gradient
+- python37Packages.hass-nabucasa
 - python37Packages.kombu
 - python37Packages.mapbox
 - python37Packages.moto
@@ -118,10 +111,12 @@ Result of `nixpkgs-review pr 113954` run on x86_64-darwin [1](https://github.com
 - python37Packages.scrapy-fake-useragent
 - python37Packages.scrapy-splash
 - python37Packages.serverlessrepo
+- python37Packages.slack-sdk
 - python37Packages.slicedimage
 - python37Packages.smart_open
 - python37Packages.snowflake-connector-python
 - python37Packages.snowflake-sqlalchemy
+- python37Packages.tensorboardx
 - python37Packages.warrant
 - python38Packages.aiobotocore
 - python38Packages.aws-sam-translator
@@ -141,6 +136,7 @@ Result of `nixpkgs-review pr 113954` run on x86_64-darwin [1](https://github.com
 - python38Packages.fs-s3fs
 - python38Packages.gensim
 - python38Packages.gradient
+- python38Packages.hass-nabucasa
 - python38Packages.kombu
 - python38Packages.mapbox
 - python38Packages.moto
@@ -155,12 +151,15 @@ Result of `nixpkgs-review pr 113954` run on x86_64-darwin [1](https://github.com
 - python38Packages.scrapy-fake-useragent
 - python38Packages.scrapy-splash
 - python38Packages.serverlessrepo
+- python38Packages.slack-sdk
 - python38Packages.slicedimage
 - python38Packages.smart_open
 - python38Packages.snowflake-connector-python
 - python38Packages.snowflake-sqlalchemy
+- python38Packages.tensorboardx
 - python38Packages.warrant
 - python39Packages.aiobotocore
+- python39Packages.aws-adfs
 - python39Packages.aws-sam-translator
 - python39Packages.aws-xray-sdk
 - python39Packages.boto3
@@ -177,7 +176,6 @@ Result of `nixpkgs-review pr 113954` run on x86_64-darwin [1](https://github.com
 - python39Packages.fiona
 - python39Packages.flowlogs_reader
 - python39Packages.fs-s3fs
-- python39Packages.gradient
 - python39Packages.hass-nabucasa
 - python39Packages.kombu
 - python39Packages.mapbox
@@ -208,9 +206,20 @@ Result of `nixpkgs-review pr 113954` run on x86_64-darwin [1](https://github.com
 - sourcehut.pastesrht
 - sourcehut.todosrht
 - ssm-session-manager-plugin
+- streamlit
 
 The following issues got detected with the above build packages.
 Please fix at least the ones listed with your changed packages:
+
+awscli:
+
+Please consider this feature to be alpha.
+
+A substituteInPlace with an unmatched pattern got detected:
+```
+substituteStream(): WARNING: pattern 'PyYAML>=3.10,<5.4' doesn't match anything in file 'setup.py'
+```
+Please check the offending substituteInPlace for typos or changes in source.
 
 aws-mfa:
 
@@ -221,15 +230,35 @@ Near pkgs/tools/admin/aws-mfa/default.nix:4:3:
 4 | , pkgs
   |   ^
 ```
-awscli:
+bash-my-aws:
 
 Please consider this feature to be alpha.
 
 A substituteInPlace with an unmatched pattern got detected:
 ```
-substituteStream(): WARNING: pattern 'PyYAML>=3.10,<5.4' doesn't match anything in file 'setup.py'
+substituteStream(): WARNING: pattern '~/.bash-my-aws' doesn't match anything in file 'scripts/build-completions'
+substituteStream(): WARNING: pattern '{HOME}' doesn't match anything in file 'bash_completion.sh'
 ```
 Please check the offending substituteInPlace for typos or changes in source.
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/tools/admin/bash-my-aws/default.nix:29:3:
+```
+   |
+29 |   checkPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/admin/bash-my-aws/default.nix:35:3:
+```
+   |
+35 |   installPhase=''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
 
 buildbot-full:
 
@@ -263,6 +292,15 @@ Near pkgs/development/interpreters/python/mk-python-derivation.nix:73:3:
 73 | , permitUserSite ? false
    |   ^
 ```
+certbot-full:
+
+Unused argument: `paths`.
+Near pkgs/build-support/trivial-builders.nix:284:12:
+```
+    |
+284 |          , paths
+    |            ^
+```
 checkov:
 
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
@@ -276,6 +314,17 @@ Near pkgs/development/python-modules/credstash/default.nix:13:5:
 ```
    |
 13 |     (fetchpatch {
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md
+
+deja-dup:
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/backup/deja-dup/default.nix:35:5:
+```
+   |
+35 |     (substituteAll {
    |     ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md
@@ -306,15 +355,6 @@ Near pkgs/tools/backup/duplicity/default.nix:12:3:
 ```
 duply:
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/backup/duply/default.nix:18:3:
-```
-   |
-18 |   installPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
 `gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
 Near pkgs/tools/backup/duply/default.nix:36:5:
@@ -324,6 +364,24 @@ Near pkgs/tools/backup/duply/default.nix:36:5:
    |     ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/backup/duply/default.nix:14:3:
+```
+   |
+14 |   buildInputs = [ txt2man makeWrapper ];
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/backup/duply/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
 
 nixops:
 
@@ -362,9 +420,6 @@ Near pkgs/development/python-modules/aiobotocore/default.nix:7:3:
 ```
 python37Packages.aws-sam-translator:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/aws-sam-translator/default.nix:29:3:
@@ -374,12 +429,12 @@ Near pkgs/development/python-modules/aws-sam-translator/default.nix:29:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python37Packages.aws-xray-sdk:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python37Packages.aws-xray-sdk:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/aws-xray-sdk/default.nix:28:3:
@@ -389,12 +444,12 @@ Near pkgs/development/python-modules/aws-xray-sdk/default.nix:28:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python37Packages.boto3:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python37Packages.boto3:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/boto3/default.nix:38:3:
@@ -404,6 +459,9 @@ Near pkgs/development/python-modules/boto3/default.nix:38:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python37Packages.botocore:
 
@@ -415,9 +473,6 @@ substituteStream(): WARNING: pattern 'docutils>=0.10,<0.16' doesn't match anythi
 ```
 Please check the offending substituteInPlace for typos or changes in source.
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/botocore/default.nix:44:3:
@@ -427,21 +482,12 @@ Near pkgs/development/python-modules/botocore/default.nix:44:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python37Packages.buildbot-full:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
-Package is missing a license
 
-Near pkgs/development/python-modules/buildbot/default.nix:12:5:
-```
-   |
-12 |     buildInputs = [ makeWrapper ];
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
+python37Packages.buildbot-full:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/buildbot/default.nix:12:5:
@@ -451,6 +497,18 @@ Near pkgs/development/python-modules/buildbot/default.nix:12:5:
    |     ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Package is missing a license
+
+Near pkgs/development/python-modules/buildbot/default.nix:12:5:
+```
+   |
+12 |     buildInputs = [ makeWrapper ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Unused argument: `makeWrapperArgs`.
 Near pkgs/development/interpreters/python/mk-python-derivation.nix:62:3:
 ```
@@ -465,20 +523,23 @@ Near pkgs/development/interpreters/python/mk-python-derivation.nix:73:3:
 73 | , permitUserSite ? false
    |   ^
 ```
-python37Packages.buildbot-ui:
+python37Packages.buildbot:
 
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/buildbot/default.nix:101:7:
+```
+    |
+101 |       license = licenses.gpl2;
+    |       ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
-Package is missing a license
 
-Near pkgs/development/python-modules/buildbot/default.nix:12:5:
-```
-   |
-12 |     buildInputs = [ makeWrapper ];
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
+python37Packages.buildbot-ui:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/buildbot/default.nix:12:5:
@@ -488,6 +549,18 @@ Near pkgs/development/python-modules/buildbot/default.nix:12:5:
    |     ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Package is missing a license
+
+Near pkgs/development/python-modules/buildbot/default.nix:12:5:
+```
+   |
+12 |     buildInputs = [ makeWrapper ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Unused argument: `makeWrapperArgs`.
 Near pkgs/development/interpreters/python/mk-python-derivation.nix:62:3:
 ```
@@ -554,9 +627,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python37Packages.credstash:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/credstash/default.nix:33:3:
@@ -566,6 +636,9 @@ Near pkgs/development/python-modules/credstash/default.nix:33:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Please add a comment on the line above, explaining the purpose of this patch.
 Near pkgs/development/python-modules/credstash/default.nix:13:5:
 ```
@@ -577,9 +650,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missi
 
 python37Packages.django-raster:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/django-raster/default.nix:25:3:
@@ -589,12 +659,12 @@ Near pkgs/development/python-modules/django-raster/default.nix:25:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python37Packages.djmail:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python37Packages.djmail:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/djmail/default.nix:10:3:
@@ -604,6 +674,9 @@ Near pkgs/development/python-modules/djmail/default.nix:10:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python37Packages.flowlogs_reader:
 
@@ -625,9 +698,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python37Packages.gensim:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 `lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
 
 Near pkgs/development/python-modules/gensim/default.nix:40:5:
@@ -637,9 +707,6 @@ Near pkgs/development/python-modules/gensim/default.nix:40:5:
    |     ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-
-python37Packages.geopandas:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
@@ -730,9 +797,6 @@ You have the following options to fix this:
   - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
   - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
@@ -742,6 +806,9 @@ Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python37Packages.rasterio:
 
@@ -757,9 +824,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python37Packages.s3transfer:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/s3transfer/default.nix:46:3:
@@ -769,6 +833,9 @@ Near pkgs/development/python-modules/s3transfer/default.nix:46:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python37Packages.sapi-python-client:
 
@@ -849,18 +916,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maint
 
 python37Packages.tiros:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
-Package is missing a license
-
-Near pkgs/development/python-modules/tiros/default.nix:14:3:
-```
-   |
-14 |   patchPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/tiros/default.nix:14:3:
@@ -870,6 +925,18 @@ Near pkgs/development/python-modules/tiros/default.nix:14:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Package is missing a license
+
+Near pkgs/development/python-modules/tiros/default.nix:14:3:
+```
+   |
+14 |   patchPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python37Packages.warrant:
 
@@ -895,9 +962,6 @@ Near pkgs/development/python-modules/aiobotocore/default.nix:7:3:
 ```
 python38Packages.aws-sam-translator:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/aws-sam-translator/default.nix:29:3:
@@ -907,12 +971,12 @@ Near pkgs/development/python-modules/aws-sam-translator/default.nix:29:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python38Packages.aws-xray-sdk:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python38Packages.aws-xray-sdk:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/aws-xray-sdk/default.nix:28:3:
@@ -922,12 +986,12 @@ Near pkgs/development/python-modules/aws-xray-sdk/default.nix:28:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python38Packages.boto3:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python38Packages.boto3:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/boto3/default.nix:38:3:
@@ -937,6 +1001,9 @@ Near pkgs/development/python-modules/boto3/default.nix:38:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python38Packages.botocore:
 
@@ -948,9 +1015,6 @@ substituteStream(): WARNING: pattern 'docutils>=0.10,<0.16' doesn't match anythi
 ```
 Please check the offending substituteInPlace for typos or changes in source.
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/botocore/default.nix:44:3:
@@ -960,6 +1024,9 @@ Near pkgs/development/python-modules/botocore/default.nix:44:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python38Packages.cartopy:
 
@@ -1013,9 +1080,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python38Packages.django-raster:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/django-raster/default.nix:25:3:
@@ -1025,12 +1089,12 @@ Near pkgs/development/python-modules/django-raster/default.nix:25:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python38Packages.djmail:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python38Packages.djmail:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/djmail/default.nix:10:3:
@@ -1040,6 +1104,9 @@ Near pkgs/development/python-modules/djmail/default.nix:10:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python38Packages.flowlogs_reader:
 
@@ -1061,9 +1128,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python38Packages.gensim:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 `lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
 
 Near pkgs/development/python-modules/gensim/default.nix:40:5:
@@ -1073,9 +1137,6 @@ Near pkgs/development/python-modules/gensim/default.nix:40:5:
    |     ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-
-python38Packages.geopandas:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
@@ -1166,9 +1227,6 @@ You have the following options to fix this:
   - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
   - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
@@ -1178,6 +1236,9 @@ Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python38Packages.rasterio:
 
@@ -1193,9 +1254,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python38Packages.s3transfer:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/s3transfer/default.nix:46:3:
@@ -1205,6 +1263,9 @@ Near pkgs/development/python-modules/s3transfer/default.nix:46:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python38Packages.sapi-python-client:
 
@@ -1285,18 +1346,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maint
 
 python38Packages.tiros:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
-Package is missing a license
-
-Near pkgs/development/python-modules/tiros/default.nix:14:3:
-```
-   |
-14 |   patchPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/tiros/default.nix:14:3:
@@ -1306,6 +1355,18 @@ Near pkgs/development/python-modules/tiros/default.nix:14:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Package is missing a license
+
+Near pkgs/development/python-modules/tiros/default.nix:14:3:
+```
+   |
+14 |   patchPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python38Packages.warrant:
 
@@ -1331,9 +1392,6 @@ Near pkgs/development/python-modules/aiobotocore/default.nix:7:3:
 ```
 python39Packages.aws-sam-translator:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/aws-sam-translator/default.nix:29:3:
@@ -1343,12 +1401,12 @@ Near pkgs/development/python-modules/aws-sam-translator/default.nix:29:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python39Packages.aws-xray-sdk:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python39Packages.aws-xray-sdk:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/aws-xray-sdk/default.nix:28:3:
@@ -1358,12 +1416,12 @@ Near pkgs/development/python-modules/aws-xray-sdk/default.nix:28:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python39Packages.boto3:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python39Packages.boto3:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/boto3/default.nix:38:3:
@@ -1373,6 +1431,9 @@ Near pkgs/development/python-modules/boto3/default.nix:38:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python39Packages.botocore:
 
@@ -1384,9 +1445,6 @@ substituteStream(): WARNING: pattern 'docutils>=0.10,<0.16' doesn't match anythi
 ```
 Please check the offending substituteInPlace for typos or changes in source.
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/botocore/default.nix:44:3:
@@ -1396,6 +1454,9 @@ Near pkgs/development/python-modules/botocore/default.nix:44:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python39Packages.cartopy:
 
@@ -1449,9 +1510,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python39Packages.credstash:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/credstash/default.nix:33:3:
@@ -1461,6 +1519,9 @@ Near pkgs/development/python-modules/credstash/default.nix:33:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Please add a comment on the line above, explaining the purpose of this patch.
 Near pkgs/development/python-modules/credstash/default.nix:13:5:
 ```
@@ -1472,9 +1533,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missi
 
 python39Packages.django-raster:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/django-raster/default.nix:25:3:
@@ -1484,12 +1542,12 @@ Near pkgs/development/python-modules/django-raster/default.nix:25:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-python39Packages.djmail:
-
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
+
+python39Packages.djmail:
+
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/djmail/default.nix:10:3:
@@ -1499,6 +1557,9 @@ Near pkgs/development/python-modules/djmail/default.nix:10:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python39Packages.flowlogs_reader:
 
@@ -1513,18 +1574,6 @@ Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python39Packages.fs-s3fs:
-
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
-
-python39Packages.geopandas:
-
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
-
-python39Packages.gradient:
 
 Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
 
@@ -1610,9 +1659,6 @@ You have the following options to fix this:
   - Check if the GitHub Repo contains tests but they are not shipped with Pypi. If so please switch to `fetchFromGitHub`.
   - If the Packages does not contain any tests add `'doCheck = false;'` and a `pythonImportsCheck`.
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
@@ -1622,6 +1668,9 @@ Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python39Packages.rasterio:
 
@@ -1637,9 +1686,6 @@ See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/pytho
 
 python39Packages.s3transfer:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/s3transfer/default.nix:46:3:
@@ -1649,6 +1695,9 @@ Near pkgs/development/python-modules/s3transfer/default.nix:46:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python39Packages.sapi-python-client:
 
@@ -1680,18 +1729,6 @@ Please check the offending substituteInPlace for typos or changes in source.
 
 python39Packages.tiros:
 
-Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
-
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
-Package is missing a license
-
-Near pkgs/development/python-modules/tiros/default.nix:14:3:
-```
-   |
-14 |   patchPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
 Package does not have a maintainer. Consider adding yourself?
 
 Near pkgs/development/python-modules/tiros/default.nix:14:3:
@@ -1701,6 +1738,18 @@ Near pkgs/development/python-modules/tiros/default.nix:14:3:
    |   ^
 ```
 See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+Package is missing a license
+
+Near pkgs/development/python-modules/tiros/default.nix:14:3:
+```
+   |
+14 |   patchPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md
+Add a `checkPhase` for tests, or at least `pythonImportsCheck`.
+
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md
 
 python39Packages.warrant:
 
