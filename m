@@ -1,19 +1,32 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] golangci-lint: 1.36.0 -> 1.37.0
-Date: Mon, 22 Feb 2021 11:09:09 +0000
-Message-ID: <113568.r595238708@nixpkgs.nixlore.dev>
-In-Reply-To: <113568@nixpkgs.nixlore.dev>
-References: <113568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockle: 0.3.1 -> 0.3.10
+Date: Mon, 22 Feb 2021 11:12:42 +0000
+Message-ID: <113991.r595241416@nixpkgs.nixlore.dev>
+In-Reply-To: <113991@nixpkgs.nixlore.dev>
+References: <113991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113568#pullrequestreview-595238708
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113991#pullrequestreview-595241416
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-In the meantime, version [1.37.1 was released](https://github.com/golangci/golangci-lint/releases/tag/v1.37.1). Please update the PR.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113991#issuecomment-783294939)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-Is non-positive feedback for this bot's pull request even noticed?
+```bash
+...ew/pr-113991]$ ./results/dockle/bin/dockle httpd:2.4
+WARN    - CIS-DI-0001: Create a user for the container
+        * Last user should not be root
+INFO    - CIS-DI-0005: Enable Content trust for Docker
+        * export DOCKER_CONTENT_TRUST=1 before docker pull/build
+[...]
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
