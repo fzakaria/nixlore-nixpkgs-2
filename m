@@ -1,43 +1,54 @@
-From: "qq" <0qqw0qqw@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.shapely: fix failing test
-Date: Mon, 22 Feb 2021 19:24:38 +0000
-Message-ID: <114027.patch.af15d4f74f58@nixpkgs.nixlore.dev>
-In-Reply-To: <114027@nixpkgs.nixlore.dev>
-References: <114027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.batchgenerators: 0.20.1 -> 0.21
+Date: Mon, 22 Feb 2021 19:25:58 +0000
+Message-ID: <114025.c783614940@nixpkgs.nixlore.dev>
+In-Reply-To: <114025@nixpkgs.nixlore.dev>
+References: <114025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114027/commits/af15d4f74f58e09f68207e30c70ef2e7e565a774
-X-GitHub-Login: 0xKDI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114025#issuecomment-783614940
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test_svg fails on checkPhase so the package can't be build.
----
- pkgs/development/python-modules/shapely/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114025` at 7bceebee run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
-index b5dd0be5445c..b5875818b952 100644
---- a/pkgs/development/python-modules/shapely/default.nix
-+++ b/pkgs/development/python-modules/shapely/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPythonPackage, fetchPypi, substituteAll, pythonOlder
-+{ lib, stdenv, buildPythonPackage, fetchPypi, fetchpatch, substituteAll, pythonOlder
- , geos, pytest, cython
- , numpy
- }:
-@@ -31,7 +31,12 @@ buildPythonPackage rec {
-       libgeos_c = GEOS_LIBRARY_PATH;
-       libc = lib.optionalString (!stdenv.isDarwin) "${stdenv.cc.libc}/lib/libc${stdenv.hostPlatform.extensions.sharedLibrary}.6";
-     })
--  ];
-+   # included in next release.
-+   (fetchpatch {
-+     url = "https://github.com/Toblerity/Shapely/commit/ea5b05a0c87235d3d8f09930ad47c396a76c8b0c.patch";
-+     sha256 = "sha256-egdydlV+tpXosSQwQFHaXaeBhXEHAs+mn7vLUDpvybA=";
-+   })
-+ ];
- 
-   # Disable the tests that improperly try to use the built extensions
-   checkPhase = ''
+  3 packages built:
+
+- python37Packages.batchgenerators <https://gist.github.com/8907cf732a4085ec9cb4ea1f86fa8cfb>
+- python38Packages.batchgenerators <https://gist.github.com/2c9d7341dd3f802ea7792b53c6a97e33>
+- python39Packages.batchgenerators <https://gist.github.com/17e79a7c4107bfbfaf6a561065b81bf0>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/batchgenerators/default.nix:5:3:
+```
+  |
+5 | , fetchpatch
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 114025` at 7bceebee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.batchgenerators <https://gist.github.com/878e2e2c15f7a16dfe824a75824f5609>
+- python38Packages.batchgenerators <https://gist.github.com/ea75110e6ac8044f646c9ee4db255c2d>
+- python39Packages.batchgenerators <https://gist.github.com/a211126868ab6c707da6bca15c9fe533>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/batchgenerators/default.nix:5:3:
+```
+  |
+5 | , fetchpatch
+  |   ^
+```
