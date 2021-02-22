@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bee: make it able to start n instances
-Date: Mon, 22 Feb 2021 00:53:47 +0000
-Message-ID: <113940.rc579896767@nixpkgs.nixlore.dev>
-In-Reply-To: <113940.patch.c035ba3446d7@nixpkgs.nixlore.dev>
-References: <113940@nixpkgs.nixlore.dev> <113940.patch.c035ba3446d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: add coc-{clangd,cmake,texlab}
+Date: Mon, 22 Feb 2021 00:53:48 +0000
+Message-ID: <113966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#discussion_r579896767
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113966
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/bee/bee-clef.nix b/pkgs/applications/networking/bee/bee-clef.nix
-> @@ -1,23 +1,41 @@
-> [...]
-> +      version = "2021-02-19";
-> +      rev = "135af50b11a8e0d0032421c49e4d1158530d16fa";
-> +      sha256 = "1fzwwf4yhs0xrg57576fhbh0vj9964l4ywyqcz6dd2xav2lkm9ks";
-> +    };
-> +    release = rec {
-> +      pname = "bee-clef";
-> +      version = "0.4.7";
-> +      rev = "refs/tags/v${version}";
+###### Motivation for this change
+I added these to `nodePackages` but forgot to add to the `vimPlugins` override.
 
-```suggestion
-      rev = "v${version}";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113966
+base-commit: 176690a7630f4ec253bba538fe24086750decc6e
