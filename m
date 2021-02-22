@@ -1,33 +1,24 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/plymouth: use white nixos logo
-Date: Mon, 22 Feb 2021 13:14:56 +0000
-Message-ID: <114000.patch.9e84dc00b007@nixpkgs.nixlore.dev>
-In-Reply-To: <114000@nixpkgs.nixlore.dev>
-References: <114000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
+Date: Mon, 22 Feb 2021 13:15:21 +0000
+Message-ID: <113731.rc580239978@nixpkgs.nixlore.dev>
+In-Reply-To: <113731.patch.4515dfb6a231@nixpkgs.nixlore.dev>
+References: <113731@nixpkgs.nixlore.dev> <113731.patch.4515dfb6a231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000/commits/9e84dc00b00748abdad66812c2464fac189bad44
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#discussion_r580239978
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks cohesive with the spinner in the bgrt theme.
----
- nixos/modules/system/boot/plymouth.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+> @@ -48,7 +50,9 @@ mkDerivation rec {
+>      qtwebengine
+>      qtquickcontrols2
+>      qtgraphicaleffects
+> +    qtwebsockets
+>      sqlite
+> +    libsecret
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 35af20030cd2..2a545e552513 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -86,7 +86,8 @@ in
- 
-       logo = mkOption {
-         type = types.path;
--        default = "${nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png";
-+        # Dimensions are 48x48 to match GDM logo
-+        default = "${nixos-icons}/share/icons/hicolor/48x48/apps/nix-snowflake-white.png";
-         defaultText = ''pkgs.fetchurl {
-           url = "https://nixos.org/logo/nixos-hires.png";
-           sha256 = "1ivzgd7iz0i06y36p8m5w48fd8pjqwxhdaavc0pxs7w1g7mcy5si";
+Please move `libsecret` up between `libcloudproviders` and `openssl` to maintain the alphabetical order.
