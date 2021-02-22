@@ -1,15 +1,21 @@
-From: "orbekk" <orbekk@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use different repo for ankisyncd
-Date: Sun, 21 Feb 2021 23:46:34 +0000
-Message-ID: <107526.closed.1613951194@nixpkgs.nixlore.dev>
-In-Reply-To: <107526@nixpkgs.nixlore.dev>
-References: <107526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
+Date: Mon, 22 Feb 2021 03:37:30 +0000
+Message-ID: <107424.c783053891@nixpkgs.nixlore.dev>
+In-Reply-To: <107424@nixpkgs.nixlore.dev>
+References: <107424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107526
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-783053891
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
