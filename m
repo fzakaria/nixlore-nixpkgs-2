@@ -1,27 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noisetorch: init
-Date: Mon, 22 Feb 2021 17:20:27 +0000
-Message-ID: <114015.rc580433989@nixpkgs.nixlore.dev>
-In-Reply-To: <114015.patch.a850d14bc255@nixpkgs.nixlore.dev>
-References: <114015@nixpkgs.nixlore.dev> <114015.patch.a850d14bc255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-appservice-irc: init at 0.25.0
+Date: Mon, 22 Feb 2021 17:20:34 +0000
+Message-ID: <113988.rc580434062@nixpkgs.nixlore.dev>
+In-Reply-To: <113988.patch.92acecb548d7@nixpkgs.nixlore.dev>
+References: <113988@nixpkgs.nixlore.dev> <113988.patch.92acecb548d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114015#discussion_r580433989
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113988#discussion_r580434062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/noisetorch.nix b/nixos/modules/programs/noisetorch.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +  };
+> +in
+> +ourNodePackages."${packageName}".override {
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ nodePackages.node-gyp-build ];
 > +
-> +  config = mkIf cfg.enable {
-> +    security.wrappers.noisetorch = {
-> +      source = "${cfg.package}/bin/noisetorch";
-> +      capabilities = "cap_sys_resource=+ep";
-> +    };
-> +  };
+> +  postInstall = ''
+> +    makeWrapper '${nodejs}/bin/node' "$out/bin/matrix-appservice-irc" \
+> +    --add-flags "$out/lib/node_modules/matrix-appservice-irc/app.js"
 
-This doesn't adds the desktop files necessary for it to show in menu (`noisetorch`  is a GUI application), so it can only be started by terminal. It would be interesting to have a way to add this without using `environment.systemPackages` (since this would also add the non wrapped command to the PATH and cause conflicts).
+```suggestion
+      --add-flags "$out/lib/node_modules/matrix-appservice-irc/app.js"
+```
