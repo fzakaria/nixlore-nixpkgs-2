@@ -1,35 +1,74 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-fhs-userenv: fix ssl certificates mount point
-Date: Mon, 22 Feb 2021 19:56:38 +0000
-Message-ID: <114028.patch.770cd7193670@nixpkgs.nixlore.dev>
-In-Reply-To: <114028@nixpkgs.nixlore.dev>
-References: <114028@nixpkgs.nixlore.dev>
+Subject: freecad doesn't build: FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
+Date: Mon, 22 Feb 2021 19:58:18 +0000
+Message-ID: <114029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114028/commits/770cd7193670e3c9812af7e6d5226abcd154c584
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114029
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+```
+-- Build files have been written to: /build/source/build
+cmake: enabled parallel building
+building
+Executing setuptoolsBuildPhase
+Traceback (most recent call last):
+  File "nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "/nix/store/qyv5ffskmq8fv9yf5mb6fr5yracavid4-python3-3.8.7/lib/python3.8/tokenize.py", line 392, in open
+    buffer = _builtin_open(filename, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
+error: --- Error --- nix-daemon
+builder for '/nix/store/chqprbhksn9fj60g8kpgbpvyi59sz7j0-python3.8-pivy-0.6.5.drv' failed with exit code 1; last 10 log lines:
+  -- Build files have been written to: /build/source/build
+  cmake: enabled parallel building
+  building
+  Executing setuptoolsBuildPhase
+  Traceback (most recent call last):
+    File "nix_run_setup", line 8, in <module>
+      exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+    File "/nix/store/qyv5ffskmq8fv9yf5mb6fr5yracavid4-python3-3.8.7/lib/python3.8/tokenize.py", line 392, in open
+      buffer = _builtin_open(filename, 'rb')
+  FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
+error: --- Error --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix-build
+1 dependencies of derivation '/nix/store/dh92r05bpsj49fk2kwrwq49kiy5ry1d2-freecad-unstable-2020-12-08.drv' failed to build
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. cd ~/nixpkgs
+2. nix-build -A freecad
 
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-index 6592621570ce..572f12cdf835 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-@@ -80,9 +80,9 @@ let
-     if [[ -d ${env}/etc ]]; then
-       for i in ${env}/etc/*; do
-         path="/''${i##*/}"
--        # NOTE: we're binding /etc/fonts from the host so we don't want to
--        # override it with a path from the FHS environment.
--        if [[ $path == '/fonts' ]]; then
-+        # NOTE: we're binding /etc/fonts and /etc/ssl/certs from the host so we
-+        # don't want to override it with a path from the FHS environment.
-+        if [[ $path == '/fonts' || $path == '/ssl' ]]; then
-           continue
-         fi
-         ro_mounts+=(--ro-bind "$i" "/etc$path")
+**Expected behavior**
+
+**Screenshots**
+
+**Additional context**
+
+**Notify maintainers**
+
+@viric @gebner
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.10-zen1, NixOS, 21.05.20210219.9816b99 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
+ - channels(root): `"nixos-21.03pre267696.fab6fcdceb2"`
+ - channels(bbigras): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114029
