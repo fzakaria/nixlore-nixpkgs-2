@@ -1,10 +1,12 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Keshav Kini" <keshav.kini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] linuxPackages.nvidia_x11: fix sporadic kmalloc crash
-Date: Mon, 22 Feb 2021 07:11:17 +0000
-Message-ID: <113975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidia_x11: fix sporadic kmalloc crash
+Date: Mon, 22 Feb 2021 07:11:18 +0000
+Message-ID: <113975.patch.038894f61b74@nixpkgs.nixlore.dev>
+In-Reply-To: <113975@nixpkgs.nixlore.dev>
+References: <113975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113975/commits/038894f61b745daf74649d718255cc54fa81e44b
 X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,30 +22,92 @@ between kmalloc() and vmalloc() with direct calls to kvmalloc() on recent
 kernels, and similarly for kfree() and vfree() and kvfree().
 
 On older kernels where kvmalloc() and friends are not available, the existing
-custom logic is tweaked to fall back to vmalloc for allocations smaller than
-PAGE_SIZE, rather than smaller than 128k.  But this isn't relevant to NixOS,
-since our kernel is already new enough for using kmalloc() and friends.
-
-###### Motivation for this change
-
-My system keeps hanging.
-
-Note: making a PR directly to release-20.09 because master has version 260.x of the nvidia drivers, which don't need this patch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+custom logic is tweaked to fall back to vmalloc() for allocations larger than
+PAGE_SIZE, rather than larger than 128k.  But this isn't relevant to NixOS,
+since our kernel is already new enough to support kvmalloc() and friends.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113975
-base-commit: 6198890f0d451f7d02e8c9bd28ab5e66ad2523d3
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 11 +++--
+ .../linux/nvidia-x11/kvmalloc.patch           | 45 +++++++++++++++++++
+ 2 files changed, 52 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/nvidia-x11/kvmalloc.patch
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 96f600d211bb..30acf010821a 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -2,10 +2,11 @@
+ 
+ let
+ 
+-generic = args:
+-if ((!lib.versionOlder args.version "391")
+-    && stdenv.hostPlatform.system != "x86_64-linux") then null
+-  else callPackage (import ./generic.nix args) { };
++  generic = args:
++    if ((!lib.versionOlder args.version "391")
++        && stdenv.hostPlatform.system != "x86_64-linux") then null
++    else callPackage (import ./generic.nix args) { };
++
+   kernel = callPackage # a hacky way of extracting parameters from callPackage
+     ({ kernel, libsOnly ? false }: if libsOnly then { } else kernel) { };
+ 
+@@ -26,6 +27,8 @@ rec {
+       sha256_64bit = "0x6w2kcjm5q9z9l6rkxqabway4qq4h3ynngn36i8ky2dpxc1wzfq";
+       settingsSha256 = "1hk4yvbb7xhfwm8jiwq6fj5m7vg3w7yvgglhfyhq7bbrlklfb4hm";
+       persistencedSha256 = "00mmazv8sy93jvp60v7p954n250f4q3kxc13l4f8fmi28lgv0844";
++
++      patches = [ ./kvmalloc.patch ];
+     }
+     else legacy_390;
+ 
+diff --git a/pkgs/os-specific/linux/nvidia-x11/kvmalloc.patch b/pkgs/os-specific/linux/nvidia-x11/kvmalloc.patch
+new file mode 100644
+index 000000000000..c523f9bb5b12
+--- /dev/null
++++ b/pkgs/os-specific/linux/nvidia-x11/kvmalloc.patch
+@@ -0,0 +1,45 @@
++diff --git a/kernel/nvidia-modeset/nvidia-modeset-linux.c b/kernel/nvidia-modeset/nvidia-modeset-linux.c
++index ffbbeb9..2302541 100644
++--- a/kernel/nvidia-modeset/nvidia-modeset-linux.c
+++++ b/kernel/nvidia-modeset/nvidia-modeset-linux.c
++@@ -21,6 +21,8 @@
++ #include <linux/file.h>
++ #include <linux/list.h>
++ #include <linux/rwsem.h>
+++#include <linux/mm.h>
+++#include <linux/version.h>
++
++ #include "nvstatus.h"
++
++@@ -169,8 +171,9 @@ static inline void nvkms_write_unlock_pm_lock(void)
++  * are called while nvkms_lock is held.
++  *************************************************************************/
++
++-/* Don't use kmalloc for allocations larger than 128k */
++-#define KMALLOC_LIMIT (128 * 1024)
+++#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 12, 0)
+++/* Don't use kmalloc for allocations larger than PAGE_SIZE */
+++#define KMALLOC_LIMIT (PAGE_SIZE)
++
++ void* NVKMS_API_CALL nvkms_alloc(size_t size, NvBool zero)
++ {
++@@ -197,6 +200,19 @@ void NVKMS_API_CALL nvkms_free(void *ptr, size_t size)
++         vfree(ptr);
++     }
++ }
+++#else
+++void* NVKMS_API_CALL nvkms_alloc(size_t size, NvBool zero)
+++{
+++    if (zero)
+++        return kvzalloc(size, GFP_KERNEL);
+++    return kvmalloc(size, GFP_KERNEL);
+++}
+++
+++void NVKMS_API_CALL nvkms_free(void *ptr, size_t size)
+++{
+++    kvfree(ptr);
+++}
+++#endif
++
++ void* NVKMS_API_CALL nvkms_memset(void *ptr, NvU8 c, size_t size)
++ {
