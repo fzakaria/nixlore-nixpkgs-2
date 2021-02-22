@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Sat, 20 Feb 2021 12:31:53 +0000
-Message-ID: <112477.c782630535@nixpkgs.nixlore.dev>
-In-Reply-To: <112477@nixpkgs.nixlore.dev>
-References: <112477@nixpkgs.nixlore.dev>
+Subject: Re: Install of mercurial aborts with assertion failed (size_ < capacity_) in attr-set.hh
+Date: Mon, 22 Feb 2021 01:35:15 +0000
+Message-ID: <112465.c782981085@nixpkgs.nixlore.dev>
+In-Reply-To: <112465@nixpkgs.nixlore.dev>
+References: <112465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#issuecomment-782630535
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112465#issuecomment-782981085
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just found out about this PR https://github.com/NixOS/nixpkgs/pull/103138 (packaging pleroma otp from a binary)
-Very informative!
+I also observed this crash when installing `mercurial` on my non-M1 macOS machine and on Linux. Upgrading Nix didn't fix the crash, but switching to nixpkgs-20.09 did fix the crash.
