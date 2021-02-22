@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wargus: init at 2.4.3
-Date: Mon, 22 Feb 2021 00:01:30 +0000
-Message-ID: <98665.merged.1613952090@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2021 11:24:09 +0000
+Message-ID: <98665.c783304642@nixpkgs.nixlore.dev>
 In-Reply-To: <98665@nixpkgs.nixlore.dev>
 References: <98665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98665
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98665#issuecomment-783304642
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e1631f62adbf60ec07250f0950ff9fb4d4c28e7.
+> i can't test it with the actual data. @astro have you done that?
+
+Yes, I have used the Wargus scripts to convert the game data and then I played a few epic battles.
