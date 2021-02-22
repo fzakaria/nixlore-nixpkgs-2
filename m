@@ -1,34 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyquery: 1.2.9 -> 1.4.3
-Date: Mon, 22 Feb 2021 23:15:41 +0000
-Message-ID: <114047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.addic7ed-cli: disable tests
+Date: Mon, 22 Feb 2021 23:15:42 +0000
+Message-ID: <114047.patch.d4e485f42828@nixpkgs.nixlore.dev>
+In-Reply-To: <114047@nixpkgs.nixlore.dev>
+References: <114047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114047/commits/d4e485f42828d063ca2729ac7e288a6d74538be0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.4.3
-
-Change log: https://github.com/gawel/pyquery/blob/master/CHANGES.rst#143-2020-11-21
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114047
-base-commit: 7b9655158eb91c8fdd0d9f97a6a8ee812f2b1ead
+ pkgs/development/python-modules/addic7ed-cli/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/addic7ed-cli/default.nix b/pkgs/development/python-modules/addic7ed-cli/default.nix
+index bdf6aab3dbfc..3ee3a897a906 100644
+--- a/pkgs/development/python-modules/addic7ed-cli/default.nix
++++ b/pkgs/development/python-modules/addic7ed-cli/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, python3Packages, }:
++{ lib
++, python3Packages
++}:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "addic7ed-cli";
+@@ -14,6 +16,10 @@ python3Packages.buildPythonApplication rec {
+     pyquery
+   ];
+ 
++  # Tests require network access
++  doCheck = false;
++  pythonImportsCheck = [ "addic7ed_cli" ];
++
+   meta = with lib; {
+     description = "A commandline access to addic7ed subtitles";
+     homepage = "https://github.com/BenoitZugmeyer/addic7ed-cli";
