@@ -1,67 +1,97 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.fuzzyfinder: init at 2.1.0
-Date: Mon, 22 Feb 2021 22:11:10 +0000
-Message-ID: <114039.patch.dd45f0d9ca69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] caerbannog: init at 0.3
+Date: Mon, 22 Feb 2021 22:11:11 +0000
+Message-ID: <114039.patch.38a06682961d@nixpkgs.nixlore.dev>
 In-Reply-To: <114039@nixpkgs.nixlore.dev>
 References: <114039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114039/commits/dd45f0d9ca69d57071b9a6496f1731703979141b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114039/commits/38a06682961d0307bb0eca7ec0d289b8977fe63c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fuzzyfinder/default.nix    | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/fuzzyfinder/default.nix
+ pkgs/applications/misc/caerbannog/default.nix | 58 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/applications/misc/caerbannog/default.nix
 
-diff --git a/pkgs/development/python-modules/fuzzyfinder/default.nix b/pkgs/development/python-modules/fuzzyfinder/default.nix
+diff --git a/pkgs/applications/misc/caerbannog/default.nix b/pkgs/applications/misc/caerbannog/default.nix
 new file mode 100644
-index 000000000000..a422e5606b0b
+index 000000000000..451980352c23
 --- /dev/null
-+++ b/pkgs/development/python-modules/fuzzyfinder/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/applications/misc/caerbannog/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
++, fetchgit
++, python3
++, glib
++, gobject-introspection
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook
++, atk
++, libhandy
++, libnotify
++, pango
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "fuzzyfinder";
-+  version = "2.1.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "caerbannog";
++  version = "0.3";
++  format = "other";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "c56d86f110866becad6690c7518f7036c20831c0f82fc87eba8fdb943132f04b";
++  src = fetchgit {
++    url = "https://git.sr.ht/~craftyguy/caerbannog";
++    rev = version;
++    sha256 = "0wqkb9zcllxm3fdsr5lphknkzy8r1cr80f84q200hbi99qql1dxh";
 +  };
 +
-+  checkInputs = [
-+    pytestCheckHook
++  nativeBuildInputs = [
++    glib
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
 +  ];
 +
-+  pythonImportsCheck = [ "fuzzyfinder" ];
++  buildInputs = [
++    atk
++    gobject-introspection
++    libhandy
++    libnotify
++    pango
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    anytree
++    fuzzyfinder
++    gpgme
++    pygobject3
++  ];
 +
 +  meta = with lib; {
-+    description = "Fuzzy Finder implemented in Python";
-+    homepage = "https://github.com/amjith/fuzzyfinder";
-+    license = licenses.bsd3;
++    description = "Mobile-friendly Gtk frontend for password-store";
++    homepage = "https://sr.ht/~craftyguy/caerbannog/";
++    changelog = "https://git.sr.ht/~craftyguy/caerbannog/refs/${version}";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed2a4d7a3a50..209d8a3d532d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2481,6 +2481,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9edb546f7969..749c55db55c2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21444,6 +21444,8 @@ in
  
-   futures = callPackage ../development/python-modules/futures { };
+   bviplus = callPackage ../applications/editors/bviplus { };
  
-+  fuzzyfinder = callPackage ../development/python-modules/fuzzyfinder { };
++  caerbannog = callPackage ../applications/misc/caerbannog { };
 +
-   fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
+   cage = callPackage ../applications/window-managers/cage { };
  
-   fx2 = callPackage ../development/python-modules/fx2 { };
+   calf = callPackage ../applications/audio/calf {
