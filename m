@@ -1,34 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerstat: 0.02.24 -> 0.02.25
-Date: Mon, 22 Feb 2021 11:32:21 +0000
-Message-ID: <113993.r595256042@nixpkgs.nixlore.dev>
-In-Reply-To: <113993@nixpkgs.nixlore.dev>
-References: <113993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imap-tools: 0.37.0 -> 0.38.1
+Date: Mon, 22 Feb 2021 11:40:32 +0000
+Message-ID: <113995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113993#pullrequestreview-595256042
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113995
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/113993#issuecomment-783308198)
-- [ ] all depending packages build
-- [x] tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-113993]$ ./results/powerstat/bin/powerstat -c -z
-Running for 480.0 seconds (48 samples at 10.0 second intervals).
-Power measurements will start in 0 seconds time.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  Time    User  Nice   Sys  Idle    IO  Run Ctxt/s  IRQ/s  Watts
-^CSummary:
-System:   0.00 Watts on average with standard deviation 0.00 
-[...]
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113995
+base-commit: 11cd34cd592f917bab5f42e2b378ab329dee3bcf
