@@ -1,32 +1,31 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
-Date: Mon, 22 Feb 2021 13:31:36 +0000
-Message-ID: <113731.rc580250682@nixpkgs.nixlore.dev>
-In-Reply-To: <113731.rc580110388@nixpkgs.nixlore.dev>
-References: <113731@nixpkgs.nixlore.dev> <113731.rc580110388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2021-02-15 -> 2021-02-22
+Date: Mon, 22 Feb 2021 13:34:23 +0000
+Message-ID: <113997.c783377520@nixpkgs.nixlore.dev>
+In-Reply-To: <113997@nixpkgs.nixlore.dev>
+References: <113997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#discussion_r580250682
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113997#issuecomment-783377520
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -15,20 +15,22 @@
-> [...]
->      repo = "desktop";
->      rev = "v${version}";
-> -    sha256 = "0idh8i71jivdjjs2y62l22yl3qxwgcr0hf53dad587bzgkkkr223";
-> +    sha256 = "sha256-8Ql6tOvWOjAvMJA87WlT9TbpnbciBsjDxRuYlMVi/m8=";
->    };
->  
->    patches = [
-> +    # Explicitly copy dbus files into the store dir
+Result of `nixpkgs-review pr 113997` at 0ca2e7d6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I agree with @turion that the comment just repeats the self-describing file name and doesn't add any value.
+  3 packages built:
 
-Please replace it with an explanation of why the patch is necessary, e.g. based on the corresponding commit's message (8d62a398a8460e1e89d8d9baf2c5b9c2aa75b9b6):
+- rust-analyzer
+- rust-analyzer-unwrapped <https://gist.github.com/845cd4941428becd569fb9b6f734dea7>
+- vscode-extensions.matklad.rust-analyzer <https://gist.github.com/c72a5e57ec90fabc6d9e2defe9d01226>
 
-    Also move explicitly dbus configuration files to the store path rather than
-    `/etc/dbus-1/services`.
+--------
+
+Result of `nixpkgs-review pr 113997` at 0ca2e7d6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- rust-analyzer
+- rust-analyzer-unwrapped <https://gist.github.com/8d86f015063a7593dd5d8d0bafa13ab4>
+- vscode-extensions.matklad.rust-analyzer <https://gist.github.com/ef5860e09fda89dce1c72efdc9a38fcc>
