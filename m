@@ -1,13 +1,13 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
-Date: Mon, 22 Feb 2021 13:11:39 +0000
-Message-ID: <113731.rc580237838@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2021 13:13:16 +0000
+Message-ID: <113731.rc580238785@nixpkgs.nixlore.dev>
 In-Reply-To: <113731.rc580110388@nixpkgs.nixlore.dev>
 References: <113731@nixpkgs.nixlore.dev> <113731.rc580110388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#discussion_r580237838
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#discussion_r580238785
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    patches = [
 > +    # Explicitly copy dbus files into the store dir
 
-About the bot, I was just joking, I know that having things minimally documented is better than just leaving it there.
+Maybe it could be mentioned _why_ this patch is being applied? Is it because dbus is not available at build time? (Just guessing)
