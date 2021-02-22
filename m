@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2.pkgs.xmpppy: remove + dependent packages
-Date: Mon, 22 Feb 2021 04:44:39 +0000
-Message-ID: <113933.c783075869@nixpkgs.nixlore.dev>
-In-Reply-To: <113933@nixpkgs.nixlore.dev>
-References: <113933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zotero: 5.0.89 -> 5.0.95
+Date: Mon, 22 Feb 2021 05:07:18 +0000
+Message-ID: <113964.c783084445@nixpkgs.nixlore.dev>
+In-Reply-To: <113964@nixpkgs.nixlore.dev>
+References: <113964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113933#issuecomment-783075869
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113964#issuecomment-783084445
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aliases added.
+@davidak done, and `bin/zotero` still runs on my end.
