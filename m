@@ -1,33 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.09] _1password-gui: 0.9.9-3 -> 0.9.13
-Date: Mon, 22 Feb 2021 15:26:09 +0000
-Message-ID: <114009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] _1password-gui: 0.9.9-3 -> 0.9.10-5
+Date: Mon, 22 Feb 2021 15:26:10 +0000
+Message-ID: <114009.patch.6fbb0f32ff58@nixpkgs.nixlore.dev>
+In-Reply-To: <114009@nixpkgs.nixlore.dev>
+References: <114009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114009/commits/6fbb0f32ff58bda980c7c3450513304ef2c058df
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport all recent 1Password releases.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changes:
+https://releases.1password.com/linux/0.9/#1password-for-linux-0.9.10
+(cherry picked from commit 01776be3a8edfe5e38d179209b45048025001e1a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114009
-base-commit: 6198890f0d451f7d02e8c9bd28ab5e66ad2523d3
+ pkgs/tools/security/1password-gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
+index f18e027683f0..1c70418a2fad 100644
+--- a/pkgs/tools/security/1password-gui/default.nix
++++ b/pkgs/tools/security/1password-gui/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "0.9.9-3";
++  version = "0.9.10-5";
+ 
+   src = fetchurl {
+     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
+-    hash = "sha256-REuES0yTjTsBHapmj1YLCTIq2cIVtr7Z8ZiEgMCrwrs=";
++    hash = "sha256-eHQZjR3KUQ6SuacKwtV/5hAB0WxoJYulKU4LRn8hlmk=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
