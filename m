@@ -1,32 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
-Date: Mon, 22 Feb 2021 16:50:56 +0000
-Message-ID: <112909.c783513699@nixpkgs.nixlore.dev>
-In-Reply-To: <112909@nixpkgs.nixlore.dev>
-References: <112909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
+Date: Mon, 22 Feb 2021 21:17:25 +0000
+Message-ID: <112928.c783680707@nixpkgs.nixlore.dev>
+In-Reply-To: <112928@nixpkgs.nixlore.dev>
+References: <112928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909#issuecomment-783513699
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-783680707
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might also get some idea looking at the extension's own dependencies (`dependencies` and `devDependencies`) still in the `package.json` file:
+@fridh so, just to be clear. You mean setting `profiledCompiler` to false by default (and not just in stdenv), and leave it up to the end-user to override that in an overlay or something. Is that correct?
 
-```json
-{
-  "...": {},
-  "dependencies": {
-    "vscode-debugprotocol": "1.33.0",
-    "vscode-extension-telemetry": "0.1.6",
-    "vscode-languageserver-protocol": "^3.15.3",
-  },
-  "devDependencies": {
-    "@types/vscode": "1.33.0",
-  },
-  "...": {}
-}
-```
-
-(excerpt from the c# extension this time).
+This current proposal, only affects the gcc used in the stdenv (so hopefully anything nix itself uses to build), and leaves the optimizations on for the rest (my idea was: if you're doing software development and you want local gcc to go as fast as possible and not affect your development cycle).
