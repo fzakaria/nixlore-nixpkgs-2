@@ -1,28 +1,28 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/38] bookworm: remove unused input
-Date: Mon, 22 Feb 2021 00:50:34 +0000
-Message-ID: <113965.patch.16307cae4f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/38] libreoffice: remove unused input
+Date: Mon, 22 Feb 2021 00:50:35 +0000
+Message-ID: <113965.patch.a0ce2b58af90@nixpkgs.nixlore.dev>
 In-Reply-To: <113965@nixpkgs.nixlore.dev>
 References: <113965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/16307cae4f6c3204074199ceb1ebc289a1ec7dca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/a0ce2b58af9035543bfad75e07177456d40aeade
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/bookworm/default.nix | 2 +-
+ pkgs/applications/office/libreoffice/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/bookworm/default.nix b/pkgs/applications/office/bookworm/default.nix
-index 8ea277e1af3b..8bd1d8f974b3 100644
---- a/pkgs/applications/office/bookworm/default.nix
-+++ b/pkgs/applications/office/bookworm/default.nix
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index c917c4396913..c9b1099f8b96 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, pantheon, vala, python3, python2, pkg-config, libxml2, meson, ninja, gtk3, gnome3, glib, webkitgtk, libgee
-+{ lib, stdenv, fetchFromGitHub, pantheon, vala, python3, python2, pkg-config, libxml2, meson, ninja, gtk3, glib, webkitgtk, libgee
- , gobject-introspection, sqlite, poppler, poppler_utils, html2text, curl, gnugrep, coreutils, bash, unzip, unar, wrapGAppsHook
- , appstream, desktop-file-utils }:
- 
+-{ stdenv, fetchurl, fetchpatch, lib, pam, python3, libxslt, perl, ArchiveZip, box2d, gettext
++{ stdenv, fetchurl, lib, pam, python3, libxslt, perl, ArchiveZip, box2d, gettext
+ , IOCompress, zlib, libjpeg, expat, freetype, libwpd
+ , libxml2, db, curl, fontconfig, libsndfile, neon
+ , bison, flex, zip, unzip, gtk3, libmspack, getopt, file, cairo, which
