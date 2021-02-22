@@ -1,55 +1,53 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] linuxPackages.nvidia_x11: fix sporadic kmalloc crash
-Date: Mon, 22 Feb 2021 19:20:24 +0000
-Message-ID: <113975.c783611644@nixpkgs.nixlore.dev>
-In-Reply-To: <113975@nixpkgs.nixlore.dev>
-References: <113975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dicom2nifti: 2.2.8 -> 2.2.12
+Date: Mon, 22 Feb 2021 19:20:52 +0000
+Message-ID: <114023.c783611907@nixpkgs.nixlore.dev>
+In-Reply-To: <114023@nixpkgs.nixlore.dev>
+References: <114023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113975#issuecomment-783611644
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114023#issuecomment-783611907
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113975` [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114023` at 03b885d0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  3 packages failed to build:
 
-- linuxPackages_hardkernel_4_14.nvidia_x11
-- linuxPackages_hardkernel_4_14.nvidia_x11_beta
-- linuxPackages_hardkernel_latest.nvidia_x11
-- linuxPackages_hardkernel_latest.nvidia_x11_beta
+- python37Packages.dicom2nifti <https://gist.github.com/95fe82c9877469a8a62c0b8d1a4fe244>
+- python38Packages.dicom2nifti <https://gist.github.com/67bac62aeab79a3366677ab25a1e79ba>
+- python39Packages.dicom2nifti <https://gist.github.com/039ebdbd644e8485930ec64d380ac83f>
 
-  6 packages failed to build:
+  1 suggestion:
 
-- linuxPackages_5_10.nvidia_x11 (linuxPackages_5_10.nvidia_x11_beta ,linuxPackages_latest.nvidia_x11 ,linuxPackages_latest.nvidia_x11_beta)
-- linuxPackages_latest-libre.nvidia_x11 (linuxPackages_latest-libre.nvidia_x11_beta)
-- linuxPackages_latest_hardened.nvidia_x11 (linuxPackages_latest_hardened.nvidia_x11_beta)
-- linuxPackages_latest_xen_dom0.nvidia_x11 (linuxPackages_latest_xen_dom0.nvidia_x11_beta)
-- linuxPackages_latest_xen_dom0_hardened.nvidia_x11 (linuxPackages_latest_xen_dom0_hardened.nvidia_x11_beta)
-- python27Packages.cupy
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
 
-  21 packages built:
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
 
-- bumblebee
-- geekbench
-- linuxPackages-libre.nvidia_x11 (linuxPackages-libre.nvidia_x11_beta)
-- linuxPackages.nvidia_x11 (linuxPackages.nvidia_x11_beta ,linuxPackages_5_4.nvidia_x11 ,linuxPackages_5_4.nvidia_x11_beta)
-- linuxPackages_4_14.nvidia_x11 (linuxPackages_4_14.nvidia_x11_beta)
-- linuxPackages_4_19.nvidia_x11 (linuxPackages_4_19.nvidia_x11_beta)
-- linuxPackages_4_4.nvidia_x11 (linuxPackages_4_4.nvidia_x11_beta)
-- linuxPackages_4_9.nvidia_x11 (linuxPackages_4_9.nvidia_x11_beta)
-- linuxPackages_hardened.nvidia_x11 (linuxPackages_hardened.nvidia_x11_beta)
-- linuxPackages_testing_bcachefs.nvidia_x11 (linuxPackages_testing_bcachefs.nvidia_x11_beta)
-- linuxPackages_xen_dom0.nvidia_x11 (linuxPackages_xen_dom0.nvidia_x11_beta)
-- linuxPackages_xen_dom0_hardened.nvidia_x11 (linuxPackages_xen_dom0_hardened.nvidia_x11_beta)
-- linuxPackages_zen.nvidia_x11 (linuxPackages_zen.nvidia_x11_beta)
-- python27Packages.TheanoWithCuda
-- python37Packages.TheanoWithCuda
-- python37Packages.cupy
-- python37Packages.pytorch-bin
-- python37Packages.tensorflowWithCuda
-- python38Packages.TheanoWithCuda
-- python38Packages.cupy
-- python38Packages.pytorch-bin
+Detected duplicates:
+
+- gdcm-3.0.8
+
+Near pkgs/development/python-modules/dicom2nifti/default.nix:28:3:
+```
+   |
+28 |   checkInputs = [ nose gdcm ];
+   |   ^
+```
+Near pkgs/development/python-modules/dicom2nifti/default.nix:26:3:
+```
+   |
+26 |   propagatedBuildInputs = [ gdcm nibabel numpy pydicom scipy ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 114023` at 77b1b20d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.dicom2nifti <https://gist.github.com/25508f1e36842deffbffc44aed43cac5>
+- python38Packages.dicom2nifti <https://gist.github.com/a3b572e9ed5bb0dfee56fe686e36e6e9>
+- python39Packages.dicom2nifti <https://gist.github.com/4da54afd66257be4840b366b93e98d8f>
