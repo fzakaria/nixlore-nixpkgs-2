@@ -1,19 +1,27 @@
-From: "Church-" <Church-@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport,teleport.client: 4.2.11 -> 5.1.2
-Date: Mon, 22 Feb 2021 06:19:45 +0000
-Message-ID: <108487.c783118826@nixpkgs.nixlore.dev>
-In-Reply-To: <108487@nixpkgs.nixlore.dev>
-References: <108487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Osmscout server
+Date: Mon, 22 Feb 2021 13:20:39 +0000
+Message-ID: <108354.rc580243416@nixpkgs.nixlore.dev>
+In-Reply-To: <108354.rc579898449@nixpkgs.nixlore.dev>
+References: <108354@nixpkgs.nixlore.dev> <108354.rc579898449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108487#issuecomment-783118826
-X-GitHub-Login: Church-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354#discussion_r580243416
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@freezeboy Nifty to see an update finally. I had given up getting it to work due to a bug with submodule cloning of teleports private e submodule a while back.
+> diff --git a/pkgs/development/libraries/valhalla/default.nix b/pkgs/development/libraries/valhalla/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  postUnpack = ''
+> +    cp -vr ${osmbinary}/* source/third_party/OSM-binary/
+> +    cp -vr ${date}/* source/third_party/date/
+> +    chmod -R +w source/third_party
+> +  '';
+> +
+> +  patches = [
+> +    # Can't use fetchpatch as upstream commit also updates changelog, causing conflict:
 
-I have a PR for a module I've been meaning to refactor for ages, try and bang some work out on it this week to move it over to using @Infinisil's settings work.
-
-I'll check that the binary works with my teleport module tomorrow sometime after work.
+I never knew you could do that. Probably because it isn't mentioned in the fetchpatch documentation :unamused:.
