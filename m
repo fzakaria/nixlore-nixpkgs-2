@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orchis: init at 2021-01-22
-Date: Mon, 22 Feb 2021 01:15:44 +0000
-Message-ID: <111347.merged.1613956544@nixpkgs.nixlore.dev>
-In-Reply-To: <111347@nixpkgs.nixlore.dev>
-References: <111347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/nebula: add basic module
+Date: Mon, 22 Feb 2021 04:19:03 +0000
+Message-ID: <111518.c783065788@nixpkgs.nixlore.dev>
+In-Reply-To: <111518@nixpkgs.nixlore.dev>
+References: <111518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518#issuecomment-783065788
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e338d35bdca5b4b56f94ce08e743487d8765629.
+Thank you for the comments, @aanderse. @numinit suggested some other improvements to me based on your refactor. I'm expecting to have some time to take the feedback later this week.
