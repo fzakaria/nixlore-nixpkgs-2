@@ -1,32 +1,68 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerstat: 0.02.24 -> 0.02.25
-Date: Mon, 22 Feb 2021 11:41:03 +0000
-Message-ID: <113993.c783314358@nixpkgs.nixlore.dev>
-In-Reply-To: <113993@nixpkgs.nixlore.dev>
-References: <113993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
+Date: Mon, 22 Feb 2021 11:41:32 +0000
+Message-ID: <113994.c783314622@nixpkgs.nixlore.dev>
+In-Reply-To: <113994@nixpkgs.nixlore.dev>
+References: <113994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113993#issuecomment-783314358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#issuecomment-783314622
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113993` at 84a68718 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 113994` at dfcb7de9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  1 package failed to build:
 
-- powerstat <https://gist.github.com/936a5e5a9608ce15f204bebbfc9a2064>
+- calibre-web <https://gist.github.com/4a6834f5b6cf79b88cfcbbe18113b68b>
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/os-specific/linux/powerstat/default.nix:22:5:
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/calibre-web/default.nix:24:5:
 ```
    |
-22 |     license = licenses.gpl2;
+24 |     ./default-logger.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/calibre-web/default.nix:25:5:
+```
+   |
+25 |     ./db-migrations.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 113994` at dfcb7de9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- calibre-web <https://gist.github.com/02883be2f14e18b98b52e4f368cfd73d>
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/calibre-web/default.nix:24:5:
+```
+   |
+24 |     ./default-logger.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/calibre-web/default.nix:25:5:
+```
+   |
+25 |     ./db-migrations.patch
    |     ^
 ```
