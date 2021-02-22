@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "ctem" <ctem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
-Date: Mon, 22 Feb 2021 03:37:30 +0000
-Message-ID: <107424.c783053891@nixpkgs.nixlore.dev>
-In-Reply-To: <107424@nixpkgs.nixlore.dev>
-References: <107424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boot.initrd.luks: add reusePassphrases support for YubiKey 2FA
+Date: Mon, 22 Feb 2021 09:34:40 +0000
+Message-ID: <107402.c783235929@nixpkgs.nixlore.dev>
+In-Reply-To: <107402@nixpkgs.nixlore.dev>
+References: <107402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-783053891
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107402#issuecomment-783235929
+X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Thank you! I’ll proceed with PR #107291 for the 20.09 backport.
