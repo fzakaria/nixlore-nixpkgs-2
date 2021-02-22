@@ -1,27 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: etc
-Date: Mon, 22 Feb 2021 17:37:22 +0000
-Message-ID: <113661.rc580447233@nixpkgs.nixlore.dev>
-In-Reply-To: <113661.rc579324691@nixpkgs.nixlore.dev>
-References: <113661@nixpkgs.nixlore.dev> <113661.rc579324691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qemu: fix wrong localstatedir
+Date: Mon, 22 Feb 2021 17:39:32 +0000
+Message-ID: <114017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#discussion_r580447233
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114017
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/versions.nix b/lib/versions.nix
-> @@ -35,15 +40,69 @@ rec {
-> [...]
->  
-> +  /* Get string of the first n parts of a version string.
-> +
-> +    Example:
-> +    - truncate 2 "1.2.3-stuff"
-> +      => "1.2"
-> +    - truncate 4 "1.2.3-stuff"
-> +      => "1.2.3.stuff"
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/113909
 
-I see, maybe add a note on `splitVersion` in the documentation.
+###### Things done
+
+Not sure if this is the fix and I couldn't test it as the build runs out of space.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+The easiest way to see if the fix worked is to use
+`nix-build -A nixosTests.qemu-guest-agent`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114017
+base-commit: c3178c39b03aad91fe271dd336fe2e83938ae9f8
