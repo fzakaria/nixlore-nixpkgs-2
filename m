@@ -1,23 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat: 1.14.1 -> 1.15.1
-Date: Mon, 22 Feb 2021 21:59:54 +0000
-Message-ID: <114037.rc580622038@nixpkgs.nixlore.dev>
-In-Reply-To: <114037.patch.2d58542cbffb@nixpkgs.nixlore.dev>
-References: <114037@nixpkgs.nixlore.dev> <114037.patch.2d58542cbffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.directories: init at 0.2
+Date: Mon, 22 Feb 2021 22:06:13 +0000
+Message-ID: <114038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114037#discussion_r580622038
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114038
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-electron/default.nix
-> @@ -16,6 +17,10 @@ in
->  appimageTools.wrapType2 {
->    inherit name src;
->  
-> +  profile = ''
-> +    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
+###### Motivation for this change
 
-This fixes crashes when opening file dialogs.
+Add `directories`, an OCaml library implementing the XDG Base directory specification, as well as the analogous conventions on macOS and Windows.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114038
+base-commit: fe4928cafde71a48fe8156f6b5faa6b26bbeda0e
