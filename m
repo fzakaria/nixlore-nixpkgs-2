@@ -1,22 +1,36 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
-Date: Mon, 22 Feb 2021 13:19:44 +0000
-Message-ID: <113731.rc580242824@nixpkgs.nixlore.dev>
-In-Reply-To: <113731.patch.4515dfb6a231@nixpkgs.nixlore.dev>
-References: <113731@nixpkgs.nixlore.dev> <113731.patch.4515dfb6a231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerdctl: correct shas to match 0.6.0
+Date: Mon, 22 Feb 2021 13:20:39 +0000
+Message-ID: <114001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#discussion_r580242824
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114001
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -15,20 +15,22 @@
->  , qtquickcontrols2
->  , qtgraphicaleffects
->  , sqlite
-> +, qtwebsockets
+###### Motivation for this change
 
-Please move `qtwebsockets` at least one line up to keep the `qt*` dependencies together.
+In my last version bump my script failed to swap out the shas
+This PR corrects that
+
+Not sure if there's any special process to correct this
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114001
+base-commit: 11cd34cd592f917bab5f42e2b378ab329dee3bcf
