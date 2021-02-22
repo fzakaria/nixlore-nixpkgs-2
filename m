@@ -1,31 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lxd: use zfsSupport option to enable zfs
-Date: Mon, 22 Feb 2021 05:58:52 +0000
-Message-ID: <113973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lxd: use zfsSupport option to enable zfs
+Date: Mon, 22 Feb 2021 05:58:53 +0000
+Message-ID: <113973.patch.f90c46d82eae@nixpkgs.nixlore.dev>
+In-Reply-To: <113973@nixpkgs.nixlore.dev>
+References: <113973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113973/commits/f90c46d82eae64f2c0dbc24c14157cd7b0dd3e73
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113973
-base-commit: 347976d980bfc21be444d46ca3c18fa4214d373a
+ nixos/modules/virtualisation/lxd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+index 4b2adf4cc699..dede6283394e 100644
+--- a/nixos/modules/virtualisation/lxd.nix
++++ b/nixos/modules/virtualisation/lxd.nix
+@@ -100,7 +100,7 @@ in {
+       wantedBy = [ "multi-user.target" ];
+       after = [ "systemd-udev-settle.service" ];
+ 
+-      path = lib.optional config.boot.zfs.enabled config.boot.zfs.package;
++      path = lib.optional cfg.zfsSupport config.boot.zfs.package;
+ 
+       preStart = ''
+         mkdir -m 0755 -p /var/lib/lxc/rootfs
