@@ -1,15 +1,19 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agate: 2.5.0 -> 2.5.2
-Date: Mon, 22 Feb 2021 16:12:26 +0000
-Message-ID: <112973.merged.1614010346@nixpkgs.nixlore.dev>
-In-Reply-To: <112973@nixpkgs.nixlore.dev>
-References: <112973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.2902 -> 1.0.3629
+Date: Mon, 22 Feb 2021 16:28:30 +0000
+Message-ID: <112909.c783498610@nixpkgs.nixlore.dev>
+In-Reply-To: <112909@nixpkgs.nixlore.dev>
+References: <112909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112973
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112909#issuecomment-783498610
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d4feae8c96d9f19fa9692e3f7b1496452fdf820.
+Maybe we were a bit prompt to update the vscode package.
+
+Wouldn't it be better if we had a policy to make sure that if one wants to update vscode, he should make sure that at least a minimal set of key companion extensions still work with it, ideally all.
+
+This is the same as making sure that a library's dependee packages still work.
