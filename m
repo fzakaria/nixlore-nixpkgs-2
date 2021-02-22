@@ -1,40 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imap-tools: 0.37.0 -> 0.38.1
-Date: Mon, 22 Feb 2021 11:40:33 +0000
-Message-ID: <113995.patch.ee1731d3289f@nixpkgs.nixlore.dev>
-In-Reply-To: <113995@nixpkgs.nixlore.dev>
-References: <113995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerstat: 0.02.24 -> 0.02.25
+Date: Mon, 22 Feb 2021 11:41:03 +0000
+Message-ID: <113993.c783314358@nixpkgs.nixlore.dev>
+In-Reply-To: <113993@nixpkgs.nixlore.dev>
+References: <113993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113995/commits/ee1731d3289fa55a45233a6d51858e78f57e78d9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113993#issuecomment-783314358
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 113993` at 84a68718 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index 107febe4041b..2f87f24639a6 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "0.37.0";
-+  version = "0.38.1";
- 
-   disabled = isPy27;
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "ikvk";
-     repo = "imap_tools";
-     rev = "v${version}";
--    sha256 = "1501lk3fjxqmzxffahbj33y795gwl96yqvk3fs86cchm6vz2gnkk";
-+    sha256 = "0b2gnym7p6cwgviwdq8pg2dy28pm5535f8kkc8rzc50knqdifl7g";
-   };
- 
-   checkInputs = [
+  1 package built:
+
+- powerstat <https://gist.github.com/936a5e5a9608ce15f204bebbfc9a2064>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/powerstat/default.nix:22:5:
+```
+   |
+22 |     license = licenses.gpl2;
+   |     ^
+```
