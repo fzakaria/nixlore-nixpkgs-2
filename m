@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] archivy: 1.0.1 -> 1.0.2
-Date: Mon, 22 Feb 2021 18:30:13 +0000
-Message-ID: <114020.patch.84d3bc45e40a@nixpkgs.nixlore.dev>
-In-Reply-To: <114020@nixpkgs.nixlore.dev>
-References: <114020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isync: 1.4.0 -> 1.4.1
+Date: Mon, 22 Feb 2021 18:33:27 +0000
+Message-ID: <114021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114020/commits/84d3bc45e40a3dd91871dd04d602dbb9febe6dc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114021
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/archivy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes CVE-2021-20247: isync/mbsync data leak/destruction vulnerability
 
-diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
-index f3fec316bf9b..8646a6716a45 100644
---- a/pkgs/applications/misc/archivy/default.nix
-+++ b/pkgs/applications/misc/archivy/default.nix
-@@ -5,11 +5,11 @@ watchdog, wtforms, html2text, flask-compress }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "archivy";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "53a43e26e9081ac266412d8643c66c07c289c4639bbaec374fd5147441253a4f";
-+    sha256 = "6f706b925175852d8101a4afe2304ab7ee7d56e9658538b9a8e49e925978b87e";
-   };
- 
-   # Relax some dependencies
+https://sourceforge.net/p/isync/mailman/message/37225234/
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114021
+base-commit: bb99ddeecb7121a1237592cd74c597f1a0177a21
