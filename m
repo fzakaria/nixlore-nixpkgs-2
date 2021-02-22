@@ -1,32 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmd: 6.30.0 -> 6.31.0
-Date: Mon, 22 Feb 2021 10:55:48 +0000
-Message-ID: <113990.c783287214@nixpkgs.nixlore.dev>
-In-Reply-To: <113990@nixpkgs.nixlore.dev>
-References: <113990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockle: 0.3.1 -> 0.3.10
+Date: Mon, 22 Feb 2021 10:57:51 +0000
+Message-ID: <113991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113990#issuecomment-783287214
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113991
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113990` at 34787ff0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Bump dockle to `0.3.10`
 
-- pmd <https://gist.github.com/0f04ce5e81cf5c82aff624210e3e0271>
+Add installCheck
 
-  1 suggestion:
+###### Things done
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/tools/analysis/pmd/default.nix:22:3:
-```
-   |
-22 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/113991
+base-commit: 11cd34cd592f917bab5f42e2b378ab329dee3bcf
