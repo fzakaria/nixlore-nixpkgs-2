@@ -1,22 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.jabberbot: remove
-Date: Mon, 22 Feb 2021 01:31:26 +0000
-Message-ID: <113931.rc579903343@nixpkgs.nixlore.dev>
-In-Reply-To: <113931.patch.e81a4170bd0b@nixpkgs.nixlore.dev>
-References: <113931@nixpkgs.nixlore.dev> <113931.patch.e81a4170bd0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.awkward: 1.0.2 -> 1.1.2
+Date: Mon, 22 Feb 2021 01:33:11 +0000
+Message-ID: <113953.c782980622@nixpkgs.nixlore.dev>
+In-Reply-To: <113953@nixpkgs.nixlore.dev>
+References: <113953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113931#discussion_r579903343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113953#issuecomment-782980622
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -3291,8 +3291,6 @@ in {
->  
->    j2cli = callPackage ../development/python-modules/j2cli { };
->  
-> -  jabberbot = callPackage ../development/python-modules/jabberbot { };
+Result of `nixpkgs-review pr 113953` [1](https://github.com/Mic92/nixpkgs-review)
 
-Why are we not adding aliases for python packages?
+  1 package failed to build:
+
+- python39Packages.awkward
+
+  2 packages built:
+
+- python37Packages.awkward
+- python38Packages.awkward
