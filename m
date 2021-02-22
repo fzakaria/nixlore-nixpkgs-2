@@ -1,27 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] matrix-appservice-irc: init at 0.25.0
-Date: Mon, 22 Feb 2021 17:31:00 +0000
-Message-ID: <113988.rc580442029@nixpkgs.nixlore.dev>
-In-Reply-To: <113988.rc580434281@nixpkgs.nixlore.dev>
-References: <113988@nixpkgs.nixlore.dev> <113988.rc580434281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
+Date: Mon, 22 Feb 2021 17:31:17 +0000
+Message-ID: <114000.rc580442233@nixpkgs.nixlore.dev>
+In-Reply-To: <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
+References: <114000@nixpkgs.nixlore.dev> <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113988#discussion_r580442029
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#discussion_r580442233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,64 +1,119 @@
 > [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  buildInputs = [ nodePackages.node-gyp-build ];
+> +    "dev"
+> +  ];
 > +
-> +  postInstall = ''
-> +    makeWrapper '${nodejs}/bin/node' "$out/bin/matrix-appservice-irc" \
-> +    --add-flags "$out/lib/node_modules/matrix-appservice-irc/app.js"
-> +  '';
-> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.freedesktop.org";
+> +    owner = "plymouth";
+> +    repo = "plymouth";
+> +    rev = "c4ced2a2d70edea7fbb95274aa1d01d95928df1b";
 
-What does this do?
+Any reason why this commit got picked? It has not tag and seems pretty random to me.
