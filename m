@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: enable tests and fix version output
-Date: Mon, 22 Feb 2021 11:56:58 +0000
-Message-ID: <113304.rc580193276@nixpkgs.nixlore.dev>
-In-Reply-To: <113304.rc578082352@nixpkgs.nixlore.dev>
-References: <113304@nixpkgs.nixlore.dev> <113304.rc578082352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 2.0 -> 2.1
+Date: Mon, 22 Feb 2021 13:14:28 +0000
+Message-ID: <113488.c783365045@nixpkgs.nixlore.dev>
+In-Reply-To: <113488@nixpkgs.nixlore.dev>
+References: <113488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113304#discussion_r580193276
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113488#issuecomment-783365045
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-> @@ -1,32 +1,41 @@
-> [...]
-> +
->    postInstall = ''
->      installManPage gdu.1
->    '';
->  
-> -  # tests fail if the version is set
-> -  doCheck = false;
-> +  doCheck = !stdenv.isAarch64;
-
-Done, thanks.
+Right. I think the check requires more work.
