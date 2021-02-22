@@ -1,30 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 5.0.4 -> 5.1.1
-Date: Mon, 22 Feb 2021 17:12:03 +0000
-Message-ID: <114014.rc580426617@nixpkgs.nixlore.dev>
-In-Reply-To: <114014.patch.1c14c4e9aa38@nixpkgs.nixlore.dev>
-References: <114014@nixpkgs.nixlore.dev> <114014.patch.1c14c4e9aa38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.json-rpc: init at 1.13.0
+Date: Mon, 22 Feb 2021 17:13:20 +0000
+Message-ID: <114012.rc580427560@nixpkgs.nixlore.dev>
+In-Reply-To: <114012.patch.38d27230e11c@nixpkgs.nixlore.dev>
+References: <114012@nixpkgs.nixlore.dev> <114012.patch.38d27230e11c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114014#discussion_r580426617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114012#discussion_r580427560
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/arduino/platformio/core.nix b/pkgs/development/arduino/platformio/core.nix
-> @@ -1,9 +1,26 @@
+> diff --git a/pkgs/development/python-modules/json-rpc/default.nix b/pkgs/development/python-modules/json-rpc/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +, starlette
-> +, tabulate
-> +, tox
-> +, uvicorn
-> +, wsproto
-> +, zeroconf
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "12bmblnznk174hqg2irggx4hd3cq1nczbwkpsqqzr13hbg7xpw6y";
+> +  };
 > +
->  , version, src
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +  nativeBuildInputs = lib.lists.optional isPy27 mock;
 
 ```suggestion
-, zeroconf
-, version, src
+  nativeBuildInputs = lib.optional isPy27 mock;
 ```
+
+Also you are sure mock is only required at install phase not checkPhase?
