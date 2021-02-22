@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockle: 0.3.1 -> 0.3.10
-Date: Mon, 22 Feb 2021 11:08:53 +0000
-Message-ID: <113991.c783295803@nixpkgs.nixlore.dev>
-In-Reply-To: <113991@nixpkgs.nixlore.dev>
-References: <113991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] golangci-lint: 1.36.0 -> 1.37.0
+Date: Mon, 22 Feb 2021 11:09:09 +0000
+Message-ID: <113568.r595238708@nixpkgs.nixlore.dev>
+In-Reply-To: <113568@nixpkgs.nixlore.dev>
+References: <113568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113991#issuecomment-783295803
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113568#pullrequestreview-595238708
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
+In the meantime, version [1.37.1 was released](https://github.com/golangci/golangci-lint/releases/tag/v1.37.1). Please update the PR.
 
-- dockle
+Is non-positive feedback for this bot's pull request even noticed?
