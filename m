@@ -1,16 +1,21 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agate: 2.5.0 -> 2.5.2
-Date: Mon, 22 Feb 2021 14:30:14 +0000
-Message-ID: <112973.c783414992@nixpkgs.nixlore.dev>
-In-Reply-To: <112973@nixpkgs.nixlore.dev>
-References: <112973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sourcetrail: fix darwin build
+Date: Mon, 22 Feb 2021 14:30:20 +0000
+Message-ID: <112795.c783415073@nixpkgs.nixlore.dev>
+In-Reply-To: <112795@nixpkgs.nixlore.dev>
+References: <112795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112973#issuecomment-783414992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112795#issuecomment-783415073
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+**Reminder: Please review!**
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
