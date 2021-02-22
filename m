@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "rdk31" <rdk31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Thu, 18 Feb 2021 13:17:40 +0000
-Message-ID: <100057.c781337051@nixpkgs.nixlore.dev>
-In-Reply-To: <100057@nixpkgs.nixlore.dev>
-References: <100057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-exts/ms-dotnettools-csharp: Init at 1.23.2
+Date: Mon, 22 Feb 2021 15:23:29 +0000
+Message-ID: <100181.c783451869@nixpkgs.nixlore.dev>
+In-Reply-To: <100181@nixpkgs.nixlore.dev>
+References: <100181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-781337051
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100181#issuecomment-783451869
+X-GitHub-Login: rdk31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For curiosity, is kwin's `src/plugins` directory built by nixpkgs?
+Will it eventually get merged or really there'll be no way of using the c# ext in vscode on nixos?
