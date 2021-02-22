@@ -1,17 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/activation-script: make scripts well-typed
-Date: Mon, 22 Feb 2021 07:46:11 +0000
-Message-ID: <113952.c783164787@nixpkgs.nixlore.dev>
-In-Reply-To: <113952@nixpkgs.nixlore.dev>
-References: <113952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.awkward: 1.0.2 -> 1.1.2
+Date: Mon, 22 Feb 2021 07:47:59 +0000
+Message-ID: <113953.c783165763@nixpkgs.nixlore.dev>
+In-Reply-To: <113953@nixpkgs.nixlore.dev>
+References: <113953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113952#issuecomment-783164787
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113953#issuecomment-783165763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it should completely safe for this reason: the change of the type to a `submodule` means the merging strategy has changed; but since the type was `unspecified` there was no strategy no being with. In fact no module in NixOS has ever touched `system.activationScripts`, besides defining new scripts.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Anyway, I don't want to spearhead this change. I'll leave the PR open for discussion.
+Result of `nixpkgs-review pr 113953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and already failed to build on hydra master:
+
+- python39Packages.awkward: plain log <https://termbin.com/ym55o>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/ded1fd8a7ef086c621ced278fa7971c5/raw/index.html>
+
+2 packages built:
+
+- python37Packages.awkward
+- python38Packages.awkward
