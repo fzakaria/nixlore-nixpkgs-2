@@ -1,19 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_14: set knownVulnerabilities
-Date: Sun, 21 Feb 2021 20:29:02 +0000
-Message-ID: <113054.c782921033@nixpkgs.nixlore.dev>
-In-Reply-To: <113054@nixpkgs.nixlore.dev>
-References: <113054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cbc: 2.10.3 -> 2.10.4
+Date: Mon, 22 Feb 2021 03:44:11 +0000
+Message-ID: <112951.c783055635@nixpkgs.nixlore.dev>
+In-Reply-To: <112951@nixpkgs.nixlore.dev>
+References: <112951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113054#issuecomment-782921033
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112951#issuecomment-783055635
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems people are still complaining about this on IRC so I've reverted it: e9adbcd0ed69c914568899a73d782323af445b1e
+Result of `nixpkgs-review pr 112951` [1](https://github.com/Mic92/nixpkgs-review)
 
-From now on I won't do any work related to `go` on the release branch.
+  11 packages built:
 
-I look forward to seeing someone step up to do backports and maintenance for `go`, etc in stable.
+- abseil-cpp
+- bear
+- cbc
+- murmur
+- or-tools
+- python37Packages.ortools
+- python38Packages.ortools
+- python39Packages.ortools
+- qv2ray
+- rippled
+- rippled-validator-keys-tool
