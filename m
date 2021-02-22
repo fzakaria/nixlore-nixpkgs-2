@@ -1,50 +1,40 @@
 From: "Luigi Sartor Piucco" <luigipiucco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] fhs-bubblewrap: merge /usr/share from both archs
-Date: Mon, 22 Feb 2021 19:04:40 +0000
-Message-ID: <114024.patch.bdd902776093@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] fhs-bubblewrap: mount cache on 32 bit glibc too
+Date: Mon, 22 Feb 2021 19:04:41 +0000
+Message-ID: <114024.patch.baaec2953107@nixpkgs.nixlore.dev>
 In-Reply-To: <114024@nixpkgs.nixlore.dev>
 References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024/commits/bdd902776093bca7e004c5eade5a19557bbd4bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024/commits/baaec2953107ac991b21aca9ea3892d9ab8cd5e5
 X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-fhs-userenv-bubblewrap/env.nix        | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ .../build-support/build-fhs-userenv-bubblewrap/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-index bcb9a8a07674..73d705dbaa69 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+index 2f99f9f761ce..c39b1131f42b 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildEnv, writeText, writeScriptBin, pkgs, pkgsi686Linux }:
-+{ stdenv, lib, buildEnv, writeText, writeScriptBin, pkgs, pkgsi686Linux }:
+-{ lib, callPackage, runCommandLocal, writeShellScriptBin, glibc, coreutils, bubblewrap }:
++{ lib, callPackage, runCommandLocal, writeShellScriptBin, glibc, pkgsi686Linux, coreutils, bubblewrap }:
  
- { name, profile ? ""
- , targetPkgs ? pkgs: [], multiPkgs ? pkgs: []
-@@ -138,7 +138,20 @@ let
-     mkdir -m0755 usr
-     cd usr
-     ${setupLibDirs}
--    for i in bin sbin share include; do
-+    ${lib.optionalString isMultiBuild ''
-+    if [ -d "${staticUsrProfileMulti}/share" ]; then
-+      cp -rLf ${staticUsrProfileMulti}/share share
-+    fi
-+    ''}
-+    if [ -d "${staticUsrProfileTarget}/share" ]; then
-+      if [ -d share ]; then
-+        chmod -R 755 share
-+        cp -rLTf ${staticUsrProfileTarget}/share share
-+      else
-+        cp -rLf ${staticUsrProfileTarget}/share share
-+      fi
-+    fi
-+    for i in bin sbin include; do
-       if [ -d "${staticUsrProfileTarget}/$i" ]; then
-         cp -rsHf "${staticUsrProfileTarget}/$i" "$i"
-       fi
+ let buildFHSEnv = callPackage ./env.nix { }; in
+ 
+@@ -143,6 +143,11 @@ let
+       --symlink /etc/ld.so.cache ${glibc}/etc/ld.so.cache \
+       --ro-bind ${glibc}/etc/rpc ${glibc}/etc/rpc \
+       --remount-ro ${glibc}/etc \
++      --tmpfs ${pkgsi686Linux.glibc}/etc \
++      --symlink /etc/ld.so.conf ${pkgsi686Linux.glibc}/etc/ld.so.conf \
++      --symlink /etc/ld.so.cache ${pkgsi686Linux.glibc}/etc/ld.so.cache \
++      --ro-bind ${pkgsi686Linux.glibc}/etc/rpc ${pkgsi686Linux.glibc}/etc/rpc \
++      --remount-ro ${pkgsi686Linux.glibc}/etc \
+       ${etcBindFlags}
+       "''${ro_mounts[@]}"
+       "''${symlinks[@]}"
