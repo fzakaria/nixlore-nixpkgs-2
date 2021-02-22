@@ -1,23 +1,27 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.7.0 -> 10.7.1
-Date: Mon, 22 Feb 2021 17:25:56 +0000
-Message-ID: <113808.rc580438063@nixpkgs.nixlore.dev>
-In-Reply-To: <113808.rc579854836@nixpkgs.nixlore.dev>
-References: <113808@nixpkgs.nixlore.dev> <113808.rc579854836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
+Date: Mon, 22 Feb 2021 17:26:07 +0000
+Message-ID: <113994.rc580438198@nixpkgs.nixlore.dev>
+In-Reply-To: <113994.patch.58ce51ed06ee@nixpkgs.nixlore.dev>
+References: <113994@nixpkgs.nixlore.dev> <113994.patch.58ce51ed06ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113808#discussion_r580438063
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r580438198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-> @@ -101,6 +108,8 @@ stdenv.mkDerivation rec {
->    postFixup = ''
->      # Don't try to export invalid environment variables.
->      sed -i 's/export G4\([A-Z]*\)DATA/#export G4\1DATA/' "$out"/bin/geant4.sh
-> +  '' + lib.optionalString enableQT ''
-> +    wrapQtAppsHook
+> diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  patches = [
+> +    # default-logger.patch switches default logger to /dev/stdout. Otherwise calibre-web tries to open a file relative
+> +    # to its location, which can't be done as the store is read-only. Log file location can later be configured using UI
+> +    # if needed.
+> +    ./default-logger.patch
+> +    # DB migrations adds an '-m' CLI option that instructs calibre-web to run DB migrations and exit. This is gonna be
+> +    # used to configure calibre-web declaratively, as most of its configuration parameters are stored in the DB.
+> +    ./db-migrations.patch
 
-It breaks without it.  I am not sure why, but this was what was suggested on the discord.
+I don't think packaging should add new options. Is there an upstream commit with those changes we could fetch?
