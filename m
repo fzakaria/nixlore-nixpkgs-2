@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix startup by setting systemd as cgroup driver
-Date: Sun, 21 Feb 2021 18:38:42 +0000
-Message-ID: <111590.closed.1613932722@nixpkgs.nixlore.dev>
-In-Reply-To: <111590@nixpkgs.nixlore.dev>
-References: <111590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/zfs: expose zfs package as readonly attribute
+Date: Mon, 22 Feb 2021 06:01:00 +0000
+Message-ID: <111591.c783109211@nixpkgs.nixlore.dev>
+In-Reply-To: <111591@nixpkgs.nixlore.dev>
+References: <111591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111591#issuecomment-783109211
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/113973
