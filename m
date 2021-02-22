@@ -1,31 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/38] remove many unused inputs and some stale substituteInPlace
-Date: Mon, 22 Feb 2021 00:50:10 +0000
-Message-ID: <113965@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/38] pythonPackages.aioguardian: remove unused input
+Date: Mon, 22 Feb 2021 00:50:11 +0000
+Message-ID: <113965.patch.f445eca3ef52@nixpkgs.nixlore.dev>
+In-Reply-To: <113965@nixpkgs.nixlore.dev>
+References: <113965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965/commits/f445eca3ef5243c5eb98270b11e238d2be899d37
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113965
-base-commit: a5c2b68d8b144343a0aaa4576e2dcfc85f0aa745
+ pkgs/development/python-modules/aioguardian/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
+index f6822ede08cd..8d3de12cd993 100644
+--- a/pkgs/development/python-modules/aioguardian/default.nix
++++ b/pkgs/development/python-modules/aioguardian/default.nix
+@@ -4,7 +4,6 @@
+ , asyncio-dgram
+ , asynctest
+ , buildPythonPackage
+-, cryptography
+ , fetchFromGitHub
+ , poetry
+ , pytest-aiohttp
