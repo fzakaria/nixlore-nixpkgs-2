@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calibre-web package and service
-Date: Mon, 22 Feb 2021 15:40:46 +0000
-Message-ID: <112430.c783464267@nixpkgs.nixlore.dev>
-In-Reply-To: <112430@nixpkgs.nixlore.dev>
-References: <112430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
+Date: Mon, 22 Feb 2021 15:43:59 +0000
+Message-ID: <112322.r595487405@nixpkgs.nixlore.dev>
+In-Reply-To: <112322@nixpkgs.nixlore.dev>
+References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112430#issuecomment-783464267
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#pullrequestreview-595487405
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think adding the module as a separate commit is fine.
+Approved.
+
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
