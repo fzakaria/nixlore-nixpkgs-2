@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] imagemagick: make 7.0 default
-Date: Mon, 22 Feb 2021 17:36:42 +0000
-Message-ID: <114007.rc580446745@nixpkgs.nixlore.dev>
-In-Reply-To: <114007.patch.10ba3c20a7bd@nixpkgs.nixlore.dev>
-References: <114007@nixpkgs.nixlore.dev> <114007.patch.10ba3c20a7bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: etc
+Date: Mon, 22 Feb 2021 17:37:22 +0000
+Message-ID: <113661.rc580447233@nixpkgs.nixlore.dev>
+In-Reply-To: <113661.rc579324691@nixpkgs.nixlore.dev>
+References: <113661@nixpkgs.nixlore.dev> <113661.rc579324691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114007#discussion_r580446745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#discussion_r580447233
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-> @@ -3,11 +3,11 @@
+> diff --git a/lib/versions.nix b/lib/versions.nix
+> @@ -35,15 +40,69 @@ rec {
 > [...]
->  , ocrSupport ?  false, tesseract ? null
-> -, imwriSupport? true,  imagemagick7 ? null
-> +, imwriSupport? true,  imagemagick ? null
->  }:
 >  
->  assert ocrSupport   -> tesseract != null;
-> -assert imwriSupport -> imagemagick7 != null;
-> +assert imwriSupport -> imagemagick != null;
+> +  /* Get string of the first n parts of a version string.
+> +
+> +    Example:
+> +    - truncate 2 "1.2.3-stuff"
+> +      => "1.2"
+> +    - truncate 4 "1.2.3-stuff"
+> +      => "1.2.3.stuff"
 
-```suggestion
-```
+I see, maybe add a note on `splitVersion` in the documentation.
