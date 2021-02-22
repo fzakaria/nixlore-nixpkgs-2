@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] imagemagick: make 7.0 default
-Date: Mon, 22 Feb 2021 18:42:12 +0000
-Message-ID: <114007.c783587339@nixpkgs.nixlore.dev>
-In-Reply-To: <114007@nixpkgs.nixlore.dev>
-References: <114007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wpa_supplicant: allow both imperative and declarative networks
+Date: Mon, 22 Feb 2021 18:53:26 +0000
+Message-ID: <113716.c783594680@nixpkgs.nixlore.dev>
+In-Reply-To: <113716@nixpkgs.nixlore.dev>
+References: <113716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114007#issuecomment-783587339
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113716#issuecomment-783594680
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are patches in the cataract git repo to make it work with imagemagick7. Can you look into that?
+> Is it possible to declare declarative networks in extraConf and set configFile.path to include temporary networks?
 
-Yeah, well there was no release for cataract in 10 years, so I doubt there will be one anytime soon. If there is, we can update, but right now I don't think it is worth the effort if we can just use old imagemagick.
+AFAIU no. This path will be passed to `wpa_supplicant` with `-I` and then we have the exact same issue as described above.
