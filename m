@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] abiword: patch FHS path in configure
-Date: Mon, 22 Feb 2021 14:53:07 +0000
-Message-ID: <114003.closed.1614005587@nixpkgs.nixlore.dev>
-In-Reply-To: <114003@nixpkgs.nixlore.dev>
-References: <114003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
+Date: Mon, 22 Feb 2021 14:56:40 +0000
+Message-ID: <113731.r595433914@nixpkgs.nixlore.dev>
+In-Reply-To: <113731@nixpkgs.nixlore.dev>
+References: <113731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114003
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#pullrequestreview-595433914
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: turion <turion@users.noreply.github.com>
