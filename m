@@ -1,23 +1,17 @@
-From: "tashian" <tashian@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Mon, 22 Feb 2021 19:34:52 +0000
-Message-ID: <112322.c783620371@nixpkgs.nixlore.dev>
-In-Reply-To: <112322@nixpkgs.nixlore.dev>
-References: <112322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mandoc: set HOMEBREWDIR on macOS
+Date: Mon, 22 Feb 2021 21:10:23 +0000
+Message-ID: <112441.c783676581@nixpkgs.nixlore.dev>
+In-Reply-To: <112441@nixpkgs.nixlore.dev>
+References: <112441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-783620371
-X-GitHub-Login: tashian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112441#issuecomment-783676581
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Church- to answer your question about multiple profiles, sort of yes! You can use `STEPPATH` to set the location of the `step` config folder, which defaults to `$HOME/.step`. The caveat is, our SSH configuration shim doesn't handle multiple profiles well, so if you want to use `step ssh config` to enable for seamless SSO, you will need to change each included SSH config file to add the relevant `STEPPATH`. For example:
+I wouldn't mind this, but I don't use macOS, so unmarking myself as a reviewer for this patch.
 
-```
-Match exec "bash -c 'STEPPATH=$HOME/.step-homelab step ssh check-host %h'"
-        UserKnownHostsFile "/Users/carl/.step/ssh/known_hosts"
-        ProxyCommand bash -c 'STEPPATH=$HOME/.step-homelab step ssh proxycommand --provisioner "okta" %r %h %p'
-```
-
-I've opened [an issue about this here](https://github.com/smallstep/certificates/issues/492).
+If mandoc is made to be a alternative to man-db for NixOS, I'd rather integration happen through a more appropriately named variable than `HOMEBREWDIR`. Use `NIX_*` if an environment variable is Nix-specific, or ideally an upstreamable solution could be figured out.
