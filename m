@@ -1,17 +1,16 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Mon, 22 Feb 2021 10:13:39 +0000
-Message-ID: <112322.c783260673@nixpkgs.nixlore.dev>
-In-Reply-To: <112322@nixpkgs.nixlore.dev>
-References: <112322@nixpkgs.nixlore.dev>
+Subject: Re: Calibre-web package and service
+Date: Mon, 22 Feb 2021 11:27:52 +0000
+Message-ID: <112430.c783306868@nixpkgs.nixlore.dev>
+In-Reply-To: <112430@nixpkgs.nixlore.dev>
+References: <112430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-783260673
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112430#issuecomment-783306868
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Church- can you elaborate please? I haven't used step-ca for SSH and I don't really understand what you mean exactly.
-
-Please wait for their answer before merging.
+I'm interested in running `calibre-web` on NixOS as well. I've created an initial PR that adds `calibre-web` package: #113994.
+Once it's merged, I'm planning to introduce a service with basic declarative config for it.
