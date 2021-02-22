@@ -1,15 +1,17 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zotero: 5.0.89 -> 5.0.95
-Date: Mon, 22 Feb 2021 05:07:18 +0000
-Message-ID: <113964.c783084445@nixpkgs.nixlore.dev>
-In-Reply-To: <113964@nixpkgs.nixlore.dev>
-References: <113964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: 0.12.0 -> 0.12.2
+Date: Mon, 22 Feb 2021 05:10:07 +0000
+Message-ID: <113639.r595013593@nixpkgs.nixlore.dev>
+In-Reply-To: <113639@nixpkgs.nixlore.dev>
+References: <113639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113964#issuecomment-783084445
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113639#pullrequestreview-595013593
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak done, and `bin/zotero` still runs on my end.
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
