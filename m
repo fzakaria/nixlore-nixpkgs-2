@@ -1,39 +1,39 @@
-From: "Luigi Sartor Piucco" <luigipiucco@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] build-fhs-userenv-bubblewrap:->writeShellScriptBin
-Date: Mon, 22 Feb 2021 19:04:44 +0000
-Message-ID: <114024.patch.548d50d6952d@nixpkgs.nixlore.dev>
-In-Reply-To: <114024@nixpkgs.nixlore.dev>
-References: <114024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.batchgenerators: 0.20.1 -> 0.21
+Date: Mon, 22 Feb 2021 19:09:02 +0000
+Message-ID: <114025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024/commits/548d50d6952de1128b5cbd535bb5f8be9b7c843c
-X-GitHub-Login: LuigiPiucco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114025
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-index 73d705dbaa69..b9c719a4c78b 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildEnv, writeText, writeScriptBin, pkgs, pkgsi686Linux }:
-+{ stdenv, lib, buildEnv, writeText, writeShellScriptBin, pkgs, pkgsi686Linux }:
- 
- { name, profile ? ""
- , targetPkgs ? pkgs: [], multiPkgs ? pkgs: []
-@@ -49,9 +49,7 @@ let
-     [ (toString gcc.cc.lib)
-     ];
- 
--  ldconfig = writeScriptBin "ldconfig" ''
--    #!${pkgs.stdenv.shell}
--
-+  ldconfig = writeShellScriptBin "ldconfig" ''
-     exec ${pkgs.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
-   '';
-   etcProfile = writeText "profile" ''
+###### Motivation for this change
+
+Routine update.
+
+###### Things done
+
+Result of `nixpkgs-review`:
+```
+3 packages updated:
+python37Packages.batchgenerators (0.20.1 \u2192 0.21) python38Packages.batchgenerators (0.20.1 \u2192 0.21) python39Packages.batchgenerators (0.20.1 \u2192 0.21)
+```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114025
+base-commit: 74b34f4a1705763fff52febb9648ac6dc6d9e953
