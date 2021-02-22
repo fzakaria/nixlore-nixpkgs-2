@@ -1,19 +1,22 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awslogs: 0.11.0 -> 0.14.0
-Date: Mon, 22 Feb 2021 04:31:54 +0000
-Message-ID: <113951.c783071041@nixpkgs.nixlore.dev>
-In-Reply-To: <113951@nixpkgs.nixlore.dev>
-References: <113951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.jabberbot: remove
+Date: Mon, 22 Feb 2021 04:34:35 +0000
+Message-ID: <113931.rc579978904@nixpkgs.nixlore.dev>
+In-Reply-To: <113931.rc579903343@nixpkgs.nixlore.dev>
+References: <113931@nixpkgs.nixlore.dev> <113931.rc579903343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113951#issuecomment-783071041
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113931#discussion_r579978904
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 113951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3291,8 +3291,6 @@ in {
+>  
+>    j2cli = callPackage ../development/python-modules/j2cli { };
+>  
+> -  jabberbot = callPackage ../development/python-modules/jabberbot { };
 
-  1 package built:
-
-- awslogs
+no.
