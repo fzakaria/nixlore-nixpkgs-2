@@ -1,51 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon-assets: build all assets
-Date: Mon, 22 Feb 2021 15:01:33 +0000
-Message-ID: <114006.c783435858@nixpkgs.nixlore.dev>
-In-Reply-To: <114006@nixpkgs.nixlore.dev>
-References: <114006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] imagemagick: make 7.0 default
+Date: Mon, 22 Feb 2021 15:02:00 +0000
+Message-ID: <114007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114006#issuecomment-783435858
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114007
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114006` at f50ea729 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/40015
 
-  1 package built:
+###### Things done
 
-- mastodon <https://gist.github.com/f44440b3f4687a834fc946062c5ea97c>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/servers/mastodon/default.nix:79:3:
-```
-   |
-79 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/mastodon/default.nix:103:3:
-```
-    |
-103 |   installPhase = let
-    |   ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchFromGitHub`.
-Near pkgs/servers/mastodon/default.nix:1:44:
-```
-  |
-1 | { lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, bundlerEnv
-  |                                            ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114007
+base-commit: fee35d4d30644c52d19e8148e5d8f6ea1be19687
