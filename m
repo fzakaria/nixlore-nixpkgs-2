@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.keep: 2.10 -> 2.10.1
-Date: Mon, 22 Feb 2021 19:28:46 +0000
-Message-ID: <114019.merged.1614022126@nixpkgs.nixlore.dev>
-In-Reply-To: <114019@nixpkgs.nixlore.dev>
-References: <114019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Mon, 22 Feb 2021 19:28:55 +0000
+Message-ID: <114024.r595706457@nixpkgs.nixlore.dev>
+In-Reply-To: <114024@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114019
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#pullrequestreview-595706457
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15c2b32d09ebd8fcd8d91d88e56cde8e8c0bd8e3.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
