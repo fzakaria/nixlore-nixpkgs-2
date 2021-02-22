@@ -1,22 +1,51 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-flashback: add option to remove gnome-panel, auto-generate wmName
-Date: Mon, 22 Feb 2021 14:59:38 +0000
-Message-ID: <113957.rc580316930@nixpkgs.nixlore.dev>
-In-Reply-To: <113957.rc579906069@nixpkgs.nixlore.dev>
-References: <113957@nixpkgs.nixlore.dev> <113957.rc579906069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon-assets: build all assets
+Date: Mon, 22 Feb 2021 15:01:33 +0000
+Message-ID: <114006.c783435858@nixpkgs.nixlore.dev>
+In-Reply-To: <114006@nixpkgs.nixlore.dev>
+References: <114006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113957#discussion_r580316930
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114006#issuecomment-783435858
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -160,15 +160,9 @@ in
->          customSessions = mkOption {
->            type = types.listOf (types.submodule {
->              options = {
-> -              wmName = mkOption {
+Result of `nixpkgs-review pr 114006` at f50ea729 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unfortunately I don't think that works because the option is in a submodule. I added an assertion.
+  1 package built:
+
+- mastodon <https://gist.github.com/f44440b3f4687a834fc946062c5ea97c>
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/servers/mastodon/default.nix:79:3:
+```
+   |
+79 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/mastodon/default.nix:103:3:
+```
+    |
+103 |   installPhase = let
+    |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchFromGitHub`.
+Near pkgs/servers/mastodon/default.nix:1:44:
+```
+  |
+1 | { lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, bundlerEnv
+  |                                            ^
+```
