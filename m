@@ -1,17 +1,31 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_78: 78.4.0 -> 78.8.0
-Date: Mon, 22 Feb 2021 21:55:18 +0000
-Message-ID: <114030.r595819247@nixpkgs.nixlore.dev>
-In-Reply-To: <114030@nixpkgs.nixlore.dev>
-References: <114030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat: 1.14.1 -> 1.15.1
+Date: Mon, 22 Feb 2021 21:58:59 +0000
+Message-ID: <114037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114030#pullrequestreview-595819247
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114037
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch for 1644600 seems fine to me. I think this could go to the latest release though: 78.7.1?
+###### Motivation for this change
 
-I think staging is right based  on [the path for spidermonkey/llvm_11](https://github.com/NixOS/nixpkgs/pull/113213#issuecomment-779644828) pinging @SuperSandro2000
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114037
+base-commit: eb01bbdf8c4dcd10b249102febeda0f82f3126e9
