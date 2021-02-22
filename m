@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] imagemagick: make 7.0 default
-Date: Mon, 22 Feb 2021 17:36:31 +0000
-Message-ID: <114007.rc580446607@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2021 17:36:37 +0000
+Message-ID: <114007.rc580446694@nixpkgs.nixlore.dev>
 In-Reply-To: <114007.patch.10ba3c20a7bd@nixpkgs.nixlore.dev>
 References: <114007@nixpkgs.nixlore.dev> <114007.patch.10ba3c20a7bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114007#discussion_r580446607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114007#discussion_r580446694
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,11 @@ Content-Transfer-Encoding: 8bit
 >  , zimg, libass, python3, libiconv
 >  , ApplicationServices
 >  , ocrSupport ?  false, tesseract ? null
+> -, imwriSupport? true,  imagemagick7 ? null
+> +, imwriSupport? true,  imagemagick ? null
+>  }:
+>  
+>  assert ocrSupport   -> tesseract != null;
 
 ```suggestion
-, ocrSupport ? false, tesseract
 ```
