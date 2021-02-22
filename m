@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen: apply patch for CVE-2021-26937
-Date: Mon, 22 Feb 2021 22:27:59 +0000
-Message-ID: <113929.merged.1614032879@nixpkgs.nixlore.dev>
-In-Reply-To: <113929@nixpkgs.nixlore.dev>
-References: <113929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fix idris with megaparsec override
+Date: Mon, 22 Feb 2021 22:30:10 +0000
+Message-ID: <114005.c783722682@nixpkgs.nixlore.dev>
+In-Reply-To: <114005@nixpkgs.nixlore.dev>
+References: <114005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113929
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114005#issuecomment-783722682
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b9655158eb91c8fdd0d9f97a6a8ee812f2b1ead.
+I've figured out the [remaining fixes on my branch](https://github.com/Jake-Gillberg/nixpkgs/compare/patch-idris...sternenseemann:patch-idris) feel free to pull in the commits :)
