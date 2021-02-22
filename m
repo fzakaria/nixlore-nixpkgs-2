@@ -1,15 +1,23 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: minor cleanup of packages maintained by siraben
-Date: Sun, 21 Feb 2021 21:11:03 +0000
-Message-ID: <108926.merged.1613941863@nixpkgs.nixlore.dev>
-In-Reply-To: <108926@nixpkgs.nixlore.dev>
-References: <108926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Octave modules
+Date: Mon, 22 Feb 2021 19:08:18 +0000
+Message-ID: <108562.rc580516687@nixpkgs.nixlore.dev>
+In-Reply-To: <108562.patch.c45d56ab7e6e@nixpkgs.nixlore.dev>
+References: <108562@nixpkgs.nixlore.dev> <108562.patch.c45d56ab7e6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108926
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108562#discussion_r580516687
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c1df8c41e7028ce5e74360a9ca17709396c67d8.
+> diff --git a/pkgs/development/octave-modules/symbolic/default.nix b/pkgs/development/octave-modules/symbolic/default.nix
+> @@ -0,0 +1,44 @@
+> +{ buildOctavePackage
+> +, lib
+> +, fetchurl
+> +, python
+> +, python2Packages
+
+avoid passing in both the interpreter and the package set. Choose one. Both contain each other.
