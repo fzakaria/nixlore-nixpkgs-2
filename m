@@ -1,40 +1,72 @@
 From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Mon, 22 Feb 2021 16:35:40 +0000
-Message-ID: <113244.rc580397297@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.patch.6c4a9c6c6eec@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.patch.6c4a9c6c6eec@nixpkgs.nixlore.dev>
+Date: Mon, 22 Feb 2021 17:13:29 +0000
+Message-ID: <113244.r595469731@nixpkgs.nixlore.dev>
+In-Reply-To: <113244@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r580397297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#pullrequestreview-595469731
 X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/sourcehut.xml b/nixos/modules/services/misc/sourcehut/sourcehut.xml
-> @@ -0,0 +1,114 @@
-> [...]
-> +    <link linkend="opt-networking.firewall.allowedTCPPorts">firewall.allowedTCPPorts</link> = [ 22 80 443 ];
-> +  };
-> +
-> +  services.sourcehut = {
-> +    <link linkend="opt-services.sourcehut.enable">enable</link> = true;
-> +    <link linkend="opt-services.sourcehut.hostName">hostName</link> = "${fqdn}";
-> +    <link linkend="opt-services.sourcehut.services">services</link> = [ "meta" "man" "git" ];
-> +    <link linkend="opt-services.sourcehut.settings">settings</link> = {
+Changes requested.
 
-Receive the following error:
+With the addition of the default nginx setup, I think its worth considering a restructuring of the module in this type of way:
 ```
-builder for '/nix/store/f2sgianx63pvqp4ijhyhgpwim0aj6627-nixos-manual-combined.drv' failed with exit code 3; last 10 log lines:
-  manual-combined.xml:3848: element link: validity error : IDREF attribute linkend references an unknown ID "opt-services.sourcehut.settings"
-    3844    services.sourcehut = {
-    3845           <link linkend="opt-services.sourcehut.enable">enable</link> = true;
-    3846            <link linkend="opt-services.sourcehut.hostName">hostName</link> = "${fqdn}";
-    3847           <link linkend="opt-services.sourcehut.services">services</link> = [ "meta" "man" "git" ];
-    3848      <link linkend="opt-services.sourcehut.settings">settings</link> = {
-    3849                "sr.ht".environment = "production";
-    3850            global-domain = "${fqdn}";
-  
-  manual-combined.xml fails to validate
+services.sourcehut = {
+  enable = true; # enable core module
+  globalDomain = "sr.ht";
+  environment = "production";
+  siteName = "sourcehut";
+  siteBlurb = "the hacker's forge";
+  ownerName = "sircmpwn";
+  ...
+  secretKey = "";
+  ...
+  smtp = {
+    pgpKey = "";
+    ...
+    host = "localhost";
+    port = "587";
+    ...
+  };
+  services = { 
+    meta = {
+        enable = true; # enable sub module 'meta'
+        port = 5000;
+        apiPort = 5100;
+        registration = false;
+        welcomeEmails = false;
+        ...
+        nginx = {
+          enable = true;
+          forceSSL = true;
+          useACME = true;
+         # where service resides based on config.services.sourcehut.globalDomain
+          name = "meta"; # becomes virtualHosts."meta.${config.services.sourcehut.globalDomain}"
+        };
+    };
+    git = { 
+      enable = true;
+      port = 5001;
+      apiPort = 5101;
+      nginx = {
+          enable = true;
+          forceSSL = true;
+          useACME = true;
+          name = "code";
+          ...
+        };
+      ... 
+    };
+    builds = { ... };
+    ...
+  };
+};
 ```
+Could it be arranged in this way to allow for easier customization of the `services.sourcehut.settings` sub-services options that would correspond with the nginx virtualHosts settings?  With the current module format, the build will fail with each nginx fqdn/port config that doesn't match up with this module's default.  And then from there, build all of the proper `origin = ${service-fqdn}` (within config.ini) and `services.nginx.virtualHosts.${service-fqdn}.locations."/".port = ${service-port}` (within nixos config) etc.
+
+It was the first time I've enabled modules in the form of `services.sourcehut.services = []` and having the settings for each of those under `services.sourcehut.settings.<service>`. I think those two pieces should combine along with options for the nginx options including endpoint, ports, etc...
