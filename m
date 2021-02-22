@@ -1,15 +1,33 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "0xKDI" <0xKDI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: specify license
-Date: Mon, 22 Feb 2021 19:21:33 +0000
-Message-ID: <113992.merged.1614021693@nixpkgs.nixlore.dev>
-In-Reply-To: <113992@nixpkgs.nixlore.dev>
-References: <113992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.shapely: fix build
+Date: Mon, 22 Feb 2021 19:24:37 +0000
+Message-ID: <114027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113992
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114027
+X-GitHub-Login: 0xKDI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3343fc6b9414dc16a7b499131d9324b7199ce93.
+
+###### Motivation for this change
+https://hydra.nixos.org/build/137025189
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114027
+base-commit: 7fa79457fb5426334a1c3fc6d6eb4eea33505ab5
