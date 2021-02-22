@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.keep: 2.10 -> 2.10.1
-Date: Mon, 22 Feb 2021 18:06:09 +0000
-Message-ID: <114019.patch.75a3d26d0d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <114019@nixpkgs.nixlore.dev>
-References: <114019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick6: 6.9.11-60 -> 6.9.12-1
+Date: Mon, 22 Feb 2021 18:06:16 +0000
+Message-ID: <113998.rc580468055@nixpkgs.nixlore.dev>
+In-Reply-To: <113998.rc580439923@nixpkgs.nixlore.dev>
+References: <113998@nixpkgs.nixlore.dev> <113998.rc580439923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114019/commits/75a3d26d0d6c7db4c18f09c4b3274027c0e17778
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113998#discussion_r580468055
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/keep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+> @@ -77,7 +77,8 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    meta = with lib; {
+> -    homepage = "http://www.imagemagick.org/";
+> +    homepage = "https://legacy.imagemagick.org/";
+> +    changelog = "https://legacy.imagemagick.org/script/changelog.php";
 
-diff --git a/pkgs/development/python-modules/keep/default.nix b/pkgs/development/python-modules/keep/default.nix
-index 5a70dcb4676d..8b9823b6f031 100644
---- a/pkgs/development/python-modules/keep/default.nix
-+++ b/pkgs/development/python-modules/keep/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "keep";
--  version = "2.10";
-+  version = "2.10.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ce71d14110df197ab5afdbd26a14c0bd266b79671118ae1351835fa192e61d9b";
-+    sha256 = "3abbe445347711cecd9cbb80dab4a0777418972fc14a14e9387d0d2ae4b6adb7";
-   };
- 
-   propagatedBuildInputs = [
+https://imagemagick.org/ is for version 7, https://legacy.imagemagick.org/ for version 6
