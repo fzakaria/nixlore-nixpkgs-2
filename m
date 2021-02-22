@@ -1,31 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick6: 6.9.11-60 -> 6.9.12-1
-Date: Mon, 22 Feb 2021 13:04:00 +0000
-Message-ID: <113998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick6: 6.9.11-60 -> 6.9.12-1
+Date: Mon, 22 Feb 2021 13:04:01 +0000
+Message-ID: <113998.patch.3d5b4a02706d@nixpkgs.nixlore.dev>
+In-Reply-To: <113998@nixpkgs.nixlore.dev>
+References: <113998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113998/commits/3d5b4a02706d02c26e5416a646dc73dc69f1e843
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/113998
-base-commit: 31a050c427138d109a438f99ec0814c4ac9a7909
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index 66ad424253eb..a6b4af7892d6 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -16,13 +16,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "6.9.11-60";
++  version = "6.9.12-1";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = version;
+-    sha256 = "12810882a0kf4zlgyi290z9bjs921m05njbljkjfw6s1hf0mncl0";
++    sha256 = "1s1zr0fqnm9jl1ni07if2klvf2lfg26dgxdbspksq5xdhsxxn841";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+@@ -77,7 +77,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://www.imagemagick.org/";
++    homepage = "https://legacy.imagemagick.org/";
++    changelog = "https://legacy.imagemagick.org/script/changelog.php";
+     description = "A software suite to create, edit, compose, or convert bitmap images";
+     platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.asl20;
