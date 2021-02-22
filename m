@@ -1,27 +1,25 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
-Date: Mon, 22 Feb 2021 17:52:25 +0000
-Message-ID: <114000.rc580458375@nixpkgs.nixlore.dev>
-In-Reply-To: <114000.rc580442233@nixpkgs.nixlore.dev>
-References: <114000@nixpkgs.nixlore.dev> <114000.rc580442233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calc: specify license
+Date: Mon, 22 Feb 2021 17:56:16 +0000
+Message-ID: <113992.rc580461085@nixpkgs.nixlore.dev>
+In-Reply-To: <113992.rc580414721@nixpkgs.nixlore.dev>
+References: <113992@nixpkgs.nixlore.dev> <113992.rc580414721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#discussion_r580458375
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113992#discussion_r580461085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-> @@ -1,64 +1,119 @@
-> [...]
-> +    "dev"
-> +  ];
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.freedesktop.org";
-> +    owner = "plymouth";
-> +    repo = "plymouth";
-> +    rev = "c4ced2a2d70edea7fbb95274aa1d01d95928df1b";
+> diff --git a/pkgs/applications/science/math/calc/default.nix b/pkgs/applications/science/math/calc/default.nix
+> @@ -41,7 +41,9 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "C-style arbitrary precision calculator";
+>      homepage = "http://www.isthe.com/chongo/tech/comp/calc/";
+> -    license = licenses.lgpl21Only;
+> +    # The licensing situation depends on readline (see section 3 of the LGPL)
+> +    # If linked against readline then GPLv2 otherwise LGPLv2.1
+> +    license = with licenses; [ gpl2Only lgpl21Only ];
 
-It’s the commit where [!125 Use fallback image if BGRT is not supported](https://gitlab.freedesktop.org/plymouth/plymouth/-/merge_requests/125) was merged.
+This make much more sense. Thanks.
