@@ -1,32 +1,30 @@
-From: "Andy Richardson" <andy.john.richardson@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/misc/vscode-extensions/default.nix
-Date: Mon, 22 Feb 2021 09:49:16 +0000
-Message-ID: <113984.patch.b06cc178e101@nixpkgs.nixlore.dev>
-In-Reply-To: <113984@nixpkgs.nixlore.dev>
-References: <113984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.3 -> 3.1.3
+Date: Mon, 22 Feb 2021 09:49:51 +0000
+Message-ID: <113731.c783245541@nixpkgs.nixlore.dev>
+In-Reply-To: <113731@nixpkgs.nixlore.dev>
+References: <113731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113984/commits/b06cc178e1014a534a09fe3f86c8d381de1a83aa
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113731#issuecomment-783245541
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/misc/vscode-extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > > NOTE: I'm not sure if adding libsecret directly to buildinputs is a good idea, but it was the way I managed to compile and use the package.
+> > 
+> > 
+> > Why should it be a bad idea?
+> 
+> Is more a question than an affirmative, we already have this line:
+> 
+> ```nix
+>   qtWrapperArgs = [
+>     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
+>   ];
+> ```
+> 
+> And I tried to mess with it to make ld find libsecret but didn't work, the first time I put it in buildInputs it worked.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 33fe7f729e25..b3128428a9db 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -225,7 +225,7 @@ let
-           version = "2.1.64";
-           sha256 = "sha256-qsL1vWiEAYeWkMDNSrr1yzg0QxroEQQeznoDL3Ujy/o=";
-         };
--        meta = {
-+        meta = with lib; {
-           license = licenses.mit;
-         };
-       };
+I don't understand qt well, but maybe the `qtWrapperArgs` can be dropped now?
