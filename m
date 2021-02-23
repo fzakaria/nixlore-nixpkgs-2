@@ -1,70 +1,94 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_scala=5F2=5F13:_2.13.4_=E2=86=92_2.13.5?=
-Date: Tue, 23 Feb 2021 16:26:50 +0000
-Message-ID: <114135.patch.dae9c71893f6@nixpkgs.nixlore.dev>
-In-Reply-To: <114135@nixpkgs.nixlore.dev>
-References: <114135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libcdr: fix build
+Date: Tue, 23 Feb 2021 16:43:40 +0000
+Message-ID: <114084.c784339343@nixpkgs.nixlore.dev>
+In-Reply-To: <114084@nixpkgs.nixlore.dev>
+References: <114084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114135/commits/dae9c71893f62fb84dc95d9842d11f01e27fbd2c
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114084#issuecomment-784339343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/scala/2.x.nix | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
-index d3fa31ddd94b..93eff278dc09 100644
---- a/pkgs/development/compilers/scala/2.x.nix
-+++ b/pkgs/development/compilers/scala/2.x.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, makeWrapper, jre, gnugrep, coreutils, nixosTests
-+{ stdenv, lib, fetchurl, makeWrapper, jre, gnugrep, coreutils
- , writeScript, common-updater-scripts, git, gnused, nix, nixfmt, majorVersion }:
- 
- with lib;
-@@ -26,8 +26,8 @@ let
-     };
- 
-     "2.13" = {
--      version = "2.13.4";
--      sha256 = "1alcnzmxga00nsvgy8yky91zw5b4q0xg2697vrrdgjlglpxiqwdw";
-+      version = "2.13.5";
-+      sha256 = "1ah5rw6xqksiayi5i95r3pcff961q71ilishzn2kmg673z0j2b7d";
-       pname = "scala_2_13";
-     };
-   };
-@@ -49,20 +49,22 @@ stdenv.mkDerivation rec {
-   buildInputs = [ makeWrapper ];
- 
-   installPhase = ''
--      mkdir -p $out
--      rm bin/*.bat
--      mv * $out
--      # put docs in correct subdirectory
--      mkdir -p $out/share/doc
--      mv $out/doc $out/share/doc/${name}
--      mv $out/man $out/share/man
-+    runHook preInstall
-+    mkdir -p $out
-+    rm bin/*.bat
-+    mv * $out
-+    # put docs in correct subdirectory
-+    mkdir -p $out/share/doc
-+    mv $out/doc $out/share/doc/${name}
-+    mv $out/man $out/share/man
-     for p in $(ls $out/bin/) ; do
-         wrapProgram $out/bin/$p \
-           --prefix PATH ":" ${coreutils}/bin \
-           --prefix PATH ":" ${gnugrep}/bin \
-           --prefix PATH ":" ${jre}/bin \
-           --set JAVA_HOME ${jre}
--      done
-+    done
-+    runHook postInstall
-   '';
- 
-   doInstallCheck = true;
+Result of `nixpkgs-review pr 114084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- gnome3.gnome-documents
+
+  7 packages failed to build and already failed to build on hydra master:
+
+- (gnome3.gnome_session): log was empty
+- (gnome3.gnome_shell): log was empty
+- (gnome3.gnome_terminal): log was empty
+- (gnome3.gnome-tweak-tool): log was empty
+- (libreoffice-still-unwrapped): log was empty
+- spring: log was empty
+- springLobby: log was empty
+
+  33 packages failed to build and are new build failures:
+
+- adapta-gtk-theme: log was empty
+- asciidoc-full: log was empty
+- asciidoc-full-with-plugins: log was empty
+- btrbk: log was empty
+- ccache: log was empty
+- ccacheStdenv: log was empty
+- ccacheWrapper: log was empty
+- chrome-gnome-shell: log was empty
+- cinnamon.cinnamon-screensaver: log was empty
+- clevis: log was empty
+- disorderfs: log was empty
+- emojione: log was empty
+- gnome3.gnome-session: log was empty
+- gnome3.gnome-shell: log was empty
+- gnome3.gnome-terminal: log was empty
+- gnome3.gnome-tweaks: log was empty
+- gnome3.pomodoro: log was empty
+- gnomeExtensions.easyScreenCast: log was empty
+- gnomeExtensions.gsconnect: log was empty
+- gnomeExtensions.night-theme-switcher: log was empty
+- herbstluftwm: log was empty
+- libreoffice-fresh: log was empty
+- libreoffice-fresh-unwrapped: log was empty
+- libreoffice-qt: log was empty
+- libreoffice-still: log was empty
+- libreoffice-unwrapped: log was empty
+- luksmeta: log was empty
+- odpdown: log was empty
+- pantheon.elementary-session-settings: log was empty
+- rep: log was empty
+- tang: log was empty
+- udiskie: log was empty
+- unoconv: log was empty
+
+21 packages built:
+
+- arc-theme
+- arx-libertatis
+- bibata-cursors
+- bibata-cursors-translucent
+- bibata-extra-cursors
+- capitaine-cursors
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- dblatexFull
+- fim
+- inkscape
+- inkscape-with-extensions
+- iso-flags
+- libcdr
+- mate.mate-utils
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- plata-theme
+- pop-gtk-theme
+- wpa_supplicant_gui
+
+Failures are due to python3.8-SQLAlchemy but libcdr builds now.
