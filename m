@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pure-maps: init at 2.6.0
-Date: Tue, 23 Feb 2021 06:05:27 +0000
-Message-ID: <107836.rc580787485@nixpkgs.nixlore.dev>
-In-Reply-To: <107836.patch.e9fe70c13ed5@nixpkgs.nixlore.dev>
-References: <107836@nixpkgs.nixlore.dev> <107836.patch.e9fe70c13ed5@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 10:17:51 +0000
+Message-ID: <107836.rc580915030@nixpkgs.nixlore.dev>
+In-Reply-To: <107836.rc580787485@nixpkgs.nixlore.dev>
+References: <107836@nixpkgs.nixlore.dev> <107836.rc580787485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836#discussion_r580787485
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107836#discussion_r580915030
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitHub {
 > +    owner = "rinigus";
 
-I don't feel great about putting a fork of an active project info global namespace. If the difference between the two is just a few commits and they make sense to cherry pick we should probably just use upstream and pick them.
+I've replaced it with the upstream version (Turns out there aren't any relevant differences)
