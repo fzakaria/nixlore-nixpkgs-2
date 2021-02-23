@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "heroku-miraheze" <heroku-miraheze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] trafficserver: init at 9.0.0
-Date: Tue, 23 Feb 2021 14:19:52 +0000
-Message-ID: <114116.c784235915@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 14:20:32 +0000
+Message-ID: <114116.c784236335@nixpkgs.nixlore.dev>
 In-Reply-To: <114116@nixpkgs.nixlore.dev>
 References: <114116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114116#issuecomment-784235915
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114116#issuecomment-784236335
+X-GitHub-Login: heroku-miraheze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Done. When the last check is ended, merge it.
-
-Nope. The bot is not a final arbiter of code quality.
+But we need Traffic Server in NixPkgs.
