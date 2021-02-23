@@ -1,15 +1,27 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/nebula: add basic module
-Date: Mon, 22 Feb 2021 04:19:03 +0000
-Message-ID: <111518.c783065788@nixpkgs.nixlore.dev>
-In-Reply-To: <111518@nixpkgs.nixlore.dev>
-References: <111518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.20.5 -> 3.20.11
+Date: Tue, 23 Feb 2021 00:11:54 +0000
+Message-ID: <111535.c783771062@nixpkgs.nixlore.dev>
+In-Reply-To: <111535@nixpkgs.nixlore.dev>
+References: <111535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518#issuecomment-783065788
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111535#issuecomment-783771062
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the comments, @aanderse. @numinit suggested some other improvements to me based on your refactor. I'm expecting to have some time to take the feedback later this week.
+```
+$ nix-shell -p hplip --command 'hp-setup'
+
+HP Linux Imaging and Printing System (ver. 3.20.11)
+Printer/Fax Setup Utility ver. 9.0
+
+Copyright (c) 2001-18 HP Development Company, LP
+This software comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to distribute it
+under certain conditions. See COPYING file for more details.
+
+error: No module named 'PyQt5.sip'
+```
