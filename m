@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: 0.4.6 -> 0.4.7
-Date: Tue, 23 Feb 2021 06:38:45 +0000
-Message-ID: <114079.patch.5274094073d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.6 -> 0.4.7
+Date: Tue, 23 Feb 2021 07:23:58 +0000
+Message-ID: <114079.c783970147@nixpkgs.nixlore.dev>
 In-Reply-To: <114079@nixpkgs.nixlore.dev>
 References: <114079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114079/commits/5274094073d1e42977f62412e6e89dda5bec43c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114079#issuecomment-783970147
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 114079` at 52740940 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 98fb6e69be51..838cdf075bd9 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang-nursery";
-     repo = "mdBook";
-     rev = "v${version}";
--    sha256 = "sha256-cS2fME3X8bFmEz6czoL+2ZFbflJP58+lIeC5SVleCNg=";
-+    sha256 = "sha256-51S4I1YIbdgXkhuT7KnhJe71nGCQmr9JmuGtp7Bcxqo=";
-   };
- 
--  cargoSha256 = "sha256-iuJyprLp6HofcdH0NgNK2Vl+1FtdAvZPcltPUb5B2XU=";
-+  cargoSha256 = "sha256-2kBJcImytsSd7Q0kj1bsP/NXxyy2Pr8gHb8iNf6h3/4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+  5 packages built:
+
+- hydra-unstable <https://gist.github.com/fb5fb6578e666acdb5f07d66a591a1c3>
+- mdbook <https://gist.github.com/1149165aecd730460113c20ef16ca100>
+- nix-update <https://gist.github.com/a2ad45dd0f3df57e92dde938ab69822b>
+- nixFlakes <https://gist.github.com/93d5ea427801a49ffd4ff3f710673363> (nixUnstable)
+- nixpkgs-review <https://gist.github.com/6b0037bc9e5a8a9367aecd8cebcdd557>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `darwin`.
+Near pkgs/tools/text/mdbook/default.nix:1:61:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, darwin }:
+  |                                                             ^
+```
