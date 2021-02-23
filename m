@@ -1,32 +1,41 @@
-From: "rdk31" <rdk31@users.noreply.github.com>
+From: "rdk31" <rdk31@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.rubbersheep.gi: init at 0.2.11
-Date: Tue, 23 Feb 2021 17:10:39 +0000
-Message-ID: <114146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.rubbersheep.gi: init at 0.2.11
+Date: Tue, 23 Feb 2021 17:10:40 +0000
+Message-ID: <114146.patch.d84d31b9701c@nixpkgs.nixlore.dev>
+In-Reply-To: <114146@nixpkgs.nixlore.dev>
+References: <114146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114146/commits/d84d31b9701cd6ccdccde9f026903bfad6b3c9cd
 X-GitHub-Login: rdk31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [gi](https://marketplace.visualstudio.com/items?itemName=rubbersheep.gi) extension to Visual Studio Code
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114146
-base-commit: 74b34f4a1705763fff52febb9648ac6dc6d9e953
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index f47786e80db3..c216301bfb29 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -607,6 +607,18 @@ let
+         };
+       };
+ 
++      rubbersheep.gi = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "gi";
++          publisher = "rubbersheep";
++          version = "0.2.11";
++          sha256 = "0j9k6wm959sziky7fh55awspzidxrrxsdbpz1d79s5lr5r19rs6j";
++        };
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
++
+       ryu1kn.partial-diff = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "partial-diff";
