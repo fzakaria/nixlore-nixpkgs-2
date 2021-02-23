@@ -1,41 +1,33 @@
-From: "rdk31" <rdk31@protonmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.rubbersheep.gi: init at 0.2.11
-Date: Tue, 23 Feb 2021 17:10:40 +0000
-Message-ID: <114146.patch.d84d31b9701c@nixpkgs.nixlore.dev>
-In-Reply-To: <114146@nixpkgs.nixlore.dev>
-References: <114146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argus-clients: Fix build, build client tools
+Date: Tue, 23 Feb 2021 17:22:41 +0000
+Message-ID: <114147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114146/commits/d84d31b9701cd6ccdccde9f026903bfad6b3c9cd
-X-GitHub-Login: rdk31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114147
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
+- Fix build
+- Influde `libnsl` so the client tools can be built
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index f47786e80db3..c216301bfb29 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -607,6 +607,18 @@ let
-         };
-       };
- 
-+      rubbersheep.gi = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "gi";
-+          publisher = "rubbersheep";
-+          version = "0.2.11";
-+          sha256 = "0j9k6wm959sziky7fh55awspzidxrrxsdbpz1d79s5lr5r19rs6j";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       ryu1kn.partial-diff = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "partial-diff";
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114147
+base-commit: eb27b8efd7554cd2f2ee60b632de94fcf04f8d0f
