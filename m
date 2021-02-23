@@ -1,15 +1,17 @@
-From: "felixscheinost" <felixscheinost@users.noreply.github.com>
+From: "Church-" <Church-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk11 (darwin): 11.0.1 -> 11.0.9
-Date: Tue, 23 Feb 2021 19:24:55 +0000
-Message-ID: <112393.c784451368@nixpkgs.nixlore.dev>
-In-Reply-To: <112393@nixpkgs.nixlore.dev>
-References: <112393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
+Date: Tue, 23 Feb 2021 21:10:39 +0000
+Message-ID: <112322.c784515121@nixpkgs.nixlore.dev>
+In-Reply-To: <112322@nixpkgs.nixlore.dev>
+References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112393#issuecomment-784451368
-X-GitHub-Login: felixscheinost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-784515121
+X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think so. The `bazel` issues seem unrelated to this PR, right?
+> @Church- I've posted [here](https://github.com/smallstep/certificates/discussions/493#discussioncomment-395000) the workaround that I use to work with multiple profiles. Basically `alias sssh='ssh -F $(step path)/ssh/config'`
+
+Cool good to know.
