@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: init at 3.1.3.925
-Date: Tue, 23 Feb 2021 23:04:31 +0000
-Message-ID: <114162.rc581453862@nixpkgs.nixlore.dev>
-In-Reply-To: <114162.patch.128a37174f80@nixpkgs.nixlore.dev>
-References: <114162@nixpkgs.nixlore.dev> <114162.patch.128a37174f80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clinfo: 3.0.20.11.20 -> 3.0.21.02.21
+Date: Tue, 23 Feb 2021 23:06:01 +0000
+Message-ID: <114138.r596877936@nixpkgs.nixlore.dev>
+In-Reply-To: <114138@nixpkgs.nixlore.dev>
+References: <114138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114162#discussion_r581453862
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114138#pullrequestreview-596877936
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    wrapProgram $out/bin/workspacesclient \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
-> +      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
-> +      --set GIO_EXTRA_MODULES "${glib-networking.out}/lib/gio/modules"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Client for Amazon WorkSpaces, a managed, secure Desktop-as-a-Service (DaaS) solution.";
+Approved.
 
-```suggestion
-    description = "Client for Amazon WorkSpaces, a managed, secure Desktop-as-a-Service (DaaS) solution";
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114138#issuecomment-784575998)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-114138]$ ./results/clinfo/bin/clinfo -h
+clinfo version 3.0.21.02.21
+Display properties of all available OpenCL platforms and devices
+Usage: clinfo [options ...]
+[...]
 ```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
