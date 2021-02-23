@@ -1,30 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "heroku-miraheze" <heroku-miraheze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coq=5F8=5F13:_8.13.0_=E2=86=92_8.13.1?=
-Date: Tue, 23 Feb 2021 09:25:06 +0000
-Message-ID: <114089.patch.e5ca0971f7ef@nixpkgs.nixlore.dev>
-In-Reply-To: <114089@nixpkgs.nixlore.dev>
-References: <114089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trafficserver: init at 9.0.0
+Date: Tue, 23 Feb 2021 09:35:59 +0000
+Message-ID: <114090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114089/commits/e5ca0971f7ef055790db857625b4bb0a84a5dc42
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114090
+X-GitHub-Login: heroku-miraheze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/coq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Traffic Server
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 62600ea90c20..8713abe4bcff 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -42,6 +42,7 @@ let
-    "8.12.1".sha256     = "1rkcyjjrzcqw9xk93hsq0vvji4f8r5iq0f739mghk60bghkpnb7q";
-    "8.12.2".sha256     = "18gscfm039pqhq4msq01nraig5dm9ab98bjca94zldf8jvdv0x2n";
-    "8.13.0".sha256     = "0sjbqmz6qcvnz0hv87xha80qbhvmmyd675wyc5z4rgr34j2l1ymd";
-+   "8.13.1".sha256     = "0xx2ns84mlip9bg2mkahy3pmc5zfcgrjxsviq9yijbzy1r95wf0n";
-   };
-   releaseRev = v: "V${v}";
-   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114090
+base-commit: 3642025e5ed26c228d832a78137da4bf71bad2ad
