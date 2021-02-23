@@ -1,47 +1,38 @@
 From: "Alwin Berger" <alwin.berger@tu-dortmund.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] io: add static linking
-Date: Tue, 23 Feb 2021 20:36:14 +0000
-Message-ID: <114168.patch.b01f6c43aff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] io: 2015.11.11 -> 2017.09.06
+Date: Tue, 23 Feb 2021 20:36:15 +0000
+Message-ID: <114168.patch.56201edbce7d@nixpkgs.nixlore.dev>
 In-Reply-To: <114168@nixpkgs.nixlore.dev>
 References: <114168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168/commits/b01f6c43aff4a675ab408fe3a7a2a84fc306e593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168/commits/56201edbce7d0f6ca1f29512fa0ccd97037fe3a1
 X-GitHub-Login: alwinber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When executing the programm the libraries were relinking to libm.so and
-segfaulting
-Since the libs in question are all <1MB when staticly linked this seemed like an easy workaround
-To find future regression the interpreter will be called in
-installCheckPhase
-
-io: add install check
 ---
- pkgs/development/interpreters/io/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/interpreters/io/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
-index 3b2cb9a57ac8..d1f4ac02fc85 100644
+index d1f4ac02fc85..8f8377460171 100644
 --- a/pkgs/development/interpreters/io/default.nix
 +++ b/pkgs/development/interpreters/io/default.nix
-@@ -40,6 +40,17 @@ stdenv.mkDerivation {
-     sed -ie \
-           "s/add_subdirectory(addons)/#add_subdirectory(addons)/g" \
-           CMakeLists.txt
-+    # Bind Libs STATIC to avoid a segfault when relinking
-+    sed -i 's/basekit SHARED/basekit STATIC/' libs/basekit/CMakeLists.txt
-+    sed -i 's/garbagecollector SHARED/garbagecollector STATIC/' libs/garbagecollector/CMakeLists.txt
-+    sed -i 's/coroutine SHARED/coroutine STATIC/' libs/coroutine/CMakeLists.txt
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    $out/bin/io
-+    $out/bin/io_static
-   '';
+@@ -5,12 +5,12 @@
+ }:
  
-   # for gcc5; c11 inline semantics breaks the build
+ stdenv.mkDerivation {
+-  name = "io-2015.11.11";
++  name = "io-2017.09.06";
+   src = fetchFromGitHub {
+     owner = "stevedekorte";
+     repo = "io";
+-    rev = "1fc725e0a8635e2679cbb20521f4334c25273caa";
+-    sha256 = "0ll2kd72zy8vf29sy0nnx3awk7nywpwpv21rvninjjaqkygrc0qw";
++    rev = "b8a18fc199758ed09cd2f199a9bc821f6821072a";
++    sha256 = "07rg1zrz6i6ghp11cm14w7bbaaa1s8sb0y5i7gr2sds0ijlpq223";
+   };
+ 
+   patches = [
