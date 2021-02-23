@@ -1,38 +1,33 @@
-From: "Alwin Berger" <alwin.berger@tu-dortmund.de>
+From: "Alwin Berger" <50980804+alwinber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] io: 2015.11.11 -> 2017.09.06
-Date: Tue, 23 Feb 2021 20:36:15 +0000
-Message-ID: <114168.patch.56201edbce7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] io: switch to pname
+Date: Tue, 23 Feb 2021 20:36:16 +0000
+Message-ID: <114168.patch.96876f1e9abe@nixpkgs.nixlore.dev>
 In-Reply-To: <114168@nixpkgs.nixlore.dev>
 References: <114168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168/commits/56201edbce7d0f6ca1f29512fa0ccd97037fe3a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168/commits/96876f1e9abe7967b99e0c5c571b15497be76492
 X-GitHub-Login: alwinber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/interpreters/io/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/io/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
-index d1f4ac02fc85..8f8377460171 100644
+index 8f8377460171..48462a333bcb 100644
 --- a/pkgs/development/interpreters/io/default.nix
 +++ b/pkgs/development/interpreters/io/default.nix
-@@ -5,12 +5,12 @@
+@@ -5,7 +5,8 @@
  }:
  
  stdenv.mkDerivation {
--  name = "io-2015.11.11";
-+  name = "io-2017.09.06";
+-  name = "io-2017.09.06";
++  pname = "io";
++  version = "2017.09.06";
    src = fetchFromGitHub {
      owner = "stevedekorte";
      repo = "io";
--    rev = "1fc725e0a8635e2679cbb20521f4334c25273caa";
--    sha256 = "0ll2kd72zy8vf29sy0nnx3awk7nywpwpv21rvninjjaqkygrc0qw";
-+    rev = "b8a18fc199758ed09cd2f199a9bc821f6821072a";
-+    sha256 = "07rg1zrz6i6ghp11cm14w7bbaaa1s8sb0y5i7gr2sds0ijlpq223";
-   };
- 
-   patches = [
