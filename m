@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf: 3.14.0 -> 3.15.1
-Date: Tue, 23 Feb 2021 11:41:53 +0000
-Message-ID: <114063.c784141403@nixpkgs.nixlore.dev>
-In-Reply-To: <114063@nixpkgs.nixlore.dev>
-References: <114063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-1.8: fix CVE-2016-8605
+Date: Tue, 23 Feb 2021 11:42:03 +0000
+Message-ID: <114093.rc580967974@nixpkgs.nixlore.dev>
+In-Reply-To: <114093.rc580957279@nixpkgs.nixlore.dev>
+References: <114093@nixpkgs.nixlore.dev> <114093.rc580957279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114063#issuecomment-784141403
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114093#discussion_r580967974
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, please reopen the pull request to restart CI
+> diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
+> @@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+>      libtool
+>    ];
+>  
+> -  patches = [ ./cpp-4.5.patch ];
+> +  patches = [ ./cpp-4.5.patch ./CVE-2016-8605.patch ];
+
+Done. Thank you for your review!
