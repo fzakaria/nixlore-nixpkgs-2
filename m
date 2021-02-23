@@ -1,59 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.blackjax: fix build with jax>=0.12.1
-Date: Wed, 18 Nov 2026 14:23:49 +0000
-Message-ID: <589937.patch.d77d67b53a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <589937@nixpkgs.nixlore.dev>
-References: <589937@nixpkgs.nixlore.dev>
+Subject: nixpkg-provided OpenBLAS seems completely broken
+Date: Tue, 23 Feb 2021 01:43:04 +0000
+Message-ID: <114056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/d77d67b53a3c8ce3e4f166c17f8db1a565cea1f5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114056
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/blackjax/default.nix          | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+**Describe the bug**
+Any program trying to use OpenBLAS seems to fail spectacularly.
 
-diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
-index 3cc6e2e83982..b2de3a474bde 100644
---- a/pkgs/development/python-modules/blackjax/default.nix
-+++ b/pkgs/development/python-modules/blackjax/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   setuptools,
-@@ -38,6 +39,17 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-IyWZbmYIPqvvex1gHkYsFb4gtNLCERXv+UkbvKfGwec=";
-   };
- 
-+  patches = [
-+    # Fix SMC tests with jax>=0.12.1 (jnp.nan_to_num fix, jax-ml/jax#42406)
-+    # https://github.com/blackjax-devs/blackjax/pull/1074
-+    (fetchpatch {
-+      name = "fix-test_compute_log_persistent_weights.patch";
-+      url = "https://github.com/blackjax-devs/blackjax/commit/0d71e43e846d1acc2d1b4512c3f808f65866bdea.patch";
-+      includes = [ "tests/smc/test_persistent_sampling.py" ];
-+      hash = "sha256-QSP8bM14wRRnd4ngxBKzzSo3sy4L10ibUX11rEA+d3M=";
-+    })
-+  ];
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -105,6 +117,10 @@ buildPythonPackage (finalAttrs: {
-     "test_restart_after_reset_matches_fresh_accumulation"
-     "test_skips_first_offset_steps"
-     "test_split_pop_k1_degenerate"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # AssertionError: Not equal to tolerance rtol=1e-06, atol=1e-06 (since jax 0.12.1)
-+    "test_length_floor_accumulator_and_power_iteration_recover_planted_eigenvalue"
-   ];
- 
-   pythonImportsCheck = [ "blackjax" ];
+**To Reproduce**
+I made a reproduction repository [here](https://github.com/Fuuzetsu/broken-nix-openblas/tree/bcc7568096dd82f7a5463ade7383424de465c5ac). Please see the README.
+
+Roughly:
+Steps to reproduce the behavior:
+1. Write any program that uses libopenblas.so: I proved a trivial fortran program in the repro to avoid any FFI weirdness.
+2. Try run it, get strange result or segfault.
+3. Build your own libopenblas.so, run the exact same program with it instead (via LD_LIBRARY_PATH): get the expected result.
+
+**Expected behavior**
+No segfault, no strange behaviour.
+
+**Additional context**
+I have tried building the nixpkgs-defined OpenBLAS myself when I tried adding debug symbols and the result was the same: so perhaps it is not a hydra problem or anything like that but the definition problem.
+
+**Notify maintainers**
+@ttuegel 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.99, NixOS, 21.05.git.6739ee70216 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-17.09.3269.14f9ee66e63"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+I have also tried on an Ubuntu bionic system with nix-provided OpenBLAS with the exact same result. I have initially found the issue on OpenBLAS 0.3.10. After updating to 0.3.13 (most recent) via newer nixpkgs, no improvement. The issue was initially found through a completely different program that was found to work well on MacOS, Ubuntu, Debian but failed with nixpkgs-provided OpenBLAS.
+
+Maintainer information:
+```yaml
+- openblas
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114056
