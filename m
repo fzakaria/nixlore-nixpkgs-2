@@ -1,32 +1,41 @@
-From: "rdk31" <rdk31@users.noreply.github.com>
+From: "rdk31" <rdk31@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.usernamehw.errorlens: init at 3.2.4
-Date: Tue, 23 Feb 2021 17:24:36 +0000
-Message-ID: <114149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.usernamehw.errorlens: init at 3.2.4
+Date: Tue, 23 Feb 2021 17:24:37 +0000
+Message-ID: <114149.patch.ed3475b4deb2@nixpkgs.nixlore.dev>
+In-Reply-To: <114149@nixpkgs.nixlore.dev>
+References: <114149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114149/commits/ed3475b4deb2bb064b696ab8ea6829d9ecfc0998
 X-GitHub-Login: rdk31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [Error Lens](https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens) extension to Visual Studio Code
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114149
-base-commit: 87645e0250aec3b64cace2858fbebc6265e7aa04
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index f47786e80db3..c6296e106fac 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -727,6 +727,18 @@ let
+         };
+       };
+ 
++      usernamehw.errorlens = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "errorlens";
++          publisher = "usernamehw";
++          version = "3.2.4";
++          sha256 = "0caxmf6v0s5kgp6cp3j1kk7slhspjv5kzhn4sq3miyl5jkrn95kx";
++        };
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
++
+       vadimcn.vscode-lldb = callPackage ./vscode-lldb { };
+ 
+       vincaslt.highlight-matching-tag = buildVscodeMarketplaceExtension {
