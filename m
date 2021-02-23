@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticker: 3.1.7 -> 3.1.8
-Date: Tue, 23 Feb 2021 15:21:48 +0000
-Message-ID: <114107.c784278562@nixpkgs.nixlore.dev>
-In-Reply-To: <114107@nixpkgs.nixlore.dev>
-References: <114107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv/check-meta: change to allowlist and blocklist
+Date: Tue, 23 Feb 2021 15:25:18 +0000
+Message-ID: <114127.merged.1614093918@nixpkgs.nixlore.dev>
+In-Reply-To: <114127@nixpkgs.nixlore.dev>
+References: <114127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114107#issuecomment-784278562
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114127
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Adding the version to the output would be nice.
-
-@fabaff yes. can you create an issue for that?
+Merged into master as 4b10920ed1d3f386e969260fafe6c01766c5d195.
