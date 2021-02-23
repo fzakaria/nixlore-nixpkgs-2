@@ -1,19 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {partition-manager,libsForQt5.kpmcore}: 3.3.1 -> 4.2.0 and fix build
-Date: Tue, 23 Feb 2021 19:52:21 +0000
-Message-ID: <114016.r596738530@nixpkgs.nixlore.dev>
-In-Reply-To: <114016@nixpkgs.nixlore.dev>
-References: <114016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
+Date: Tue, 23 Feb 2021 19:54:18 +0000
+Message-ID: <113994.rc581344176@nixpkgs.nixlore.dev>
+In-Reply-To: <113994.rc581262864@nixpkgs.nixlore.dev>
+References: <113994@nixpkgs.nixlore.dev> <113994.rc581262864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114016#pullrequestreview-596738530
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r581344176
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +
+> +      dataDir = mkOption {
+> +        type = types.str;
+> +        default = "calibre-web";
+> +        description = ''
+> +          The directory below <filename>/var/lib</filename> where Calibre-Web stores its data.
+> +        '';
+> +      };
 
-This makes kpmcore build again on master. Tested on Plasma.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+One can argue that it's easy to make a bind mount if necessary.
