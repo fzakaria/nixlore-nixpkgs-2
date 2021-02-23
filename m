@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pragha: 1.3.4 -> 1.3.99.1
-Date: Tue, 23 Feb 2021 08:43:32 +0000
-Message-ID: <114086.patch.73494c7c9f16@nixpkgs.nixlore.dev>
-In-Reply-To: <114086@nixpkgs.nixlore.dev>
-References: <114086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 13.8.0 -> 13.9.0
+Date: Tue, 23 Feb 2021 08:56:38 +0000
+Message-ID: <114087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114086/commits/73494c7c9f168a1304c23b2c9625acba6364d021
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114087
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pragha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/pragha/default.nix b/pkgs/applications/audio/pragha/default.nix
-index bc6ef526ea7b..da5a64f708eb 100644
---- a/pkgs/applications/audio/pragha/default.nix
-+++ b/pkgs/applications/audio/pragha/default.nix
-@@ -36,13 +36,13 @@ assert withLastfm -> withCD;
- 
- mkDerivation rec {
-   pname = "pragha";
--  version = "1.3.4";
-+  version = "1.3.99.1";
- 
-   src = fetchFromGitHub {
-     owner = "pragha-music-player";
-     repo = "pragha";
-     rev = "v${version}";
--    sha256 = "sha256:0n8gx8amg5l9g4w7s4agjf8mlmpgjydgzx3vryp9lzzs9xrd5vqh";
-+    sha256 = "sha256-C4zh2NHqP4bwKMi5s+3AfEtKqxRlzL66H8OyNonGzxE=";
-   };
- 
-   nativeBuildInputs = [
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v13.9.0/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @bachp @zimbatm @globin @dlouzan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114087
+base-commit: ea395846971659c9fd01d82c76ae863badb07149
