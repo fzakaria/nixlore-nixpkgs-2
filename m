@@ -1,17 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "maraino" <maraino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Tue, 23 Feb 2021 18:32:31 +0000
-Message-ID: <112322.c784418505@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 19:00:22 +0000
+Message-ID: <112322.c784436145@nixpkgs.nixlore.dev>
 In-Reply-To: <112322@nixpkgs.nixlore.dev>
 References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-784418505
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-784436145
+X-GitHub-Login: maraino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Church- I think it's fine if you do it like that first and if somebody has another/better proposal I think this should be possible to change.
-
-This PR should be ready to merge then again.
+@Church- I've posted [here](https://github.com/smallstep/certificates/discussions/493#discussioncomment-395000) the workaround that I use to work with multiple profiles. Basically `alias sssh='ssh -F $(step path)/ssh/config'`
