@@ -1,108 +1,79 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox: 85.0.2 -> 86.0
-Date: Tue, 23 Feb 2021 17:37:05 +0000
-Message-ID: <114152.patch.059e818b2f11@nixpkgs.nixlore.dev>
-In-Reply-To: <114152@nixpkgs.nixlore.dev>
-References: <114152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] guile-1.8: fix CVE-2016-8605
+Date: Tue, 23 Feb 2021 17:38:38 +0000
+Message-ID: <114153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152/commits/059e818b2f11e81edf4168052d978f93a00a935e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114153
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/firefox/common.nix    |  3 ++-
- .../firefox/env_var_for_system_dir-ff85.patch |  6 ++++++
- .../firefox/env_var_for_system_dir-ff86.patch | 21 +++++++++++++++++++
- .../firefox/env_var_for_system_dir.patch      |  6 ------
- .../networking/browsers/firefox/packages.nix  |  4 ++--
- 5 files changed, 31 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff85.patch
- create mode 100644 pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch
- delete mode 100644 pkgs/applications/networking/browsers/firefox/env_var_for_system_dir.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index fb340ee1acee..732f9fa08720 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -120,8 +120,9 @@ buildStdenv.mkDerivation ({
-   inherit src unpackPhase meta;
- 
-   patches = [
--    ./env_var_for_system_dir.patch
-   ] ++
-+  lib.optional (lib.versionOlder ffversion "86") ./env_var_for_system_dir-ff85.patch ++
-+  lib.optional (lib.versionAtLeast ffversion "86") ./env_var_for_system_dir-ff86.patch ++
-   lib.optional (lib.versionOlder ffversion "83") ./no-buildconfig-ffx76.patch ++
-   lib.optional (lib.versionAtLeast ffversion "84") ./no-buildconfig-ffx84.patch ++
-   lib.optional (ltoSupport && lib.versionOlder ffversion "84") ./lto-dependentlibs-generation-ffx83.patch ++
-diff --git a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff85.patch b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff85.patch
-new file mode 100644
-index 000000000000..18d31356989a
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff85.patch
-@@ -0,0 +1,6 @@
-+--- a/toolkit/xre/nsXREDirProvider.cpp        2019-02-28 21:00:14.157543388 +0100
-++++ b/toolkit/xre/nsXREDirProvider.cpp   2019-02-28 21:01:28.731128320 +0100
-+@@ -302 +302,2 @@
-+-  rv = NS_NewNativeLocalFile(dirname, false, getter_AddRefs(localDir));
-++  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
-++  rv = NS_NewNativeLocalFile((pathVar && *pathVar) ? nsDependentCString(pathVar) : reinterpret_cast<const nsCString&>(dirname), false, getter_AddRefs(localDir));
-diff --git a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch
-new file mode 100644
-index 000000000000..f7a9cb773455
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch
-@@ -0,0 +1,21 @@
-+diff -r 22fc47c968f2 toolkit/xre/nsXREDirProvider.cpp
-+--- a/toolkit/xre/nsXREDirProvider.cpp	Mon Dec 14 15:09:17 2020 +0000
-++++ b/toolkit/xre/nsXREDirProvider.cpp	Tue Feb 23 23:38:56 2021 +0100
-+@@ -11,6 +11,7 @@
-+ 
-+ #include "jsapi.h"
-+ #include "xpcpublic.h"
-++#include "prenv.h"
-+ 
-+ #include "nsIAppStartup.h"
-+ #include "nsIFile.h"
-+@@ -305,7 +306,8 @@
-+       "/usr/lib/mozilla"_ns
-+ #    endif
-+       ;
-+-  rv = NS_NewNativeLocalFile(dirname, false, getter_AddRefs(localDir));
-++  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
-++  rv = NS_NewNativeLocalFile((pathVar && *pathVar) ? nsDependentCString(pathVar) : reinterpret_cast<const nsCString&>(dirname), false, getter_AddRefs(localDir));
-+ #  endif
-+ 
-+   if (NS_SUCCEEDED(rv)) {
-diff --git a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir.patch b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir.patch
-deleted file mode 100644
-index 18d31356989a..000000000000
---- a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir.patch
-+++ /dev/null
-@@ -1,6 +0,0 @@
----- a/toolkit/xre/nsXREDirProvider.cpp        2019-02-28 21:00:14.157543388 +0100
--+++ b/toolkit/xre/nsXREDirProvider.cpp   2019-02-28 21:01:28.731128320 +0100
--@@ -302 +302,2 @@
---  rv = NS_NewNativeLocalFile(dirname, false, getter_AddRefs(localDir));
--+  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
--+  rv = NS_NewNativeLocalFile((pathVar && *pathVar) ? nsDependentCString(pathVar) : reinterpret_cast<const nsCString&>(dirname), false, getter_AddRefs(localDir));
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 86d91d21e3c9..1bcaecdfbb89 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "85.0.2";
-+    ffversion = "86.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "2m46li5ni1m4xv42h99rn2hhhv2mqy229wihmzxmgvws1rh2h11yf6x2a07akkjrsp2dmwxmmkhmf9dhakgj9i55z5qqi99azyx07df";
-+      sha512 = "f5a7b9aa53e2955e972e30cc62ae64ae955127eab951d7a1102d5ac8a73804982e01b917787c00a6e0a0ed03594567d29a24808271283ef61a9383bc4bb39e3f";
-     };
- 
-     meta = {
+See https://github.com/NixOS/nixpkgs/pull/114093 for original discussion.
+
+Result of `nixpkgs-review pr 114153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  41 packages built:
+
+- adapta-gtk-theme
+- asciidoc-full
+- asciidoc-full-with-plugins
+- ballAndPaddle
+- baresip
+- btrbk
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- chrome-gnome-shell
+- clevis
+- denemo
+- disorderfs
+- drgeo
+- frescobaldi
+- gnome3.gnome-control-center (gnome3.gnome_control_center)
+- gnome3.gnome-session (gnome3.gnome_session)
+- gnome3.gnome-shell (gnome3.gnome_shell)
+- gnome3.gnome-terminal (gnome3.gnome_terminal)
+- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
+- gnome3.pomodoro
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- gnufdisk
+- guile-lint
+- guile_1_8
+- herbstluftwm
+- knightos-kimg
+- knightos-mkrom
+- lilypond
+- lilypond-unstable
+- lilypond-with-fonts
+- luksmeta
+- mcron
+- pantheon.elementary-session-settings
+- slibGuile
+- solfege
+- tang
+- texmacs
+- udiskie
+- webbrowser
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114153
+base-commit: 721312288f7001215a0d482579cd013dec397d16
