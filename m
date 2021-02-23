@@ -1,82 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.twentemilieu: init at 0.3.0
-Date: Tue, 23 Feb 2021 14:29:19 +0000
-Message-ID: <114124.patch.1ef773418c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Tue, 23 Feb 2021 14:29:20 +0000
+Message-ID: <114124.patch.071ca7472c28@nixpkgs.nixlore.dev>
 In-Reply-To: <114124@nixpkgs.nixlore.dev>
 References: <114124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114124/commits/1ef773418c37e332834bf4345d60cd2f2a1ced5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114124/commits/071ca7472c28279a9a33f8c96b66fdbeb82b5ae1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/twentemilieu/default.nix   | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/twentemilieu/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/twentemilieu/default.nix b/pkgs/development/python-modules/twentemilieu/default.nix
-new file mode 100644
-index 000000000000..fb5617321747
---- /dev/null
-+++ b/pkgs/development/python-modules/twentemilieu/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, aiohttp
-+, yarl
-+, aresponses
-+, pytest-asyncio
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "twentemilieu";
-+  version = "0.3.0";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "frenck";
-+    repo = "python-twentemilieu";
-+    rev = "v${version}";
-+    sha256 = "1ff35sh73m2s7fh4d8p2pjwdbfljswr8b8lpcjybz8nsh0286xph";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    yarl
-+  ];
-+
-+  checkInputs = [
-+    aresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "twentemilieu" ];
-+
-+  meta = with lib; {
-+    description = "Python client for Twente Milieu";
-+    homepage = "https://github.com/frenck/python-twentemilieu";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ae605e1d3df..f82485a293c7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8015,6 +8015,8 @@ in {
- 
-   tweepy = callPackage ../development/python-modules/tweepy { };
- 
-+  twentemilieu = callPackage ../development/python-modules/twentemilieu { };
-+
-   twiggy = callPackage ../development/python-modules/twiggy { };
- 
-   twilio = callPackage ../development/python-modules/twilio { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index febfc7fdea75..eccbbf2529df 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -866,7 +866,7 @@
+     "trend" = ps: with ps; [ numpy ];
+     "tts" = ps: with ps; [ aiohttp-cors mutagen ];
+     "tuya" = ps: with ps; [ tuyaha ];
+-    "twentemilieu" = ps: with ps; [ ]; # missing inputs: twentemilieu
++    "twentemilieu" = ps: with ps; [ twentemilieu ];
+     "twilio" = ps: with ps; [ aiohttp-cors twilio ];
+     "twilio_call" = ps: with ps; [ aiohttp-cors twilio ];
+     "twilio_sms" = ps: with ps; [ aiohttp-cors twilio ];
