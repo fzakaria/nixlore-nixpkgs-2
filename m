@@ -1,48 +1,47 @@
 From: "Alwin Berger" <alwin.berger@tu-dortmund.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] io: remove deprecated sysctl.h
-Date: Tue, 23 Feb 2021 20:36:13 +0000
-Message-ID: <114168.patch.c2b65f7f91a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] io: add static linking
+Date: Tue, 23 Feb 2021 20:36:14 +0000
+Message-ID: <114168.patch.b01f6c43aff4@nixpkgs.nixlore.dev>
 In-Reply-To: <114168@nixpkgs.nixlore.dev>
 References: <114168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168/commits/c2b65f7f91a5bf2eb25e0d63b14a425213f628ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168/commits/b01f6c43aff4a675ab408fe3a7a2a84fc306e593
 X-GitHub-Login: alwinber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glibc 2.32 removed <sys/sysctl.h>
-But since it is only required with __CYGWIN__ it can be removed safely
-See related Issues upstream:
-https://github.com/IoLanguage/io/issues/433
-https://github.com/IoLanguage/io/pull/446
+When executing the programm the libraries were relinking to libm.so and
+segfaulting
+Since the libs in question are all <1MB when staticly linked this seemed like an easy workaround
+To find future regression the interpreter will be called in
+installCheckPhase
+
+io: add install check
 ---
- pkgs/development/interpreters/io/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/io/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
-index d0a3b20e5038..3b2cb9a57ac8 100644
+index 3b2cb9a57ac8..d1f4ac02fc85 100644
 --- a/pkgs/development/interpreters/io/default.nix
 +++ b/pkgs/development/interpreters/io/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, zlib, sqlite, gmp, libffi, cairo,
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, zlib, sqlite, gmp, libffi, cairo,
-   ncurses, freetype, libGLU, libGL, libpng, libtiff, libjpeg, readline, libsndfile,
-   libxml2, freeglut, libsamplerate, pcre, libevent, libedit, yajl,
-   python3, openssl, glfw, pkg-config, libpthreadstubs, libXdmcp, libmemcached
-@@ -13,6 +13,14 @@ stdenv.mkDerivation {
-     sha256 = "0ll2kd72zy8vf29sy0nnx3awk7nywpwpv21rvninjjaqkygrc0qw";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "check-for-sysctl-h.patch";
-+      url = "https://github.com/IoLanguage/io/pull/446/commits/9f3e4d87b6d4c1bf583134d55d1cf92d3464c49f.patch";
-+      sha256 = "9f06073ac17f26c2ef6298143bdd1babe7783c228f9667622aa6c91bb7ec7fa0";
-+    })
-+  ];
+@@ -40,6 +40,17 @@ stdenv.mkDerivation {
+     sed -ie \
+           "s/add_subdirectory(addons)/#add_subdirectory(addons)/g" \
+           CMakeLists.txt
++    # Bind Libs STATIC to avoid a segfault when relinking
++    sed -i 's/basekit SHARED/basekit STATIC/' libs/basekit/CMakeLists.txt
++    sed -i 's/garbagecollector SHARED/garbagecollector STATIC/' libs/garbagecollector/CMakeLists.txt
++    sed -i 's/coroutine SHARED/coroutine STATIC/' libs/coroutine/CMakeLists.txt
++  '';
 +
-   nativeBuildInputs = [
-     cmake
-   ];
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    $out/bin/io
++    $out/bin/io_static
+   '';
+ 
+   # for gcc5; c11 inline semantics breaks the build
