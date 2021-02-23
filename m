@@ -1,36 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pysmappee: init at 0.2.17
-Date: Tue, 23 Feb 2021 18:12:51 +0000
-Message-ID: <114155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pysmappee: init at 0.2.17
+Date: Tue, 23 Feb 2021 18:12:52 +0000
+Message-ID: <114155.patch.7689b33b50de@nixpkgs.nixlore.dev>
+In-Reply-To: <114155@nixpkgs.nixlore.dev>
+References: <114155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114155/commits/7689b33b50de3eb41cc2f7d0e851efa7c599fb1b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python Library for the Smappee dev API
-
-https://github.com/smappee/pysmappee
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114155
-base-commit: eb27b8efd7554cd2f2ee60b632de94fcf04f8d0f
+ .../python-modules/pysmappee/default.nix      | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysmappee/default.nix
+
+diff --git a/pkgs/development/python-modules/pysmappee/default.nix b/pkgs/development/python-modules/pysmappee/default.nix
+new file mode 100644
+index 000000000000..ceba7489e8b5
+--- /dev/null
++++ b/pkgs/development/python-modules/pysmappee/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, cachetools
++, paho-mqtt
++, pytz
++, requests
++, requests_oauthlib
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pysmappee";
++  version = "0.2.17";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "smappee";
++    repo = pname;
++    rev = version;
++    sha256 = "00274fbclj5kmwxi2bfx4913r4l0y8qvkfcc9d7ryalvf8jq24k6";
++  };
++
++  propagatedBuildInputs = [
++    cachetools
++    paho-mqtt
++    pytz
++    requests
++    requests_oauthlib
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pysmappee" ];
++
++  meta = with lib; {
++    description = "Python Library for the Smappee dev API";
++    homepage = "https://github.com/smappee/pysmappee";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ae605e1d3df..e4d21ce73155 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6011,6 +6011,8 @@ in {
+ 
+   pysma = callPackage ../development/python-modules/pysma { };
+ 
++  pysmappee = callPackage ../development/python-modules/pysmappee { };
++
+   pysmb = callPackage ../development/python-modules/pysmb { };
+ 
+   pysmbc = callPackage ../development/python-modules/pysmbc { inherit (pkgs) pkg-config; };
