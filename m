@@ -1,17 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Tue, 23 Feb 2021 03:31:04 +0000
-Message-ID: <113244.c783851535@nixpkgs.nixlore.dev>
-In-Reply-To: <113244@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/locale: set TZ to :/etc/localtime
+Date: Tue, 23 Feb 2021 04:06:22 +0000
+Message-ID: <113555.c783862165@nixpkgs.nixlore.dev>
+In-Reply-To: <113555@nixpkgs.nixlore.dev>
+References: <113555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-783851535
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113555#issuecomment-783862165
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added a very simple test( hg builds and runs, but I've not yet been able to successfully push/pull a repo with it, it is still a sourcehut alpha component)
-
-The module has gotten pretty far, looking to get some reviews and merge it to make it easier for others to test, use, and refine.
+@kevincox Thank you for sharing your insights! I agree with the both points.
