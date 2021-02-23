@@ -1,17 +1,20 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
-Date: Mon, 22 Feb 2021 21:17:25 +0000
-Message-ID: <112928.c783680707@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 02:01:03 +0000
+Message-ID: <112928.c783809588@nixpkgs.nixlore.dev>
 In-Reply-To: <112928@nixpkgs.nixlore.dev>
 References: <112928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-783680707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-783809588
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fridh so, just to be clear. You mean setting `profiledCompiler` to false by default (and not just in stdenv), and leave it up to the end-user to override that in an overlay or something. Is that correct?
-
-This current proposal, only affects the gcc used in the stdenv (so hopefully anything nix itself uses to build), and leaves the optimizations on for the rest (my idea was: if you're doing software development and you want local gcc to go as fast as possible and not affect your development cycle).
+Also I was think about adding a `reproducibleBuild ? true` parameter to the gcc closure along with an assert like
+```
+# profiledCompiler builds inject non-determisn in the builds. If turned on, we can't provide reproducible builds anymore
+assert reproducibleBuild -> profiledCompiler == false;
+```
+Just to ensure what the intention of the user of the closure is.
