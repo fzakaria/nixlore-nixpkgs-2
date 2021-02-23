@@ -1,33 +1,32 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: fixed building with cliSupport = false
-Date: Tue, 23 Feb 2021 21:17:57 +0000
-Message-ID: <114173.patch.a2ed10401b58@nixpkgs.nixlore.dev>
-In-Reply-To: <114173@nixpkgs.nixlore.dev>
-References: <114173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] pwntools: 4.2.1 -> 4.3.1
+Date: Tue, 23 Feb 2021 21:24:11 +0000
+Message-ID: <114174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114173/commits/a2ed10401b58a2050ad19c7ad576d34ae097232e
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114174
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/generic.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/113496
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 191d589aa90c..943e25a97c6e 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -123,7 +123,9 @@ let
-                 postBuild = ''
-                   cp ${extraInit} $out/lib/php.ini
- 
--                  wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
-+                  if test -e $out/bin/php; then
-+                    wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
-+                  fi
- 
-                   if test -e $out/bin/php-fpm; then
-                     wrapProgram $out/bin/php-fpm --set PHP_INI_SCAN_DIR $out/lib
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114174
+base-commit: 85528380f1526c7ba5d1281f31f7fcb6943c34af
