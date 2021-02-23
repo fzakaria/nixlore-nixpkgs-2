@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gphoto2: 2.5.26 -> 2.5.27
-Date: Tue, 23 Feb 2021 04:10:10 +0000
-Message-ID: <114068.patch.b2018946d5d8@nixpkgs.nixlore.dev>
-In-Reply-To: <114068@nixpkgs.nixlore.dev>
-References: <114068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ebumeter: init at 0.4.2
+Date: Tue, 23 Feb 2021 04:20:38 +0000
+Message-ID: <114069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114068/commits/b2018946d5d875110de4e1b74a2a04312ad13680
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114069
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gphoto2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/gphoto2/default.nix b/pkgs/applications/misc/gphoto2/default.nix
-index 5635aadda9df..8d612ceb413d 100644
---- a/pkgs/applications/misc/gphoto2/default.nix
-+++ b/pkgs/applications/misc/gphoto2/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gphoto2";
--  version = "2.5.26";
-+  version = "2.5.27";
- 
-   src = fetchFromGitHub {
-     owner = "gphoto";
-     repo = "gphoto2";
-     rev = "v${version}";
--    sha256 = "1w01j3qvjl2nlfs38rnsmjvn3r0r2xf7prxz1i6yarbpj3fzwqqc";
-+    sha256 = "sha256-zzlyA2IedyBZ4/TdSmrqbe2le8rFMQ6tY6jF5skJ7l4=";
-   };
- 
-   nativeBuildInputs = [
+Measure audio file loudness.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114069
+base-commit: fc4fa2847cf4b85fa93f56a1d2a0935a7c6f911d
