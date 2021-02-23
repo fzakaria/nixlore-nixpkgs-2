@@ -1,15 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Tue, 23 Feb 2021 17:24:44 +0000
-Message-ID: <102547.c784367808@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] fhs-userenv-bubblewrap: Support ld.so.conf/cache
+Date: Tue, 23 Feb 2021 19:52:50 +0000
+Message-ID: <102178.c784468216@nixpkgs.nixlore.dev>
+In-Reply-To: <102178@nixpkgs.nixlore.dev>
+References: <102178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-784367808
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102178#issuecomment-784468216
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, so I have to wait until 0.3.23...
+superseded by #114024
