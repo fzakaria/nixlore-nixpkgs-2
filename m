@@ -1,32 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] pwntools: 4.2.1 -> 4.3.1
-Date: Tue, 23 Feb 2021 21:24:11 +0000
-Message-ID: <114174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pwntools: 4.2.1 -> 4.2.2
+Date: Tue, 23 Feb 2021 21:24:12 +0000
+Message-ID: <114174.patch.b8a0b7d90061@nixpkgs.nixlore.dev>
+In-Reply-To: <114174@nixpkgs.nixlore.dev>
+References: <114174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114174/commits/b8a0b7d90061a316b80df407f6bc788e2e7873a0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/113496
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3b8c31e3013864f93739ec0271f0157b628a2b7e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114174
-base-commit: 85528380f1526c7ba5d1281f31f7fcb6943c34af
+ pkgs/development/python-modules/pwntools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+index 623140546e1d..fa4e4cc94191 100644
+--- a/pkgs/development/python-modules/pwntools/default.nix
++++ b/pkgs/development/python-modules/pwntools/default.nix
+@@ -24,12 +24,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "4.2.1";
++  version = "4.2.2";
+   pname = "pwntools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1fh7sq9wrcfvn44qryln9cyg99pilvyq9bp80758lgdd6ss6hdqd";
++    sha256 = "0iv802v67x2fy35q7m27j6xnz94l3w509z8c1286schgav1dw7f4";
+   };
+ 
+   # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
