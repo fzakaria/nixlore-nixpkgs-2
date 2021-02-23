@@ -1,32 +1,49 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql11Packages.timescaledb: 2.0.1 -> 2.0.2
-Date: Tue, 23 Feb 2021 11:49:19 +0000
-Message-ID: <114109.c784145131@nixpkgs.nixlore.dev>
-In-Reply-To: <114109@nixpkgs.nixlore.dev>
-References: <114109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trafficserver: init at 9.0.0
+Date: Tue, 23 Feb 2021 11:49:44 +0000
+Message-ID: <114090.c784145362@nixpkgs.nixlore.dev>
+In-Reply-To: <114090@nixpkgs.nixlore.dev>
+References: <114090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114109#issuecomment-784145131
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114090#issuecomment-784145362
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114109` at c83289c7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > * Your file needs to be nixpkgs-fmt-ed
+> > * We put pname above version
+> > * We generally put smaller arrays on one line
+> 
+> These are all not reqirements for contributing as we don't have a formatting policy atm.
 
-  1 package built:
+@sternenseemann
+This might go a bit too far off track but:
 
-- postgresqlPackages.timescaledb <https://gist.github.com/69ca16cdce1ec3c8f5bf634572aa46df> (postgresql11Packages.timescaledb)
+I thought referring to `nixpkgs-fmt` was easier IMO than saying to indent the lines 19-21
 
-  1 suggestion:
+Also it may not be in contributing but it's very common for changes to be requested even if it's not specifically defined in contributing.
+I've been asked to change gemini links to https but that's not a `CONTRIBUTING.md` requirement
 
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+This fits `CONTRIBUTING.md` and the non-existant formatting requirements but no reviewer I'm familiar with would merge it
 
-`patchPhase` should not be overridden, use `postPatch` instead.
+```nix
+{ stdenv, lib }:
 
-Near pkgs/servers/sql/postgresql/ext/timescaledb.nix:28:3:
-```
-   |
-28 |   patchPhase = ''
-   |   ^
+
+
+
+stdenv.mkDerivation
+rec {
+        version = "X";
+pname = "X";
+
+  # src stuff
+
+  meta = with lib; {
+homepage = "https://something";
+  maintainers = with maintainers; [ someone ];
+  license = licenses.mit;};
+}
 ```
