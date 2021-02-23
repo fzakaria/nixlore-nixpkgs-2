@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: fix tests
-Date: Tue, 23 Feb 2021 20:04:18 +0000
-Message-ID: <113849.c784475165@nixpkgs.nixlore.dev>
-In-Reply-To: <113849@nixpkgs.nixlore.dev>
-References: <113849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: Factor out version specific attrs
+Date: Tue, 23 Feb 2021 20:11:05 +0000
+Message-ID: <113796.c784478972@nixpkgs.nixlore.dev>
+In-Reply-To: <113796@nixpkgs.nixlore.dev>
+References: <113796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113849#issuecomment-784475165
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113796#issuecomment-784478972
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I had seen that PR, and had actually tried manually fixing it myself in fact -- and it almost worked, except `buildRustPackage` has a bug somewhere I couldn't track down after fixing the Cargo lockfile. Either way, these breaks have been quite annoying...
+> Done. (If this PR doesn't feel useful any more now that it's just a refactoring, feel free to close it.)
+
+I think right now we don't really need it.
