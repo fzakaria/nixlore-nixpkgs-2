@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jaredramirez" <jaredramirez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Mon, 22 Feb 2021 07:52:54 +0000
-Message-ID: <104712.rc580041928@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages: add elm-graphql and elm-review
+Date: Tue, 23 Feb 2021 01:10:35 +0000
+Message-ID: <104709.c783793526@nixpkgs.nixlore.dev>
+In-Reply-To: <104709@nixpkgs.nixlore.dev>
+References: <104709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r580041928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104709#issuecomment-783793526
+X-GitHub-Login: jaredramirez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/nmap.nix b/pkgs/tools/security/wordlists/nmap.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +}:
-> +
-> +let
-> +  shared = "nmap.lst";
-> +
-> +in stdenv.mkDerivation {
-> +  pname = "nmap.lst";
-> +  version = "unstable-2020-10-19";
-
-Is this still under the free license or the unfree?
+Hey, I don't need these packages anymore so I'll close this for now!
