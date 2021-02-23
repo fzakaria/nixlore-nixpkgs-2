@@ -1,20 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.snippets-nvim: init at 2021-02-23
-Date: Tue, 23 Feb 2021 20:22:53 +0000
-Message-ID: <114163.c784485647@nixpkgs.nixlore.dev>
-In-Reply-To: <114163@nixpkgs.nixlore.dev>
-References: <114163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdfresize: init at 1.5
+Date: Tue, 23 Feb 2021 20:23:21 +0000
+Message-ID: <114156.rc581361990@nixpkgs.nixlore.dev>
+In-Reply-To: <114156.rc581347637@nixpkgs.nixlore.dev>
+References: <114156@nixpkgs.nixlore.dev> <114156.rc581347637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114163#issuecomment-784485647
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114156#discussion_r581361990
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114163` at 6661c263 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/bdfresize/default.nix b/pkgs/tools/misc/bdfresize/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, stdenv }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "bdfresize";
+> +  version = "1.5";
 
-  2 packages built:
-
-- spacevim <https://gist.github.com/16f87e31ee8a91da1effbba98dd23c3a>
-- vimPlugins.snippets-nvim <https://gist.github.com/4f2375bc676e4308cb765d8ff94ca601>
+I don't know about any alternatives. There are probably GUI programs around that provide all the functionality of bdfresize, but I'd like to resize fonts programmatically from within a Nix builder. If you can point me to a maintained alternative then I would be happy to package that instead.
