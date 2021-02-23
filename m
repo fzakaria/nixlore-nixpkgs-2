@@ -1,17 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: Factor out version specific attrs
-Date: Tue, 23 Feb 2021 15:55:16 +0000
-Message-ID: <113796.r596496270@nixpkgs.nixlore.dev>
-In-Reply-To: <113796@nixpkgs.nixlore.dev>
-References: <113796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: Replace VM test
+Date: Tue, 23 Feb 2021 16:10:19 +0000
+Message-ID: <114048.c784314911@nixpkgs.nixlore.dev>
+In-Reply-To: <114048@nixpkgs.nixlore.dev>
+References: <114048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113796#pullrequestreview-596496270
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114048#issuecomment-784314911
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@NeQuissimus I am being a bit pedantic here, but an `installCheckPhase` looks like "Here, we put the upstream tests", in the sense that if the software comes with a `make tests` then they are allocated to `installCheckPhase`.
 
-Reviewed-by: andersk <andersk@users.noreply.github.com>
+But there is nothing like a Nix-specific testing area, where we can be bolder. (Well, we have the virtual machines, but as said before it is a bit huge...)
