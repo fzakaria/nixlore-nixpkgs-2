@@ -1,15 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: fix tests
-Date: Tue, 23 Feb 2021 22:58:31 +0000
-Message-ID: <114158.closed.1614121111@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 22:58:32 +0000
+Message-ID: <114158.c784573451@nixpkgs.nixlore.dev>
 In-Reply-To: <114158@nixpkgs.nixlore.dev>
 References: <114158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114158#issuecomment-784573451
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased, please reopen the pull request to restart CI
