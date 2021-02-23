@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus: 1.5.23 -> 1.5.24
-Date: Tue, 23 Feb 2021 04:51:01 +0000
-Message-ID: <114070.patch.4365ff8c0ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <114070@nixpkgs.nixlore.dev>
-References: <114070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tpm2-pytss: init at 0.2.4
+Date: Tue, 23 Feb 2021 04:51:57 +0000
+Message-ID: <114071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114070/commits/4365ff8c0ef6d8fe6d6d2040052ebbfd88bc4a20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114071
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-index c555c507d7bc..a0aea92ea4af 100644
---- a/pkgs/tools/inputmethods/ibus/default.nix
-+++ b/pkgs/tools/inputmethods/ibus/default.nix
-@@ -60,13 +60,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "ibus";
--  version = "1.5.23";
-+  version = "1.5.24";
- 
-   src = fetchFromGitHub {
-     owner = "ibus";
-     repo = "ibus";
-     rev = version;
--    sha256 = "0qnblqhz8wyhchnm36zrxhbvi9g4fcwcgmw7p60yjybdlhq4asc7";
-+    sha256 = "sha256-1qx06MlEUjSS067FdQG1Bdi4ZAh3hPcNjUX5PIiC3Sk=";
-   };
- 
-   patches = [
+tpm2-pytss is a python binding on tpm2-tss library
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114071
+base-commit: d8175cdacfe05ea067948de6317e6ab4238c51d1
