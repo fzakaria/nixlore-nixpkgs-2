@@ -1,30 +1,19 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv/check-meta: change to allowlist and blocklist
-Date: Tue, 23 Feb 2021 14:43:00 +0000
-Message-ID: <114127.rc581093711@nixpkgs.nixlore.dev>
-In-Reply-To: <114127.patch.218c27033b3d@nixpkgs.nixlore.dev>
-References: <114127@nixpkgs.nixlore.dev> <114127.patch.218c27033b3d@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 14:44:01 +0000
+Message-ID: <114127.r596410794@nixpkgs.nixlore.dev>
+In-Reply-To: <114127@nixpkgs.nixlore.dev>
+References: <114127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114127#discussion_r581093711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114127#pullrequestreview-596410794
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -16,8 +16,8 @@ let
->    allowUnfree = config.allowUnfree or false
->      || builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1";
->  
-> -  whitelist = config.whitelistedLicenses or [];
-> -  blacklist = config.blacklistedLicenses or [];
-> +  allowlist = config.allowlistedLicenses or [];
-> +  blocklist = config.blocklistedLicenses or [];
+Approved.
 
-What about providing backwards compatibility via:
+This looks good. One way we could merge it right away is by falling back to the old names if the new names are not present. It would not throw / warn, but it would get us a step further.
 
-```suggestion
-  allowlist = config.allowlistedLicenses or config.whitelistedLicenses or [];
-  blocklist = config.blocklistedLicenses or config.blacklistedLicenses or [];
-```
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
