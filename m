@@ -1,20 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "wiltaylor" <wiltaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
-Date: Tue, 23 Feb 2021 02:01:03 +0000
-Message-ID: <112928.c783809588@nixpkgs.nixlore.dev>
-In-Reply-To: <112928@nixpkgs.nixlore.dev>
-References: <112928@nixpkgs.nixlore.dev>
+Subject: Re: PCIUtils out of date pci.ids
+Date: Tue, 23 Feb 2021 03:24:40 +0000
+Message-ID: <112644.c783849598@nixpkgs.nixlore.dev>
+In-Reply-To: <112644@nixpkgs.nixlore.dev>
+References: <112644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-783809588
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112644#issuecomment-783849598
+X-GitHub-Login: wiltaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I was think about adding a `reproducibleBuild ? true` parameter to the gcc closure along with an assert like
-```
-# profiledCompiler builds inject non-determisn in the builds. If turned on, we can't provide reproducible builds anymore
-assert reproducibleBuild -> profiledCompiler == false;
-```
-Just to ensure what the intention of the user of the closure is.
+Thanks for fixing that :). I tried your two updates on my machine and it appears to be resolved. Closing the issue out.
+
+Now we just wait for this to get into unstable :).
