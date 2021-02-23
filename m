@@ -1,41 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpytop: 1.0.62 -> 1.0.63
-Date: Tue, 23 Feb 2021 17:27:24 +0000
-Message-ID: <114145.c784369589@nixpkgs.nixlore.dev>
-In-Reply-To: <114145@nixpkgs.nixlore.dev>
-References: <114145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rubbersheep.gi: init at 0.2.11
+Date: Tue, 23 Feb 2021 17:27:33 +0000
+Message-ID: <114146.c784369705@nixpkgs.nixlore.dev>
+In-Reply-To: <114146@nixpkgs.nixlore.dev>
+References: <114146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114145#issuecomment-784369589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114146#issuecomment-784369705
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114145` at 72664d77 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114146` at d84d31b9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- bpytop <https://gist.github.com/557b0941900cbdf27bcc3907e5487a56>
+- vscode-extensions.rubbersheep.gi <https://gist.github.com/89f1a119d7be42e7340600218c614e8b>
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/tools/system/bpytop/default.nix:26:3:
+Near pkgs/misc/vscode-extensions/default.nix:617:9:
 ```
-   |
-26 |   installPhase = ''
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `substituteAll`.
-Near pkgs/tools/system/bpytop/default.nix:1:63:
-```
-  |
-1 | { lib, stdenv, python3Packages, fetchFromGitHub, makeWrapper, substituteAll }:
-  |                                                               ^
+    |
+617 |         meta = {
+    |         ^
 ```
