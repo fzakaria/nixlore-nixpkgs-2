@@ -1,69 +1,31 @@
 From: "heroku-miraheze" <61781343+heroku-miraheze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] Create trafficserver.nix
-Date: Tue, 23 Feb 2021 13:24:42 +0000
-Message-ID: <114116.patch.1df04f721214@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] Update all-packages.nix
+Date: Tue, 23 Feb 2021 13:24:43 +0000
+Message-ID: <114116.patch.81ed3897413d@nixpkgs.nixlore.dev>
 In-Reply-To: <114116@nixpkgs.nixlore.dev>
 References: <114116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114116/commits/1df04f721214ccc47e1756ce59cf0defd6f562a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114116/commits/81ed3897413d87d6c099cfe81997884ed4c85cbf
 X-GitHub-Login: heroku-miraheze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/trafficserver.nix | 44 ++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/servers/trafficserver.nix
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/trafficserver.nix b/pkgs/servers/trafficserver.nix
-new file mode 100644
-index 000000000000..a9c41040ad5b
---- /dev/null
-+++ b/pkgs/servers/trafficserver.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, lib, fetchFromGitHub, autoreconfHook, perl, openssl, pcre, zlib }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 750af7e772fe..181ba865824b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25463,6 +25463,8 @@ in
+ 
+   tdrop = callPackage ../applications/misc/tdrop { };
+ 
++  trafficserver = callPackage ../servers/trafficserver {};
 +
-+stdenv.mkDerivation rec {
-+  pname = "trafficserver";
-+  version = "9.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "apache";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-PmfgZGs0A5A21UpShPsBpzZULZPJYnbyeJLNuPgmeh8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    perl
-+    openssl.dev
-+    pcre.dev
-+    zlib.dev
-+  ];
-+
-+  configureFlags = [
-+    "--with-openssl=${openssl.dev}"
-+    "--with-pcre=${pcre.dev}"
-+    "--with-experimental-plugins"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://trafficserver.apache.org";
-+    # Refers to a non-existant 10.0 and isn't very changelog-ie
-+    # changelog = "https://docs.trafficserver.apache.org/en/latest/release-notes/index.en.html";
-+    # Should exist according to previous releases (8 & 7) but hasn't been commited
-+    # changelog = "https://github.com/apache/trafficserver/blob/${version}/CHANGELOG-${version}";
-+    description = "A fast, scalable and extensible HTTP/1.1 and HTTP/2 compliant caching proxy server";
-+    longDescription = ''
-+      Traffic Server is a high-performance building block for cloud services.
-+      It's more than just a caching proxy server; it also has support for
-+      plugins to build large scale web applications.
-+    '';
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ joaquinito2051 ];
-+    platforms = platforms.all;
-+  };
-+}
+   tre-command = callPackage ../tools/system/tre-command {};
+ 
+   tree = callPackage ../tools/system/tree {};
