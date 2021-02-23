@@ -1,27 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fish: 3.1.2 -> 3.2.0
-Date: Tue, 23 Feb 2021 09:00:48 +0000
-Message-ID: <113932.rc580864698@nixpkgs.nixlore.dev>
-In-Reply-To: <113932.rc579858222@nixpkgs.nixlore.dev>
-References: <113932@nixpkgs.nixlore.dev> <113932.rc579858222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.androidtv: 0.0.57 -> 0.0.58
+Date: Tue, 23 Feb 2021 09:06:42 +0000
+Message-ID: <114045.merged.1614071202@nixpkgs.nixlore.dev>
+In-Reply-To: <114045@nixpkgs.nixlore.dev>
+References: <114045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113932#discussion_r580864698
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -179,13 +179,8 @@ let
-> [...]
-> -             "$out/share/fish/functions/type.fish"
->        sed -e "s|\|cut|\|${coreutils}/bin/cut|"             \
->            -i "$out/share/fish/functions/fish_prompt.fish"
-> -      sed -e "s|gettext |${gettext}/bin/gettext |"         \
-> -          -e "s|which |${which}/bin/which |"               \
-> -          -i "$out/share/fish/functions/_.fish"
->        sed -e "s|uname|${coreutils}/bin/uname|"             \
->            -i "$out/share/fish/functions/__fish_pwd.fish"   \
-
-I added a commit to run the tests. Currently, they still run with `coreutils` as `checkInputs` which is probably not what we want.
+Merged into master as 57dec04aa65da3d014a971107223c8d0e6448522.
