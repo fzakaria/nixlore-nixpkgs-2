@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox 6.1.x error 9 on nixos-install
-Date: Tue, 23 Feb 2021 22:24:15 +0000
-Message-ID: <96452.c784556705@nixpkgs.nixlore.dev>
-In-Reply-To: <96452@nixpkgs.nixlore.dev>
-References: <96452@nixpkgs.nixlore.dev>
+Subject: Re: `composeExtensions` cannot be used for flake `overlay` output
+Date: Tue, 23 Feb 2021 22:24:19 +0000
+Message-ID: <96405.c784556755@nixpkgs.nixlore.dev>
+In-Reply-To: <96405@nixpkgs.nixlore.dev>
+References: <96405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96452#issuecomment-784556705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96405#issuecomment-784556755
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
