@@ -1,82 +1,38 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.tpm2-pytss: init at 0.2.4
-Date: Tue, 23 Feb 2021 04:51:58 +0000
-Message-ID: <114071.patch.c4b2992b9469@nixpkgs.nixlore.dev>
-In-Reply-To: <114071@nixpkgs.nixlore.dev>
-References: <114071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maven: use default jdk
+Date: Tue, 23 Feb 2021 04:56:27 +0000
+Message-ID: <114072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114071/commits/c4b2992b9469840c8cd36de9063aa8b370c50071
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114072
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- .../python-modules/tpm2-pytss/default.nix     | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/tpm2-pytss/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
-new file mode 100644
-index 000000000000..4f2e77340c71
---- /dev/null
-+++ b/pkgs/development/python-modules/tpm2-pytss/default.nix
-@@ -0,0 +1,42 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder
-+, pkg-config, swig
-+, tpm2-tss
-+, cryptography, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tpm2-pytss";
-+
-+  # Last version on github is 0.2.4, but it looks
-+  # like a mistake (it's missing commits from 0.1.9)
-+  version = "0.1.9";
-+  disabled = pythonOlder "3.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-v5Xth0A3tFnLFg54nvWYL2TD201e/GWv+2y5Qc60CmU=";
-+  };
-+  postPatch = ''
-+    substituteInPlace tpm2_pytss/config.py --replace \
-+      'SYSCONFDIR = CONFIG.get("sysconfdir", "/etc")' \
-+      'SYSCONFDIR = "${tpm2-tss}/etc"'
-+  '';
-+
-+  nativeBuildInputs = [ pkg-config swig ];
-+  buildInputs = [ tpm2-tss ];
-+
-+  checkInputs = [ cryptography pytest ];
-+  checkPhase = ''
-+    # Most of the tests requires a simulator (tpm_server from ibm-sw-tpm2)
-+    # that simulator looks broken in tcti mode
-+
-+    pytest tests/test_binding.py tests/test_util_retry.py
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/tpm2-software/tpm2-pytss";
-+    description = "TPM2 TSS Python bindings for Enhanced System API (ESYS)";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ baloo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ae605e1d3df..d00039c9e5c1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7944,6 +7944,8 @@ in {
- 
-   tox = callPackage ../development/python-modules/tox { };
- 
-+  tpm2-pytss = callPackage ../development/python-modules/tpm2-pytss { };
-+
-   tqdm = callPackage ../development/python-modules/tqdm { };
- 
-   traceback2 = callPackage ../development/python-modules/traceback2 { };
+While builds using maven are relatively likely to target jdk8,
+they typically support building using default jdk.
+
+The main exception is the default jdk no longer supports targeting
+JRE's before version 8. For projects that do that we can override the
+jdk version for the maven used there.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114072
+base-commit: 7b9922ecddcefad6f37ca1db7a95463f6c7448db
