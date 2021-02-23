@@ -1,15 +1,19 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-1.8: fix CVE-2016-8605
-Date: Tue, 23 Feb 2021 16:58:46 +0000
-Message-ID: <114093.c784350000@nixpkgs.nixlore.dev>
-In-Reply-To: <114093@nixpkgs.nixlore.dev>
-References: <114093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] remove unused inputs, remove stale substituteInPlace, other cleanups
+Date: Tue, 23 Feb 2021 17:04:54 +0000
+Message-ID: <114121.r596574073@nixpkgs.nixlore.dev>
+In-Reply-To: <114121@nixpkgs.nixlore.dev>
+References: <114121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114093#issuecomment-784350000
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114121#pullrequestreview-596574073
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak Thank you for merging! I will try to make a backport PR.
+Approved.
+
+good for aiobotocore
+
+Reviewed-by: teh <teh@users.noreply.github.com>
