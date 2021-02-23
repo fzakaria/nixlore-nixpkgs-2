@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patroni: 2.0.1 -> 2.0.2
-Date: Tue, 23 Feb 2021 08:11:37 +0000
-Message-ID: <114083.patch.66ee1dc03859@nixpkgs.nixlore.dev>
-In-Reply-To: <114083@nixpkgs.nixlore.dev>
-References: <114083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.tpm2-pytss: init at 0.2.4
+Date: Tue, 23 Feb 2021 08:12:14 +0000
+Message-ID: <114080.rc580836157@nixpkgs.nixlore.dev>
+In-Reply-To: <114080.patch.eea5575bd364@nixpkgs.nixlore.dev>
+References: <114080@nixpkgs.nixlore.dev> <114080.patch.eea5575bd364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114083/commits/66ee1dc0385966837d31e9cde6ef84404db9ba47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114080#discussion_r580836157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/patroni/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+> @@ -27,14 +27,40 @@ stdenv.mkDerivation rec {
+> [...]
+> -  postPatch = "patchShebangs script";
+> +  patches = [
+> +    # Do not rely on dynamic loader path
+> +    # TCTI loader relies on dlopen(), this patch prefixes all calls with the output directory
+> +    ./no-dynamic-loader-path.patch
+> +  ];
+> +  postPatch = ''
+> +    patchShebangs script
 
-diff --git a/pkgs/servers/sql/patroni/default.nix b/pkgs/servers/sql/patroni/default.nix
-index 8da0213a2aa8..e02d386126ae 100644
---- a/pkgs/servers/sql/patroni/default.nix
-+++ b/pkgs/servers/sql/patroni/default.nix
-@@ -5,13 +5,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "patroni";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "zalando";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IlRltJrEMrRiwVVMYQywb0MqwEoL8MX3do2GlHXjuPc=";
-+    sha256 = "048g211njwmgl2v7nx6x5x82b4bbp35n234z7ah10aybm3yrxnc7";
-   };
- 
-   # cdiff renamed to ydiff; remove when patroni source reflects this.
+```suggestion
+  ];
+
+  postPatch = ''
+    patchShebangs script
+```
