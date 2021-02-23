@@ -1,16 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: Replace VM test
-Date: Tue, 23 Feb 2021 16:25:43 +0000
-Message-ID: <114048.c784326437@nixpkgs.nixlore.dev>
-In-Reply-To: <114048@nixpkgs.nixlore.dev>
-References: <114048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.batchgenerators: 0.20.1 -> 0.21
+Date: Tue, 23 Feb 2021 16:29:53 +0000
+Message-ID: <114025.rc581189584@nixpkgs.nixlore.dev>
+In-Reply-To: <114025.rc580858928@nixpkgs.nixlore.dev>
+References: <114025@nixpkgs.nixlore.dev> <114025.rc580858928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114048#issuecomment-784326437
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114025#discussion_r581189584
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Oh no. The upstream tests are part of the `checkPhase` already. `installCheckPhase` is for checks after the derivation has been built. You can ensure the binary is wrapped correctly, calls from `/bin/bash` are replaced etc. Although I would generally only relevant commands.
-Personally, I run one or two commands just to prove the binary works. And then maybe add edge cases later on as I run into issues.
+> diff --git a/pkgs/development/python-modules/batchgenerators/default.nix b/pkgs/development/python-modules/batchgenerators/default.nix
+> @@ -16,26 +16,18 @@
+> [...]
+> -    sha256 = "1f91yflv9rschyl5bnfn735hp1rxrzcxkx18aajmlzb067h0ip8m";
+> +    sha256 = "16bk4r0q3m2c9fawpmj4l7kz0x3fyv1spb92grf44gmyricq3jdb";
+>  
+>    };
+>  
+> -  patches = [
+> -    # lift Pillow bound; should be merged in next release
+> -    (fetchpatch {
+
+Done, thanks for the catch.
