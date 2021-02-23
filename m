@@ -1,12 +1,12 @@
 From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.certvalidator: init at 0.11.1
-Date: Tue, 23 Feb 2021 01:32:34 +0000
-Message-ID: <114054.patch.9033b0a9316f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.signify: init at 0.3.0
+Date: Tue, 23 Feb 2021 01:32:35 +0000
+Message-ID: <114054.patch.8578ba7cd407@nixpkgs.nixlore.dev>
 In-Reply-To: <114054@nixpkgs.nixlore.dev>
 References: <114054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114054/commits/9033b0a9316fe080275a99a24a3cf2164cbf2de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114054/commits/8578ba7cd4078589bb838f3d1a997be541730ca1
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
- .../python-modules/certvalidator/default.nix  | 34 +++++++++++++++++++
+ .../signify/certificate-expiration-date.patch | 18 ++++++++++
+ .../python-modules/signify/default.nix        | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/certvalidator/default.nix
+ 3 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/signify/certificate-expiration-date.patch
+ create mode 100644 pkgs/development/python-modules/signify/default.nix
 
-diff --git a/pkgs/development/python-modules/certvalidator/default.nix b/pkgs/development/python-modules/certvalidator/default.nix
+diff --git a/pkgs/development/python-modules/signify/certificate-expiration-date.patch b/pkgs/development/python-modules/signify/certificate-expiration-date.patch
 new file mode 100644
-index 000000000000..8f53bd9805ba
+index 000000000000..6554211a4bc7
 --- /dev/null
-+++ b/pkgs/development/python-modules/certvalidator/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, asn1crypto, oscrypto
-+, cacert
++++ b/pkgs/development/python-modules/signify/certificate-expiration-date.patch
+@@ -0,0 +1,18 @@
++diff --git a/tests/test_authenticode.py b/tests/test_authenticode.py
++index 7e2c709..2f27e09 100644
++--- a/tests/test_authenticode.py
+++++ b/tests/test_authenticode.py
++@@ -153,10 +153,12 @@ class AuthenticodeParserTestCase(unittest.TestCase):
++         """this certificate is revoked"""
++         with open(str(root_dir / "test_data" / "jameslth"), "rb") as f:
++             pefile = SignedPEFile(f)
++-            pefile.verify()
+++            pefile.verify(verification_context_kwargs=
+++                          {'timestamp': datetime.datetime(2021, 1, 1, tzinfo=datetime.timezone.utc)})
++
++     def test_jameslth_revoked(self):
++         """this certificate is revoked"""
+++        # TODO: this certificate is now expired, so it will not show up as valid anyway
++         with open(str(root_dir / "test_data" / "jameslth"), "rb") as f:
++             pefile = SignedPEFile(f)
++             with self.assertRaises(VerificationError):
+diff --git a/pkgs/development/python-modules/signify/default.nix b/pkgs/development/python-modules/signify/default.nix
+new file mode 100644
+index 000000000000..be0623b1b73b
+--- /dev/null
++++ b/pkgs/development/python-modules/signify/default.nix
+@@ -0,0 +1,36 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pytestCheckHook
++, certvalidator, pyasn1, pyasn1-modules
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "certvalidator";
-+  version = "0.11.1";
++  pname = "signify";
++  version = "0.3.0";
++  disabled = pythonOlder "3.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "wbond";
++    owner = "ralphje";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-yVF7t4FuU3C9fDg67JeM7LWZZh/mv5F4EKmjlO4AuBY=";
++    rev = "v${version}";
++    sha256 = "sha256-JxQECpwHhPm8TCVW/bCnEpu5I/WETyZVBx29SQE4NmE=";
 +  };
++  patches = [
++    # Upstream patch is available here:
++    #  https://github.com/ralphje/signify/commit/8c345be954e898a317825bb450bed5ba0304b2b5.patch
++    # But update a couple other things and dont apply cleanly. This is an extract of the part
++    # we care about and breaks the tests after 2021-03-01
++    ./certificate-expiration-date.patch
++  ];
 +
-+  propagatedBuildInputs = [ asn1crypto oscrypto ];
++  propagatedBuildInputs = [ certvalidator pyasn1 pyasn1-modules ];
 +
-+  checkInputs = [ cacert ];
-+  checkPhase = ''
-+    # Tests are run with a custom executor/loader
-+    # The regex to skip specific tests relies on negative lookahead of regular expressions
-+    # We're skipping the few tests that rely on the network, fetching CRLs, OCSP or remote certificates
-+    python -c 'import dev.tests; dev.tests.run("^(?!.*test_(basic_certificate_validator_tls|fetch|revocation|build_path)).*$")'
-+  '';
-+  pythonImportsCheck = [ "certvalidator" ];
++  checkInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "-v" ];
++  pythonImportsCheck = [ "signify" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/wbond/certvalidator";
-+    description = "Validates X.509 certificates and paths";
++    homepage = "https://github.com/ralphje/signify";
++    description = "library that verifies PE Authenticode-signed binaries";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ baloo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a392ef3764f1..52a91a62846b 100644
+index 52a91a62846b..1000a64b5e25 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1244,6 +1244,8 @@ in {
+@@ -7368,6 +7368,8 @@ in {
  
-   certipy = callPackage ../development/python-modules/certipy { };
+   singledispatch = callPackage ../development/python-modules/singledispatch { };
  
-+  certvalidator = callPackage ../development/python-modules/certvalidator { };
++  signify = callPackage ../development/python-modules/signify { };
 +
-   cffi = callPackage ../development/python-modules/cffi { };
+   sip = callPackage ../development/python-modules/sip { };
  
-   cfgv = callPackage ../development/python-modules/cfgv { };
+   sip_5 = callPackage ../development/python-modules/sip/5.x.nix { };
