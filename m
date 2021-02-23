@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nheko: build with VoIP support
-Date: Tue, 23 Feb 2021 10:27:01 +0000
-Message-ID: <110595.c784097814@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 17:11:43 +0000
+Message-ID: <110595.c784359167@nixpkgs.nixlore.dev>
 In-Reply-To: <110595@nixpkgs.nixlore.dev>
 References: <110595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595#issuecomment-784097814
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110595#issuecomment-784359167
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After rebasing I noticed the build of gst-plugins-good broke due to a change in master. I should have fixed it, now.
+Checked out the PR on top of current master and was able to do a voice call, so lgtm.
