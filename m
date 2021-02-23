@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Church-" <Church-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fix build on musl platforms
-Date: Tue, 23 Feb 2021 06:22:49 +0000
-Message-ID: <112096.merged.1614061369@nixpkgs.nixlore.dev>
-In-Reply-To: <112096@nixpkgs.nixlore.dev>
-References: <112096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
+Date: Tue, 23 Feb 2021 17:38:48 +0000
+Message-ID: <112322.c784377581@nixpkgs.nixlore.dev>
+In-Reply-To: <112322@nixpkgs.nixlore.dev>
+References: <112322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112096
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-784377581
+X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40bc4f78f24ff7c34b5e9bbca328b4a756c89187.
+> @Church- to answer your question about multiple profiles, sort of yes! You can use `STEPPATH` to set the location of the `step` config folder, which defaults to `$HOME/.step`. The caveat is, our SSH configuration shim doesn't handle multiple profiles well, so if you want to use `step ssh config` to enable for seamless SSO, you will need to change each included SSH config file to add the relevant `STEPPATH`. For example:
+> 
+> ```
+> Match exec "bash -c 'STEPPATH=$HOME/.step-homelab step ssh check-host %h'"
+>         UserKnownHostsFile "/Users/carl/.step/ssh/known_hosts"
+>         ProxyCommand bash -c 'STEPPATH=$HOME/.step-homelab step ssh proxycommand --provisioner "okta" %r %h %p'
+> ```
+> 
+> I've opened [an issue about this here](https://github.com/smallstep/certificates/issues/492).
+
+Awesome thanks!
