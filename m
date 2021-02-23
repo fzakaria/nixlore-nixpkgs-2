@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.9.13 -> 0.9.14-4
-Date: Tue, 23 Feb 2021 14:57:43 +0000
-Message-ID: <114119.merged.1614092263@nixpkgs.nixlore.dev>
-In-Reply-To: <114119@nixpkgs.nixlore.dev>
-References: <114119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] grap: init at 1.3.1
+Date: Tue, 23 Feb 2021 15:04:54 +0000
+Message-ID: <114129.rc581113786@nixpkgs.nixlore.dev>
+In-Reply-To: <114129.rc581100975@nixpkgs.nixlore.dev>
+References: <114129@nixpkgs.nixlore.dev> <114129.rc581100975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114119
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114129#discussion_r581113786
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ee851867ae5bd4ef94d588fe4e94ceda206ac59.
+> diff --git a/pkgs/tools/security/grap/default.nix b/pkgs/tools/security/grap/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  configurePhase = ''
+> +    ls $src
+> +    mkdir build;
+> +    cd build;
+> +    cmake -DCMAKE_INSTALL_PREFIX=$prefix -DPYTHON_SITE_DIR=$out/${python3.sitePackages} ../src
+> +  '';
+
+nm. Done
