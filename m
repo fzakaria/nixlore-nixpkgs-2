@@ -1,40 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss: 3.60 -> 3.61
-Date: Tue, 23 Feb 2021 16:29:39 +0000
-Message-ID: <114137.patch.ea63f9a4dad8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: 3.60 -> 3.61
+Date: Tue, 23 Feb 2021 16:31:29 +0000
+Message-ID: <114137.c784330687@nixpkgs.nixlore.dev>
 In-Reply-To: <114137@nixpkgs.nixlore.dev>
 References: <114137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114137/commits/ea63f9a4dad8d4fe43049d43ec672dfd8560a20c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114137#issuecomment-784330687
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 7b02e3497f0a..10f3c785c422 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -18,7 +18,7 @@ let
-   #       It will rebuild itself using the version of this package (NSS) and if
-   #       an update is required do the required changes to the expression.
-   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
--  version = "3.60";
-+  version = "3.61";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
- 
- in stdenv.mkDerivation rec {
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0ggyj3ax3kal65sl1vl4nfhx2s08blg4dg8iwlxcax5qb9bxbaw4";
-+    sha256 = "0w0k1v6pn2mv1vim7pv0xn63z1dcss6cymqbqzzg1k1l9f02sbii";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+There were not `cacert` changes in 3.60.1 or 3.61 mentioned in the changelog and `pkgs/data/misc/cacert/update.sh` agrees.
