@@ -1,33 +1,33 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] pythonPackages.botocore: remove stale substituteInPlace
-Date: Tue, 23 Feb 2021 14:10:11 +0000
-Message-ID: <114121.patch.c1b1ba0a6e67@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] pythonPackages.aiobotocore: remove ununsed inputs
+Date: Tue, 23 Feb 2021 14:10:12 +0000
+Message-ID: <114121.patch.c602ee9bc9d6@nixpkgs.nixlore.dev>
 In-Reply-To: <114121@nixpkgs.nixlore.dev>
 References: <114121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114121/commits/c1b1ba0a6e67f795f1560e1b36aeb655845b24de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114121/commits/c602ee9bc9d600982c08d8410a659aa4ad0f4482
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/aiobotocore/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index 065d4409ec1c..635203f94c2b 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -28,10 +28,6 @@ buildPythonPackage rec {
-     urllib3
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "docutils>=0.10,<0.16" "docutils>=0.10"
--  '';
+diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
+index 2e7c9c2401c3..5d9c3fe16695 100644
+--- a/pkgs/development/python-modules/aiobotocore/default.nix
++++ b/pkgs/development/python-modules/aiobotocore/default.nix
+@@ -1,10 +1,7 @@
+ { lib
 -
-   checkInputs = [ mock nose ];
- 
-   checkPhase = ''
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, pytestrunner
+-, typing-extensions
+ , wrapt
+ , aioitertools
+ , aiohttp
