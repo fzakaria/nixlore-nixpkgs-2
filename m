@@ -1,19 +1,30 @@
-From: "Church-" <Church-@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/step-ca: Declarative step-ca service
-Date: Tue, 23 Feb 2021 21:10:55 +0000
-Message-ID: <112322.c784515271@nixpkgs.nixlore.dev>
-In-Reply-To: <112322@nixpkgs.nixlore.dev>
-References: <112322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] playonlinux: making it work at runtime
+Date: Tue, 23 Feb 2021 23:02:30 +0000
+Message-ID: <112093.rc581453070@nixpkgs.nixlore.dev>
+In-Reply-To: <112093.patch.4883df8bc56e@nixpkgs.nixlore.dev>
+References: <112093@nixpkgs.nixlore.dev> <112093.patch.4883df8bc56e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112322#issuecomment-784515271
-X-GitHub-Login: Church-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112093#discussion_r581453070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Church- I think it's fine if you do it like that first and if somebody has another/better proposal I think this should be possible to change.
-> 
-> This PR should be ready to merge then again.
+> diff --git a/pkgs/applications/misc/playonlinux/default.nix b/pkgs/applications/misc/playonlinux/default.nix
+> @@ -68,15 +72,25 @@ in stdenv.mkDerivation {
+> [...]
+> +
+>    nativeBuildInputs = [ makeWrapper ];
+>  
+> +  preBuild = ''
+> +    makeFlagsArray+=(PYTHON="python -m py_compile")
+> +  '';
+> +
+> +
 
-Agreed this looks good to merge.
+```suggestion
+  '';
+
+```
