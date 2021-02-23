@@ -1,40 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql11Packages.timescaledb: 2.0.1 -> 2.0.2
-Date: Tue, 23 Feb 2021 11:29:08 +0000
-Message-ID: <114109.patch.c83289c7d4c3@nixpkgs.nixlore.dev>
-In-Reply-To: <114109@nixpkgs.nixlore.dev>
-References: <114109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trafficserver: init at 9.0.0
+Date: Tue, 23 Feb 2021 11:32:59 +0000
+Message-ID: <114090.c784136774@nixpkgs.nixlore.dev>
+In-Reply-To: <114090@nixpkgs.nixlore.dev>
+References: <114090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114109/commits/c83289c7d4c3fdebfa332730877563d6f42dd132
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114090#issuecomment-784136774
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm in the process of fixing this derivation, some more notes:
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index d10907805aa9..bb918f160840 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "timescaledb";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner  = "timescale";
-     repo   = "timescaledb";
-     rev    = "refs/tags/${version}";
--    sha256 = "105zc5m3zvnrqr8409qdbycb4yp7znxmna76ri1m2djkdp5rh4q1";
-+    sha256 = "sha256-qJErkKNK90tdshSyGe4fjI2JI2OUCdBz9RrYUy85QMo=";
-   };
- 
-   # -DWARNINGS_AS_ERRORS=OFF to be removed once https://github.com/timescale/timescaledb/issues/2770 is fixed in upstream
+The sha is invalid
+![image](https://user-images.githubusercontent.com/9866621/108834652-55e55780-75c6-11eb-9a9a-d9424abe7e2f.png)
+
+The actual file `https://www.apache.org/dyn/closer.cgi/trafficserver/trafficserver-9.0.0.tar.bz2` just fetches a webpage
+
+![image](https://user-images.githubusercontent.com/9866621/108837652-76afac00-75ca-11eb-9bf1-7cd6e2c54563.png)
+
+![image](https://user-images.githubusercontent.com/9866621/108837745-9e9f0f80-75ca-11eb-92ff-0007c572e17d.png)
+
+---
+
+Also I don't see any submodules in the repo so no reason not to use fetchurl
+
+![image](https://user-images.githubusercontent.com/9866621/108837796-b080b280-75ca-11eb-97ad-6e63e74a7d29.png)
