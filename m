@@ -1,16 +1,15 @@
-From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 6.8.1 -> 6.8.3
-Date: Tue, 23 Feb 2021 11:45:14 +0000
-Message-ID: <114088.c784143135@nixpkgs.nixlore.dev>
-In-Reply-To: <114088@nixpkgs.nixlore.dev>
-References: <114088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update all-packages.nix
+Date: Tue, 23 Feb 2021 11:47:20 +0000
+Message-ID: <114103.closed.1614080840@nixpkgs.nixlore.dev>
+In-Reply-To: <114103@nixpkgs.nixlore.dev>
+References: <114103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114088#issuecomment-784143135
-X-GitHub-Login: mstrangfeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114103
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we add code owners or maintainers?
-Also, I would be willing to have a look at this as I use this derivation on a daily basis.
+Closed without merging.
