@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] release-combined: remove flaky boot.biosUsb
-Date: Tue, 23 Feb 2021 12:17:51 +0000
-Message-ID: <113981.r596272172@nixpkgs.nixlore.dev>
-In-Reply-To: <113981@nixpkgs.nixlore.dev>
-References: <113981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: fix wrong localstatedir
+Date: Tue, 23 Feb 2021 12:37:15 +0000
+Message-ID: <114017.c784171085@nixpkgs.nixlore.dev>
+In-Reply-To: <114017@nixpkgs.nixlore.dev>
+References: <114017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113981#pullrequestreview-596272172
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114017#issuecomment-784171085
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+@sorki I've implemented the socket activation example, could you try it and maybe gist the full logs?
