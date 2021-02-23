@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox-guestadditions 6.1.6 vboxvideo fails to build with linux 5.7.17-dev
-Date: Tue, 23 Feb 2021 22:24:23 +0000
-Message-ID: <96365.c784556799@nixpkgs.nixlore.dev>
-In-Reply-To: <96365@nixpkgs.nixlore.dev>
-References: <96365@nixpkgs.nixlore.dev>
+Subject: Re: ctypes_sh segfaults after glibc update
+Date: Tue, 23 Feb 2021 22:28:06 +0000
+Message-ID: <96428.c784558894@nixpkgs.nixlore.dev>
+In-Reply-To: <96428@nixpkgs.nixlore.dev>
+References: <96428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96365#issuecomment-784556799
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96428#issuecomment-784558894
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Hm, I don't remember seeing this. It works for me, though. Please reopen if it's still broken.
