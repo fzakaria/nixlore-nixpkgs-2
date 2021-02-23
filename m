@@ -1,32 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] io: 2015.11.11 -> 2017.09.06
-Date: Tue, 23 Feb 2021 21:11:33 +0000
-Message-ID: <114168.c784515605@nixpkgs.nixlore.dev>
-In-Reply-To: <114168@nixpkgs.nixlore.dev>
-References: <114168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfssl: 4.6.0 -> 4.7.0
+Date: Tue, 23 Feb 2021 21:12:23 +0000
+Message-ID: <114172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168#issuecomment-784515605
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114172
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114168` at 1607d00c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/113509
 
-  1 package built:
+###### Things done
 
-- io <https://gist.github.com/700a553104862e943fdefa66b30237b3>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
+cc @lechner
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/interpreters/io/default.nix:20:3:
-```
-   |
-20 |   buildInputs = [
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114172
+base-commit: 7fd33568097fb72194bafc6016d4803cf125d36f
