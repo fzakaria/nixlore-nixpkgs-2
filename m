@@ -1,144 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] libcdr: fix build
-Date: Tue, 23 Feb 2021 15:52:02 +0000
-Message-ID: <114084.c784301224@nixpkgs.nixlore.dev>
-In-Reply-To: <114084@nixpkgs.nixlore.dev>
-References: <114084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] clips: 6.30 -> 6.31; supersedes and closes #109914
+Date: Tue, 23 Feb 2021 16:10:27 +0000
+Message-ID: <114132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114084#issuecomment-784301224
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114132
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 114084` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+New stable release. This also follows a bot-initiated update #109914 that didn't work out on its own, but it's now specified to (hopefully) be more amenable to auto-updates in the future.
 
-5 packages marked as broken and skipped:
+###### Things done
 
-- btrbk
-- mate.mate-utils
-- mojave-gtk-theme
-- odpdown
-- udiskie
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages failed to build and are new build failures:
-
-- ccache: log https://termbin.com/zunce <https://termbin.com/zunce>
-- ccacheStdenv: log was empty
-
-8 packages built:
-
-- asciidoc-full
-- asciidoc-full-with-plugins
-- dblatexFull
-- inkscape
-- inkscape-with-extensions
-- libcdr
-- numix-cursor-theme
-- rep
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-asciidoc-full-with-plugins:
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/tools/typesetting/asciidoc/default.nix:162:3:
-```
-    |
-162 |   patchPhase = with lib; ''
-    |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md
-
-asciidoc-full:
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/tools/typesetting/asciidoc/default.nix:162:3:
-```
-    |
-162 |   patchPhase = with lib; ''
-    |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md
-
-ccache:
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/development/tools/misc/ccache/default.nix:38:3:
-```
-   |
-38 |   checkPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
-
-dblatexFull:
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/typesetting/tex/dblatex/default.nix:60:3:
-```
-   |
-60 |   installPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/typesetting/tex/dblatex/default.nix:66:3:
-```
-   |
-66 |   meta = {
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-libcdr:
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/libcdr/default.nix:27:3:
-```
-   |
-27 |   meta = {
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
-
-numix-cursor-theme:
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/data/icons/numix-cursor-theme/default.nix:26:3:
-```
-   |
-26 |   buildPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/data/icons/numix-cursor-theme/default.nix:31:3:
-```
-   |
-31 |   installPhase = ''
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/data/icons/numix-cursor-theme/default.nix:39:5:
-```
-   |
-39 |     license = licenses.gpl3;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114132
+base-commit: 9a7fda31bb6091e380f7c1e86b2fb6172242b314
