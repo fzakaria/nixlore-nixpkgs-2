@@ -1,13 +1,13 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] WIP: android: Fix prebuilt toolchain
-Date: Tue, 23 Feb 2021 07:39:07 +0000
-Message-ID: <113122.rc580820497@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 07:40:33 +0000
+Message-ID: <113122.rc580821092@nixpkgs.nixlore.dev>
 In-Reply-To: <113122.rc575865499@nixpkgs.nixlore.dev>
 References: <113122@nixpkgs.nixlore.dev> <113122.rc575865499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#discussion_r580820497
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113122#discussion_r580821092
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -        runCommand wrapBintoolsWith wrapCCWith;
 > +      inherit pkgs;
 
-sorry it took so long. Fixed now.
+No worries at all, wasn't sure you got the initial suggestion. Thanks for the fix!
