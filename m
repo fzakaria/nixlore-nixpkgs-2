@@ -1,23 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
-Date: Tue, 23 Feb 2021 13:03:08 +0000
-Message-ID: <114000.c784185869@nixpkgs.nixlore.dev>
-In-Reply-To: <114000@nixpkgs.nixlore.dev>
-References: <114000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: fix wrong localstatedir
+Date: Tue, 23 Feb 2021 13:22:21 +0000
+Message-ID: <114017.c784199118@nixpkgs.nixlore.dev>
+In-Reply-To: <114017@nixpkgs.nixlore.dev>
+References: <114017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#issuecomment-784185869
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114017#issuecomment-784199118
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the splash screen disappeared, but also it's loading time. It seem a lot faster now.
+Here you go https://gist.github.com/sorki/01da186d0b07b00aa6427e5929698fc9
 
-The "NixOS" you see shortly at the start is from GRUB. So it boots in BIOS mode.
-
-Is what you see in the video the expected behavior except not showing the start splash?
-
-I also have an Nvidia card and will test that too.
-
-Let me know if i can help with testing anything else.
+I've had to remove `-l /var/run/qga.log` as that hides the error output to file.
