@@ -1,15 +1,36 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-virtual-desktop-bar: init at unstable-2021-02-20
-Date: Tue, 23 Feb 2021 14:28:02 +0000
-Message-ID: <113786.c784241113@nixpkgs.nixlore.dev>
-In-Reply-To: <113786@nixpkgs.nixlore.dev>
-References: <113786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Tue, 23 Feb 2021 14:36:25 +0000
+Message-ID: <114024.rc581088059@nixpkgs.nixlore.dev>
+In-Reply-To: <114024.rc581047172@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev> <114024.rc581047172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113786#issuecomment-784241113
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#discussion_r581088059
+X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Fixed. As for maintainership, I'm new and am not there yet with NixOS. Maybe in the future. This is just a copy and paste template from other plasma-applet that worked okay for me. Thank you.
+> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+> @@ -112,8 +138,19 @@ let
+> [...]
+> +      --symlink /etc/ld.so.cache ${glibc}/etc/ld.so.cache \
+> +      --ro-bind ${glibc}/etc/rpc ${glibc}/etc/rpc \
+> +      --remount-ro ${glibc}/etc \
+> +      --tmpfs ${pkgsi686Linux.glibc}/etc \
+> +      --symlink /etc/ld.so.conf ${pkgsi686Linux.glibc}/etc/ld.so.conf \
+> +      --symlink /etc/ld.so.cache ${pkgsi686Linux.glibc}/etc/ld.so.cache \
+> +      --ro-bind ${pkgsi686Linux.glibc}/etc/rpc ${pkgsi686Linux.glibc}/etc/rpc \
+> +      --remount-ro ${pkgsi686Linux.glibc}/etc \
+
+Sure, I will add them, like so:
+```sh
+# Our glibc will look for the cache in its own path in `/nix/store`.
+# As such, we need a cache to exist there, because pressure-vessel
+# depends on the existence of an ld cache. However, adding one
+# globally proved to be a bad idea (see #100655), the solution we
+# settled on being mounting one via bwrap.
+# Also, the cache needs to go to both 32 and 64 bit glibcs, for games
+# of both architectures to work.
+```
