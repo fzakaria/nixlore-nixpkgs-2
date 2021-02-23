@@ -1,19 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 85.0.2 -> 86.0; firefox-esr: 78.7.1esr -> 78.8.0esr; rust-cbindgen: 0.15.0 -> 0.17.0
-Date: Tue, 23 Feb 2021 19:56:22 +0000
-Message-ID: <114152.c784470332@nixpkgs.nixlore.dev>
-In-Reply-To: <114152@nixpkgs.nixlore.dev>
-References: <114152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdfresize: init at 1.5
+Date: Tue, 23 Feb 2021 19:59:24 +0000
+Message-ID: <114156.rc581347637@nixpkgs.nixlore.dev>
+In-Reply-To: <114156.patch.d4b3932c4433@nixpkgs.nixlore.dev>
+References: <114156@nixpkgs.nixlore.dev> <114156.patch.d4b3932c4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152#issuecomment-784470332
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114156#discussion_r581347637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a problem with our `env_var_for_system_dir.patch` patchset as @ajs124 reported to me. I haven't dug deeper into this and I'm doing some recreational activies now. Will be looking into this later tonight or tomorrow unless someone finds a solution before then.
-```
-19:40 <ajs124> firefox-unwrapped> /build/firefox-86.0/toolkit/xre/nsXREDirProvider.cpp:308:25: error: use of undeclared identifier 'PR_GetEnv'
-```
-Firefox ESR looks good to me though.
+> diff --git a/pkgs/tools/misc/bdfresize/default.nix b/pkgs/tools/misc/bdfresize/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, stdenv }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "bdfresize";
+> +  version = "1.5";
+
+For 20 years there was no new release. I'm wondering if there are no alternatives around which are maintained.
