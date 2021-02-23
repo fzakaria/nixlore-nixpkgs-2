@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws-cli: 1.19.5 -> 1.19.12
-Date: Tue, 23 Feb 2021 14:06:37 +0000
-Message-ID: <113954.merged.1614089197@nixpkgs.nixlore.dev>
-In-Reply-To: <113954@nixpkgs.nixlore.dev>
-References: <113954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dicom2nifti: 2.2.8 -> 2.2.12
+Date: Tue, 23 Feb 2021 14:11:04 +0000
+Message-ID: <114023.merged.1614089464@nixpkgs.nixlore.dev>
+In-Reply-To: <114023@nixpkgs.nixlore.dev>
+References: <114023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113954
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114023
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bc76020c0c63799e7a3445707f9872be10acd64.
+Merged into master as cc4f659e8288dd87d07ba6f4b44fc15f04bbd14f.
