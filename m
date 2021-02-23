@@ -1,12 +1,12 @@
 From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] perlPackages.MojoliciousPluginAssetPack: 2.10 -> 2.13
-Date: Tue, 23 Feb 2021 03:29:44 +0000
-Message-ID: <114065.patch.c716ac8095cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] perlPackages.MojoSQLite: 3.004 -> 3.005
+Date: Tue, 23 Feb 2021 03:29:45 +0000
+Message-ID: <114065.patch.62998d65bcfe@nixpkgs.nixlore.dev>
 In-Reply-To: <114065@nixpkgs.nixlore.dev>
 References: <114065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065/commits/c716ac8095cb5f260f12820cc538a3cb68053eae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065/commits/62998d65bcfe52654e7273e4556a5ddd86441561
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4c269616fe65..8d013acad9d9 100644
+index 8d013acad9d9..d8336fb183ff 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13537,10 +13537,10 @@ let
+@@ -13680,10 +13680,10 @@ let
  
-   MojoliciousPluginAssetPack = buildPerlPackage {
-     pname = "Mojolicious-Plugin-AssetPack";
--    version = "2.10";
-+    version = "2.13";
+   MojoSQLite = buildPerlModule {
+     pname = "Mojo-SQLite";
+-    version = "3.004";
++    version = "3.005";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-AssetPack-2.10.tar.gz";
--      sha256 = "0jfspr0mrb8f9p89d01ri7ci0dazrg341sbyd1khppxxwviip378";
-+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-Plugin-AssetPack-2.13.tar.gz";
-+      sha256 = "1254yy70c7wv3p64pjyxc2h1p9czs65jm6lzl42qmn1x19i8fggj";
+-      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.004.tar.gz";
+-      sha256 = "d9ca9c1f3e8183611638e318b88ad3c0f8ab7e65f6ac72e48bffe51aea03b983";
++      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.005.tar.gz";
++      sha256 = "0appzyhr5adzdfxns31lj568hz18bkmxmcv7fpafrx67b98cpza1";
      };
-     propagatedBuildInputs = [ FileWhich IPCRun3 Mojolicious ];
-     meta = {
+     buildInputs = [ ModuleBuildTiny ];
+     propagatedBuildInputs = [ DBDSQLite Mojolicious SQLAbstract URIdb ];
