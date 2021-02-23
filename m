@@ -1,25 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.venstarcolortouch: init at 0.13
-Date: Tue, 23 Feb 2021 18:21:38 +0000
-Message-ID: <114154.r596661013@nixpkgs.nixlore.dev>
-In-Reply-To: <114154@nixpkgs.nixlore.dev>
-References: <114154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpytop: 1.0.62 -> 1.0.63
+Date: Tue, 23 Feb 2021 18:22:19 +0000
+Message-ID: <114145.r596661648@nixpkgs.nixlore.dev>
+In-Reply-To: <114145@nixpkgs.nixlore.dev>
+References: <114145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114154#pullrequestreview-596661013
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114145#pullrequestreview-596661648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114145#issuecomment-784410881)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-Result of nixpkgs-review pr 114154 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+```bash
+...ew/pr-114145]$ ./results/bpytop/bin/bpytop -v
+bpytop version: 1.0.63
+psutil version: 5.8.0    
+^C
+```
 
-- python37Packages.venstarcolortouch
-- python38Packages.venstarcolortouch
-- python39Packages.venstarcolortouch
+Looks good to me. UI works.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
