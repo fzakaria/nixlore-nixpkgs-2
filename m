@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] star: 2.7.7a -> 2.7.8a
-Date: Tue, 23 Feb 2021 10:39:19 +0000
-Message-ID: <114100.patch.615ff1b2ab3a@nixpkgs.nixlore.dev>
-In-Reply-To: <114100@nixpkgs.nixlore.dev>
-References: <114100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "lscolors: init at 0.7.1"
+Date: Tue, 23 Feb 2021 10:46:53 +0000
+Message-ID: <114099.c784109232@nixpkgs.nixlore.dev>
+In-Reply-To: <114099@nixpkgs.nixlore.dev>
+References: <114099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114100/commits/615ff1b2ab3a75baa462b57d7fcc280a47d506f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114099#issuecomment-784109232
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/star/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If @SuperSandro2000 does not have permission to merge then how do you think he merged it :thinking: 
 
-diff --git a/pkgs/applications/science/biology/star/default.nix b/pkgs/applications/science/biology/star/default.nix
-index 345863847377..9ad53502cd76 100644
---- a/pkgs/applications/science/biology/star/default.nix
-+++ b/pkgs/applications/science/biology/star/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "star";
--  version = "2.7.7a";
-+  version = "2.7.8a";
- 
-   src = fetchFromGitHub {
-     repo = "STAR";
-     owner = "alexdobin";
-     rev = version;
--    sha256 = "sha256-0K49yjcnTzC56ZIB20OeTiMJ5EW8mRx+xEpyWEfFcts=";
-+    sha256 = "sha256-2qqdCan67bcoUGgr5ro2LGGHDAyS/egTrT8pWX1chX0=";
-   };
- 
-   sourceRoot = "source/source";
+![image](https://user-images.githubusercontent.com/9866621/108832768-e0788780-75c3-11eb-807a-9c4ee7b2935f.png)
+
+![image](https://user-images.githubusercontent.com/9866621/108832862-fab26580-75c3-11eb-9eaa-16e5adf780d8.png)
+
+![image](https://user-images.githubusercontent.com/9866621/108833003-26355000-75c4-11eb-94b2-7efda8390357.png)
+
+---
+
+You're completely welcome to say you'd prefer the checkboxes be filled out and prefer to have someone else merge it, but there's no reason to revert the merge
