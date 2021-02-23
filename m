@@ -1,33 +1,54 @@
-From: "league" <league@users.noreply.github.com>
+From: "Christopher League" <league@contrapunctus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] clips: 6.30 -> 6.31; supersedes and closes #109914
-Date: Tue, 23 Feb 2021 16:10:27 +0000
-Message-ID: <114132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] clips: 6.30 -> 6.31; supersedes and closes #109914
+Date: Tue, 23 Feb 2021 16:10:28 +0000
+Message-ID: <114132.patch.4236771feed9@nixpkgs.nixlore.dev>
+In-Reply-To: <114132@nixpkgs.nixlore.dev>
+References: <114132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114132/commits/4236771feed9ad00dab1fc123e69c902f5a1a995
 X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New stable release. This also follows a bot-initiated update #109914 that didn't work out on its own, but it's now specified to (hopefully) be more amenable to auto-updates in the future.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114132
-base-commit: 9a7fda31bb6091e380f7c1e86b2fb6172242b314
+ pkgs/development/interpreters/clips/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clips/default.nix b/pkgs/development/interpreters/clips/default.nix
+index d38fb8279f0b..b67490f57c52 100644
+--- a/pkgs/development/interpreters/clips/default.nix
++++ b/pkgs/development/interpreters/clips/default.nix
+@@ -1,14 +1,16 @@
+ { lib, stdenv, fetchurl }:
+ 
+-stdenv.mkDerivation {
+-  version = "6.30";
++stdenv.mkDerivation rec {
++  version = "6.31";
+   pname = "clips";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/clipsrules/CLIPS/6.30/clips_core_source_630.tar.Z";
+-    sha256 = "1r0m59l3mk9cwzq3nmyr5qxrlkzp3njls4hfv8ml85dmqh7n3ysy";
++  src = let v = builtins.replaceStrings [ "." ] [ "" ] version;
++  in fetchurl {
++    url =
++      "mirror://sourceforge/clipsrules/CLIPS/${version}/clips_core_source_${v}.tar.gz";
++    sha256 = "165k0z7dsv04q432sanmw0jxmxwf56cnhsdfw5ffjqxd3lzkjnv6";
+   };
+   buildPhase = ''
+-    make -C core -f ../makefiles/makefile.gcc
++    make -C core
+   '';
+   installPhase = ''
+     install -D -t $out/bin core/clips
+@@ -23,7 +25,7 @@ stdenv.mkDerivation {
+       easier to implement and maintain than an algorithmic solution.
+     '';
+     license = licenses.publicDomain;
+-    maintainers = [maintainers.league];
++    maintainers = [ maintainers.league ];
+     platforms = platforms.linux;
+   };
+ }
