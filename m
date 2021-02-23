@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnvim crashes outside Nixos
-Date: Tue, 23 Feb 2021 22:24:14 +0000
-Message-ID: <96340.c784556695@nixpkgs.nixlore.dev>
-In-Reply-To: <96340@nixpkgs.nixlore.dev>
-References: <96340@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox 6.1.x error 9 on nixos-install
+Date: Tue, 23 Feb 2021 22:24:15 +0000
+Message-ID: <96452.c784556705@nixpkgs.nixlore.dev>
+In-Reply-To: <96452@nixpkgs.nixlore.dev>
+References: <96452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96340#issuecomment-784556695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96452#issuecomment-784556705
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
