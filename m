@@ -1,29 +1,29 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
-Date: Tue, 23 Feb 2021 20:28:41 +0000
-Message-ID: <114000.c784488950@nixpkgs.nixlore.dev>
-In-Reply-To: <114000@nixpkgs.nixlore.dev>
-References: <114000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.signify: init at 0.3.0
+Date: Tue, 23 Feb 2021 21:06:29 +0000
+Message-ID: <114054.rc581388430@nixpkgs.nixlore.dev>
+In-Reply-To: <114054.patch.8578ba7cd407@nixpkgs.nixlore.dev>
+References: <114054@nixpkgs.nixlore.dev> <114054.patch.8578ba7cd407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#issuecomment-784488950
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114054#discussion_r581388430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The "NixOS" you see shortly at the start is from GRUB. So it boots in BIOS mode.
+> diff --git a/pkgs/development/python-modules/signify/default.nix b/pkgs/development/python-modules/signify/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    sha256 = "sha256-xnU0GPQaxjMuAj1Uf1ir03hUNS2AY2W8fmbrlHUyAfk=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ certvalidator pyasn1 pyasn1-modules ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/ralphje/signify";
+> +    description = "a library that verifies PE Authenticode-signed binaries";
 
-I'm not sure I follow, (sorry it is a bit tangentially off-topic) GRUB can be used, and is used, both with UEFI and Legacy boot.
-
-* * *
-
-As part of fedora's documentation, they list the [planned changes they had to make to GRUB](https://fedoraproject.org/wiki/Changes/HiddenGrubMenu), with a [user FAQ](https://hansdegoede.livejournal.com/19081.html).
-
-So it should be perfectly usable with GRUB, if we bring in the required patches (assuming they are not in upstream, since development upstream is not quick).
-
-* * *
-
-@worldofpeace am I understanding right that this has only been verified and tested with systemd-boot?
-
-Note that it is not an issue if it is the case. But it is something to know.
+```suggestion
+    description = "Library that verifies PE Authenticode-signed binaries";
+```
