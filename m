@@ -1,27 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpuvis: init at 20210220
-Date: Tue, 23 Feb 2021 12:54:33 +0000
-Message-ID: <113718.rc581011140@nixpkgs.nixlore.dev>
-In-Reply-To: <113718.rc581002010@nixpkgs.nixlore.dev>
-References: <113718@nixpkgs.nixlore.dev> <113718.rc581002010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
+Date: Tue, 23 Feb 2021 13:03:08 +0000
+Message-ID: <114000.c784185869@nixpkgs.nixlore.dev>
+In-Reply-To: <114000@nixpkgs.nixlore.dev>
+References: <114000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113718#discussion_r581011140
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#issuecomment-784185869
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gpuvis/default.nix b/pkgs/development/tools/misc/gpuvis/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  # patch dlopen path for gtk3
-> +  # python2 is wrongly added in the meson file, upstream PR: https://github.com/mikesart/gpuvis/pull/62
-> +  postPatch = ''
-> +    substituteInPlace src/hook_gtk3.h \
-> +      --replace "libgtk-3.so" "${lib.getLib gtk3}/lib/libgtk-3.so"
-> +    substituteInPlace meson.build \
-> +      --replace "prog_python2 = find_program('python2')" ""
+Yes, the splash screen disappeared, but also it's loading time. It seem a lot faster now.
 
-Ah lol, I thought I checked you weren't one of the 2 committers but i must have tunnel visioned on the second
+The "NixOS" you see shortly at the start is from GRUB. So it boots in BIOS mode.
+
+Is what you see in the video the expected behavior except not showing the start splash?
+
+I also have an Nvidia card and will test that too.
+
+Let me know if i can help with testing anything else.
