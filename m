@@ -1,31 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lab: 0.19.0 -> 0.20.0, add SuperSandro2000 as maintainer
-Date: Tue, 23 Feb 2021 16:40:10 +0000
-Message-ID: <114139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lab: 0.19.0 -> 0.20.0, add SuperSandro2000 as maintainer
+Date: Tue, 23 Feb 2021 16:40:11 +0000
+Message-ID: <114139.patch.3c1787c2cbfa@nixpkgs.nixlore.dev>
+In-Reply-To: <114139@nixpkgs.nixlore.dev>
+References: <114139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114139/commits/3c1787c2cbfae75b12103ff10665ae20a8f3d5c4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114139
-base-commit: 74b34f4a1705763fff52febb9648ac6dc6d9e953
+ .../version-management/git-and-tools/lab/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
+index 41c4e653a633..a9138fa0c877 100644
+--- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "lab";
+-  version = "0.19.0";
++  version = "0.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zaquestion";
+     repo = "lab";
+     rev = "v${version}";
+-    sha256 = "1l6xsikd1113qd4y0mvjsl64gbi4327m9v4d593f27fxink39j8s";
++    sha256 = "sha256-EQqbWM/4CInFNndfD+k7embPUFLXgxRT44e/+Ik2TDs=";
+   };
+ 
+   subPackages = [ "." ];
+ 
+-  vendorSha256 = "07zl5xhzgrgr5skba6cds5nal58pllf10gak0ap62j1k9gk2ych2";
++  vendorSha256 = "sha256-T6kGhje3K2HnR8xRuio6AsYbSwIdbWvAk3ZSnbm1NsA=";
+ 
+   doCheck = false;
+ 
+@@ -33,6 +33,6 @@ buildGoModule rec {
+     description = "Lab wraps Git or Hub, making it simple to clone, fork, and interact with repositories on GitLab";
+     homepage = "https://zaquestion.github.io/lab";
+     license = licenses.cc0;
+-    maintainers = with maintainers; [ marsam dtzWill ];
++    maintainers = with maintainers; [ marsam dtzWill SuperSandro2000 ];
+   };
+ }
