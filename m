@@ -1,28 +1,29 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install: support installing a minimal base, then nixos-enter and complete the full install
-Date: Tue, 23 Feb 2021 22:45:36 +0000
-Message-ID: <114182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: init at 3.1.3.925
+Date: Tue, 23 Feb 2021 22:45:53 +0000
+Message-ID: <114162.rc581445077@nixpkgs.nixlore.dev>
+In-Reply-To: <114162.patch.128a37174f80@nixpkgs.nixlore.dev>
+References: <114162@nixpkgs.nixlore.dev> <114162.patch.128a37174f80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114182
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114162#discussion_r581445077
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  version = "3.1.0.813";
+> +
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    makeWrapper
+> +  ];
+> +
+> +  dontStrip = true;
 
-Here's the scenario:
-
-1. I have a large SD card.
-2. I have a RPi with a small amount of RAM.
-3. I have booted the install media on the RPi.
-
-Now, I already have a full, baked system ready to install with `nixos-install --system`. However, if I do this, `nix` is going to download that entire closure into RAM and then try to install it.
-
-While iterating, I've constructed a script that, instead, does a normal install, then nixos-enters, then acquires the closure, and activates it inside the chroot.
-
-It would be cool to see this supported by `nixos-install` natively. If there's interest in this, I could try tackling it. Thoughts?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/114182
+```suggestion
+```
+Is there a reason why we should not strip?
