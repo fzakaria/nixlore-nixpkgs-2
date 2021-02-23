@@ -1,27 +1,27 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: init at 0.6.11
-Date: Tue, 23 Feb 2021 19:54:18 +0000
-Message-ID: <113994.rc581344176@nixpkgs.nixlore.dev>
-In-Reply-To: <113994.rc581262864@nixpkgs.nixlore.dev>
-References: <113994@nixpkgs.nixlore.dev> <113994.rc581262864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: etc
+Date: Tue, 23 Feb 2021 19:58:56 +0000
+Message-ID: <113661.rc581347351@nixpkgs.nixlore.dev>
+In-Reply-To: <113661.rc579329861@nixpkgs.nixlore.dev>
+References: <113661@nixpkgs.nixlore.dev> <113661.rc579329861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113994#discussion_r581344176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#discussion_r581347351
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
-> @@ -0,0 +1,162 @@
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -200,6 +200,25 @@ rec {
 > [...]
+> +     and a list instead of a string.
 > +
-> +      dataDir = mkOption {
-> +        type = types.str;
-> +        default = "calibre-web";
-> +        description = ''
-> +          The directory below <filename>/var/lib</filename> where Calibre-Web stores its data.
-> +        '';
-> +      };
+> +     Type: splitList :: (a -> bool) -> [a] -> [ (a | [a]) ]
+> +
+> +     Example:
+> +       splitList (x: x == "x") [ "y" "x" "z" "t" ]
+> +       => [ [ "y" ] "x" [ "z" "t" ] ]
+> +  */
 
-One can argue that it's easy to make a bind mount if necessary.
+The examples explain that very well, thanks.
