@@ -1,23 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Tue, 23 Feb 2021 18:56:26 +0000
-Message-ID: <114024.rc581305327@nixpkgs.nixlore.dev>
-In-Reply-To: <114024.rc581039328@nixpkgs.nixlore.dev>
-References: <114024@nixpkgs.nixlore.dev> <114024.rc581039328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-{mainline,ea}: {517,1377} -> {546,1480}
+Date: Tue, 23 Feb 2021 19:09:19 +0000
+Message-ID: <113949.c784441945@nixpkgs.nixlore.dev>
+In-Reply-To: <113949@nixpkgs.nixlore.dev>
+References: <113949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#discussion_r581305327
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113949#issuecomment-784441945
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -18,7 +25,7 @@ in {
->  
->      hardware.steam-hardware.enable = true;
->  
-> -    environment.systemPackages = [ pkgs.steam ];
-> +    environment.systemPackages = [ steam steam.run ];
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-also, they only slightly diverge, the closure cost is essentially a small wrapping script
+Result of `nixpkgs-review pr 113949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- yuzu-ea
+- yuzu-mainline
