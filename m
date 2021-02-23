@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swtpm: init at 0.5.2
-Date: Tue, 23 Feb 2021 01:42:14 +0000
-Message-ID: <113362.merged.1614044534@nixpkgs.nixlore.dev>
-In-Reply-To: <113362@nixpkgs.nixlore.dev>
-References: <113362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: 1.3.3 -> 1.4.0
+Date: Tue, 23 Feb 2021 01:46:20 +0000
+Message-ID: <113266.merged.1614044780@nixpkgs.nixlore.dev>
+In-Reply-To: <113266@nixpkgs.nixlore.dev>
+References: <113266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113362
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113266
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03c7a92b0885e72d8a5dc7f5ee98e5b57ac00edd.
+Merged into master as c5382d715ca3549592d6c4beed3e30ed19407ab3.
