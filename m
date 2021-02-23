@@ -1,25 +1,42 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 85.0.2 -> 86.0; firefox-esr: 78.7.1esr -> 78.8.0esr; rust-cbindgen: 0.15.0 -> 0.17.0
-Date: Tue, 23 Feb 2021 19:08:03 +0000
-Message-ID: <114152.rc581313214@nixpkgs.nixlore.dev>
-In-Reply-To: <114152.patch.d9ff1b4a4dd9@nixpkgs.nixlore.dev>
-References: <114152@nixpkgs.nixlore.dev> <114152.patch.d9ff1b4a4dd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foundationdb60: fix build
+Date: Tue, 23 Feb 2021 19:08:33 +0000
+Message-ID: <114159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152#discussion_r581313214
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114159
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-> @@ -1,23 +1,32 @@
-> -{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
-> +{ lib, stdenv, fetchFromGitHub, rustPlatform, python3Packages, Security }:
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "rust-cbindgen";
-> -  version = "0.15.0";
-> +  version = "0.16.0";
+###### Motivation for this change
 
-Is this intended? Your commit message says 0.17.0.
+This fixes build failures on the `foundationdb60` package.
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- foundationdb60
+- python37Packages.foundationdb60
+- python38Packages.foundationdb60
+- python39Packages.foundationdb60
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114159
+base-commit: ebe2a8b77ffb0e512a8168f1287e734a4f262196
