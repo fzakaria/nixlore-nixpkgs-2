@@ -1,43 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sqlalchemy: fix tests
-Date: Tue, 23 Feb 2021 19:04:01 +0000
-Message-ID: <114158.patch.9448b811c64a@nixpkgs.nixlore.dev>
-In-Reply-To: <114158@nixpkgs.nixlore.dev>
-References: <114158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 85.0.2 -> 86.0; firefox-esr: 78.7.1esr -> 78.8.0esr; rust-cbindgen: 0.15.0 -> 0.17.0
+Date: Tue, 23 Feb 2021 19:08:03 +0000
+Message-ID: <114152.rc581313214@nixpkgs.nixlore.dev>
+In-Reply-To: <114152.patch.d9ff1b4a4dd9@nixpkgs.nixlore.dev>
+References: <114152@nixpkgs.nixlore.dev> <114152.patch.d9ff1b4a4dd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114158/commits/9448b811c64af7edbff44de6fea79d1b1146f9ab
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152#discussion_r581313214
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+> @@ -1,23 +1,32 @@
+> -{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
+> +{ lib, stdenv, fetchFromGitHub, rustPlatform, python3Packages, Security }:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "rust-cbindgen";
+> -  version = "0.15.0";
+> +  version = "0.16.0";
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 83fd3e7b10b3..7d35bb8487c8 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchPypi, buildPythonPackage, isPy3k, isPy35
-+{ stdenv, lib, fetchPypi, buildPythonPackage, isPy3k, isPy35, fetchpatch
- , mock
- , pysqlite
- , pytestCheckHook
-@@ -13,6 +13,14 @@ buildPythonPackage rec {
-     sha256 = "d2f25c7f410338d31666d7ddedfa67570900e248b940d186b48461bd4e5569a1";
-   };
- 
-+  patches = [
-+    # fix test_pyodbc_extra_connect_azure test failure
-+    (fetchpatch {
-+      url = "https://github.com/sqlalchemy/sqlalchemy/commit/7293b3dc0e9eb3dae84ffd831494b85355df8e73.patch";
-+      sha256 = "1z61lzxamz74771ddlqmbxba1dcr77f016vqfcmb44dxb228w2db";
-+    })
-+  ];
-+
-   checkInputs = [
-     pytestCheckHook
-     mock
+Is this intended? Your commit message says 0.17.0.
