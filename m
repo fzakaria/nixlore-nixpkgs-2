@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maturin, python3Packages.setuptools-rust: add passthru test
-Date: Tue, 23 Feb 2021 20:21:44 +0000
-Message-ID: <113566.merged.1614111704@nixpkgs.nixlore.dev>
-In-Reply-To: <113566@nixpkgs.nixlore.dev>
-References: <113566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sagemaker: add pandas for analytical feature
+Date: Tue, 23 Feb 2021 20:27:40 +0000
+Message-ID: <113978.r596766046@nixpkgs.nixlore.dev>
+In-Reply-To: <113978@nixpkgs.nixlore.dev>
+References: <113978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113978#pullrequestreview-596766046
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 83951a3da247e9848a3f41316fb9318471676b5a.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
