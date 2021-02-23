@@ -1,23 +1,32 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdfresize: init at 1.5
-Date: Tue, 23 Feb 2021 20:23:21 +0000
-Message-ID: <114156.rc581361990@nixpkgs.nixlore.dev>
-In-Reply-To: <114156.rc581347637@nixpkgs.nixlore.dev>
-References: <114156@nixpkgs.nixlore.dev> <114156.rc581347637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.hop-nvim: init at 2021-02-23
+Date: Tue, 23 Feb 2021 20:25:10 +0000
+Message-ID: <114165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114156#discussion_r581361990
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114165
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bdfresize/default.nix b/pkgs/tools/misc/bdfresize/default.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, stdenv }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "bdfresize";
-> +  version = "1.5";
+###### Motivation for this change
+Add https://github.com/phaazon/hop.nvim
 
-I don't know about any alternatives. There are probably GUI programs around that provide all the functionality of bdfresize, but I'd like to resize fonts programmatically from within a Nix builder. If you can point me to a maintained alternative then I would be happy to package that instead.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114165
+base-commit: 37997b17c81857d4a27ef3218419f0aa2a6a6a4b
