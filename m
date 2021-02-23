@@ -1,33 +1,31 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "heroku-miraheze" <heroku-miraheze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Set a proper default value for `services.resolved.fallbackDns`
-Date: Tue, 23 Feb 2021 13:16:12 +0000
-Message-ID: <114114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Traffic Server to all-packages.nix
+Date: Tue, 23 Feb 2021 13:24:16 +0000
+Message-ID: <114115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114114
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114115
+X-GitHub-Login: heroku-miraheze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`services.resolved.fallbackDns` is empty as a default value, and has the description of:
->A list of IPv4 and IPv6 addresses to use as the fallback DNS servers. If this option is empty, a compiled-in list of DNS servers is used instead.
+###### Motivation for this change
 
-The "compiled-in list" seems to be:
-```
-1.1.1.1 8.8.8.8 1.0.0.1 8.8.4.4
-2606:4700:4700::1111 2001:4860:4860::8888
-2606:4700:4700::1001 2001:4860:4860::8844
-```
+###### Things done
 
-This means that if somebody wanted to intentionally set the list to an empty value, the person will need to try some workarounds.
-
-## Proposed solution
-Just set the compiled value as the default value, and stop relying on the compiled-in list.
-
----
-This affects `20.03`, `20.09`, and `unstable` versions of at least `21.05pre271444.9816b99e71c`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114114
+GitHub: https://github.com/NixOS/nixpkgs/pull/114115
+base-commit: 0004a60bbc93a0076dbb17929670f39931897cb8
