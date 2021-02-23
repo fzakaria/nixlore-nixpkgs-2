@@ -1,42 +1,76 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbs2: 0.2.5 -> 0.2.6
-Date: Tue, 23 Feb 2021 05:22:33 +0000
-Message-ID: <114074.patch.618c4e9a96c3@nixpkgs.nixlore.dev>
-In-Reply-To: <114074@nixpkgs.nixlore.dev>
-References: <114074@nixpkgs.nixlore.dev>
+Subject: linux-5.10.17 nvidia modules build failed
+Date: Tue, 23 Feb 2021 05:28:04 +0000
+Message-ID: <114075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114074/commits/618c4e9a96c37008bc88ce3a34dc009c503d4aa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114075
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kbs2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/tools/security/kbs2/default.nix b/pkgs/tools/security/kbs2/default.nix
-index 80e6e25518e6..4e9b24818b47 100644
---- a/pkgs/tools/security/kbs2/default.nix
-+++ b/pkgs/tools/security/kbs2/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kbs2";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "woodruffw";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1jilsczz22fyqbgz43gl5ilz62gfqsahfk30gayj7q5bx9k35m4w";
-+    sha256 = "sha256-PtXTC0VufUR5kle9C5KhCHHEQtQZvTTU1Q/cRMCB1g0=";
-   };
- 
--  cargoSha256 = "1gvvmfavaq29p40p5mq1phpp2a1nw04dz4975pzm1b6z89p0jlzl";
-+  cargoSha256 = "sha256-S2czYglyHRkRN3Dq5reXFOaB1i/oIHXTY8Ile+Twvzo=";
- 
-   nativeBuildInputs = [ installShellFiles ]
-     ++ lib.optionals stdenv.isLinux [ python3 ];
+Upgrading failed caused by a building failure of linux 5.10.17 module
+
+**To Reproduce**
+Steps to reproduce the behavior:
+```
+sudo nixos-rebuild boot --upgrade
+```
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+`nixos-rebuild` command exit normally
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+![image](https://user-images.githubusercontent.com/2651231/108805255-a4045600-75da-11eb-9f3f-305a8884d6a6.png)
+![image](https://user-images.githubusercontent.com/2651231/108805301-c007f780-75da-11eb-87b3-19c241d86239.png)
+
+**Additional context**
+Add any other context about the problem here.
+Here are the error message copied from my terminal window:
+```
+/build/kernel/nvidia/nv-mmap.c:334:16: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  334 |             if (NV_ALLOW_CACHING(memory_type))
+      |                ^
+/build/kernel/nvidia/nv-mmap.c:336:9: note: here
+  336 |         default:
+      |         ^~~~~~~
+/build/kernel/nvidia/nv-dma.c: In function 'nv_dma_is_map_resource_implemented':
+/build/kernel/nvidia/nv-dma.c:631:37: error: implicit declaration of function 'get_dma_ops' [-Werror=implicit-function-declaration]
+  631 |     const struct dma_map_ops *ops = get_dma_ops(dma_dev->dev);
+      |                                     ^~~~~~~~~~~
+/build/kernel/nvidia/nv-dma.c:631:37: warning: initialization of 'const struct dma_map_ops *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+/build/kernel/nvidia/nv-dma.c:646:16: error: dereferencing pointer to incomplete type 'const struct dma_map_ops'
+  646 |     return (ops->map_resource != NULL);
+      |                ^~
+/build/kernel/nvidia/nv-dma.c:650:1: error: control reaches end of non-void function [-Werror=return-type]
+  650 | }
+      | ^
+```
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.9.16, NixOS, 20.09.2812.f18fbc33930 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114075
