@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 13.8.0 -> 13.9.0
-Date: Tue, 23 Feb 2021 14:44:53 +0000
-Message-ID: <114087.merged.1614091493@nixpkgs.nixlore.dev>
-In-Reply-To: <114087@nixpkgs.nixlore.dev>
-References: <114087@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] grap: init at 1.3.1
+Date: Tue, 23 Feb 2021 14:46:15 +0000
+Message-ID: <114129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114087
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114129
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6889fd6271490f3b1f7f1c2530bfc074ba4cb8d1.
+###### Motivation for this change
+Add the grap reverse engineering tool to the nixpkgs repo.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114129
+base-commit: e37ef84b478fa8da0ced96522adfd956fde9047a
