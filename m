@@ -1,35 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.6 -> 0.4.7
-Date: Tue, 23 Feb 2021 07:23:58 +0000
-Message-ID: <114079.c783970147@nixpkgs.nixlore.dev>
-In-Reply-To: <114079@nixpkgs.nixlore.dev>
-References: <114079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.tpm2-pytss: init at 0.2.4
+Date: Tue, 23 Feb 2021 07:55:36 +0000
+Message-ID: <114080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114079#issuecomment-783970147
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114080
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114079` at 52740940 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages built:
+tpm2-pytss is a python binding on tpm2-tss library
 
-- hydra-unstable <https://gist.github.com/fb5fb6578e666acdb5f07d66a591a1c3>
-- mdbook <https://gist.github.com/1149165aecd730460113c20ef16ca100>
-- nix-update <https://gist.github.com/a2ad45dd0f3df57e92dde938ab69822b>
-- nixFlakes <https://gist.github.com/93d5ea427801a49ffd4ff3f710673363> (nixUnstable)
-- nixpkgs-review <https://gist.github.com/6b0037bc9e5a8a9367aecd8cebcdd557>
+Unlike tpm2-tools, we cant provide a `LD_LIBRARY_PATH` at startup here. even editing the `os.environ['LD_LIBRARY_PATH']` does not work, it's only read at start up.
+To overcome this limitation, I patched tpm2-tss itself, to ensure it would only `dlopen` from known path, like any other compiled package would do on nixos.
+I think this also solve problems for people who would link against tpm2-tss itself, as I believe they currently would need to provide a `LD_LIBRARY_PATH` which I think is inconvenient.
 
-  1 suggestion:
+cc @delroth I'd love if I could get your feedback on this.
 
-- warning: unused-argument
+###### Things done
 
-Unused argument: `darwin`.
-Near pkgs/tools/text/mdbook/default.nix:1:61:
-```
-  |
-1 | { lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, darwin }:
-  |                                                             ^
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114080
+base-commit: 733a6f85641c064cf6f9d6aa16681325983caeb4
