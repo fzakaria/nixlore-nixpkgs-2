@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-{mainline,ea}: {517,1377} -> {546,1480}
-Date: Tue, 23 Feb 2021 19:09:29 +0000
-Message-ID: <113949.merged.1614107369@nixpkgs.nixlore.dev>
-In-Reply-To: <113949@nixpkgs.nixlore.dev>
-References: <113949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Tue, 23 Feb 2021 19:17:21 +0000
+Message-ID: <114024.r596708525@nixpkgs.nixlore.dev>
+In-Reply-To: <114024@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113949
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#pullrequestreview-596708525
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ac27aaac007f6cafc87e804d6b7aa5d5fb0d200.
+Approved.
+
+diff LGTM
+
+I would need to rebuild my system pointing to this PR to actually test. But it looks like others have confirmed that it works for them
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
