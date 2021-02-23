@@ -1,15 +1,18 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rt_5_10: 5.10.16-rt30 -> 5.10.17-rt32
-Date: Tue, 23 Feb 2021 14:59:30 +0000
-Message-ID: <113963.merged.1614092370@nixpkgs.nixlore.dev>
-In-Reply-To: <113963@nixpkgs.nixlore.dev>
-References: <113963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set update
+Date: Tue, 23 Feb 2021 15:06:09 +0000
+Message-ID: <113761.c784267280@nixpkgs.nixlore.dev>
+In-Reply-To: <113761@nixpkgs.nixlore.dev>
+References: <113761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113963
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113761#issuecomment-784267280
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5eafa2966dbf9202811b79523301afb32fcb87a1.
+> python38Packages.SQLAlchemy tests are failing: https://termbin.com/gtcf1
+
+Git bisect points to 84edcadb4abbcb6a2715b1b77510b62d30a50ae6 as culprit.
+I opened https://github.com/sqlalchemy/sqlalchemy/issues/5969.
