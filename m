@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] nomad_0_11: mark as insecure
-Date: Tue, 23 Feb 2021 22:14:36 +0000
-Message-ID: <114177.c784551333@nixpkgs.nixlore.dev>
-In-Reply-To: <114177@nixpkgs.nixlore.dev>
-References: <114177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rubbersheep.gi: init at 0.2.11
+Date: Tue, 23 Feb 2021 22:15:01 +0000
+Message-ID: <114146.merged.1614118501@nixpkgs.nixlore.dev>
+In-Reply-To: <114146@nixpkgs.nixlore.dev>
+References: <114146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114177#issuecomment-784551333
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM but should we bump the default Nomad in 20.09 to 0.12 then? I don't know what the "proper" NixOS approach to this is.
+Merged into master as 87645e0250aec3b64cace2858fbebc6265e7aa04.
