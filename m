@@ -1,65 +1,51 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hplip missing modules.
-Date: Tue, 23 Feb 2021 00:44:03 +0000
-Message-ID: <114051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-icedtea-web: 1.8.4 -> 1.8.5
+Date: Tue, 23 Feb 2021 00:44:15 +0000
+Message-ID: <114050.c783784409@nixpkgs.nixlore.dev>
+In-Reply-To: <114050@nixpkgs.nixlore.dev>
+References: <114050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114051
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114050#issuecomment-783784409
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 114050` at de73cab8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- adoptopenjdk-icedtea-web <https://gist.github.com/7609c9efca38b1775424a9f86953fcde>
+
+  3 suggestions:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license
+
+Near pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix:53:3:
 ```
-$ nix-shell -p hplip --command 'hp-setup'
-
-HP Linux Imaging and Printing System (ver. 3.20.11)
-Printer/Fax Setup Utility ver. 9.0
-
-Copyright (c) 2001-18 HP Development Company, LP
-This software comes with ABSOLUTELY NO WARRANTY.
-This is free software, and you are welcome to distribute it
-under certain conditions. See COPYING file for more details.
-
-error: No module named 'PyQt5.sip'
-
-$ nix-shell -p hplip_3_18_5 --command 'hp-setup'
-warning: python-dbus not installed.
-
-HP Linux Imaging and Printing System (ver. 3.18.5)
-Printer/Fax Setup Utility ver. 9.0
-
-Copyright (c) 2001-15 HP Development Company, LP
-This software comes with ABSOLUTELY NO WARRANTY.
-This is free software, and you are welcome to distribute it
-under certain conditions. See COPYING file for more details.
-
-error: No module named enum
-
+   |
+53 |   meta = {
+   |   ^
 ```
-**Notify maintainers**
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-@doronbehar
+Package does not have a maintainer. Consider adding yourself?
 
-**Metadata**
+Near pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix:53:3:
 ```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.0, NixOS, 21.03pre269343.758b29b5a28 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(daniel): `""`
- - channels(root): `"nixos-21.03pre269343.758b29b5a28"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+   |
+53 |   meta = {
+   |   ^
 ```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/114051
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix:22:15:
+```
+   |
+22 |   patches = [ ./patches/0001-make-cargo-work-with-nix-build-on-linux.patch ];
+   |               ^
+```
