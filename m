@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ebumeter: init at 0.4.2
-Date: Tue, 23 Feb 2021 13:52:59 +0000
-Message-ID: <114069.merged.1614088379@nixpkgs.nixlore.dev>
-In-Reply-To: <114069@nixpkgs.nixlore.dev>
-References: <114069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tickrs: 0.13.0 -> 0.13.1
+Date: Tue, 23 Feb 2021 13:53:00 +0000
+Message-ID: <114108.c784217868@nixpkgs.nixlore.dev>
+In-Reply-To: <114108@nixpkgs.nixlore.dev>
+References: <114108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114069
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114108#issuecomment-784217868
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 422e78fb1045b93e739540a08d08d67f92f3a6aa.
+Result of `nixpkgs-review pr 114108` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tickrs
