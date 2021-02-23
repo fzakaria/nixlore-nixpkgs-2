@@ -1,52 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argus-clients: Fix build, build client tools
-Date: Tue, 23 Feb 2021 17:41:02 +0000
-Message-ID: <114147.c784378928@nixpkgs.nixlore.dev>
-In-Reply-To: <114147@nixpkgs.nixlore.dev>
-References: <114147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.usernamehw.errorlens: init at 3.2.4
+Date: Tue, 23 Feb 2021 17:42:16 +0000
+Message-ID: <114149.c784379757@nixpkgs.nixlore.dev>
+In-Reply-To: <114149@nixpkgs.nixlore.dev>
+References: <114149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114147#issuecomment-784378928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114149#issuecomment-784379757
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114147` at 40d602a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114149` at d0731614 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- argus-clients <https://gist.github.com/40be2cc73e67cb57e615348ef6942351>
+- vscode-extensions.usernamehw.errorlens <https://gist.github.com/ea2a6faa21d0678b45cb61b6fdd20588>
 
   1 suggestion:
 
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`patchPhase` should not be overridden, use `postPatch` instead.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/tools/networking/argus-clients/default.nix:14:3:
+Near pkgs/misc/vscode-extensions/default.nix:737:9:
 ```
-   |
-14 |   patchPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 114147` at 40d602a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- argus-clients <https://gist.github.com/5a6b36f8ff6e665b3dbfcc1a84502bcd>
-
-  1 suggestion:
-
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/tools/networking/argus-clients/default.nix:14:3:
-```
-   |
-14 |   patchPhase = ''
-   |   ^
+    |
+737 |         meta = {
+    |         ^
 ```
