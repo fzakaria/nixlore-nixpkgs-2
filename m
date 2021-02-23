@@ -1,37 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf: 3.14.0 -> 3.15.1
-Date: Tue, 23 Feb 2021 08:59:37 +0000
-Message-ID: <114063.c784017179@nixpkgs.nixlore.dev>
-In-Reply-To: <114063@nixpkgs.nixlore.dev>
-References: <114063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pynmea2: 1.15.0 -> 1.16.0
+Date: Tue, 23 Feb 2021 08:59:40 +0000
+Message-ID: <114085.c784017202@nixpkgs.nixlore.dev>
+In-Reply-To: <114085@nixpkgs.nixlore.dev>
+References: <114085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114063#issuecomment-784017179
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114085#issuecomment-784017202
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+Result of `nixpkgs-review pr 114085` at ad42de82 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 114063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  3 packages built:
 
-1 package built:
+- python37Packages.pynmea2 <https://gist.github.com/128646136ec533768a4e4ea2a9661974>
+- python38Packages.pynmea2 <https://gist.github.com/ae23ac96387194f9cbbd41caa53d4de4>
+- python39Packages.pynmea2 <https://gist.github.com/aac2ff59cb58db9f495783d2b8c2e49c>
 
-- protobuf
+--------
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+Result of `nixpkgs-review pr 114085` at ad42de82 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-protobuf:
+  3 packages built:
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/protobuf/generic-v3.nix:44:3:
-```
-   |
-44 |   meta = {
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+- python37Packages.pynmea2 <https://gist.github.com/0dfb02917e82ee3f0a69d571a78549af>
+- python38Packages.pynmea2 <https://gist.github.com/99478baf74fca445158c9382431de781>
+- python39Packages.pynmea2 <https://gist.github.com/01bfb789f2e441885d97df1f5507ee43>
