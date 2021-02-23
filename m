@@ -1,15 +1,19 @@
-From: "heroku-miraheze" <heroku-miraheze@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] trafficserver: init at 9.0.0
-Date: Tue, 23 Feb 2021 14:49:46 +0000
-Message-ID: <114116.c784255478@nixpkgs.nixlore.dev>
-In-Reply-To: <114116@nixpkgs.nixlore.dev>
-References: <114116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] grap: init at 1.3.1
+Date: Tue, 23 Feb 2021 14:50:16 +0000
+Message-ID: <114129.rc581100062@nixpkgs.nixlore.dev>
+In-Reply-To: <114129.patch.0823920c207b@nixpkgs.nixlore.dev>
+References: <114129@nixpkgs.nixlore.dev> <114129.patch.0823920c207b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114116#issuecomment-784255478
-X-GitHub-Login: heroku-miraheze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114129#discussion_r581100062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot review collaborators, because i am from Windows.
+> diff --git a/pkgs/tools/security/grap/default.nix b/pkgs/tools/security/grap/default.nix
+> @@ -0,0 +1,49 @@
+> +{ lib, stdenv, fetchFromGitHub, pkgs, python3 }:
+
+Please do not use pkgs as an input but list all packages individually.
