@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.dracula-theme.theme-dracula: init at 2.22.3
-Date: Tue, 23 Feb 2021 21:10:30 +0000
-Message-ID: <114032.rc581390954@nixpkgs.nixlore.dev>
-In-Reply-To: <114032.patch.65379ace0496@nixpkgs.nixlore.dev>
-References: <114032@nixpkgs.nixlore.dev> <114032.patch.65379ace0496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] release-combined: remove flaky boot.biosUsb
+Date: Tue, 23 Feb 2021 21:52:41 +0000
+Message-ID: <113981.merged.1614117161@nixpkgs.nixlore.dev>
+In-Reply-To: <113981@nixpkgs.nixlore.dev>
+References: <113981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114032#discussion_r581390954
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113981
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -189,6 +189,22 @@ let
-> [...]
-> +          name = "theme-dracula";
-> +          publisher = "dracula-theme";
-> +          version = "2.22.3";
-> +          sha256 = "0wni9sriin54ci8rly2s68lkfx8rj1cys6mgcizvps9sam6377w6";
-> +        };
-> +        meta = with lib; {
-> +          changelog = "https://marketplace.visualstudio.com/items/dracula-theme.theme-dracula/changelog";
-> +          description = "Official Dracula Theme. A dark theme for many editors, shells, and more.";
-
-```suggestion
-          description = "Dark theme for many editors, shells, and more";
-```
+Merged into release-20.09 as 502e871b550dad61766a42a95282c5248d5de786.
