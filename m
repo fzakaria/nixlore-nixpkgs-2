@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bloop: 1.4.6 -> 1.4.8
-Date: Tue, 23 Feb 2021 05:11:55 +0000
-Message-ID: <113972.merged.1614057115@nixpkgs.nixlore.dev>
-In-Reply-To: <113972@nixpkgs.nixlore.dev>
-References: <113972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] remove many unused inputs and some stale substituteInPlace
+Date: Tue, 23 Feb 2021 05:16:31 +0000
+Message-ID: <113965.c783898470@nixpkgs.nixlore.dev>
+In-Reply-To: <113965@nixpkgs.nixlore.dev>
+References: <113965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113965#issuecomment-783898470
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66ae5f1b10505d02fc864657c4c0a4ad6d4792ce.
+@ofborg eval
