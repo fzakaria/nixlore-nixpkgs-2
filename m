@@ -1,36 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyvizio: init at 0.1.59
-Date: Tue, 23 Feb 2021 17:29:14 +0000
-Message-ID: <114150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyvizio: init at 0.1.59
+Date: Tue, 23 Feb 2021 17:29:15 +0000
+Message-ID: <114150.patch.8b9fedc6d77d@nixpkgs.nixlore.dev>
+In-Reply-To: <114150@nixpkgs.nixlore.dev>
+References: <114150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114150/commits/8b9fedc6d77d404fee04f7642278c29cfe0a3db5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for Vizio SmartCast
-
-https://github.com/vkorn/pyvizio
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114150
-base-commit: eb27b8efd7554cd2f2ee60b632de94fcf04f8d0f
+ .../python-modules/pyvizio/default.nix        | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyvizio/default.nix
+
+diff --git a/pkgs/development/python-modules/pyvizio/default.nix b/pkgs/development/python-modules/pyvizio/default.nix
+new file mode 100644
+index 000000000000..807278d967d5
+--- /dev/null
++++ b/pkgs/development/python-modules/pyvizio/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, click
++, fetchPypi
++, jsonpickle
++, requests
++, tabulate
++, xmltodict
++, zeroconf
++}:
++
++buildPythonPackage rec {
++  pname = "pyvizio";
++  version = "0.1.59";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1j2zbziklx4az55m3997y7yp4xflk7i0gsbdfh7fp9k0qngb2053";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    click
++    jsonpickle
++    requests
++    tabulate
++    xmltodict
++    zeroconf
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "pyvizio" ];
++
++  meta = with lib; {
++    description = "Python client for Vizio SmartCast";
++    homepage = "https://github.com/vkorn/pyvizio";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ae605e1d3df..1148dd3281cb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6606,6 +6606,8 @@ in {
+ 
+   pyviz-comms = callPackage ../development/python-modules/pyviz-comms { };
+ 
++  pyvizio = callPackage ../development/python-modules/pyvizio { };
++
+   pyvips = callPackage ../development/python-modules/pyvips {
+     inherit (pkgs) pkg-config vips glib;
+   };
