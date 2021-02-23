@@ -1,55 +1,91 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkg-provided OpenBLAS seems completely broken
-Date: Tue, 23 Feb 2021 01:43:04 +0000
-Message-ID: <114056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/libvirtd: adds support for swtpm
+Date: Tue, 23 Feb 2021 01:54:22 +0000
+Message-ID: <114057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114056
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114057
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Any program trying to use OpenBLAS seems to fail spectacularly.
+###### Motivation for this change
 
-**To Reproduce**
-I made a reproduction repository [here](https://github.com/Fuuzetsu/broken-nix-openblas/tree/bcc7568096dd82f7a5463ade7383424de465c5ac). Please see the README.
+The purpose is to provide VMs running on libvirt the capability to run with TPM support.
+swtpm itself has been merged with #113362
 
-Roughly:
-Steps to reproduce the behavior:
-1. Write any program that uses libopenblas.so: I proved a trivial fortran program in the repro to avoid any FFI weirdness.
-2. Try run it, get strange result or segfault.
-3. Build your own libopenblas.so, run the exact same program with it instead (via LD_LIBRARY_PATH): get the expected result.
+This PR is not enough to get a good UX for TPM support.
 
-**Expected behavior**
-No segfault, no strange behaviour.
-
-**Additional context**
-I have tried building the nixpkgs-defined OpenBLAS myself when I tried adding debug symbols and the result was the same: so perhaps it is not a hydra problem or anything like that but the definition problem.
-
-**Notify maintainers**
-@ttuegel 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
+swtpm is finicky about it's configuration.
+The way I'm currently running libvirt is like that:
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.99, NixOS, 21.05.git.6739ee70216 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-17.09.3269.14f9ee66e63"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+let
+  issuer = pkgs.writeText "issuer.key" ''
+-----BEGIN PRIVATE KEY-----
+-----END PRIVATE KEY-----
+  '';
 
-I have also tried on an Ubuntu bionic system with nix-provided OpenBLAS with the exact same result. I have initially found the issue on OpenBLAS 0.3.10. After updating to 0.3.13 (most recent) via newer nixpkgs, no improvement. The issue was initially found through a completely different program that was found to work well on MacOS, Ubuntu, Debian but failed with nixpkgs-provided OpenBLAS.
+  cert = pkgs.writeText "issuer.pem" ''
+-----BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----
+  '';
 
-Maintainer information:
-```yaml
-- openblas
+  swtpm_localca_config = pkgs.writeText "swtpm-localca.conf" ''
+    certserial=/var/lib/libvirt/swtpm/serial
+    statedir=/var/lib/libvirt/swtpm
+    signingkey=${issuer}
+    issuercert=${cert}
+  '';
+
+  swtpm_config = pkgs.writeText "swtpm_setup.conf" ''
+    create_certs_tool=${swtpm}/share/swtpm/swtpm-localca
+    create_certs_tool_config=${swtpm_localca_config}
+    create_certs_tool_options=${swtpm}/etc/swtpm-localca.options
+  '';
+
+  swtpm' = pkgs.stdenv.mkDerivation {
+    name = "swtpm-wrappers";
+    buildInputs = [ pkgs.makeWrapper ];
+    buildCommand = ''
+      mkdir -p $out/bin
+      makeWrapper ${swtpm}/bin/swtpm_setup "$out/bin/swtpm_setup" \
+         --add-flags "--config=${swtpm_config}"
+      for executable in swtpm swtpm_ioctl swtpm_bios swtpm_cert swtpm_cuse
+      do
+        ln -s "${swtpm}/bin/$executable" "$out/bin/$executable"
+      done
+      mkdir -p "$out/share"
+      ln -s '${swtpm}/share/man' "$out/share/"
+    '';
+  };
+in {
+  virtualisation.libvirtd = {
+    enable = true;
+    qemuOvmf = true;
+
+    tpmSupport = true;
+    tpmPackage = swtpm';
+  };
+}
 ```
+But that sounds like a ton of work for the end-user.
+Any idea is most welcome.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114056
+GitHub: https://github.com/NixOS/nixpkgs/pull/114057
+base-commit: a48cf5c9ad7ad8159992ab601d7ab6fd86436fbf
