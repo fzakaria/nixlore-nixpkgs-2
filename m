@@ -1,41 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 1.40.0 -> 1.40.1
-Date: Tue, 23 Feb 2021 16:25:35 +0000
-Message-ID: <114133.patch.251b78db0ea9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] signal-desktop: 1.40.0 -> 1.40.1
+Date: Tue, 23 Feb 2021 16:25:48 +0000
+Message-ID: <114133.c784326496@nixpkgs.nixlore.dev>
 In-Reply-To: <114133@nixpkgs.nixlore.dev>
 References: <114133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114133/commits/251b78db0ea9965faea57d19ee1a3d698ddb7f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114133#issuecomment-784326496
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 74b34f4a1705763fff52febb9648ac6dc6d9e953)
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 952e67b8ca0d..0190c498aca4 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.40.0"; # Please backport all updates to the stable channel.
-+  version = "1.40.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1xd38a9mi23c4r873k37rzip68hfk3a4bk9j4j24v2kb3yvixrpp";
-+    sha256 = "0k57r1x64w38n0295qdrf3p19d3z8m530h46ps0j2x0krhah47w7";
-   };
- 
-   nativeBuildInputs = [
+@GrahamcOfBorg test signal-desktop
