@@ -1,31 +1,29 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: fixed not being able to disable phpdbgSupport
-Date: Tue, 23 Feb 2021 21:25:05 +0000
-Message-ID: <114175.patch.563949e084ca@nixpkgs.nixlore.dev>
-In-Reply-To: <114175@nixpkgs.nixlore.dev>
-References: <114175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 3.0.1 -> 3.1.0
+Date: Tue, 23 Feb 2021 21:26:19 +0000
+Message-ID: <114169.r596811332@nixpkgs.nixlore.dev>
+In-Reply-To: <114169@nixpkgs.nixlore.dev>
+References: <114169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114175/commits/563949e084caf126aec3da80c618542bb8b4443f
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114169#pullrequestreview-596811332
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 191d589aa90c..7812aaa1aeca 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -189,7 +189,7 @@ let
-               "--with-libxml-dir=${libxml2.dev}"
-             ]
-             ++ lib.optional pharSupport   "--enable-phar"
--            ++ lib.optional phpdbgSupport "--enable-phpdbg"
-+            ++ lib.optional (!phpdbgSupport) "--disable-phpdbg"
- 
- 
-             # Misc flags
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114169#issuecomment-784522731)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+...ew/pr-114169]$ ./results/findomain/bin/findomain 
+Findomain 3.1.0
+Eduard Tolosa <edu4rdshl@protonmail.com>
+The fastest and cross-platform subdomain enumerator, do not waste your time.
+[...]
+```
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
