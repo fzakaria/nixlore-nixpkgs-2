@@ -1,17 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Osmscout server
-Date: Tue, 23 Feb 2021 18:21:41 +0000
-Message-ID: <108354.c784411638@nixpkgs.nixlore.dev>
-In-Reply-To: <108354@nixpkgs.nixlore.dev>
-References: <108354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport,teleport.client: 4.2.11 -> 5.1.2
+Date: Tue, 23 Feb 2021 19:00:25 +0000
+Message-ID: <108487.merged.1614106825@nixpkgs.nixlore.dev>
+In-Reply-To: <108487@nixpkgs.nixlore.dev>
+References: <108487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108354#issuecomment-784411638
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108487
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. Now we once again have something that builds _and_ runs.
-
-Not entirely happy with the workaround for the HowardHinnant/date dependency, but valhalla puts us in a slightly awkward position there: Valhalla bundles date as a vendored build-time dependency, doesn't install the date headers which it uses, but then expects users to have the exact same version installed when building against valhalla (I assume they expect you to use valhalla as vendored dependency or something?). The alternative solution is to de-vendor date as a separate package, but since it probably still needs to be pinned to the version valhalla wants, that could actually end up being worse.
+Merged into master as 41df7c3c0b3fb3c7d8b8fcbc176c5f7117d66846.
