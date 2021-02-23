@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ctypes_sh segfaults after glibc update
-Date: Tue, 23 Feb 2021 22:24:13 +0000
-Message-ID: <96428.c784556672@nixpkgs.nixlore.dev>
-In-Reply-To: <96428@nixpkgs.nixlore.dev>
-References: <96428@nixpkgs.nixlore.dev>
+Subject: Re: Gnvim crashes outside Nixos
+Date: Tue, 23 Feb 2021 22:24:14 +0000
+Message-ID: <96340.c784556695@nixpkgs.nixlore.dev>
+In-Reply-To: <96340@nixpkgs.nixlore.dev>
+References: <96340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96428#issuecomment-784556672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96340#issuecomment-784556695
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
