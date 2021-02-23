@@ -1,52 +1,56 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "xunam" <xunam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lab: 0.19.0 -> 0.20.0, add SuperSandro2000 as maintainer
-Date: Tue, 23 Feb 2021 16:40:11 +0000
-Message-ID: <114139.patch.3c1787c2cbfa@nixpkgs.nixlore.dev>
-In-Reply-To: <114139@nixpkgs.nixlore.dev>
-References: <114139@nixpkgs.nixlore.dev>
+Subject: systemd user configuration broken after system update, makes session fail
+Date: Tue, 23 Feb 2021 16:52:32 +0000
+Message-ID: <114140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114139/commits/3c1787c2cbfae75b12103ff10665ae20a8f3d5c4
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114140
+X-GitHub-Login: xunam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/lab/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
+When enabling user services with `systemctl --user enable`, symlinks are created in the user's home directory to files in the Nix store. If an upgrade changes the versions of the services, the symlinks may break, making the user instance of systemd unable to start. As a consequence, dbus is not started and various services stop working.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-index 41c4e653a633..a9138fa0c877 100644
---- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "lab";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "zaquestion";
-     repo = "lab";
-     rev = "v${version}";
--    sha256 = "1l6xsikd1113qd4y0mvjsl64gbi4327m9v4d593f27fxink39j8s";
-+    sha256 = "sha256-EQqbWM/4CInFNndfD+k7embPUFLXgxRT44e/+Ik2TDs=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorSha256 = "07zl5xhzgrgr5skba6cds5nal58pllf10gak0ap62j1k9gk2ych2";
-+  vendorSha256 = "sha256-T6kGhje3K2HnR8xRuio6AsYbSwIdbWvAk3ZSnbm1NsA=";
- 
-   doCheck = false;
- 
-@@ -33,6 +33,6 @@ buildGoModule rec {
-     description = "Lab wraps Git or Hub, making it simple to clone, fork, and interact with repositories on GitLab";
-     homepage = "https://zaquestion.github.io/lab";
-     license = licenses.cc0;
--    maintainers = with maintainers; [ marsam dtzWill ];
-+    maintainers = with maintainers; [ marsam dtzWill SuperSandro2000 ];
-   };
- }
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable a user service, e.g. `systemctl --user enable redshift`
+2. Upgrade NixOS to a version with a different derivation for `systemd`
+3. Collect garbage with `nix-collect-garbage -d`
+4. Log out and try to log back in.
+
+**Expected behavior**
+User session starts, possibly with some user services missing.
+
+**Screenshots**
+Not applicable.
+
+**Additional context**
+My default environment is Sway started from GDM and this bug makes the session unable to start: after entering my password, I am thrown back to the login screen. I can still log in with a Gnome session but anything that requires DBus is non functional.
+
+I don't know exactly which symlink is the problem here. I had the following broken links in `~/.config/systemd/user/`:
+- `default.target` points to `/nix/store/XXXX-systemd-246.6/example/systemd/user/default.target`
+- `redshift.service` and `default.target.wants/redshift.service` both point to the same `/nix/store/XXXX-unit-redshift.service/redshift.service`
+I didn't try to fix only `default.target`.
+
+Obviously these links are not seen by the garbage collector and this should be fixed somehow.
+
+Besides, the fact that it prevents the session from starting suggests a issue with systemd upstream.
+
+**Notify maintainers**
+
+Should I notify @andir @edolstra @flokli as maintainers of the `systemd` package?
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.99, NixOS, 20.09.3246.d4189f68fdb (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(manu): `"nixpkgs-21.05pre271812.58c19a2b0bb"`
+ - channels(root): `"nixos-20.09.3246.d4189f68fdb"`
+ - nixpkgs: `/home/manu/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114140
