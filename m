@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkg-provided OpenBLAS seems completely broken
-Date: Tue, 23 Feb 2021 18:51:06 +0000
-Message-ID: <114056.c784429906@nixpkgs.nixlore.dev>
-In-Reply-To: <114056@nixpkgs.nixlore.dev>
-References: <114056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] signal-desktop: 1.40.0 -> 1.40.1
+Date: Tue, 23 Feb 2021 18:58:41 +0000
+Message-ID: <114133.merged.1614106721@nixpkgs.nixlore.dev>
+In-Reply-To: <114133@nixpkgs.nixlore.dev>
+References: <114133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114056#issuecomment-784429906
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114133
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is your default integer size?
+Merged into release-20.09 as 85528380f1526c7ba5d1281f31f7fcb6943c34af.
