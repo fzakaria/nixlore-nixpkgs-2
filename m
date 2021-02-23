@@ -1,32 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] mdbook: 0.4.2 -> 0.4.5
-Date: Tue, 23 Feb 2021 22:53:05 +0000
-Message-ID: <114184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mdbook: 0.4.2 -> 0.4.3
+Date: Tue, 23 Feb 2021 22:53:06 +0000
+Message-ID: <114184.patch.e131740154b2@nixpkgs.nixlore.dev>
+In-Reply-To: <114184@nixpkgs.nixlore.dev>
+References: <114184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114184/commits/e131740154b203d93b19056c1b63bba607c84bbc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/113466
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 44f91f06235b5c67d127d486df633868b0128480)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114184
-base-commit: 502e871b550dad61766a42a95282c5248d5de786
+ pkgs/tools/text/mdbook/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+index 9cfdc9c9b7e7..0a5eae904736 100644
+--- a/pkgs/tools/text/mdbook/default.nix
++++ b/pkgs/tools/text/mdbook/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang-nursery";
+     repo = "mdBook";
+     rev = "v${version}";
+-    sha256 = "0rkl5k7a9a0vx06jqvbgki2bwag0ar2pcbg3qi88xnjnnmphzpzj";
++    sha256 = "1566jabmvafv6aiw5nvb6y2zcnxc7pbb9dl3s4vi6mx21kqp68ag";
+   };
+ 
+-  cargoSha256 = "1zhlb6wnjnayq833h62nm3ndlhiz1qajw8w5ccc88b8q8m4ipd7c";
++  cargoSha256 = "0sa1h3qzdhgk2h3wrc0kg0ajq6zbkvn1ry4672gfn3j9gpgvy2bb";
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
