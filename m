@@ -1,72 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clips: 6.30 -> 6.31; supersedes and closes #109914
-Date: Tue, 23 Feb 2021 16:25:15 +0000
-Message-ID: <114132.c784326071@nixpkgs.nixlore.dev>
-In-Reply-To: <114132@nixpkgs.nixlore.dev>
-References: <114132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] signal-desktop: 1.40.0 -> 1.40.1
+Date: Tue, 23 Feb 2021 16:25:34 +0000
+Message-ID: <114133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114132#issuecomment-784326071
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114133
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114132` at 4236771f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+(cherry picked from commit 74b34f4a1705763fff52febb9648ac6dc6d9e953)
 
-  1 package built:
+###### Motivation for this change
 
-- clips <https://gist.github.com/6e0e76c1a0f591b7398f5a6162ac6a17>
+###### Things done
 
-  2 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/interpreters/clips/default.nix:12:3:
-```
-   |
-12 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/interpreters/clips/default.nix:15:3:
-```
-   |
-15 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 114132` at 4236771f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- clips <https://gist.github.com/b998dfb743e3ca18aa4cc59b97e079b6>
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/interpreters/clips/default.nix:12:3:
-```
-   |
-12 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/interpreters/clips/default.nix:15:3:
-```
-   |
-15 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114133
+base-commit: 07bd0f145b6d29a35b5b9c759fe8b59b53078a28
