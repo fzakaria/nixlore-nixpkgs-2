@@ -1,37 +1,36 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] perlPackages.Mojolicious: 8.71 -> 9.10
-Date: Tue, 23 Feb 2021 03:29:39 +0000
-Message-ID: <114065@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] perlPackages.Mojolicious: 8.71 -> 9.10
+Date: Tue, 23 Feb 2021 03:29:40 +0000
+Message-ID: <114065.patch.f43e5916bd56@nixpkgs.nixlore.dev>
+In-Reply-To: <114065@nixpkgs.nixlore.dev>
+References: <114065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065/commits/f43e5916bd567631ab70a85fd3fec02f4ad43a9a
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://metacpan.org/release/SRI/Mojolicious-9.10
-
-As this is a major release, this also includes some updates of other modules that depend on this, as well as introduces the new `perlPackages.MojoIOLoopDelay` dist that spins off the deprecated `Mojo::IOLoop::Delay` module from the main Mojolicious release.
-
-Another change is ~~marking `perlPackages.OpenAPIClient` as broken due to it needing a removed module from `JSON::Validator`~~ updating `perlPackages.OpenAPIClient` and `perlPackages.JSONValidator` to account for their new Mojolicious feature dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114065
-base-commit: a6155fc19e31fe0a49b75409d02a2d8b6bb97aa0
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index e396a510dbc9..fa7e2cbb3689 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13522,10 +13522,10 @@ let
+ 
+   Mojolicious = buildPerlPackage {
+     pname = "Mojolicious";
+-    version = "8.71";
++    version = "9.10";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-8.71.tar.gz";
+-      sha256 = "03bfxzq11v6k47axdwqhp2d3p1z17nwyxj0yww5z3x293p6zsnqm";
++      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.10.tar.gz";
++      sha256 = "0y4ccy85vh7nily2y1c457f687qc8rwi4mnx13619hslkagw4rqw";
+     };
+     meta = {
+       homepage = "https://mojolicious.org";
