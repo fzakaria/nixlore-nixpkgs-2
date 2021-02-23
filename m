@@ -1,55 +1,33 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirtd: adds support for swtpm
-Date: Tue, 23 Feb 2021 01:54:23 +0000
-Message-ID: <114057.patch.0748406fb132@nixpkgs.nixlore.dev>
-In-Reply-To: <114057@nixpkgs.nixlore.dev>
-References: <114057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.12.0 -> 1.12.1
+Date: Tue, 23 Feb 2021 02:00:27 +0000
+Message-ID: <114058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114057/commits/0748406fb132baa8e2e3a8de48bfe9d2a8e4b6fe
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114058
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- nixos/modules/virtualisation/libvirtd.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 1d6a9457dde4..a8cfef773d86 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -138,6 +138,21 @@ in {
-       '';
-     };
- 
-+    tpmSupport = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Provide tpm support in libvirt
-+      '';
-+    };
-+
-+    tpmPackage = mkOption {
-+      type = types.package;
-+      default = pkgs.swtpm;
-+      description = ''
-+        swtpm package to use with libvirt.
-+      '';
-+    };
-   };
- 
- 
-@@ -222,7 +237,8 @@ in {
-         ] ++ cfg.extraOptions);
- 
-       path = [ cfg.qemuPackage ] # libvirtd requires qemu-img to manage disk images
--             ++ optional vswitch.enable vswitch.package;
-+             ++ optional vswitch.enable vswitch.package
-+             ++ optional cfg.tpmSupport cfg.tpmPackage;
- 
-       serviceConfig = {
-         Type = "notify";
+###### Motivation for this change
+https://github.com/gopasspw/gopass/releases/tag/v1.12.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114058
+base-commit: 14d30734ff7eed1d8199acb60c7c7be92ba0b545
