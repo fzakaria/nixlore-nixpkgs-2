@@ -1,31 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.venstarcolortouch: init at 0.13
-Date: Tue, 23 Feb 2021 18:09:14 +0000
-Message-ID: <114154.c784397754@nixpkgs.nixlore.dev>
-In-Reply-To: <114154@nixpkgs.nixlore.dev>
-References: <114154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pysmappee: init at 0.2.17
+Date: Tue, 23 Feb 2021 18:12:51 +0000
+Message-ID: <114155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114154#issuecomment-784397754
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114155
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114154` at 60cdffc8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python Library for the Smappee dev API
 
-  3 packages built:
+https://github.com/smappee/pysmappee
 
-- python37Packages.venstarcolortouch <https://gist.github.com/14836785b0a300158fcc0eaba3930d13>
-- python38Packages.venstarcolortouch <https://gist.github.com/be6ed7b1c2e74d459d79b87ee462455a>
-- python39Packages.venstarcolortouch <https://gist.github.com/7e5b8aae067e16eb80ebe0e3127cf45a>
+This is a Home Assistant dependency.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 114154` at 60cdffc8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages built:
-
-- python37Packages.venstarcolortouch <https://gist.github.com/e9061fd7236c7c6597a7529341ae1d73>
-- python38Packages.venstarcolortouch <https://gist.github.com/9a0d48fbd187528e6001fd42d1fe6ee7>
-- python39Packages.venstarcolortouch <https://gist.github.com/b23740074dcf0d3ade9062e58a3d8502>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114155
+base-commit: eb27b8efd7554cd2f2ee60b632de94fcf04f8d0f
