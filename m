@@ -1,20 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "alwinber" <alwinber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.dashboard-nvim: init at 2021-02-23
-Date: Tue, 23 Feb 2021 20:33:53 +0000
-Message-ID: <114164.c784492556@nixpkgs.nixlore.dev>
-In-Reply-To: <114164@nixpkgs.nixlore.dev>
-References: <114164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] io: 2015.11.11 -> 2017.09.06
+Date: Tue, 23 Feb 2021 20:36:12 +0000
+Message-ID: <114168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114164#issuecomment-784492556
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168
+X-GitHub-Login: alwinber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114164` at df6dc80e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+The package had three distinct problems:
+- It did not build since glibc 2.32 dropped sys/sysctl.h. Luckily it ~~is only needed with Cygwin anyways~~ seems to be of little importance, see https://github.com/IoLanguage/io/issues/433#issuecomment-727950520
+- The dynamically linked version of the interpreter tried to link to libm.so and segfaulted. I did not figure out the reason but instead statically linked the libraries themselves. The resulting difference in package size is 2.3M -> 3.0M.
+- The version was not the latest stable release
 
-  2 packages built:
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
 
-- spacevim <https://gist.github.com/183dc285cdaeb8ab43433a6758922e6b>
-- vimPlugins.dashboard-nvim <https://gist.github.com/23e1d9394d31e2f774379bd9aa47371c>
+  1 package built:
+
+- io
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114168
+base-commit: 6c5b1e4c7d4fa7db7a97d37dc806df15839597b8
