@@ -1,19 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: 2.7.7a -> 2.7.8a
-Date: Tue, 23 Feb 2021 10:55:29 +0000
-Message-ID: <114100.c784113995@nixpkgs.nixlore.dev>
-In-Reply-To: <114100@nixpkgs.nixlore.dev>
-References: <114100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trafficserver: init at 9.0.0
+Date: Tue, 23 Feb 2021 10:57:08 +0000
+Message-ID: <114090.rc580940775@nixpkgs.nixlore.dev>
+In-Reply-To: <114090.patch.c24218cdeb97@nixpkgs.nixlore.dev>
+References: <114090@nixpkgs.nixlore.dev> <114090.patch.c24218cdeb97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114100#issuecomment-784113995
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114090#discussion_r580940775
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114100` at 615ff1b2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/trafficserver/default.nix b/pkgs/servers/trafficserver/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
+> +  src = fetchurl {
+> +    url = "https://www.apache.org/dyn/closer.cgi/trafficserver/trafficserver-${version}.tar.bz2";
+> +    sha256 = "sha256-1cffdff67711828df21d942ceff8acc798cdc50f5de1a7158edb5037fd4c6945";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    gcc
 
-  1 package failed to build:
-
-- star <https://gist.github.com/e6b7b6d502225d5bcd1ca8424f085f68>
+I am pretty sure we don't need gcc or make here and binutils is probably also part of the stdenv.
