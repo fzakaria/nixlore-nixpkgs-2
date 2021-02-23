@@ -1,15 +1,22 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/locale: set TZ to :/etc/localtime
-Date: Tue, 23 Feb 2021 04:06:22 +0000
-Message-ID: <113555.c783862165@nixpkgs.nixlore.dev>
-In-Reply-To: <113555@nixpkgs.nixlore.dev>
-References: <113555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Tue, 23 Feb 2021 04:53:02 +0000
+Message-ID: <113244.rc580767680@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc580345695@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc580345695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113555#issuecomment-783862165
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r580767680
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevincox Thank you for sharing your insights! I agree with the both points.
+> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+> @@ -56,6 +67,13 @@ in
+>        '';
+>      };
+>  
+> +    hostName = mkOption {
+
+Understood. Thanks for the response and the work so far! It's looking great.
