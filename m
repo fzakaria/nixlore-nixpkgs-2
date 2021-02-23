@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocamlPackages.irmin-http tests broken on master
-Date: Sun, 21 Feb 2021 23:47:00 +0000
-Message-ID: <96090.closed.1613951220@nixpkgs.nixlore.dev>
-In-Reply-To: <96090@nixpkgs.nixlore.dev>
-References: <96090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anystyle-cli: Init at 1.3.10
+Date: Tue, 23 Feb 2021 04:41:02 +0000
+Message-ID: <96186.r595992027@nixpkgs.nixlore.dev>
+In-Reply-To: <96186@nixpkgs.nixlore.dev>
+References: <96186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96090
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96186#pullrequestreview-595992027
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
