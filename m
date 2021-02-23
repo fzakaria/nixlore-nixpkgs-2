@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] angr dependencies: 9.0.5739 -> 9.0.5903
-Date: Tue, 23 Feb 2021 08:39:21 +0000
-Message-ID: <114046.c784007295@nixpkgs.nixlore.dev>
-In-Reply-To: <114046@nixpkgs.nixlore.dev>
-References: <114046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.fuzzyfinder: init at 2.1.0, caerbannog: init at 0.3
+Date: Tue, 23 Feb 2021 08:40:42 +0000
+Message-ID: <114039.rc580852382@nixpkgs.nixlore.dev>
+In-Reply-To: <114039.patch.38a06682961d@nixpkgs.nixlore.dev>
+References: <114039@nixpkgs.nixlore.dev> <114039.patch.38a06682961d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114046#issuecomment-784007295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114039#discussion_r580852382
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either you change the wheel type to 2014 or disable the failing builds on aarch64.
+> diff --git a/pkgs/applications/misc/caerbannog/default.nix b/pkgs/applications/misc/caerbannog/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +, pango
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "caerbannog";
+> +  version = "0.3";
+> +
+> +  format = "other";
+
+```suggestion
+  version = "0.3";
+  format = "other";
+```
