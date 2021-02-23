@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] trafficserver: init at 9.0.0
-Date: Tue, 23 Feb 2021 14:52:36 +0000
-Message-ID: <114116.c784257483@nixpkgs.nixlore.dev>
-In-Reply-To: <114116@nixpkgs.nixlore.dev>
-References: <114116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk_{7,8}: mark broken on darwin
+Date: Tue, 23 Feb 2021 14:53:31 +0000
+Message-ID: <114120.merged.1614092011@nixpkgs.nixlore.dev>
+In-Reply-To: <114120@nixpkgs.nixlore.dev>
+References: <114120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114116#issuecomment-784257483
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114120
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I cannot review collaborators, because i am from Windows.
-
-It does not make sense for you to contribute if you cannot even test your own pull requests.
+Merged into master as 744cacc5a4e8549eb9d4cd87b7c770eb37368b2c.
