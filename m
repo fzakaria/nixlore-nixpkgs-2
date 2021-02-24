@@ -1,36 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.readme_renderer: 28.0 -> 29.0
-Date: Wed, 24 Feb 2021 09:06:55 +0000
-Message-ID: <114218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.django-mailman3: 1.3.4 -> 1.3.5
+Date: Wed, 24 Feb 2021 09:06:56 +0000
+Message-ID: <114218.patch.41405995d6dc@nixpkgs.nixlore.dev>
+In-Reply-To: <114218@nixpkgs.nixlore.dev>
+References: <114218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114218/commits/41405995d6dc893a105845ed4890663ccb9cd65a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 29.0
-
-Change log: https://github.com/pypa/readme_renderer/blob/main/CHANGES.rst#290-2021-02-22
-
-Also, switch to `pytestCheckHook`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114218
-base-commit: dc8e6a669c072996ec31101b72a4e3d8c23fcb63
+ .../python-modules/django-mailman3/default.nix            | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-mailman3/default.nix b/pkgs/development/python-modules/django-mailman3/default.nix
+index 11939b9b7739..fbac0a82a17f 100644
+--- a/pkgs/development/python-modules/django-mailman3/default.nix
++++ b/pkgs/development/python-modules/django-mailman3/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-mailman3";
+-  version = "1.3.4";
++  version = "1.3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7e37b68bb47e9ae196ca19018f576e2c8c90189c5bd82d4e549d0c2f2f3f35fb";
++    sha256 = "sha256-NoWVs8JiPt6spb7qXxKIdCTDhO3W9wUs9EJEMHUIQxM=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -21,10 +21,12 @@ buildPythonPackage rec {
+     PYTHONPATH=.:$PYTHONPATH django-admin.py test --settings=django_mailman3.tests.settings_test
+   '';
+ 
++  pythonImportsCheck = [ "django_mailman3" ];
++
+   meta = with lib; {
+     description = "Django library for Mailman UIs";
+     homepage = "https://gitlab.com/mailman/django-mailman3";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ globin peti ];
+   };
+ }
