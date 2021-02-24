@@ -1,37 +1,32 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thunderbird is broken
-Date: Wed, 24 Feb 2021 04:41:27 +0000
-Message-ID: <114204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] herwig: 7.2.1 -> 7.2.2
+Date: Wed, 24 Feb 2021 04:58:01 +0000
+Message-ID: <114205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114204
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114205
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-thunderbird exits with
 
-```
-[1]    28100 bus error (core dumped)  thunderbird
-```
+###### Motivation for this change
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.0, NixOS, 21.05.20210222.c7d0dbe (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - nixpkgs: `/nix/store/875bj53v8fsaqvvdgfy3pr7l7ws1svdw-source`
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: thunderbird
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114204
+GitHub: https://github.com/NixOS/nixpkgs/pull/114205
+base-commit: 71e0a6fb1d06f8f04fe07a8b9c763ded8370f5cc
