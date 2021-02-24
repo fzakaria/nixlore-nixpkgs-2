@@ -1,32 +1,33 @@
 From: "Travis Whitton" <tinymountain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Update pkgs/games/ags/default.nix
-Date: Wed, 24 Feb 2021 00:17:08 +0000
-Message-ID: <114190.patch.39ceef0089a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Update pkgs/top-level/all-packages.nix
+Date: Wed, 24 Feb 2021 00:17:09 +0000
+Message-ID: <114190.patch.68a0db82b7c3@nixpkgs.nixlore.dev>
 In-Reply-To: <114190@nixpkgs.nixlore.dev>
 References: <114190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114190/commits/39ceef0089a6bd7109bb61da9fc0e2c1b5ebb985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114190/commits/68a0db82b7c33ed67ce1332aad52669178a08b4a
 X-GitHub-Login: tmountain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Guillaume Girol <symphorien@users.noreply.github.com>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/games/ags/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/games/ags/default.nix b/pkgs/games/ags/default.nix
-index eaeaba502476..a81e20273e0f 100644
---- a/pkgs/games/ags/default.nix
-+++ b/pkgs/games/ags/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-   preConfigure = ''
-     mkdir -p _deps
-     cp -a $libAllegro _deps/allegro_content-src
--    cp -a $libOgg _deps/ogg_content-src
-+    cp -a ${libogg.src} _deps/ogg_content-src
-     cp -a $libVorbis _deps/vorbis_content-src
-     cp -a $libTheora _deps/theora_content-src
-     chmod -R +w _deps/allegro_content-src
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 928851771f96..c9c581d81bff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -151,8 +151,7 @@ in
+   alda = callPackage ../development/interpreters/alda { };
+ 
+   ags = callPackage ../games/ags {
+-    inherit (xorg) libXext libXxf86vm ;
+-    inherit (pkgs.xorg) libX11 ;
++    inherit (xorg) libX11 libXext libXxf86vm ;
+   };
+ 
+   among-sus = callPackage ../games/among-sus { };
