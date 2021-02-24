@@ -1,35 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scheme48: refactor and add siraben as maintainer
-Date: Wed, 24 Feb 2021 08:43:03 +0000
-Message-ID: <114214.c784909512@nixpkgs.nixlore.dev>
-In-Reply-To: <114214@nixpkgs.nixlore.dev>
-References: <114214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiosqlite: 0.16.0 -> 0.17.0
+Date: Wed, 24 Feb 2021 08:45:39 +0000
+Message-ID: <114217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114214#issuecomment-784909512
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114217
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114214` at 4ace7d41 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.17.0
 
-  5 packages built:
+Change log: https://github.com/omnilib/aiosqlite/blob/main/CHANGELOG.md#v0170
 
-- deco <https://gist.github.com/c7a0bd35a47edc35bf05060ebbc2a80f>
-- pell <https://gist.github.com/178dcd142539dd61af3a8649243227d5>
-- scheme48 <https://gist.github.com/1a7e5befbbfc939489d885219bccae17>
-- scsh <https://gist.github.com/1021b284c0d91fbc84f9ab810a7bc36d>
-- usync <https://gist.github.com/1c2d3099727051c2b57321da1d51c014>
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 114214` at 4ace7d41 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- deco <https://gist.github.com/e1ecaa5f66778e11b44941d4846b9b30>
-- pell <https://gist.github.com/aee6d5926c030e248fd95b00178e2aa4>
-- scheme48 <https://gist.github.com/e46736d2d6202792d370526573580468>
-- scsh <https://gist.github.com/679efe9dc5b8df890d35c6226e0ef25b>
-- usync <https://gist.github.com/e1dbd623bdfe9ccf19e92831e0a22f2d>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114217
+base-commit: 4d0c9f2c27b70eb4d211748b84ee8e5090ec468f
