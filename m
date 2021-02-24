@@ -1,48 +1,50 @@
-From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OCaml 4.12.--beta1 -> 4.12.0
-Date: Wed, 24 Feb 2021 17:20:23 +0000
-Message-ID: <114261.patch.54b6e6d35879@nixpkgs.nixlore.dev>
-In-Reply-To: <114261@nixpkgs.nixlore.dev>
-References: <114261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.wee-slack: 2.6.0 -> 2.7.0
+Date: Wed, 24 Feb 2021 17:21:09 +0000
+Message-ID: <114258.c785237774@nixpkgs.nixlore.dev>
+In-Reply-To: <114258@nixpkgs.nixlore.dev>
+References: <114258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114261/commits/54b6e6d3587937284491da4ce232cd7961592dad
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114258#issuecomment-785237774
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.12.nix | 7 ++-----
- pkgs/top-level/ocaml-packages.nix         | 2 +-
- 2 files changed, 3 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 114258` at c3ea33e7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/ocaml/4.12.nix b/pkgs/development/compilers/ocaml/4.12.nix
-index c422d2a15a3f..0662e66e0b6a 100644
---- a/pkgs/development/compilers/ocaml/4.12.nix
-+++ b/pkgs/development/compilers/ocaml/4.12.nix
-@@ -1,9 +1,6 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "12";
--  patch_version = "0-beta1";
--  src = fetchTarball {
--    url = "http://caml.inria.fr/pub/distrib/ocaml-4.12/ocaml-4.12.0~beta1.tar.xz";
--    sha256 = "1rny74mi0knl8byqg2naw1mgvn22c2zihlwvzbkd56j97flqsxsm";
--  };
-+  patch_version = "0";
-+  sha256 = "1hxy349jfa2vkfgmxf6pvd9w4z5bmcgsg0fxfdabcghyvjw9vvir";
- }
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5f250d79af22..c35631aecf08 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1415,7 +1415,7 @@ in let inherit (pkgs) callPackage; in rec
- 
-   ocamlPackages_4_12 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.12.nix { });
- 
--  ocamlPackages_latest = ocamlPackages_4_11;
-+  ocamlPackages_latest = ocamlPackages_4_12;
- 
-   ocamlPackages = ocamlPackages_4_10;
- }
+  1 package built:
+
+- weechatScripts.wee-slack <https://gist.github.com/8274557be375e628801246ba6d5430db>
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix:15:5:
+```
+   |
+15 |     (substituteAll {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix:22:5:
+```
+   |
+22 |     ./0001-hardcode-json-file-path.patch
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
