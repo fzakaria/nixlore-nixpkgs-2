@@ -1,33 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pg8000: update meta (add license)
-Date: Wed, 24 Feb 2021 08:38:07 +0000
-Message-ID: <114216.patch.1dfe0f051247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pg8000: 1.16.6 -> 1.17.0
+Date: Wed, 24 Feb 2021 08:40:35 +0000
+Message-ID: <114216.c784908111@nixpkgs.nixlore.dev>
 In-Reply-To: <114216@nixpkgs.nixlore.dev>
 References: <114216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114216/commits/1dfe0f0512479a14d3e335c2eeb9392e872856ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114216#issuecomment-784908111
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pg8000/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 114216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-index 6148d0479085..ad51a80674bc 100644
---- a/pkgs/development/python-modules/pg8000/default.nix
-+++ b/pkgs/development/python-modules/pg8000/default.nix
-@@ -23,8 +23,9 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "pg8000" ];
- 
-   meta = with lib; {
-+    description = "Python driver for PostgreSQL";
-     homepage = "https://github.com/tlocke/pg8000";
--    description = "PostgreSQL interface library, for asyncio";
-+    license = with licenses; [ bsd3 ];
-     maintainers = with maintainers; [ domenkozar ];
-     platforms = platforms.unix;
-   };
+  6 packages built:
+
+- python37Packages.pg8000
+- python37Packages.testing-postgresql
+- python38Packages.pg8000
+- python38Packages.testing-postgresql
+- python39Packages.pg8000
+- python39Packages.testing-postgresql
