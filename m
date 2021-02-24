@@ -1,45 +1,77 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] herwig,thepeg: mark as gpl3Only
-Date: Wed, 24 Feb 2021 04:58:03 +0000
-Message-ID: <114205.patch.669c286d27cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] herwig: 7.2.1 -> 7.2.2
+Date: Wed, 24 Feb 2021 05:25:55 +0000
+Message-ID: <114205.c784788305@nixpkgs.nixlore.dev>
 In-Reply-To: <114205@nixpkgs.nixlore.dev>
 References: <114205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114205/commits/669c286d27cfc2c6a5a714b94fc0f8c1871fa835
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114205#issuecomment-784788305
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/herwig/default.nix | 2 +-
- pkgs/development/libraries/physics/thepeg/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114205` at 116108e2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/physics/herwig/default.nix b/pkgs/development/libraries/physics/herwig/default.nix
-index 69a8c781d5ba..0a7e9b4d948e 100644
---- a/pkgs/development/libraries/physics/herwig/default.nix
-+++ b/pkgs/development/libraries/physics/herwig/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A multi-purpose particle physics event generator";
-     homepage = "https://herwig.hepforge.org/";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ veprbl ];
-     platforms = platforms.unix;
-     broken = stdenv.isAarch64; # doesn't compile: ignoring return value of 'FILE* freopen...
-diff --git a/pkgs/development/libraries/physics/thepeg/default.nix b/pkgs/development/libraries/physics/thepeg/default.nix
-index 031277f8e0ce..ed92889b5b21 100644
---- a/pkgs/development/libraries/physics/thepeg/default.nix
-+++ b/pkgs/development/libraries/physics/thepeg/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Toolkit for High Energy Physics Event Generation";
-     homepage = "https://herwig.hepforge.org/";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ veprbl ];
-     platforms = platforms.unix;
-   };
+  1 package marked as broken and skipped:
+
+- herwig
+
+  1 package built:
+
+- thepeg <https://gist.github.com/4e9b16b50f8838c6c16ef21c37b75fe2>
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/physics/herwig/default.nix:31:5:
+```
+   |
+31 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/physics/thepeg/default.nix:25:5:
+```
+   |
+25 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 114205` at 116108e2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- herwig <https://gist.github.com/628e157a4b911cdaa6141e55330674f2>
+- thepeg <https://gist.github.com/46f1875bdef89680bd0eb61ba5d8cead>
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/physics/herwig/default.nix:31:5:
+```
+   |
+31 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/physics/thepeg/default.nix:25:5:
+```
+   |
+25 |     license = licenses.gpl3;
+   |     ^
+```
