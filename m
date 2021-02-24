@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] io: 2015.11.11 -> 2017.09.06
-Date: Wed, 24 Feb 2021 16:47:27 +0000
-Message-ID: <114168.rc582123306@nixpkgs.nixlore.dev>
-In-Reply-To: <114168.rc581834803@nixpkgs.nixlore.dev>
-References: <114168@nixpkgs.nixlore.dev> <114168.rc581834803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.9.10 -> 0.10.0
+Date: Wed, 24 Feb 2021 17:00:00 +0000
+Message-ID: <114254.c785222736@nixpkgs.nixlore.dev>
+In-Reply-To: <114254@nixpkgs.nixlore.dev>
+References: <114254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168#discussion_r582123306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114254#issuecomment-785222736
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
-> @@ -32,6 +41,10 @@ stdenv.mkDerivation {
->      sed -ie \
->            "s/add_subdirectory(addons)/#add_subdirectory(addons)/g" \
->            CMakeLists.txt
-> +    # Bind Libs STATIC to avoid a segfault when relinking
-> +    sed -i 's/basekit SHARED/basekit STATIC/' libs/basekit/CMakeLists.txt
-> +    sed -i 's/garbagecollector SHARED/garbagecollector STATIC/' libs/garbagecollector/CMakeLists.txt
-> +    sed -i 's/coroutine SHARED/coroutine STATIC/' libs/coroutine/CMakeLists.txt
+Result of `nixpkgs-review pr 114254` at cec4ee2e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> because some of the tests are failing independently of nix (compared to Ubuntu).
+  1 package built:
 
-If they fail because of how nixos works we can disable those tests.
+- metals <https://gist.github.com/f8d52a440e60ea2fec51343b24b0b53a>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/metals/default.nix:29:3:
+```
+   |
+29 |   installPhase = ''
+   |   ^
+```
