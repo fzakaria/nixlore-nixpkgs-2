@@ -1,40 +1,32 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] diylc: run preInstall and postInstall hooks
-Date: Wed, 24 Feb 2021 17:11:25 +0000
-Message-ID: <114260.patch.bdbd58677e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <114260@nixpkgs.nixlore.dev>
-References: <114260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OCaml 4.12.0-beta1 -> 4.12.0
+Date: Wed, 24 Feb 2021 17:20:22 +0000
+Message-ID: <114261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114260/commits/bdbd58677e5f530ac250467514324dd4d9d4099f
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114261
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/diylc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+https://github.com/ocaml/ocaml/releases/tag/4.12.0
 
-diff --git a/pkgs/applications/science/electronics/diylc/default.nix b/pkgs/applications/science/electronics/diylc/default.nix
-index 392d131c5545..dac6713a495c 100644
---- a/pkgs/applications/science/electronics/diylc/default.nix
-+++ b/pkgs/applications/science/electronics/diylc/default.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ unzip ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     install -d $out/share/diylc
-     ${unzip}/bin/unzip -UU ${files.app} -d $out/share/diylc
-     rm $out/share/diylc/diylc.exe
-@@ -59,6 +61,8 @@ stdenv.mkDerivation rec {
-     ${jre8}/bin/java -Xms512m -Xmx2048m -Dorg.diylc.scriptRun=true -Dfile.encoding=UTF-8 -cp diylc.jar:lib org.diylc.DIYLCStarter
-     EOF
-     chmod +x $out/bin/diylc
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114261
+base-commit: d8fd4670954fe0af4557e3b08a3b27608305b3ec
