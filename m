@@ -1,33 +1,35 @@
-From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
+From: "Jeffrey Lau" <jeffrey.lau@ribose.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rnp: init at 0.14.0-gffcfb63
-Date: Wed, 24 Feb 2021 11:50:19 +0000
-Message-ID: <114238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ribose-jeffreylau
+Date: Wed, 24 Feb 2021 11:50:20 +0000
+Message-ID: <114238.patch.2e8eb71edbd1@nixpkgs.nixlore.dev>
+In-Reply-To: <114238@nixpkgs.nixlore.dev>
+References: <114238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238/commits/2e8eb71edbd1b0da310e3e98a7d098a7ea9e7538
 X-GitHub-Login: ribose-jeffreylau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package [rnp](https://github.com/rnpgp/rnp), a high performance C++ OpenPGP library, fully compliant to RFC 4880.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114238
-base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 047372b63aac..1d43a966da75 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8149,6 +8149,12 @@
+     githubId = 6047658;
+     name = "Ryan Horiguchi";
+   };
++  ribose-jeffreylau = {
++    name = "Jeffrey Lau";
++    email = "jeffrey.lau@ribose.com";
++    github = "ribose-jeffreylau";
++    githubId = 2649467;
++  };
+   richardipsum = {
+     email = "richardipsum@fastmail.co.uk";
+     github = "richardipsum";
