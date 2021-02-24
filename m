@@ -1,15 +1,15 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 1.16.5r457 -> 1.16.5r484
-Date: Wed, 24 Feb 2021 00:33:54 +0000
-Message-ID: <113536.c784637334@nixpkgs.nixlore.dev>
-In-Reply-To: <113536@nixpkgs.nixlore.dev>
-References: <113536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 1.28.2 -> 1.28.3
+Date: Wed, 24 Feb 2021 01:30:46 +0000
+Message-ID: <113526.merged.1614130246@nixpkgs.nixlore.dev>
+In-Reply-To: <113526@nixpkgs.nixlore.dev>
+References: <113526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113536#issuecomment-784637334
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113526
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I'm thinking maybe I'll do weekly ish updates depending on what's actually changed
+Merged into master as d53a7eb7acc4e35f544fea057d83c20fe142ecbf.
