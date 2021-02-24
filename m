@@ -1,31 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssh-audit: 2.3.1 -> 2.4.0
-Date: Wed, 24 Feb 2021 11:16:30 +0000
-Message-ID: <114232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssh-audit: 2.3.1 -> 2.4.0
+Date: Wed, 24 Feb 2021 11:16:31 +0000
+Message-ID: <114232.patch.1e471c8b3069@nixpkgs.nixlore.dev>
+In-Reply-To: <114232@nixpkgs.nixlore.dev>
+References: <114232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114232/commits/1e471c8b30695783382d25bf7fcf94ee3d8420db
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114232
-base-commit: dc8e6a669c072996ec31101b72a4e3d8c23fcb63
+ pkgs/tools/security/ssh-audit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
+index 2fdc42e52803..a7ef677759f3 100644
+--- a/pkgs/tools/security/ssh-audit/default.nix
++++ b/pkgs/tools/security/ssh-audit/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ssh-audit";
+-  version = "2.3.1";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jtesta";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1h739r5nv5zkmjyyjwkw8r6d4avddjjxsamc5rffwfxi1kjavpxm";
++    sha256 = "sha256-Xq1q/i43vZAv8BayVOdKuZ3+mJcQQ0x4Kc3WlASE6m8=";
+   };
+ 
+   checkInputs = with python3Packages; [
