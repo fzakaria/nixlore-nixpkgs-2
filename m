@@ -1,22 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_androidStudioPackages:_change_--set_JAVA=5FHOME?= =?utf-8?q?_to_--set-default_in_wra=E2=80=A6?=
-Date: Wed, 24 Feb 2021 10:22:28 +0000
-Message-ID: <114223.c784971814@nixpkgs.nixlore.dev>
-In-Reply-To: <114223@nixpkgs.nixlore.dev>
-References: <114223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: Add cargoTestFlags
+Date: Wed, 24 Feb 2021 10:24:36 +0000
+Message-ID: <114219.rc581837674@nixpkgs.nixlore.dev>
+In-Reply-To: <114219.patch.6d3479fff7b0@nixpkgs.nixlore.dev>
+References: <114219@nixpkgs.nixlore.dev> <114219.patch.6d3479fff7b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114223#issuecomment-784971814
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114219#discussion_r581837674
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114223` at 7230b470 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -239,7 +240,7 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
+>    '';
+>  
+>    checkPhase = args.checkPhase or (let
+> -    argstr = "${lib.optionalString (checkType == "release") "--release"} --target ${target} --frozen";
+> +    argstr = "${lib.optionalString (checkType == "release") "--release"} --target ${target} --frozen ${builtins.concatStringsSep " " cargoTestFlags}";
 
-  4 packages built:
-
-- android-studio (androidStudioPackages.stable)
-- androidStudioPackages.beta
-- androidStudioPackages.canary
-- androidStudioPackages.dev
+Doesn't `checkFlags`/`checkFlagsArray` provide the same functionality?
