@@ -1,17 +1,26 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom: 1.48.0 -> 1.54.0; atom-beta: broken
-Date: Wed, 24 Feb 2021 22:18:27 +0000
-Message-ID: <114277.c785422045@nixpkgs.nixlore.dev>
-In-Reply-To: <114277@nixpkgs.nixlore.dev>
-References: <114277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zs-apc-spdu-ctl: init at 0.0.2
+Date: Wed, 24 Feb 2021 22:19:03 +0000
+Message-ID: <114283.c785422324@nixpkgs.nixlore.dev>
+In-Reply-To: <114283@nixpkgs.nixlore.dev>
+References: <114283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114277#issuecomment-785422045
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114283#issuecomment-785422324
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-atom-beta doesn't work, apparently it fails to do so with renamed binaries. Gotta rename beta packet to being just 'atom'.
+I'm unsure how to wrap the configuration in Nix. The config file format (`/etc/zs-apc-spdu.conf`) is as follows:
+```
+apc 192.168.0.100
 
-This will break things for users with both in environment, but I doubt that anyone does that (they share configs after all)
+:host1
+host 192.168.0.1
+outlets 2
+
+:host2
+host 192.168.0.2
+outlets 3 4
+```
