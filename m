@@ -1,34 +1,50 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPlugins.pdfreader: 1.0.2 -> 2.0.2
-Date: Wed, 24 Feb 2021 21:01:46 +0000
-Message-ID: <114274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPlugins.pdfreader: 1.0.2 -> 2.0.2
+Date: Wed, 24 Feb 2021 21:01:47 +0000
+Message-ID: <114274.patch.9d9829b5b193@nixpkgs.nixlore.dev>
+In-Reply-To: <114274@nixpkgs.nixlore.dev>
+References: <114274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114274/commits/9d9829b5b1931d09b5e17eddac45490c09145777
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version released. Hopefully this resolves #96647.
-
-ping @spiderbit for testing pretty please.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114274
-base-commit: fdd622d9c2a9eb4aa4b5012a25f2cb317fbafc56
+ pkgs/applications/video/kodi/plugins.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
+index 44e5dec6b77f..3aea028e9f04 100644
+--- a/pkgs/applications/video/kodi/plugins.nix
++++ b/pkgs/applications/video/kodi/plugins.nix
+@@ -346,21 +346,19 @@ let self = rec {
+   pdfreader = mkKodiPlugin rec {
+     plugin = "pdfreader";
+     namespace = "plugin.image.pdf";
+-    version = "1.0.2";
++    version = "2.0.2";
+ 
+-    src = fetchFromGitHub rec {
+-      name = plugin + "-" + version + ".tar.gz";
+-      owner = "teeedubb";
+-      repo = owner + "-xbmc-repo";
+-      rev = "0a405b95208ced8a1365ad3193eade8d1c2117ce";
+-      sha256 = "1iv7d030z3xvlflvp4p5v3riqnwg9g0yvzxszy63v1a6x5kpjkqa";
++    src = fetchFromGitHub {
++      owner = "i96751414";
++      repo = "plugin.image.pdfreader";
++      rev = "v${version}";
++      sha256 = "0nkqhlm1gyagq6xpdgqvd5qxyr2ngpml9smdmzfabc8b972mwjml";
+     };
+ 
+     meta = {
+       homepage = "https://forum.kodi.tv/showthread.php?tid=187421";
+       description = "A comic book reader";
+       maintainers = with maintainers; [ edwtjo ];
+-      broken = true; # requires port to python3
+     };
+   };
+ 
