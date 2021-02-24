@@ -1,33 +1,41 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [20.09] nodejs: 10.23.1 -> 10.24.0, 12.20.1 -> 12.21.0, 14.15.4 -> 14.16.0
-Date: Wed, 24 Feb 2021 11:22:10 +0000
-Message-ID: <114234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nodejs-10_x: 10.23.1 -> 10.23.2
+Date: Wed, 24 Feb 2021 11:22:11 +0000
+Message-ID: <114234.patch.3baf6011180f@nixpkgs.nixlore.dev>
+In-Reply-To: <114234@nixpkgs.nixlore.dev>
+References: <114234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114234/commits/3baf6011180feb727dcb67cc60b5189c2347fa06
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nodejs.org/en/blog/vulnerability/february-2021-security-releases/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/nodejs/node/releases/tag/v10.23.2
+(cherry picked from commit 62912262f40cf736f3ea6421ecff15653954b6fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114234
-base-commit: 721312288f7001215a0d482579cd013dec397d16
+ pkgs/development/web/nodejs/v10.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
+index fa383e8f0c33..cef9cd928778 100644
+--- a/pkgs/development/web/nodejs/v10.nix
++++ b/pkgs/development/web/nodejs/v10.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, openssl, icu, python2, stdenv, enableNpm ? true }:
++{ callPackage, openssl, icu, python2, lib, stdenv, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -8,7 +8,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "10.23.1";
+-    sha256 = "1ypddif8jc8qrw9n1f8zbpknjcbnjc9xhpm57hc5nqbrmzsidal8";
+-    patches = stdenv.lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
++    version = "10.23.2";
++    sha256 = "1iyvs56x5zvvqmpr6kkamgpfj70n2rj1fh7afc7q8hj3bq7f1985";
++    patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
