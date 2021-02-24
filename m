@@ -1,50 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.django-mailman3: 1.3.4 -> 1.3.5
-Date: Wed, 24 Feb 2021 09:06:56 +0000
-Message-ID: <114218.patch.41405995d6dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.postorius: 1.3.3 -> 1.3.4
+Date: Wed, 24 Feb 2021 09:06:57 +0000
+Message-ID: <114218.patch.8a20e93b5036@nixpkgs.nixlore.dev>
 In-Reply-To: <114218@nixpkgs.nixlore.dev>
 References: <114218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114218/commits/41405995d6dc893a105845ed4890663ccb9cd65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114218/commits/8a20e93b5036a275462de883bb2a8d9032993b22
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-mailman3/default.nix            | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/servers/mail/mailman/postorius.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-mailman3/default.nix b/pkgs/development/python-modules/django-mailman3/default.nix
-index 11939b9b7739..fbac0a82a17f 100644
---- a/pkgs/development/python-modules/django-mailman3/default.nix
-+++ b/pkgs/development/python-modules/django-mailman3/default.nix
+diff --git a/pkgs/servers/mail/mailman/postorius.nix b/pkgs/servers/mail/mailman/postorius.nix
+index 9330de3a8f38..fc9f6217d934 100644
+--- a/pkgs/servers/mail/mailman/postorius.nix
++++ b/pkgs/servers/mail/mailman/postorius.nix
 @@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "django-mailman3";
--  version = "1.3.4";
-+  version = "1.3.5";
+   pname = "postorius";
+-  version = "1.3.3";
++  version = "1.3.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7e37b68bb47e9ae196ca19018f576e2c8c90189c5bd82d4e549d0c2f2f3f35fb";
-+    sha256 = "sha256-NoWVs8JiPt6spb7qXxKIdCTDhO3W9wUs9EJEMHUIQxM=";
+-    sha256 = "08jn23gblbkfl09qlykbpsmp39mmach3sl69h1j5cd5kkx839rwa";
++    sha256 = "sha256-L2ApUGQNvR0UVvodVM+wMzjYLZkegI4fT4yUiU/cibU=";
    };
  
-   propagatedBuildInputs = [
-@@ -21,10 +21,12 @@ buildPythonPackage rec {
-     PYTHONPATH=.:$PYTHONPATH django-admin.py test --settings=django_mailman3.tests.settings_test
-   '';
+   propagatedBuildInputs = [ django-mailman3 readme_renderer ];
+@@ -17,10 +17,10 @@ buildPythonPackage rec {
+   # Tries to connect to database.
+   doCheck = false;
  
-+  pythonImportsCheck = [ "django_mailman3" ];
-+
-   meta = with lib; {
-     description = "Django library for Mailman UIs";
-     homepage = "https://gitlab.com/mailman/django-mailman3";
--    license = licenses.gpl3;
+-  meta = {
+-    homepage = "https://www.gnu.org/software/mailman/";
++  meta = with lib; {
++    homepage = "https://docs.mailman3.org/projects/postorius";
+     description = "Web-based user interface for managing GNU Mailman";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ globin peti ];
 +    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ globin peti ];
++    maintainers = with maintainers; [ globin peti ];
    };
  }
