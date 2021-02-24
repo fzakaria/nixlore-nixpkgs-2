@@ -1,35 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: fix musl build
-Date: Wed, 24 Feb 2021 08:06:47 +0000
-Message-ID: <114212.patch.aaae419aacf0@nixpkgs.nixlore.dev>
-In-Reply-To: <114212@nixpkgs.nixlore.dev>
-References: <114212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teensyduino: fix missing library paths
+Date: Wed, 24 Feb 2021 08:10:48 +0000
+Message-ID: <114213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114212/commits/aaae419aacf0b4737028a5b4f8043da02c88df1d
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114213
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #104133
+###### Motivation for this change
 
-Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
+- The teensy binary requires Gtk2, not Gtk3.
+- The teensy_{ports,reboot,restart,serialmon} binaries need libudev.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/misc/gdb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 2ce779be5680..6f9237789750 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -82,7 +82,8 @@ stdenv.mkDerivation rec {
-     "--with-mpfr=${mpfr.dev}"
-     "--with-expat" "--with-libexpat-prefix=${expat.dev}"
-     "--with-auto-load-safe-path=${builtins.concatStringsSep ":" safePaths}"
--  ] ++ lib.optional (!pythonSupport) "--without-python";
-+  ] ++ lib.optional (!pythonSupport) "--without-python"
-+    ++ lib.optional stdenv.hostPlatform.isMusl "--disable-nls";
- 
-   postInstall =
-     '' # Remove Info files already provided by Binutils and other packages.
+GitHub: https://github.com/NixOS/nixpkgs/pull/114213
+base-commit: a346c68411cc2fe0392e8905f9300fa0973cf1b4
