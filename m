@@ -1,39 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] log4cplus: 2.0.5 -> 2.0.6
-Date: Wed, 24 Feb 2021 06:18:00 +0000
-Message-ID: <114207.patch.ba02fd22e590@nixpkgs.nixlore.dev>
-In-Reply-To: <114207@nixpkgs.nixlore.dev>
-References: <114207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: enable RANDOM_TRUST_CPU
+Date: Wed, 24 Feb 2021 06:26:20 +0000
+Message-ID: <114208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114207/commits/ba02fd22e590e5ea9ff74aa74e0e24ad42b9c0fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114208
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/log4cplus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Allows the RDRAND instruction to seed the kernel RNG. This should lead
+to faster CRNG initialization, since the kernel can use the processors
+capabilities directly. This is default enabled in Debian [1] and Fedora
+[2] as well.
 
-diff --git a/pkgs/development/libraries/log4cplus/default.nix b/pkgs/development/libraries/log4cplus/default.nix
-index 1e16ee96ae7f..e9ef841b65d7 100644
---- a/pkgs/development/libraries/log4cplus/default.nix
-+++ b/pkgs/development/libraries/log4cplus/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchurl }:
- 
- let
--  name = "log4cplus-2.0.5";
-+  name = "log4cplus-2.0.6";
- in
- stdenv.mkDerivation {
-   inherit name;
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/log4cplus/${name}.tar.bz2";
--    sha256 = "05gb0crf440da3vcaxavglzvsldw8hsvxq3xvvj73mzniv3bz3dk";
-+    sha256 = "sha256-GpY6/Q+IPWLelGsYkn0jgFH9R5NuQV6r7/4rE5fxbso=";
-   };
- 
-   meta = {
+[1]: https://salsa.debian.org/kernel-team/linux/-/blob/debian/5.10.13-1/debian/config/config#L459
+[2]: https://src.fedoraproject.org/rpms/kernel/blob/rawhide/f/kernel-x86_64-fedora.config#_4907
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114208
+base-commit: 71e0a6fb1d06f8f04fe07a8b9c763ded8370f5cc
