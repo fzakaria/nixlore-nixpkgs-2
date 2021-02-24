@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] perlPackages.Mojolicious: 8.71 -> 9.10
-Date: Wed, 24 Feb 2021 12:04:21 +0000
-Message-ID: <114065.c785029260@nixpkgs.nixlore.dev>
-In-Reply-To: <114065@nixpkgs.nixlore.dev>
-References: <114065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] grap: init at 1.3.1
+Date: Wed, 24 Feb 2021 12:12:36 +0000
+Message-ID: <114129.rc581907985@nixpkgs.nixlore.dev>
+In-Reply-To: <114129.rc581100975@nixpkgs.nixlore.dev>
+References: <114129@nixpkgs.nixlore.dev> <114129.rc581100975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065#issuecomment-785029260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114129#discussion_r581907985
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 thanks, looks like a general `ld` issue on macOS though? `perlPackages.perlIOLayers` wasn't changed so not sure what happened there.
+> diff --git a/pkgs/tools/security/grap/default.nix b/pkgs/tools/security/grap/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  configurePhase = ''
+> +    ls $src
+> +    mkdir build;
+> +    cd build;
+> +    cmake -DCMAKE_INSTALL_PREFIX=$prefix -DPYTHON_SITE_DIR=$out/${python3.sitePackages} ../src
+> +  '';
 
-Maybe it mixes up clang and ld. I have seen that flag multiple in combination with clang but not ld. Making the package broken on darwin would also be okay for me.
+I think you are searching for sourceroot.
