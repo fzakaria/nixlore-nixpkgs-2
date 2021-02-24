@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: 0.20201025 -> 0.20201219
-Date: Wed, 24 Feb 2021 01:54:18 +0000
-Message-ID: <109745.merged.1614131658@nixpkgs.nixlore.dev>
-In-Reply-To: <109745@nixpkgs.nixlore.dev>
-References: <109745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] QMK tools update
+Date: Wed, 24 Feb 2021 13:07:05 +0000
+Message-ID: <109639.c785061931@nixpkgs.nixlore.dev>
+In-Reply-To: <109639@nixpkgs.nixlore.dev>
+References: <109639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109745
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109639#issuecomment-785061931
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11f1ef175570539b5dd5338f64d21b5866a7d58c.
+On other platforms, `qmk` command can be used to compile your own fork (for custom layouts). Is it possible to have a `qmk_cli` that includes build tools? It should find `gcc` or `binutils` at runtime. Then `qmk_cli` can be used to compile `qmk_firmware` itself.
