@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: Add patch for db_key_base length bug, fix descriptions
-Date: Wed, 24 Feb 2021 17:02:59 +0000
-Message-ID: <113201.rc582136284@nixpkgs.nixlore.dev>
-In-Reply-To: <113201.rc576595328@nixpkgs.nixlore.dev>
-References: <113201@nixpkgs.nixlore.dev> <113201.rc576595328@nixpkgs.nixlore.dev>
+Subject: Re: linkerd-unstable contains no binary
+Date: Wed, 24 Feb 2021 17:03:40 +0000
+Message-ID: <113218.c785225446@nixpkgs.nixlore.dev>
+In-Reply-To: <113218@nixpkgs.nixlore.dev>
+References: <113218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113201#discussion_r582136284
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113218#issuecomment-785225446
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-> @@ -118,7 +118,14 @@ stdenv.mkDerivation {
-> [...]
-> -  patches = [ ./remove-hardcoded-locations.patch ];
-> +  patches = [
-> +    ./remove-hardcoded-locations.patch
-> +
-> +    # Use the exactly 32 byte long version of db_key_base with
-> +    # aes-256-gcm, see
-> +    # https://gitlab.com/gitlab-org/gitlab/-/merge_requests/53602
-> +    ./secrets_db_key_base_length.patch
+Yeah, I got stuck on the same error
 
-At least github is not doing this. Not sure if girls eventually removes commits.
+```
+builder for '/nix/store/4z9hk75i4h8k2rvhw4hwm80knaczvw1b-linkerd-2.9.3.drv' failed with exit code 1; last 9 log lines:
+  unpacking sources
+  unpacking source archive /nix/store/670vn27gxxrdbrk8lkk4vswh3p1wgjfz-source
+  source root is source
+  patching sources
+  configuring
+  building
+  FATA[0000] open github.com/linkerd/linkerd2/charts: no such file or directory
+  exit status 1
+  pkg/charts/static/templates.go:1: running "go": exit status 1
+cannot build derivation '/nix/store/fpxc62ydqlfd60n0f2f940w7kavji9zw-env.drv': 1 dependencies couldn't be built
+```
+
+Will try edge channel.
