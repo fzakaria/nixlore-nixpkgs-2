@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alwinber" <alwinber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olm: 3.2.1 -> 3.2.2
-Date: Wed, 24 Feb 2021 13:14:05 +0000
-Message-ID: <114242.patch.f4a724e629c6@nixpkgs.nixlore.dev>
-In-Reply-To: <114242@nixpkgs.nixlore.dev>
-References: <114242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] io: 2015.11.11 -> 2017.09.06
+Date: Wed, 24 Feb 2021 13:22:22 +0000
+Message-ID: <114168.rc581953640@nixpkgs.nixlore.dev>
+In-Reply-To: <114168.rc581834803@nixpkgs.nixlore.dev>
+References: <114168@nixpkgs.nixlore.dev> <114168.rc581834803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114242/commits/f4a724e629c6762c3fee2e86a0cd66c0deca3b1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168#discussion_r581953640
+X-GitHub-Login: alwinber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/olm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
+> @@ -32,6 +41,10 @@ stdenv.mkDerivation {
+>      sed -ie \
+>            "s/add_subdirectory(addons)/#add_subdirectory(addons)/g" \
+>            CMakeLists.txt
+> +    # Bind Libs STATIC to avoid a segfault when relinking
+> +    sed -i 's/basekit SHARED/basekit STATIC/' libs/basekit/CMakeLists.txt
+> +    sed -i 's/garbagecollector SHARED/garbagecollector STATIC/' libs/garbagecollector/CMakeLists.txt
+> +    sed -i 's/coroutine SHARED/coroutine STATIC/' libs/coroutine/CMakeLists.txt
 
-diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
-index 4fbc34bcce63..59f4411ea32d 100644
---- a/pkgs/development/libraries/olm/default.nix
-+++ b/pkgs/development/libraries/olm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "olm";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchurl {
-     url = "https://matrix.org/git/olm/-/archive/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0iacbi9iibhzifh1bk6bi5xin557lvqmbf4ccsb8drj50dbxjiyr";
-+    sha256 = "sha256-/vZALryKULsRFuryxN4TrpElXRH/GnzuyoqXpAfjEPQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+i added a checkInstallPhase, because checkPhase did not find a lib.
+I also looked into the upstream test suite and decided not to include it, because some of the tests are failing independently of nix (also failing on Ubuntu when manually compiled).
