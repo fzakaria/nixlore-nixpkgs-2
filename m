@@ -1,17 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Perl fails to cross-compile from macOS
-Date: Wed, 24 Feb 2021 16:35:04 +0000
-Message-ID: <113985.c785204480@nixpkgs.nixlore.dev>
-In-Reply-To: <113985@nixpkgs.nixlore.dev>
-References: <113985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
+Date: Wed, 24 Feb 2021 17:07:34 +0000
+Message-ID: <114000.rc582139869@nixpkgs.nixlore.dev>
+In-Reply-To: <114000.rc582102354@nixpkgs.nixlore.dev>
+References: <114000@nixpkgs.nixlore.dev> <114000.rc582102354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113985#issuecomment-785204480
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#discussion_r582139869
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've cleaned the patch to have no more confusions, could you try this fix here : https://gist.github.com/SCOTT-HAMILTON/7a606041b497a379191cf77ca84c95d4.
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,64 +1,119 @@
+> [...]
+> +      url = "https://gitlab.freedesktop.org/plymouth/plymouth/-/commit/b406b0895a95949db2adfedaeda451f36f2b51c3.patch";
+> +      sha256 = "/UBImNuFO0G/oxlttjGIXon8YXMXlc9XU8uVuR9QuxY=";
+> +    })
+>    ];
+>  
+>    postPatch = ''
+> +    # Make default theme bgrt
+> +    sed -i -e 's/spinner/bgrt/g' src/plymouthd.defaults
 
-Unfortunately since perl is a dependency of many packages I have approximately 200 from-source builds to perform 😅. Perhaps @SuperSandro2000 can test on his macOS VM?
+> Do we need this, given the nixos option sets it as the default?
+
+Probably not :+1:  The mechanism they've provided (with a defaults file) is irrelevant in our environment.
