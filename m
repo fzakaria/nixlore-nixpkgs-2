@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slack does not work with kernelPackages set to linuxPackages_latest_hardened
-Date: Sat, 13 Feb 2021 19:50:35 +0000
-Message-ID: <91973.c778669052@nixpkgs.nixlore.dev>
-In-Reply-To: <91973@nixpkgs.nixlore.dev>
-References: <91973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add iim
+Date: Wed, 24 Feb 2021 08:25:49 +0000
+Message-ID: <91657.c784899714@nixpkgs.nixlore.dev>
+In-Reply-To: <91657@nixpkgs.nixlore.dev>
+References: <91657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91973#issuecomment-778669052
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91657#issuecomment-784899714
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@monokrome : cleaned up the derivation, does this meet your intent?
