@@ -1,26 +1,35 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zs-apc-spdu-ctl: init at 0.0.2
-Date: Wed, 24 Feb 2021 22:19:03 +0000
-Message-ID: <114283.c785422324@nixpkgs.nixlore.dev>
-In-Reply-To: <114283@nixpkgs.nixlore.dev>
-References: <114283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netplan: init at 0.101
+Date: Wed, 24 Feb 2021 22:19:58 +0000
+Message-ID: <114285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114283#issuecomment-785422324
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114285
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unsure how to wrap the configuration in Nix. The config file format (`/etc/zs-apc-spdu.conf`) is as follows:
-```
-apc 192.168.0.100
+###### Motivation for this change
 
-:host1
-host 192.168.0.1
-outlets 2
+Add new package
 
-:host2
-host 192.168.0.2
-outlets 3 4
-```
+For anyone wondering how this is useful even thought nixOS is declarative: NetworkManager isn't and so that's the perfect addition
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114285
+base-commit: c3493714c798b020d07258edd1b4dc732a3345ac
