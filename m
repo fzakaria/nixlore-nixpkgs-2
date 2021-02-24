@@ -1,66 +1,75 @@
 From: "zseri" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libowlevelzs: init at 0.1.1
-Date: Wed, 24 Feb 2021 22:12:04 +0000
-Message-ID: <114283.patch.d39fa1f503ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zs-apc-spdu-ctl: init at 0.0.2
+Date: Wed, 24 Feb 2021 22:12:05 +0000
+Message-ID: <114283.patch.113e2761b787@nixpkgs.nixlore.dev>
 In-Reply-To: <114283@nixpkgs.nixlore.dev>
 References: <114283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114283/commits/d39fa1f503caecdf1997f5bafd3e027dcc4b3dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114283/commits/113e2761b7873e110bb54b11310adfeb2cf1cb49
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libowlevelzs/default.nix        | 27 +++++++++++++++++++
+ .../networking/zs-apc-spdu-ctl/default.nix    | 36 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/libowlevelzs/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/networking/zs-apc-spdu-ctl/default.nix
 
-diff --git a/pkgs/development/libraries/libowlevelzs/default.nix b/pkgs/development/libraries/libowlevelzs/default.nix
+diff --git a/pkgs/tools/networking/zs-apc-spdu-ctl/default.nix b/pkgs/tools/networking/zs-apc-spdu-ctl/default.nix
 new file mode 100644
-index 000000000000..e024874eabe8
+index 000000000000..275cc88e597a
 --- /dev/null
-+++ b/pkgs/development/libraries/libowlevelzs/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/tools/networking/zs-apc-spdu-ctl/default.nix
+@@ -0,0 +1,36 @@
 +{ cmake
 +, fetchFromGitHub
++, fping
 +, lib
++, libowlevelzs
++, net-snmp
 +, stdenv
 +}:
 +
++# TODO: add a services entry for the /etc/zs-apc-spdu.conf file
 +stdenv.mkDerivation rec {
-+  pname = "libowlevelzs";
-+  version = "0.1.1";
++  pname = "zs-apc-spdu-ctl";
++  version = "0.0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "zseri";
-+    repo = "libowlevelzs";
++    repo = "zs-apc-spdu-ctl";
 +    rev = "v${version}";
-+    sha256 = "y/EaMMsmJEmnptfjwiat4FC2+iIKlndC2Wdpop3t7vY=";
++    sha256 = "TMV9ETWBVeXq6tZ2e0CrvHBXoyKfOLCQurjBdf/iw/M=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
++  buildInputs = [ fping libowlevelzs net-snmp ];
++
++  postPatch = ''
++    substituteInPlace src/confent.cxx \
++      --replace /usr/sbin/fping "${lib.makeBinPath [fping]}/fping"
++  '';
 +
 +  meta = with lib; {
-+    description = "Zscheile Lowlevel (utility) library";
-+    homepage = "https://github.com/zseri/libowlevelzs";
++    description = "APC SPDU control utility";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ zseri ];
-+    platforms = platforms.all;
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88edafd49fa9..4ecbff496e09 100644
+index 4ecbff496e09..98c5e4bfa9eb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23423,6 +23423,8 @@ in
+@@ -9352,6 +9352,8 @@ in
  
-   libowfat = callPackage ../development/libraries/libowfat { };
+   zinit = callPackage ../shells/zsh/zinit {} ;
  
-+  libowlevelzs = callPackage ../development/libraries/libowlevelzs { };
++  zs-apc-spdu-ctl = callPackage ../tools/networking/zs-apc-spdu-ctl { };
 +
-   librecad = libsForQt514.callPackage ../applications/misc/librecad { };
+   zsh-autoenv = callPackage ../tools/misc/zsh-autoenv { };
  
-   libreoffice = hiPrio libreoffice-still;
+   zsh-autopair = callPackage ../shells/zsh/zsh-autopair { };
