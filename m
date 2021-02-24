@@ -1,17 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.readme_renderer: 28.0 -> 29.0
-Date: Wed, 24 Feb 2021 10:33:09 +0000
-Message-ID: <114218.c784978402@nixpkgs.nixlore.dev>
-In-Reply-To: <114218@nixpkgs.nixlore.dev>
-References: <114218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/php-packages: fix types
+Date: Wed, 24 Feb 2021 10:33:30 +0000
+Message-ID: <114210.rc581844105@nixpkgs.nixlore.dev>
+In-Reply-To: <114210.patch.22bf2d03315e@nixpkgs.nixlore.dev>
+References: <114210@nixpkgs.nixlore.dev> <114210.patch.22bf2d03315e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114218#issuecomment-784978402
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114210#discussion_r581844105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That should be reflected in the expression.
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -398,7 +402,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+>          buildInputs = [ pcre' ] ++ lib.optionals (lib.versionAtLeast php.version "8.0") [
+>            valgrind.dev
+>          ];
+> -        patches = [] ++ lib.optional (lib.versionOlder php.version "7.4") [
+> +        patches = [] ++ lib.optionals (lib.versionOlder php.version "7.4") [
 
-Indeed, that should be added. Thanks for the feedback.
+```suggestion
+        patches = lib.optionals (lib.versionOlder php.version "7.4") [
+```
