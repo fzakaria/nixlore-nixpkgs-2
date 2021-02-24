@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkg-provided OpenBLAS seems completely broken
-Date: Wed, 24 Feb 2021 01:48:40 +0000
-Message-ID: <114056.c784672901@nixpkgs.nixlore.dev>
-In-Reply-To: <114056@nixpkgs.nixlore.dev>
-References: <114056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] perlPackages.Mojolicious: 8.71 -> 9.10
+Date: Wed, 24 Feb 2021 03:05:16 +0000
+Message-ID: <114065.c784715161@nixpkgs.nixlore.dev>
+In-Reply-To: <114065@nixpkgs.nixlore.dev>
+References: <114065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114056#issuecomment-784672901
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114065#issuecomment-784715161
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this mean the default should just be 32-bit like the rest of the packaging world?
+@SuperSandro2000 thanks, looks like a general `ld` issue on macOS though?  `perlPackages.perlIOLayers` wasn't changed so not sure what happened there.
