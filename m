@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: precompile all trampolines
-Date: Wed, 24 Feb 2021 07:29:20 +0000
-Message-ID: <113592.c784858777@nixpkgs.nixlore.dev>
-In-Reply-To: <113592@nixpkgs.nixlore.dev>
-References: <113592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_78: 78.4.0 -> 78.8.0
+Date: Wed, 24 Feb 2021 07:37:40 +0000
+Message-ID: <114030.c784863927@nixpkgs.nixlore.dev>
+In-Reply-To: <114030@nixpkgs.nixlore.dev>
+References: <114030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113592#issuecomment-784858777
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114030#issuecomment-784863927
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks to be working for me, too! I really appreciate how you publish your fork of the overlay for these fixes, btw, it's really helped with testing out fixes over the past few weeks.
+This will be needed to fix build after rustc PR #112792 gets merged, I suggest version bump directly to `78.7.0` before merging.
