@@ -1,48 +1,27 @@
-From: "Vladimir Serov" <me@cab404.ru>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atom-beta: 1.49.0 -> 1.55.0; marked as broken
-Date: Wed, 24 Feb 2021 21:24:23 +0000
-Message-ID: <114277.patch.532e499f1162@nixpkgs.nixlore.dev>
-In-Reply-To: <114277@nixpkgs.nixlore.dev>
-References: <114277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] any-nix-shell: 1.2.0 -> 1.2.1
+Date: Wed, 24 Feb 2021 21:30:28 +0000
+Message-ID: <114278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114277/commits/532e499f11625c9be0c61f95b11e7c2ab0e1ad4e
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114278
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 87bb235a4810..875f8612fde6 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -8,13 +8,14 @@ let
-     };
- 
-     atom-beta = {
--      version = "1.49.0";
-+      version = "1.55.0";
-       beta = 0;
--      sha256 = "1fr6m4a7shdj3wpn6g4n95cqpkkg2x9srwjf7bqxv9f3d5jb1y33";
-+      sha256 = "sha256-PICkTt54cPkDJVnXBTtSHUQVbmosOpZfVAiD5A3/n+Q=";
-+      broken = true;
-     };
-   };
- 
--  common = pname: {version, sha256, beta ? null}:
-+  common = pname: {version, sha256, beta ? null, broken ? false}:
-       let fullVersion = version + lib.optionalString (beta != null) "-beta${toString beta}";
-       name = "${pname}-${fullVersion}";
-   in stdenv.mkDerivation {
-@@ -88,6 +89,7 @@ let
-       license = licenses.mit;
-       maintainers = with maintainers; [ offline ysndr ];
-       platforms = platforms.x86_64;
-+      inherit broken;
-     };
-   };
- in lib.mapAttrs common versions
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114278
+base-commit: 6faea4fa13be49f1f8c412a16269370fe8a62fa5
