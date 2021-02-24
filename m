@@ -1,17 +1,29 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/containers: allow containers with long names to create private networks
-Date: Wed, 24 Feb 2021 17:55:14 +0000
-Message-ID: <100433.c785260550@nixpkgs.nixlore.dev>
-In-Reply-To: <100433@nixpkgs.nixlore.dev>
-References: <100433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-exts/ms-dotnettools-csharp: Init at 1.23.2
+Date: Wed, 24 Feb 2021 23:25:56 +0000
+Message-ID: <100181.rc582378748@nixpkgs.nixlore.dev>
+In-Reply-To: <100181.patch.3752605627e1@nixpkgs.nixlore.dev>
+References: <100181@nixpkgs.nixlore.dev> <100181.patch.3752605627e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100433#issuecomment-785260550
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100181#discussion_r582378748
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tl;dr as far as I'm concerned, this feature is ready 🙂 (though I'm not sure who I could ping to get it merged)
+> diff --git a/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/default.nix b/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/default.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +
+> +    patchelf_common() {
+> +      declare elf="''${1?}"
+> +
+> +      patchelf_add_icu_as_needed "$elf"
+> +      patchelf --add-needed "libssl.so" "$elf"
+> +      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+> +        --set-rpath "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc openssl.out icu.out ]}:\$ORIGIN" \
 
-As @flokli noticed, we've got a small shortcoming that when you upgrade from an older kernel to 5.8+, the kernel version assertion _passes_ and thus Nix compiles a configuration which then fails at runtime during `nixos-rebuild switch` (because the system is still running on the older kernel); imho trying to somehow solve this is not worth the hassle, as upgrading the kernel is anyway a "big change" that almost always requires `reboot` (which will work correctly), but feel free to add your 5 cents.
+```suggestion
+        --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc openssl.out icu.out ]}:\$ORIGIN" \
+```
