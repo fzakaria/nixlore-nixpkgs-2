@@ -1,26 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.awesomeversion: 21.2.2 -> 21.2.3
-Date: Wed, 24 Feb 2021 13:34:31 +0000
-Message-ID: <114243.c785079038@nixpkgs.nixlore.dev>
-In-Reply-To: <114243@nixpkgs.nixlore.dev>
-References: <114243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnp: init at 0.14.0-gffcfb63
+Date: Wed, 24 Feb 2021 13:38:16 +0000
+Message-ID: <114238.rc581964862@nixpkgs.nixlore.dev>
+In-Reply-To: <114238.patch.73e8ab286876@nixpkgs.nixlore.dev>
+References: <114238@nixpkgs.nixlore.dev> <114238.patch.73e8ab286876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114243#issuecomment-785079038
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238#discussion_r581964862
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114243` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+> @@ -0,0 +1,46 @@
+> +{ lib
+> +, stdenv
+> +, botan2
+> +, bzip2
+> +, cmake
+> +, fetchurl
 
-  1 package failed to build:
-
-- home-assistant
-
-  4 packages built:
-
-- python38Packages.awesomeversion
-- python38Packages.pyhaversion
-- python39Packages.awesomeversion
-- python39Packages.pyhaversion
+```suggestion
+, fetchFromGitHub
+```
