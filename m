@@ -1,34 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiosqlite: 0.16.0 -> 0.17.0
-Date: Wed, 24 Feb 2021 08:45:39 +0000
-Message-ID: <114217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiosqlite: 0.16.0 -> 0.17.0
+Date: Wed, 24 Feb 2021 08:45:40 +0000
+Message-ID: <114217.patch.18ede21b301b@nixpkgs.nixlore.dev>
+In-Reply-To: <114217@nixpkgs.nixlore.dev>
+References: <114217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114217/commits/18ede21b301bb41bfbb1f92801072e4bcf55256e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.17.0
-
-Change log: https://github.com/omnilib/aiosqlite/blob/main/CHANGELOG.md#v0170
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114217
-base-commit: 4d0c9f2c27b70eb4d211748b84ee8e5090ec468f
+ pkgs/development/python-modules/aiosqlite/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
+index 44cae12cba52..022e34e23c1b 100644
+--- a/pkgs/development/python-modules/aiosqlite/default.nix
++++ b/pkgs/development/python-modules/aiosqlite/default.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiosqlite";
+-  version = "0.16.0";
++  version = "0.17.0";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1a0fjmlvadyzsml10g5p1qif7192k0swy5zwjp8v48y5zc3yy56h";
++    sha256 = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
+   };
+ 
+   checkInputs = [
+@@ -26,6 +26,8 @@ buildPythonPackage rec {
+   # tests are not pick-up automatically by the hook
+   pytestFlagsArray = [ "aiosqlite/tests/*.py" ];
+ 
++  pythonImportsCheck = [ "aiosqlite" ];
++
+   meta = with lib; {
+     description = "Asyncio bridge to the standard sqlite3 module";
+     homepage = "https://github.com/jreese/aiosqlite";
