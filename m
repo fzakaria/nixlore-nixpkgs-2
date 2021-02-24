@@ -1,36 +1,93 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.urllib3: enable tests
-Date: Wed, 24 Feb 2021 22:06:30 +0000
-Message-ID: <114282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.urllib3: enable tests
+Date: Wed, 24 Feb 2021 22:06:31 +0000
+Message-ID: <114282.patch.c4a7b1a62576@nixpkgs.nixlore.dev>
+In-Reply-To: <114282@nixpkgs.nixlore.dev>
+References: <114282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114282/commits/c4a7b1a62576444d529361ab25c24ac67ca3a903
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.26.3
-
-Change log: https://github.com/urllib3/urllib3/blob/main/CHANGES.rst#1263-2021-01-26
-
-Now the tests are running.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114282
-base-commit: 69b16f1251281c1bcbd2f56ad3c895f8b80dcfd4
+ .../python-modules/urllib3/default.nix        | 50 ++++++++++++++-----
+ 1 file changed, 37 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+index 7bfb2ba75a35..c255eea04c5c 100644
+--- a/pkgs/development/python-modules/urllib3/default.nix
++++ b/pkgs/development/python-modules/urllib3/default.nix
+@@ -1,33 +1,57 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, pytest, mock, tornado, pyopenssl, cryptography
+-, idna, certifi, ipaddress, pysocks }:
++{ lib
++, brotli
++, buildPythonPackage
++, certifi
++, cryptography
++, dateutil
++, fetchPypi
++, idna
++, mock
++, pyopenssl
++, pysocks
++, pytest-freezegun
++, pytest-timeout
++, pytestCheckHook
++, pythonOlder
++, tornado
++, trustme
++}:
+ 
+ buildPythonPackage rec {
+   pname = "urllib3";
+   version = "1.26.3";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "de3eedaad74a2683334e282005cd8d7f22f4d55fa690a2a1020a416cb0a47e73";
+   };
+ 
+-  NOSE_EXCLUDE = lib.concatStringsSep "," [
+-    "test_headers" "test_headerdict" "test_can_validate_ip_san" "test_delayed_body_read_timeout"
+-    "test_timeout_errors_cause_retries" "test_select_multiple_interrupts_with_event"
++  propagatedBuildInputs = [
++    brotli
++    certifi
++    cryptography
++    idna
++    pyopenssl
++    pysocks
+   ];
+ 
+-  checkPhase = ''
+-    nosetests -v --cover-min-percentage 1
+-  '';
+-
+-  doCheck = false;
++  checkInputs = [
++    dateutil
++    mock
++    pytest-freezegun
++    pytest-timeout
++    pytestCheckHook
++    tornado
++    trustme
++  ];
+ 
+-  checkInputs = [ pytest mock tornado ];
+-  propagatedBuildInputs = [ pyopenssl cryptography idna certifi ipaddress pysocks ];
++  pythonImportsCheck = [ "urllib3" ];
+ 
+   meta = with lib; {
+     description = "Powerful, sanity-friendly HTTP client for Python";
+     homepage = "https://github.com/shazow/urllib3";
+     license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
+   };
+ }
