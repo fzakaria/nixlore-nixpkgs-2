@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.2.1 -> 2021.2.15
-Date: Wed, 24 Feb 2021 22:43:26 +0000
-Message-ID: <114286.c785433507@nixpkgs.nixlore.dev>
-In-Reply-To: <114286@nixpkgs.nixlore.dev>
-References: <114286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feature/add ring doorbell
+Date: Wed, 24 Feb 2021 22:43:51 +0000
+Message-ID: <114181.rc582359158@nixpkgs.nixlore.dev>
+In-Reply-To: <114181.rc581481502@nixpkgs.nixlore.dev>
+References: <114181@nixpkgs.nixlore.dev> <114181.rc581481502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114286#issuecomment-785433507
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114181#discussion_r582359158
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114286` at aed071d0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/ring_doorbell/default.nix b/pkgs/development/python-modules/ring_doorbell/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "ring_doorbell" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/tchellomello/python-ring-doorbell";
+> +    description = "A Python library to communicate with Ring Door Bell (https://ring.com/)";
+> +    license = licenses.lgpl2;
 
-  3 packages built:
-
-- python37Packages.hstspreload <https://gist.github.com/33e50a581855c653c40712a20719430a>
-- python38Packages.hstspreload <https://gist.github.com/c979e4caa37eb3b84864e295e688dd95>
-- python39Packages.hstspreload <https://gist.github.com/08278657eb5e4beec6dbdbc9c84bc2f8>
-
---------
-
-Result of `nixpkgs-review pr 114286` at aed071d0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.hstspreload <https://gist.github.com/ec9002b56db3d7eba9e68ccc3d08b06c>
-- python38Packages.hstspreload <https://gist.github.com/3e80ad44831c2941d4eabe2504d327ad>
-- python39Packages.hstspreload <https://gist.github.com/c3759b9f5c1fb504d475cb7ef862ec39>
+I filed an issue since I'm not sure which version they're actually intending to use: https://github.com/tchellomello/python-ring-doorbell/issues/241.
