@@ -1,33 +1,101 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.cntr: init
-Date: Wed, 24 Feb 2021 13:12:50 +0000
-Message-ID: <114241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.cntr: init
+Date: Wed, 24 Feb 2021 13:12:51 +0000
+Message-ID: <114241.patch.b1672eee0cc0@nixpkgs.nixlore.dev>
+In-Reply-To: <114241@nixpkgs.nixlore.dev>
+References: <114241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114241/commits/b1672eee0cc014408bff056375436fb25d6235ab
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Marking as draft to be revisited when version with podman support lands (since I'm interested in that as well). Let me know what do you thing about it @Mic92
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114241
-base-commit: b132849daed0f3a4ad67551084eddb957a179de0
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/cntr.nix      | 63 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 nixos/tests/cntr.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 62188ddf9e8d..aa7c291ba654 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -64,6 +64,7 @@ in
+   cjdns = handleTest ./cjdns.nix {};
+   clickhouse = handleTest ./clickhouse.nix {};
+   cloud-init = handleTest ./cloud-init.nix {};
++  cntr = handleTest ./cntr.nix {};
+   cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
+   consul = handleTest ./consul.nix {};
+   containers-bridge = handleTest ./containers-bridge.nix {};
+diff --git a/nixos/tests/cntr.nix b/nixos/tests/cntr.nix
+new file mode 100644
+index 000000000000..8cffd97459d0
+--- /dev/null
++++ b/nixos/tests/cntr.nix
+@@ -0,0 +1,63 @@
++# Test for cntr tool
++{ system ? builtins.currentSystem, config ? { }
++, pkgs ? import ../.. { inherit system config; }, lib ? pkgs.lib }:
++
++let
++  inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
++
++  mkOCITest = backend:
++    makeTest {
++      name = "cntr-${backend}";
++
++      meta = { maintainers = with lib.maintainers; [ srk mic92 ]; };
++
++      nodes = {
++        ${backend} = { pkgs, ... }: {
++          environment.systemPackages = [ pkgs.cntr ];
++          virtualisation.oci-containers = {
++            inherit backend;
++            containers.nginx = {
++              image = "nginx-container";
++              imageFile = pkgs.dockerTools.examples.nginx;
++              ports = [ "8181:80" ];
++            };
++          };
++        };
++      };
++
++      testScript = ''
++        start_all()
++        ${backend}.wait_for_unit("${backend}-nginx.service")
++        result = ${backend}.wait_until_succeeds(
++            "cntr attach -t ${backend} nginx sh -- -c 'curl localhost | grep Hello'"
++        )
++        assert "Hello" in result
++      '';
++    };
++
++  mkContainersTest = makeTest {
++    name = "cntr-containers";
++
++    meta = with pkgs.lib.maintainers; { maintainers = [ sorki mic92 ]; };
++
++    machine = { lib, ... }: {
++      environment.systemPackages = [ pkgs.cntr ];
++      containers.test = {
++        autoStart = true;
++        privateNetwork = true;
++        hostAddress = "172.16.0.1";
++        localAddress = "172.16.0.2";
++        config = { };
++      };
++    };
++
++    testScript = ''
++      machine.start()
++      machine.wait_for_unit("container@test.service")
++      machine.succeed("cntr attach test sh -- -c 'ping -c5 172.16.0.1'")
++    '';
++  };
++in {
++  nixos-container = mkContainersTest;
++} // (lib.foldl' (attrs: backend: attrs // { ${backend} = mkOCITest backend; })
++  { } [ "docker" "podman" ])
