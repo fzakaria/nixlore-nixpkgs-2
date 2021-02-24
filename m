@@ -1,52 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solvespace: 2.3-20190501 -> 3.0.rc2
-Date: Wed, 24 Feb 2021 18:46:56 +0000
-Message-ID: <114264.c785293149@nixpkgs.nixlore.dev>
-In-Reply-To: <114264@nixpkgs.nixlore.dev>
-References: <114264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diylc: 4.15.1 -> 4.17.0
+Date: Wed, 24 Feb 2021 18:47:19 +0000
+Message-ID: <114260.c785293385@nixpkgs.nixlore.dev>
+In-Reply-To: <114260@nixpkgs.nixlore.dev>
+References: <114260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114264#issuecomment-785293149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114260#issuecomment-785293385
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114264` at c1dcadc9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114260` at c14c1333 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- solvespace <https://gist.github.com/d2bcf7b8b7aed6156c5563cc1a518fb3>
+- diylc <https://gist.github.com/973902349c3046fe14df4a2c5fb1ebaf>
 
   1 suggestion:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/applications/graphics/solvespace/default.nix:45:5:
+Near pkgs/applications/science/electronics/diylc/default.nix:41:3:
 ```
    |
-45 |     license = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 114264` at c1dcadc9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- solvespace <https://gist.github.com/fdac5cc60ac3506afa8ff6b9441b21a3>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/graphics/solvespace/default.nix:45:5:
-```
-   |
-45 |     license = licenses.gpl3;
-   |     ^
+41 |   installPhase = ''
+   |   ^
 ```
