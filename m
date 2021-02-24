@@ -1,46 +1,88 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiosqlite: 0.16.0 -> 0.17.0
-Date: Wed, 24 Feb 2021 08:45:40 +0000
-Message-ID: <114217.patch.18ede21b301b@nixpkgs.nixlore.dev>
-In-Reply-To: <114217@nixpkgs.nixlore.dev>
-References: <114217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.19.4+k3s2 -> 1.20.4+k3s1
+Date: Wed, 24 Feb 2021 08:52:06 +0000
+Message-ID: <114215.c784914803@nixpkgs.nixlore.dev>
+In-Reply-To: <114215@nixpkgs.nixlore.dev>
+References: <114215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114217/commits/18ede21b301bb41bfbb1f92801072e4bcf55256e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114215#issuecomment-784914803
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiosqlite/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114215` at 3ccd2123 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
-index 44cae12cba52..022e34e23c1b 100644
---- a/pkgs/development/python-modules/aiosqlite/default.nix
-+++ b/pkgs/development/python-modules/aiosqlite/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "aiosqlite";
--  version = "0.16.0";
-+  version = "0.17.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1a0fjmlvadyzsml10g5p1qif7192k0swy5zwjp8v48y5zc3yy56h";
-+    sha256 = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
-   };
- 
-   checkInputs = [
-@@ -26,6 +26,8 @@ buildPythonPackage rec {
-   # tests are not pick-up automatically by the hook
-   pytestFlagsArray = [ "aiosqlite/tests/*.py" ];
- 
-+  pythonImportsCheck = [ "aiosqlite" ];
-+
-   meta = with lib; {
-     description = "Asyncio bridge to the standard sqlite3 module";
-     homepage = "https://github.com/jreese/aiosqlite";
+  1 package built:
+
+- k3s <https://gist.github.com/e62787835cc0c7b2af4e93ce75488ad4>
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/k3s/default.nix:130:17:
+```
+    |
+130 |     patches = [ ./patches/0002-Add-nixpkgs-patches.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/k3s/default.nix:170:17:
+```
+    |
+170 |     patches = [ ./patches/0002-Add-nixpkgs-patches.patch ];
+    |                 ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/cluster/k3s/default.nix:258:3:
+```
+    |
+258 |   installPhase = ''
+    |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 114215` at 3ccd2123 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- k3s <https://gist.github.com/6f1110bbdfd84dcfcc9dfc62afc40380>
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/k3s/default.nix:130:17:
+```
+    |
+130 |     patches = [ ./patches/0002-Add-nixpkgs-patches.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/k3s/default.nix:170:17:
+```
+    |
+170 |     patches = [ ./patches/0002-Add-nixpkgs-patches.patch ];
+    |                 ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/cluster/k3s/default.nix:258:3:
+```
+    |
+258 |   installPhase = ''
+    |   ^
+```
