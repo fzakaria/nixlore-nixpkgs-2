@@ -1,32 +1,69 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] siril: 0.99.6 -> 0.99.8.1
-Date: Wed, 24 Feb 2021 20:28:58 +0000
-Message-ID: <114271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] siril: 0.99.6 -> 0.99.8.1
+Date: Wed, 24 Feb 2021 20:28:59 +0000
+Message-ID: <114271.patch.804999f37e78@nixpkgs.nixlore.dev>
+In-Reply-To: <114271@nixpkgs.nixlore.dev>
+References: <114271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114271/commits/804999f37e783e8aa7f1f80af4b2c2fdafb5344a
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update siril to newest version and add dependencies for new feature support.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114271
-base-commit: daf30a5116f31b58c2b855093100054d3005c98a
+ .../science/astronomy/siril/default.nix       | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/siril/default.nix b/pkgs/applications/science/astronomy/siril/default.nix
+index cd78b644eb05..e51d181266a4 100644
+--- a/pkgs/applications/science/astronomy/siril/default.nix
++++ b/pkgs/applications/science/astronomy/siril/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchFromGitLab, fetchFromGitHub, pkg-config, meson, ninja,
+-  git, criterion, wrapGAppsHook, gtk3, libconfig, gnuplot, opencv,
+-  fftwFloat, cfitsio, gsl, exiv2, curl, librtprocess, ffmpeg,
+-  libraw, libtiff, libpng, libjpeg, libheif, ffms
++{ lib, stdenv, fetchFromGitLab, pkg-config, meson, ninja, wrapGAppsHook
++, git, criterion, gtk3, libconfig, gnuplot, opencv, json-glib
++, fftwFloat, cfitsio, gsl, exiv2, librtprocess, wcslib, ffmpeg
++, libraw, libtiff, libpng, libjpeg, libheif, ffms
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "siril";
+-  version = "0.99.6";
++  version = "0.99.8.1";
+ 
+   src = fetchFromGitLab {
+     owner = "free-astro";
+     repo = pname;
+     rev = version;
+-    sha256 = "06vh8x45gv0gwlnqjwxglf12jmpdaxkiv5sixkqh20420wabx3ha";
++    sha256 = "0h3slgpj6zdc0rwmyr9zb0vgf53283hpwb7h26skdswmggsk90i5";
+   };
+ 
+   nativeBuildInputs = [
+@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    gtk3 cfitsio gsl exiv2 gnuplot curl opencv fftwFloat librtprocess
+-    libconfig libraw libtiff libpng libjpeg libheif ffms ffmpeg
++    gtk3 cfitsio gsl exiv2 gnuplot opencv fftwFloat librtprocess wcslib
++    libconfig libraw libtiff libpng libjpeg libheif ffms ffmpeg json-glib
+   ];
+ 
+   # Necessary because project uses default build dir for flatpaks/snaps
+@@ -37,8 +37,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     homepage = "https://www.siril.org/";
+-    description = "Astronomical image processing tool";
+-    license = licenses.gpl3;
++    description = "Astrophotographic image processing tool";
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ hjones2199 ];
+     platforms = [ "x86_64-linux" ];
+   };
