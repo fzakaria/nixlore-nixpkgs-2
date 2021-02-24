@@ -1,74 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zs-apc-spdu-ctl: init at 0.0.2
-Date: Wed, 24 Feb 2021 22:31:00 +0000
-Message-ID: <114283.c785427934@nixpkgs.nixlore.dev>
-In-Reply-To: <114283@nixpkgs.nixlore.dev>
-References: <114283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yaru-theme: 20.10.1 -> 20.10.6.1
+Date: Wed, 24 Feb 2021 22:31:53 +0000
+Message-ID: <114289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114283#issuecomment-785427934
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114289
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114283` at bf41843a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Version bump. Verified as working through use.
 
-  2 packages built:
+###### Things done
 
-- libowlevelzs <https://gist.github.com/9c7ab09fce321765b8467ec86d393d44>
-- zs-apc-spdu-ctl <https://gist.github.com/5b74d29bb65ce33809b5440f27f2367d>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/development/libraries/libowlevelzs/default.nix:18:3:
-```
-   |
-18 |   patchPhase = ''
-   |   ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/tools/networking/zs-apc-spdu-ctl/default.nix:25:3:
-```
-   |
-25 |   patchPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 114283` at bf41843a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- libowlevelzs <https://gist.github.com/931dc74103b495dd94a9c06a1393cc22>
-- zs-apc-spdu-ctl <https://gist.github.com/46ae333e3f741d52a5c40ed5386cc6c7>
-
-  2 suggestions:
-
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/development/libraries/libowlevelzs/default.nix:18:3:
-```
-   |
-18 |   patchPhase = ''
-   |   ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/tools/networking/zs-apc-spdu-ctl/default.nix:25:3:
-```
-   |
-25 |   patchPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114289
+base-commit: ca6fafaf236ce1a827c0c3e9ef3d4dfe8428616c
