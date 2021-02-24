@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] air: init at 1.15.1
-Date: Wed, 24 Feb 2021 07:59:31 +0000
-Message-ID: <114201.r597190739@nixpkgs.nixlore.dev>
-In-Reply-To: <114201@nixpkgs.nixlore.dev>
-References: <114201@nixpkgs.nixlore.dev>
+Date: Wed, 24 Feb 2021 08:03:23 +0000
+Message-ID: <114201.rc581732176@nixpkgs.nixlore.dev>
+In-Reply-To: <114201.patch.c411077ef6cf@nixpkgs.nixlore.dev>
+References: <114201@nixpkgs.nixlore.dev> <114201.patch.c411077ef6cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114201#pullrequestreview-597190739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114201#discussion_r581732176
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nitpicking: Could you please update the commit messages to `air: init at 1.15.1`? See [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)
+> diff --git a/pkgs/development/tools/air/default.nix b/pkgs/development/tools/air/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "air";
+> +  version = "1.15.1";
+> +
+> +  src = pkgs.fetchFromGitHub {
+
+```suggestion
+  src = fetchFromGitHub {
+```
