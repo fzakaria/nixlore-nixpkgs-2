@@ -1,37 +1,57 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pg8000: 1.16.6 -> 1.17.0
-Date: Wed, 24 Feb 2021 08:53:22 +0000
-Message-ID: <114216.c784915537@nixpkgs.nixlore.dev>
-In-Reply-To: <114216@nixpkgs.nixlore.dev>
-References: <114216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiosqlite: 0.16.0 -> 0.17.0
+Date: Wed, 24 Feb 2021 08:53:45 +0000
+Message-ID: <114217.c784915782@nixpkgs.nixlore.dev>
+In-Reply-To: <114217@nixpkgs.nixlore.dev>
+References: <114217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114216#issuecomment-784915537
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114217#issuecomment-784915782
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114216` at 8fbf7477 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  39 packages built:
 
-- python37Packages.pg8000 <https://gist.github.com/127dc5a3c7c6480025879798f488370a>
-- python37Packages.testing-postgresql <https://gist.github.com/6ee2d97363256d8786303e37bcbb3feb>
-- python38Packages.pg8000 <https://gist.github.com/76081f1b214e7e6caf97ae0f85035ca0>
-- python38Packages.testing-postgresql <https://gist.github.com/f4ecb57228cb920f0ca0df65be61f4bf>
-- python39Packages.pg8000 <https://gist.github.com/f29dcea84e77bf18fdef1e9150c85bc9>
-- python39Packages.testing-postgresql <https://gist.github.com/46d76577a21ab227b38bfc12559c7942>
-
-  1 suggestion:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license
-
-Near pkgs/development/python-modules/pg8000/default.nix:25:3:
-```
-   |
-25 |   meta = with lib; {
-   |   ^
-```
+- python37Packages.aiosqlite
+- python37Packages.bellows
+- python37Packages.databases
+- python37Packages.fastapi
+- python37Packages.orm
+- python37Packages.slack-sdk
+- python37Packages.starlette
+- python37Packages.zha-quirks
+- python37Packages.zigpy
+- python37Packages.zigpy-deconz
+- python37Packages.zigpy-znp
+- python38Packages.aiosqlite
+- python38Packages.bellows
+- python38Packages.databases
+- python38Packages.fastapi
+- python38Packages.orm
+- python38Packages.slack-sdk
+- python38Packages.starlette
+- python38Packages.zha-quirks
+- python38Packages.zigpy
+- python38Packages.zigpy-cc
+- python38Packages.zigpy-deconz
+- python38Packages.zigpy-xbee
+- python38Packages.zigpy-zigate
+- python38Packages.zigpy-znp
+- python39Packages.aiosqlite
+- python39Packages.bellows
+- python39Packages.databases
+- python39Packages.orm
+- python39Packages.slack-sdk
+- python39Packages.starlette
+- python39Packages.zha-quirks
+- python39Packages.zigpy
+- python39Packages.zigpy-cc
+- python39Packages.zigpy-deconz
+- python39Packages.zigpy-xbee
+- python39Packages.zigpy-zigate
+- python39Packages.zigpy-znp
+- theharvester
