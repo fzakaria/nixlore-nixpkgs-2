@@ -1,31 +1,38 @@
-From: "tuxinaut" <tuxinaut@users.noreply.github.com>
+From: =?utf-8?q?Denny_Sch=C3=A4fer?= <denny.schaefer@tuxinaut.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: 4.12.2 -> 4.13.0
-Date: Wed, 24 Feb 2021 23:09:44 +0000
-Message-ID: <114295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: 4.12.2 -> 4.13.0
+Date: Wed, 24 Feb 2021 23:09:45 +0000
+Message-ID: <114295.patch.0b670b4bb320@nixpkgs.nixlore.dev>
+In-Reply-To: <114295@nixpkgs.nixlore.dev>
+References: <114295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114295/commits/0b670b4bb3209e0c9ab69ecb36552eab1e878269
 X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114295
-base-commit: edb5000ea3e02c8fe1caba17c6c329066d6d8ae9
+ .../networking/instant-messengers/slack/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 44642ab8a930..8f09c37d25c1 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -41,11 +41,11 @@ let
+ 
+   pname = "slack";
+ 
+-  x86_64-darwin-version = "4.12.2";
+-  x86_64-darwin-sha256 = "0qflv2glfy7d77zjgqi7qcjr53c9dni26gmqkg9vk2xijmmd3xy7";
++  x86_64-darwin-version = "4.13.0";
++  x86_64-darwin-sha256 = "1f155fgbdmqxy7324lxj3ysx1p332rzpwy06iac90rm6irf5v57f";
+ 
+-  x86_64-linux-version = "4.12.2";
+-  x86_64-linux-sha256 = "sha256-G5uQI078N7AbhEJs6a/17Hoi5DSdwvYLM1T/ttrEw4s=";
++  x86_64-linux-version = "4.13.0";
++  x86_64-linux-sha256 = "1hqvynkhbkfwxvfgjqv91x5k7qlzayjr5mmf8rz0ncp4j4d3x9mq";
+ 
+   version = {
+     x86_64-darwin = x86_64-darwin-version;
