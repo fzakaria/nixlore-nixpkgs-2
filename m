@@ -1,27 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ags: init at 3.5.0.30
-Date: Wed, 24 Feb 2021 19:45:58 +0000
-Message-ID: <114190.rc582252390@nixpkgs.nixlore.dev>
-In-Reply-To: <114190.rc581926000@nixpkgs.nixlore.dev>
-References: <114190@nixpkgs.nixlore.dev> <114190.rc581926000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gops: init at 0.3.15
+Date: Wed, 24 Feb 2021 20:09:07 +0000
+Message-ID: <114253.rc582266849@nixpkgs.nixlore.dev>
+In-Reply-To: <114253.rc582193850@nixpkgs.nixlore.dev>
+References: <114253@nixpkgs.nixlore.dev> <114253.rc582193850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114190#discussion_r582252390
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114253#discussion_r582266849
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ags/default.nix b/pkgs/games/ags/default.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/development/tools/gops/default.nix b/pkgs/development/tools/gops/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +    "-Wno-dev" # kill dev warnings that are useless for packaging
-> +  ];
+> +    rev = "v${version}";
+> +    sha256 = "091idnsgbwabmm5s9zhm474fbxvjvpkvwg68snbypfll7wdr3phy";
+> +  };
 > +
-> +  # copy files that are typically fetched by git
-> +  preConfigure = ''
-> +    mkdir -p _deps
-> +    cp -a $libAllegro _deps/allegro_content-src
-> +    cp -a $libOgg _deps/ogg_content-src
+> +  vendorSha256 = null;
+> +
+> +  # Test are disabled as they perform 'mkdir' in the HOME directory.
+> +  doCheck = false;
 
-Alternatively, open an issue upstream to ask if it's possible to add a cmake option to use system libraries.
+Yes, indeed, setting `HOME` to tmp dir helps. Thanks for the suggestion.
