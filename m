@@ -1,36 +1,92 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herwig: 7.2.1 -> 7.2.2
-Date: Wed, 24 Feb 2021 00:21:53 +0000
-Message-ID: <114191.patch.855b753b2206@nixpkgs.nixlore.dev>
-In-Reply-To: <114191@nixpkgs.nixlore.dev>
-References: <114191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ags: init at 3.5.0.30
+Date: Wed, 24 Feb 2021 00:38:58 +0000
+Message-ID: <114190.c784639704@nixpkgs.nixlore.dev>
+In-Reply-To: <114190@nixpkgs.nixlore.dev>
+References: <114190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114191/commits/855b753b2206b351f26e5d46235285efcb7d0fb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114190#issuecomment-784639704
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/herwig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114190` at 29cca5c1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/physics/herwig/default.nix b/pkgs/development/libraries/physics/herwig/default.nix
-index d3f6bcb74747..49cc180076d3 100644
---- a/pkgs/development/libraries/physics/herwig/default.nix
-+++ b/pkgs/development/libraries/physics/herwig/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "herwig";
--  version = "7.2.1";
-+  version = "7.2.2";
- 
-   src = fetchurl {
-     url = "https://www.hepforge.org/archive/herwig/Herwig-${version}.tar.bz2";
--    sha256 = "11m6xvardnk0i8x8b3dpwg4c4ncq0xmlfg2n5r5qmh6544pz7zyl";
-+    sha256 = "sha256-U+BrOG31vCD+Jotsi6UPHmK2dE5XfTg+yDbqP8Zyw4M=";
-   };
- 
-   nativeBuildInputs = [ autoconf automake libtool ];
+  1 package built:
+
+- ags <https://gist.github.com/da3e3ac2f5bf48626249f6158a435c5d>
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/games/ags/default.nix:87:3:
+```
+   |
+87 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/ags/default.nix:85:3:
+```
+   |
+85 |   installPhase = "install -Dm755 ags -t $out/bin";
+   |   ^
+```
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/games/ags/default.nix:81:3:
+```
+   |
+81 |   enableParallelBuilding = true;
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 114190` at 29cca5c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ags <https://gist.github.com/5d0b6a29fcd85d06e63e05c859852068>
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/games/ags/default.nix:87:3:
+```
+   |
+87 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/ags/default.nix:85:3:
+```
+   |
+85 |   installPhase = "install -Dm755 ags -t $out/bin";
+   |   ^
+```
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/games/ags/default.nix:81:3:
+```
+   |
+81 |   enableParallelBuilding = true;
+   |   ^
+```
