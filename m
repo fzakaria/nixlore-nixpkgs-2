@@ -1,35 +1,104 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netplan: init at 0.101
-Date: Wed, 24 Feb 2021 22:19:58 +0000
-Message-ID: <114285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netplan: init at 0.101
+Date: Wed, 24 Feb 2021 22:19:59 +0000
+Message-ID: <114285.patch.a3666f508f17@nixpkgs.nixlore.dev>
+In-Reply-To: <114285@nixpkgs.nixlore.dev>
+References: <114285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114285/commits/a3666f508f17d20e4d66b7e6a8073d903c41babd
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add new package
-
-For anyone wondering how this is useful even thought nixOS is declarative: NetworkManager isn't and so that's the perfect addition
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114285
-base-commit: c3493714c798b020d07258edd1b4dc732a3345ac
+ pkgs/tools/admin/netplan/default.nix | 65 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/tools/admin/netplan/default.nix
+
+diff --git a/pkgs/tools/admin/netplan/default.nix b/pkgs/tools/admin/netplan/default.nix
+new file mode 100644
+index 000000000000..b9dc2c070731
+--- /dev/null
++++ b/pkgs/tools/admin/netplan/default.nix
+@@ -0,0 +1,65 @@
++{ stdenv
++, fetchFromGitHub
++, pkg-config
++, glib
++, pandoc
++, systemd
++, libyaml
++, python3
++, libuuid
++, bash-completion
++, lib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "netplan";
++  version = "0.101";
++
++  src = fetchFromGitHub {
++    owner = "CanonicalLtd";
++    repo = "netplan";
++    rev = version;
++    hash = "sha256-bCK7J2pCQUwjZu8c1n6jhF6T/gvUGwydqAXpxUMLgMc=";
++    fetchSubmodules = false;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    glib
++    pandoc
++  ];
++
++  buildInputs = [
++    systemd
++    glib
++    libyaml
++    (python3.withPackages (p: with p; [ pyyaml netifaces ]))
++    libuuid
++    bash-completion
++  ];
++
++  postPatch = ''
++    substituteInPlace netplan/cli/utils.py --replace "/lib/netplan/generate" "$out/lib/netplan/generate"
++    substituteInPlace netplan/cli/utils.py --replace "ctypes.util.find_library('netplan')" "\"$out/lib/libnetplan.so\""
++
++    substituteInPlace Makefile --replace 'SYSTEMD_GENERATOR_DIR=' 'SYSTEMD_GENERATOR_DIR ?= ' \
++        --replace 'SYSTEMD_UNIT_DIR=' 'SYSTEMD_UNIT_DIR ?= ' \
++        --replace 'BASH_COMPLETIONS_DIR=' 'BASH_COMPLETIONS_DIR ?= '
++  '';
++
++  makeFlags = [
++    "PREFIX="
++    "DESTDIR=$(out)"
++    "SYSTEMD_GENERATOR_DIR=lib/systemd/system-generators/"
++    "SYSTEMD_UNIT_DIR=lib/systemd/units/"
++    "BASH_COMPLETIONS_DIR=share/bash-completion/completions"
++  ];
++
++  meta = with lib; {
++    description = "Backend-agnostic network configuration in YAML";
++    homepage = "https://netplan.io";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ mkg20001 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30bee7585516..4270e23f871d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3291,6 +3291,8 @@ in
+ 
+   netevent = callPackage ../tools/inputmethods/netevent { };
+ 
++  netplan = callPackage ../tools/admin/netplan { };
++
+   skktools = callPackage ../tools/inputmethods/skk/skktools { };
+   skk-dicts = callPackage ../tools/inputmethods/skk/skk-dicts { };
+ 
