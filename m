@@ -1,15 +1,29 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Funkwhale package and module
-Date: Wed, 24 Feb 2021 12:17:49 +0000
-Message-ID: <114161.c785036406@nixpkgs.nixlore.dev>
-In-Reply-To: <114161@nixpkgs.nixlore.dev>
-References: <114161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psautohint: 2.2.0 -> 2.3.0
+Date: Wed, 24 Feb 2021 12:24:05 +0000
+Message-ID: <114230.c785039605@nixpkgs.nixlore.dev>
+In-Reply-To: <114230@nixpkgs.nixlore.dev>
+References: <114230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114161#issuecomment-785036406
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114230#issuecomment-785039605
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, well given the amount of work that might be needed for this request, I don't think I will be able to package it myself. I also don't expect anybody to do it in the short term, so I'll just use `airsonic` for now.
+Result of `nixpkgs-review pr 114230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- noto-fonts-emoji
+- python37Packages.afdko
+- python37Packages.nototools
+- python37Packages.psautohint
+- python38Packages.afdko
+- python38Packages.nototools
+- python38Packages.psautohint
+- python39Packages.afdko
+- python39Packages.nototools
+- python39Packages.psautohint
+- twitter-color-emoji
