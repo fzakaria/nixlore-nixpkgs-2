@@ -1,35 +1,31 @@
-From: "meutraa" <paul@lost.host>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] androidStudioPackages.beta: 4.2.0.20 -> 4.2.0.21
-Date: Wed, 24 Feb 2021 10:50:04 +0000
-Message-ID: <114226.patch.6e1b2278fbdc@nixpkgs.nixlore.dev>
-In-Reply-To: <114226@nixpkgs.nixlore.dev>
-References: <114226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsh: 0.9.0 -> 0.10.0
+Date: Wed, 24 Feb 2021 10:54:03 +0000
+Message-ID: <114227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114226/commits/6e1b2278fbdcb7b5ecc17836e57849b62b2bf562
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114227
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 566beec0c5bc..fa4f7a40d96a 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -14,9 +14,9 @@ let
-     sha256Hash = "1f9bclvyvm3sg9an7wxlfwd8jwnb9cl726dvggmysa6r7shc7xw9";
-   };
-   betaVersion = {
--    version = "4.2.0.20"; # "Android Studio 4.2 Beta 4"
--    build = "202.7094744";
--    sha256Hash = "10c4qfq6d9ggs88s8h3pryhlnzw17m60qci78rjbh32wmm02sciz";
-+    version = "4.2.0.21"; # "Android Studio 4.2 Beta 5"
-+    build = "202.7141121";
-+    sha256Hash = "05610xf9zz3yxarx6fv83fynlvqw9jl7h2a40yj3xx5kb7mzdnf2";
-   };
-   latestVersion = { # canary & dev
-     version = "2020.3.1.7"; # "Android Studio Arctic Fox (2020.3.1) Canary 7"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114227
+base-commit: 2f5343a77eef3888e20920eb5ce1adf72a4fba24
