@@ -1,23 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] onionshare: 2.2 -> 2.3.1
-Date: Wed, 24 Feb 2021 10:18:27 +0000
-Message-ID: <103844.c784969314@nixpkgs.nixlore.dev>
-In-Reply-To: <103844@nixpkgs.nixlore.dev>
-References: <103844@nixpkgs.nixlore.dev>
+Date: Wed, 24 Feb 2021 16:56:17 +0000
+Message-ID: <103844.rc582130706@nixpkgs.nixlore.dev>
+In-Reply-To: <103844.rc581345436@nixpkgs.nixlore.dev>
+References: <103844@nixpkgs.nixlore.dev> <103844.rc581345436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103844#issuecomment-784969314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103844#discussion_r582130706
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/networking/onionshare/fix-paths.patch b/pkgs/applications/networking/onionshare/fix-paths.patch
+> @@ -72,63 +35,6 @@ index 3373462..7fd245b 100644
+>  +        tor_geo_ip_file_path = "@geoip@/share/tor/geoip"
+>  +        tor_geo_ipv6_file_path = "@geoip@/share/tor/geoip6"
+>  +        obfs4proxy_file_path = "@obfs4@/bin/obfs4proxy"
+> -
+> +
 
-Result of `nixpkgs-review pr 103844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build and are new build failures:
-
-- onionshare: plain log <https://termbin.com/yykb>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/2df7d1474655a813700582b737e5075b/raw/index.html>
-- onionshare-gui: log was empty
+That broke the build, patch format is like that
