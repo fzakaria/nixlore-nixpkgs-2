@@ -1,32 +1,47 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoPackage: Respect passing CGO_ENABLED explicitly
-Date: Wed, 24 Feb 2021 22:23:23 +0000
-Message-ID: <114287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoPackage: Respect passing CGO_ENABLED explicitly
+Date: Wed, 24 Feb 2021 22:23:24 +0000
+Message-ID: <114287.patch.2c593e8e760c@nixpkgs.nixlore.dev>
+In-Reply-To: <114287@nixpkgs.nixlore.dev>
+References: <114287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114287/commits/2c593e8e760c8d210ae135a4a7ee4bf6d227f6ba
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This used to work but was broken by 6a27d63a882d1daecd1dce9e61135ccea3b0696e.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114287
-base-commit: 6faea4fa13be49f1f8c412a16269370fe8a62fa5
+ pkgs/development/go-packages/generic/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index 0a1b3a9a2948..8a093a03d1c1 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -35,6 +35,8 @@
+ # IE: programs coupled with the compiler
+ , allowGoReference ? false
+ 
++, CGO_ENABLED ? go.CGO_ENABLED
++
+ , meta ? {}, ... } @ args:
+ 
+ 
+@@ -75,11 +77,13 @@ let
+       ++ (lib.optional (!dontRenameImports) govers) ++ nativeBuildInputs;
+     buildInputs = buildInputs;
+ 
+-    inherit (go) GOOS GOARCH GO386 CGO_ENABLED;
++    inherit (go) GOOS GOARCH GO386;
+ 
+     GOHOSTARCH = go.GOHOSTARCH or null;
+     GOHOSTOS = go.GOHOSTOS or null;
+ 
++    inherit CGO_ENABLED;
++
+     GO111MODULE = "off";
+     GOFLAGS = lib.optionals (!allowGoReference) [ "-trimpath" ];
+ 
