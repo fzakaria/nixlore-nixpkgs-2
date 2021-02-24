@@ -1,94 +1,106 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corrscope: init at 0.7.0
-Date: Wed, 24 Feb 2021 09:44:18 +0000
-Message-ID: <114221.patch.9d9603e3825b@nixpkgs.nixlore.dev>
-In-Reply-To: <114221@nixpkgs.nixlore.dev>
-References: <114221@nixpkgs.nixlore.dev>
+Subject: hardware.bluetooth.hsphfpd.enable results in failing telephony_client
+Date: Wed, 24 Feb 2021 09:57:09 +0000
+Message-ID: <114222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114221/commits/9d9603e3825bf7c85809ffb82341089a7fdb8041
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114222
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/corrscope/default.nix | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/applications/video/corrscope/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
-new file mode 100644
-index 000000000000..d691882a2c6f
---- /dev/null
-+++ b/pkgs/applications/video/corrscope/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, mkDerivationWith
-+, python3Packages
-+, wrapQtAppsHook
-+, ffmpeg
-+, qtbase
-+}:
-+
-+mkDerivationWith python3Packages.buildPythonApplication rec {
-+  pname = "corrscope";
-+  version = "0.7.0";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "0m62p3jlbx5dlp3j8wn1ka1sqpffsxbpsgv2h5cvj1n1lsgbss2s";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'attrs>=18.2.0,<19.0.0' 'attrs>=18.2.0' \
-+      --replace 'numpy>=1.15,<2.0,!=1.19.4' 'numpy>=1.15,<2.0'
-+  '';
-+
-+  nativeBuildInputs = [ wrapQtAppsHook ];
-+
-+  buildInputs = [ ffmpeg qtbase ];
-+
-+  propagatedBuildInputs = with python3Packages; [ appdirs attrs click matplotlib numpy pyqt5 ruamel_yaml ];
-+
-+  dontWrapQtApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      --prefix PATH : ${ffmpeg}/bin
-+      "''${qtWrapperArgs[@]}"
-+    )
-+  '';
-+
-+  preCheck = "export HOME=$TEMP";
-+
-+  meta = with lib; {
-+    description = "Render wave files into oscilloscope views, featuring advanced correlation-based triggering algorithm";
-+    longDescription = ''
-+      Corrscope renders oscilloscope views of WAV files recorded from chiptune (game music from
-+      retro sound chips).
-+
-+      Corrscope uses "waveform correlation" to track complex waves (including SNES and Sega
-+      Genesis/FM synthesis) which jump around on other oscilloscope programs.
-+    '';
-+    homepage = "https://github.com/corrscope/corrscope";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ OPNA2608 ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f1dc0cf1da0..71c481131be5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21629,6 +21629,8 @@ in
-     inherit (gnome2) libgnomeui GConf;
-   };
- 
-+  corrscope = libsForQt5.callPackage ../applications/video/corrscope { };
-+
-   csa = callPackage ../applications/audio/csa { };
- 
-   csound = callPackage ../applications/audio/csound {
+`hardware.bluetooth.hsphfpd.enable` results in a telephony_client service that always seems to be failing.
+
+This _seems_ to be because it is an example client not intended to be directly used without making changes to the source file. Most notably I ran into the following line which seems to be what is triggering failure:
+
+```
+die "This is example tutorial code for developers which does nothing meaningful\n";
+```
+
+https://github.com/pali/hsphfpd-prototype/blob/d294d064879591e9570ca3f444fa3eee2f269df8/telephony_client.pl#L8
+
+**To Reproduce**
+
+Set `hardware.bluetooth.hsphfpd.enable = true;` in configuration.nix. Run `nixos-rebuild switch`. Check:
+
+```
+systemctl --user status telephony_client.service
+```
+
+**Expected behavior**
+
+No failing telephony_client service. Or no telephony_client at all.
+
+**Screenshots**
+
+I'm on nixpkgs 71636409c3c.
+
+```
+systemctl --user status telephony_client.service
+● telephony_client.service - telephony_client for hsphfpd
+     Loaded: loaded (/nix/store/66rnh8nc0av86pgksjazsslvfbf5l80d-unit-telephony_client.service/telephony_>
+     Active: failed (Result: exit-code) since Tue 2021-02-23 15:21:55 CET; 19h ago
+   Main PID: 1732 (code=exited, status=255/EXCEPTION)
+        CPU: 124ms
+
+Feb 23 15:21:55 NVC3919 systemd[1723]: Started telephony_client for hsphfpd.
+Feb 23 15:21:55 NVC3919 telephony_client.pl[1732]: This is example tutorial code for developers which doe>
+Feb 23 15:21:55 NVC3919 systemd[1723]: telephony_client.service: Main process exited, code=exited, status>
+Feb 23 15:21:55 NVC3919 systemd[1723]: telephony_client.service: Failed with result 'exit-code'.
+```
+
+Note the line: `This is example tutorial code for developers which doe`. This matches the following line from telephony_client.pl source code:
+
+https://github.com/pali/hsphfpd-prototype/blob/d294d064879591e9570ca3f444fa3eee2f269df8/telephony_client.pl#L8
+
+```
+$ systemctl cat --user telephony_client.service
+# /nix/store/66rnh8nc0av86pgksjazsslvfbf5l80d-unit-telephony_client.service/telephony_client.service
+...
+ExecStart=/nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/telephony_client.pl
+```
+
+```
+$ cat /nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/telephony_client.pl
+...
+exec -a "$0" "/nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/.telephony_client.pl-wrapped"  "$@"
+```
+
+```
+$ cat /nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/.telephony_client.pl-wrapped
+#!/nix/store/n76dvh71a0kmbh1nxgf0x3n82cmiqvvk-perl-5.32.0/bin/perl
+# (C) 2019 Pali
+
+use 5.010;
+use strict;
+use warnings;
+
+die "This is example tutorial code for developers which does nothing meaningful\n";
+...
+```
+
+**Notify maintainers**
+
+@gebner
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.94, NixOS, 21.03.git.71636409c3c (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-21.03pre268835.8c8731330b5"`
+ - channels(bob.vanderlinden): `"home-manager, nixpkgs-21.03pre269329.dd65c8b2a7c"`
+ - nixpkgs: `/home/bob.vanderlinden/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+module: nixos/modules/services/hardware/bluetooth.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114222
