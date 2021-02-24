@@ -1,34 +1,50 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nixos-containers: default boot.enableContainers to true
-Date: Wed, 24 Feb 2021 13:05:31 +0000
-Message-ID: <114240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nixos-containers: default boot.enableContainers to true
+Date: Wed, 24 Feb 2021 13:05:32 +0000
+Message-ID: <114240.patch.fc2fa3cda56d@nixpkgs.nixlore.dev>
+In-Reply-To: <114240@nixpkgs.nixlore.dev>
+References: <114240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114240/commits/fc2fa3cda56d61d5d81b9a0d2b478aa76d5d7101
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Related to #85746 which addresses documentation issue,
-digging deeper for a reason why this was disabled was simply because it wasn't working which is not the case anymore.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+digging deeper for a reason why this was disabled
+was simply because it wasn't working which is not the case anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114240
-base-commit: 8671fe7c90efa508bcb47690ead0c45a908458ab
+ nixos/modules/virtualisation/nixos-containers.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 3754fe6dac6d..c1ff1bb5d479 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -439,21 +439,16 @@ in
+       default = false;
+       description = ''
+         Whether this NixOS machine is a lightweight container running
+-        in another NixOS system. If set to true, support for nested
+-        containers is disabled by default, but can be reenabled by
+-        setting <option>boot.enableContainers</option> to true.
++        in another NixOS system.
+       '';
+     };
+ 
+     boot.enableContainers = mkOption {
+       type = types.bool;
+-      default = !config.boot.isContainer;
++      default = true;
+       description = ''
+         Whether to enable support for NixOS containers. Defaults to true
+-        (at no cost if containers are not actually used), but only if the
+-        system is not itself a lightweight container of a host.
+-        To enable support for nested containers, this option has to be
+-        explicitly set to true (in the outer container).
++        (at no cost if containers are not actually used).
+       '';
+     };
+ 
