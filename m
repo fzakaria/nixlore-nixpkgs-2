@@ -1,110 +1,94 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "cspollard" <cspollard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechatScripts.wee-slack: 2.6.0 -> 2.7.0
-Date: Wed, 24 Feb 2021 17:05:03 +0000
-Message-ID: <114258.patch.c3ea33e72be5@nixpkgs.nixlore.dev>
-In-Reply-To: <114258@nixpkgs.nixlore.dev>
-References: <114258@nixpkgs.nixlore.dev>
+Subject: Sherpa: fails on macOS
+Date: Wed, 24 Feb 2021 17:06:23 +0000
+Message-ID: <114259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114258/commits/c3ea33e72be5ce42b42cfd129e1b63caa33a9504
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114259
+X-GitHub-Login: cspollard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-hardcode-json-file-path.patch        | 35 +++++++++++++++++++
- .../irc/weechat/scripts/wee-slack/default.nix |  6 ++--
- .../wee-slack/hardcode-json-file-path.patch   | 12 -------
- 3 files changed, 38 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/applications/networking/irc/weechat/scripts/wee-slack/0001-hardcode-json-file-path.patch
- delete mode 100644 pkgs/applications/networking/irc/weechat/scripts/wee-slack/hardcode-json-file-path.patch
+`$ nix-shell --pure -p sherpa
+`
 
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/0001-hardcode-json-file-path.patch b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/0001-hardcode-json-file-path.patch
-new file mode 100644
-index 000000000000..45e620db258d
---- /dev/null
-+++ b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/0001-hardcode-json-file-path.patch
-@@ -0,0 +1,35 @@
-+From 5dd2593369645b11a9dc03e1930617d2f5dbd039 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
-+Date: Wed, 11 Nov 2020 11:48:49 +0100
-+Subject: [PATCH] hardcode json file path
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
-+---
-+ wee_slack.py | 8 +-------
-+ 1 file changed, 1 insertion(+), 7 deletions(-)
-+
-+diff --git a/wee_slack.py b/wee_slack.py
-+index a3d779c..5942289 100644
-+--- a/wee_slack.py
-++++ b/wee_slack.py
-+@@ -5136,13 +5136,7 @@ def create_slack_debug_buffer():
-+ 
-+ def load_emoji():
-+     try:
-+-        weechat_dir = w.info_get('weechat_dir', '')
-+-        weechat_sharedir = w.info_get('weechat_sharedir', '')
-+-        local_weemoji, global_weemoji = ('{}/weemoji.json'.format(path)
-+-                for path in (weechat_dir, weechat_sharedir))
-+-        path = (global_weemoji if os.path.exists(global_weemoji) and
-+-                not os.path.exists(local_weemoji) else local_weemoji)
-+-        with open(path, 'r') as ef:
-++        with open('@out@/share/wee-slack/weemoji.json', 'r') as ef:
-+             emojis = json.loads(ef.read())
-+             if 'emoji' in emojis:
-+                 print_error('The weemoji.json file is in an old format. Please update it.')
-+-- 
-+2.29.0
-+
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-index 089271812a7a..679e278c8a09 100644
---- a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wee-slack";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     repo = "wee-slack";
-     owner = "wee-slack";
-     rev = "v${version}";
--    sha256 = "0s4qd1z40c1bczkvc840jwjmzbv7nyj06xqs1si9v54qmkh4gaq4";
-+    sha256 = "sha256-6Z/H15bKe0PKpNe9PCgc5mLOii3CILCAVon7EgzIkx8=";
-   };
- 
-   patches = [
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-         paths = with python3Packages; [ websocket_client six ];
-       }}/${python3Packages.python.sitePackages}";
-     })
--    ./hardcode-json-file-path.patch
-+    ./0001-hardcode-json-file-path.patch
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/hardcode-json-file-path.patch b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/hardcode-json-file-path.patch
-deleted file mode 100644
-index 7413a9229ce6..000000000000
---- a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/hardcode-json-file-path.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
----- a/wee_slack.py
--+++ b/wee_slack.py
--@@ -4560,8 +4560,7 @@
-- 
-- def load_emoji():
--     try:
---        DIR = w.info_get('weechat_dir', '')
---        with open('{}/weemoji.json'.format(DIR), 'r') as ef:
--+        with open('@out@/share/wee-slack/weemoji.json', 'r') as ef:
--             emojis = json.loads(ef.read())
--             if 'emoji' in emojis:
--                 print_error('The weemoji.json file is in an old format. Please update it.')
+fails on macOS Big Sur with the following output
+```
+<SNIP>
+  CXX      libToolsOrg_la-MyStrStream.lo
+  CXX      libToolsOrg_la-Return_Value.lo
+  CXX      libToolsOrg_la-Shell_Tools.lo
+  CXX      libToolsOrg_la-STL_Tools.lo
+  CXX      libToolsOrg_la-RUsage.lo
+  CXX      libToolsOrg_la-Getter_Function.lo
+  CXX      libToolsOrg_la-My_MPI.lo
+  CXX      libToolsOrg_la-Exception.lo
+  CXX      libToolsOrg_la-Exception_Handler.lo
+  CXX      libToolsOrg_la-My_File.lo
+  CXX      libToolsOrg_la-File_IO_Base.lo
+  CXX      libToolsOrg_la-Read_Write_Base.lo
+  CXX      libToolsOrg_la-Data_Reader.lo
+  CXX      libToolsOrg_la-Data_Writer.lo
+  CXX      libToolsOrg_la-Run_Parameter.lo
+Run_Parameter.C:37:15: error: use of undeclared identifier 'CTL_HW'
+  int mib[2]={CTL_HW,HW_PHYSMEM};
+              ^
+Run_Parameter.C:37:22: error: use of undeclared identifier 'HW_PHYSMEM'
+  int mib[2]={CTL_HW,HW_PHYSMEM};
+                     ^
+Run_Parameter.C:40:7: error: use of undeclared identifier 'sysctl'
+  if (sysctl(mib,miblen,&pmem,&len,NULL,0)!=0) {
+      ^
+Run_Parameter.C:56:15: error: use of undeclared identifier 'CTL_HW'
+  int mib[2]={CTL_HW,HW_AVAILCPU};
+              ^
+Run_Parameter.C:56:22: error: use of undeclared identifier 'HW_AVAILCPU'
+  int mib[2]={CTL_HW,HW_AVAILCPU};
+                     ^
+Run_Parameter.C:59:7: error: use of undeclared identifier 'sysctl'
+  if (sysctl(mib,miblen,&ncpu,&len,NULL,0)!=0) {
+      ^
+Run_Parameter.C:60:12: error: use of undeclared identifier 'HW_NCPU'
+    mib[1]=HW_NCPU;
+           ^
+Run_Parameter.C:61:9: error: use of undeclared identifier 'sysctl'
+    if (sysctl(mib,miblen,&ncpu,&len,NULL,0)!=0) {
+        ^
+8 errors generated.
+
+```
+Also, I believe the package `which` needs to be a dependency for Darwin systems.
+
+`$ nix-shell --pure -p sherpa
+`
+
+Should be enough to reproduce the problem.
+
+Strangely, the following seems to compile just fine, after downloading the source code of a recent version of Sherpa.
+```
+$ nix-shell --pure -p which gfortran sqlite lhapdf rivet
+
+$ ./configure --disable-static --disable-dependency-tracking --prefix=/nix/store/kl00w0as67kff413vrs9jqpajdhfqzis-sherpa-2.2.10 --with-sqlite3=/nix/store/9jaz0p14pgdx2jrwiwhxmv72m86wzxbc-sqlite-3.34.1-dev --enable-hepmc2=/nix/store/qc31fci24sz0njni2ai7vqisq53jsc7v-hepmc-2.06.11 --enable-fastjet=/nix/store/wqiqqmly32jq0p90yjar5nbpb8vn96pd-fastjet-3.3.4 --enable-lhapdf=/nix/store/cfang6vm8x61xcqf4z6aag7ajja9x90h-lhapdf-6.3.0 --enable-rivet=/nix/store/rs78r2l53wr5jjc2hasxnbxisqd8fbz2-rivet-3.1.3
+
+$ make
+
+```
+@veprbl I am tagging you, as I believe you were the last to touch the derivative.
+
+By the way I am just starting to use nix but would be happy to help with some of the physics packages in the future as I learn a bit more. I appreciate your work maintaining these packages very much.
+
+Here's my nix-info.
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.3.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixpkgs-21.05pre272146.cad282477da"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114259
