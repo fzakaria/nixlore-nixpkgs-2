@@ -1,17 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] js_of_ocaml: 3.8.0 -> 3.9.1
-Date: Wed, 24 Feb 2021 20:26:22 +0000
-Message-ID: <114263.r597893974@nixpkgs.nixlore.dev>
-In-Reply-To: <114263@nixpkgs.nixlore.dev>
-References: <114263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] siril: 0.99.6 -> 0.99.8.1
+Date: Wed, 24 Feb 2021 20:28:58 +0000
+Message-ID: <114271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114263#pullrequestreview-597893974
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114271
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Update siril to newest version and add dependencies for new feature support.
 
-This breaks `eliom` (future version 6.14.0 should be compatible with jsoo 3.9).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114271
+base-commit: daf30a5116f31b58c2b855093100054d3005c98a
