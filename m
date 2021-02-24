@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] grap: init at 1.3.1
-Date: Wed, 24 Feb 2021 12:12:36 +0000
-Message-ID: <114129.rc581907985@nixpkgs.nixlore.dev>
-In-Reply-To: <114129.rc581100975@nixpkgs.nixlore.dev>
-References: <114129@nixpkgs.nixlore.dev> <114129.rc581100975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: use default jdk
+Date: Wed, 24 Feb 2021 12:17:56 +0000
+Message-ID: <114072.c785036448@nixpkgs.nixlore.dev>
+In-Reply-To: <114072@nixpkgs.nixlore.dev>
+References: <114072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114129#discussion_r581907985
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114072#issuecomment-785036448
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/grap/default.nix b/pkgs/tools/security/grap/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  configurePhase = ''
-> +    ls $src
-> +    mkdir build;
-> +    cd build;
-> +    cmake -DCMAKE_INSTALL_PREFIX=$prefix -DPYTHON_SITE_DIR=$out/${python3.sitePackages} ../src
-> +  '';
+Result of `nixpkgs-review pr 114072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think you are searching for sourceroot.
+  3 packages marked as broken and skipped:
+
+- python37Packages.skein
+- python38Packages.skein
+- python39Packages.skein
+
+  7 packages built:
+
+- exhibitor
+- gephi
+- global-platform-pro
+- maven (maven3)
+- plantuml-server
+- soapui
+- sourcetrail
