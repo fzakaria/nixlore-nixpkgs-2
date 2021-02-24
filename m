@@ -1,26 +1,33 @@
-From: "alwinber" <alwinber@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] io: 2015.11.11 -> 2017.09.06
-Date: Wed, 24 Feb 2021 09:35:37 +0000
-Message-ID: <114168.rc581801770@nixpkgs.nixlore.dev>
-In-Reply-To: <114168.rc581412481@nixpkgs.nixlore.dev>
-References: <114168@nixpkgs.nixlore.dev> <114168.rc581412481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerdctl: 0.6.0 -> 0.6.1
+Date: Wed, 24 Feb 2021 09:41:27 +0000
+Message-ID: <114220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168#discussion_r581801770
-X-GitHub-Login: alwinber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114220
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/io/default.nix b/pkgs/development/interpreters/io/default.nix
-> @@ -32,6 +32,12 @@ stdenv.mkDerivation {
->      sed -ie \
->            "s/add_subdirectory(addons)/#add_subdirectory(addons)/g" \
->            CMakeLists.txt
-> +    # glibc 2.32 removed sysctl.h
-> +    sed -i '/sys\/sysctl.h/g' libs/iovm/source/IoSystem.c
+###### Motivation for this change
 
-That patch did not fix the Issue.  
-To wrap things up i am fetching my own patch https://github.com/alwinber/io/commit/e977b374eea77f9d5632463ca688b1e1f5b03f82.patch
-It is based on this comment https://github.com/IoLanguage/io/pull/445#discussion_r581458969
-I did not want to create a duplicate PR upstream.
+Bump nerdctl to `0.6.1`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114220
+base-commit: 4d0c9f2c27b70eb4d211748b84ee8e5090ec468f
