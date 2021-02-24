@@ -1,40 +1,31 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psautohint: 2.2.0 -> 2.3.0
-Date: Wed, 24 Feb 2021 11:15:37 +0000
-Message-ID: <114230.patch.75117724866c@nixpkgs.nixlore.dev>
-In-Reply-To: <114230@nixpkgs.nixlore.dev>
-References: <114230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glib: fix cross-compiling
+Date: Wed, 24 Feb 2021 11:15:40 +0000
+Message-ID: <114231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114230/commits/75117724866c0043175969f819002bc35180d15d
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114231
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psautohint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
-index 4e9f07e2ccb8..cfed6dd74cf6 100644
---- a/pkgs/development/python-modules/psautohint/default.nix
-+++ b/pkgs/development/python-modules/psautohint/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "psautohint";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "adobe-type-tools";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0gsgfr190xy2rnjf1gf7688xrh13ihgq10s19s4rv5hp6pmg9iaa";
-+    sha256 = "1y7mqc2myn1gfzg4h018f8xza0q535shnqg6snnaqynz20i8jcfh";
-     fetchSubmodules = true; # data dir for tests
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114231
+base-commit: 7f5d920bc548485d87bb480f7f5367acdaae52b7
