@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcsi: 7.0.12 -> 7.0.13
-Date: Wed, 24 Feb 2021 10:15:31 +0000
-Message-ID: <113184.c784967428@nixpkgs.nixlore.dev>
-In-Reply-To: <113184@nixpkgs.nixlore.dev>
-References: <113184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: Add patch for db_key_base length bug, fix descriptions
+Date: Wed, 24 Feb 2021 13:26:40 +0000
+Message-ID: <113201.rc581956488@nixpkgs.nixlore.dev>
+In-Reply-To: <113201.rc576595328@nixpkgs.nixlore.dev>
+References: <113201@nixpkgs.nixlore.dev> <113201.rc576595328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113184#issuecomment-784967428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113201#discussion_r581956488
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+> @@ -118,7 +118,14 @@ stdenv.mkDerivation {
+> [...]
+> -  patches = [ ./remove-hardcoded-locations.patch ];
+> +  patches = [
+> +    ./remove-hardcoded-locations.patch
+> +
+> +    # Use the exactly 32 byte long version of db_key_base with
+> +    # aes-256-gcm, see
+> +    # https://gitlab.com/gitlab-org/gitlab/-/merge_requests/53602
+> +    ./secrets_db_key_base_length.patch
 
-Result of `nixpkgs-review pr 113184` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- vcsi
+I meant that the commit could get garbage collected when nothing references it anymore, but maybe this isn't really a concern. I'll fix this and just update the url if I update the MR. :)
