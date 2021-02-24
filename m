@@ -1,68 +1,33 @@
-From: "Richard Marko" <srk@48.io>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.containers-nested: init
-Date: Wed, 24 Feb 2021 13:05:33 +0000
-Message-ID: <114240.patch.d23ba22076f6@nixpkgs.nixlore.dev>
-In-Reply-To: <114240@nixpkgs.nixlore.dev>
-References: <114240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixosTests.cntr: init
+Date: Wed, 24 Feb 2021 13:12:50 +0000
+Message-ID: <114241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114240/commits/d23ba22076f64c9daffedde66376b11796046b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114241
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix         |  1 +
- nixos/tests/containers-nested.nix | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/tests/containers-nested.nix
+###### Motivation for this change
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7d676e15fa97..3784dc6c886f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -74,6 +74,7 @@ in
-   containers-ip = handleTest ./containers-ip.nix {};
-   containers-macvlans = handleTest ./containers-macvlans.nix {};
-   containers-names = handleTest ./containers-names.nix {};
-+  containers-nested = handleTest ./containers-nested.nix {};
-   containers-physical_interfaces = handleTest ./containers-physical_interfaces.nix {};
-   containers-portforward = handleTest ./containers-portforward.nix {};
-   containers-reloadable = handleTest ./containers-reloadable.nix {};
-diff --git a/nixos/tests/containers-nested.nix b/nixos/tests/containers-nested.nix
-new file mode 100644
-index 000000000000..a653361494f9
---- /dev/null
-+++ b/nixos/tests/containers-nested.nix
-@@ -0,0 +1,30 @@
-+# Test for NixOS' container nesting.
-+
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "nested";
-+
-+  meta = with pkgs.lib.maintainers; { maintainers = [ sorki ]; };
-+
-+  machine = { lib, ... }:
-+    let
-+      makeNested = subConf: {
-+        containers.nested = {
-+          autoStart = true;
-+          privateNetwork = true;
-+          config = subConf;
-+        };
-+      };
-+    in makeNested (makeNested { });
-+
-+  testScript = ''
-+    machine.start()
-+    machine.wait_for_unit("container@nested.service")
-+    machine.succeed("systemd-run --pty --machine=nested -- machinectl list | grep nested")
-+    print(
-+        machine.succeed(
-+            "systemd-run --pty --machine=nested -- systemd-run --pty --machine=nested -- systemctl status"
-+        )
-+    )
-+  '';
-+})
-+
+Marking as draft to be revisited when version with podman support lands (since I'm interested in that as well). Let me know what do you thing about it @Mic92
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114241
+base-commit: b132849daed0f3a4ad67551084eddb957a179de0
