@@ -1,31 +1,22 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: use default jdk
-Date: Wed, 24 Feb 2021 12:17:56 +0000
-Message-ID: <114072.c785036448@nixpkgs.nixlore.dev>
-In-Reply-To: <114072@nixpkgs.nixlore.dev>
-References: <114072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] trafficserver: init at 9.0.0
+Date: Wed, 24 Feb 2021 12:42:55 +0000
+Message-ID: <114116.c785049164@nixpkgs.nixlore.dev>
+In-Reply-To: <114116@nixpkgs.nixlore.dev>
+References: <114116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114072#issuecomment-785036448
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114116#issuecomment-785049164
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> * [x]  executables tested on ARCHITECTURE
 
-  3 packages marked as broken and skipped:
-
-- python37Packages.skein
-- python38Packages.skein
-- python39Packages.skein
-
-  7 packages built:
-
-- exhibitor
-- gephi
-- global-platform-pro
-- maven (maven3)
-- plantuml-server
-- soapui
-- sourcetrail
+Which distro did you use? I get
+```
+/nix/store/dgdzy2hp8iw3h9k3i04j4plb0ylmy4m7-trafficserver-9.0.0/bin/trafficserver: line 108: sed: command not found
+This script needs to be ported to this OS
+```
+It seems like this software will be of no use on NixOS without upstream support.
