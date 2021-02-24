@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Wed, 24 Feb 2021 20:41:03 +0000
-Message-ID: <113244.c785360874@nixpkgs.nixlore.dev>
-In-Reply-To: <113244@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: wolfssl-4.6.0: 1 advisory [9.8]
+Date: Wed, 24 Feb 2021 23:54:43 +0000
+Message-ID: <113509.closed.1614210883@nixpkgs.nixlore.dev>
+In-Reply-To: <113509@nixpkgs.nixlore.dev>
+References: <113509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-785360874
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113509
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tgunnoe : updated the nginx generation to utilize the settings."<servicename>.sr.ht".origin.
+Closed.
