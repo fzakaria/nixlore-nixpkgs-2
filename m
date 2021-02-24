@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pyviz-comms: 0.7.4 -> 0.7.5
-Date: Wed, 20 Jan 2021 22:43:31 +0000
-Message-ID: <92523.closed.1611182611@nixpkgs.nixlore.dev>
-In-Reply-To: <92523@nixpkgs.nixlore.dev>
-References: <92523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stuffbin: init at 1.1.0
+Date: Wed, 24 Feb 2021 08:33:57 +0000
+Message-ID: <92550.c784904239@nixpkgs.nixlore.dev>
+In-Reply-To: <92550@nixpkgs.nixlore.dev>
+References: <92550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92550#issuecomment-784904239
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Requires a rebase and squash.
