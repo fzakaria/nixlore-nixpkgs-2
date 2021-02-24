@@ -1,27 +1,34 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 85.0.2 -> 86.0; firefox-esr: 78.7.1esr -> 78.8.0esr; rust-cbindgen: 0.15.0 -> 0.17.0
-Date: Wed, 24 Feb 2021 08:32:32 +0000
-Message-ID: <114152.rc581753585@nixpkgs.nixlore.dev>
-In-Reply-To: <114152.patch.059e818b2f11@nixpkgs.nixlore.dev>
-References: <114152@nixpkgs.nixlore.dev> <114152.patch.059e818b2f11@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pg8000: 1.16.6 -> 1.17.0
+Date: Wed, 24 Feb 2021 08:38:05 +0000
+Message-ID: <114216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152#discussion_r581753585
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114216
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> + #include "nsIAppStartup.h"
-> + #include "nsIFile.h"
-> +@@ -305,7 +306,8 @@
-> +       "/usr/lib/mozilla"_ns
-> + #    endif
-> +       ;
-> +-  rv = NS_NewNativeLocalFile(dirname, false, getter_AddRefs(localDir));
-> ++  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
+###### Motivation for this change
+Update to latest upstream release 1.17.0
 
-Would using `getenv()` instead of `PR_GetEnv()` in the original patch work? This way there could be only one patch. From a quick glance over `nsXREDirProvider.cpp` seems to already have `getenv()` so it should work for both the ESR and regular variants of Firefox.
+Change log: https://github.com/tlocke/pg8000#version-1-17-0-2021-01-30
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114216
+base-commit: 4d0c9f2c27b70eb4d211748b84ee8e5090ec468f
