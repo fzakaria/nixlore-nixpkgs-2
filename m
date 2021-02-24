@@ -1,27 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gops: init at 0.3.15
-Date: Wed, 24 Feb 2021 18:19:48 +0000
-Message-ID: <114253.rc582193850@nixpkgs.nixlore.dev>
-In-Reply-To: <114253.patch.46098b3f89ed@nixpkgs.nixlore.dev>
-References: <114253@nixpkgs.nixlore.dev> <114253.patch.46098b3f89ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastodon: fix media refresh
+Date: Wed, 24 Feb 2021 18:25:01 +0000
+Message-ID: <114266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114253#discussion_r582193850
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114266
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gops/default.nix b/pkgs/development/tools/gops/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "091idnsgbwabmm5s9zhm474fbxvjvpkvwg68snbypfll7wdr3phy";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  # Test are disabled as they perform 'mkdir' in the HOME directory.
-> +  doCheck = false;
+###### Motivation for this change
+Fixing write error on startup `tootctl media refresh --domain DOMAIN --verbose --force`
+```
+Processing 1057873106........
+Processing 1057873107........
+Error processing 1057873107........: File exists @ dir_s_mkdir - /nix/store/72d328fc4jc2rsrngaf2lnlcb6xa3qfp-mastodon-3.3.0/public/system
+Error processing 1057873106........: File exists @ dir_s_mkdir - /nix/store/72d328fc4jc2rsrngaf2lnlcb6xa3qfp-mastodon-3.3.0/public/system
+```
+cc @erictapen
+###### Things done
 
-`preCheck = "export HOME=$(mktemp -d)";` could do the trick to run the tests.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114266
+base-commit: ca16e7dc52d0bf56d19147acba273f39318d1235
