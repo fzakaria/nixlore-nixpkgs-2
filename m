@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monetdb: 11.39.11 -> 11.39.13
-Date: Wed, 24 Feb 2021 10:42:18 +0000
-Message-ID: <114225.patch.949bae089cac@nixpkgs.nixlore.dev>
-In-Reply-To: <114225@nixpkgs.nixlore.dev>
-References: <114225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 85.0.2 -> 86.0; firefox-esr: 78.7.1esr -> 78.8.0esr; rust-cbindgen: 0.15.0 -> 0.17.0
+Date: Wed, 24 Feb 2021 10:45:45 +0000
+Message-ID: <114152.rc581852942@nixpkgs.nixlore.dev>
+In-Reply-To: <114152.rc581753585@nixpkgs.nixlore.dev>
+References: <114152@nixpkgs.nixlore.dev> <114152.rc581753585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114225/commits/949bae089caca73f7ad17ba02d0ba0f794c088b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152#discussion_r581852942
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/monetdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch b/pkgs/applications/networking/browsers/firefox/env_var_for_system_dir-ff86.patch
+> @@ -0,0 +1,21 @@
+> [...]
+> + #include "nsIAppStartup.h"
+> + #include "nsIFile.h"
+> +@@ -305,7 +306,8 @@
+> +       "/usr/lib/mozilla"_ns
+> + #    endif
+> +       ;
+> +-  rv = NS_NewNativeLocalFile(dirname, false, getter_AddRefs(localDir));
+> ++  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
 
-diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
-index 80033e406ee3..0cf704d5f2a9 100644
---- a/pkgs/servers/sql/monetdb/default.nix
-+++ b/pkgs/servers/sql/monetdb/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "monetdb";
--  version = "11.39.11";
-+  version = "11.39.13";
- 
-   src = fetchurl {
-     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
--    sha256 = "1b70r4b5m0r0xpy7i76xx0xsmwagsjdcp5j6nqfjcyn1m65ydzvs";
-+    sha256 = "sha256-e30Vykwk6U83/0pS3OWPJ2Oq2SAtNc1S6c1ZO42k39c=";
-   };
- 
-   postPatch = ''
+Possibly, but the price of updating firefox is already high enough that I opt for convenience in this case. FWIW: I tried applying getenv over PR_GetEnv but the patch wouldn't immediately apply on FF78, so I scrapped the idea.
