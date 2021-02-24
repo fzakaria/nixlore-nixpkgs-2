@@ -1,19 +1,17 @@
-From: "mbaeten" <mbaeten@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pragha: 1.3.4 -> 1.3.99.1
-Date: Wed, 24 Feb 2021 16:06:32 +0000
-Message-ID: <114086.r597650965@nixpkgs.nixlore.dev>
-In-Reply-To: <114086@nixpkgs.nixlore.dev>
-References: <114086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: 1.5.23 -> 1.5.24
+Date: Wed, 24 Feb 2021 22:24:23 +0000
+Message-ID: <114070.r597990754@nixpkgs.nixlore.dev>
+In-Reply-To: <114070@nixpkgs.nixlore.dev>
+References: <114070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114086#pullrequestreview-597650965
-X-GitHub-Login: mbaeten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114070#pullrequestreview-597990754
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works for me, cannot test on darwin.
-
-Reviewed-by: mbaeten <mbaeten@users.noreply.github.com>
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
