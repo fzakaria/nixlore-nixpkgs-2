@@ -1,27 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.readme_renderer: 28.0 -> 29.0
-Date: Wed, 24 Feb 2021 11:41:01 +0000
-Message-ID: <114218.rc581888711@nixpkgs.nixlore.dev>
-In-Reply-To: <114218.rc581870510@nixpkgs.nixlore.dev>
-References: <114218@nixpkgs.nixlore.dev> <114218.rc581870510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rnp: init at 0.14.0-gffcfb63
+Date: Wed, 24 Feb 2021 11:50:19 +0000
+Message-ID: <114238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114218#discussion_r581888711
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238
+X-GitHub-Login: ribose-jeffreylau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/readme_renderer/default.nix b/pkgs/development/python-modules/readme_renderer/default.nix
-> @@ -1,40 +1,45 @@
-> [...]
-> +, pythonOlder
->  }:
->  
->  buildPythonPackage rec {
->    pname = "readme_renderer";
-> -  version = "28.0";
-> +  version = "29.0";
-> +  disabled = pythonOlder "3.5";
+###### Motivation for this change
 
-Ähh, damn copy-&-paste...
+Package [rnp](https://github.com/rnpgp/rnp), a high performance C++ OpenPGP library, fully compliant to RFC 4880.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114238
+base-commit: d1183f3dc44b9ee5134fcbcd45555c48aa678e93
