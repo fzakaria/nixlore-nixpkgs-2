@@ -1,21 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mysql: properly configure mariadb for galera recovery
-Date: Wed, 24 Feb 2021 13:40:24 +0000
-Message-ID: <113487.c785082591@nixpkgs.nixlore.dev>
+Date: Wed, 24 Feb 2021 13:48:42 +0000
+Message-ID: <113487.r597495125@nixpkgs.nixlore.dev>
 In-Reply-To: <113487@nixpkgs.nixlore.dev>
 References: <113487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113487#issuecomment-785082591
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113487#pullrequestreview-597495125
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin no, the script isn't meant to be called directly but instead referenced from a `systemd` service (or alternative):
+Approved.
 
-```
-VAR=$(cd ${cfg.package}/bin/..; ${cfg.package}/bin/galera_recovery);
-```
-
-The `cd` call first is what upstream (and other distros) ship.
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
