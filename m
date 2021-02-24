@@ -1,29 +1,33 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird is broken
-Date: Wed, 24 Feb 2021 14:18:55 +0000
-Message-ID: <114204.c785107302@nixpkgs.nixlore.dev>
-In-Reply-To: <114204@nixpkgs.nixlore.dev>
-References: <114204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: add version
+Date: Wed, 24 Feb 2021 14:20:04 +0000
+Message-ID: <114233.rc581996902@nixpkgs.nixlore.dev>
+In-Reply-To: <114233.rc581917039@nixpkgs.nixlore.dev>
+References: <114233@nixpkgs.nixlore.dev> <114233.rc581917039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114204#issuecomment-785107302
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114233#discussion_r581996902
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is your nixpkgs revision? I checked that `thunderbird` is in cache and runs well on current master fbecdac147c149e96ba0d79f7926c62c1eb1cf65
-The store path is: `/nix/store/19cg6svprdybca3vvkbjsfj89cli5i8k-thunderbird-78.7.1`
+> diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
+> @@ -1,18 +1,28 @@
+> [...]
+> +    repo = pname;
+>      rev = "v${version}";
+>      sha256 = "sha256-OA01GYp6E0zsEwkUUtvpmvl0y/YTXChl0pwIKozB4Qg=";
+>    };
+>  
+>    vendorSha256 = "sha256-aUBj7ZGWBeWc71y1CWm/KCw+El5TwH29S+KxyZGH1Zo=";
+>  
+> +  buildFlagsArray = [
 
-EDIT:
-Oh I see `c7d0dbe` in the metadata you posted. But it also runs well on my environment. (Store path: `/nix/store/cg5hr1qkrnjkkw7x5sdfwbhxijpkcwh6-thunderbird-78.7.1`)
+nixpkgs-hammering explanation: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md
 
-My system:
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.99, NixOS, 21.05.20210219.9816b99 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `"nixos-21.03pre257339.83cbad92d73"`
- - channels(oxa): `"rust-overlay, home-manager, mozilla"`
- - nixpkgs: `/nix/store/n1w7sy6m8ngd3s6pcl6hq7k10fblf995-source`
+---
+
+In my experience trying to set `-ldflags="-s -w -X something=yo"` that way is much much more of a pain.
+
+Do you have an example of this setup correctly?
