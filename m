@@ -1,33 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4cplus: 2.0.5 -> 2.0.6
-Date: Wed, 24 Feb 2021 06:57:53 +0000
-Message-ID: <114207.c784840094@nixpkgs.nixlore.dev>
-In-Reply-To: <114207@nixpkgs.nixlore.dev>
-References: <114207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level/php-packages: fix types
+Date: Wed, 24 Feb 2021 07:30:22 +0000
+Message-ID: <114210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114207#issuecomment-784840094
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114210
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114207` at ba02fd22 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+###### Motivation for this change
+﻿
+Passing list to `optional` wraps it in another list but we just want to return it as is.
 
-- kea <https://gist.github.com/fafac557d4b4e9ea81cdb48233ac8967>
-- log4cplus <https://gist.github.com/86056c056d2195c50db52e76be59867c>
+Let’s just use `optionals` everywhere as that is much more predictable and makes such mistakes obvious.
 
-  1 suggestion:
+###### Things done
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/log4cplus/default.nix:14:3:
-```
-   |
-14 |   meta = {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114210
+base-commit: a346c68411cc2fe0392e8905f9300fa0973cf1b4
