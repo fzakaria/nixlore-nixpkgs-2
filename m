@@ -1,33 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeek: 3.2.3 -> 3.2.4
-Date: Wed, 24 Feb 2021 08:25:06 +0000
-Message-ID: <114198.r597210386@nixpkgs.nixlore.dev>
-In-Reply-To: <114198@nixpkgs.nixlore.dev>
-References: <114198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scheme48: refactor and add siraben as maintainer
+Date: Wed, 24 Feb 2021 08:25:33 +0000
+Message-ID: <114214.c784899572@nixpkgs.nixlore.dev>
+In-Reply-To: <114214@nixpkgs.nixlore.dev>
+References: <114214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114198#pullrequestreview-597210386
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114214#issuecomment-784899572
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Demonstration that it works
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114198#issuecomment-784896918)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-114198]$ ./results/zeek/bin/zeek -h
-zeek version 3.2.4
-usage: ./results/zeek/bin/zeek [options] [file ...]
-..ew/pr-114198]$ ./results/zeek/bin/zeek -r ~/test-dump.pcapng 
-...ew/pr-114198]$ ls
-build.nix  conn.log  logs  nixpkgs  packet_filter.log  report.md  results  shell.nix
-[...]
+```ShellSession
+$ ./result/bin/scheme48 
+Welcome to Scheme 48 1.9.2 
+See http://s48.org/ for more information.
+Please report bugs to scheme-48-bugs@s48.org.
+Get more information at http://www.s48.org/.
+Type ,? (comma question-mark) for help.
+> (define (factorial n) (if (= 0 n) 1 (* n (factorial (- n 1)))))
+; no values returned
+> (factorial 6)
+720
+> 
 ```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
