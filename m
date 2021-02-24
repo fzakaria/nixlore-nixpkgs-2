@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] io: 2015.11.11 -> 2017.09.06
-Date: Wed, 24 Feb 2021 18:50:47 +0000
-Message-ID: <114168.merged.1614192647@nixpkgs.nixlore.dev>
-In-Reply-To: <114168@nixpkgs.nixlore.dev>
-References: <114168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diylc: 4.15.1 -> 4.17.0
+Date: Wed, 24 Feb 2021 19:01:11 +0000
+Message-ID: <114260.c785302415@nixpkgs.nixlore.dev>
+In-Reply-To: <114260@nixpkgs.nixlore.dev>
+References: <114260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114168
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114260#issuecomment-785302415
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05f5a8dfad2137adb43bc4fc05f9a6dc4c705fa4.
+>     * `installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+fixed
