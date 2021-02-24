@@ -1,13 +1,13 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Wed, 24 Feb 2021 11:58:35 +0000
-Message-ID: <105910.rc581899327@nixpkgs.nixlore.dev>
-In-Reply-To: <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
-References: <105910@nixpkgs.nixlore.dev> <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
+Date: Wed, 24 Feb 2021 12:58:37 +0000
+Message-ID: <105910.rc581937583@nixpkgs.nixlore.dev>
+In-Reply-To: <105910.rc581899327@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev> <105910.rc581899327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r581899327
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r581937583
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      --generation)
 > +        if [ $# -eq 1 ]; then
 
-This should be
-```sh
-if [ $# -eq 0 ]; then
-```
-The code above (where `i` is assigned) shifts the index before you enter this code block.
+Good point...
