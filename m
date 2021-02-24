@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwloc: 2.4.0 -> 2.4.1
-Date: Tue, 23 Feb 2021 23:58:31 +0000
-Message-ID: <114189.patch.99d7debd02aa@nixpkgs.nixlore.dev>
-In-Reply-To: <114189@nixpkgs.nixlore.dev>
-References: <114189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feature/add ring doorbell
+Date: Wed, 24 Feb 2021 00:05:16 +0000
+Message-ID: <114181.rc581481502@nixpkgs.nixlore.dev>
+In-Reply-To: <114181@nixpkgs.nixlore.dev>
+References: <114181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114189/commits/99d7debd02aab61a2950b0ad669d983252b5e81a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114181#discussion_r581481502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hwloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/ring_doorbell/default.nix b/pkgs/development/python-modules/ring_doorbell/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "ring_doorbell" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/tchellomello/python-ring-doorbell";
+> +    description = "A Python library to communicate with Ring Door Bell (https://ring.com/)";
+> +    license = licenses.lgpl2;
 
-diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
-index 6a939835cf56..a6fb316d659f 100644
---- a/pkgs/development/libraries/hwloc/default.nix
-+++ b/pkgs/development/libraries/hwloc/default.nix
-@@ -7,7 +7,7 @@ assert x11Support -> libX11 != null && cairo != null;
- with lib;
- 
- let
--  version = "2.4.0";
-+  version = "2.4.1";
-   versmm = versions.major version + "." + versions.minor version;
-   name = "hwloc-${version}";
- 
-@@ -16,7 +16,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.open-mpi.org/software/hwloc/v${versmm}/downloads/${name}.tar.bz2";
--    sha256 = "1s9q70mrr4igbjw4m26din81i68f4wbfpv6wdc4i2aalvd51n7rb";
-+    sha256 = "sha256-OSQh5p8mEgyKuV0VH+mJ8rS2nas8dzV0HE4KbX3l3mM=";
-   };
- 
-   configureFlags = [
+The license tag in the `setup.py` file says [LGPLv2+](https://github.com/tchellomello/python-ring-doorbell/blob/master/setup.py#L23).
+
+```suggestion
+    license = licenses.lgpl2Plus;
+```
