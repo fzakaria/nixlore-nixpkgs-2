@@ -1,62 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LXD Virtual-Machine (qemu) mode is not working
-Date: Wed, 24 Feb 2021 01:01:04 +0000
-Message-ID: <114194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundationdb61: 6.1.12 -> 6.1.13, fix build
+Date: Wed, 24 Feb 2021 01:04:29 +0000
+Message-ID: <114176.rc581511568@nixpkgs.nixlore.dev>
+In-Reply-To: <114176.rc581449549@nixpkgs.nixlore.dev>
+References: <114176@nixpkgs.nixlore.dev> <114176.rc581449549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114194
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114176#discussion_r581511568
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Since lxd 4.0 lxd is able to run qemu virtual machines besides just containers
-https://discuss.linuxcontainers.org/t/running-virtual-machines-with-lxd-4-0/7519/1
+> diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
+> @@ -76,13 +76,14 @@ in with builtins; {
+> [...]
+>      branch  = "release-6.1";
+> -    sha256  = "1yh5hx6rim41m0dwhnb2pcwz67wlnk0zwvyw845d36b29gwy58ab";
+> +    sha256  = "10vd694dcnh2pp91mri1m80kfbwjanhiy50c53c5ncqfa6pwvk00";
+>  
+>      patches = [
+>        ./patches/clang-libcxx.patch
+>        ./patches/suppress-clang-warnings.patch
+> +      ./patches/stdexcept-6.1.patch
 
-There seem to be hardcoded locations to some /usr/share foloders that are missing, etc
-
-Additionally not sure about qemu inclusion into lxd
-
-A variant of lxd could be built with a flag "useQemu ? false" in the package and a configuration option to toggle it could be added
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `lxc init win10 --empty --vm -c security.secureboot=false -c limits.cpu=4 -c limits.memory=4GB`
-2. `lxc start win10`
-
-**Expected behavior**
-It tries to boot
-
-**Screenshots**
-```
-# lxc start win10
-Error: lstat /usr/share: no such file or directory
-Try `lxc info --show-log win10` for more info
-```
-**Additional context**
-/usr/share hardcoded stuff
-
-**Notify maintainers**
-
-@fpletz @wucke13
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.97, NixOS, 21.05pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(root): `"nixos-21.03pre269343.758b29b5a28, nixpkgs, solaros"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/114194
+No, as 6.1.13 seems the last release of the FoundationDB 6.1 series, published on 2020-05-04. I will ask upstream anyway. Thanks!
