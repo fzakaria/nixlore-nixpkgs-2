@@ -1,37 +1,32 @@
-From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] js_of_ocaml: 3.8.0 -> 3.9.1
-Date: Wed, 24 Feb 2021 18:03:13 +0000
-Message-ID: <114263.patch.60e09f113cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <114263@nixpkgs.nixlore.dev>
-References: <114263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] solvespace: 2.3-20190501 -> 3.0.rc2
+Date: Wed, 24 Feb 2021 18:03:36 +0000
+Message-ID: <114264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114263/commits/60e09f113cc589920621e080bbc43d4e85e25fe9
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114264
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Version of solvespace currently in nixpkgs is a bit outdated and lacks some useful features, for example revolve and helix tools.
 
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-index f1398c2f7c7d..0029ef56d021 100644
---- a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-@@ -5,12 +5,12 @@
- 
- buildDunePackage rec {
-   pname = "js_of_ocaml-compiler";
--  version = "3.8.0";
-+  version = "3.9.1";
-   useDune2 = true;
- 
-   src = fetchurl {
-     url = "https://github.com/ocsigen/js_of_ocaml/releases/download/${version}/js_of_ocaml-${version}.tbz";
--    sha256 = "069jyiayxcgwnips3adxb3d53mzd4rrq2783b9fgmsiyzm545lcy";
-+    sha256 = "0ib551kfsjlp9vr3fk36hrbq7xxyl8bj6vcn3ccr0s370bsmgpm6";
-   };
- 
-   nativeBuildInputs = [ cppo menhir ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114264
+base-commit: 66ba4dc61fb073eaf9ddc89d0eb212264dfb29ed
