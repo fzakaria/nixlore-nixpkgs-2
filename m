@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: xterm-353: 1 advisory [9.8]
-Date: Tue, 23 Feb 2021 23:47:12 +0000
-Message-ID: <113510.closed.1614124032@nixpkgs.nixlore.dev>
-In-Reply-To: <113510@nixpkgs.nixlore.dev>
-References: <113510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 1.16.5r457 -> 1.16.5r484
+Date: Wed, 24 Feb 2021 00:33:54 +0000
+Message-ID: <113536.c784637334@nixpkgs.nixlore.dev>
+In-Reply-To: <113536@nixpkgs.nixlore.dev>
+References: <113536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113510
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113536#issuecomment-784637334
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yeah I'm thinking maybe I'll do weekly ish updates depending on what's actually changed
