@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.twitterapi: init 2.6.6
-Date: Wed, 24 Feb 2021 11:16:01 +0000
-Message-ID: <113701.merged.1614165361@nixpkgs.nixlore.dev>
-In-Reply-To: <113701@nixpkgs.nixlore.dev>
-References: <113701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.directories: init at 0.2
+Date: Wed, 24 Feb 2021 11:32:23 +0000
+Message-ID: <114038.rc581883236@nixpkgs.nixlore.dev>
+In-Reply-To: <114038.patch.33e5a09cb6f1@nixpkgs.nixlore.dev>
+References: <114038@nixpkgs.nixlore.dev> <114038.patch.33e5a09cb6f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113701
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114038#discussion_r581883236
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc8e6a669c072996ec31101b72a4e3d8c23fcb63.
+> diff --git a/pkgs/development/ocaml-modules/directories/default.nix b/pkgs/development/ocaml-modules/directories/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ocamlpro";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0s7ginh0g0fhw8xf9v58cx99a8q9jqsf4i0p134m5qzf84qpjwff";
+> +  };
+> +
+> +  buildInputs = lib.optional (stdenv.hostPlatform.isWindows or stdenv.hostPlatform.isCygwin) ctypes;
+
+I think this should be `targetPlatform` rather than `hostPlatform`. Not too relevant atm, but in case we can cross compile OCaml in the future this would be necessary.
+
+
+The opam file also lists `ctypes-foreign`? Is that not necessary?
