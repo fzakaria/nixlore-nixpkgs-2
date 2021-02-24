@@ -1,38 +1,65 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 8.6 -> 8.7
-Date: Wed, 24 Feb 2021 01:49:36 +0000
-Message-ID: <114199.patch.b5dc1e0df71b@nixpkgs.nixlore.dev>
-In-Reply-To: <114199@nixpkgs.nixlore.dev>
-References: <114199@nixpkgs.nixlore.dev>
+Subject: Re: LXD Virtual-Machine (qemu) mode is not working
+Date: Wed, 24 Feb 2021 02:01:27 +0000
+Message-ID: <114194.c784679078@nixpkgs.nixlore.dev>
+In-Reply-To: <114194@nixpkgs.nixlore.dev>
+References: <114194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114199/commits/b5dc1e0df71b8fcb5be24f201560d43714f98b4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114194#issuecomment-784679078
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here's my quick-and-dirty patch that works
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index fad86b8974f4..e5e1995548ce 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -2,13 +2,13 @@
+```
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index ba6f9d074b2..666d2a34dbe 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -7,8 +7,12 @@
+ , bash
+ , installShellFiles
+ , nftablesSupport ? false
++, useQemu ? true
++, OVMF, qemu_kvm, seabios, gptfdisk
+ }:
  
- mkDerivation rec {
-   pname = "gpxsee";
--  version = "8.6";
-+  version = "8.7";
++# TODO: patch code so without useQemu it throws an error about useQemu=false
++
+ let
+   networkPkgs = if nftablesSupport then
+     [ iptables-nftables-compat ]
+@@ -30,6 +34,12 @@ buildGoPackage rec {
+   postPatch = ''
+     substituteInPlace shared/usbid/load.go \
+       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
++    # Nuke from orbit.
++    find . -type f -exec sed -i \
++      -e s,/usr/share/OVMF,${OVMF.fd}/FV,g \
++      -e s,/usr/share/qemu,${qemu_kvm}/share/qemu,g \
++      -e s,/usr/share/seabios,${seabios},g \
++      {} +
+   '';
  
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "sha256-RAqTwi65YskQhsjlHxQqy50R5s8z2yriWLkrg5J/eTc=";
-+    sha256 = "sha256-pBNG9lDdqvxh2hGmOcL21mkkyFD7id1mWCUSgkTG71M=";
-   };
+   preBuild = ''
+@@ -48,6 +58,7 @@ buildGoPackage rec {
  
-   patches = (substituteAll {
+     wrapProgram $out/bin/lxd --prefix PATH : ${lib.makeBinPath (
+       networkPkgs
++      ++ (lib.optionals useQemu [ qemu_kvm gptfdisk ])
+       ++ [ acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute bash criu ]
+       ++ [ (writeShellScriptBin "apparmor_parser" ''
+              exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
+@@ -60,7 +71,7 @@ buildGoPackage rec {
+ 
+   nativeBuildInputs = [ installShellFiles pkg-config makeWrapper ];
+   buildInputs = [ lxc acl libcap libco-canonical.dev dqlite.dev
+-                  raft-canonical.dev sqlite-replication udev.dev ];
++                  raft-canonical.dev sqlite-replication udev.dev qemu_kvm ];
+ 
+   meta = with lib; {
+     description = "Daemon based on liblxc offering a REST API to manage containers";
+```
