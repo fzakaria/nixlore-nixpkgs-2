@@ -1,52 +1,51 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpflow: 1.5.2 -> 1.6.1
-Date: Wed, 24 Feb 2021 18:42:30 +0000
-Message-ID: <114262.c785289792@nixpkgs.nixlore.dev>
-In-Reply-To: <114262@nixpkgs.nixlore.dev>
-References: <114262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: fix media refresh
+Date: Wed, 24 Feb 2021 18:43:30 +0000
+Message-ID: <114266.c785290399@nixpkgs.nixlore.dev>
+In-Reply-To: <114266@nixpkgs.nixlore.dev>
+References: <114266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114262#issuecomment-785289792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114266#issuecomment-785290399
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114262` at 682696de run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114266` at 0daa519a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- tcpflow <https://gist.github.com/4f475dae8914f51de7cd7a6b31b9c619>
+- mastodon <https://gist.github.com/66ec0a9c01efc161d5c8113792260e26>
 
-  1 suggestion:
+  3 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
-Near pkgs/tools/networking/tcpflow/default.nix:42:5:
+Near pkgs/servers/mastodon/default.nix:79:3:
 ```
    |
-42 |     license     = licenses.gpl3;
-   |     ^
+79 |   buildPhase = ''
+   |   ^
 ```
---------
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Result of `nixpkgs-review pr 114262` at 682696de run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-  1 package built:
-
-- tcpflow <https://gist.github.com/fd2ac4454406956946efbf8318901530>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/tcpflow/default.nix:42:5:
+Near pkgs/servers/mastodon/default.nix:104:3:
 ```
-   |
-42 |     license     = licenses.gpl3;
-   |     ^
+    |
+104 |   installPhase = let
+    |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchFromGitHub`.
+Near pkgs/servers/mastodon/default.nix:1:44:
+```
+  |
+1 | { lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, bundlerEnv
+  |                                            ^
 ```
