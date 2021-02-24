@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 85.0.2 -> 86.0; firefox-esr: 78.7.1esr -> 78.8.0esr; rust-cbindgen: 0.15.0 -> 0.17.0
-Date: Wed, 24 Feb 2021 10:29:11 +0000
-Message-ID: <114152.c784975925@nixpkgs.nixlore.dev>
-In-Reply-To: <114152@nixpkgs.nixlore.dev>
-References: <114152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teensyduino: fix missing library paths
+Date: Wed, 24 Feb 2021 10:31:32 +0000
+Message-ID: <114213.r597327745@nixpkgs.nixlore.dev>
+In-Reply-To: <114213@nixpkgs.nixlore.dev>
+References: <114213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152#issuecomment-784975925
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114213#pullrequestreview-597327745
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase staging
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
