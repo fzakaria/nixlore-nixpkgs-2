@@ -1,106 +1,34 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hardware.bluetooth.hsphfpd.enable results in failing telephony_client
-Date: Wed, 24 Feb 2021 09:57:09 +0000
-Message-ID: <114222@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_androidStudioPackages:_change_--set_JAVA=5FHOME_to_?= =?utf-8?q?--set-default_in_wra=E2=80=A6?=
+Date: Wed, 24 Feb 2021 09:58:05 +0000
+Message-ID: <114223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114222
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114223
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-`hardware.bluetooth.hsphfpd.enable` results in a telephony_client service that always seems to be failing.
+Pull request #112667, tadfisher points out they would like to be able to override the jdk package used.
+This allows that using JAVA_HOME in the user's environment.
+ 
+###### Things done
 
-This _seems_ to be because it is an example client not intended to be directly used without making changes to the source file. Most notably I ran into the following line which seems to be what is triggering failure:
-
-```
-die "This is example tutorial code for developers which does nothing meaningful\n";
-```
-
-https://github.com/pali/hsphfpd-prototype/blob/d294d064879591e9570ca3f444fa3eee2f269df8/telephony_client.pl#L8
-
-**To Reproduce**
-
-Set `hardware.bluetooth.hsphfpd.enable = true;` in configuration.nix. Run `nixos-rebuild switch`. Check:
-
-```
-systemctl --user status telephony_client.service
-```
-
-**Expected behavior**
-
-No failing telephony_client service. Or no telephony_client at all.
-
-**Screenshots**
-
-I'm on nixpkgs 71636409c3c.
-
-```
-systemctl --user status telephony_client.service
-● telephony_client.service - telephony_client for hsphfpd
-     Loaded: loaded (/nix/store/66rnh8nc0av86pgksjazsslvfbf5l80d-unit-telephony_client.service/telephony_>
-     Active: failed (Result: exit-code) since Tue 2021-02-23 15:21:55 CET; 19h ago
-   Main PID: 1732 (code=exited, status=255/EXCEPTION)
-        CPU: 124ms
-
-Feb 23 15:21:55 NVC3919 systemd[1723]: Started telephony_client for hsphfpd.
-Feb 23 15:21:55 NVC3919 telephony_client.pl[1732]: This is example tutorial code for developers which doe>
-Feb 23 15:21:55 NVC3919 systemd[1723]: telephony_client.service: Main process exited, code=exited, status>
-Feb 23 15:21:55 NVC3919 systemd[1723]: telephony_client.service: Failed with result 'exit-code'.
-```
-
-Note the line: `This is example tutorial code for developers which doe`. This matches the following line from telephony_client.pl source code:
-
-https://github.com/pali/hsphfpd-prototype/blob/d294d064879591e9570ca3f444fa3eee2f269df8/telephony_client.pl#L8
-
-```
-$ systemctl cat --user telephony_client.service
-# /nix/store/66rnh8nc0av86pgksjazsslvfbf5l80d-unit-telephony_client.service/telephony_client.service
-...
-ExecStart=/nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/telephony_client.pl
-```
-
-```
-$ cat /nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/telephony_client.pl
-...
-exec -a "$0" "/nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/.telephony_client.pl-wrapped"  "$@"
-```
-
-```
-$ cat /nix/store/kharnl6x6mrdm7b0i0r7bclqk8p2hw3v-hsphfpd-2020-12-05/bin/.telephony_client.pl-wrapped
-#!/nix/store/n76dvh71a0kmbh1nxgf0x3n82cmiqvvk-perl-5.32.0/bin/perl
-# (C) 2019 Pali
-
-use 5.010;
-use strict;
-use warnings;
-
-die "This is example tutorial code for developers which does nothing meaningful\n";
-...
-```
-
-**Notify maintainers**
-
-@gebner
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.94, NixOS, 21.03.git.71636409c3c (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.03pre268835.8c8731330b5"`
- - channels(bob.vanderlinden): `"home-manager, nixpkgs-21.03pre269329.dd65c8b2a7c"`
- - nixpkgs: `/home/bob.vanderlinden/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-module: nixos/modules/services/hardware/bluetooth.nix
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114222
+GitHub: https://github.com/NixOS/nixpkgs/pull/114223
+base-commit: 2f5343a77eef3888e20920eb5ce1adf72a4fba24
