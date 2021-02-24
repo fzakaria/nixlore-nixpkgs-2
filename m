@@ -1,81 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neochat: 1.0.1 -> 1.1.1
-Date: Wed, 24 Feb 2021 01:18:52 +0000
-Message-ID: <114193.c784660118@nixpkgs.nixlore.dev>
-In-Reply-To: <114193@nixpkgs.nixlore.dev>
-References: <114193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtiff: 4.1.0 -> 4.2.0
+Date: Wed, 24 Feb 2021 01:19:52 +0000
+Message-ID: <114196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114193#issuecomment-784660118
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114196
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114193` at a254d117 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+Regular update. Changelog: http://www.simplesystems.org/libtiff/v4.2.0.html
 
-- neochat <https://gist.github.com/15f2feb6c577e5f9f66578dd5538a39d>
-- quaternion <https://gist.github.com/5df7ab11933ce61d98b05173b1bc0c5c>
+###### Things done
 
-  2 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `qtbase`.
-Near pkgs/applications/networking/instant-messengers/neochat/default.nix:6:3:
-```
-  |
-6 | , qtbase
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `qttools`.
-Near pkgs/applications/networking/instant-messengers/neochat/default.nix:7:3:
-```
-  |
-7 | , qttools
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 114193` at a254d117 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- libquotient <https://gist.github.com/fed7b6a0ad4e3ff4f389356023f9e1d0>
-- neochat <https://gist.github.com/ec7231a2dfce43d9dfdc0c0f86263e36>
-- quaternion <https://gist.github.com/95f424635a679cbfdf575bf434d50049>
-
-  3 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/libquotient/default.nix:21:5:
-```
-   |
-21 |     license = licenses.lgpl21;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `qtbase`.
-Near pkgs/applications/networking/instant-messengers/neochat/default.nix:6:3:
-```
-  |
-6 | , qtbase
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `qttools`.
-Near pkgs/applications/networking/instant-messengers/neochat/default.nix:7:3:
-```
-  |
-7 | , qttools
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114196
+base-commit: 5863e720378c22ad4f69b56cbfb610873b4df68d
