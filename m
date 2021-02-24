@@ -1,13 +1,13 @@
-From: "tgunnoe" <tgunnoe@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Wed, 24 Feb 2021 18:37:50 +0000
-Message-ID: <113244.rc582206768@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.patch.ab2c09a8a20b@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.patch.ab2c09a8a20b@nixpkgs.nixlore.dev>
+Date: Wed, 24 Feb 2021 18:52:09 +0000
+Message-ID: <113244.rc582216874@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc582206768@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc582206768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r582206768
-X-GitHub-Login: tgunnoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r582216874
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        locations."/logs".root = "${scfg.statePath}";
 > +      } else null;
 
-`null` throws an typeError, expects a set. Either provide a set or shift the if to the outside of this option..
-```suggestion
-      } else { };
-```
+thanks... applied!
