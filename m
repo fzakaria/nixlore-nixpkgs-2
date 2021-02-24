@@ -1,31 +1,51 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glib: fix cross-compiling
-Date: Wed, 24 Feb 2021 11:15:40 +0000
-Message-ID: <114231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glib: fix cross-compiling
+Date: Wed, 24 Feb 2021 11:15:41 +0000
+Message-ID: <114231.patch.884a83cacb69@nixpkgs.nixlore.dev>
+In-Reply-To: <114231@nixpkgs.nixlore.dev>
+References: <114231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114231/commits/884a83cacb6907063e827ad589a68bb622c84394
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114231
-base-commit: 7f5d920bc548485d87bb480f7f5367acdaae52b7
+ pkgs/development/libraries/glib/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 0e8ed605a2d6..abf880c19944 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -92,6 +92,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libelf setupHook pcre
+     bash gnum4 # install glib-gettextize and m4 macros for other apps to use
++    gtk-doc
+   ] ++ optionals stdenv.isLinux [
+     libselinux
+     util-linuxMinimal # for libmount
+@@ -99,8 +100,10 @@ stdenv.mkDerivation rec {
+     AppKit Carbon Cocoa CoreFoundation CoreServices Foundation
+   ]);
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+-    meson ninja pkg-config perl python3 gettext gtk-doc docbook_xsl docbook_xml_dtd_45
++    meson ninja pkg-config perl python3 gettext gtk-doc docbook_xsl docbook_xml_dtd_45 libxml2
+   ];
+ 
+   propagatedBuildInputs = [ zlib libffi gettext libiconv ];
+@@ -144,7 +147,7 @@ stdenv.mkDerivation rec {
+     cp -r ${buildPackages.glib.devdoc} $devdoc
+   '';
+ 
+-  checkInputs = [ tzdata libxml2 desktop-file-utils shared-mime-info ];
++  checkInputs = [ tzdata desktop-file-utils shared-mime-info ];
+ 
+   preCheck = optionalString doCheck ''
+     export LD_LIBRARY_PATH="$NIX_BUILD_TOP/${pname}-${version}/glib/.libs''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
