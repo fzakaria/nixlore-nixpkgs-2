@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.asyncio-mqtt: 0.8.0 -> 0.8.1
-Date: Wed, 24 Feb 2021 19:02:25 +0000
-Message-ID: <114267.patch.ddbec360f9f1@nixpkgs.nixlore.dev>
-In-Reply-To: <114267@nixpkgs.nixlore.dev>
-References: <114267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feature/add ring doorbell
+Date: Wed, 24 Feb 2021 19:04:32 +0000
+Message-ID: <114181.rc582225181@nixpkgs.nixlore.dev>
+In-Reply-To: <114181.rc581482631@nixpkgs.nixlore.dev>
+References: <114181@nixpkgs.nixlore.dev> <114181.rc581482631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114267/commits/ddbec360f9f14cf0b1b9f6bda178e3353f6b83b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114181#discussion_r582225181
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncio_mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/ring_doorbell/default.nix b/pkgs/development/python-modules/ring_doorbell/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, requests
+> +, requests-mock
+> +, requests_oauthlib
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ring_doorbell";
+> +  version = "0.6.2";
 
-diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-index 088681a19895..bb2ead70d716 100644
---- a/pkgs/development/python-modules/asyncio_mqtt/default.nix
-+++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "asyncio_mqtt";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0hwfgww1ywhjvkpnvafbk2hxlqkrngfdz0sx5amzw68srzazvl6g";
-+    sha256 = "c1b3bea68a35c83d290a89903079ffb311106195cd56867e201633a1ee1cad0c";
-   };
- 
-   propagatedBuildInputs = [
+(See comment above, I initially tried this version but it doesn't appear to work with current latest Home Assistant)
