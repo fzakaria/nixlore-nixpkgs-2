@@ -1,206 +1,67 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zen-kernels: 5.10.15 -> 5.11.1
-Date: Wed, 24 Feb 2021 11:15:08 +0000
-Message-ID: <114229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zen-kernels: 5.10.15 -> 5.11.1
+Date: Wed, 24 Feb 2021 11:15:09 +0000
+Message-ID: <114229.patch.c0b7b84b9111@nixpkgs.nixlore.dev>
+In-Reply-To: <114229@nixpkgs.nixlore.dev>
+References: <114229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114229/commits/c0b7b84b9111d6f9899dc2f120c5078a58aa1670
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages marked as broken and skipped:
-
-- linuxPackages_lqx.ixgbevf
-- linuxPackages_lqx.lttng-modules
-- linuxPackages_lqx.ndiswrapper
-- linuxPackages_lqx.nvidia_x11_legacy304
-- linuxPackages_lqx.phc-intel
-- linuxPackages_lqx.r8125
-- linuxPackages_lqx.rtl8723bs
-- linuxPackages_lqx.sch_cake
-- linuxPackages_lqx.tbs
-- linuxPackages_zen.ixgbevf
-- linuxPackages_zen.lttng-modules
-- linuxPackages_zen.ndiswrapper
-- linuxPackages_zen.nvidia_x11_legacy304
-- linuxPackages_zen.phc-intel
-- linuxPackages_zen.r8125
-- linuxPackages_zen.rtl8723bs
-- linuxPackages_zen.sch_cake
-- linuxPackages_zen.tbs
-
-  50 packages failed to build:
-
-- linuxPackages_lqx.akvcam
-- linuxPackages_lqx.amdgpu-pro
-- linuxPackages_lqx.anbox
-- linuxPackages_lqx.ati_drivers_x11
-- linuxPackages_lqx.chipsec
-- linuxPackages_lqx.cryptodev
-- linuxPackages_lqx.dpdk
-- linuxPackages_lqx.ena
-- linuxPackages_lqx.evdi
-- linuxPackages_lqx.mwprocapture
-- linuxPackages_lqx.mxu11x0
-- linuxPackages_lqx.nvidia_x11_beta
-- linuxPackages_lqx.nvidia_x11_legacy340
-- linuxPackages_lqx.nvidia_x11_legacy390
-- linuxPackages_lqx.nvidia_x11_vulkan_beta
-- linuxPackages_lqx.openafs_1_9
-- linuxPackages_lqx.rtl8192eu
-- linuxPackages_lqx.rtl8812au
-- linuxPackages_lqx.rtl8814au
-- linuxPackages_lqx.rtl8821au
-- linuxPackages_lqx.rtl88x2bu
-- linuxPackages_lqx.rtl88xxau-aircrack
-- linuxPackages_lqx.rtlwifi_new
-- linuxPackages_lqx.virtualbox
-- linuxPackages_lqx.virtualboxGuestAdditions
-- linuxPackages_zen.akvcam
-- linuxPackages_zen.amdgpu-pro
-- linuxPackages_zen.anbox
-- linuxPackages_zen.ati_drivers_x11
-- linuxPackages_zen.chipsec
-- linuxPackages_zen.cryptodev
-- linuxPackages_zen.dpdk
-- linuxPackages_zen.ena
-- linuxPackages_zen.evdi
-- linuxPackages_zen.mwprocapture
-- linuxPackages_zen.mxu11x0
-- linuxPackages_zen.nvidia_x11_beta
-- linuxPackages_zen.nvidia_x11_legacy340
-- linuxPackages_zen.nvidia_x11_legacy390
-- linuxPackages_zen.nvidia_x11_vulkan_beta
-- linuxPackages_zen.openafs_1_9
-- linuxPackages_zen.rtl8192eu
-- linuxPackages_zen.rtl8812au
-- linuxPackages_zen.rtl8814au
-- linuxPackages_zen.rtl8821au
-- linuxPackages_zen.rtl88x2bu
-- linuxPackages_zen.rtl88xxau-aircrack
-- linuxPackages_zen.rtlwifi_new
-- linuxPackages_zen.virtualbox
-- linuxPackages_zen.virtualboxGuestAdditions
-
-  96 packages built:
-
-- linuxPackages_lqx.acpi_call
-- linuxPackages_lqx.asus-wmi-sensors
-- linuxPackages_lqx.batman_adv
-- linuxPackages_lqx.bbswitch
-- linuxPackages_lqx.bcc
-- linuxPackages_lqx.bpftrace
-- linuxPackages_lqx.broadcom_sta
-- linuxPackages_lqx.can-isotp
-- linuxPackages_lqx.cpupower
-- linuxPackages_lqx.ddcci-driver
-- linuxPackages_lqx.digimend
-- linuxPackages_lqx.facetimehd
-- linuxPackages_lqx.fwts-efi-runtime
-- linuxPackages_lqx.gcadapter-oc-kmod
-- linuxPackages_lqx.hyperv-daemons
-- linuxPackages_lqx.intel-speed-select
-- linuxPackages_lqx.it87
-- linuxPackages_lqx.jool
-- linuxPackages_lqx.kernel
-- linuxPackages_lqx.mba6x_bl
-- linuxPackages_lqx.netatop
-- linuxPackages_lqx.nvidia_x11
-- linuxPackages_lqx.nvidiabl
-- linuxPackages_lqx.oci-seccomp-bpf-hook
-- linuxPackages_lqx.openafs
-- linuxPackages_lqx.openrazer
-- linuxPackages_lqx.perf
-- linuxPackages_lqx.ply
-- linuxPackages_lqx.r8168
-- linuxPackages_lqx.rtl8821ce
-- linuxPackages_lqx.rtl8821cu
-- linuxPackages_lqx.sysdig
-- linuxPackages_lqx.system76
-- linuxPackages_lqx.system76-acpi
-- linuxPackages_lqx.system76-io
-- linuxPackages_lqx.systemtap
-- linuxPackages_lqx.tmon
-- linuxPackages_lqx.tp_smapi
-- linuxPackages_lqx.turbostat
-- linuxPackages_lqx.tuxedo-keyboard
-- linuxPackages_lqx.usbip
-- linuxPackages_lqx.v4l2loopback
-- linuxPackages_lqx.v86d
-- linuxPackages_lqx.vhba
-- linuxPackages_lqx.x86_energy_perf_policy
-- linuxPackages_lqx.xpadneo
-- linuxPackages_lqx.zenpower
-- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsUnstable)
-- linuxPackages_zen.acpi_call
-- linuxPackages_zen.asus-wmi-sensors
-- linuxPackages_zen.batman_adv
-- linuxPackages_zen.bbswitch
-- linuxPackages_zen.bcc
-- linuxPackages_zen.bpftrace
-- linuxPackages_zen.broadcom_sta
-- linuxPackages_zen.can-isotp
-- linuxPackages_zen.cpupower
-- linuxPackages_zen.ddcci-driver
-- linuxPackages_zen.digimend
-- linuxPackages_zen.facetimehd
-- linuxPackages_zen.fwts-efi-runtime
-- linuxPackages_zen.gcadapter-oc-kmod
-- linuxPackages_zen.hyperv-daemons
-- linuxPackages_zen.intel-speed-select
-- linuxPackages_zen.it87
-- linuxPackages_zen.jool
-- linuxPackages_zen.kernel
-- linuxPackages_zen.mba6x_bl
-- linuxPackages_zen.netatop
-- linuxPackages_zen.nvidia_x11
-- linuxPackages_zen.nvidiabl
-- linuxPackages_zen.oci-seccomp-bpf-hook
-- linuxPackages_zen.openafs
-- linuxPackages_zen.openrazer
-- linuxPackages_zen.perf
-- linuxPackages_zen.ply
-- linuxPackages_zen.r8168
-- linuxPackages_zen.rtl8821ce
-- linuxPackages_zen.rtl8821cu
-- linuxPackages_zen.sysdig
-- linuxPackages_zen.system76
-- linuxPackages_zen.system76-acpi
-- linuxPackages_zen.system76-io
-- linuxPackages_zen.systemtap
-- linuxPackages_zen.tmon
-- linuxPackages_zen.tp_smapi
-- linuxPackages_zen.turbostat
-- linuxPackages_zen.tuxedo-keyboard
-- linuxPackages_zen.usbip
-- linuxPackages_zen.v4l2loopback
-- linuxPackages_zen.v86d
-- linuxPackages_zen.vhba
-- linuxPackages_zen.x86_energy_perf_policy
-- linuxPackages_zen.xpadneo
-- linuxPackages_zen.zenpower
-- linuxPackages_zen.zfs (linuxPackages_zen.zfsUnstable)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114229
-base-commit: 9b92b853b499ff5803b4c3aee3209c8fc78c79bb
+ pkgs/os-specific/linux/kernel/linux-lqx.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+index c8575907f43c..b437bb498883 100644
+--- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
++++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+@@ -1,8 +1,8 @@
+ { lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
+ 
+ let
+-  version = "5.10.15";
+-  suffix = "lqx2";
++  version = "5.11.1";
++  suffix = "lqx1";
+ in
+ 
+ buildLinux (args // {
+@@ -14,7 +14,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-${suffix}";
+-    sha256 = "11dgaqj1xr5hq6wxscrkln68dwqq4lakvfkr646x2yfynry1jqjk";
++    sha256 = "00cji0dkfsjz6agwvcqpy7771hqbzcxk8awpbhlhpwa5j161r7l4";
+   };
+ 
+   extraMeta = {
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index 0a658b733431..e54a05c6e8e3 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -1,8 +1,8 @@
+ { lib, fetchFromGitHub, buildLinux, ... } @ args:
+ 
+ let
+-  version = "5.10.15";
+-  suffix = "zen2";
++  version = "5.11.1";
++  suffix = "zen1";
+ in
+ 
+ buildLinux (args // {
+@@ -14,7 +14,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-${suffix}";
+-    sha256 = "18qgh79hi1ph6x16sbvq36icv7c5bkdvh193wqjnbvwf0yph09as";
++    sha256 = "10xpb6r1ccqy2lsndf16dksi40z1cgm3wqjp3yjwzhad8zdjlm5d";
+   };
+ 
+   extraMeta = {
