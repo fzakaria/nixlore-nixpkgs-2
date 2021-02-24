@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.awesomeversion: 21.2.2 -> 21.2.3
-Date: Wed, 24 Feb 2021 13:28:01 +0000
-Message-ID: <114243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.awesomeversion: 21.2.2 -> 21.2.3
+Date: Wed, 24 Feb 2021 13:28:02 +0000
+Message-ID: <114243.patch.bc95081388b5@nixpkgs.nixlore.dev>
+In-Reply-To: <114243@nixpkgs.nixlore.dev>
+References: <114243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114243/commits/bc95081388b5b2d6682b41d3de61c6794ed6a393
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 21.2.3
-
-Change log: https://github.com/ludeeus/awesomeversion/releases/tag/21.2.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114243
-base-commit: 6c5b1e4c7d4fa7db7a97d37dc806df15839597b8
+ pkgs/development/python-modules/awesomeversion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awesomeversion/default.nix b/pkgs/development/python-modules/awesomeversion/default.nix
+index 2a532beca473..b3b794eb3a1b 100644
+--- a/pkgs/development/python-modules/awesomeversion/default.nix
++++ b/pkgs/development/python-modules/awesomeversion/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "awesomeversion";
+-  version = "21.2.2";
++  version = "21.2.3";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ludeeus";
+     repo = pname;
+     rev = version;
+-    sha256 = "1yl09csypa64nhsw7dc6kj8iybm1wkhfzylyfyq8b7jpwdx7ql31";
++    sha256 = "sha256-UQ77ot1JXZZAKD/ijw+FBYJnDLJyD7jLrKANksBIM2Y=";
+   };
+ 
+   postPatch = ''
