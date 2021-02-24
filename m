@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 85.0.2 -> 86.0; firefox-esr: 78.7.1esr -> 78.8.0esr; rust-cbindgen: 0.15.0 -> 0.17.0
-Date: Wed, 24 Feb 2021 10:32:39 +0000
-Message-ID: <114152.reopened.1614162759@nixpkgs.nixlore.dev>
-In-Reply-To: <114152@nixpkgs.nixlore.dev>
-References: <114152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.readme_renderer: 28.0 -> 29.0
+Date: Wed, 24 Feb 2021 10:33:09 +0000
+Message-ID: <114218.c784978402@nixpkgs.nixlore.dev>
+In-Reply-To: <114218@nixpkgs.nixlore.dev>
+References: <114218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114152
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114218#issuecomment-784978402
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> That should be reflected in the expression.
+
+Indeed, that should be added. Thanks for the feedback.
