@@ -1,16 +1,17 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: enable RANDOM_TRUST_CPU
-Date: Wed, 24 Feb 2021 06:26:20 +0000
-Message-ID: <114208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: enable RANDOM_TRUST_CPU
+Date: Wed, 24 Feb 2021 06:26:21 +0000
+Message-ID: <114208.patch.6d3648088fec@nixpkgs.nixlore.dev>
+In-Reply-To: <114208@nixpkgs.nixlore.dev>
+References: <114208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114208/commits/6d3648088fecf99cb272e6e85358757e291960cf
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Allows the RDRAND instruction to seed the kernel RNG. This should lead
 to faster CRNG initialization, since the kernel can use the processors
 capabilities directly. This is default enabled in Debian [1] and Fedora
@@ -18,21 +19,20 @@ capabilities directly. This is default enabled in Debian [1] and Fedora
 
 [1]: https://salsa.debian.org/kernel-team/linux/-/blob/debian/5.10.13-1/debian/config/config#L459
 [2]: https://src.fedoraproject.org/rpms/kernel/blob/rawhide/f/kernel-x86_64-fedora.config#_4907
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114208
-base-commit: 71e0a6fb1d06f8f04fe07a8b9c763ded8370f5cc
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 186d112e81df..a970e35d0dc4 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -427,6 +427,8 @@ let
+       SECURITY_APPARMOR                = yes;
+       DEFAULT_SECURITY_APPARMOR        = yes;
+ 
++      RANDOM_TRUST_CPU                 = yes; # allow RDRAND to seed the RNG
++
+       MODULE_SIG            = no; # r13y, generates a random key during build and bakes it in
+       # Depends on MODULE_SIG and only really helps when you sign your modules
+       # and enforce signatures which we don't do by default.
