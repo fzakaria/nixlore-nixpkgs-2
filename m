@@ -1,44 +1,27 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.7.1 -> 78.8.0 [High security fixes]
-Date: Wed, 24 Feb 2021 13:43:06 +0000
-Message-ID: <114239.c785084060@nixpkgs.nixlore.dev>
-In-Reply-To: <114239@nixpkgs.nixlore.dev>
-References: <114239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnp: init at 0.14.0-gffcfb63
+Date: Wed, 24 Feb 2021 13:44:07 +0000
+Message-ID: <114238.c785084682@nixpkgs.nixlore.dev>
+In-Reply-To: <114238@nixpkgs.nixlore.dev>
+References: <114238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114239#issuecomment-785084060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238#issuecomment-785084682
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114239` at 224c4066 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 114238` at 95007f71 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package failed to build:
 
-- thunderbird <https://gist.github.com/d6d7a09ac1e840a1371ee89c57e20ba6> (thunderbird-78)
+- rnp <https://gist.github.com/714dc50b414d51811da275dd5f276aeb>
 
-  1 package built:
+--------
 
-- thunderbird-bin <https://gist.github.com/247ab777f9c150f76200ce0de2164d87> (thunderbird-bin-78)
+Result of `nixpkgs-review pr 114238` at 95007f71 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 suggestions:
+  1 package failed to build:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/mailreaders/thunderbird/default.nix:153:5:
-```
-    |
-153 |     ./no-buildconfig.patch
-    |     ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/applications/networking/mailreaders/thunderbird/default.nix:10:3:
-```
-   |
-10 | , fetchpatch
-   |   ^
-```
+- rnp <https://gist.github.com/70f6c281c8f90a9fe8b90f1e8847312b>
