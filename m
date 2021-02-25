@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-icons: 2017-03-16 -> 2021-02-24
-Date: Thu, 25 Feb 2021 10:34:27 +0000
-Message-ID: <114276.rc582723349@nixpkgs.nixlore.dev>
-In-Reply-To: <114276.patch.8a89af81d140@nixpkgs.nixlore.dev>
-References: <114276@nixpkgs.nixlore.dev> <114276.patch.8a89af81d140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.matrix-client: init at 0.3.0
+Date: Thu, 25 Feb 2021 10:35:38 +0000
+Message-ID: <114280.rc582724272@nixpkgs.nixlore.dev>
+In-Reply-To: <114280.patch.04bf318b525f@nixpkgs.nixlore.dev>
+References: <114280@nixpkgs.nixlore.dev> <114280.patch.04bf318b525f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114276#discussion_r582723349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114280#discussion_r582724272
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/nixos-artwork/icons.nix b/pkgs/data/misc/nixos-artwork/icons.nix
-> @@ -1,13 +1,25 @@
+> diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+> @@ -128,6 +128,55 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    imagemagick
-> +  ];
+> +      (matrix-client
+> +      :repo "alphapapa/matrix-client.el"
+> +      :fetcher github)
+> +    '';
 > +
-> +  makeFlags = [
-> +    "DESTDIR=${placeholder "out"}"
-> +    "prefix="
-> +  ];
+> +    meta = {
+> +      description = "A chat client and API wrapper for Matrix.org";
+> +      license = gpl3Plus;
 
-This package is missing meta.
+Missing maintainers.
