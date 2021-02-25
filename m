@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom: 1.48.0 -> 1.54.0; atom-beta: broken
-Date: Thu, 25 Feb 2021 00:51:36 +0000
-Message-ID: <114277.c785494794@nixpkgs.nixlore.dev>
-In-Reply-To: <114277@nixpkgs.nixlore.dev>
-References: <114277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redis: 6.0.10 -> 6.2.0
+Date: Thu, 25 Feb 2021 01:05:14 +0000
+Message-ID: <114203.merged.1614215114@nixpkgs.nixlore.dev>
+In-Reply-To: <114203@nixpkgs.nixlore.dev>
+References: <114203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114277#issuecomment-785494794
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114203
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, current atom-beta doesn't launch either. Broken it is.
+Merged into master as 7fa3cffb726d9f1e49501441aa906521165f1798.
