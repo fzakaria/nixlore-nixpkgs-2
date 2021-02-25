@@ -1,33 +1,43 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-c-common: fix build on clang 11
-Date: Thu, 25 Feb 2021 06:29:58 +0000
-Message-ID: <114319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-c-common: fix build on clang 11
+Date: Thu, 25 Feb 2021 06:29:59 +0000
+Message-ID: <114319.patch.ba4c0bf16ff2@nixpkgs.nixlore.dev>
+In-Reply-To: <114319@nixpkgs.nixlore.dev>
+References: <114319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114319/commits/ba4c0bf16ff2aa4d1d08c3a455dbefd58d6ae7ab
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the build for #105026.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114319
-base-commit: eb56c2d300f5aa3057d1ba836caa401824f94af8
+ pkgs/development/libraries/aws-c-common/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
+index 937eef2d0d99..36315aa86780 100644
+--- a/pkgs/development/libraries/aws-c-common/default.nix
++++ b/pkgs/development/libraries/aws-c-common/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-common";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-izEZMOPHj/9EL78b/t3M0Tki6eA8eRrpG7DO2tkpf1A=";
+   };
+ 
++  patches = [
++    # Remove once https://github.com/awslabs/aws-c-common/pull/764 is merged
++    (fetchpatch {
++      url = "https://github.com/awslabs/aws-c-common/commit/4f85fb3e398d4e4d320d3559235267b26cbc9531.patch";
++      sha256 = "1jg3mz507w4kwgmg57kvz419gvw47pd9rkjr6jhsmvardmyyskap";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
