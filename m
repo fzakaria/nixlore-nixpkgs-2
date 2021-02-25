@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k2tf: fix version
-Date: Thu, 25 Feb 2021 15:16:57 +0000
-Message-ID: <114368.merged.1614266217@nixpkgs.nixlore.dev>
-In-Reply-To: <114368@nixpkgs.nixlore.dev>
-References: <114368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Kernel updates
+Date: Thu, 25 Feb 2021 15:30:56 +0000
+Message-ID: <114136.merged.1614267056@nixpkgs.nixlore.dev>
+In-Reply-To: <114136@nixpkgs.nixlore.dev>
+References: <114136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114368
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114136
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8a12065521dcbd6504fabadcc023bf0b90e064.
+Merged into master as 1d982f3677cf9df4cbd5095558a6d954d97e3cc2.
