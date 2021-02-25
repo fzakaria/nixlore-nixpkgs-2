@@ -1,40 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.psutil: disable impure cpu_freq test
-Date: Thu, 25 Feb 2021 23:25:01 +0000
-Message-ID: <114249.rc583274104@nixpkgs.nixlore.dev>
-In-Reply-To: <114249.rc582621157@nixpkgs.nixlore.dev>
-References: <114249@nixpkgs.nixlore.dev> <114249.rc582621157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.27.0 -> 1.28.0
+Date: Thu, 25 Feb 2021 23:25:50 +0000
+Message-ID: <114423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114249#discussion_r583274104
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114423
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-> @@ -18,15 +18,20 @@ buildPythonPackage rec {
-> [...]
->    # tests segfaults on darwin https://github.com/giampaolo/psutil/issues/1715
->    doCheck = !stdenv.isDarwin && stdenv.isx86_64;
-> -  checkInputs = [ pytest ]
-> +  checkInputs = [ pytestCheckHook ]
->      ++ lib.optionals isPy27 [ mock ipaddress unittest2 ];
-> -  # out must be referenced as test import paths are relative
-> +  pytestFlagsArray = [
-> +    "$out/${python.sitePackages}/psutil/tests/test_system.py"
 
-Running tests from build directory doesn't work:
-```
-_________________ ERROR collecting psutil/tests/test_system.py _________________
-ImportError while importing test module '/private/tmp/nix-build-python3.8-psutil-5.8.0.drv-0/psutil-5.8.0/psutil/tests/test_system.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-/nix/store/0mz2jkgyjlkwpw21idkyjkibv4xpqnry-python3-3.8.8/lib/python3.8/importlib/__init__.py:127: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-psutil/__init__.py:121: in <module>
-    from . import _psosx as _psplatform
-psutil/_psosx.py:15: in <module>
-    from . import _psutil_osx as cext
-E   ImportError: cannot import name '_psutil_osx' from partially initialized module 'psutil' (most likely due to a circular import) (/private/tmp/nix-build-python3.8-psutil-5.8.0.drv-0/psutil-5.8.0/psutil/__init__.py)
-```
+###### Motivation for this change
+ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.28.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114423
+base-commit: d470cd98c12358c1e5af00011e9c247054c17d9b
