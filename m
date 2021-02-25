@@ -1,15 +1,22 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "OlivierMarty" <OlivierMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Tue, 23 Feb 2021 19:20:13 +0000
-Message-ID: <100655.closed.1614108013@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matomo: point path.geoip2 outside of the nix store.
+Date: Thu, 25 Feb 2021 20:25:20 +0000
+Message-ID: <100617.rc583148338@nixpkgs.nixlore.dev>
+In-Reply-To: <100617.rc573917982@nixpkgs.nixlore.dev>
+References: <100617@nixpkgs.nixlore.dev> <100617.rc573917982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100617#discussion_r583148338
+X-GitHub-Login: OlivierMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
+> @@ -164,6 +164,7 @@ in {
+>              # Copy config folder
+>              chmod g+s "${dataDir}"
+>              cp -r "${cfg.package}/share/config" "${dataDir}/"
+> +            mkdir "${dataDir}/misc"
+
+Done, thank you!
