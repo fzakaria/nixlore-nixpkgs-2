@@ -1,68 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyowm: 3.1.1 -> 3.2.0
-Date: Thu, 25 Feb 2021 09:16:59 +0000
-Message-ID: <114333.patch.65b91f617fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyowm: enable tests
+Date: Thu, 25 Feb 2021 09:17:00 +0000
+Message-ID: <114333.patch.cb8a87a70136@nixpkgs.nixlore.dev>
 In-Reply-To: <114333@nixpkgs.nixlore.dev>
 References: <114333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114333/commits/65b91f617fd26bd8d9d804bc1c4e057fdf40f58e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114333/commits/cb8a87a701364e6586a4e4922710cca547193cbb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyowm/default.nix          | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ .../python-modules/pyowm/default.nix          | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyowm/default.nix b/pkgs/development/python-modules/pyowm/default.nix
-index 423d38ab25d8..df222181e174 100644
+index df222181e174..3cfb70e7b875 100644
 --- a/pkgs/development/python-modules/pyowm/default.nix
 +++ b/pkgs/development/python-modules/pyowm/default.nix
-@@ -1,17 +1,27 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder, requests, geojson }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
+@@ -1,10 +1,11 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, pythonOlder
+-, requests
++, fetchFromGitHub
+ , geojson
+ , pysocks
 +, pythonOlder
 +, requests
-+, geojson
-+, pysocks
-+}:
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "pyowm";
--  version = "3.1.1";
--
--  disabled = pythonOlder "3.3";
-+  version = "3.2.0";
-+  disabled = pythonOlder "3.7";
+@@ -12,9 +13,11 @@ buildPythonPackage rec {
+   version = "3.2.0";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a7b18297a9189dbe5f6b454b12d61a407e35c7eb9ca75bcabfe5e1c83245290d";
-+    sha256 = "sha256-o9QL2KtZdRa/uFq+tq8LDm5jRovNuma96qOSDK/hqN4=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-o9QL2KtZdRa/uFq+tq8LDm5jRovNuma96qOSDK/hqN4=";
++  src = fetchFromGitHub {
++    owner = "csparpa";
++    repo = pname;
++    rev = version;
++    sha256 = "0sq8rxcgdiayl5gy4qhkvvsdq1d93sbzn0nfg8f1vr8qxh8qkfq4";
    };
  
--  propagatedBuildInputs = [ requests geojson ];
-+  propagatedBuildInputs = [
-+    geojson
-+    pysocks
-+    requests
-+  ];
+   propagatedBuildInputs = [
+@@ -23,19 +26,17 @@ buildPythonPackage rec {
+     requests
+   ];
  
-   # This may actually break the package.
-   postPatch = ''
-@@ -21,9 +31,10 @@ buildPythonPackage rec {
+-  # This may actually break the package.
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "requests>=2.18.2,<2.19" "requests"
+-  '';
++  checkInputs = [ pytestCheckHook ];
++
++  # Run only tests which don't require network access
++  pytestFlagsArray = [ "tests/unit" ];
  
-   # No tests in archive
-   doCheck = false;
-+  pythonImportsCheck = [ "" ];
+-  # No tests in archive
+-  doCheck = false;
+-  pythonImportsCheck = [ "" ];
++  pythonImportsCheck = [ "pyowm" ];
  
    meta = with lib; {
--    description = "A Python wrapper around the OpenWeatherMap web API";
-+    description = "Python wrapper around the OpenWeatherMap web API";
+     description = "Python wrapper around the OpenWeatherMap web API";
      homepage = "https://pyowm.readthedocs.io/";
      license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
    };
+ }
