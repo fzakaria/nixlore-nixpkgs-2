@@ -1,47 +1,20 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/licenses: fix regression removing shortName for some licenses
-Date: Thu, 25 Feb 2021 22:04:16 +0000
-Message-ID: <114416.patch.7f7d5bcd902f@nixpkgs.nixlore.dev>
-In-Reply-To: <114416@nixpkgs.nixlore.dev>
-References: <114416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.20.0 -> 1.20.1
+Date: Thu, 25 Feb 2021 22:05:33 +0000
+Message-ID: <114413.c786259072@nixpkgs.nixlore.dev>
+In-Reply-To: <114413@nixpkgs.nixlore.dev>
+References: <114413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114416/commits/7f7d5bcd902f88fdb6959a33e3e4ae15fcde95c4
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114413#issuecomment-786259072
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually we ensure using the mapAttrs call wrapping the license set that
-every license has an associated shortName. A change related to legacy
-aliases most likely introduced the removal of the shortName attribute
-for all the legacy license names by splitting the set into two sets
-connected by a record update operator -- leading to mapAttrs only
-affecting the first set.
+Result of `nixpkgs-review pr 114413` at da17b1ac run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Since it used to be a valid assumption to have that every license had a
-shortName attribute, we reintroduce this attribute for the legacy
-aliases as well.
----
- lib/licenses.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index ee136c7337c1..993783db3ed6 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -7,7 +7,7 @@ let
- 
- in
- 
--lib.mapAttrs (n: v: v // { shortName = n; }) {
-+lib.mapAttrs (n: v: v // { shortName = n; }) ({
-   /* License identifiers from spdx.org where possible.
-    * If you cannot find your license here, then look for a similar license or
-    * add it to this list. The URL mentioned above is a good source for inspiration.
-@@ -877,4 +877,4 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
-     fullName = "GNU Lesser General Public License v3.0";
-     deprecated = true;
-   };
--}
-+})
+- cri-o
+- cri-o-unwrapped <https://gist.github.com/a1a25e1bb0dfd77f5984e5509a7b4e38>
