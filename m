@@ -1,34 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python37Packages.ckcc-protocol: 1.0.2 -> 1.0.3
-Date: Thu, 25 Feb 2021 03:49:22 +0000
-Message-ID: <114310.c785556241@nixpkgs.nixlore.dev>
-In-Reply-To: <114310@nixpkgs.nixlore.dev>
-References: <114310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 9menu: init at unstable-2021-02-24
+Date: Thu, 25 Feb 2021 03:52:06 +0000
+Message-ID: <114312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114310#issuecomment-785556241
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114312
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114310` at e46f8095 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+###### Things done
 
-- python37Packages.ckcc-protocol <https://gist.github.com/bb56397c55c6011def66518961d418ed>
-- python38Packages.ckcc-protocol <https://gist.github.com/8fbf78ea7ceff1c3d6e7dee7b10baf82>
-- python39Packages.ckcc-protocol <https://gist.github.com/123a9f791883544159707dfe546f3974>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/ckcc-protocol/default.nix:31:5:
-```
-   |
-31 |     license = licenses.gpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114312
+base-commit: 0672f337c2d1d4fc9c867b4e52e9c27fba8921db
