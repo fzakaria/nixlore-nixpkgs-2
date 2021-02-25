@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.matrix-client: init at 0.3.0
-Date: Thu, 25 Feb 2021 10:35:38 +0000
-Message-ID: <114280.rc582724272@nixpkgs.nixlore.dev>
-In-Reply-To: <114280.patch.04bf318b525f@nixpkgs.nixlore.dev>
-References: <114280@nixpkgs.nixlore.dev> <114280.patch.04bf318b525f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mslink: init at 1.3
+Date: Thu, 25 Feb 2021 10:36:49 +0000
+Message-ID: <114281.rc582725070@nixpkgs.nixlore.dev>
+In-Reply-To: <114281.patch.2e5fa27df940@nixpkgs.nixlore.dev>
+References: <114281@nixpkgs.nixlore.dev> <114281.patch.2e5fa27df940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114280#discussion_r582724272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114281#discussion_r582725070
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
-> @@ -128,6 +128,55 @@
+> diff --git a/pkgs/tools/misc/mslink/default.nix b/pkgs/tools/misc/mslink/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +      (matrix-client
-> +      :repo "alphapapa/matrix-client.el"
-> +      :fetcher github)
-> +    '';
+> +}:
 > +
-> +    meta = {
-> +      description = "A chat client and API wrapper for Matrix.org";
-> +      license = gpl3Plus;
+> +stdenv.mkDerivation rec {
+> +  pname = "mslink";
+> +  version = "1.3";
+> +
+> +  src = fetchurl {
+> +    url = "http://www.mamachine.org/mslink/mslink_v${version}.tar.gz";
 
-Missing maintainers.
+Please use https.
