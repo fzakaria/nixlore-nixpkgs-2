@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-subtests: 0.3.2 -> 0.4.0
-Date: Thu, 25 Feb 2021 11:29:58 +0000
-Message-ID: <114324.merged.1614252598@nixpkgs.nixlore.dev>
-In-Reply-To: <114324@nixpkgs.nixlore.dev>
-References: <114324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] weechatScripts.wee-slack: 2.6.0 -> 2.7.0
+Date: Thu, 25 Feb 2021 11:32:17 +0000
+Message-ID: <114342.merged.1614252737@nixpkgs.nixlore.dev>
+In-Reply-To: <114342@nixpkgs.nixlore.dev>
+References: <114342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114324
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114342
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 651b0c786b0f845710a8819ad884cccbf9bb426f.
+Merged into release-20.09 as 8bf91cc22fb3c3bb5320752d5ae5b0b90ad09516.
