@@ -1,55 +1,41 @@
-From: "tg-x" <tg-x@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ocamlPackages_4_12.dune is broken
-Date: Thu, 25 Feb 2021 23:14:59 +0000
-Message-ID: <114421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskellPackages: fix various configuration-common.nix eval errors
+Date: Thu, 25 Feb 2021 23:16:21 +0000
+Message-ID: <114422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114421
-X-GitHub-Login: tg-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114422
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+* We don't need to pin the package version from hackage anywhere anymore
+  since stackage-nightly has arrived at the version we want. The
+  tasty-discover override is still necessary, but can be applied to the
+  plain hnix-store-core attribute.
 
-`ocamlPackages_4_12.dune` (dune-1.11.4 with ocaml-4.12.0) is broken due to [this bug](https://github.com/ocaml/dune/issues/3583).
-This has been [fixed](https://github.com/ocaml/dune/pull/3585/files) in dune2 but not dune1.
+  Since the hnix-store-core_0_4_1_0 attribute no longer exists a few
+  intermittent eval errors where caused by the package set regeneration.
 
-Should either update all packages to use dune2,
-and/or try patching dune1 with the above fix.
+* Fix http-client_0_7_5 being missing in an override
 
-**To Reproduce**
-Steps to reproduce the behavior:
+###### Motivation for this change
 
-```
-> nix build 'nixpkgs#ocaml-ng.ocamlPackages_4_12.dune'
-warning: ignoring the user-specified setting 'experimental-features', because it is a restricted setting and you are not a trusted user
-[1/2/5 built, 21.2 MiB DL] building ocaml-4.12.0 (buildPhase): ./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66 -warn-error A -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -I file_formats -I la[1/2/5 built, 21.2 MiB DL] building ocaml-4.12.0 (buildPhase): ./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66 -warn-error A -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -I file_formats -I labuilder for '/nix/store/w0kqyczdkghfvi51cyfn5gqfinr8d4if-dune-1.11.4.drv' failed with exit code 2; last 10 log lines:
-  29 |   }
-  Error: Some record fields are undefined: forced_major_collections
-  -> required by src/catapult/.catapult.objs/native/catapult.cmx
-  -> required by src/.dune.objs/native/dune__Action.cmx
-  -> required by bin/.main.objs/native/main.cmx
-  -> required by bin/main.a
-  -> required by bin/main/main_dune.exe
-  -> required by install bin/dune
-  -> required by dune.install
-  make: *** [Makefile:12: release] Error 1
-error: --- Error 
-build of '/nix/store/w0kqyczdkghfvi51cyfn5gqfinr8d4if-dune-1.11.4.drv' failed
-```
+###### Things done
 
-**Notify maintainers**
-
-@vbgl @Zimmi48 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114421
+GitHub: https://github.com/NixOS/nixpkgs/pull/114422
+base-commit: fbbfb1f69503244427bfb202f9da1c785b0727b1
