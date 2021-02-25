@@ -1,36 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nano:_5.5_=E2=86=92_5.6?=
-Date: Thu, 25 Feb 2021 19:53:26 +0000
-Message-ID: <114395.r598945088@nixpkgs.nixlore.dev>
-In-Reply-To: <114395@nixpkgs.nixlore.dev>
-References: <114395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker: 2.25.1 -> 2.25.2
+Date: Thu, 25 Feb 2021 19:54:17 +0000
+Message-ID: <114397.c786160190@nixpkgs.nixlore.dev>
+In-Reply-To: <114397@nixpkgs.nixlore.dev>
+References: <114397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114395#pullrequestreview-598945088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114397#issuecomment-786160190
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 114397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114395#issuecomment-786158676)
-- [x] all depending packages build
-- [x] tested on x86_64
+  3 packages built:
 
-```bash
-...ew/pr-114395]$ ./results/nano/bin/nano -h
-Usage: nano [OPTIONS] [[+LINE[,COLUMN]] FILE]...
-
-To place the cursor on a specific line of a file, put the line number with
-a '+' before the filename.  The column number can be added after a comma.
-When a filename is '-', nano reads data from standard input.
-
- Option         Long option             Meaning
- -A             --smarthome             Enable smart home key
-[...]
-```
-
-Update looks good to me. UI works.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python37Packages.sagemaker
+- python38Packages.sagemaker
+- python39Packages.sagemaker
