@@ -1,15 +1,25 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: use latest jdk
-Date: Tue, 23 Feb 2021 09:13:13 +0000
-Message-ID: <111537.closed.1614071593@nixpkgs.nixlore.dev>
-In-Reply-To: <111537@nixpkgs.nixlore.dev>
-References: <111537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gammy: 0.9.62 -> 0.9.63
+Date: Thu, 25 Feb 2021 13:13:59 +0000
+Message-ID: <111097.r598548036@nixpkgs.nixlore.dev>
+In-Reply-To: <111097@nixpkgs.nixlore.dev>
+References: <111097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111537
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111097#pullrequestreview-598548036
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Result of `nixpkgs-review pr 111097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gammy
+
+Works as expected.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
