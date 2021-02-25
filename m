@@ -1,66 +1,31 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwl: 0.1 -> 0.2
-Date: Thu, 25 Feb 2021 12:37:12 +0000
-Message-ID: <114358.patch.7dc5a5c96c13@nixpkgs.nixlore.dev>
-In-Reply-To: <114358@nixpkgs.nixlore.dev>
-References: <114358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feature/add ring doorbell
+Date: Thu, 25 Feb 2021 12:38:39 +0000
+Message-ID: <114181.rc582799721@nixpkgs.nixlore.dev>
+In-Reply-To: <114181.rc581482631@nixpkgs.nixlore.dev>
+References: <114181@nixpkgs.nixlore.dev> <114181.rc581482631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114358/commits/7dc5a5c96c13db6ad7b5375d9c6a02c6e945c237
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114181#discussion_r582799721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/dwl/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/ring_doorbell/default.nix b/pkgs/development/python-modules/ring_doorbell/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, requests
+> +, requests-mock
+> +, requests_oauthlib
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ring_doorbell";
+> +  version = "0.6.2";
 
-diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
-index 9a56f865c348..52c0a6ae04d1 100644
---- a/pkgs/applications/window-managers/dwl/default.nix
-+++ b/pkgs/applications/window-managers/dwl/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , fetchFromGitHub
- , pkg-config
-+, libinput
- , libxcb
- , libxkbcommon
- , wayland
-@@ -15,27 +16,32 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dwl";
--  version = "0.1";
-+  version = "0.2";
- 
-   src = fetchFromGitHub {
-     owner = "djpohly";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "QoKaeF5DbSX0xciwc/0VKpubn/001cJjoZ+UzVDX4qE=";
-+    sha256 = "gUaFTkpIQDswEubllMgvxPfCaEYFO7mODzjPyW7XsGQ=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-+    libinput
-     libxcb
-     libxkbcommon
-     wayland
-     wayland-protocols
-     wlroots
--  ] ++ lib.optionals enable-xwayland [ xwayland libX11 ];
-+  ] ++ lib.optionals enable-xwayland [
-+    libX11
-+    xwayland
-+  ];
- 
-   # Allow users to set their own list of patches
-   inherit patches;
- 
-+  # Last line of config.mk enables XWayland
-   prePatch = lib.optionalString enable-xwayland ''
-     sed -i -e '$ s|^#||' config.mk
-   '';
+Home Assistant is pinning the releases. The problem is that bots could pick it up as outdated and then it will be updated anyways.
+
+With my "Home Assistant hat" on:
+
+I try to keep the requirements of Home Assistant as up-to-date as possible but I don't have access to every IoT device or service that is integrated. If you have a Ring device then please consider to update the [`ring` integration](https://github.com/home-assistant/core/blob/dev/homeassistant/components/ring/manifest.json#L5) to 0.7.0. This way all Ring users could benefit. Thanks.
