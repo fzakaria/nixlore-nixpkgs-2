@@ -1,23 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solvespace: 2.3-20190501 -> 3.0.rc2
-Date: Thu, 25 Feb 2021 06:28:10 +0000
-Message-ID: <114264.rc582575066@nixpkgs.nixlore.dev>
-In-Reply-To: <114264.patch.8a1dd9584e78@nixpkgs.nixlore.dev>
-References: <114264@nixpkgs.nixlore.dev> <114264.patch.8a1dd9584e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-c-common: fix build on clang 11
+Date: Thu, 25 Feb 2021 06:29:58 +0000
+Message-ID: <114319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114264#discussion_r582575066
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114319
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/solvespace/default.nix b/pkgs/applications/graphics/solvespace/default.nix
-> @@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
->      description = "A parametric 3d CAD program";
-> -    license = licenses.gpl3;
-> +    license = licenses.gpl3Only;
+###### Motivation for this change
 
-https://github.com/solvespace/solvespace/issues/943
+This fixes the build for #105026.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114319
+base-commit: eb56c2d300f5aa3057d1ba836caa401824f94af8
