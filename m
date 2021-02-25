@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sagemaker: 2.25.1 -> 2.25.2
-Date: Thu, 25 Feb 2021 19:54:17 +0000
-Message-ID: <114397.c786160190@nixpkgs.nixlore.dev>
-In-Reply-To: <114397@nixpkgs.nixlore.dev>
-References: <114397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] firefox-bin: 85.0 -> 86.0 [High security fixes]
+Date: Thu, 25 Feb 2021 19:54:26 +0000
+Message-ID: <114357.c786160298@nixpkgs.nixlore.dev>
+In-Reply-To: <114357@nixpkgs.nixlore.dev>
+References: <114357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114397#issuecomment-786160190
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114357#issuecomment-786160298
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.sagemaker
-- python38Packages.sagemaker
-- python39Packages.sagemaker
+@GrahamcOfBorg eval
