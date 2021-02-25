@@ -1,32 +1,40 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flightgear: update icon source url
-Date: Thu, 25 Feb 2021 12:27:42 +0000
-Message-ID: <114354.patch.c9e315383e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <114354@nixpkgs.nixlore.dev>
-References: <114354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air: init at 1.15.1
+Date: Thu, 25 Feb 2021 12:27:57 +0000
+Message-ID: <114201.r598510180@nixpkgs.nixlore.dev>
+In-Reply-To: <114201@nixpkgs.nixlore.dev>
+References: <114201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114354/commits/c9e315383e0ca801cdbbb3e9650905b677c8420a
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114201#pullrequestreview-598510180
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b45ec12c7bbfc1370d99d0da00281c8a67054b9)
----
- pkgs/games/flightgear/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
-index e32f2e96d4fa..60148f5630b3 100644
---- a/pkgs/games/flightgear/default.nix
-+++ b/pkgs/games/flightgear/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   # Of all the files in the source and data archives, there doesn't seem to be
-   # a decent icon :-)
-   iconsrc = fetchurl {
--    url = "http://wiki.flightgear.org/images/6/62/FlightGear_logo.png";
-+    url = "https://wiki.flightgear.org/w/images/6/62/FlightGear_logo.png";
-     sha256 = "1ikz413jia55vfnmx8iwrlxvx8p16ggm81mbrj66wam3q7s2dm5p";
-   };
- 
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114201#issuecomment-785858000)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-114201-1]$ ./results/air/bin/air -c test
+
+  __    _   ___  
+ / /\  | | | |_) 
+/_/--\ |_| |_| \_  // live reload for Go apps, with Go 
+
+2021/02/25 13:27:08 open test: no such file or directory
+[...]
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
