@@ -1,31 +1,32 @@
-From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
-Date: Thu, 25 Feb 2021 19:31:26 +0000
-Message-ID: <114322.rc583108132@nixpkgs.nixlore.dev>
-In-Reply-To: <114322.rc582716126@nixpkgs.nixlore.dev>
-References: <114322@nixpkgs.nixlore.dev> <114322.rc582716126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sagemaker: 2.25.1 -> 2.25.2
+Date: Thu, 25 Feb 2021 19:31:51 +0000
+Message-ID: <114397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322#discussion_r583108132
-X-GitHub-Login: wilsonehusin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114397
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -34,23 +34,23 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    sha256 = "AkPx7X00kEds7B1syXJPSV1+TJlqQ7NnR6w9wSG2BRw=";
-> +      "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
-> +    sha256 = "1acy0dny04c8rdxqvsq70aa7vd8rgyjarcrf57mhh26ai5wiw81s";
->    };
->  
->    nativeBuildInputs = [ makeWrapper graphicsmagick ];
->  
->    unpackPhase = ''
+###### Motivation for this change
+Update
 
-I tried removing `unpackPhase` completely and this is the error which showed up:
-```
-install: missing destination file operand after '/nix/store/bqspcdjzh74rx1dg1rviqm8aa9gnyyi9-obsidian-0.11.0/share/electron/'
-```
-am I missing something here? 🤔
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114397
+base-commit: fdd09ab1d56b7fb134ddd5d0128789810cbd4964
