@@ -1,44 +1,27 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/systemd-boot: read kernel-version from toplevel
-Date: Thu, 25 Feb 2021 12:06:16 +0000
-Message-ID: <114351.patch.95f708795a11@nixpkgs.nixlore.dev>
-In-Reply-To: <114351@nixpkgs.nixlore.dev>
-References: <114351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netplan: init at 0.101
+Date: Thu, 25 Feb 2021 12:06:40 +0000
+Message-ID: <114285.rc582780056@nixpkgs.nixlore.dev>
+In-Reply-To: <114285.patch.a3666f508f17@nixpkgs.nixlore.dev>
+References: <114285@nixpkgs.nixlore.dev> <114285.patch.a3666f508f17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114351/commits/95f708795a1144c980bcf92eba17f16dddddbdf4
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114285#discussion_r582780056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Falls back to the old behaviour of guessing the version form the modules
-directory. Also handle the case where said directory is absent.
----
- .../loader/systemd-boot/systemd-boot-builder.py     | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/admin/netplan/default.nix b/pkgs/tools/admin/netplan/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  version = "0.101";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "CanonicalLtd";
+> +    repo = "netplan";
+> +    rev = version;
+> +    sha256 = "bCK7J2pCQUwjZu8c1n6jhF6T/gvUGwydqAXpxUMLgMc=";
+> +    fetchSubmodules = true;
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 6bee900c6830..51c7e7d551a8 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -74,9 +74,16 @@ def describe_generation(generation_dir):
-     except IOError:
-         nixos_version = "Unknown"
- 
--    kernel_dir = os.path.dirname(os.path.realpath("%s/kernel" % generation_dir))
--    module_dir = glob.glob("%s/lib/modules/*" % kernel_dir)[0]
--    kernel_version = os.path.basename(module_dir)
-+    try:
-+        with open("%s/kernel-version" % generation_dir) as f:
-+            kernel_version = f.read()
-+    except IOError:
-+        kernel_dir = os.path.dirname(os.path.realpath("%s/kernel" % generation_dir))
-+        try:
-+            module_dir = glob.glob("%s/lib/modules/*" % kernel_dir)[0]
-+            kernel_version = os.path.basename(module_dir)
-+        except IndexError:
-+            kernel_version = "Unknown"
- 
-     build_time = int(os.path.getctime(generation_dir))
-     build_date = datetime.datetime.fromtimestamp(build_time).strftime('%F')
+Netplan has no submodules.
