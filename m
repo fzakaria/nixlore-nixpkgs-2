@@ -1,45 +1,27 @@
-From: =?utf-8?b?U2Now6RmZXIsIERlbm55?= <denny.schaefer@tuxinaut.de>
+From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dunst: 1.5.0 -> 1.6.1
-Date: Thu, 25 Feb 2021 08:25:52 +0000
-Message-ID: <114327.patch.fd58f609dc59@nixpkgs.nixlore.dev>
-In-Reply-To: <114327@nixpkgs.nixlore.dev>
-References: <114327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnp: init at 0.14.0-gffcfb63
+Date: Thu, 25 Feb 2021 08:26:52 +0000
+Message-ID: <114238.rc582632224@nixpkgs.nixlore.dev>
+In-Reply-To: <114238.rc582618705@nixpkgs.nixlore.dev>
+References: <114238@nixpkgs.nixlore.dev> <114238.rc582618705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114327/commits/fd58f609dc5971c7ece94b209f1b85de43da084e
-X-GitHub-Login: tuxinaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238#discussion_r582632224
+X-GitHub-Login: ribose-jeffreylau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dunst/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    url = "https://raw.githubusercontent.com/riboseinc/cmake-versioning/c78a0be/version.cmake";
+> +    sha256 = "09ghbxyf6kr75857a3v9zql5j1zxnw1fkbndwsyrc1k9qmg24824";
+> +  };
+> +  rev = "ffcfb6319ffd5dfe0146bc119a3c8eb994c132a2";
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "rnp";
+> +  version = "v0.14.0-1-g${builtins.substring 0 7 rev}+${toString SOURCE_DATE_EPOCH}";
 
-diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
-index eed07a2356e6..65e86bb7dbe6 100644
---- a/pkgs/applications/misc/dunst/default.nix
-+++ b/pkgs/applications/misc/dunst/default.nix
-@@ -1,12 +1,13 @@
- { stdenv, lib, fetchFromGitHub, makeWrapper
- , pkg-config, which, perl, libXrandr
- , cairo, dbus, systemd, gdk-pixbuf, glib, libX11, libXScrnSaver
-+, gtk3, wayland, wayland-protocols
- , libXinerama, libnotify, pango, xorgproto, librsvg, dunstify ? false
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "dunst";
--  version = "1.5.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "dunst-project";
-@@ -20,6 +21,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     cairo dbus gdk-pixbuf glib libX11 libXScrnSaver
-     libXinerama libnotify pango xorgproto librsvg libXrandr
-+    gtk3 wayland wayland-protocols
-   ];
- 
-   outputs = [ "out" "man" ];
+Please see below.
