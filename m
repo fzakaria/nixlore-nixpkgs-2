@@ -1,61 +1,32 @@
-From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re2c: fix CVE-2018-21232
-Date: Thu, 25 Feb 2021 19:02:10 +0000
-Message-ID: <114391.patch.5854bf083400@nixpkgs.nixlore.dev>
-In-Reply-To: <114391@nixpkgs.nixlore.dev>
-References: <114391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubectx: 0.9.1 -> 0.9.2
+Date: Thu, 25 Feb 2021 19:05:13 +0000
+Message-ID: <114392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114391/commits/5854bf0834009c12f238f569500c0132f74b2abf
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114392
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It backports patches from 2.0 series to fix CVE-2018-21232.
+###### Motivation for this change
+https://github.com/ahmetb/kubectx/releases/tag/v0.9.2
 
-References:
-https://github.com/NixOS/nixpkgs/issues/88391
-https://www.openwall.com/lists/oss-security/2020/04/27/2
-https://github.com/skvadrik/re2c/issues/219
+###### Things done
 
-Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../tools/parsing/re2c/default.nix            | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/pkgs/development/tools/parsing/re2c/default.nix b/pkgs/development/tools/parsing/re2c/default.nix
-index 665609fe90af..ebba9903a47c 100644
---- a/pkgs/development/tools/parsing/re2c/default.nix
-+++ b/pkgs/development/tools/parsing/re2c/default.nix
-@@ -12,6 +12,30 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    (fetchpatch {
-+      name = "CVE-2018-21232-part1.patch";
-+      url = "https://github.com/skvadrik/re2c/commit/fd634998f813340768c333cdad638498602856e5.patch";
-+      sha256 = "1blyg5lyhqd4ymisih65xl0g36ig71ijia4skkkd59rdvj78aiw6";
-+    })
-+
-+    (fetchpatch {
-+      name = "CVE-2018-21232-part2.patch";
-+      url = "https://github.com/skvadrik/re2c/commit/7b5643476bd99c994c4f51b8143f942982d85521.patch";
-+      sha256 = "0rhmgqrinpk49r9x75ygrs14lz72aw5ad5kr6qp9bdyl8gs082qp";
-+    })
-+
-+    (fetchpatch {
-+      name = "CVE-2018-21232-part3.patch";
-+      url = "https://github.com/skvadrik/re2c/commit/4d9c809355b574f2a58eac119f5e076c48e4d1e2.patch";
-+      sha256 = "0k86wg9icw1gkqpf7rq2w6xsq4caxw3rc0zfxf39liwa35027rai";
-+    })
-+
-+    (fetchpatch {
-+      name = "CVE-2018-21232-part4.patch";
-+      url = "https://github.com/skvadrik/re2c/commit/89be91f3df00657261870adbc590209fdb2bc405.patch";
-+      sha256 = "1aygy9va7jwby93chlskwg7z90fn07x5hym0gziwlkx8k900p3a3";
-+    })
-+
-     (fetchpatch {
-       name = "CVE-2020-11958.patch";
-       url = "https://github.com/skvadrik/re2c/commit/c4603ba5ce229db83a2a4fb93e6d4b4e3ec3776a.patch";
+GitHub: https://github.com/NixOS/nixpkgs/pull/114392
+base-commit: b884af7c1da8584b4acff0e6574e55c325b30ee1
