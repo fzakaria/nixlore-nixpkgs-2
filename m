@@ -1,42 +1,108 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtsp-simple-server: 0.14.1 -> 0.14.2
-Date: Thu, 25 Feb 2021 16:28:39 +0000
-Message-ID: <114373.patch.4cf7ec72a075@nixpkgs.nixlore.dev>
-In-Reply-To: <114373@nixpkgs.nixlore.dev>
-References: <114373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfsutils: avoid hard links
+Date: Thu, 25 Feb 2021 16:32:22 +0000
+Message-ID: <114370.c786032459@nixpkgs.nixlore.dev>
+In-Reply-To: <114370@nixpkgs.nixlore.dev>
+References: <114370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114373/commits/4cf7ec72a075c8fe14ecc67e033e029779ec7b61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114370#issuecomment-786032459
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rtsp-simple-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 114370` at 018a400e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
-index 4ea79ffe468e..1cb5e37cb947 100644
---- a/pkgs/servers/rtsp-simple-server/default.nix
-+++ b/pkgs/servers/rtsp-simple-server/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "rtsp-simple-server";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "aler9";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+odGLuUU6KWcSukt/WpZnO1KMRTGY2fzPsXTL1xhlrk=";
-+    sha256 = "sha256-pnMUUxV4DM2YClwc24l+5Ehh5zc+qEOLTtiqh7c+8PI=";
-   };
- 
--  vendorSha256 = "sha256-P8NYnTItayuWLQpwl5D6I8K5MVm2Qh1hWl2c78n8CJo=";
-+  vendorSha256 = "sha256-oWWUEPEpMLqXucQwUvM6fyGCwttTIV6ZcCM2VZXnKuM=";
- 
-   # Tests need docker
-   doCheck = false;
+  1 package built:
+
+- jfsutils <https://gist.github.com/c807e129495c61469374082f0808bc1b>
+
+  4 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/filesystems/jfsutils/default.nix:35:3:
+```
+   |
+35 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/filesystems/jfsutils/default.nix:12:5:
+```
+   |
+12 |     ./types.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/filesystems/jfsutils/default.nix:13:5:
+```
+   |
+13 |     ./hardening-format.patch
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/filesystems/jfsutils/default.nix:38:5:
+```
+   |
+38 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 114370` at 018a400e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jfsutils <https://gist.github.com/950b8efd7ddc222b65719dcf7dacd398>
+
+  4 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/filesystems/jfsutils/default.nix:35:3:
+```
+   |
+35 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/filesystems/jfsutils/default.nix:12:5:
+```
+   |
+12 |     ./types.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/tools/filesystems/jfsutils/default.nix:13:5:
+```
+   |
+13 |     ./hardening-format.patch
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/filesystems/jfsutils/default.nix:38:5:
+```
+   |
+38 |     license = licenses.gpl3;
+   |     ^
+```
