@@ -1,32 +1,54 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-bqf: init at 2021-02-25
-Date: Thu, 25 Feb 2021 20:48:38 +0000
-Message-ID: <114410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-bqf: init at 2021-02-25
+Date: Thu, 25 Feb 2021 20:48:39 +0000
+Message-ID: <114410.patch.f3e63574d772@nixpkgs.nixlore.dev>
+In-Reply-To: <114410@nixpkgs.nixlore.dev>
+References: <114410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114410/commits/f3e63574d772389821c78332e5605e5aef44f05d
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add https://github.com/kevinhwang91/nvim-bqf
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114410
-base-commit: 98cefe1d6bb0e620e759c24b9f9b86c3ced79a37
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 1ca828fc37a3..bab49c842157 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2950,6 +2950,18 @@ let
+     meta.homepage = "https://github.com/roxma/nvim-cm-racer/";
+   };
+ 
++  nvim-bqf = buildVimPluginFrom2Nix {
++    pname = "nvim-bqf";
++    version = "2021-02-25";
++    src = fetchFromGitHub {
++      owner = "kevinhwang91";
++      repo = "nvim-bqf";
++      rev = "4a424267e110e9637b84096a7080aa280c56be31";
++      sha256 = "034x827nka73znvnbm5slnypw1az9s7xlrpkv5ia6hi7pcapjyfn";
++    };
++    meta.homepage = "https://github.com/kevinhwang91/nvim-bqf";
++  };
++
+   nvim-compe = buildVimPluginFrom2Nix {
+     pname = "nvim-compe";
+     version = "2021-02-23";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index bfe9006506b3..e28f80e2a292 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -262,6 +262,7 @@ kchmck/vim-coffee-script
+ KeitaNakamura/neodark.vim
+ keith/investigate.vim
+ keith/swift.vim
++kevinhwang91/nvim-bqf@main
+ kevinhwang91/nvim-hlslens@main
+ kien/rainbow_parentheses.vim
+ knubie/vim-kitty-navigator
