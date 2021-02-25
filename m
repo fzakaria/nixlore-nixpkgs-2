@@ -1,27 +1,36 @@
-From: "jcleng" <jcleng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wsl1 Failed to execute process '/nix/store/lan2w3ab1mvpxj3ppiw2sizh8i7rpz7s-busybox'. Reason:
-Date: Thu, 25 Feb 2021 09:04:23 +0000
-Message-ID: <114332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyowm: 3.1.1 -> 3.2.0
+Date: Thu, 25 Feb 2021 09:16:58 +0000
+Message-ID: <114333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114332
-X-GitHub-Login: jcleng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114333
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-/nix/store/lan2w3ab1mvpxj3ppiw2sizh8i7rpz7s-busybox
-Failed to execute process '/nix/store/lan2w3ab1mvpxj3ppiw2sizh8i7rpz7s-busybox'. Reason:
-exec: unknown error (errno was 8)
-The file '/nix/store/lan2w3ab1mvpxj3ppiw2sizh8i7rpz7s-busybox' is marked as an executable but could not be run by the operating system.
-```
+###### Motivation for this change
+Update to latest upstream release 3.2.0
 
-```
-uname -a
-Linux DESKTOP-LQ95A7F 4.4.0-18362-Microsoft #1049-Microsoft Thu Aug 14 12:01:00 PST 2020 x86_64 GNU/Linux
-```
+Change log: https://github.com/csparpa/pyowm/releases/tag/3.2.0
+
+Tests are now enabled for the ones that don't require network access.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/114332
+GitHub: https://github.com/NixOS/nixpkgs/pull/114333
+base-commit: 9e0a3e5a645eca0fa383f5577ef12fbfa985a92d
