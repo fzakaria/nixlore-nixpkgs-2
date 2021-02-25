@@ -1,22 +1,31 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfsutils: avoid hard links
-Date: Thu, 25 Feb 2021 20:25:59 +0000
-Message-ID: <114370.rc583148750@nixpkgs.nixlore.dev>
-In-Reply-To: <114370.rc583004056@nixpkgs.nixlore.dev>
-References: <114370@nixpkgs.nixlore.dev> <114370.rc583004056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merkaartor: adopt package
+Date: Thu, 25 Feb 2021 20:27:56 +0000
+Message-ID: <114401.c786182511@nixpkgs.nixlore.dev>
+In-Reply-To: <114401@nixpkgs.nixlore.dev>
+References: <114401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114370#discussion_r583148750
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114401#issuecomment-786182511
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/jfsutils/default.nix b/pkgs/tools/filesystems/jfsutils/default.nix
-> @@ -24,6 +24,14 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ autoreconfHook ];
->    buildInputs = [ libuuid ];
->  
-> +  # Replace hard links with symlinks for reproducibility
+Result of `nixpkgs-review pr 114401` at cc064e35 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-hm, perhaps fail packages if they have hardlinks then? That would be better than silent failure (or reproducibility).
+  1 package built:
+
+- merkaartor <https://gist.github.com/fb4afab173b7b3708cb3f40aa10ca803>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `withLibproxy`.
+Near pkgs/applications/misc/merkaartor/default.nix:15:3:
+```
+   |
+15 | , withLibproxy ? false, libproxy
+   |   ^
+```
