@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.alcotest: 1.2.3 -> 1.3.0
-Date: Thu, 25 Feb 2021 20:39:48 +0000
-Message-ID: <114235.c786188803@nixpkgs.nixlore.dev>
-In-Reply-To: <114235@nixpkgs.nixlore.dev>
-References: <114235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
+Date: Thu, 25 Feb 2021 20:41:35 +0000
+Message-ID: <114322.rc583157977@nixpkgs.nixlore.dev>
+In-Reply-To: <114322.rc582716126@nixpkgs.nixlore.dev>
+References: <114322@nixpkgs.nixlore.dev> <114322.rc582716126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114235#issuecomment-786188803
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322#discussion_r583157977
+X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`alcotest-lwt` has some new normal and test dependencies with this release, but they are all already propagated by `alcotest` itself, not sure if we should add them anyways (probably?).
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -34,23 +34,23 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    sha256 = "AkPx7X00kEds7B1syXJPSV1+TJlqQ7NnR6w9wSG2BRw=";
+> +      "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
+> +    sha256 = "1acy0dny04c8rdxqvsq70aa7vd8rgyjarcrf57mhh26ai5wiw81s";
+>    };
+>  
+>    nativeBuildInputs = [ makeWrapper graphicsmagick ];
+>  
+>    unpackPhase = ''
+
+turns out it was caused by the glob / wildcard -- I was pushing a dirty state and now it works
