@@ -1,45 +1,59 @@
-From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.google-auth: add missing dependency on six
-Date: Thu, 25 Feb 2021 18:12:39 +0000
-Message-ID: <114384.patch.a11492ad8c8f@nixpkgs.nixlore.dev>
-In-Reply-To: <114384@nixpkgs.nixlore.dev>
-References: <114384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_14, go_1_15: support colon at start of TZ
+Date: Thu, 25 Feb 2021 18:20:40 +0000
+Message-ID: <114385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114384/commits/a11492ad8c8f0a012cee32b659227c6f21055c76
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114385
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-google-auth depends on six as indicated here:
-https://github.com/googleapis/google-auth-library-python/blob/65074d3fbe488b95923dfa8335d071fa90bf383f/setup.py
+###### Motivation for this change
 
-It only builds on hydra without it right now,
-because another dependency pulls it in as a checkInput:
-https://github.com/DavHau/mach-nix/issues/240#issuecomment-786015221
+It backports https://github.com/golang/go/commit/58fe2cd4022c77946ce4b598cf3e30ccc8367143 from Go 1.16 to older series as a prerequisite of https://github.com/NixOS/nixpkgs/pull/113555.
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- garble
+
+  17 packages built:
+
+- coyim
+- credhub-cli
+- galene
+- go_1_14
+- go_1_15
+- grafana-loki
+- gvisor
+- ibus-engines.bamboo
+- lefthook
+- nncp
+- nomad
+- nomad_0_12
+- oauth2_proxy
+- prometheus
+- step-ca
+- trillian
+- v2ray
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/google-auth/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-index 22b02552cd75..d583de9c074b 100644
---- a/pkgs/development/python-modules/google-auth/default.nix
-+++ b/pkgs/development/python-modules/google-auth/default.nix
-@@ -12,6 +12,7 @@
- , pytest-localserver
- , responses
- , rsa
-+, six
- }:
- 
- buildPythonPackage rec {
-@@ -23,7 +24,7 @@ buildPythonPackage rec {
-     sha256 = "0bmdqkyv8k8n6s8dss4zpbcq1cdxwicpb42kwybd02ia85mh43hb";
-   };
- 
--  propagatedBuildInputs = [ pyasn1-modules cachetools rsa ];
-+  propagatedBuildInputs = [ pyasn1-modules cachetools rsa six ];
- 
-   checkInputs = [
-     flask
+GitHub: https://github.com/NixOS/nixpkgs/pull/114385
+base-commit: 59f5c54916488737c28ae16aad1e66ea502b9f1f
