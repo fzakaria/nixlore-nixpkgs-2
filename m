@@ -1,29 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitjacker: 0.0.2 -> 0.0.3
-Date: Thu, 25 Feb 2021 12:14:20 +0000
-Message-ID: <114339.r598499316@nixpkgs.nixlore.dev>
-In-Reply-To: <114339@nixpkgs.nixlore.dev>
-References: <114339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honggfuzz: 2.3.1 -> 2.4
+Date: Thu, 25 Feb 2021 12:16:12 +0000
+Message-ID: <114341.c785853431@nixpkgs.nixlore.dev>
+In-Reply-To: <114341@nixpkgs.nixlore.dev>
+References: <114341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114339#pullrequestreview-598499316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114341#issuecomment-785853431
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 114341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```bash
-...ew/pr-114339]$ ./results/gitjacker/bin/gitjacker -h
-Gitjacker steals git repositories from websites which mistakenly host the contents of the .git directory.
-More information at https://github.com/liamg/gitjacker
+  1 package built:
 
-Usage:
-  gitjacker [url] [flags]
-[...]
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- honggfuzz
