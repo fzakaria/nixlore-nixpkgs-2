@@ -1,36 +1,97 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warsow: clean up
-Date: Thu, 25 Feb 2021 08:42:28 +0000
-Message-ID: <114330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warsow: clean up
+Date: Thu, 25 Feb 2021 08:42:29 +0000
+Message-ID: <114330.patch.4d8ea30a4fc3@nixpkgs.nixlore.dev>
+In-Reply-To: <114330@nixpkgs.nixlore.dev>
+References: <114330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114330/commits/4d8ea30a4fc37036437f73b73cb3bcc3c4b92459
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-﻿- Do not contaminate builder environment with libraries, substitute them in the patch directly.
+- Do not contaminate builder environment with libraries, substitute them in the patch directly.
 - Switch to pname from name.
 - Run installPhase hooks.
 - Correct license.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114330
-base-commit: 9e0a3e5a645eca0fa383f5577ef12fbfa985a92d
+ pkgs/games/warsow/engine.nix | 35 +++++++++++++++++++----------------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/games/warsow/engine.nix b/pkgs/games/warsow/engine.nix
+index 4c8de4a02d33..e796c589290a 100644
+--- a/pkgs/games/warsow/engine.nix
++++ b/pkgs/games/warsow/engine.nix
+@@ -1,15 +1,9 @@
+-{ stdenv, lib, fetchurl, cmake, libogg, libvorbis, libtheora, curl, freetype
++{ stdenv, lib, substituteAll, fetchurl, cmake, libogg, libvorbis, libtheora, curl, freetype
+ , libjpeg, libpng, SDL2, libGL, openal, zlib
+ }:
+ 
+-let
+-  # The game loads all those via dlopen().
+-  libs = lib.mapAttrs (name: x: lib.getLib x) {
+-    inherit zlib curl libpng libjpeg libogg libvorbis libtheora freetype;
+-  };
+-
+-in stdenv.mkDerivation (libs // rec {
+-  name = "warsow-engine-${version}";
++stdenv.mkDerivation rec {
++  pname = "warsow-engine";
+   version = "2.1.0";
+ 
+   src = fetchurl {
+@@ -17,6 +11,13 @@ in stdenv.mkDerivation (libs // rec {
+     sha256 = "0fj5k7qpf6far8i1xhqxlpfjch10zj26xpilhp95aq2yiz08pj4r";
+   };
+ 
++  patches = [
++    (substituteAll {
++      src = ./libpath.patch;
++      inherit zlib curl libpng libjpeg libogg libvorbis libtheora freetype;
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+@@ -24,28 +25,30 @@ in stdenv.mkDerivation (libs // rec {
+     libpng
+   ];
+ 
+-  patches = [ ./libpath.patch ];
+-  postPatch = ''
++  cmakeFlags = [ "-DQFUSION_GAME=Warsow" ];
++
++  preConfigure = ''
+     cd source/source
+-    substituteAllInPlace gameshared/q_arch.h
+   '';
+ 
+-  cmakeFlags = [ "-DQFUSION_GAME=Warsow" ];
+-
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/lib
+     cp -r libs $out/lib/warsow
+     for i in warsow.* wsw_server.* wswtv_server.*; do
+       install -Dm755 "$i" "$out/bin/''${i%.*}"
+     done
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+     description = "Multiplayer FPS game designed for competitive gaming (engine only)";
+     homepage = "http://www.warsow.net";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ astsmtl abbradar ];
+     platforms = platforms.linux;
+     broken = stdenv.isAarch64;
+   };
+-})
++}
