@@ -1,36 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nano:_5.5_=E2=86=92_5.6?=
-Date: Thu, 25 Feb 2021 19:30:50 +0000
-Message-ID: <114395.patch.f4a7a751dd7b@nixpkgs.nixlore.dev>
-In-Reply-To: <114395@nixpkgs.nixlore.dev>
-References: <114395@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sbt-extras:_2021-02-04_=E2=86=92_2021-02-24?=
+Date: Thu, 25 Feb 2021 19:31:23 +0000
+Message-ID: <114396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114395/commits/f4a7a751dd7b5f196d545a7bebc4f30b287aaf4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114396
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index cb53eb9d9d45..30d1e5b75787 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -16,11 +16,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "5.5";
-+  version = "5.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
--    sha256 = "0jkyd3yzcidnvnj1k9bmplzlbd303x6xxblpp5np7zs1kfzq22rr";
-+    sha256 = "0ckscf3klm2k1zjvcv8mkza1yp80g7ss56n73790fk83lzj87qgw";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114396
+base-commit: fdd09ab1d56b7fb134ddd5d0128789810cbd4964
