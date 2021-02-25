@@ -1,15 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jpas" <jpas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: fix media refresh
-Date: Thu, 25 Feb 2021 05:06:04 +0000
-Message-ID: <114266.closed.1614229564@nixpkgs.nixlore.dev>
-In-Reply-To: <114266@nixpkgs.nixlore.dev>
-References: <114266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wdomirror: init at unstable-2021-01-08
+Date: Thu, 25 Feb 2021 05:28:44 +0000
+Message-ID: <114316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114266
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114316
+X-GitHub-Login: jpas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+Adds a small tool which mirrors the display to a window, useful for wlroots compositors which do not have mirroring capabilities, ex. sway.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114316
+base-commit: 57231d7524d94dd992bb8726af8c941d11e2bee3
