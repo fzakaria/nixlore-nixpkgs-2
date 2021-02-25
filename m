@@ -1,13 +1,13 @@
-From: "tgunnoe" <tgunnoe@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Thu, 25 Feb 2021 14:48:06 +0000
-Message-ID: <113244.rc582892822@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.patch.6d76ab1e4e9f@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.patch.6d76ab1e4e9f@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 14:59:09 +0000
+Message-ID: <113244.rc582902470@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc582892822@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc582892822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r582892822
-X-GitHub-Login: tgunnoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r582902470
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  auth_request /authorize;
 > +                  root /var/lib/git;
 
-should probably match "git.sr.ht".repos ?
+absolutely, thanks!
