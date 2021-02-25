@@ -1,33 +1,77 @@
-From: "jpas" <jpas@users.noreply.github.com>
+From: "Jarrod Pas" <jarrod@jarrodpas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wdomirror: init at unstable-2021-01-08
-Date: Thu, 25 Feb 2021 05:28:44 +0000
-Message-ID: <114316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wdomirror: init at unstable-2021-01-08
+Date: Thu, 25 Feb 2021 05:28:45 +0000
+Message-ID: <114316.patch.959d9e1029dd@nixpkgs.nixlore.dev>
+In-Reply-To: <114316@nixpkgs.nixlore.dev>
+References: <114316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114316/commits/959d9e1029ddb79fa52edb01fb44fc52f858194e
 X-GitHub-Login: jpas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds a small tool which mirrors the display to a window, useful for wlroots compositors which do not have mirroring capabilities, ex. sway.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114316
-base-commit: 57231d7524d94dd992bb8726af8c941d11e2bee3
+ pkgs/tools/wayland/wdomirror/default.nix | 38 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/wayland/wdomirror/default.nix
+
+diff --git a/pkgs/tools/wayland/wdomirror/default.nix b/pkgs/tools/wayland/wdomirror/default.nix
+new file mode 100644
+index 000000000000..8fddf51f539d
+--- /dev/null
++++ b/pkgs/tools/wayland/wdomirror/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, wayland
++, wayland-protocols
++}:
++
++stdenv.mkDerivation {
++  pname = "wdomirror";
++  version = "unstable-2021-01-08";
++
++  src = fetchFromGitHub {
++    owner = "progandy";
++    repo = "wdomirror";
++    rev = "e4a4934e6f739909fbf346cbc001c72690b5c906";
++    sha256 = "1fz0sajhdjqas3l6mpik8w1k15wbv65hgh9r9vdgfqvw5l6cx7jv";
++  };
++
++  nativeBuildInputs = [ meson ninja pkg-config wayland-protocols ];
++
++  buildInputs = [ wayland ];
++
++  installPhase = ''
++    runHook preInstall
++    install -m755 -D wdomirror $out/bin/wdomirror
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Mirrors an output of a wlroots compositor to a window";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ jpas ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33e67fba1260..c44ec76d4c41 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1994,6 +1994,8 @@ in
+ 
+   wev = callPackage ../tools/wayland/wev { };
+ 
++  wdomirror = callPackage ../tools/wayland/wdomirror { };
++
+   wl-clipboard = callPackage ../tools/wayland/wl-clipboard { };
+ 
+   wlogout = callPackage ../tools/wayland/wlogout { };
