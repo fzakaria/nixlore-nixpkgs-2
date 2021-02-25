@@ -1,37 +1,32 @@
-From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
+From: "Amanda Cameron" <amanda@darkdna.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/samba: Add a wants=network-online.target to the target.
-Date: Thu, 25 Feb 2021 19:20:00 +0000
-Message-ID: <114393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/samba: Add a wants=network-online.target to the target.
+Date: Thu, 25 Feb 2021 19:20:01 +0000
+Message-ID: <114393.patch.50df42f0f314@nixpkgs.nixlore.dev>
+In-Reply-To: <114393@nixpkgs.nixlore.dev>
+References: <114393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114393/commits/50df42f0f314ca423ee299b8dc866fc3b189799b
 X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The linked units are all wants=network-online.target and I suspect an issue I've had
-where nmbd, and samba was only announcing on a 169.x.x.x address is caused by this.
-
-This is similar to #101652 but applys to the entire samba.target, instead of specifically winbindd
-
-I'm not sure how to run the tests, but something functionally equivilent is running on my homelab, and samba started fine.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+where nmbd was only announcing on a 169.x.x.x address is caused by this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114393
-base-commit: b884af7c1da8584b4acff0e6574e55c325b30ee1
+ nixos/modules/services/network-filesystems/samba.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+index d6e2904b3c36..0125ad2f05a1 100644
+--- a/nixos/modules/services/network-filesystems/samba.nix
++++ b/nixos/modules/services/network-filesystems/samba.nix
+@@ -218,6 +218,7 @@ in
+           targets.samba = {
+             description = "Samba Server";
+             after = [ "network.target" ];
++            wants = [ "network-online.target" ];
+             wantedBy = [ "multi-user.target" ];
+           };
+           # Refer to https://github.com/samba-team/samba/tree/master/packaging/systemd
