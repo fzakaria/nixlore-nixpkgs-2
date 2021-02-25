@@ -1,58 +1,33 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/33] haskellPackages: fix eval after advancing to hnix-store-core 0.4.1.0
-Date: Thu, 25 Feb 2021 20:32:21 +0000
-Message-ID: <114407.patch.62dbe409768b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/33] haskellPackages.essence-of-live-coding-warp: bump http-client
+Date: Thu, 25 Feb 2021 20:32:22 +0000
+Message-ID: <114407.patch.474dbcb767a3@nixpkgs.nixlore.dev>
 In-Reply-To: <114407@nixpkgs.nixlore.dev>
 References: <114407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114407/commits/62dbe409768bd0e5d051bf7e3a7a1365f43d0835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114407/commits/474dbcb767a3e62cbfded428b294e99c9da96de9
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need to pin the package version from hackage anywhere anymore
-since stackage-nightly has arrived at the version we want. The
-tasty-discover override is still necessary, but can be applied to the
-plain hnix-store-core attribute.
-
-Since the hnix-store-core_0_4_1_0 attribute no longer exists a few
-intermittent eval errors where caused by the package set regeneration.
+http-client had a new release on hackage, so the http-client_0_7_5
+attribute no longer exists, we replace it by http-client_0_7_6.
 ---
- .../haskell-modules/configuration-common.nix  | 20 ++-----------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 372d0c8e5c34..bfde29e33cdc 100644
+index bfde29e33cdc..8ab7e06af2e1 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -217,26 +217,10 @@ self: super: {
-   # building of the executable has been disabled for ghc < 8.10 in hnix.
-   # Generating the completions should be activated again, once we default to
-   # ghc 8.10.
--  hnix = dontCheck (super.hnix.override {
--
--    #  2021-01-07: NOTE: hnix-store-core pinned at ==0.2 in Stackage Nightly.
--    # https://github.com/haskell-nix/hnix-store/issues/104
--    # Until unpin, which may hold off in time due to Stackage maintenence bottleneck
--    # the 0_4_0_0 is used
--    hnix-store-core = self.hnix-store-core_0_4_1_0; # at least 1.7
--
--  });
--
--  #  2021-01-07: NOTE: hnix-store-core pinned at ==0.2 in Stackage Nightly.
--  # https://github.com/haskell-nix/hnix-store/issues/104
--  # Until unpin, which may hold off in time due to Stackage maintenence bottleneck
--  # the 0_4_0_0 is used
--  hnix-store-remote = (super.hnix-store-remote.override {
--    hnix-store-core = self.hnix-store-core_0_4_1_0; # at least 1.7
--  });
-+  hnix = dontCheck super.hnix;
+@@ -1534,7 +1534,7 @@ self: super: {
  
-   # https://github.com/haskell-nix/hnix-store/issues/127
--  hnix-store-core_0_4_1_0 = addTestToolDepend super.hnix-store-core_0_4_1_0 self.tasty-discover;
-+  hnix-store-core = addTestToolDepend super.hnix-store-core self.tasty-discover;
+   # 2020-12-05: http-client is fixed on too old version
+   essence-of-live-coding-warp = super.essence-of-live-coding-warp.override {
+-    http-client = self.http-client_0_7_5;
++    http-client = self.http-client_0_7_6;
+   };
  
-   # Fails for non-obvious reasons while attempting to use doctest.
-   search = dontCheck super.search;
+   # 2020-12-06: Restrictive upper bounds w.r.t. pandoc-types (https://github.com/owickstrom/pandoc-include-code/issues/27)
