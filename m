@@ -1,72 +1,379 @@
-From: "figsoda" <figsoda@pm.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pactorio: init at 0.5.1
-Date: Thu, 25 Feb 2021 20:35:08 +0000
-Message-ID: <114408.patch.184494bc5a72@nixpkgs.nixlore.dev>
-In-Reply-To: <114408@nixpkgs.nixlore.dev>
-References: <114408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.alcotest: 1.2.3 -> 1.3.0
+Date: Thu, 25 Feb 2021 20:37:45 +0000
+Message-ID: <114235.c786187709@nixpkgs.nixlore.dev>
+In-Reply-To: <114235@nixpkgs.nixlore.dev>
+References: <114235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114408/commits/184494bc5a7206f8cf2cce004a3b36cfa995f427
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114235#issuecomment-786187709
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pactorio/default.nix | 33 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/tools/pactorio/default.nix
+Result of `nixpkgs-review pr 114235` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/pactorio/default.nix b/pkgs/development/tools/pactorio/default.nix
-new file mode 100644
-index 000000000000..d29e12443781
---- /dev/null
-+++ b/pkgs/development/tools/pactorio/default.nix
-@@ -0,0 +1,33 @@
-+{ fetchFromGitHub, installShellFiles, lib, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "pactorio";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "figsoda";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "07h9hywz0pc29411myhxjq6pks4p6q6czbqjv7fxf3xkb1mg9grq";
-+  };
-+
-+  cargoSha256 = "1m7bvi6i52xqvssjx5fr2dz25ny7hkmb8w8p23pczpdmpd2y0r7r";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  preFixup = ''
-+    completions=($releaseDir/build/pactorio-*/out/completions)
-+    installShellCompletion ''${completions[0]}/pactorio.{bash,fish}
-+    installShellCompletion --zsh ''${completions[0]}/_pactorio
-+  '';
-+
-+  GEN_COMPLETIONS = "1";
-+
-+  meta = with lib; {
-+    description = "Mod package for factorio";
-+    homepage = "https://github.com/figsoda/pactorio";
-+    changelog = "https://github.com/figsoda/pactorio/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0dc67cc07e9..fd4e251c301a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12616,6 +12616,8 @@ in
-     libiberty_static = libiberty.override { staticBuild = true; };
-   };
- 
-+  pactorio = callPackage ../development/tools/pactorio { };
-+
-   pahole = callPackage ../development/tools/misc/pahole {};
- 
-   panopticon = callPackage ../development/tools/analysis/panopticon {};
+  2 packages marked as broken and skipped:
+
+- ocamlPackages.lens
+- ocamlPackages.wodan-irmin
+
+  356 packages built:
+
+- acgtk
+- coqPackages.coq-elpi
+- coqPackages.hierarchy-builder
+- dune-release
+- eff
+- framac
+- jackline
+- libbap
+- ocaml-crunch
+- ocamlPackages.accessor
+- ocamlPackages.accessor_async
+- ocamlPackages.accessor_base
+- ocamlPackages.accessor_core
+- ocamlPackages.alcotest
+- ocamlPackages.alcotest-lwt
+- ocamlPackages.angstrom
+- ocamlPackages.angstrom-async
+- ocamlPackages.angstrom-lwt-unix
+- ocamlPackages.angstrom-unix
+- ocamlPackages.arp
+- ocamlPackages.asn1-combinators
+- ocamlPackages.async
+- ocamlPackages.async_extra
+- ocamlPackages.async_find
+- ocamlPackages.async_inotify
+- ocamlPackages.async_interactive
+- ocamlPackages.async_js
+- ocamlPackages.async_kernel
+- ocamlPackages.async_rpc_kernel
+- ocamlPackages.async_sendfile
+- ocamlPackages.async_shell
+- ocamlPackages.async_smtp
+- ocamlPackages.async_ssl
+- ocamlPackages.async_unix
+- ocamlPackages.awa
+- ocamlPackages.awa-lwt
+- ocamlPackages.awa-mirage
+- ocamlPackages.base
+- ocamlPackages.base64
+- ocamlPackages.base_bigstring
+- ocamlPackages.base_quickcheck
+- ocamlPackages.bigarray-overlap
+- ocamlPackages.bignum
+- ocamlPackages.bigstringaf
+- ocamlPackages.bin_prot
+- ocamlPackages.biocaml
+- ocamlPackages.bistro
+- ocamlPackages.bonsai
+- ocamlPackages.ca-certs
+- ocamlPackages.camlimages
+- ocamlPackages.caqti
+- ocamlPackages.caqti-async
+- ocamlPackages.caqti-driver-mariadb
+- ocamlPackages.caqti-driver-postgresql
+- ocamlPackages.caqti-driver-sqlite3
+- ocamlPackages.caqti-dynload
+- ocamlPackages.caqti-lwt
+- ocamlPackages.caqti-type-calendar
+- ocamlPackages.carton
+- ocamlPackages.carton-git
+- ocamlPackages.carton-lwt
+- ocamlPackages.cfstream
+- ocamlPackages.checkseum
+- ocamlPackages.cinaps
+- ocamlPackages.cohttp
+- ocamlPackages.cohttp-async
+- ocamlPackages.cohttp-lwt
+- ocamlPackages.cohttp-lwt-unix
+- ocamlPackages.cohttp-mirage
+- ocamlPackages.conduit
+- ocamlPackages.conduit-async
+- ocamlPackages.conduit-lwt
+- ocamlPackages.conduit-lwt-unix
+- ocamlPackages.conduit-mirage
+- ocamlPackages.containers
+- ocamlPackages.containers-data
+- ocamlPackages.core
+- ocamlPackages.core_bench
+- ocamlPackages.core_extended
+- ocamlPackages.core_kernel
+- ocamlPackages.cow
+- ocamlPackages.crunch
+- ocamlPackages.cstruct
+- ocamlPackages.cstruct-lwt
+- ocamlPackages.cstruct-sexp
+- ocamlPackages.cstruct-unix
+- ocamlPackages.csvfields
+- ocamlPackages.curly
+- ocamlPackages.decompress
+- ocamlPackages.delimited_parsing
+- ocamlPackages.digestif
+- ocamlPackages.dispatch
+- ocamlPackages.dns
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.dns-client
+- ocamlPackages.dns-mirage
+- ocamlPackages.dns-resolver
+- ocamlPackages.dns-server
+- ocamlPackages.dns-stub
+- ocamlPackages.dns-tsig
+- ocamlPackages.domain-name
+- ocamlPackages.duff
+- ocamlPackages.duration
+- ocamlPackages.ecaml
+- ocamlPackages.eliom
+- ocamlPackages.elpi
+- ocamlPackages.email_message
+- ocamlPackages.emile
+- ocamlPackages.encore
+- ocamlPackages.eqaf
+- ocamlPackages.ethernet
+- ocamlPackages.expect_test_helpers_async
+- ocamlPackages.expect_test_helpers_core
+- ocamlPackages.ezjsonm
+- ocamlPackages.faraday
+- ocamlPackages.farfadet
+- ocamlPackages.fiat-p256
+- ocamlPackages.fieldslib
+- ocamlPackages.functoria
+- ocamlPackages.functoria-runtime
+- ocamlPackages.git
+- ocamlPackages.git-cohttp
+- ocamlPackages.git-cohttp-mirage
+- ocamlPackages.git-cohttp-unix
+- ocamlPackages.git-unix
+- ocamlPackages.gmap
+- ocamlPackages.graphql
+- ocamlPackages.graphql-cohttp
+- ocamlPackages.graphql-lwt
+- ocamlPackages.graphql_parser
+- ocamlPackages.hacl_x25519
+- ocamlPackages.hex
+- ocamlPackages.higher_kinded
+- ocamlPackages.hkdf
+- ocamlPackages.httpaf
+- ocamlPackages.hxd
+- ocamlPackages.imagelib
+- ocamlPackages.incr_dom
+- ocamlPackages.incr_map
+- ocamlPackages.incr_select
+- ocamlPackages.incremental
+- ocamlPackages.index
+- ocamlPackages.io-page
+- ocamlPackages.io-page-unix
+- ocamlPackages.ipaddr
+- ocamlPackages.ipaddr-cstruct
+- ocamlPackages.ipaddr-sexp
+- ocamlPackages.irmin
+- ocamlPackages.irmin-chunk
+- ocamlPackages.irmin-containers
+- ocamlPackages.irmin-fs
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-http
+- ocamlPackages.irmin-layers
+- ocamlPackages.irmin-mirage
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.irmin-pack
+- ocamlPackages.irmin-test
+- ocamlPackages.irmin-unix
+- ocamlPackages.iter
+- ocamlPackages.jingoo
+- ocamlPackages.js_of_ocaml
+- ocamlPackages.js_of_ocaml-compiler
+- ocamlPackages.js_of_ocaml-lwt
+- ocamlPackages.js_of_ocaml-ppx
+- ocamlPackages.js_of_ocaml-ppx_deriving_json
+- ocamlPackages.js_of_ocaml-tyxml
+- ocamlPackages.jst-config
+- ocamlPackages.jwto
+- ocamlPackages.ke
+- ocamlPackages.lwt_ppx
+- ocamlPackages.macaddr
+- ocamlPackages.macaddr-cstruct
+- ocamlPackages.macaddr-sexp
+- ocamlPackages.mdx
+- ocamlPackages.metrics
+- ocamlPackages.metrics-influx
+- ocamlPackages.metrics-lwt
+- ocamlPackages.metrics-mirage
+- ocamlPackages.metrics-unix
+- ocamlPackages.mimic
+- ocamlPackages.mirage
+- ocamlPackages.mirage-block
+- ocamlPackages.mirage-block-combinators
+- ocamlPackages.mirage-block-ramdisk
+- ocamlPackages.mirage-block-unix
+- ocamlPackages.mirage-channel
+- ocamlPackages.mirage-console
+- ocamlPackages.mirage-console-unix
+- ocamlPackages.mirage-crypto
+- ocamlPackages.mirage-crypto-pk
+- ocamlPackages.mirage-crypto-rng
+- ocamlPackages.mirage-crypto-rng-async
+- ocamlPackages.mirage-crypto-rng-mirage
+- ocamlPackages.mirage-flow
+- ocamlPackages.mirage-flow-combinators
+- ocamlPackages.mirage-flow-unix
+- ocamlPackages.mirage-fs
+- ocamlPackages.mirage-kv
+- ocamlPackages.mirage-logs
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-net
+- ocamlPackages.mirage-profile
+- ocamlPackages.mirage-protocols
+- ocamlPackages.mirage-random
+- ocamlPackages.mirage-random-test
+- ocamlPackages.mirage-runtime
+- ocamlPackages.mirage-stack
+- ocamlPackages.mirage-time-unix
+- ocamlPackages.mirage-types
+- ocamlPackages.mirage-types-lwt
+- ocamlPackages.mirage-unix
+- ocamlPackages.mirage-vnetif
+- ocamlPackages.mtime
+- ocamlPackages.mustache
+- ocamlPackages.nocrypto
+- ocamlPackages.ocaml-r
+- ocamlPackages.ocplib-json-typed
+- ocamlPackages.ocplib-json-typed-browser
+- ocamlPackages.ocplib-json-typed-bson
+- ocamlPackages.ocsigen-start
+- ocamlPackages.ocsigen-toolkit
+- ocamlPackages.ocsigen_server
+- ocamlPackages.odoc
+- ocamlPackages.opium
+- ocamlPackages.opium_kernel
+- ocamlPackages.otr
+- ocamlPackages.owl
+- ocamlPackages.parsexp
+- ocamlPackages.patience_diff
+- ocamlPackages.pcap-format
+- ocamlPackages.pecu
+- ocamlPackages.pgocaml
+- ocamlPackages.pgocaml_ppx
+- ocamlPackages.phylogenetics
+- ocamlPackages.piqi
+- ocamlPackages.piqi-ocaml
+- ocamlPackages.posixat
+- ocamlPackages.ppx_accessor
+- ocamlPackages.ppx_assert
+- ocamlPackages.ppx_base
+- ocamlPackages.ppx_bench
+- ocamlPackages.ppx_bin_prot
+- ocamlPackages.ppx_bitstring
+- ocamlPackages.ppx_blob
+- ocamlPackages.ppx_cold
+- ocamlPackages.ppx_compare
+- ocamlPackages.ppx_cstruct
+- ocamlPackages.ppx_custom_printf
+- ocamlPackages.ppx_deriving
+- ocamlPackages.ppx_deriving_protobuf
+- ocamlPackages.ppx_deriving_rpc
+- ocamlPackages.ppx_deriving_yojson
+- ocamlPackages.ppx_enumerate
+- ocamlPackages.ppx_expect
+- ocamlPackages.ppx_fields_conv
+- ocamlPackages.ppx_fixed_literal
+- ocamlPackages.ppx_hash
+- ocamlPackages.ppx_here
+- ocamlPackages.ppx_import
+- ocamlPackages.ppx_inline_test
+- ocamlPackages.ppx_irmin
+- ocamlPackages.ppx_jane
+- ocamlPackages.ppx_js_style
+- ocamlPackages.ppx_let
+- ocamlPackages.ppx_log
+- ocamlPackages.ppx_module_timer
+- ocamlPackages.ppx_optcomp
+- ocamlPackages.ppx_optional
+- ocamlPackages.ppx_pattern_bind
+- ocamlPackages.ppx_pipebang
+- ocamlPackages.ppx_repr
+- ocamlPackages.ppx_sexp_conv
+- ocamlPackages.ppx_sexp_message
+- ocamlPackages.ppx_sexp_value
+- ocamlPackages.ppx_stable
+- ocamlPackages.ppx_string
+- ocamlPackages.ppx_typerep_conv
+- ocamlPackages.ppx_variants_conv
+- ocamlPackages.ppxlib
+- ocamlPackages.prof_spacetime
+- ocamlPackages.progress
+- ocamlPackages.protocol_version_header
+- ocamlPackages.ptime
+- ocamlPackages.qcheck-alcotest
+- ocamlPackages.randomconv
+- ocamlPackages.re2
+- ocamlPackages.re2_stable
+- ocamlPackages.repr
+- ocamlPackages.resource_cache
+- ocamlPackages.rpclib
+- ocamlPackages.rpclib-lwt
+- ocamlPackages.secp256k1
+- ocamlPackages.sexp
+- ocamlPackages.sexp_diff_kernel
+- ocamlPackages.sexp_macro
+- ocamlPackages.sexp_pretty
+- ocamlPackages.sexp_select
+- ocamlPackages.sexplib
+- ocamlPackages.shell
+- ocamlPackages.shexp
+- ocamlPackages.spawn
+- ocamlPackages.splay_tree
+- ocamlPackages.splittable_random
+- ocamlPackages.stdio
+- ocamlPackages.syslog-message
+- ocamlPackages.tcpip
+- ocamlPackages.terminal_size
+- ocamlPackages.textutils
+- ocamlPackages.time_now
+- ocamlPackages.timezone
+- ocamlPackages.tls
+- ocamlPackages.tls-mirage
+- ocamlPackages.topological_sort
+- ocamlPackages.torch
+- ocamlPackages.tsort
+- ocamlPackages.tuntap
+- ocamlPackages.typerep
+- ocamlPackages.uri
+- ocamlPackages.uri-sexp
+- ocamlPackages.variantslib
+- ocamlPackages.vcaml
+- ocamlPackages.vchan
+- ocamlPackages.vg
+- ocamlPackages.virtual_dom
+- ocamlPackages.visitors
+- ocamlPackages.webmachine
+- ocamlPackages.wodan
+- ocamlPackages.wodan-unix
+- ocamlPackages.x509
+- ocamlPackages.xenstore
+- ocamlPackages.xenstore-tool
+- ocamlPackages.xenstore_transport
+- ocamlPackages.xtmpl
+- ocamlPackages.yaml
+- ocamlPackages.zstandard
+- ocamlformat (ocamlformat_0_16_0)
+- ocamlformat_0_11_0
+- ocamlformat_0_12
+- ocamlformat_0_13_0
+- ocamlformat_0_14_0
+- ocamlformat_0_14_1
+- ocamlformat_0_14_2
+- ocamlformat_0_14_3
+- ocamlformat_0_15_0
+- ocamlformat_0_15_1
+- patdiff
+- python37Packages.bap
+- python38Packages.bap
+- python39Packages.bap
+- satysfi
+- stog
+- why3
