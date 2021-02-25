@@ -1,35 +1,75 @@
-From: "foolnotion" <foolnotion@users.noreply.github.com>
+From: "Bogdan Burlacu" <bogdan.burlacu@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt515 compatibility for qpdfview 0.4.18
-Date: Thu, 25 Feb 2021 20:24:37 +0000
-Message-ID: <114406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt515 compatibility for qpdfview 0.4.18
+Date: Thu, 25 Feb 2021 20:24:38 +0000
+Message-ID: <114406.patch.bf8c24d3de95@nixpkgs.nixlore.dev>
+In-Reply-To: <114406@nixpkgs.nixlore.dev>
+References: <114406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114406/commits/bf8c24d3de9515b942ed526ce5d7fd29f92b376f
 X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The release version of qpdfview 0.4.18 has fallen behind the current qt version 5.15 and still uses 5.14 (a version which has issues with theming), and thus integrates poorly into qt desktop environments (I use lxqt) as it cannot be themed. This PR simply ports the aforementioned patch to nix.
-
-There already exists an upstream patch that makes it compatible with qt 5.15, see [here](https://bazaar.launchpad.net/~adamreichold/qpdfview/trunk/revision/2104), [here](https://build.opensuse.org/package/view_file/Publishing/qpdfview/qpdfview-qt5.15.patch?expand=0) and [here](https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/patches/qpdfview-qt515-compat.patch).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114406
-base-commit: 9f4049ec68a41b1700d70919bd68587e1a58c95b
+ pkgs/applications/misc/qpdfview/default.nix     |  3 ++-
+ .../misc/qpdfview/qpdfview-qt515-compat.patch   | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix                 |  2 +-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/misc/qpdfview/qpdfview-qt515-compat.patch
+
+diff --git a/pkgs/applications/misc/qpdfview/default.nix b/pkgs/applications/misc/qpdfview/default.nix
+index 6ae81fca27cf..a769ab366d3f 100644
+--- a/pkgs/applications/misc/qpdfview/default.nix
++++ b/pkgs/applications/misc/qpdfview/default.nix
+@@ -14,11 +14,12 @@ let
+   buildInputs = [
+     qtbase qtsvg poppler djvulibre libspectre cups file ghostscript
+   ];
++  patches = [ ./qpdfview-qt515-compat.patch ];
+ in
+ mkDerivation {
+   pname = s.baseName;
+   inherit (s) version;
+-  inherit nativeBuildInputs buildInputs;
++  inherit nativeBuildInputs buildInputs patches;
+   src = fetchurl {
+     inherit (s) url sha256;
+   };
+diff --git a/pkgs/applications/misc/qpdfview/qpdfview-qt515-compat.patch b/pkgs/applications/misc/qpdfview/qpdfview-qt515-compat.patch
+new file mode 100644
+index 000000000000..1fbf5ec3f101
+--- /dev/null
++++ b/pkgs/applications/misc/qpdfview/qpdfview-qt515-compat.patch
+@@ -0,0 +1,17 @@
++Fix compatibility with Qt 5.15.
++
++Patch copied from upstream source repository:
++
++https://bazaar.launchpad.net/~adamreichold/qpdfview/trunk/revision/2104
++
++--- a/sources/model.h	2017-04-19 21:01:25 +0000
+++++ b/sources/model.h	2020-06-09 06:24:11 +0000
++@@ -24,6 +24,7 @@
++ #define DOCUMENTMODEL_H
++ 
++ #include <QList>
+++#include <QPainterPath>
++ #include <QtPlugin>
++ #include <QWidget>
++ #include <QVector>
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33f572ed600d..4f8e35ebb9c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25594,7 +25594,7 @@ in
+ 
+   vimv = callPackage ../tools/misc/vimv/default.nix { };
+ 
+-  qpdfview = libsForQt514.callPackage ../applications/misc/qpdfview {};
++  qpdfview = libsForQt5.callPackage ../applications/misc/qpdfview {};
+ 
+   qtile = callPackage ../applications/window-managers/qtile {
+     inherit (xorg) libxcb;
