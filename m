@@ -1,12 +1,12 @@
 From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Thu, 25 Feb 2021 11:50:44 +0000
-Message-ID: <105910.rc582770707@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 13:49:36 +0000
+Message-ID: <105910.rc582846043@nixpkgs.nixlore.dev>
 In-Reply-To: <105910.rc581960280@nixpkgs.nixlore.dev>
 References: <105910@nixpkgs.nixlore.dev> <105910.rc581960280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r582770707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r582846043
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        kernel_dir="$(dirname "$(realpath "$generation_dir/kernel")")"
 > +        kernel_version="$(ls "$kernel_dir/lib/modules")"
 
-> [here](https://github.com/NixOS/nixpkgs/blob/57231d7524d94dd992bb8726af8c941d11e2bee3/nixos/modules/system/boot/loader/grub/install-grub.pl#L507) is another instance which isn't guarded, but I have read that perl is a bit relaxed, when it comes to `array out of bound` situations, so I guess it is fine?
-
-not sure, I am no expert on perl
+I think as far as this pr is concerned, you can just fall back to "Unknown" (or something like that) for now.
