@@ -1,16 +1,18 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
-Date: Wed, 24 Feb 2021 01:09:43 +0000
-Message-ID: <101510.c784655432@nixpkgs.nixlore.dev>
-In-Reply-To: <101510@nixpkgs.nixlore.dev>
-References: <101510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
+Date: Thu, 25 Feb 2021 19:32:23 +0000
+Message-ID: <101071.c786148416@nixpkgs.nixlore.dev>
+In-Reply-To: <101071@nixpkgs.nixlore.dev>
+References: <101071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#issuecomment-784655432
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-786148416
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LibreSSL 3.2.4 reverts the certificate verification code, so the regression pointed out by @sdier should be gone. I am preparing 3.2 + 3.1 versions to merge this security-related changes before the 21.05 release.
-Spin-off PRs from the feedbacks on this PR: https://github.com/NixOS/nixpkgs/pull/114159 https://github.com/NixOS/nixpkgs/pull/114176 https://github.com/NixOS/nixpkgs/pull/114180
+> Tested in a vm and still works great,
+> @Mic92 can you merge this please?
+
+Having `killUnconfinedConfinables` sounds still scary to me. What if it kills your network daemon/vpn while upgrading apparmor rules and you no longer can reach the same machine. I leave this for someone else to merge, since I don't know apparmor in depth.
