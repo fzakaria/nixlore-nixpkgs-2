@@ -1,28 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boost: fix cross-compile support
-Date: Thu, 25 Feb 2021 22:07:04 +0000
-Message-ID: <114411.rc583235601@nixpkgs.nixlore.dev>
-In-Reply-To: <114411.patch.8978e4bde001@nixpkgs.nixlore.dev>
-References: <114411@nixpkgs.nixlore.dev> <114411.patch.8978e4bde001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14, go_1_15: support colon at start of TZ
+Date: Thu, 25 Feb 2021 22:10:53 +0000
+Message-ID: <114385.c786261657@nixpkgs.nixlore.dev>
+In-Reply-To: <114385@nixpkgs.nixlore.dev>
+References: <114385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114411#discussion_r583235601
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114385#issuecomment-786261657
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-> @@ -124,15 +124,20 @@ stdenv.mkDerivation {
->      extraPrefix = "libs/context/";
->    })
->    ++ optional (and (versionAtLeast version "1.70") (!versionAtLeast version "1.73")) ./cmake-paths.patch
-> -  ++ optional (versionAtLeast version "1.73") ./cmake-paths-173.patch;
-> +  ++ optional (versionAtLeast version "1.73") ./cmake-paths-173.patch
-> +  ++ optional (stdenv.hostPlatform != stdenv.buildPlatform) (
-
-```suggestion
-  ++ [
-```
-
-I'm of the opinion that these patches should be applied unconditionally - see https://github.com/NixOS/nixpkgs/pull/105478#discussion_r579573484. This is especially true for boost, which already has a lot of potentially conflicting downstream patches.
+@zowoq Yes, we can™ so I did the proposed change. Thank you for your advice!
