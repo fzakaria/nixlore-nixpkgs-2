@@ -1,17 +1,27 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] linuxPackages.nvidia_x11: fix sporadic kmalloc crash
-Date: Thu, 25 Feb 2021 20:33:09 +0000
-Message-ID: <113975.c786185318@nixpkgs.nixlore.dev>
-In-Reply-To: <113975@nixpkgs.nixlore.dev>
-References: <113975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
+Date: Thu, 25 Feb 2021 20:45:49 +0000
+Message-ID: <114000.rc583163300@nixpkgs.nixlore.dev>
+In-Reply-To: <114000.rc583147975@nixpkgs.nixlore.dev>
+References: <114000@nixpkgs.nixlore.dev> <114000.rc583147975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113975#issuecomment-786185318
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#discussion_r583163300
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, fair enough. But I don't think I have the permissions on this repository to remove you as a reviewer, unfortunately - are you able to remove yourself?
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,64 +1,116 @@
+> [...]
+> -      -e "s#\$(\$PKG_CONFIG --variable=systemdsystemunitdir systemd)#$out/etc/systemd/system#g" \
+>        -e "s#plymouthplugindir=.*#plymouthplugindir=/etc/plymouth/plugins/#" \
+>        -e "s#plymouththemedir=.*#plymouththemedir=/etc/plymouth/themes#" \
+>        -e "s#plymouthpolicydir=.*#plymouthpolicydir=/etc/plymouth/#" \
+> +      -e "s#plymouthconfdir=.*#plymouthconfdir=/etc/plymouth/#" \
+>        configure.ac
+> +
+> +    sed -i "s#%{_localstatedir}/run/plymouth#%{_plymouthruntimedir}#" scripts/plymouth.spec
 
-Also, for anyone else looking at this ticket (or you, if you're still around), would it be more acceptable if I used a patch from an NVidia dev? There is such a patch in the thread, though it's a smaller and less "nice" change (it doesn't utilize kvmalloc, just tweaks the `KMALLOC_LIMIT` preprocessor constant to equal `PAGE_SIZE`). The smaller change from the NVidia dev is apparently incorporated into driver series 460.x.
+Yeah, that's a weird artifact from the original diff :+1:
