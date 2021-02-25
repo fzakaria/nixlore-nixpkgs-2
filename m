@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/licenses: fix regression removing shortName for some licenses
-Date: Thu, 25 Feb 2021 22:04:15 +0000
-Message-ID: <114416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/licenses: fix regression removing shortName for some licenses
+Date: Thu, 25 Feb 2021 22:04:16 +0000
+Message-ID: <114416.patch.7f7d5bcd902f@nixpkgs.nixlore.dev>
+In-Reply-To: <114416@nixpkgs.nixlore.dev>
+References: <114416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114416/commits/7f7d5bcd902f88fdb6959a33e3e4ae15fcde95c4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,26 @@ affecting the first set.
 Since it used to be a valid assumption to have that every license had a
 shortName attribute, we reintroduce this attribute for the legacy
 aliases as well.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114416
-base-commit: 59f5c54916488737c28ae16aad1e66ea502b9f1f
+ lib/licenses.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index ee136c7337c1..993783db3ed6 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -7,7 +7,7 @@ let
+ 
+ in
+ 
+-lib.mapAttrs (n: v: v // { shortName = n; }) {
++lib.mapAttrs (n: v: v // { shortName = n; }) ({
+   /* License identifiers from spdx.org where possible.
+    * If you cannot find your license here, then look for a similar license or
+    * add it to this list. The URL mentioned above is a good source for inspiration.
+@@ -877,4 +877,4 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "GNU Lesser General Public License v3.0";
+     deprecated = true;
+   };
+-}
++})
