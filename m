@@ -1,15 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Expose kernel version in toplevel
-Date: Thu, 25 Feb 2021 12:09:32 +0000
-Message-ID: <114351.c785849610@nixpkgs.nixlore.dev>
-In-Reply-To: <114351@nixpkgs.nixlore.dev>
-References: <114351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitjacker: 0.0.2 -> 0.0.3
+Date: Thu, 25 Feb 2021 12:12:07 +0000
+Message-ID: <114339.c785851096@nixpkgs.nixlore.dev>
+In-Reply-To: <114339@nixpkgs.nixlore.dev>
+References: <114339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114351#issuecomment-785849610
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114339#issuecomment-785851096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lheckemann
+Result of `nixpkgs-review pr 114339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitjacker
