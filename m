@@ -1,21 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add musescore
-Date: Thu, 25 Feb 2021 19:20:30 +0000
-Message-ID: <111643.c786141375@nixpkgs.nixlore.dev>
-In-Reply-To: <111643@nixpkgs.nixlore.dev>
-References: <111643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage1: chroot stage 2 init exists check so symlink resolve
+Date: Thu, 25 Feb 2021 20:56:17 +0000
+Message-ID: <111802.c786197450@nixpkgs.nixlore.dev>
+In-Reply-To: <111802@nixpkgs.nixlore.dev>
+References: <111802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111643#issuecomment-786141375
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111802#issuecomment-786197450
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Okay. I've tested and pushed a minimal code variant that, if the path doesn't exists, it still accepts it if any of the path components (instead of just the last) are symlinks.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+If you would prefer just a warning over this, let me know and I can do that up too.
