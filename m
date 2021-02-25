@@ -1,27 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticker: add version
-Date: Thu, 25 Feb 2021 08:08:33 +0000
-Message-ID: <114233.rc582621335@nixpkgs.nixlore.dev>
-In-Reply-To: <114233.rc581917039@nixpkgs.nixlore.dev>
-References: <114233@nixpkgs.nixlore.dev> <114233.rc581917039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.psutil: disable impure cpu_freq test
+Date: Thu, 25 Feb 2021 08:08:37 +0000
+Message-ID: <114249.r598288622@nixpkgs.nixlore.dev>
+In-Reply-To: <114249@nixpkgs.nixlore.dev>
+References: <114249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114233#discussion_r582621335
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114249#pullrequestreview-598288622
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
-> @@ -1,18 +1,28 @@
-> [...]
-> +    repo = pname;
->      rev = "v${version}";
->      sha256 = "sha256-OA01GYp6E0zsEwkUUtvpmvl0y/YTXChl0pwIKozB4Qg=";
->    };
->  
->    vendorSha256 = "sha256-aUBj7ZGWBeWc71y1CWm/KCw+El5TwH29S+KxyZGH1Zo=";
->  
-> +  buildFlagsArray = [
-
-Thanks
+A bit more whitespace wouldn't hurt this file.
