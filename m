@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.24.2 -> 0.25.1
-Date: Thu, 25 Feb 2021 19:30:04 +0000
-Message-ID: <114349.merged.1614281404@nixpkgs.nixlore.dev>
-In-Reply-To: <114349@nixpkgs.nixlore.dev>
-References: <114349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectx: 0.9.1 -> 0.9.2
+Date: Thu, 25 Feb 2021 19:30:34 +0000
+Message-ID: <114345.r598926693@nixpkgs.nixlore.dev>
+In-Reply-To: <114345@nixpkgs.nixlore.dev>
+References: <114345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114349
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114345#pullrequestreview-598926693
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdd09ab1d56b7fb134ddd5d0128789810cbd4964.
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
