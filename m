@@ -1,65 +1,52 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/33] haskellPackages.haskell-language-server: Fix build
-Date: Thu, 25 Feb 2021 20:32:28 +0000
-Message-ID: <114407.patch.75da00cacdb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/33] haskellPackages.cabal-install: Fix build for 3.4.0.0
+Date: Thu, 25 Feb 2021 20:32:29 +0000
+Message-ID: <114407.patch.1444504e4bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <114407@nixpkgs.nixlore.dev>
 References: <114407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114407/commits/75da00cacdb25ca035ccf9a4b53a858d9d809207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114407/commits/1444504e4bcb3adb6b1c6db469469e7801fde1fe
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We can‘t use overrideScope with random because that would touch a lot of
+tests and cause build failures.  So I try to do the overrides manually.
 ---
- .../haskell-modules/configuration-common.nix       | 14 +++++---------
- .../haskell-modules/configuration-hackage2nix.yaml |  4 +---
- 2 files changed, 6 insertions(+), 12 deletions(-)
+ .../configuration-ghc-8.10.x.nix              | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f5a653ec6375..241312cd9113 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1406,16 +1406,12 @@ self: super: {
-   # 2020-11-19: Checks nearly fixed, but still disabled because of flaky tests:
-   # https://github.com/haskell/haskell-language-server/issues/610
-   # https://github.com/haskell/haskell-language-server/issues/611
--  haskell-language-server = overrideCabal (dontCheck super.haskell-language-server) {
--    # 2020-02-19: Override is necessary because of wrong bound on upstream, remove after next hackage update
--    preConfigure = ''
--      substituteInPlace haskell-language-server.cabal --replace "hls-explicit-imports-plugin ==0.1.0.1" "hls-explicit-imports-plugin ==0.1.0.0"
--    '';
--  };
-+  haskell-language-server = dontCheck super.haskell-language-server;
-+
-+  # 2020-02-26: Outdated upperbound on ghc-exactprint
-+  # https://github.com/lspitzner/brittany/issues/342
-+  brittany = doJailbreak super.brittany;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 60d3f4232464..5e39a8047bd8 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -42,20 +42,13 @@ self: super: {
+   unix = null;
+   xhtml = null;
  
--  # 2021-02-08: Jailbreaking because of
--  # https://github.com/haskell/haskell-language-server/issues/1329
--  hls-tactics-plugin = doJailbreak super.hls-tactics-plugin;
-   # 2021-02-11: Jailbreaking because of syntax error on bound revision
-   hls-explicit-imports-plugin = doJailbreak super.hls-explicit-imports-plugin;
+-  # The proper 3.2.0.0 release does not compile with ghc-8.10.1, so we take the
+-  # hitherto unreleased next version from the '3.2' branch of the upstream git
+-  # repository for the time being.
+-  cabal-install = assert super.cabal-install.version == "3.2.0.0";
+-                  overrideCabal super.cabal-install (drv: {
+-    postUnpack = "sourceRoot+=/cabal-install; echo source root reset to $sourceRoot";
+-    version = "3.2.0.0-git";
+-    editedCabalFile = null;
+-    src = pkgs.fetchgit {
+-      url = "git://github.com/haskell/cabal.git";
+-      rev = "9bd4cc0591616aeae78e17167338371a2542a475";
+-      sha256 = "005q1shh7vqgykkp72hhmswmrfpz761x0q0jqfnl3wqim4xd9dg0";
+-    };
+-  });
++  cabal-install = super.cabal-install.override {
++    Cabal = super.Cabal_3_4_0_0;
++    hackage-security = super.hackage-security.override { Cabal = super.Cabal_3_4_0_0; };
++    # Usung dontCheck to break test dependency cycles
++    edit-distance = dontCheck (super.edit-distance.override { random = super.random_1_2_0; });
++    random = super.random_1_2_0;
++  };
  
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index dccc462acd13..3a47b2869bf9 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2800,14 +2800,12 @@ package-maintainers:
-     - nix-diff
-   maralorn:
-     - reflex-dom
--    - ghcide
-     - cabal-fmt
-     - shh
--    - brittany
--    - hlint
-     - neuron
-     - releaser
-     - taskwarrior
-+    - haskell-language-server
-   sorki:
-     - cayene-lpp
-     - data-stm32
+   # Jailbreak to fix the build.
+   base-noprelude = doJailbreak super.base-noprelude;
