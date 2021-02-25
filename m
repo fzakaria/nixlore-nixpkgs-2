@@ -1,15 +1,15 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cargo-deb: 1.24.0 -> 1.29.1 + build fix
-Date: Thu, 25 Feb 2021 06:18:31 +0000
-Message-ID: <114311.c785645967@nixpkgs.nixlore.dev>
-In-Reply-To: <114311@nixpkgs.nixlore.dev>
-References: <114311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: Respect passing CGO_ENABLED explicitly
+Date: Thu, 25 Feb 2021 06:21:38 +0000
+Message-ID: <114287.merged.1614234098@nixpkgs.nixlore.dev>
+In-Reply-To: <114287@nixpkgs.nixlore.dev>
+References: <114287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114311#issuecomment-785645967
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114287
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed the Linux build failure.
+Merged into master as 2ce9c4a4ec6f1328812e249717464c01bc1785d5.
