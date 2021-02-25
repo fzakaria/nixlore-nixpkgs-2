@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: reproducible squashfs images: hard links
-Date: Thu, 25 Feb 2021 10:25:34 +0000
-Message-ID: <114331.c785788181@nixpkgs.nixlore.dev>
-In-Reply-To: <114331@nixpkgs.nixlore.dev>
-References: <114331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] nomad_0_11: mark as insecure
+Date: Thu, 25 Feb 2021 10:29:20 +0000
+Message-ID: <114177.r598415781@nixpkgs.nixlore.dev>
+In-Reply-To: <114177@nixpkgs.nixlore.dev>
+References: <114177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114331#issuecomment-785788181
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114177#pullrequestreview-598415781
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/what-are-your-goals-for-21-05/11559/4
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
