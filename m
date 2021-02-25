@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_14, go_1_15: support colon at start of TZ
-Date: Thu, 25 Feb 2021 20:05:45 +0000
-Message-ID: <114385.c786166577@nixpkgs.nixlore.dev>
-In-Reply-To: <114385@nixpkgs.nixlore.dev>
-References: <114385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gdm: use white nixos logo
+Date: Thu, 25 Feb 2021 20:08:15 +0000
+Message-ID: <114387.r598957201@nixpkgs.nixlore.dev>
+In-Reply-To: <114387@nixpkgs.nixlore.dev>
+References: <114387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114385#issuecomment-786166577
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114387#pullrequestreview-598957201
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we use `fetchpatch` for https://github.com/golang/go/commit/58fe2cd4022c77946ce4b598cf3e30ccc8367143?
+Approved.
+
+Looks alright:
+
+![Screenshot from 2021-02-25 21-07-10](https://user-images.githubusercontent.com/705123/109210761-905d1900-77ad-11eb-8706-40d276bfd0b9.png)
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
