@@ -1,35 +1,53 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: reproducible squashfs images: hard links
-Date: Thu, 25 Feb 2021 19:07:56 +0000
-Message-ID: <114331.c786133911@nixpkgs.nixlore.dev>
-In-Reply-To: <114331@nixpkgs.nixlore.dev>
-References: <114331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14, go_1_15: support colon at start of TZ
+Date: Thu, 25 Feb 2021 19:18:18 +0000
+Message-ID: <114385.c786140216@nixpkgs.nixlore.dev>
+In-Reply-To: <114385@nixpkgs.nixlore.dev>
+References: <114385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114331#issuecomment-786133911
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114385#issuecomment-786140216
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, when fetching the same package from the binary cache, they are separate files:
+Result of `nixpkgs-review pr 114385` at 953c1b0b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is also interesting IMO. Not sure where this difference comes from.
+  4 packages marked as broken and skipped:
 
-> confirmed with nix-store --dump and nix-store --restore that the NAR format indeed doesn't preserve hard links.
+- credhub-cli
+- go_1_14
+- lefthook
+- nomad_0_12
 
-That explains it then and could be considered another problem (the Nix store FS would still have to support hard-links).
+  1 package failed to build:
 
-> Whether it's better to replace a hard link with a symlink or with a duplicate file depends on the context, I think, so we probably shouldn't have a auto-hook but instead fix this on a per-package basis.
+- grafana-loki <https://gist.github.com/f89858ad56aea3e08665fdd5810887d6>
 
-I wonder if that's a complete solution because we have `nix.autoOptimiseStore`:
-> If set to true, Nix automatically detects files in the store that have identical contents, and replaces them with hard links to a single copy. This saves disk space. If set to false (the default), you can still run nix-store --optimise to get rid of duplicate files.
+  12 packages built:
 
-So I assume an optimised Nix store would replace copies with hard-links but the symlink approach should still work.
-And unfortunately this also means that we cannot avoid hard-links in the Nix store (without "breaking" changes) and that `nix.autoOptimiseStore=true` will likely introduce additional r13y issues.
+- coyim <https://gist.github.com/6a564eae160fa01b9a6ae88c42c28333>
+- galene <https://gist.github.com/be2ff3ebc3e75d98845609ae3e00d65b>
+- garble <https://gist.github.com/91d1ce1aa9c83ab1723779da1ac1b630>
+- go_1_15 <https://gist.github.com/02ec20807f6a0e6c7a3e26caa8da1c0d>
+- ibus-engines.bamboo <https://gist.github.com/bf5bfe99abf62d1a7491319a65130275>
+- nncp <https://gist.github.com/a4bd37e1db17cf3c3c06e1ac9b3bbec0>
+- nomad <https://gist.github.com/196e25849d8f5083816ea09754ae82d1> (nomad_1_0)
+- oauth2_proxy <https://gist.github.com/2d3006b9cf227a512ce0783727c2c698>
+- prometheus <https://gist.github.com/6f9cbec1228164f05b249cef610fc88b>
+- step-ca <https://gist.github.com/84057dfff733d9ee7616b745b0253b4b>
+- trillian <https://gist.github.com/e9b0a7a151071aa83e0c5a3e371fed51>
+- v2ray
 
-> I don't see a way to tell mksquashfs to ignore hard links (--no-xattrs doesn't help), so it might be reasonable to avoid having them in /nix/store entirely. I think we should make nix-build --check fail on them.
+  1 suggestion:
 
-I wonder if we should contact upstream regarding this as this shouldn't only affect Nixpkgs (@raboof if you don't have time/motivation I could give it a try). From a quick look adding a flag to ignore hard links for r13y could be as easy as adding a conditional here: https://github.com/plougher/squashfs-tools/blob/57930cf4a1dc18a2cad221df40036cd801f85a09/squashfs-tools/mksquashfs.c#L2759 (though it could also break everything).
+- warning: unused-argument
 
-@raboof anyway, this isn't an objection, feel free to continue with your approach, I'm mainly writing this because it seems like a good idea to "fix" this in `mksquashfs` as well. And huge thanks for all of your amazing and valuable r13y contributions! :)
+Unused argument: `fetchpatch`.
+Near pkgs/development/compilers/go/1.15.nix:6:3:
+```
+  |
+6 | , fetchpatch
+  |   ^
+```
