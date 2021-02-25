@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sbcl: Small fixes around the phase definitions
-Date: Thu, 25 Feb 2021 10:02:12 +0000
-Message-ID: <113390.merged.1614247332@nixpkgs.nixlore.dev>
-In-Reply-To: <113390@nixpkgs.nixlore.dev>
-References: <113390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest: 6.1.2 -> 6.2.2
+Date: Thu, 25 Feb 2021 11:31:21 +0000
+Message-ID: <113382.c785828491@nixpkgs.nixlore.dev>
+In-Reply-To: <113382@nixpkgs.nixlore.dev>
+References: <113382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113390
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113382#issuecomment-785828491
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcce5b98b647a4af40535320a07341d0a9e7eb61.
+Let's see. Can you rebase?
