@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.curio: fix flaky test due to slow moving time
-Date: Thu, 25 Feb 2021 07:11:17 +0000
-Message-ID: <114255.merged.1614237077@nixpkgs.nixlore.dev>
-In-Reply-To: <114255@nixpkgs.nixlore.dev>
-References: <114255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.ckcc-protocol: 1.0.2 -> 1.0.3
+Date: Thu, 25 Feb 2021 07:12:42 +0000
+Message-ID: <114310.c785671853@nixpkgs.nixlore.dev>
+In-Reply-To: <114310@nixpkgs.nixlore.dev>
+References: <114310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114255
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114310#issuecomment-785671853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 54ac9efbb44299583a82cf7c5762464626780edc.
+Result of `nixpkgs-review pr 114310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- electrum
+- python37Packages.ckcc-protocol
+- python38Packages.ckcc-protocol
+- python39Packages.ckcc-protocol
