@@ -1,15 +1,31 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] linuxPackages.nvidia_x11: fix sporadic kmalloc crash
-Date: Thu, 25 Feb 2021 20:21:03 +0000
-Message-ID: <113975.r598972656@nixpkgs.nixlore.dev>
-In-Reply-To: <113975@nixpkgs.nixlore.dev>
-References: <113975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plymouth: use bgrt theme
+Date: Thu, 25 Feb 2021 20:21:22 +0000
+Message-ID: <114000.rc583143733@nixpkgs.nixlore.dev>
+In-Reply-To: <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
+References: <114000@nixpkgs.nixlore.dev> <114000.patch.dd8805658ec2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113975#pullrequestreview-598972656
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114000#discussion_r583143733
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is probably fine, but since I haven't hit this bug myself, the patch you provided was posted by an ordinary forum user and not an NVidia dev, and I'm not acquainted with the internals of the kernel driver, I don't think I'm able to vouch for this as a code reviewer. Please remove me.
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,64 +1,116 @@
+> [...]
+> +    rev = "c4ced2a2d70edea7fbb95274aa1d01d95928df1b";
+> +    sha256 = "7CPuKMA0fTt8DBsaA4Td74kHT/O7PW8N3awP04nUnOI=";
+>    };
+>  
+>    nativeBuildInputs = [
+> -    autoreconfHook pkg-config libxslt docbook_xsl
+> +    autoreconfHook
+> +    docbook_xsl
+
+Avoid alias
+
+```suggestion
+    docbook-xsl-nons
+```
