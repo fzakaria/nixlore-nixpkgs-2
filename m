@@ -1,39 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
-Date: Thu, 25 Feb 2021 08:22:12 +0000
-Message-ID: <114297.c785711815@nixpkgs.nixlore.dev>
-In-Reply-To: <114297@nixpkgs.nixlore.dev>
-References: <114297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dunst: 1.5.0 -> 1.6.1
+Date: Thu, 25 Feb 2021 08:25:51 +0000
+Message-ID: <114327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297#issuecomment-785711815
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114327
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, all the changes under `nixos/` and `pkgs/tools/virtualization/nixos-container/` are trivial. The others would require some more accurate testing and possibly a double check from the maintainers.
+###### Motivation for this change
 
-- [x] nixos/modules/config/users-groups.nix 
-- [x] nixos/modules/installer/tools/tools.nix 
-- [x] nixos/modules/programs/command-not-found/command-not-found.nix 
-- [x] nixos/modules/programs/command-not-found/command-not-found.pl 
-- [x] nixos/modules/system/activation/switch-to-configuration.pl 
-- [x] nixos/modules/system/activation/top-level.nix 
-- [x] nixos/modules/system/boot/loader/grub/grub.nix 
-- [x] nixos/modules/system/etc/etc.nix 
-- [x] nixos/modules/testing/service-runner.nix 
-- [x] pkgs/applications/graphics/feh/default.nix 
-- [x] pkgs/build-support/writers/default.nix 
-- [x] pkgs/development/tools/misc/icon-naming-utils/default.nix 
-- [x] pkgs/misc/screensavers/xscreensaver/default.nix 
-- [ ] pkgs/os-specific/linux/apparmor/default.nix 
-- [x] pkgs/os-specific/linux/rdma-core/default.nix 
-- [ ] pkgs/tools/backup/store-backup/default.nix 
-- [x] pkgs/tools/backup/znapzend/default.nix 
-- [x] pkgs/tools/filesystems/file-rename/default.nix 
-- [x] pkgs/tools/misc/lbdb/default.nix 
-- [ ] pkgs/tools/networking/tgt/default.nix 
-- [x] pkgs/tools/package-management/dpkg/default.nix 
-- [x] pkgs/tools/virtualization/nixos-container/default.nix 
-- [x] pkgs/tools/virtualization/nixos-container/nixos-container.pl
+* Update to the latest version that adds **wayland** support
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114327
+base-commit: 57231d7524d94dd992bb8726af8c941d11e2bee3
