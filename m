@@ -1,37 +1,43 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Thu, 25 Feb 2021 04:14:55 +0000
-Message-ID: <105026.c785582425@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 06:10:53 +0000
+Message-ID: <105026.c785642518@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-785582425
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-785642518
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I took a quick look at [the latest evaluation](https://hydra.nixos.org/eval/1651247) (still many jobs queued at the moment):
-> 
-> * `openbsm` and others (at least [#105026 (comment)](https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-781855264)) still block a lot of things (including Go) — the biggest issue
-> * `parso` has a flaky test, exposed by coarse timings on macOS: [davidhalter/parso#177](https://github.com/davidhalter/parso/pull/177)
-> * `sqlalchemy` has one broken test on the latest Python: #114158
-> * `perl5.32.1-Crypt-OpenSSL-Random` broke for some reason: https://hydra.nixos.org/build/137486622/nixlog/1
-> * `libXrandr` crashed due to illegal instruction (I can't reproduce): https://hydra.nixos.org/build/137493175/nixlog/1
+There are lots of packages that were removed from the two evaluations prior to the last one:
 
-Pushed a fix for the `MACOS_DEPLOYMENT_TARGET` in the libraries you pointed out.
+* https://hydra.nixos.org/eval/1650100#tabs-removed
+* https://hydra.nixos.org/eval/1651247#tabs-removed
 
-The perl crash is slightly odd:
+Things like Go and Hugo have this in evaluation errors (from the latest evaluation):
+
+* https://hydra.nixos.org/eval/1651395#tabs-errors
+
 ```
-Application Specific Information:
-/usr/lib/libssl.dylib
-abort() called
-Invalid dylib load. Clients should not load the unversioned libssl dylib as it does not have a stable ABI.
+in job ‘hugo’:
+error: --- TypeError --- hydra-eval-jobs
+at: (18:1) in file: /nix/store/402rx1ifnn81mji34r8y93mq5gjjm2vi-source/pkgs/build-support/fetchpatch/default.nix
+
+    17| in
+    18| fetchurl ({
+      | ^
+    19|   postFetch = ''
+
+anonymous function at /nix/store/402rx1ifnn81mji34r8y93mq5gjjm2vi-source/pkgs/build-support/fetchurl/boot.nix:5:1 called with unexpected argument 'meta'
 ```
- 
-I also can't reproduce the libXrandr crash.
 
-> It feels like we're getting really close.
+I'm not sure how to decipher this, since locally I can build both right from this PR.
 
-I hope so! 🤞
+If somebody can kick of `libXrandr` evaluation that would be great (I don't have the permissions):
+
+* https://hydra.nixos.org/build/137493175
+
+We'll probably get stuck on #113751 after xrandr for graphical things.
