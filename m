@@ -1,13 +1,13 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Wed, 24 Feb 2021 13:32:07 +0000
-Message-ID: <105910.rc581960280@nixpkgs.nixlore.dev>
-In-Reply-To: <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
-References: <105910@nixpkgs.nixlore.dev> <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 06:34:07 +0000
+Message-ID: <105910.rc582577201@nixpkgs.nixlore.dev>
+In-Reply-To: <105910.rc581960280@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev> <105910.rc581960280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r581960280
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r582577201
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        kernel_dir="$(dirname "$(realpath "$generation_dir/kernel")")"
 > +        kernel_version="$(ls "$kernel_dir/lib/modules")"
 
-This (`$kernel_dir/lib/modules`) might not exist in the unlikely case where the kernel is compiled without modules, so it probably should at least have `|| :` so that it doesn't exit.
+Should it be empty or default to `unknown`? My first instinkt was unknown, but empty might be more appropriate, the more I think about it :thinking:
