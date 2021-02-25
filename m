@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avocode: 4.11.2 -> 4.12.0
-Date: Thu, 25 Feb 2021 03:32:55 +0000
-Message-ID: <114122.merged.1614223975@nixpkgs.nixlore.dev>
-In-Reply-To: <114122@nixpkgs.nixlore.dev>
-References: <114122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: 2.7.7a -> 2.7.8a
+Date: Thu, 25 Feb 2021 03:36:59 +0000
+Message-ID: <114100.merged.1614224219@nixpkgs.nixlore.dev>
+In-Reply-To: <114100@nixpkgs.nixlore.dev>
+References: <114100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114122
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114100
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8980feb2eb371063ac3cf84592045fd8cd67fb9.
+Merged into master as 9a6f587ab829682f1d0ac7e1a76972014510ed8d.
