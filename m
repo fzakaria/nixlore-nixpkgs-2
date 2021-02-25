@@ -1,12 +1,12 @@
 From: "stevenroose" <stevenroose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Second attempt at adding PeerTube package
-Date: Thu, 25 Feb 2021 11:18:38 +0000
-Message-ID: <106492.rc582751584@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 11:34:42 +0000
+Message-ID: <106492.rc582760880@nixpkgs.nixlore.dev>
 In-Reply-To: <106492.rc582339710@nixpkgs.nixlore.dev>
 References: <106492@nixpkgs.nixlore.dev> <106492.rc582339710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r582751584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r582760880
 X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    services.redis = {
 
-K will do. Thanks for the suggestion.
+Is that one new or in a PR? I can't find it in master here.
