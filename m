@@ -1,43 +1,31 @@
-From: "midchildan" <git@midchildan.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsWithPackages: prevent the UI showing prematurely during startup
-Date: Thu, 25 Feb 2021 13:53:55 +0000
-Message-ID: <114364.patch.7208e57cf6b6@nixpkgs.nixlore.dev>
-In-Reply-To: <114364@nixpkgs.nixlore.dev>
-References: <114364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k2tf: init at 0.5.0
+Date: Thu, 25 Feb 2021 13:54:33 +0000
+Message-ID: <114359.rc582849872@nixpkgs.nixlore.dev>
+In-Reply-To: <114359.patch.0693022bb2a7@nixpkgs.nixlore.dev>
+References: <114359@nixpkgs.nixlore.dev> <114359.patch.0693022bb2a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114364/commits/7208e57cf6b601530f5844a4df22672539cb30d9
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114359#discussion_r582849872
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change makes the wrapper script avoid displaying echo area messages
-during startup. This helps prevent split second UI glitches early in the
-startup process. The messages itself will still be logged and therefore
-will not hamper inspection for debugging purposes.
----
- pkgs/build-support/emacs/wrapper.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/misc/k2tf/default.nix b/pkgs/development/tools/misc/k2tf/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "sl1pm4t";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0i1bhn0sccvnqbd4kv2xgng5r68adhcc61im2mn8hxmds5nf6in2";
+> +  };
+> +
+> +  vendorSha256 = "1c2mwhrj0xapc661z1nb6am4qq3rd1pvbvjaxikjyx95n0gs8gjk";
+> +
 
-diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-index f34835eaf096..fcbf5bcabe6d 100644
---- a/pkgs/build-support/emacs/wrapper.nix
-+++ b/pkgs/build-support/emacs/wrapper.nix
-@@ -147,9 +147,15 @@ runCommand
-         # Begin the new site-start.el by loading the original, which sets some
-         # NixOS-specific paths. Paths are searched in the reverse of the order
-         # they are specified in, so user and system profile paths are searched last.
-+        #
-+        # NOTE: Avoid displaying messages early at startup by binding
-+        # inhibit-message to t. This would prevent the Emacs GUI from showing up
-+        # prematurely. The messages would still be logged to the *Messages*
-+        # buffer.
-         rm -f $siteStart $siteStartByteCompiled $subdirs $subdirsByteCompiled
-         cat >"$siteStart" <<EOF
--        (load-file "$emacs/share/emacs/site-lisp/site-start.el")
-+        (let ((inhibit-message t))
-+          (load-file "$emacs/share/emacs/site-lisp/site-start.el"))
-         (add-to-list 'load-path "$out/share/emacs/site-lisp")
-         (add-to-list 'exec-path "$out/bin")
-         ${optionalString nativeComp ''
+Could you please check if you could set the version?
+
+```bash
+buildFlagsArray+=("-ldflags" "-s" "-w" "-X whatever=v${version}")
+```
