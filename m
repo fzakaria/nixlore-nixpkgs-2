@@ -1,36 +1,35 @@
 From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tree-sitter: 0.17.3 -> 0.18.2
-Date: Thu, 25 Feb 2021 20:24:17 +0000
-Message-ID: <114405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treesitter grammars: look for scanner.c
+Date: Thu, 25 Feb 2021 20:24:18 +0000
+Message-ID: <114405.patch.43a9ce13800c@nixpkgs.nixlore.dev>
+In-Reply-To: <114405@nixpkgs.nixlore.dev>
+References: <114405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114405/commits/43a9ce13800c56ff0858719bbe61f4dc7c0731b4
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update tree-sitter an grammars
-
-Also include commit from #108639 , without many of the grammars are broken
-
-Closes #110662
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114405
-base-commit: 9f4049ec68a41b1700d70919bd68587e1a58c95b
+ pkgs/development/tools/parsing/tree-sitter/grammar.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammar.nix b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
+index f92e0d79426c..d9ad21dea613 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammar.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
+@@ -30,7 +30,11 @@ stdenv.mkDerivation {
+     if [ ! -f "$scanner_cc" ]; then
+       scanner_cc=""
+     fi
+-    $CC -I$src/src/ -shared -o parser -Os $src/src/parser.c $scanner_cc -lstdc++
++    scanner_c="$src/src/scanner.c"
++    if [ ! -f "$scanner_c" ]; then
++      scanner_c=""
++    fi
++    $CC -I$src/src/ -shared -o parser -Os $src/src/parser.c $scanner_cc $scanner_c -lstdc++
+     runHook postBuild
+   '';
+   installPhase = ''
