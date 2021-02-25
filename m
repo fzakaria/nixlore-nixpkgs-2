@@ -1,56 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: 1.1.8 -> 1.1.9
-Date: Thu, 25 Feb 2021 21:31:52 +0000
-Message-ID: <114404.c786241594@nixpkgs.nixlore.dev>
-In-Reply-To: <114404@nixpkgs.nixlore.dev>
-References: <114404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
+Date: Thu, 25 Feb 2021 21:32:07 +0000
+Message-ID: <114322.rc583216064@nixpkgs.nixlore.dev>
+In-Reply-To: <114322.rc582695147@nixpkgs.nixlore.dev>
+References: <114322@nixpkgs.nixlore.dev> <114322.rc582695147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114404#issuecomment-786241594
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322#discussion_r583216064
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114404` at d114bd5f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -34,23 +34,23 @@ in stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+>  
+>      makeWrapper ${electron}/bin/electron $out/bin/obsidian \
+> -      --add-flags $out/share/electron/obsidian.asar
+> +      --add-flags $out/share/electron/app.asar
 
-  3 packages built:
-
-- buildah
-- podman
-- slirp4netns <https://gist.github.com/42c0a87560105729f82864d19b57fb33>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/slirp4netns/default.nix:34:5:
+This is true until you use
 ```
-   |
-34 |     license = licenses.gpl2;
-   |     ^
+environment.systemPackages = [ obsidian ];
 ```
---------
 
-Result of `nixpkgs-review pr 114404` at d114bd5f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- buildah
-- podman
-- slirp4netns <https://gist.github.com/5e7596c2282c144ca42c4fbedf37aa3a>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/slirp4netns/default.nix:34:5:
-```
-   |
-34 |     license = licenses.gpl2;
-   |     ^
-```
+then the tree will be merged with all the other software you have installed the same way. Same goes for `home-manager`. So if there's any other app that installs `electron/app.asar`, you won't be able to install `obsidian` and viceversa.
