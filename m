@@ -1,27 +1,15 @@
-From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
-Date: Thu, 25 Feb 2021 22:28:43 +0000
-Message-ID: <114322.rc583247985@nixpkgs.nixlore.dev>
-In-Reply-To: <114322.rc582695147@nixpkgs.nixlore.dev>
-References: <114322@nixpkgs.nixlore.dev> <114322.rc582695147@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpsd:_3.21_=E2=86=92_3.22?=
+Date: Thu, 25 Feb 2021 22:34:30 +0000
+Message-ID: <114394.merged.1614292470@nixpkgs.nixlore.dev>
+In-Reply-To: <114394@nixpkgs.nixlore.dev>
+References: <114394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322#discussion_r583247985
-X-GitHub-Login: wilsonehusin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114394
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -34,23 +34,23 @@ in stdenv.mkDerivation rec {
-> [...]
->    '';
->  
->    installPhase = ''
->      mkdir -p $out/bin
->  
->      makeWrapper ${electron}/bin/electron $out/bin/obsidian \
-> -      --add-flags $out/share/electron/obsidian.asar
-> +      --add-flags $out/share/electron/app.asar
-
-ah okay that makes sense. does `$out/share/obsidian/{app,obsidian}.asar` sound good to you?
+Merged into master as aed8afc300d82099890aafeeb631e5fc78d3469c.
