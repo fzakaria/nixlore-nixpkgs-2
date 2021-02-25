@@ -1,16 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "meatcar" <meatcar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix tzdata cross-compilation
-Date: Thu, 25 Feb 2021 18:23:08 +0000
-Message-ID: <113819.c786106533@nixpkgs.nixlore.dev>
-In-Reply-To: <113819@nixpkgs.nixlore.dev>
-References: <113819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-utils: 3.5 -> 3.6
+Date: Thu, 25 Feb 2021 19:14:40 +0000
+Message-ID: <113871.c786138125@nixpkgs.nixlore.dev>
+In-Reply-To: <113871@nixpkgs.nixlore.dev>
+References: <113871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113819#issuecomment-786106533
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113871#issuecomment-786138125
+X-GitHub-Login: meatcar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Every couple weeks or so, a batch of commits from staging are merged into staging-next. That batch runs on hydra, and once any regressions are sorted out, it's merged into master. There's already a batch in staging-next, so this fix will probably be part of the next one.
-More info here: https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md
+Result of `nixpkgs-review pr 113871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.sqlite-utils
+- sqlite-utils (python38Packages.sqlite-utils)
+- python39Packages.sqlite-utils
