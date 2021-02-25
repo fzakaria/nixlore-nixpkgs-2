@@ -1,39 +1,27 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs.pkgs.telega: Replace dependency commands with absolute store paths
-Date: Thu, 25 Feb 2021 11:42:31 +0000
-Message-ID: <114347.patch.173af9cb9490@nixpkgs.nixlore.dev>
-In-Reply-To: <114347@nixpkgs.nixlore.dev>
-References: <114347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnp: init at 0.14.0-gffcfb63
+Date: Thu, 25 Feb 2021 11:43:22 +0000
+Message-ID: <114238.rc582766172@nixpkgs.nixlore.dev>
+In-Reply-To: <114238.rc582619238@nixpkgs.nixlore.dev>
+References: <114238@nixpkgs.nixlore.dev> <114238.rc582619238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114347/commits/173af9cb9490a1dd4ad4e476db9ad3c3d2f1e513
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114238#discussion_r582766172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs-modes/melpa-packages.nix             | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  rev = "ffcfb6319ffd5dfe0146bc119a3c8eb994c132a2";
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "rnp";
+> +  version = "v0.14.0-1-g${builtins.substring 0 7 rev}+${toString SOURCE_DATE_EPOCH}";
+> +
+> +  # For generating the correct timestamp in cmake
+> +  SOURCE_DATE_EPOCH = 1613923200;
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 06480f8ce267..f5adf6319138 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -299,6 +299,16 @@ let
-           buildInputs = old.buildInputs ++ [ pkgs.tdlib ];
-           nativeBuildInputs = [ pkgs.pkg-config ];
- 
-+          postPatch = ''
-+            substituteInPlace telega-customize.el \
-+              --replace 'defcustom telega-server-command "telega-server"' \
-+                        "defcustom telega-server-command \"$out/bin/telega-server\""
-+
-+            substituteInPlace telega-sticker.el --replace '"dwebp"' '"${pkgs.libwebp}/bin/dwebp"'
-+
-+            substituteInPlace telega-vvnote.el --replace '"ffmpeg' '"${pkgs.ffmpeg}/bin/ffmpeg'
-+          '';
-+
-           postBuild = ''
-             cd source/server
-             make
+You can just patch the right version number in postPatch and give it some dummy version to be happy or widen the regex.
