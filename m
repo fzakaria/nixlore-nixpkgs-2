@@ -1,33 +1,48 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/33] haskell-regex-base: drop obsolete patch for ghc-9.0.x
-Date: Thu, 25 Feb 2021 20:32:36 +0000
-Message-ID: <114407.patch.4e328c8c305c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/33] cabal-install: fix build with ghc-9.0.x
+Date: Thu, 25 Feb 2021 20:32:37 +0000
+Message-ID: <114407.patch.09dd4a7ea0af@nixpkgs.nixlore.dev>
 In-Reply-To: <114407@nixpkgs.nixlore.dev>
 References: <114407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114407/commits/4e328c8c305ccf945ed60072fc10a4a0a5b4375d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114407/commits/09dd4a7ea0af7ad172dd7c79d586b9072be939de
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../configuration-ghc-9.0.x.nix               | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 76f6971917f9..55b1d8c96785 100644
+index 55b1d8c96785..932441f78108 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -99,10 +99,6 @@ self: super: {
-     url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/language-haskell-extract-0.2.4.patch";
-     sha256 = "0rgzrq0513nlc1vw7nw4km4bcwn4ivxcgi33jly4a7n3c1r32v1f";
-   });
--  regex-base = appendPatch (doJailbreak super.regex-base) (pkgs.fetchpatch {
--    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/regex-base-0.94.0.0.patch";
--    sha256 = "0k5fglbl7nnhn8400c4cpnflxcbj9p3xi5prl9jfmszr31jwdy5d";
--  });
+@@ -43,19 +43,12 @@ self: super: {
+   unix = null;
+   xhtml = null;
  
-   # The test suite depends on ChasingBottoms, which is broken with ghc-9.0.x.
-   unordered-containers = dontCheck super.unordered-containers;
+-  # Take the 3.4.x release candidate.
+-  cabal-install = assert super.cabal-install.version == "3.2.0.0";
+-                  overrideCabal (doJailbreak super.cabal-install) (drv: {
+-    postUnpack = "sourceRoot+=/cabal-install; echo source root reset to $sourceRoot";
+-    version = "cabal-install-3.4.0.0-rc4";
+-    editedCabalFile = null;
+-    src = pkgs.fetchgit {
+-      url = "git://github.com/haskell/cabal.git";
+-      rev = "cabal-install-3.4.0.0-rc4";
+-      sha256 = "049hllk1d8jid9yg70hmcsdgb0n7hm24p39vavllaahfb0qfimrk";
+-    };
+-    executableHaskellDepends = drv.executableHaskellDepends ++ [ self.regex-base self.regex-posix ];
+-  });
++  # Build cabal-install with the compiler's native Cabal.
++  cabal-install = (doJailbreak super.cabal-install).override {
++    # Use dontCheck to break test dependency cycles
++    edit-distance = dontCheck (super.edit-distance.override { random = super.random_1_2_0; });
++    random = super.random_1_2_0;
++  };
+ 
+   # Jailbreaks & Version Updates
+   async = doJailbreak super.async;
