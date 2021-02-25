@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.psutil: disable impure cpu_freq test
-Date: Thu, 25 Feb 2021 08:08:18 +0000
-Message-ID: <114249.rc582621157@nixpkgs.nixlore.dev>
-In-Reply-To: <114249.patch.4f702f7e3063@nixpkgs.nixlore.dev>
-References: <114249@nixpkgs.nixlore.dev> <114249.patch.4f702f7e3063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: add version
+Date: Thu, 25 Feb 2021 08:08:33 +0000
+Message-ID: <114233.rc582621335@nixpkgs.nixlore.dev>
+In-Reply-To: <114233.rc581917039@nixpkgs.nixlore.dev>
+References: <114233@nixpkgs.nixlore.dev> <114233.rc581917039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114249#discussion_r582621157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114233#discussion_r582621335
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-> @@ -18,15 +18,20 @@ buildPythonPackage rec {
+> diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
+> @@ -1,18 +1,28 @@
 > [...]
->    # tests segfaults on darwin https://github.com/giampaolo/psutil/issues/1715
->    doCheck = !stdenv.isDarwin && stdenv.isx86_64;
-> -  checkInputs = [ pytest ]
-> +  checkInputs = [ pytestCheckHook ]
->      ++ lib.optionals isPy27 [ mock ipaddress unittest2 ];
-> -  # out must be referenced as test import paths are relative
-> +  pytestFlagsArray = [
-> +    "$out/${python.sitePackages}/psutil/tests/test_system.py"
+> +    repo = pname;
+>      rev = "v${version}";
+>      sha256 = "sha256-OA01GYp6E0zsEwkUUtvpmvl0y/YTXChl0pwIKozB4Qg=";
+>    };
+>  
+>    vendorSha256 = "sha256-aUBj7ZGWBeWc71y1CWm/KCw+El5TwH29S+KxyZGH1Zo=";
+>  
+> +  buildFlagsArray = [
 
-Why are we not using the relative path in source?
+Thanks
