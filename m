@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scc: 2.13.0 -> 3.0.0
-Date: Thu, 25 Feb 2021 16:49:31 +0000
-Message-ID: <114375.patch.c718b431ac2e@nixpkgs.nixlore.dev>
-In-Reply-To: <114375@nixpkgs.nixlore.dev>
-References: <114375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rssguard: 3.8.4 -> 3.9.0
+Date: Thu, 25 Feb 2021 16:50:54 +0000
+Message-ID: <114372.c786045397@nixpkgs.nixlore.dev>
+In-Reply-To: <114372@nixpkgs.nixlore.dev>
+References: <114372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114375/commits/c718b431ac2ef25f5f28856820c89eda1dfe9463
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114372#issuecomment-786045397
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/scc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114372` at 2a361c66 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/scc/default.nix b/pkgs/development/tools/misc/scc/default.nix
-index 8a5cbbcfdfae..9dfa5955f5c9 100644
---- a/pkgs/development/tools/misc/scc/default.nix
-+++ b/pkgs/development/tools/misc/scc/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "scc";
--  version = "2.13.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "boyter";
-     repo = "scc";
-     rev = "v${version}";
--    sha256 = "16p5g20n5jsbisbgikk9xny94xx6c0dxf19saa686ghh31jr2hh3";
-+    sha256 = "sha256-G5LYOtAUnu82cgDdtYzcfVx/WFg9/HvFQAlQtd6GaDE=";
-   };
- 
-   vendorSha256 = null;
+  1 package built:
+
+- rssguard <https://gist.github.com/a325800ccf9a8b3edcb298782ea58ad2>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/networking/feedreaders/rssguard/default.nix:26:5:
+```
+   |
+26 |     license = licenses.gpl3;
+   |     ^
+```
