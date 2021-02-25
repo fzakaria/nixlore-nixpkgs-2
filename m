@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.0.2 -> 2.1.0
-Date: Thu, 25 Feb 2021 02:06:22 +0000
-Message-ID: <114304.merged.1614218782@nixpkgs.nixlore.dev>
-In-Reply-To: <114304@nixpkgs.nixlore.dev>
-References: <114304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apprise: 0.9.0 -> 0.9.1
+Date: Thu, 25 Feb 2021 02:16:27 +0000
+Message-ID: <114306.c785525346@nixpkgs.nixlore.dev>
+In-Reply-To: <114306@nixpkgs.nixlore.dev>
+References: <114306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114304
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114306#issuecomment-785525346
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2852f58cbf0e96829a36422852925bb91154aa18.
+Result of `nixpkgs-review pr 114306` at e8ca296f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- python39Packages.apprise
+
+  2 packages built:
+
+- apprise <https://gist.github.com/7bf6d6bf3f58bc5c587ae314d308f3cc> (python38Packages.apprise)
+- python37Packages.apprise <https://gist.github.com/00f03288077b779db24907d90841e19a>
