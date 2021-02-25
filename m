@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k2tf: init at 0.5.0
-Date: Thu, 25 Feb 2021 13:28:48 +0000
-Message-ID: <114359.c785894986@nixpkgs.nixlore.dev>
-In-Reply-To: <114359@nixpkgs.nixlore.dev>
-References: <114359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honggfuzz: 2.3.1 -> 2.4
+Date: Thu, 25 Feb 2021 13:45:40 +0000
+Message-ID: <114341.r598577313@nixpkgs.nixlore.dev>
+In-Reply-To: <114341@nixpkgs.nixlore.dev>
+References: <114341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114359#issuecomment-785894986
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114341#pullrequestreview-598577313
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- k2tf
+Reviewed-by: cpu <cpu@users.noreply.github.com>
