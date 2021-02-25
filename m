@@ -1,34 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wpa_supplicant: update homepage
-Date: Thu, 25 Feb 2021 21:11:34 +0000
-Message-ID: <114412.patch.82e9301b269e@nixpkgs.nixlore.dev>
-In-Reply-To: <114412@nixpkgs.nixlore.dev>
-References: <114412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tendermint: 0.34.7 -> 0.34.8
+Date: Thu, 25 Feb 2021 21:13:36 +0000
+Message-ID: <114365.merged.1614287616@nixpkgs.nixlore.dev>
+In-Reply-To: <114365@nixpkgs.nixlore.dev>
+References: <114365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114412/commits/82e9301b269ebfeb792c376eaa49b94531445fa4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old one still exists but is not getting updated anymore.
-
-(cherry picked from commit a77380a689e20cf13e59d66bd83bf8ddee9e896f)
----
- pkgs/os-specific/linux/wpa_supplicant/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-index e058f5ede45d..9a6623eb0c26 100644
---- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
-+++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-@@ -116,7 +116,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = "https://hostap.epitest.fi/wpa_supplicant/";
-+    homepage = "https://w1.fi/wpa_supplicant/";
-     description = "A tool for connecting to WPA and WPA2-protected wireless networks";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ marcweber ];
+Merged into master as 33fe54081404571adf5688e2c405f5a1f1b22ee5.
