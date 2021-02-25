@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
-Date: Thu, 25 Feb 2021 02:36:53 +0000
-Message-ID: <114297.c785532340@nixpkgs.nixlore.dev>
-In-Reply-To: <114297@nixpkgs.nixlore.dev>
-References: <114297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] binutils: fix multiple vulnerabilities
+Date: Thu, 25 Feb 2021 02:39:29 +0000
+Message-ID: <114292.c785533219@nixpkgs.nixlore.dev>
+In-Reply-To: <114292@nixpkgs.nixlore.dev>
+References: <114292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297#issuecomment-785532340
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114292#issuecomment-785533219
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~We might get shorter shebangs from #113800~~ edit: I guess it's off topic for this change
+Hmm, I think this has to be rebased onto the 20.09 staging branch, given the number of rebuilds
