@@ -1,28 +1,19 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
-Date: Thu, 25 Feb 2021 20:10:37 +0000
-Message-ID: <101071.rc583132906@nixpkgs.nixlore.dev>
-In-Reply-To: <101071.patch.45e5d726b22d@nixpkgs.nixlore.dev>
-References: <101071@nixpkgs.nixlore.dev> <101071.patch.45e5d726b22d@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 20:12:53 +0000
+Message-ID: <101071.r598961838@nixpkgs.nixlore.dev>
+In-Reply-To: <101071@nixpkgs.nixlore.dev>
+References: <101071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#discussion_r583132906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#pullrequestreview-598961838
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-> @@ -249,8 +269,35 @@ let
->      meta = apparmor-meta "kernel patches";
->    };
->  
-> +  # Generate generic AppArmor rules in a file,
-> +  # from the closure of given rootPaths.
-> +  # To be included in an AppArmor profile like so:
-> +  # include "$(apparmorRulesFromClosure {} [pkgs.hello]}"
-> +  apparmorRulesFromClosure =
+This is huge and i am sure was a lot of work. Thank you for working on this this is something we should have but nobody has taken on the load of work yet.
 
-We should have a test for this if we offer it as an API to create closures. Doesn't have to be huge but should test that
-* We do not include everything
-* We do include what was passed in (for etc, share, lib, ...)
+I left a few comments as I feel it is hard to read the code as someone that hasn't written it.
+
+We *must* have a test that verifies that a basic nixos system is still bootable with apparmor enabled and that all the kill logic works as expected.
