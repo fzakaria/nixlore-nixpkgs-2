@@ -1,29 +1,36 @@
-From: "jpas" <jpas@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdomirror: init at unstable-2021-01-08
-Date: Thu, 25 Feb 2021 08:42:11 +0000
-Message-ID: <114316.rc582642130@nixpkgs.nixlore.dev>
-In-Reply-To: <114316.rc582599498@nixpkgs.nixlore.dev>
-References: <114316@nixpkgs.nixlore.dev> <114316.rc582599498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warsow: clean up
+Date: Thu, 25 Feb 2021 08:42:28 +0000
+Message-ID: <114330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114316#discussion_r582642130
-X-GitHub-Login: jpas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114330
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wdomirror/default.nix b/pkgs/tools/wayland/wdomirror/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "progandy";
-> +    repo = "wdomirror";
-> +    rev = "e4a4934e6f739909fbf346cbc001c72690b5c906";
-> +    sha256 = "1fz0sajhdjqas3l6mpik8w1k15wbv65hgh9r9vdgfqvw5l6cx7jv";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland wayland-protocols ];
 
-I'm moving wayland to buildInputs, as it is definitely linked.
+###### Motivation for this change
+﻿- Do not contaminate builder environment with libraries, substitute them in the patch directly.
+- Switch to pname from name.
+- Run installPhase hooks.
+- Correct license.
 
-From my understanding wayland-protocols is used to generate sources, which are then compiled and linked into the final executable, so I don't think it needs to be in buildInputs. This may also solve the question in [wl-clipboard](https://github.com/NixOS/nixpkgs/blob/57231d7524d94dd992bb8726af8c941d11e2bee3/pkgs/tools/wayland/wl-clipboard/default.nix#L33).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114330
+base-commit: 9e0a3e5a645eca0fa383f5577ef12fbfa985a92d
