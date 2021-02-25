@@ -1,33 +1,32 @@
-From: "Anderssorby" <Anderssorby@users.noreply.github.com>
+From: =?utf-8?q?Anders_Christiansen_S=C3=B8rby?= <anders@sorby.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minetest-server: Fix port coercion
-Date: Thu, 25 Feb 2021 18:06:31 +0000
-Message-ID: <114383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minetest-server: Fix port coercion
+Date: Thu, 25 Feb 2021 18:06:32 +0000
+Message-ID: <114383.patch.a4cbbc027f55@nixpkgs.nixlore.dev>
+In-Reply-To: <114383@nixpkgs.nixlore.dev>
+References: <114383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114383/commits/a4cbbc027f557596f9c80f0fca001d468d4e547e
 X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix bug with turing port into a command line string.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix coercion of minetest-server port.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114383
-base-commit: d8fd4670954fe0af4557e3b08a3b27608305b3ec
+ nixos/modules/services/games/minetest-server.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/games/minetest-server.nix b/nixos/modules/services/games/minetest-server.nix
+index f52079fc1ef6..2111c970d4f2 100644
+--- a/nixos/modules/services/games/minetest-server.nix
++++ b/nixos/modules/services/games/minetest-server.nix
+@@ -4,7 +4,7 @@ with lib;
+ 
+ let
+   cfg   = config.services.minetest-server;
+-  flag  = val: name: if val != null then "--${name} ${val} " else "";
++  flag  = val: name: if val != null then "--${name} ${toString val} " else "";
+   flags = [
+     (flag cfg.gameId "gameid")
+     (flag cfg.world "world")
