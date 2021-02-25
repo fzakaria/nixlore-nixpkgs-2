@@ -1,59 +1,31 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_sbt-extras:_2021-02-04_=E2=86=92_2021-02-24?=
-Date: Thu, 25 Feb 2021 19:31:24 +0000
-Message-ID: <114396.patch.0b1942a4d4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <114396@nixpkgs.nixlore.dev>
-References: <114396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
+Date: Thu, 25 Feb 2021 19:31:26 +0000
+Message-ID: <114322.rc583108132@nixpkgs.nixlore.dev>
+In-Reply-To: <114322.rc582716126@nixpkgs.nixlore.dev>
+References: <114322@nixpkgs.nixlore.dev> <114322.rc582716126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114396/commits/0b1942a4d4fff278e9784a30097cdcd8e2b04f63
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322#discussion_r583108132
+X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-managers/sbt-extras/default.nix     | 25 ++++---------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -34,23 +34,23 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    sha256 = "AkPx7X00kEds7B1syXJPSV1+TJlqQ7NnR6w9wSG2BRw=";
+> +      "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
+> +    sha256 = "1acy0dny04c8rdxqvsq70aa7vd8rgyjarcrf57mhh26ai5wiw81s";
+>    };
+>  
+>    nativeBuildInputs = [ makeWrapper graphicsmagick ];
+>  
+>    unpackPhase = ''
 
-diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-index 06bf2c54678c..4a0d0ef087eb 100644
---- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-@@ -1,31 +1,16 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, which
--, curl
--, makeWrapper
--, jdk
--, writeScript
--, common-updater-scripts
--, cacert
--, git
--, nixfmt
--, nix
--, jq
--, coreutils
--, gnused
--}:
-+{ lib, stdenv, fetchFromGitHub, which, curl, makeWrapper, jdk, writeScript
-+, common-updater-scripts, cacert, git, nixfmt, nix, jq, coreutils, gnused }:
- 
- stdenv.mkDerivation rec {
-   pname = "sbt-extras";
--  rev = "830b72140583e2790bbd3649890ac8ef5371d0c6";
--  version = "2021-02-04";
-+  rev = "f080234ba899bb49b0cf977b3683e6446b38c477";
-+  version = "2021-02-24";
- 
-   src = fetchFromGitHub {
-     owner = "paulp";
-     repo = "sbt-extras";
-     inherit rev;
--    sha256 = "0wq2mf8s254ns0sss5q394c1j2rnvl42x9l6kkrav505hbx0gyq6";
-+    sha256 = "01n25s60ssxls8lkwrni91k35622lyaizymmprcqh243dg3g2qiv";
-   };
- 
-   dontBuild = true;
+I tried removing `unpackPhase` completely and this is the error which showed up:
+```
+install: missing destination file operand after '/nix/store/bqspcdjzh74rx1dg1rviqm8aa9gnyyi9-obsidian-0.11.0/share/electron/'
+```
+am I missing something here? 🤔
