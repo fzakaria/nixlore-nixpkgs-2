@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.awesomeversion: 21.2.2 -> 21.2.3
-Date: Thu, 25 Feb 2021 07:56:44 +0000
-Message-ID: <114243.c785698221@nixpkgs.nixlore.dev>
-In-Reply-To: <114243@nixpkgs.nixlore.dev>
-References: <114243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-deb: 1.24.0 -> 1.29.1 + build fix
+Date: Thu, 25 Feb 2021 07:56:52 +0000
+Message-ID: <114311.rc582614908@nixpkgs.nixlore.dev>
+In-Reply-To: <114311.rc582604850@nixpkgs.nixlore.dev>
+References: <114311@nixpkgs.nixlore.dev> <114311.rc582604850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114243#issuecomment-785698221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114311#discussion_r582614908
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff can you fix home assistant in the pr with a substituteainPlace?
+> diff --git a/pkgs/tools/package-management/cargo-deb/default.nix b/pkgs/tools/package-management/cargo-deb/default.nix
+> @@ -8,24 +8,26 @@
+> [...]
+> +  version = "1.29.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "mmstick";
+>      repo = pname;
+> -    rev = "b49351f6770aa7aeb053dd1d4a02d6b086caad2a";
+> -    sha256 = "1hs96yv0awgi7ggpxp7k3n21jpv642sm0529b21hs9ib6kp4vs8s";
+> +    rev = "86d02f9cacaf4a4f9b576e2dbd9dad65baa61a0d";
+
+Seems like a good idea, updated.
