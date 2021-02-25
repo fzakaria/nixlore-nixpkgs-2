@@ -1,27 +1,27 @@
 From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Thu, 25 Feb 2021 06:34:07 +0000
-Message-ID: <105910.rc582577201@nixpkgs.nixlore.dev>
-In-Reply-To: <105910.rc581960280@nixpkgs.nixlore.dev>
-References: <105910@nixpkgs.nixlore.dev> <105910.rc581960280@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 06:36:16 +0000
+Message-ID: <105910.rc582577995@nixpkgs.nixlore.dev>
+In-Reply-To: <105910.rc581951999@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev> <105910.rc581951999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r582577201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r582577995
 X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -422,11 +434,76 @@ if [ "$action" = dry-build ]; then
+> diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+> @@ -425,6 +449,21 @@
 > [...]
-> +    }
-> +    describe_generation(){
-> +        generation_dir="$1"
-> +        generation_number="$(generation_from_dir "$generation_dir")"
-> +        nixos_version="$(cat "$generation_dir/nixos-version" 2> /dev/null || echo "Unknown")"
-> +
-> +        kernel_dir="$(dirname "$(realpath "$generation_dir/kernel")")"
-> +        kernel_version="$(ls "$kernel_dir/lib/modules")"
+> +   <varlistentry>
+> +    <term>
+> +     <option>--generation</option> <replaceable>generation</replaceable>
+> +    </term>
+> +    <listitem>
+> +     <para>
+> +      Instead of building a new configuration as specified by
+> +      <filename>/etc/nixos/configuration.nix</filename>, roll back to a
 
-Should it be empty or default to `unknown`? My first instinkt was unknown, but empty might be more appropriate, the more I think about it :thinking:
+I am all ears for the nitty-gritty details ;)
