@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] google-compute-config: Reintroduce fetch-ssh-keys
-Date: Thu, 25 Feb 2021 12:29:22 +0000
-Message-ID: <114224.merged.1614256162@nixpkgs.nixlore.dev>
-In-Reply-To: <114224@nixpkgs.nixlore.dev>
-References: <114224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atom: 1.48.0 -> 1.54.0; atom-beta: broken
+Date: Thu, 25 Feb 2021 12:30:03 +0000
+Message-ID: <114277.c785860962@nixpkgs.nixlore.dev>
+In-Reply-To: <114277@nixpkgs.nixlore.dev>
+References: <114277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114224
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114277#issuecomment-785860962
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as b6e26821209aa8bf4d985d41476d664e8d903014.
+f
+
+> > Yup, current atom-beta doesn't launch either. Broken it is.
+> 
+> Can you commit that?
+
+done!
