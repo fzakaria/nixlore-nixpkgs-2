@@ -1,38 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-o-unwrapped: 1.20.0 -> 1.20.1
-Date: Thu, 25 Feb 2021 21:48:50 +0000
-Message-ID: <114413.patch.da17b1acdfa3@nixpkgs.nixlore.dev>
-In-Reply-To: <114413@nixpkgs.nixlore.dev>
-References: <114413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: init at 0.7.20
+Date: Thu, 25 Feb 2021 21:54:06 +0000
+Message-ID: <114402.c786253645@nixpkgs.nixlore.dev>
+In-Reply-To: <114402@nixpkgs.nixlore.dev>
+References: <114402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114413/commits/da17b1acdfa32b7cd5a666087059ecf654f8fcea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114402#issuecomment-786253645
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 114402` at 741e41ce run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-index 995053715072..8a7399cf66c0 100644
---- a/pkgs/applications/virtualization/cri-o/default.nix
-+++ b/pkgs/applications/virtualization/cri-o/default.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "cri-o";
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "cri-o";
-     repo = "cri-o";
-     rev = "v${version}";
--    sha256 = "sha256-3rougAl0vVH01ulbnfIO2x8OCyofWlvVsvlKjoAD2NE=";
-+    sha256 = "sha256-cli/ipWxZgAeDMBUMuOU3l2mKv4POvOhi7ctbVdU6jc=";
-   };
-   vendorSha256 = null;
- 
+  2 packages built:
+
+- infracost <https://gist.github.com/5886f7be89fb557fb6be83f6d54a0ec6>
+- urfave-cli-completion <https://gist.github.com/77e4b86acfc040d3c65c0ccd2fc21cba>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook postInstall`.
+
+Near pkgs/development/libraries/urfave-cli-completion/default.nix:13:3:
+```
+   |
+13 |   installPhase = let
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchFromGitHub`.
+Near pkgs/development/libraries/urfave-cli-completion/default.nix:1:16:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, writeShellScript, urfave-cli-completion_1, urfave-cli-completion_2 }:
+  |                ^
+```
