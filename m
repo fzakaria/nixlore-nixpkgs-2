@@ -1,15 +1,29 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_kakounePlugins:_use_vim=E2=80=99s_update.py_scr?= =?utf-8?q?ipt_to_generate_plugins?=
-Date: Thu, 25 Feb 2021 09:07:23 +0000
-Message-ID: <108363.c785738716@nixpkgs.nixlore.dev>
-In-Reply-To: <108363@nixpkgs.nixlore.dev>
-References: <108363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeplane: init at 1.8.11
+Date: Thu, 25 Feb 2021 23:05:50 +0000
+Message-ID: <108092.rc583265624@nixpkgs.nixlore.dev>
+In-Reply-To: <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
+References: <108092@nixpkgs.nixlore.dev> <108092.patch.c1f3e25adae2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108363#issuecomment-785738716
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108092#discussion_r583265624
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased
+> diff --git a/pkgs/applications/misc/freeplane/default.nix b/pkgs/applications/misc/freeplane/default.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +    makeWrapper $out/share/${pname}/${pname}.sh $out/bin/${pname} \
+> +      --set FREEPLANE_BASE_DIR $out/share/${pname} \
+> +      --set JAVA_HOME ${jdk11} \
+> +      --prefix PATH : ${lib.makeBinPath [ jdk11 which ]}
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+
+```suggestion
+  meta = with lib; {
+```
