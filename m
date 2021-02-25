@@ -1,49 +1,34 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zulip:_5.5.0_=E2=86=92_5.6.0?=
-Date: Thu, 25 Feb 2021 00:33:08 +0000
-Message-ID: <114301.patch.472f266d2854@nixpkgs.nixlore.dev>
-In-Reply-To: <114301@nixpkgs.nixlore.dev>
-References: <114301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] varnishPackages.dynamic: fix build, use autoreconfHook269
+Date: Thu, 25 Feb 2021 00:35:59 +0000
+Message-ID: <114302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114301/commits/472f266d28545c9a239d2ae51013429270d06f74
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114302
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add myself as a maintainer.  (I work for upstream.)
+###### Motivation for this change
+fix build
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+was broken by autoconf bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../networking/instant-messengers/zulip/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-index a177499154ee..6b143abda3b3 100644
---- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-@@ -5,12 +5,12 @@
- 
- let
-   pname = "zulip";
--  version = "5.5.0";
-+  version = "5.6.0";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
--    sha256 = "059zfcvaq8wnsz2lfd4gdb17b6nngqk3vgisy2kb29ifqf3lpzqi";
-+    sha256 = "19sdmkxxzaidb89m8k56p94hq2yaxwn9islzrzwb86f50hlrq46w";
-     name="${pname}-${version}.AppImage";
-   };
- 
-@@ -34,7 +34,7 @@ in appimageTools.wrapType2 {
-     description = "Desktop client for Zulip Chat";
-     homepage = "https://zulip.com";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ jonafato ];
-+    maintainers = with maintainers; [ andersk jonafato ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/114302
+base-commit: a786e326c3fc54d0bb02e2a592a0a492e325dde2
