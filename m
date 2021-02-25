@@ -1,27 +1,17 @@
-From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
-Date: Thu, 25 Feb 2021 20:41:35 +0000
-Message-ID: <114322.rc583157977@nixpkgs.nixlore.dev>
-In-Reply-To: <114322.rc582716126@nixpkgs.nixlore.dev>
-References: <114322@nixpkgs.nixlore.dev> <114322.rc582716126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpa_supplicant: fix for security advisory 2021-1
+Date: Thu, 25 Feb 2021 20:44:40 +0000
+Message-ID: <114403.c786191376@nixpkgs.nixlore.dev>
+In-Reply-To: <114403@nixpkgs.nixlore.dev>
+References: <114403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322#discussion_r583157977
-X-GitHub-Login: wilsonehusin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114403#issuecomment-786191376
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -34,23 +34,23 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    sha256 = "AkPx7X00kEds7B1syXJPSV1+TJlqQ7NnR6w9wSG2BRw=";
-> +      "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
-> +    sha256 = "1acy0dny04c8rdxqvsq70aa7vd8rgyjarcrf57mhh26ai5wiw81s";
->    };
->  
->    nativeBuildInputs = [ makeWrapper graphicsmagick ];
->  
->    unpackPhase = ''
+I was about to open this.
 
-turns out it was caused by the glob / wildcard -- I was pushing a dirty state and now it works
+You beat me yet again :)
