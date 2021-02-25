@@ -1,17 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "ishan9299" <ishan9299@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wargus: init at 2.4.3
-Date: Mon, 22 Feb 2021 11:24:09 +0000
-Message-ID: <98665.c783304642@nixpkgs.nixlore.dev>
-In-Reply-To: <98665@nixpkgs.nixlore.dev>
-References: <98665@nixpkgs.nixlore.dev>
+Subject: Re: [20.09][21.03] PRIME render offload doesn't work on latest builds
+Date: Thu, 25 Feb 2021 03:15:44 +0000
+Message-ID: <98942.c785545482@nixpkgs.nixlore.dev>
+In-Reply-To: <98942@nixpkgs.nixlore.dev>
+References: <98942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98665#issuecomment-783304642
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98942#issuecomment-785545482
+X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i can't test it with the actual data. @astro have you done that?
-
-Yes, I have used the Wargus scripts to convert the game data and then I played a few epic battles.
+@bryanasdev000 on checking the logs @Alderaeney there is some info regarding it in nvidia docs.
+http://download.nvidia.com/XFree86/Linux-x86_64/440.31/README/commonproblems.html
+Will try some stuff and give an update.
