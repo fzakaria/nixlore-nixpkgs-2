@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mark: 5.2 -> 5.2.1
-Date: Thu, 25 Feb 2021 12:31:44 +0000
-Message-ID: <114356.patch.d97660eb7cbb@nixpkgs.nixlore.dev>
-In-Reply-To: <114356@nixpkgs.nixlore.dev>
-References: <114356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] firefox-bin: 85.0 -> 86.0 [High security fixes]
+Date: Thu, 25 Feb 2021 12:33:30 +0000
+Message-ID: <114357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114356/commits/d97660eb7cbbcd417dbf97f7614e9bc10340a411
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114357
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/mark/default.nix b/pkgs/tools/text/mark/default.nix
-index dbfb85fc5831..5989750ea952 100644
---- a/pkgs/tools/text/mark/default.nix
-+++ b/pkgs/tools/text/mark/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "mark";
--  version = "5.2";
-+  version = "5.2.1";
- 
-   src = fetchFromGitHub {
-     owner  = "kovetskiy";
-     repo   = "mark";
-     rev    = version;
--    sha256 = "sha256-bjDQwtIsY+Dvv270DACvyU+MNPyI7EZcob6F/aebVac=";
-+    sha256 = "sha256-eRKUoRr0FPVNUZV5WenA7GlpYPAVRNKe0uRxOzFjhVE=";
-   };
- 
-   vendorSha256 = "sha256-l6zHsis2fais5HQJQdfsSC0sPdcF4BeWoUznpl3Fh1g=";
+#114236 for 20.09 with previous patch updates.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114357
+base-commit: b6e26821209aa8bf4d985d41476d664e8d903014
