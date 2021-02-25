@@ -1,42 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassowary: 0.12.1 -> 0.13.0
-Date: Thu, 25 Feb 2021 07:58:37 +0000
-Message-ID: <114325.patch.902d5883c925@nixpkgs.nixlore.dev>
-In-Reply-To: <114325@nixpkgs.nixlore.dev>
-References: <114325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytest-subtests: 0.3.2 -> 0.4.0
+Date: Thu, 25 Feb 2021 07:58:56 +0000
+Message-ID: <114324.c785699428@nixpkgs.nixlore.dev>
+In-Reply-To: <114324@nixpkgs.nixlore.dev>
+References: <114324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114325/commits/902d5883c92513f3cf1108a22ba7c31e7ed27e04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114324#issuecomment-785699428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cassowary/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 114324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/cassowary/default.nix b/pkgs/tools/networking/cassowary/default.nix
-index b918516f926c..f0aecf7363a8 100644
---- a/pkgs/tools/networking/cassowary/default.nix
-+++ b/pkgs/tools/networking/cassowary/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "cassowary";
--  version = "0.12.1";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "rogerwelin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1so9EMry7U6GfpxgqLpcqC+ZaWAn4qAsnyDZvo0FAZY=";
-+    sha256 = "sha256-IaS2QU9DBupv06AMzJXBM2iZkNVw31Pt1bOMQNBEiq0=";
-   };
- 
--  vendorSha256 = "sha256-d8JPsHBGkZ/MeoHTCLxi6JeNomER/0veWjqmqGal8eE=";
-+  vendorSha256 = "sha256-RuwrnuTNfiYpIuohw7OQv95hjOAeWCMuajsZVUUDxBQ=";
- 
-   doCheck = false;
- 
+  3 packages marked as broken and skipped:
+
+- python37Packages.flower
+- python38Packages.flower
+- python39Packages.flower
+
+  22 packages built:
+
+- python37Packages.celery
+- python37Packages.django-raster
+- python37Packages.djmail
+- python37Packages.pytest-subtests
+- python38Packages.celery
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.pytest-subtests
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.pytest-subtests
+- sourcehut.buildsrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
