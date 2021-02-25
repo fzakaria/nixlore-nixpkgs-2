@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.14.1 -> 0.14.2
-Date: Thu, 25 Feb 2021 17:18:04 +0000
-Message-ID: <114373.merged.1614273484@nixpkgs.nixlore.dev>
-In-Reply-To: <114373@nixpkgs.nixlore.dev>
-References: <114373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rssguard: 3.8.4 -> 3.9.0
+Date: Thu, 25 Feb 2021 17:26:39 +0000
+Message-ID: <114372.c786070394@nixpkgs.nixlore.dev>
+In-Reply-To: <114372@nixpkgs.nixlore.dev>
+References: <114372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114373
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114372#issuecomment-786070394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8fd4670954fe0af4557e3b08a3b27608305b3ec.
+Result of `nixpkgs-review pr 114372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rssguard
