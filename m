@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OCaml 4.12.0-beta1 -> 4.12.0
-Date: Thu, 25 Feb 2021 20:25:11 +0000
-Message-ID: <114261.merged.1614284711@nixpkgs.nixlore.dev>
-In-Reply-To: <114261@nixpkgs.nixlore.dev>
-References: <114261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfsutils: avoid hard links
+Date: Thu, 25 Feb 2021 20:25:59 +0000
+Message-ID: <114370.rc583148750@nixpkgs.nixlore.dev>
+In-Reply-To: <114370.rc583004056@nixpkgs.nixlore.dev>
+References: <114370@nixpkgs.nixlore.dev> <114370.rc583004056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114261
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114370#discussion_r583148750
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98cefe1d6bb0e620e759c24b9f9b86c3ced79a37.
+> diff --git a/pkgs/tools/filesystems/jfsutils/default.nix b/pkgs/tools/filesystems/jfsutils/default.nix
+> @@ -24,6 +24,14 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ autoreconfHook ];
+>    buildInputs = [ libuuid ];
+>  
+> +  # Replace hard links with symlinks for reproducibility
+
+hm, perhaps fail packages if they have hardlinks then? That would be better than silent failure (or reproducibility).
