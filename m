@@ -1,42 +1,33 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/33] haskell-brittany: disable the freakin' test suite
-Date: Thu, 25 Feb 2021 20:32:42 +0000
-Message-ID: <114407.patch.a533bbef706c@nixpkgs.nixlore.dev>
-In-Reply-To: <114407@nixpkgs.nixlore.dev>
-References: <114407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pactorio: init at 0.5.1
+Date: Thu, 25 Feb 2021 20:35:07 +0000
+Message-ID: <114408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114407/commits/a533bbef706ce76649aa8b2703007752562b5cd3
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114408
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite runs for ages even on fast machines.
----
- pkgs/development/haskell-modules/configuration-common.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8848203568da..4b63f03873b8 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -972,6 +972,7 @@ self: super: {
- 
-   # The test suite runs for 20+ minutes on a very fast machine, which feels kinda disproportionate.
-   prettyprinter = dontCheck super.prettyprinter;
-+  brittany = doJailbreak (dontCheck super.brittany);  # Outdated upperbound on ghc-exactprint: https://github.com/lspitzner/brittany/issues/342
- 
-   # Fix with Cabal 2.2, https://github.com/guillaume-nargeot/hpc-coveralls/pull/73
-   hpc-coveralls = appendPatch super.hpc-coveralls (pkgs.fetchpatch {
-@@ -1412,10 +1413,6 @@ self: super: {
-   # https://github.com/haskell/haskell-language-server/issues/611
-   haskell-language-server = dontCheck super.haskell-language-server;
- 
--  # 2020-02-26: Outdated upperbound on ghc-exactprint
--  # https://github.com/lspitzner/brittany/issues/342
--  brittany = doJailbreak super.brittany;
--
-   # 2021-02-11: Jailbreaking because of syntax error on bound revision
-   hls-explicit-imports-plugin = doJailbreak super.hls-explicit-imports-plugin;
- 
+Pactorio is a mod packager for [Factorio](https://factorio.com)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114408
+base-commit: 98cefe1d6bb0e620e759c24b9f9b86c3ced79a37
