@@ -1,15 +1,29 @@
-From: "zeri42" <zeri42@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 0ad A24b building now
-Date: Thu, 25 Feb 2021 19:40:51 +0000
-Message-ID: <114386.c786153008@nixpkgs.nixlore.dev>
-In-Reply-To: <114386@nixpkgs.nixlore.dev>
-References: <114386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-ls: 0.13.0 -> 0.14.0
+Date: Thu, 25 Feb 2021 19:41:10 +0000
+Message-ID: <114381.r598935136@nixpkgs.nixlore.dev>
+In-Reply-To: <114381@nixpkgs.nixlore.dev>
+References: <114381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114386#issuecomment-786153008
-X-GitHub-Login: zeri42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114381#pullrequestreview-598935136
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there seems to be someone who has found a solution to use the spindermonkey from nixpkgs ... this is to be prefered I'm closing this PR as https://github.com/NixOS/nixpkgs/pull/114031 seems better
+Approved.
+
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114381#issuecomment-786152608)
+- [x] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-114381]$ ./results/terraform-ls/bin/terraform-ls version
+0.14.0-dev
+[...]
+```
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
