@@ -1,24 +1,33 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OCaml 4.12.0-beta1 -> 4.12.0
-Date: Thu, 25 Feb 2021 01:09:39 +0000
-Message-ID: <114261.rc582418289@nixpkgs.nixlore.dev>
-In-Reply-To: <114261.rc582270876@nixpkgs.nixlore.dev>
-References: <114261@nixpkgs.nixlore.dev> <114261.rc582270876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 2.0.2 -> 2.1.0
+Date: Thu, 25 Feb 2021 01:21:52 +0000
+Message-ID: <114304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114261#discussion_r582418289
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114304
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ocaml/4.12.nix b/pkgs/development/compilers/ocaml/4.12.nix
-> @@ -1,7 +1,7 @@
->  import ./generic.nix {
->    major_version = "4";
->    minor_version = "12";
-> -  patch_version = "0-beta1";
-> +  patch_version = "0";
->    src = fetchTarball {
 
-done in the squashed commit
+###### Motivation for this change
+https://github.com/timescale/timescaledb/releases/tag/2.1.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114304
+base-commit: b4f3209bef3ae822a408340a170e257199ba5fbe
