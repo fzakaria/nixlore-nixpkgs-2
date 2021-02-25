@@ -1,38 +1,38 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] free42: 2.5.24a -> 3.0
-Date: Thu, 25 Feb 2021 13:01:12 +0000
-Message-ID: <114361.patch.e116dc06cfed@nixpkgs.nixlore.dev>
-In-Reply-To: <114361@nixpkgs.nixlore.dev>
-References: <114361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/gitlab: Introduce automatic backups
+Date: Thu, 25 Feb 2021 13:08:27 +0000
+Message-ID: <114362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114361/commits/e116dc06cfeda1085f824f0b8749f722d4e931f2
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114362
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/free42/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Introduce automatic backups of GitLab state.
 
-diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
-index 29c6df8a72ea..5810607e8d11 100644
---- a/pkgs/applications/misc/free42/default.nix
-+++ b/pkgs/applications/misc/free42/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "free42";
--  version = "2.5.24a";
-+  version = "3.0";
- 
-   src = fetchFromGitHub {
-     owner = "thomasokken";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "xP0kzpmX6Q5Dg7azvyUZIdoi52AYkUmiCkUA1aVY+nQ=";
-+    sha256 = "jzNopLndYH9dIdm30pyDaZNksHwS4i5LTZUXRmcrTp8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Backups can be set to run on a schedule with `services.gitlab.backup.startAt` or run manually by starting the `gitlab-backups.service` unit. Automatic upload of backups to various cloud hosting services can be configured in `services.gitlab.backup.upload`.
+
+The test has been expanded to test backup and restore.
+
+cc @jslight90
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114362
+base-commit: 273010f6a2a7e611ebd4facf460d230d1d2f296c
