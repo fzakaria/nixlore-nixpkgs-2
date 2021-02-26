@@ -1,26 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocp-index: 1.2.1 -> 1.2.2
-Date: Fri, 26 Feb 2021 07:29:47 +0000
-Message-ID: <114434.c786466905@nixpkgs.nixlore.dev>
-In-Reply-To: <114434@nixpkgs.nixlore.dev>
-References: <114434@nixpkgs.nixlore.dev>
+Subject: mikutter: update to 4.1.2
+Date: Fri, 26 Feb 2021 07:30:29 +0000
+Message-ID: <114440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114434#issuecomment-786466905
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114440
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only the package ocaml-top was built by nixpkgs-review.
+###### Checklist
 
-When starting it, this error is shown.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-> Error: ocaml process not operational.
-> Please check your installation and parameters
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-I have no idea if that is expected and OK.
+###### Project name
+`nix search` name: nixpkgs.mikutter (mikutter)
 
-![Screenshot from 2021-02-26 08-25-04](https://user-images.githubusercontent.com/91113/109269258-89b1be80-780c-11eb-88eb-f3a1b5db0e78.png)
+current version: 4.0.0
+desired version: 4.1.4
 
-It's the same on master, so there is no issue with this PR.
+###### Notify maintainers
+
+maintainers: @alyssais (last update, marking the package as broken)
+
+###### Note for maintainers
+
+The mikutter package is currently broken. Upstream provides AppImage and I will migrate to that in my spare time. Feel free to submit a PR if you have done earlier than me though, of course! Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114440
