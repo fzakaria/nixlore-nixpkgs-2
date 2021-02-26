@@ -1,27 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libayatana-appindicator: Make multi output
-Date: Fri, 26 Feb 2021 17:19:29 +0000
-Message-ID: <114483.rc583794356@nixpkgs.nixlore.dev>
-In-Reply-To: <114483.patch.33f54b0ecaa1@nixpkgs.nixlore.dev>
-References: <114483@nixpkgs.nixlore.dev> <114483.patch.33f54b0ecaa1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netplan: init at 0.101
+Date: Fri, 26 Feb 2021 17:20:25 +0000
+Message-ID: <114285.rc583794913@nixpkgs.nixlore.dev>
+In-Reply-To: <114285.patch.a3666f508f17@nixpkgs.nixlore.dev>
+References: <114285@nixpkgs.nixlore.dev> <114285.patch.a3666f508f17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114483#discussion_r583794356
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114285#discussion_r583794913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libayatana-appindicator/default.nix b/pkgs/development/libraries/libayatana-appindicator/default.nix
-> @@ -26,12 +26,16 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/admin/netplan/default.nix b/pkgs/tools/admin/netplan/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +      libdbusmenu-gtk2
-> +      gtk2
-> +    ]
-> +    ++ lib.lists.optionals (gtkVersion == "3") [
-> +      libayatana-indicator-gtk3
-> +      libdbusmenu-gtk3
-> +      gtk3
-> +    ];
+> +  version = "0.101";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "CanonicalLtd";
+> +    repo = "netplan";
+> +    rev = version;
+> +    hash = "sha256-bCK7J2pCQUwjZu8c1n6jhF6T/gvUGwydqAXpxUMLgMc=";
+> +    fetchSubmodules = false;
 
-we have these in Requires so we still need to propagate them `Requires: dbusmenu-glib-0.4 gtk+-3.0`. I'm not sure this is the solution we should take. Changes like this are basically everywhere
+Settings this to false is not required and should be removed.
