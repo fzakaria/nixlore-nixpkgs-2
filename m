@@ -1,19 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: support -m32 on ppc64le
-Date: Fri, 26 Feb 2021 19:42:54 +0000
-Message-ID: <112843.c786855632@nixpkgs.nixlore.dev>
-In-Reply-To: <112843@nixpkgs.nixlore.dev>
-References: <112843@nixpkgs.nixlore.dev>
+Subject: Re: MEGAsync - Segmentation fault
+Date: Fri, 26 Feb 2021 19:45:34 +0000
+Message-ID: <112572.c786856996@nixpkgs.nixlore.dev>
+In-Reply-To: <112572@nixpkgs.nixlore.dev>
+References: <112572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112843#issuecomment-786855632
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112572#issuecomment-786856996
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do we compile grub2 on x86_64 then? Because a quick look indicates that
-```
-gcc  -x c -m32 - <<< 'void main() {}'
-```
-fails in `nix-shell -p stdenv`...
+Does anyone know how to specify an older version of cryptopp, as a stopgap until this is fixed upstream? I'm in desperate need of getting Megasync to work again. 
+
+The overlay above isn't working for me on Unstable.
