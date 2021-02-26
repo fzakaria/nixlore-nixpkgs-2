@@ -1,21 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vlulla" <vlulla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_No_such_schema_=E2=80=9Corg.gnome.mutter=E2=80=9D?=
-Date: Fri, 26 Feb 2021 22:40:53 +0000
-Message-ID: <114514.c786933710@nixpkgs.nixlore.dev>
-In-Reply-To: <114514@nixpkgs.nixlore.dev>
-References: <114514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: 4.0.3 -> 4.0.4
+Date: Fri, 26 Feb 2021 22:45:33 +0000
+Message-ID: <114515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114514#issuecomment-786933710
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114515
+X-GitHub-Login: vlulla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS avoids installing data of libraries globally. That includes GSettings schemas.
+###### Motivation for this change
 
-You can get the schemas into scope manually using `env GSETTINGS_SCHEMA_DIR=$(nix-instantiate -I nixpkgs=$HOME/Projects/nixpkgs --eval --json -E 'with import <nixpkgs> { }; glib.passthru.getSchemaPath gnome3.mutter' | jq --raw-output) gsettings set org.gnome.mutter experimental-features '["scale-monitor-framebuffer"]'`.
+###### Things done
 
-Or you could try to write into the dconf database directly (without validation against schema): `dconf write /org/gnome/mutter/experimental-features "['scale-monitor-framebuffer']"`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-See also https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-354689755.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114515
+base-commit: dc82cbaea92a373201656d8fe35adcc25795a930
