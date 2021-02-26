@@ -1,38 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-awair: init at 0.2.1
-Date: Fri, 26 Feb 2021 15:12:43 +0000
-Message-ID: <114470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-awair: init at 0.2.1
+Date: Fri, 26 Feb 2021 15:12:44 +0000
+Message-ID: <114470.patch.f8645e3b4a71@nixpkgs.nixlore.dev>
+In-Reply-To: <114470@nixpkgs.nixlore.dev>
+References: <114470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114470/commits/f8645e3b4a718048602601dbdb998ae24aa8b9d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for the Awair API
-
-https://github.com/ahayworth/python_awair
-
-Switch to `poetry-core` [suggested](https://github.com/ahayworth/python_awair/pull/22) to upstream.
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114470
-base-commit: 9c8fcd6146cd45da1c72ee828cbbac0af413f4ef
+ .../python-modules/python-awair/default.nix   | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-awair/default.nix
+
+diff --git a/pkgs/development/python-modules/python-awair/default.nix b/pkgs/development/python-modules/python-awair/default.nix
+new file mode 100644
+index 000000000000..8489247399a5
+--- /dev/null
++++ b/pkgs/development/python-modules/python-awair/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, poetry
++, pytest-aiohttp
++, pytestCheckHook
++, pythonOlder
++, voluptuous
++, vcrpy
++}:
++
++buildPythonPackage rec {
++  pname = "python-awair";
++  version = "0.2.1";
++  format = "pyproject";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "ahayworth";
++    repo = "python_awair";
++    rev = version;
++    sha256 = "1fqjigc1a0lr9q6bjjq3j8pa39wg1cbkb0l67w94a0i4dkdfri8r";
++  };
++
++  nativeBuildInputs = [ poetry ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    voluptuous
++  ];
++
++  checkInputs = [
++    pytest-aiohttp
++    pytestCheckHook
++    vcrpy
++  ];
++
++  pythonImportsCheck = [ "python_awair" ];
++
++  meta = with lib; {
++    description = "Python library for the Awair API";
++    homepage = "https://github.com/ahayworth/python_awair";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c8229a8c61bf..f70f7cdee9b9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6309,6 +6309,8 @@ in {
+ 
+   python3-openid = callPackage ../development/python-modules/python3-openid { };
+ 
++  python-awair = callPackage ../development/python-modules/python-awair { };
++
+   python-axolotl = callPackage ../development/python-modules/python-axolotl { };
+ 
+   python-axolotl-curve25519 = callPackage ../development/python-modules/python-axolotl-curve25519 { };
