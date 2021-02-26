@@ -1,31 +1,40 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: Remove alsa/libpulseaudio dev outputs
-Date: Fri, 26 Feb 2021 17:08:37 +0000
-Message-ID: <114485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: Remove alsa/libpulseaudio dev outputs
+Date: Fri, 26 Feb 2021 17:08:38 +0000
+Message-ID: <114485.patch.92f2c8b4ac61@nixpkgs.nixlore.dev>
+In-Reply-To: <114485@nixpkgs.nixlore.dev>
+References: <114485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114485/commits/92f2c8b4ac61f268424788b9b2aac071dfcc8a5e
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem that these make any functional difference, but they are increasing the closure size.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It doesn't seem that these make any functional difference, but they are
+increasing the closure size.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114485
-base-commit: 4f1bbdc882134e4c8105bbcf0f114570d22e5add
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 6b8a3b1c3381..f1b1b26ae3a2 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -92,7 +92,6 @@ stdenv.mkDerivation {
+   libPath = lib.makeLibraryPath
+     [ stdenv.cc.cc
+       alsaLib
+-      (lib.getDev alsaLib)
+       atk
+       cairo
+       curl
+@@ -128,7 +127,6 @@ stdenv.mkDerivation {
+       pango
+       libheimdal
+       libpulseaudio
+-      (lib.getDev libpulseaudio)
+       systemd
+       ffmpeg
+     ] + ":" + lib.makeSearchPathOutput "lib" "lib64" [
