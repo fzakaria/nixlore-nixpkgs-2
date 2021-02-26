@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
-Date: Fri, 26 Feb 2021 06:54:53 +0000
-Message-ID: <110843.c786452534@nixpkgs.nixlore.dev>
-In-Reply-To: <110843@nixpkgs.nixlore.dev>
-References: <110843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: regenerate with node2nix 1.9.0
+Date: Fri, 26 Feb 2021 14:05:31 +0000
+Message-ID: <110813.c786667252@nixpkgs.nixlore.dev>
+In-Reply-To: <110813@nixpkgs.nixlore.dev>
+References: <110813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#issuecomment-786452534
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110813#issuecomment-786667252
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, there's been a few of requests now for rebasing on the same branch, let's add it.
-
-Currently it doesn't work with the close/reopen hack, we won't be able to reopen the PR because of "branch was force pushed or recreated". If we change the action to use a different token we avoid the need for close/reopen hack so that seems to be the easier option. I'll try to see about organising that in the next couple of days.
+Thanks @collares. For reference: #113603
