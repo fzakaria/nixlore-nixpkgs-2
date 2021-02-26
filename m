@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3fs: 1.88 -> 1.89
-Date: Fri, 26 Feb 2021 03:34:59 +0000
-Message-ID: <114428.patch.1b5aea9a7afd@nixpkgs.nixlore.dev>
-In-Reply-To: <114428@nixpkgs.nixlore.dev>
-References: <114428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-import-id: 5.8 -> 5.11
+Date: Fri, 26 Feb 2021 03:39:44 +0000
+Message-ID: <114427.merged.1614310784@nixpkgs.nixlore.dev>
+In-Reply-To: <114427@nixpkgs.nixlore.dev>
+References: <114427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114428/commits/1b5aea9a7afd24060ec2188a48cb5518eda9ddcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114427
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/s3fs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/s3fs/default.nix b/pkgs/tools/filesystems/s3fs/default.nix
-index 4ff36e3b1d87..e80e65303719 100644
---- a/pkgs/tools/filesystems/s3fs/default.nix
-+++ b/pkgs/tools/filesystems/s3fs/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s3fs-fuse";
--  version = "1.88";
-+  version = "1.89";
- 
-   src = fetchFromGitHub {
-     owner  = "s3fs-fuse";
-     repo   = "s3fs-fuse";
-     rev    = "v${version}";
--    sha256 = "sha256-LxqTKu9F8FqHnjp1a9E/+WbH1Ol6if/OpY7LGsVE9Bw=";
-+    sha256 = "sha256-Agb0tq7B98Ioe0G/XEZCYcFQKnMuYXX9x0yg4Gvu3/k=";
-   };
- 
-   buildInputs = [ curl openssl libxml2 ]
+Merged into master as 3cbb516630688c4cfe877645a224cf689e3c1d44.
