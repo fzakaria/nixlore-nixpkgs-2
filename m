@@ -1,30 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Fri, 26 Feb 2021 17:06:31 +0000
-Message-ID: <114449.rc583786397@nixpkgs.nixlore.dev>
-In-Reply-To: <114449.patch.23a2a5dbcebb@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev> <114449.patch.23a2a5dbcebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.pdf-tools: Remove references to dev outputs in epdfinfo
+Date: Fri, 26 Feb 2021 17:06:37 +0000
+Message-ID: <114484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r583786397
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114484
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -57,7 +58,9 @@ gccStdenv.mkDerivation rec {
-> [...]
->      # "--enable-inline-jumps"
->      # "--enable-char-size=1" # default is 4
-> -  ] ++
-> +    #--enable-debug # Nope: enables plenty of good stuff, but also the costly console.log
-> +  ] ++ gambit-params.extraOptions
-> +    ++
->      # due not enable poll on darwin due to https://github.com/gambit/gambit/issues/498
->      lib.optional (!gccStdenv.isDarwin) "--enable-poll";
+###### Motivation for this change
+Reducing closure size
 
-```suggestion
-    # due not enable poll on darwin due to https://github.com/gambit/gambit/issues/498
-    ++ lib.optional (!gccStdenv.isDarwin) "--enable-poll";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114484
+base-commit: 84ffcd2b5b3f442b1a788792cbb58291d18eb705
