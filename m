@@ -1,17 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulseaudio: add hsphfpd support
-Date: Wed, 24 Feb 2021 10:00:31 +0000
-Message-ID: <103225.c784957621@nixpkgs.nixlore.dev>
-In-Reply-To: <103225@nixpkgs.nixlore.dev>
-References: <103225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Evolution ews: wrap evolution and evolution data server, fix nixos module.
+Date: Fri, 26 Feb 2021 19:06:38 +0000
+Message-ID: <103135.c786837888@nixpkgs.nixlore.dev>
+In-Reply-To: <103135@nixpkgs.nixlore.dev>
+References: <103135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225#issuecomment-784957621
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103135#issuecomment-786837888
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an issue to further discuss the (potential) issue: https://github.com/NixOS/nixpkgs/issues/114222
-
-It might include required parts of the stack, but currently it seems it is doing nothing.
+I tried to upstream the patch to evolution, and upstream came up with a better solution. A simple wrapper with an environment variable without symlinkjoin will be available starting next release: https://gitlab.gnome.org/GNOME/evolution/-/merge_requests/77#note_1044591
