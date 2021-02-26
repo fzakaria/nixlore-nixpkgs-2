@@ -1,114 +1,53 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.praw: 7.1.4 -> 7.2.0
-Date: Fri, 26 Feb 2021 08:40:37 +0000
-Message-ID: <114445.c786498220@nixpkgs.nixlore.dev>
-In-Reply-To: <114445@nixpkgs.nixlore.dev>
-References: <114445@nixpkgs.nixlore.dev>
+Subject: sage: src/sage/finance/time_series.pyx # 8 doctests failed
+Date: Fri, 26 Feb 2021 08:41:39 +0000
+Message-ID: <114446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114445#issuecomment-786498220
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114446
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114445` at 287ef70b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
 
-  1 package marked as broken and skipped:
-
-- python39Packages.sopel
-
-  8 packages built:
-
-- python37Packages.praw <https://gist.github.com/397fccdcaf6013871110f44c4bd0fda1>
-- python37Packages.prawcore <https://gist.github.com/22cf735988e5b2b2a8e864d90f51a035>
-- python37Packages.sopel <https://gist.github.com/dc179995e09b1fe7e1f2346bee61148a>
-- python38Packages.praw <https://gist.github.com/4cc9e552b6610ad38b784ae002493ba1>
-- python38Packages.prawcore <https://gist.github.com/ca4a9811bb10030db6216fc313ebc029>
-- python38Packages.sopel <https://gist.github.com/cb83d9b84e3480e8d0ca7b5a16cea0c9>
-- python39Packages.praw <https://gist.github.com/d49bff4e6cb1a0d82a75ef2246a156b6>
-- python39Packages.prawcore <https://gist.github.com/67c99f482cad7befa57d658811411bef>
-
-  3 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/prawcore/default.nix:40:5:
+Tests in `src/sage/finance/time_series.pyx` fails since 4082a4e50c7a92a042db9cbe904142a225239170, found by `git bisect` between 7cbec40a09533dd9c525d6ab94dddfe77768101a and 870dbb751f4d851a3dfb554835a0c2f528386982.
 ```
-   |
-40 |     maintainers = with maintainers; [ ];
-   |     ^
+2 items had failures:
+   2 of  16 in sage.finance.time_series.TimeSeries.autoregressive_fit
+   6 of  21 in sage.finance.time_series.autoregressive_fit
+    [343 tests, 8 failures, 9.75 s]
 ```
-- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `cd path/to/nixpkgs`
+2. `nix-build -E 'with (import ./. {}); sage.tests.override { files = [ "src/sage/finance/time_series.pyx" ]; }'`
 
-Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+**Expected behavior**
+The tests succeed.
 
-Near pkgs/development/python-modules/prawcore/default.nix:31:3:
+**Notify maintainers**
+
+@7c6f434c, @timokau and @omasanori (sage), @mweinelt (the mentioned commit)
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.10.0-1160.11.1.el7.x86_64, CentOS Linux, 7 (Core)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(ogino): `"nixpkgs-21.05pre272691.04ac9dcd311"`
+ - nixpkgs: `/home/ogino/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - sage
+# a list of nixos modules affected by the problem
+module:
 ```
-   |
-31 |   checkPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/prawcore/default.nix:38:5:
-```
-   |
-38 |     license = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 114445` at 287ef70b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- python39Packages.sopel
-
-  8 packages built:
-
-- python37Packages.praw <https://gist.github.com/83966a7f0d3bce60d9e474d236dc4f45>
-- python37Packages.prawcore <https://gist.github.com/8b65d28c34ab5ae85feecac98830a965>
-- python37Packages.sopel <https://gist.github.com/fad33ca637c52ee3d9cedf97a67c1525>
-- python38Packages.praw <https://gist.github.com/a434d56dafd15d237aab59110ee5f418>
-- python38Packages.prawcore <https://gist.github.com/cd741823866cde73c7f4cabbdb15a431>
-- python38Packages.sopel <https://gist.github.com/69beb62b2b59ff8e1a380a033e454ff2>
-- python39Packages.praw <https://gist.github.com/120f73312a2b09b6505e1c09a88ab11c>
-- python39Packages.prawcore <https://gist.github.com/4f52ea4dcb78859369a93fd4fa1eb714>
-
-  3 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/prawcore/default.nix:40:5:
-```
-   |
-40 |     maintainers = with maintainers; [ ];
-   |     ^
-```
-- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
-
-Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
-
-Near pkgs/development/python-modules/prawcore/default.nix:31:3:
-```
-   |
-31 |   checkPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/prawcore/default.nix:38:5:
-```
-   |
-38 |     license = licenses.gpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114446
