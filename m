@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.phonemizer: 2.2.1 -> 2.2.2
-Date: Fri, 26 Feb 2021 10:17:36 +0000
-Message-ID: <114452.patch.c07aa16ca542@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.phonenumbers: 8.12.13 -> 8.12.18
+Date: Fri, 26 Feb 2021 10:17:37 +0000
+Message-ID: <114452.patch.03ef58fb83ce@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/c07aa16ca54298dccc28ab69d5e105cfa504b7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/03ef58fb83ce25af615ac9615320095b7ca9ace8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonemizer/default.nix | 4 ++--
+ pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonemizer/default.nix b/pkgs/development/python-modules/phonemizer/default.nix
-index 80bc0737cac2..43ce5f1e766d 100644
---- a/pkgs/development/python-modules/phonemizer/default.nix
-+++ b/pkgs/development/python-modules/phonemizer/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
+index 354ca2796e19..72c61e08ce4b 100644
+--- a/pkgs/development/python-modules/phonenumbers/default.nix
++++ b/pkgs/development/python-modules/phonenumbers/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonApplication rec {
-   pname = "phonemizer";
--  version = "2.2.1";
-+  version = "2.2.2";
+ buildPythonPackage rec {
+   pname = "phonenumbers";
+-  version = "8.12.13";
++  version = "8.12.18";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "127n4f10zxq60qd8xvlc1amji4wbghqb90rfp25rzdk716kvgwab";
-+    sha256 = "ae252f0bc7633e172b08622f318e7e112cde847e9281d4675ea7210157325146";
+-    sha256 = "96d02120a3481e22d8a8eb5e4595ceec1930855749f6e4a06ef931881f59f562";
++    sha256 = "0aa0f5e1382d292a7ff2f8bc08673126521461c7f908e0220756449a734d8fef";
    };
  
-   postPatch = ''
+   meta = with lib; {
