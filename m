@@ -1,36 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.Mako: 1.1.3 -> 1.1.4
-Date: Fri, 26 Feb 2021 10:17:18 +0000
-Message-ID: <114452.patch.85a5b5cd4dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.matplotlib: 3.3.3 -> 3.3.4
+Date: Fri, 26 Feb 2021 10:17:19 +0000
+Message-ID: <114452.patch.dbcad7f7bba9@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/85a5b5cd4dc1c899979439cc8ee1767faa78c88f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/dbcad7f7bba9585dfc14b019ddad676c410949a9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/Mako/default.nix | 4 ++--
+ pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Mako/default.nix b/pkgs/development/python-modules/Mako/default.nix
-index c129e411a473..533e1317a091 100644
---- a/pkgs/development/python-modules/Mako/default.nix
-+++ b/pkgs/development/python-modules/Mako/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index bf21422b7721..4be4189f8c7a 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -20,14 +20,14 @@ assert enableTk -> (tcl != null)
+ assert enableQt -> pyqt5 != null;
  
  buildPythonPackage rec {
-   pname = "Mako";
--  version = "1.1.3";
-+  version = "1.1.4";
+-  version = "3.3.3";
++  version = "3.3.4";
+   pname = "matplotlib";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8195c8c1400ceb53496064314c6736719c6f25e7479cd24c77be3d9361cddc27";
-+    sha256 = "17831f0b7087c313c0ffae2bcbbd3c1d5ba9eeac9c38f2eb7b50e8c99fe9d5ab";
+-    sha256 = "b1b60c6476c4cfe9e5cf8ab0d3127476fd3d5f05de0f343a452badaad0e4bdec";
++    sha256 = "3e477db76c22929e4c6876c44f88d790aacdf3c3f8f3a90cb1975c0bf37825b0";
    };
  
-   propagatedBuildInputs = [ markupsafe ];
+   XDG_RUNTIME_DIR = "/tmp";
