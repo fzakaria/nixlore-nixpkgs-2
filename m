@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.pyexcel-xls: 0.6.1 -> 0.6.2
-Date: Fri, 26 Feb 2021 10:17:49 +0000
-Message-ID: <114452.patch.80917941c40c@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.pyfma: 0.1.1 -> 0.1.2
+Date: Fri, 26 Feb 2021 10:17:50 +0000
+Message-ID: <114452.patch.14d8b3de5c63@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/80917941c40c84446f601c459640a16f46d9ba63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/14d8b3de5c63e6baddfe1af893b2b3574b738df3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyexcel-xls/default.nix | 4 ++--
+ pkgs/development/python-modules/pyfma/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyexcel-xls/default.nix b/pkgs/development/python-modules/pyexcel-xls/default.nix
-index 34d11830e570..7e09a21e3627 100644
---- a/pkgs/development/python-modules/pyexcel-xls/default.nix
-+++ b/pkgs/development/python-modules/pyexcel-xls/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/pyfma/default.nix b/pkgs/development/python-modules/pyfma/default.nix
+index 936f9c2a02df..eda9dc5796aa 100644
+--- a/pkgs/development/python-modules/pyfma/default.nix
++++ b/pkgs/development/python-modules/pyfma/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "pyexcel-xls";
--  version = "0.6.1";
-+  version = "0.6.2";
+   pname = "pyfma";
+-  version = "0.1.1";
++  version = "0.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c4cc1fb4ac5d1682a44d9a368a43ec2e089ad6fc46884648ccfad46863e3da0a";
-+    sha256 = "2fbf66e8df88051eaaa9745be433903d18db819ddd3a987c992ead1d68b7feb5";
+-    sha256 = "2c9ea44c5e30ca8318ca794ff1e3941d3dc7958901b1a9c430d38734bf7b6f8d";
++    sha256 = "3a9e2503fd01baa4978af5f491b79b7646d7872df9ecc7ab63ba10c250c50d8a";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [
