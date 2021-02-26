@@ -1,26 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boost: fix cross-compile support
-Date: Fri, 26 Feb 2021 21:29:47 +0000
-Message-ID: <114411.rc583928882@nixpkgs.nixlore.dev>
-In-Reply-To: <114411.rc583448154@nixpkgs.nixlore.dev>
-References: <114411@nixpkgs.nixlore.dev> <114411.rc583448154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: Use --with-native-compilation instead of --with-nativecomp
+Date: Fri, 26 Feb 2021 21:32:37 +0000
+Message-ID: <114512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114411#discussion_r583928882
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114512
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/cross-compile-175.patch b/pkgs/development/libraries/boost/cross-compile-175.patch
-> @@ -0,0 +1,7 @@
-> +--- a/bootstrap.sh
-> ++++ b/bootstrap.sh
-> +@@ -225,4 +225,4 @@
-> +   pwd=`pwd`
-> +-  (cd "$my_dir/tools/build/src/engine" && ./build.sh)
-> ++  (cd "$my_dir/tools/build/src/engine" && BUILD_CXX="$CXX_FOR_BUILD" ./build.sh cross-cxx)
+Upstream changed this parameter name in https://git.savannah.gnu.org/cgit/emacs.git/commit/?h=feature/native-comp&id=42fc752a14b23be95f02b598930f13a96883d3a0
 
-This case is different as the value of TOOLSET is not passed anymore since https://github.com/boostorg/boost/commit/d3170a7d517f7ca0646ad7aeff64b0579409af47 . That basically broke the standard path for cross compilation.
+###### Things done
 
-cc @pdimov
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114512
+base-commit: 70c0af4bf6803fb008ad65ac10c984641f440aa5
