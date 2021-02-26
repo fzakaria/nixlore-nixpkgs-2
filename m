@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netplan: init at 0.101
-Date: Fri, 26 Feb 2021 17:20:49 +0000
-Message-ID: <114285.rc583795134@nixpkgs.nixlore.dev>
-In-Reply-To: <114285.rc582780056@nixpkgs.nixlore.dev>
-References: <114285@nixpkgs.nixlore.dev> <114285.rc582780056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libayatana-appindicator: Make multi output
+Date: Fri, 26 Feb 2021 17:23:25 +0000
+Message-ID: <114483.rc583796702@nixpkgs.nixlore.dev>
+In-Reply-To: <114483.rc583794356@nixpkgs.nixlore.dev>
+References: <114483@nixpkgs.nixlore.dev> <114483.rc583794356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114285#discussion_r583795134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114483#discussion_r583796702
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/netplan/default.nix b/pkgs/tools/admin/netplan/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/libraries/libayatana-appindicator/default.nix b/pkgs/development/libraries/libayatana-appindicator/default.nix
+> @@ -26,12 +26,16 @@ stdenv.mkDerivation rec {
 > [...]
-> +  version = "0.101";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "CanonicalLtd";
-> +    repo = "netplan";
-> +    rev = version;
-> +    sha256 = "bCK7J2pCQUwjZu8c1n6jhF6T/gvUGwydqAXpxUMLgMc=";
-> +    fetchSubmodules = true;
+> +      libdbusmenu-gtk2
+> +      gtk2
+> +    ]
+> +    ++ lib.lists.optionals (gtkVersion == "3") [
+> +      libayatana-indicator-gtk3
+> +      libdbusmenu-gtk3
+> +      gtk3
+> +    ];
 
-Please create an upstream issue about this instead of telling me.
+Hm.. I could at least build the packages I depend on without propagating.
+The problem with propagating is that there is no distinction between run time an build time dependencies so the gtk `-dev` output ends up in the run time closure.
