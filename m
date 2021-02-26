@@ -1,12 +1,12 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] buildRustPackage: factor out cargoCheckHook and cargoInstallHook
-Date: Fri, 26 Feb 2021 06:18:09 +0000
-Message-ID: <113193.rc583407663@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 10:59:59 +0000
+Message-ID: <113193.rc583557831@nixpkgs.nixlore.dev>
 In-Reply-To: <113193.rc582500899@nixpkgs.nixlore.dev>
 References: <113193@nixpkgs.nixlore.dev> <113193.rc582500899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r583407663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r583557831
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    argstr="--${cargoBuildType} --target @rustTargetPlatformSpec@ --frozen";
 
-I agree, it's an oversight. I'll do a PR that fixes this.
+@bobrik @Ma27 fix in #114455
