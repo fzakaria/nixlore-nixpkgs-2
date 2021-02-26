@@ -1,27 +1,27 @@
 From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] git-credential-gopass: init at 1.12.0
-Date: Fri, 26 Feb 2021 16:08:15 +0000
-Message-ID: <114457.rc583747248@nixpkgs.nixlore.dev>
-In-Reply-To: <114457.rc583678820@nixpkgs.nixlore.dev>
-References: <114457@nixpkgs.nixlore.dev> <114457.rc583678820@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 16:08:25 +0000
+Message-ID: <114457.rc583747369@nixpkgs.nixlore.dev>
+In-Reply-To: <114457.rc583680425@nixpkgs.nixlore.dev>
+References: <114457@nixpkgs.nixlore.dev> <114457.rc583680425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#discussion_r583747248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#discussion_r583747369
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10768,4 +10768,10 @@
 > [...]
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/git-credential-gopass --prefix PATH : "${lib.makeBinPath [ gopass ]}"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Makes it possible for gopass to handle git credentials";
-> +    homepage = "https://www.gopass.pw/";
+>      githubId = 31761492;
+>    };
+> +  benneti = {
+> +    name = "Benedikt Tissot";
+> +    email = "benedikt.tissot@googlemail.com";
+> +    github = "benneti";
+> +    githubId = 11725645;
+> +  };
 
 done
