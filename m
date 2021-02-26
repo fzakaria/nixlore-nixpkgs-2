@@ -1,32 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqldiff, sqlite-analyzer: fix sha256
-Date: Fri, 26 Feb 2021 07:32:10 +0000
-Message-ID: <114441.patch.bb1dc390577b@nixpkgs.nixlore.dev>
-In-Reply-To: <114441@nixpkgs.nixlore.dev>
-References: <114441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocp-index: 1.2.1 -> 1.2.2
+Date: Fri, 26 Feb 2021 07:32:11 +0000
+Message-ID: <114434.merged.1614324731@nixpkgs.nixlore.dev>
+In-Reply-To: <114434@nixpkgs.nixlore.dev>
+References: <114434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114441/commits/bb1dc390577bc8e03de73edb834280657a3c5390
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114434
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-checksum wasn't actually updated in 049359d262cfbb7003b7997e0ff8250a2705e052
----
- pkgs/development/libraries/sqlite/tools.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index b423e557a56e..7e43fc7f5c32 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -8,7 +8,7 @@ let
- 
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2021/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "0giklai05shqalj1wwadi9hg5dx6vff8nrblqh9xxljnrq701h00";
-+      sha256 = "0jgzaawf6vn15qyi15b6dlq80sk2gaiwfikingldx5mhjrwj7pfx";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+Merged into master as 95679c8e423e32b1660788699b19f46fa3e689df.
