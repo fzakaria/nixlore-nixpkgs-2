@@ -1,44 +1,63 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] elasticsearch/plugins: build with "modules" from elasticsearch
-Date: Fri, 26 Feb 2021 11:31:17 +0000
-Message-ID: <114456.patch.1faa5d5915d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] Revert "nixos/tests/elk: remove OSS ELK-7 test"
+Date: Fri, 26 Feb 2021 11:31:18 +0000
+Message-ID: <114456.patch.a9952f0093b6@nixpkgs.nixlore.dev>
 In-Reply-To: <114456@nixpkgs.nixlore.dev>
 References: <114456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/1faa5d5915d877d966e5b54a5a228694037122cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/a9952f0093b6316c87eb64083c09363ca95dba43
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes dependency error while building search-guard:
-
-    Exception in thread "main" java.lang.IllegalArgumentException: Missing plugin [lang-painless], dependency of [search-guard-7]
+This reverts commit 35db6bc5543d352ea7e54375ba12acd70033a7f9.
 ---
- pkgs/servers/search/elasticsearch/plugins.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ nixos/tests/elk.nix | 29 ++++++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-index 38ca0b98f3b6..f05c5579dbb3 100644
---- a/pkgs/servers/search/elasticsearch/plugins.nix
-+++ b/pkgs/servers/search/elasticsearch/plugins.nix
-@@ -4,13 +4,14 @@ let
-   esVersion = elasticsearch.version;
- 
-   esPlugin =
--    a@{ pluginName
--    , installPhase ? ''
-+    a@{
-+      pluginName,
-+      installPhase ? ''
-         mkdir -p $out/config
-         mkdir -p $out/plugins
--        ln -s ${elasticsearch}/lib $out/lib
-+        ln -s ${elasticsearch}/lib ${elasticsearch}/modules $out
-         ES_HOME=$out ${elasticsearch}/bin/elasticsearch-plugin install --batch -v file://$src
--        rm $out/lib
-+        rm $out/lib $out/modules
-       ''
-     , ...
-     }:
+diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
+index f0ec06195a72..7225ae1f823d 100644
+--- a/nixos/tests/elk.nix
++++ b/nixos/tests/elk.nix
+@@ -216,7 +216,7 @@ let
+           )
+     '';
+   }) { inherit pkgs system; };
+-in pkgs.lib.mapAttrs mkElkTest ({
++in pkgs.lib.mapAttrs mkElkTest {
+   ELK-6 =
+     if enableUnfree
+     then {
+@@ -233,13 +233,20 @@ in pkgs.lib.mapAttrs mkElkTest ({
+       journalbeat   = pkgs.journalbeat6;
+       metricbeat    = pkgs.metricbeat6;
+     };
+-} // pkgs.lib.optionalAttrs enableUnfree {
+-    ELK-7 =
+-      {
+-        elasticsearch = pkgs.elasticsearch7;
+-        logstash      = pkgs.logstash7;
+-        kibana        = pkgs.kibana7;
+-        journalbeat   = pkgs.journalbeat7;
+-        metricbeat    = pkgs.metricbeat7;
+-      };
+-})
++  ELK-7 =
++    if enableUnfree
++    then {
++      elasticsearch = pkgs.elasticsearch7;
++      logstash      = pkgs.logstash7;
++      kibana        = pkgs.kibana7;
++      journalbeat   = pkgs.journalbeat7;
++      metricbeat    = pkgs.metricbeat7;
++    }
++    else {
++      elasticsearch = pkgs.elasticsearch7-oss;
++      logstash      = pkgs.logstash7-oss;
++      kibana        = pkgs.kibana7-oss;
++      journalbeat   = pkgs.journalbeat7;
++      metricbeat    = pkgs.metricbeat7;
++    };
++}
