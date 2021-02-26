@@ -1,38 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.praw: 7.1.4 -> 7.2.0
-Date: Fri, 26 Feb 2021 08:20:43 +0000
-Message-ID: <114445.patch.287ef70bb3bc@nixpkgs.nixlore.dev>
-In-Reply-To: <114445@nixpkgs.nixlore.dev>
-References: <114445@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: Unrecognized git object type: tag
+Date: Fri, 26 Feb 2021 08:31:00 +0000
+Message-ID: <114439.c786493627@nixpkgs.nixlore.dev>
+In-Reply-To: <114439@nixpkgs.nixlore.dev>
+References: <114439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114445/commits/287ef70bb3bcd2d285f87a3f360c7c9856d42e5d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114439#issuecomment-786493627
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/praw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ```
+> error: object b5637a2a32eefcfbb39f072abbb2e7eab96385ac: zeroPaddedFilemode: contains zero-padded file modes
+> fatal: fsck error in packed object
+> fatal: index-pack failed
+> ```
 
-diff --git a/pkgs/development/python-modules/praw/default.nix b/pkgs/development/python-modules/praw/default.nix
-index 5ca1d3d83c91..5047c1e88b0d 100644
---- a/pkgs/development/python-modules/praw/default.nix
-+++ b/pkgs/development/python-modules/praw/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "praw";
--  version = "7.1.4";
-+  version = "7.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "praw-dev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-onxag3kmswqqSycbwW+orofrukry0pCaRSxVRq2u53A=";
-+    sha256 = "sha256-/GV5ZhrJxeChcYwmH/9FsLceAYRSeTCDe4lMEwdTa8Y=";
-   };
- 
-   propagatedBuildInputs = [
+How do you get that? When I check out that repo and run `git fsck` I do see `zeroPaddedFilemode: contains zero-padded file modes` warnings but no `fatal: fsck error in packed object`
+
+> The remote git repository is corrupted and would need a `git fsck`
+
+If I clone the repo, `git fsck` doesn't see problems. When I push it somewhere else and point ./pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix to that, it shows the same problem with that repo.
