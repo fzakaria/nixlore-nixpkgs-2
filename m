@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_0: 1.0.3 -> 1.0.4
-Date: Fri, 26 Feb 2021 08:36:39 +0000
-Message-ID: <114284.merged.1614328599@nixpkgs.nixlore.dev>
-In-Reply-To: <114284@nixpkgs.nixlore.dev>
-References: <114284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: add missing lib inputs
+Date: Fri, 26 Feb 2021 08:37:49 +0000
+Message-ID: <114290.c786496883@nixpkgs.nixlore.dev>
+In-Reply-To: <114290@nixpkgs.nixlore.dev>
+References: <114290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114290#issuecomment-786496883
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a89c87410d4ac6a22c48ad5ac55403295cc2c29.
+Those files should be evaluated by ofborg to cath further regression.
