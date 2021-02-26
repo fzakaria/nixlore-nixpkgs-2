@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.cffi: 1.14.4 -> 1.14.5
-Date: Fri, 26 Feb 2021 10:16:34 +0000
-Message-ID: <114452.patch.f9b91965b458@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.cmarkgfm: 0.5.0 -> 0.5.2
+Date: Fri, 26 Feb 2021 10:16:35 +0000
+Message-ID: <114452.patch.ddb8cdb82ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/f9b91965b458872952252f5f20f627048b1fbb4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/ddb8cdb82ce0cb2f9e850485a47d7348b09a2021
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cffi/default.nix | 4 ++--
+ pkgs/development/python-modules/cmarkgfm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-index 3dcd6a996cb9..afd9cfdc2950 100644
---- a/pkgs/development/python-modules/cffi/default.nix
-+++ b/pkgs/development/python-modules/cffi/default.nix
+diff --git a/pkgs/development/python-modules/cmarkgfm/default.nix b/pkgs/development/python-modules/cmarkgfm/default.nix
+index 3c6342f6596f..5b94dc78cd6a 100644
+--- a/pkgs/development/python-modules/cmarkgfm/default.nix
++++ b/pkgs/development/python-modules/cmarkgfm/default.nix
 @@ -2,11 +2,11 @@
  
- if isPyPy then null else buildPythonPackage rec {
-   pname = "cffi";
--  version = "1.14.4";
-+  version = "1.14.5";
+ buildPythonPackage rec {
+   pname = "cmarkgfm";
+-  version = "0.5.0";
++  version = "0.5.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1a465cbe98a7fd391d47dce4b8f7e5b921e6cd805ef421d04f5f66ba8f06086c";
-+    sha256 = "fd78e5fee591709f32ef6edb9a015b4aa1a5022598e36227500c8f4e02328d9c";
+-    sha256 = "7a5131a78836e55dcdb1f2c5f17bbaa40e5f83c86a205de1b71a298928e1391f";
++    sha256 = "e7d65b90645faa55c28886d01f658235af08b4c4edbf9d959518a17007dd20b4";
    };
  
-   outputs = [ "out" "dev" ];
+   propagatedBuildInputs = [ cffi ];
