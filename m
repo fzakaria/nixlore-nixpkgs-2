@@ -1,13 +1,13 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMix: fix: initial try
-Date: Fri, 26 Feb 2021 09:56:21 +0000
-Message-ID: <112477.rc583518285@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 10:05:49 +0000
+Message-ID: <112477.rc583523944@nixpkgs.nixlore.dev>
 In-Reply-To: <112477.rc582792886@nixpkgs.nixlore.dev>
 References: <112477@nixpkgs.nixlore.dev> <112477.rc582792886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r583518285
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112477#discussion_r583523944
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +, debug ? false
 > +, buildEnvVars ? { }
 
-Yes, you you are already allowing everything to be overridable, including environment variables both in attrs, and in `buildEnvVars`. (Note: you could also override something like `configurePhase` in `buildEnvVars`)
+I see your point. Thank you for mentioning it.
 
-The reason I'm suggesting removing `buildEnvVars` is that it is already normal in nixpkgs to override variables directly in the attributes, and it felt weird to me that `buildMix` should be a special case.
+The only reason I did this was because I use it in fetch-mix-deps.
+
+Perhaps this is one more argument to support the fact that fetch-mix-deps is a separate step and should be done by the developper?
