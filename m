@@ -1,27 +1,26 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
-Date: Fri, 26 Feb 2021 17:03:34 +0000
-Message-ID: <114437.rc583784498@nixpkgs.nixlore.dev>
-In-Reply-To: <114437.rc583781450@nixpkgs.nixlore.dev>
-References: <114437@nixpkgs.nixlore.dev> <114437.rc583781450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
+Date: Fri, 26 Feb 2021 17:03:59 +0000
+Message-ID: <114449.rc583784769@nixpkgs.nixlore.dev>
+In-Reply-To: <114449.patch.fcd5b991a0bd@nixpkgs.nixlore.dev>
+References: <114449@nixpkgs.nixlore.dev> <114449.patch.fcd5b991a0bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437#discussion_r583784498
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r583784769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/juno/default.nix b/pkgs/data/themes/juno/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "juno";
-> +  version = "0.0.1";
-> +
-> +  srcs = [
-> +    (fetchurl {
-> +      url =
-> +        "https://github.com/gvolpe/Juno/releases/download/${version}/Juno.tar.xz";
+> diff --git a/pkgs/development/compilers/gerbil/glow-lang.nix b/pkgs/development/compilers/gerbil/glow-lang.nix
+> @@ -0,0 +1,42 @@
+> +{ lib, fetchFromGitLab, gerbil-support, gerbilPackages, gerbil, ... }:
+> +rec {
+> +  pname = "glow-lang";
+> +  version = "unstable-2021-02-26";
+> +  git-version = "0.1.0";
+> +  softwareName = "Glow";
+> +  gerbil-package = "mukn/glow";
+> +  version-path = "version";
 
-Is this a joke? :stuck_out_tongue_closed_eyes: I updated this after @humancalico 's suggestion to use `nixfmt`. Is `nixfmt` required or not? I honestly don't like it.
+Some whitespace in here wouldn't hurt.
