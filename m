@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pragha: 1.3.4 -> 1.3.99.1
-Date: Fri, 26 Feb 2021 05:02:49 +0000
-Message-ID: <114086.merged.1614315769@nixpkgs.nixlore.dev>
-In-Reply-To: <114086@nixpkgs.nixlore.dev>
-References: <114086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgphoto2: 2.5.26 -> 2.5.27
+Date: Fri, 26 Feb 2021 05:03:23 +0000
+Message-ID: <114077.merged.1614315803@nixpkgs.nixlore.dev>
+In-Reply-To: <114077@nixpkgs.nixlore.dev>
+References: <114077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114077
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80fbc660ab38bd848904958f7a31a525de07b39f.
+Merged into staging as 9f4b7ea9dab945829d96784a0921a97e84b38f70.
