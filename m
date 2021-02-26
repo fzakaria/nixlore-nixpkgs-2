@@ -1,20 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtpms: 0.7.4 -> 0.8.0
-Date: Fri, 26 Feb 2021 18:04:50 +0000
-Message-ID: <114491.c786805278@nixpkgs.nixlore.dev>
-In-Reply-To: <114491@nixpkgs.nixlore.dev>
-References: <114491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tox-node: fix build
+Date: Fri, 26 Feb 2021 18:09:55 +0000
+Message-ID: <114493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114491#issuecomment-786805278
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114493
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114491` at 2a580f7f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The custom installPhase got broken as the rust build scripts only
+provide $releaseDir in postInstall hooks. The default rust installPhase
+installs the same files, so the custom one is unnecessary.
 
-  2 packages built:
+###### Motivation for this change
 
-- libtpms <https://gist.github.com/a1cc327d4afa07eae313ffc1cb600007>
-- swtpm <https://gist.github.com/26218caaa20bde8903979637ba2d572c> (swtpm-tpm2)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114493
+base-commit: a859f27d615a0a920fbf508369371cf71b4545f4
