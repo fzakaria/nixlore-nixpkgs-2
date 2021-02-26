@@ -1,27 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.dune:_rename_as_dune=5F1_and_disa?= =?utf-8?q?ble_for_OCaml_=E2=89=A5_4.12?=
-Date: Fri, 26 Feb 2021 16:59:36 +0000
-Message-ID: <114478.c786769086@nixpkgs.nixlore.dev>
-In-Reply-To: <114478@nixpkgs.nixlore.dev>
-References: <114478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
+Date: Fri, 26 Feb 2021 16:59:45 +0000
+Message-ID: <114437.rc583782056@nixpkgs.nixlore.dev>
+In-Reply-To: <114437.patch.77144c76cc50@nixpkgs.nixlore.dev>
+References: <114437@nixpkgs.nixlore.dev> <114437.patch.77144c76cc50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114478#issuecomment-786769086
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437#discussion_r583782056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114478` at f9441389 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/themes/juno/default.nix b/pkgs/data/themes/juno/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    rm $out/share/themes/*/{LICENSE,README.md}
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "GTK themes inspired by epic vscode themes";
+> +    homepage = "https://github.com/EliverLara/Juno";
+> +    license = licenses.gpl3;
 
-  1 package built:
-
-- dune_1 <https://gist.github.com/93857d1c8f59316cae06b55ab1e676a1>
-
---------
-
-Result of `nixpkgs-review pr 114478` at f9441389 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dune_1 <https://gist.github.com/60afcaa2c62f29721605975a6f05eabc>
+gpl3Only or gpl3Plus?
