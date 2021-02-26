@@ -1,33 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: 0.13.8 -> 0.14.0
-Date: Fri, 26 Feb 2021 06:17:32 +0000
-Message-ID: <114435.c786438580@nixpkgs.nixlore.dev>
-In-Reply-To: <114435@nixpkgs.nixlore.dev>
-References: <114435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] juno-theme: init at 0.0.1
+Date: Fri, 26 Feb 2021 06:18:07 +0000
+Message-ID: <114437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114435#issuecomment-786438580
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114435` at 4fb330d3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+Add [Juno](https://github.com/EliverLara/Juno) theme to Nixpkgs.
 
-- pulp <https://gist.github.com/a052fc184c62bef6d44e4bd1f6d12ff8>
-- purescript <https://gist.github.com/3114b294f45d7ce9e60e3983d2ae541a>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/purescript/purescript/default.nix:43:3:
-```
-   |
-43 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114437
+base-commit: ee9b92ddf8734c48d554a920c038c1b569a72b74
