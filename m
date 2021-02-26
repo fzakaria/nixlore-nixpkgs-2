@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 1.13.1 -> 1.13.2
-Date: Fri, 26 Feb 2021 00:14:23 +0000
-Message-ID: <114424.patch.850e8f495477@nixpkgs.nixlore.dev>
-In-Reply-To: <114424@nixpkgs.nixlore.dev>
-References: <114424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.6.2 -> 1.6.3
+Date: Fri, 26 Feb 2021 00:47:01 +0000
+Message-ID: <114390.merged.1614300421@nixpkgs.nixlore.dev>
+In-Reply-To: <114390@nixpkgs.nixlore.dev>
+References: <114390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114424/commits/850e8f4954778c4810aa03d3f1ba0c643218394c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114390
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index f4dafd9e134b..aa19ce2c53e6 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "1.13.1";
-+  version = "1.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fgXhWouqStfxWs6cFNVxWI1INVYswVUTOuLr09utxpY=";
-+    sha256 = "sha256-++8vTK0OR44Mcdh5g2bJEq7aO+fWySKw0XlSz2KJNio=";
-   };
- 
-   vendorSha256 = "sha256-BdX4DO77mIf/+aBdkNVFUzClsIml1UMcgvikDbbdgcY=";
+Merged into master as c5904041cb25cfc5710c77399959cb2f9c1275e0.
