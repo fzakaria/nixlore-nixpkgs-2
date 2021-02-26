@@ -1,27 +1,25 @@
 From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
-Date: Fri, 26 Feb 2021 17:04:10 +0000
-Message-ID: <114437.rc583784883@nixpkgs.nixlore.dev>
-In-Reply-To: <114437.rc583782056@nixpkgs.nixlore.dev>
-References: <114437@nixpkgs.nixlore.dev> <114437.rc583782056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beauty-line-icon-theme: init at 0.0.1
+Date: Fri, 26 Feb 2021 17:04:33 +0000
+Message-ID: <114436.rc583785188@nixpkgs.nixlore.dev>
+In-Reply-To: <114436.rc583780910@nixpkgs.nixlore.dev>
+References: <114436@nixpkgs.nixlore.dev> <114436.rc583780910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437#discussion_r583784883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436#discussion_r583785188
 X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/juno/default.nix b/pkgs/data/themes/juno/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    rm $out/share/themes/*/{LICENSE,README.md}
-> +    runHook postInstall
-> +  '';
+> diff --git a/pkgs/data/icons/beauty-line-icon-theme/default.nix b/pkgs/data/icons/beauty-line-icon-theme/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, gtk3, gnome-icon-theme, hicolor-icon-theme }:
 > +
-> +  meta = with lib; {
-> +    description = "GTK themes inspired by epic vscode themes";
-> +    homepage = "https://github.com/EliverLara/Juno";
-> +    license = licenses.gpl3;
+> +stdenv.mkDerivation rec {
+> +  pname   = "BeautyLine";
+> +  version = "0.0.1";
+> +
+> +  src = builtins.fetchTarball {
 
-https://github.com/EliverLara/Juno/blob/master/LICENSE
+why? If I may ask
