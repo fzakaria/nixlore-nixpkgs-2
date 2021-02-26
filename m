@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.pyppeteer: 0.2.4 -> 0.2.5
-Date: Fri, 26 Feb 2021 10:18:02 +0000
-Message-ID: <114452.patch.8b5efb944492@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.pyqtgraph: 0.11.0 -> 0.11.1
+Date: Fri, 26 Feb 2021 10:18:03 +0000
+Message-ID: <114452.patch.90482c17e166@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/8b5efb944492ed402c62daa16a467391481cd576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/90482c17e166b9fcd63dddfaa42c41ef0cbc5136
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyppeteer/default.nix | 4 ++--
+ pkgs/development/python-modules/pyqtgraph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyppeteer/default.nix b/pkgs/development/python-modules/pyppeteer/default.nix
-index a15f7aadb88c..13f1794aebe0 100644
---- a/pkgs/development/python-modules/pyppeteer/default.nix
-+++ b/pkgs/development/python-modules/pyppeteer/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+index f43bfb9aaa6e..fbc4853ab610 100644
+--- a/pkgs/development/python-modules/pyqtgraph/default.nix
++++ b/pkgs/development/python-modules/pyqtgraph/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "pyppeteer";
--  version = "0.2.4";
-+  version = "0.2.5";
+   pname = "pyqtgraph";
+-  version = "0.11.0";
++  version = "0.11.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d1bcc61575ff788249d3bcaee696d856fa1153401a5428cb7376d826dd68dd9b";
-+    sha256 = "c2974be1afa13b17f7ecd120d265d8b8cd324d536a231c3953ca872b68aba4af";
+-    sha256 = "0p5k73wjfh0zzjvby8b5107cx7x0c2rdj66zh1nc8y95i0anf2na";
++    sha256 = "7d1417f36b5b92d1365671633a91711513e5afbcc82f32475d0690317607714e";
    };
  
-   # tests want to write to /homeless-shelter
+   propagatedBuildInputs = [ numpy pyopengl pyqt5 scipy ];
