@@ -1,39 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.jsbeautifier: 1.13.0 -> 1.13.5
-Date: Fri, 26 Feb 2021 10:17:12 +0000
-Message-ID: <114452.patch.c2bd1f373a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.jsonpickle: 1.4.1 -> 1.4.2
+Date: Fri, 26 Feb 2021 10:17:13 +0000
+Message-ID: <114452.patch.40ed081713dc@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/c2bd1f373a53d406b7def58f99b29748fde23352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/40ed081713dc9a9ffaca502b79441fe91e4d1dc9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsbeautifier/default.nix | 4 ++--
+ pkgs/development/python-modules/jsonpickle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
-index a5468fa273b5..09eb45f964cd 100644
---- a/pkgs/development/python-modules/jsbeautifier/default.nix
-+++ b/pkgs/development/python-modules/jsbeautifier/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/python-modules/jsonpickle/default.nix b/pkgs/development/python-modules/jsonpickle/default.nix
+index 66e7d62aa839..abf3c27e98ff 100644
+--- a/pkgs/development/python-modules/jsonpickle/default.nix
++++ b/pkgs/development/python-modules/jsonpickle/default.nix
+@@ -9,11 +9,11 @@
  
- buildPythonApplication rec {
-   pname = "jsbeautifier";
--  version = "1.13.0";
-+  version = "1.13.5";
- 
-   propagatedBuildInputs = [ six editorconfig ];
-   checkInputs = [ pytest ];
+ buildPythonPackage rec {
+   pname = "jsonpickle";
+-  version = "1.4.1";
++  version = "1.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f5565fbcd95f79945e124324815e586ae0d2e43df5af82a4400390e6ea789e8b";
-+    sha256 = "4532a6bc85ba91ffc542b55d65cd13cedc971a934f26f51ed56d4c680b3fbe66";
+-    sha256 = "e8d4b7cd0bd6826001a74377df1079a76ad8bae0f909282de2554164c837c8ba";
++    sha256 = "c9b99b28a9e6a3043ec993552db79f4389da11afcb1d0246d93c79f4b5e64062";
    };
  
-   meta = with lib; {
+   checkInputs = [ pytest ];
