@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.CairoSVG: 2.5.0 -> 2.5.1
-Date: Fri, 26 Feb 2021 10:16:32 +0000
-Message-ID: <114452.patch.06aee9396c13@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.celery: 5.0.2 -> 5.0.5
+Date: Fri, 26 Feb 2021 10:16:33 +0000
+Message-ID: <114452.patch.5ba5ef5d54d3@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/06aee9396c13d5dcb9e871fc9ca973c966e48a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/5ba5ef5d54d3b09170ef4f8d37bfd1b45534aa49
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cairosvg/default.nix | 4 ++--
+ pkgs/development/python-modules/celery/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
-index 53f3ebc0c088..0244f772be11 100644
---- a/pkgs/development/python-modules/cairosvg/default.nix
-+++ b/pkgs/development/python-modules/cairosvg/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index 3ba06c92a5ce..e1fb0b98ea0c 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "CairoSVG";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   disabled = !isPy3k;
+   pname = "celery";
+-  version = "5.0.2";
++  version = "5.0.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3fc50d10f0cbef53b3ee376a97a88d81bbd9e2f190f7e63de08431a1a08e9afa";
-+    sha256 = "bfa0deea7fa0b9b2f29e41b747a915c249dbca731a4667c2917e47ff96e773e0";
+-    sha256 = "012c814967fe89e3f5d2cf49df2dba3de5f29253a7f4f2270e8fce6b901b4ebf";
++    sha256 = "f4efebe6f8629b0da2b8e529424de376494f5b7a743c321c8a2ddc2b1414921c";
    };
  
-   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
+   postPatch = ''
