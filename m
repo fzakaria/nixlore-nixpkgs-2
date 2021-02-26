@@ -1,35 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.pygtrie: 2.4.1 -> 2.4.2
-Date: Fri, 26 Feb 2021 10:17:52 +0000
-Message-ID: <114452.patch.0a65678a472c@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.pyls-spyder: 0.3.0 -> 0.3.2
+Date: Fri, 26 Feb 2021 10:17:53 +0000
+Message-ID: <114452.patch.6d892fcb4b7a@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/0a65678a472c87832922963b273cb3f49546e58f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/6d892fcb4b7aaccc35f7fce807ef8cfbe081a29e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygtrie/default.nix | 4 ++--
+ pkgs/development/python-modules/pyls-spyder/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygtrie/default.nix b/pkgs/development/python-modules/pygtrie/default.nix
-index e22af4b52068..8ee176e80c2f 100644
---- a/pkgs/development/python-modules/pygtrie/default.nix
-+++ b/pkgs/development/python-modules/pygtrie/default.nix
-@@ -1,10 +1,10 @@
- { lib, fetchPypi, buildPythonPackage, ... }:
+diff --git a/pkgs/development/python-modules/pyls-spyder/default.nix b/pkgs/development/python-modules/pyls-spyder/default.nix
+index 7e1fa0606191..aa83253ed2d3 100644
+--- a/pkgs/development/python-modules/pyls-spyder/default.nix
++++ b/pkgs/development/python-modules/pyls-spyder/default.nix
+@@ -2,11 +2,11 @@
+ 
  buildPythonPackage rec {
-   pname = "pygtrie";
--  version = "2.4.1";
-+  version = "2.4.2";
+   pname = "pyls-spyder";
+-  version = "0.3.0";
++  version = "0.3.2";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4367b87d92eaf475107421dce0295a9d4d72156702908c96c430a426b654aee7";
-+    sha256 = "43205559d28863358dbbf25045029f58e2ab357317a59b11f11ade278ac64692";
+-    sha256 = "07apxh12b8ybkx5izr7pg8kbg5g5wgzw7vh5iy2n8dhiqarzp7s1";
++    sha256 = "f2be1b05f2c7a72565b28de7289d2c2b16052b88e46914279a2d631e074ed158";
    };
-   meta = {
-     homepage = "https://github.com/mina86/pygtrie";
+ 
+   propagatedBuildInputs = [ python-language-server ];
