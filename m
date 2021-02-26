@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.celery: 5.0.2 -> 5.0.5
-Date: Fri, 26 Feb 2021 10:16:33 +0000
-Message-ID: <114452.patch.5ba5ef5d54d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.cffi: 1.14.4 -> 1.14.5
+Date: Fri, 26 Feb 2021 10:16:34 +0000
+Message-ID: <114452.patch.f9b91965b458@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/5ba5ef5d54d3b09170ef4f8d37bfd1b45534aa49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/f9b91965b458872952252f5f20f627048b1fbb4a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/celery/default.nix | 4 ++--
+ pkgs/development/python-modules/cffi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index 3ba06c92a5ce..e1fb0b98ea0c 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index 3dcd6a996cb9..afd9cfdc2950 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "celery";
--  version = "5.0.2";
-+  version = "5.0.5";
+ if isPyPy then null else buildPythonPackage rec {
+   pname = "cffi";
+-  version = "1.14.4";
++  version = "1.14.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "012c814967fe89e3f5d2cf49df2dba3de5f29253a7f4f2270e8fce6b901b4ebf";
-+    sha256 = "f4efebe6f8629b0da2b8e529424de376494f5b7a743c321c8a2ddc2b1414921c";
+-    sha256 = "1a465cbe98a7fd391d47dce4b8f7e5b921e6cd805ef421d04f5f66ba8f06086c";
++    sha256 = "fd78e5fee591709f32ef6edb9a015b4aa1a5022598e36227500c8f4e02328d9c";
    };
  
-   postPatch = ''
+   outputs = [ "out" "dev" ];
