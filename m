@@ -1,35 +1,80 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "Gabriel Volpe" <volpegabriel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beauty-line-icon-theme: init at 0.0.1
-Date: Fri, 26 Feb 2021 06:10:53 +0000
-Message-ID: <114436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beauty-line-icon-theme: init at 0.0.1
+Date: Fri, 26 Feb 2021 06:10:54 +0000
+Message-ID: <114436.patch.4f7156d54f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <114436@nixpkgs.nixlore.dev>
+References: <114436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436/commits/4f7156d54f9c48cbf934548097f7ff2cf2a2ea4c
 X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the [BeautyLine](https://www.gnome-look.org/p/1425426/) icon theme to Nixpkgs. Here's a screenshot:
-
-![img](https://i.imgur.com/f7wn3oI.jpg)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114436
-base-commit: 4620b5a1a5121a78f4fce11aa1adf50969a07937
+ .../icons/beauty-line-icon-theme/default.nix  | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/data/icons/beauty-line-icon-theme/default.nix
+
+diff --git a/pkgs/data/icons/beauty-line-icon-theme/default.nix b/pkgs/data/icons/beauty-line-icon-theme/default.nix
+new file mode 100644
+index 000000000000..2942315f7da1
+--- /dev/null
++++ b/pkgs/data/icons/beauty-line-icon-theme/default.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, fetchzip, breeze-icons, gtk3, gnome-icon-theme, hicolor-icon-theme, mint-x-icons, pantheon }:
++
++stdenv.mkDerivation rec {
++  pname = "BeautyLine";
++  version = "0.0.1";
++
++  src = fetchzip {
++    name = "${pname}-${version}";
++    url = "https://github.com/gvolpe/BeautyLine/releases/download/${version}/BeautyLine.tar.gz";
++    sha256 = "030bjk333fr9wm1nc740q8i31rfsgf3vg6cvz36xnvavx3q363l7";
++  };
++
++  nativeBuildInputs = [ gtk3 ];
++
++  # ubuntu-mono is also required but missing in ubuntu-themes (please add it if it is packaged at some point)
++  propagatedBuildInputs = [
++    breeze-icons
++    gnome-icon-theme
++    hicolor-icon-theme
++    mint-x-icons
++    pantheon.elementary-icon-theme
++  ];
++
++  dontDropIconThemeCache = true;
++
++  installPhase = ''
++    mkdir -p $out/share/icons/${pname}
++    cp -r * $out/share/icons/${pname}/
++    gtk-update-icon-cache $out/share/icons/${pname}
++  '';
++
++  meta = with lib; {
++    description = "BeautyLine icon theme";
++    homepage = "https://www.gnome-look.org/p/1425426/";
++    platforms = platforms.linux;
++    license = [ licenses.publicDomain ];
++    maintainers = with maintainers; [ gvolpe ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 384b575f6146..39b019dd70de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1603,6 +1603,10 @@ in
+ 
+   bat-extras = recurseIntoAttrs (callPackages ../tools/misc/bat-extras { });
+ 
++  beauty-line-icon-theme = callPackage ../data/icons/beauty-line-icon-theme {
++    inherit (plasma5Packages) breeze-icons;
++  };
++
+   bc = callPackage ../tools/misc/bc { };
+ 
+   bdf2psf = callPackage ../tools/misc/bdf2psf { };
