@@ -1,27 +1,21 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_78: 78.4.0 -> 78.8.0
-Date: Fri, 26 Feb 2021 21:06:48 +0000
-Message-ID: <114030.rc583917867@nixpkgs.nixlore.dev>
-In-Reply-To: <114030.rc583909467@nixpkgs.nixlore.dev>
-References: <114030@nixpkgs.nixlore.dev> <114030.rc583909467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ublock-origin: Init at 1.33.2
+Date: Fri, 26 Feb 2021 21:18:04 +0000
+Message-ID: <113976.c786898804@nixpkgs.nixlore.dev>
+In-Reply-To: <113976@nixpkgs.nixlore.dev>
+References: <113976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114030#discussion_r583917867
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113976#issuecomment-786898804
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
-> @@ -96,6 +95,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +    substituteInPlace js/public/StructuredClone.h \
-> +         --replace "class SharedArrayRawBufferRefs {" \
-> +                   "class JS_PUBLIC_API SharedArrayRawBufferRefs {"
-> +  '';
-> +
->    meta = with lib; {
->      description = "Mozilla's JavaScript engine written in C/C++";
->      homepage = "https://developer.mozilla.org/en/SpiderMonkey";
-
-I may change it to https://spidermonkey.dev/
+> For Chromium, another option is to install with a group policy.
+How about ungoogled-chromium? Try
+```
+nix shell -p ungoogled-chromium
+chromium -p $(mktemp -d)
+```
+Ungoogled chromium intentionally disables the webstore, hence it cant turn "cjpalhdlnbpafiamejdnhcphjbkeiagm" into a usable extension. Unless you run normal chromium first, it wont install or update extensions.
