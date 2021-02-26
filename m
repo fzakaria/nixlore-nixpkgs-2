@@ -1,19 +1,15 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mblaze: 1.0 -> 1.1
-Date: Fri, 26 Feb 2021 06:36:32 +0000
-Message-ID: <110079.c786445397@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 06:37:20 +0000
+Message-ID: <110079.merged.1614321440@nixpkgs.nixlore.dev>
 In-Reply-To: <110079@nixpkgs.nixlore.dev>
 References: <110079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110079#issuecomment-786445397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110079
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 110079` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mblaze
+Merged into staging as 475886c20a4ad53f5507bff534d07f0c85d2b177.
