@@ -1,12 +1,12 @@
 From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libjwt: init at 1.12.1
-Date: Fri, 26 Feb 2021 13:16:54 +0000
-Message-ID: <114459.rc583630834@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 13:19:15 +0000
+Message-ID: <114459.rc583632244@nixpkgs.nixlore.dev>
 In-Reply-To: <114459.patch.dcd95747df6e@nixpkgs.nixlore.dev>
 References: <114459@nixpkgs.nixlore.dev> <114459.patch.dcd95747df6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114459#discussion_r583630834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114459#discussion_r583632244
 X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 > +  name = "libjwt-${version}";
+> +  version = "v1.12.1";
 
 ```suggestion
-  pname = "libjwt-${version}";
+  version = "1.12.1";
 ```
