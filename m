@@ -1,31 +1,36 @@
-From: "vlulla" <vlulla@users.noreply.github.com>
+From: "Vijay Lulla" <vijaylulla@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: 4.0.3 -> 4.0.4
-Date: Fri, 26 Feb 2021 22:45:33 +0000
-Message-ID: <114515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: 4.0.3 -> 4.0.4
+Date: Fri, 26 Feb 2021 22:45:34 +0000
+Message-ID: <114515.patch.2c9d7ee3694e@nixpkgs.nixlore.dev>
+In-Reply-To: <114515@nixpkgs.nixlore.dev>
+References: <114515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114515/commits/2c9d7ee3694e0fcc5db9199ce3ff24eeb8cacf4a
 X-GitHub-Login: vlulla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114515
-base-commit: dc82cbaea92a373201656d8fe35adcc25795a930
+ pkgs/applications/science/math/R/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index e41dbb546ea4..34ad499ecb93 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -12,11 +12,11 @@
+ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
+ stdenv.mkDerivation rec {
+-  name = "R-4.0.3";
++  name = "R-4.0.4";
+ 
+   src = fetchurl {
+     url = "https://cran.r-project.org/src/base/R-4/${name}.tar.gz";
+-    sha256 = "03cypg2qf7v9mq9mr9alz9w5y9m5kdgwbc97bp26pyymg253m609";
++    sha256 = "0bl098xcv8v316kqnf43v6gb4kcsv31ydqfm1f7qr824jzb2fgsj";
+   };
+ 
+   dontUseImakeConfigure = true;
