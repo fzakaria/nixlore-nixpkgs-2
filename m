@@ -1,27 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] boost: fix cross-compile support
-Date: Fri, 26 Feb 2021 07:58:46 +0000
-Message-ID: <114411.rc583448224@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 07:59:55 +0000
+Message-ID: <114411.c786479423@nixpkgs.nixlore.dev>
 In-Reply-To: <114411@nixpkgs.nixlore.dev>
 References: <114411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114411#discussion_r583448224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114411#issuecomment-786479423
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/cross-compile-pre-170.patch b/pkgs/development/libraries/boost/cross-compile-pre-170.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> ++++ b/bootstrap.sh
-> +@@ -223,7 +223,7 @@ rm -f config.log
-> + if test "x$BJAM" = x; then
-> +-  $ECHO -n "Building Boost.Build engine with toolset $TOOLSET... "
-> ++  $ECHO -n "Building Boost.Build engine with build cc... "
-> +   pwd=`pwd`
-> +-  (cd "$my_dir/tools/build/src/engine" && ./build.sh "$TOOLSET") > bootstrap.log 2>&1
-> ++  (cd "$my_dir/tools/build/src/engine" && CC="$CC_FOR_BUILD" ./build.sh "$TOOLSET") > bootstrap.log 2>&1
+> @Mic92 Oops, sorry for it. I should rebase before switching merge target... Now rebased.
 
-same question here.
+You can also write `rebase staging` with a leading `/` to make a bot do the rebase.
