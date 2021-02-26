@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3fs: 1.88 -> 1.89
-Date: Fri, 26 Feb 2021 04:58:50 +0000
-Message-ID: <114428.merged.1614315530@nixpkgs.nixlore.dev>
-In-Reply-To: <114428@nixpkgs.nixlore.dev>
-References: <114428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.ckcc-protocol: 1.0.2 -> 1.0.3
+Date: Fri, 26 Feb 2021 04:59:43 +0000
+Message-ID: <114310.merged.1614315583@nixpkgs.nixlore.dev>
+In-Reply-To: <114310@nixpkgs.nixlore.dev>
+References: <114310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114310
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1756c26175835b6aacf3688fc4e9215c47fc2d1a.
+Merged into master as 820754e7cba07d7a56d0cb34e86a1e68771549c9.
