@@ -1,16 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc8.10.x: update cabal-install version to 3.4.0.0
-Date: Fri, 26 Feb 2021 12:15:38 +0000
-Message-ID: <114344.c786612307@nixpkgs.nixlore.dev>
-In-Reply-To: <114344@nixpkgs.nixlore.dev>
-References: <114344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-timeout: remove test
+Date: Fri, 26 Feb 2021 12:35:25 +0000
+Message-ID: <114432.c786621781@nixpkgs.nixlore.dev>
+In-Reply-To: <114432@nixpkgs.nixlore.dev>
+References: <114432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114344#issuecomment-786612307
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114432#issuecomment-786621781
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vladciobanu I am limited on brain power right now. My best guess is waiting until today evening, because I am sure peti will fix it quickly in the stream.
-But maybe I will have a poke at it until then. I’ll try to keep you updated.
+staging-next was merged into master since you've opened this PR, so it can go in master. Thanks!
