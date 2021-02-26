@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXD Virtual-Machine (qemu) mode is not working
-Date: Fri, 26 Feb 2021 05:02:51 +0000
-Message-ID: <114194.c786412699@nixpkgs.nixlore.dev>
-In-Reply-To: <114194@nixpkgs.nixlore.dev>
-References: <114194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.yarn2nix: unbreak build
+Date: Fri, 26 Feb 2021 05:06:16 +0000
+Message-ID: <114418.c786413882@nixpkgs.nixlore.dev>
+In-Reply-To: <114418@nixpkgs.nixlore.dev>
+References: <114418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114194#issuecomment-786412699
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114418#issuecomment-786413882
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed there's this PR which tries to achive the same thing https://github.com/NixOS/nixpkgs/pull/105651
+/rebase haskell-updates
