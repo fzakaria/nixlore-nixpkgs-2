@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabridge, yabridgectl: 3.0.0 -> 3.0.1
-Date: Fri, 26 Feb 2021 17:17:59 +0000
-Message-ID: <114476.c786779609@nixpkgs.nixlore.dev>
-In-Reply-To: <114476@nixpkgs.nixlore.dev>
-References: <114476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libayatana-appindicator: Make multi output
+Date: Fri, 26 Feb 2021 17:19:29 +0000
+Message-ID: <114483.rc583794356@nixpkgs.nixlore.dev>
+In-Reply-To: <114483.patch.33f54b0ecaa1@nixpkgs.nixlore.dev>
+References: <114483@nixpkgs.nixlore.dev> <114483.patch.33f54b0ecaa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114476#issuecomment-786779609
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114483#discussion_r583794356
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114476` at aa3f1bf5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libayatana-appindicator/default.nix b/pkgs/development/libraries/libayatana-appindicator/default.nix
+> @@ -26,12 +26,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +      libdbusmenu-gtk2
+> +      gtk2
+> +    ]
+> +    ++ lib.lists.optionals (gtkVersion == "3") [
+> +      libayatana-indicator-gtk3
+> +      libdbusmenu-gtk3
+> +      gtk3
+> +    ];
 
-  1 package built:
-
-- yabridgectl <https://gist.github.com/082a45b65773ee03e3d8345472116e3f>
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/audio/yabridgectl/default.nix:12:5:
-```
-   |
-12 |     ./libyabridge-from-nix-profiles.patch
-   |     ^
-```
+we have these in Requires so we still need to propagate them `Requires: dbusmenu-glib-0.4 gtk+-3.0`. I'm not sure this is the solution we should take. Changes like this are basically everywhere
