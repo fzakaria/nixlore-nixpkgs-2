@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.parso: 0.8.0 -> 0.8.1
-Date: Fri, 26 Feb 2021 10:17:34 +0000
-Message-ID: <114452.patch.aef5de91e428@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.pex: 2.1.21 -> 2.1.30
+Date: Fri, 26 Feb 2021 10:17:35 +0000
+Message-ID: <114452.patch.84d9299bccf9@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/aef5de91e42802b9adb32f2885165b34a7cd5d11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/84d9299bccf9e7da1154206a5a51fbebf99da85d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/parso/default.nix | 4 ++--
+ pkgs/development/python-modules/pex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
-index f9a87fa5f65f..6eebad4467f0 100644
---- a/pkgs/development/python-modules/parso/default.nix
-+++ b/pkgs/development/python-modules/parso/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+index e65f62c8ff7b..588a27159e8e 100644
+--- a/pkgs/development/python-modules/pex/default.nix
++++ b/pkgs/development/python-modules/pex/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "parso";
--  version = "0.8.0";
-+  version = "0.8.1";
-   disabled = pythonOlder "3.6";
+   pname = "pex";
+-  version = "2.1.21";
++  version = "2.1.30";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2b6db14759c528d857eeb9eac559c2166b2554548af39f5198bdfb976f72aa64";
-+    sha256 = "8519430ad07087d4c997fda3a7918f7cfa27cb58972a8c89c2a0295a1c940e9e";
+-    sha256 = "d580a26da1b342ab2ebbf675ba2bab04e98c4d1aaf2a6fea09f41d68dfc466ba";
++    sha256 = "ac170d656d2083d02048850005415d03d1767087e4f5037bc86defb6b23e712d";
    };
  
-   checkInputs = [ pytestCheckHook ];
+   nativeBuildInputs = [ setuptools ];
