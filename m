@@ -1,15 +1,16 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] plasma5: 5.20 -> 5.21
-Date: Fri, 26 Feb 2021 15:25:56 +0000
-Message-ID: <110536.c786714579@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 15:28:43 +0000
+Message-ID: <110536.c786716214@nixpkgs.nixlore.dev>
 In-Reply-To: <110536@nixpkgs.nixlore.dev>
 References: <110536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110536#issuecomment-786714579
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110536#issuecomment-786716214
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased to nixos-unstable and it seems to be building (takes some time of course). Rebasing on top of nixos-unstable should be fine or is there something required from staging?
+I don't know, mine laptop is running latest commit rebased on master.
+As i can see, unstable already includes needed kdeFrameworks version, so it should work.
