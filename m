@@ -1,76 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ahayworth" <ahayworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.simplejson: 3.17.0 -> 3.17.2
-Date: Fri, 26 Feb 2021 18:24:40 +0000
-Message-ID: <114496.patch.9f1fae053651@nixpkgs.nixlore.dev>
-In-Reply-To: <114496@nixpkgs.nixlore.dev>
-References: <114496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-awair: init at 0.2.1
+Date: Fri, 26 Feb 2021 18:26:11 +0000
+Message-ID: <114470.c786816863@nixpkgs.nixlore.dev>
+In-Reply-To: <114470@nixpkgs.nixlore.dev>
+References: <114470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114496/commits/9f1fae0536514f90d5c110b420c4b0b194042c2c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114470#issuecomment-786816863
+X-GitHub-Login: ahayworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/simplejson/default.nix     | 32 ++++++++-----------
- 1 file changed, 14 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/development/python-modules/simplejson/default.nix b/pkgs/development/python-modules/simplejson/default.nix
-index fe08f5bbe2e5..dd27c02dc874 100644
---- a/pkgs/development/python-modules/simplejson/default.nix
-+++ b/pkgs/development/python-modules/simplejson/default.nix
-@@ -2,39 +2,35 @@
- , buildPythonPackage
- , fetchFromGitHub
- , stdenv
--, pytest
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "simplejson";
--  version = "3.17.0";
-+  version = "3.17.2";
-   doCheck = !stdenv.isDarwin;
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1b1hhh1dia673vhq3jl2br1iqwb9yjii6iak56w96s9972vjbz3z";
-+    sha256 = "sha256-2ZC7aKyUUcth43Ce0j6JdjrJ4gb4QfJDlY2M5TLMQ+o=";
-   };
- 
--  # Package does not need pytest, but its a bit easier debugging.
--  checkInputs = [ pytest ];
--  # Ignore warnings because test does not expect them in stderr
--  # See https://github.com/simplejson/simplejson/issues/241
--  checkPhase = ''
--    PYTHONWARNINGS="ignore" pytest simplejson/tests
--  '';
-+  checkInputs = [ pytestCheckHook ];
- 
--  meta = {
--    description = "A simple, fast, extensible JSON encoder/decoder for Python";
-+  pythonImportsCheck = [ "simplejson" ];
-+
-+  meta = with lib; {
-+    description = "Extensible JSON encoder/decoder for Python";
-     longDescription = ''
--      simplejson is compatible with Python 2.4 and later with no
--      external dependencies.  It covers the full JSON specification
--      for both encoding and decoding, with unicode support.  By
--      default, encoding is done in an encoding neutral fashion (plain
--      ASCII with \uXXXX escapes for unicode characters).
-+      simplejson covers the full JSON specification for both encoding
-+      and decoding, with unicode support. By default, encoding is done
-+      in an encoding neutral fashion (plain ASCII with \uXXXX escapes
-+      for unicode characters).
-     '';
-     homepage = "https://github.com/simplejson/simplejson";
--    license = with lib.licenses; [ mit afl21 ];
-+    license = with licenses; [ mit afl21 ];
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+@fabaff I've published 0.2.2 which switches to poetry-core, if you'd prefer to use that instead!
