@@ -1,52 +1,38 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.cabal-install: Fix build for 3.4.0.0
-Date: Fri, 26 Feb 2021 15:08:21 +0000
-Message-ID: <114469.patch.1444504e4bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <114469@nixpkgs.nixlore.dev>
-References: <114469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.python-awair: init at 0.2.1
+Date: Fri, 26 Feb 2021 15:12:43 +0000
+Message-ID: <114470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114469/commits/1444504e4bcb3adb6b1c6db469469e7801fde1fe
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can‘t use overrideScope with random because that would touch a lot of
-tests and cause build failures.  So I try to do the overrides manually.
----
- .../configuration-ghc-8.10.x.nix              | 21 +++++++------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+###### Motivation for this change
+Python library for the Awair API
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 60d3f4232464..5e39a8047bd8 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -42,20 +42,13 @@ self: super: {
-   unix = null;
-   xhtml = null;
- 
--  # The proper 3.2.0.0 release does not compile with ghc-8.10.1, so we take the
--  # hitherto unreleased next version from the '3.2' branch of the upstream git
--  # repository for the time being.
--  cabal-install = assert super.cabal-install.version == "3.2.0.0";
--                  overrideCabal super.cabal-install (drv: {
--    postUnpack = "sourceRoot+=/cabal-install; echo source root reset to $sourceRoot";
--    version = "3.2.0.0-git";
--    editedCabalFile = null;
--    src = pkgs.fetchgit {
--      url = "git://github.com/haskell/cabal.git";
--      rev = "9bd4cc0591616aeae78e17167338371a2542a475";
--      sha256 = "005q1shh7vqgykkp72hhmswmrfpz761x0q0jqfnl3wqim4xd9dg0";
--    };
--  });
-+  cabal-install = super.cabal-install.override {
-+    Cabal = super.Cabal_3_4_0_0;
-+    hackage-security = super.hackage-security.override { Cabal = super.Cabal_3_4_0_0; };
-+    # Usung dontCheck to break test dependency cycles
-+    edit-distance = dontCheck (super.edit-distance.override { random = super.random_1_2_0; });
-+    random = super.random_1_2_0;
-+  };
- 
-   # Jailbreak to fix the build.
-   base-noprelude = doJailbreak super.base-noprelude;
+https://github.com/ahayworth/python_awair
+
+Switch to `poetry-core` [suggested](https://github.com/ahayworth/python_awair/pull/22) to upstream.
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114470
+base-commit: 9c8fcd6146cd45da1c72ee828cbbac0af413f4ef
