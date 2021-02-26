@@ -1,25 +1,31 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beauty-line-icon-theme: init at 0.0.1
-Date: Fri, 26 Feb 2021 17:04:33 +0000
-Message-ID: <114436.rc583785188@nixpkgs.nixlore.dev>
-In-Reply-To: <114436.rc583780910@nixpkgs.nixlore.dev>
-References: <114436@nixpkgs.nixlore.dev> <114436.rc583780910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libayatana-appindicator: Make multi output
+Date: Fri, 26 Feb 2021 17:04:54 +0000
+Message-ID: <114483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114436#discussion_r583785188
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114483
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/beauty-line-icon-theme/default.nix b/pkgs/data/icons/beauty-line-icon-theme/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, stdenv, gtk3, gnome-icon-theme, hicolor-icon-theme }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname   = "BeautyLine";
-> +  version = "0.0.1";
-> +
-> +  src = builtins.fetchTarball {
+Gtk dev outputs ends up in the runtime closure.
 
-why? If I may ask
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114483
+base-commit: fee35d4d30644c52d19e8148e5d8f6ea1be19687
