@@ -1,31 +1,65 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gst_1_all.gst-plugins-{bad,good}: Remove gstreamer dev output from closures
-Date: Fri, 26 Feb 2021 17:10:59 +0000
-Message-ID: <114486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gst_1_all.gst-plugins-good: Remove gstreamer dev output from closure
+Date: Fri, 26 Feb 2021 17:11:00 +0000
+Message-ID: <114486.patch.f55a0a749c96@nixpkgs.nixlore.dev>
+In-Reply-To: <114486@nixpkgs.nixlore.dev>
+References: <114486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114486/commits/f55a0a749c9639b1a330212cb22de242e8a8c451
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces the run time closure.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114486
-base-commit: 24e89ccb7576b945df72681075ef2428b4ea391c
+ pkgs/development/libraries/gstreamer/default.nix      | 2 +-
+ pkgs/development/libraries/gstreamer/good/default.nix | 8 ++++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+index 1fdd67d836e7..8a931e0e7ef0 100644
+--- a/pkgs/development/libraries/gstreamer/default.nix
++++ b/pkgs/development/libraries/gstreamer/default.nix
+@@ -7,7 +7,7 @@ rec {
+ 
+   gst-plugins-base = callPackage ./base { inherit gstreamer; };
+ 
+-  gst-plugins-good = callPackage ./good { inherit gst-plugins-base; };
++  gst-plugins-good = callPackage ./good { inherit gstreamer gst-plugins-base; };
+ 
+   gst-plugins-bad = callPackage ./bad { inherit gst-plugins-base; };
+ 
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 3ab25863a808..8c0702a455c9 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -42,6 +42,8 @@
+ , xorg
+ , libgudev
+ , wavpack
++, gstreamer
++, removeReferencesTo
+ }:
+ 
+ assert gtkSupport -> gtk3 != null;
+@@ -68,6 +70,7 @@ stdenv.mkDerivation rec {
+     ninja
+     gettext
+     nasm
++    removeReferencesTo
+   ] ++ optionals stdenv.isLinux [
+     wayland-protocols
+   ];
+@@ -147,6 +150,11 @@ stdenv.mkDerivation rec {
+       scripts/extract-release-date-from-doap-file.py
+   '';
+ 
++  # Remove references to gstreamer.dev
++  postInstall = ''
++    remove-references-to -t ${gstreamer.dev} $out/lib/gstreamer-1.0/libgstrtpmanager.so
++  '';
++
+   NIX_LDFLAGS = [
+     # linking error on Darwin
+     # https://github.com/NixOS/nixpkgs/pull/70690#issuecomment-553694896
