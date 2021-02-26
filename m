@@ -1,20 +1,24 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabridge, yabridgectl: 3.0.0 -> 3.0.1
-Date: Fri, 26 Feb 2021 16:21:23 +0000
-Message-ID: <114476.c786746817@nixpkgs.nixlore.dev>
-In-Reply-To: <114476@nixpkgs.nixlore.dev>
-References: <114476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-credential-gopass: init at 1.12.0
+Date: Fri, 26 Feb 2021 16:21:36 +0000
+Message-ID: <114457.rc583756527@nixpkgs.nixlore.dev>
+In-Reply-To: <114457.patch.2700fd73aa49@nixpkgs.nixlore.dev>
+References: <114457@nixpkgs.nixlore.dev> <114457.patch.2700fd73aa49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114476#issuecomment-786746817
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#discussion_r583756527
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
+> @@ -0,0 +1,43 @@
+> +{ lib
+> +, makeWrapper
+> +, buildGoModule
+> +, fetchFromGitHub
+> +, installShellFiles
 
-  2 packages built:
-
-- yabridge
-- yabridgectl
+```suggestion
+```
