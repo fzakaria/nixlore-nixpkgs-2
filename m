@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] elasticmq-server: 0.14.6 -> 1.2.0, add passthru.tests
-Date: Fri, 26 Feb 2021 17:38:13 +0000
-Message-ID: <97299.rc583805866@nixpkgs.nixlore.dev>
-In-Reply-To: <97299.patch.0fec93a3a55b@nixpkgs.nixlore.dev>
-References: <97299@nixpkgs.nixlore.dev> <97299.patch.0fec93a3a55b@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 21:47:43 +0000
+Message-ID: <97299.rc583936665@nixpkgs.nixlore.dev>
+In-Reply-To: <97299.rc583805866@nixpkgs.nixlore.dev>
+References: <97299@nixpkgs.nixlore.dev> <97299.rc583805866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97299#discussion_r583805866
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97299#discussion_r583936665
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.tests.elasticmqTest = import ./elasticmq-test.nix {
 > +    inherit elasticmq-server runCommand python3Packages writeText;
 
-Why not add it as is, without the whole `let in` thing?
+What reference to the `elasticmq-server` package would it use in that case?
