@@ -1,27 +1,27 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dirdiff: init at 2.1
-Date: Fri, 26 Feb 2021 02:45:51 +0000
-Message-ID: <113177.rc583346820@nixpkgs.nixlore.dev>
-In-Reply-To: <113177.rc583216374@nixpkgs.nixlore.dev>
-References: <113177@nixpkgs.nixlore.dev> <113177.rc583216374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildRustPackage: factor out cargoCheckHook and cargoInstallHook
+Date: Fri, 26 Feb 2021 06:18:09 +0000
+Message-ID: <113193.rc583407663@nixpkgs.nixlore.dev>
+In-Reply-To: <113193.rc582500899@nixpkgs.nixlore.dev>
+References: <113193@nixpkgs.nixlore.dev> <113193.rc582500899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113177#discussion_r583346820
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113193#discussion_r583407663
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/dirdiff/default.nix b/pkgs/tools/text/dirdiff/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+> @@ -0,0 +1,41 @@
 > [...]
 > +
-> +let
-> +  pname = "dirdiff";
-> +  version = "2.1";
-> +in
+> +    if [[ -z ${dontUseCargoParallelTests-} ]]; then
+> +        threads=$NIX_BUILD_CORES
+> +    else
+> +        threads=1
+> +    fi
 > +
-> +stdenv.mkDerivation {
-> +  inherit pname version;
+> +    argstr="--${cargoBuildType} --target @rustTargetPlatformSpec@ --frozen";
 
-Done.
+I agree, it's an oversight. I'll do a PR that fixes this.
