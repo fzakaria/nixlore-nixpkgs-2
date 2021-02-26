@@ -1,25 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.38 -> 2.1.40
-Date: Fri, 26 Feb 2021 10:39:00 +0000
-Message-ID: <114448.r599452602@nixpkgs.nixlore.dev>
-In-Reply-To: <114448@nixpkgs.nixlore.dev>
-References: <114448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc10: Pass langJit to preConfigure
+Date: Fri, 26 Feb 2021 10:45:28 +0000
+Message-ID: <114451.c786567949@nixpkgs.nixlore.dev>
+In-Reply-To: <114451@nixpkgs.nixlore.dev>
+References: <114451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114448#pullrequestreview-599452602
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114451#issuecomment-786567949
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-anki: -> anki-bin:
-
-Works fine.
-
-Result of `nixpkgs-review pr 114448` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- anki-bin
+This has no impact on Linux and only rebuids `libgccjit` on Darwin and is very likely to fix the problem given that the same fix worked for `gcc9` and was just overlooked for `gcc10`.
