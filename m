@@ -1,418 +1,167 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] gerbil-support: easy override of gerbil packages using POP
-Date: Fri, 26 Feb 2021 09:47:31 +0000
-Message-ID: <114449.patch.d784939f5e36@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] gambit-unstable: 2020-09-20 -> 2021-06-16
+Date: Fri, 26 Feb 2021 09:47:32 +0000
+Message-ID: <114449.patch.23a2a5dbcebb@nixpkgs.nixlore.dev>
 In-Reply-To: <114449@nixpkgs.nixlore.dev>
 References: <114449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449/commits/d784939f5e36635fd55064089287c8791b2bbef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449/commits/23a2a5dbcebb53c2c5da28e230f00c61a15e2d1d
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an indirection between gerbil package parameters and nix packages
-computed from those parameters, so overlays can easily override the former.
-
-Use POP to override packages when the sha256 doesn't match.
-
-Run unit-tests of gerbil packages (not integration tests).
-
-Fix binaries for gerbil packages.
-
-Fix support for gerbil packages including binaries.
 ---
- pkgs/development/compilers/gerbil/build.nix   |   6 +-
- .../compilers/gerbil/gerbil-crypto.nix        |   6 +-
- .../compilers/gerbil/gerbil-ethereum.nix      |   6 +-
- .../compilers/gerbil/gerbil-libp2p.nix        |   6 +-
- .../compilers/gerbil/gerbil-persist.nix       |   6 +-
- .../compilers/gerbil/gerbil-poo.nix           |  10 +-
- .../compilers/gerbil/gerbil-support.nix       | 166 +++++++++++++-----
- .../compilers/gerbil/gerbil-utils.nix         |   6 +-
- .../compilers/gerbil/smug-gerbil.nix          |   6 +-
- 9 files changed, 148 insertions(+), 70 deletions(-)
+ pkgs/development/compilers/gambit/build.nix   | 18 ++++++++-----
+ .../compilers/gambit/gambit-support.nix       | 26 +++++++++++--------
+ .../development/compilers/gambit/unstable.nix | 10 ++++---
+ 3 files changed, 32 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
-index 3d2fd7551e67..be6e7bf712cb 100644
---- a/pkgs/development/compilers/gerbil/build.nix
-+++ b/pkgs/development/compilers/gerbil/build.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     grep -Fl '#!/usr/bin/env' `find . -type f -executable` | while read f ; do
-       substituteInPlace "$f" --replace '#!/usr/bin/env' '#!${coreutils}/bin/env' ;
-     done ;
--'';
-+  '';
+diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+index d67e0053bbac..35d66f67829a 100644
+--- a/pkgs/development/compilers/gambit/build.nix
++++ b/pkgs/development/compilers/gambit/build.nix
+@@ -1,5 +1,5 @@
+ { gccStdenv, lib, git, openssl, autoconf, pkgs, makeStaticLibraries, gcc, coreutils, gnused, gnugrep,
+-  src, version, git-version,
++  src, version, git-version, stampYmd ? 0, stampHms ? 0,
+   gambit-support, optimizationSetting ? "-O1", gambit-params ? pkgs.gambit-support.stable-params }:
  
- ## TODO: make static compilation work.
- ## For that, get all the packages below to somehow expose static libraries,
-@@ -92,8 +92,8 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Gerbil Scheme";
-     homepage    = "https://github.com/vyzo/gerbil";
--    license     = lib.licenses.lgpl21; # also asl20, like Gambit
--    # NB regarding platforms: regularly tested on Linux, only occasionally on macOS.
-+    license     = lib.licenses.lgpl21Only; # dual, also asl20, like Gambit
-+    # NB regarding platforms: regularly tested on Linux and on macOS.
-     # Please report success and/or failure to fare.
-     platforms   = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ fare ];
-diff --git a/pkgs/development/compilers/gerbil/gerbil-crypto.nix b/pkgs/development/compilers/gerbil/gerbil-crypto.nix
-index 12f4726f1c62..b519952b0f6d 100644
---- a/pkgs/development/compilers/gerbil/gerbil-crypto.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-crypto.nix
-@@ -1,6 +1,5 @@
- { pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
--
--gerbil-support.gerbilPackage {
-+{
-   pname = "gerbil-crypto";
-   version = "unstable-2020-08-01";
-   git-version = "0.0-6-ga228862";
-@@ -11,7 +10,8 @@ gerbil-support.gerbilPackage {
-   gambit-params = gambit-support.unstable-params;
-   version-path = "version";
-   softwareName = "Gerbil-crypto";
--  src = fetchFromGitHub {
-+  pre-src = {
-+    fun = fetchFromGitHub;
-     owner = "fare";
-     repo = "gerbil-crypto";
-     rev = "a22886260849ec92c3a34bfeedc1574e41e49e33";
-diff --git a/pkgs/development/compilers/gerbil/gerbil-ethereum.nix b/pkgs/development/compilers/gerbil/gerbil-ethereum.nix
-index e498818d2e61..231162ede913 100644
---- a/pkgs/development/compilers/gerbil/gerbil-ethereum.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-ethereum.nix
-@@ -1,6 +1,5 @@
- { pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
--
--gerbil-support.gerbilPackage {
-+{
-   pname = "gerbil-ethereum";
-   version = "unstable-2020-10-18";
-   git-version = "0.0-26-gf27ada8";
-@@ -12,7 +11,8 @@ gerbil-support.gerbilPackage {
-   gambit-params = gambit-support.unstable-params;
-   version-path = "version";
-   softwareName = "Gerbil-ethereum";
--  src = fetchFromGitHub {
-+  pre-src = {
-+    fun = fetchFromGitHub;
-     owner = "fare";
-     repo = "gerbil-ethereum";
-     rev = "f27ada8e7f4de4f8fbdfede9fe055914b254d8e7";
-diff --git a/pkgs/development/compilers/gerbil/gerbil-libp2p.nix b/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
-index 336f5af89c3b..78ca2a113a81 100644
---- a/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
-@@ -1,6 +1,5 @@
- { pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
--
--gerbil-support.gerbilPackage {
-+{
-   pname = "gerbil-libp2p";
-   version = "unstable-2018-12-27";
-   git-version = "2376b3f";
-@@ -11,7 +10,8 @@ gerbil-support.gerbilPackage {
-   gambit-params = gambit-support.unstable-params;
-   version-path = "version";
-   softwareName = "Gerbil-libp2p";
--  src = fetchFromGitHub {
-+  pre-src = {
-+    fun = fetchFromGitHub;
-     owner = "vyzo";
-     repo = "gerbil-libp2p";
-     rev = "2376b3f39cee04dd4ec455c8ea4e5faa93c2bf88";
-diff --git a/pkgs/development/compilers/gerbil/gerbil-persist.nix b/pkgs/development/compilers/gerbil/gerbil-persist.nix
-index 74485c19c2d0..b9d19dc3711d 100644
---- a/pkgs/development/compilers/gerbil/gerbil-persist.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-persist.nix
-@@ -1,6 +1,5 @@
- { pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
--
--gerbil-support.gerbilPackage {
-+{
-   pname = "gerbil-persist";
-   version = "unstable-2020-08-31";
-   git-version = "0.0-8-gd211390";
-@@ -11,7 +10,8 @@ gerbil-support.gerbilPackage {
-   gambit-params = gambit-support.unstable-params;
-   version-path = "version";
-   softwareName = "Gerbil-persist";
--  src = fetchFromGitHub {
-+  pre-src = {
-+    fun = fetchFromGitHub;
-     owner = "fare";
-     repo = "gerbil-persist";
-     rev = "d211390c8a199cf2b8c7400cd98977524e960015";
-diff --git a/pkgs/development/compilers/gerbil/gerbil-poo.nix b/pkgs/development/compilers/gerbil/gerbil-poo.nix
-index c6580ea0c77a..fd9878015509 100644
---- a/pkgs/development/compilers/gerbil/gerbil-poo.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-poo.nix
-@@ -1,17 +1,17 @@
- { pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
--
--gerbil-support.gerbilPackage {
--  pname = "gerbil-ethereum";
-+{
-+  pname = "gerbil-poo";
-+  gerbil-package = "clan/poo";
-   version = "unstable-2020-10-17";
-   git-version = "0.0-35-g44d490d";
--  gerbil-package = "clan/poo";
-   gerbil = gerbil-unstable;
-   gerbilInputs = with gerbil-support.gerbilPackages-unstable; [gerbil-utils gerbil-crypto];
-   buildInputs = [];
-   gambit-params = gambit-support.unstable-params;
-   version-path = "version";
-   softwareName = "Gerbil-POO";
--  src = fetchFromGitHub {
-+  pre-src = {
-+    fun = fetchFromGitHub;
-     owner = "fare";
-     repo = "gerbil-poo";
-     rev = "44d490d95b9d1b5d54eaedf2602419af8e086837";
-diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
-index 9cb9954544c7..241a425f2135 100644
---- a/pkgs/development/compilers/gerbil/gerbil-support.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-support.nix
-@@ -1,53 +1,113 @@
--{ pkgs, lib, gccStdenv, callPackage, fetchFromGitHub }:
--# See ../gambit/build.nix regarding gccStdenv
--
--rec {
--  # Gerbil libraries
--  gerbilPackages-unstable = {
--    gerbil-libp2p = callPackage ./gerbil-libp2p.nix { };
--    gerbil-utils = callPackage ./gerbil-utils.nix { };
--    gerbil-crypto = callPackage ./gerbil-crypto.nix { };
--    gerbil-poo = callPackage ./gerbil-poo.nix { };
--    gerbil-persist = callPackage ./gerbil-persist.nix { };
--    gerbil-ethereum = callPackage ./gerbil-ethereum.nix { };
--    smug-gerbil = callPackage ./smug-gerbil.nix { };
--  };
-+{ pkgs, lib, callPackage, ... }:
-+
-+let POP = lib.POP; in
-+with POP;
-+
-+selfPop (gerbil-support: with gerbil-support; {
-+  inherit POP;
-+
-+  prePackages-unstable =
-+    let pks = [ ./gerbil-libp2p.nix ./smug-gerbil.nix
-+                ./gerbil-utils.nix ./gerbil-crypto.nix ./gerbil-poo.nix
-+                ./gerbil-persist.nix ./gerbil-ethereum.nix ];
-+        call = pkg: callPackage pkg (unpop prePackage-defaults);
-+        pkgName = pkg: lib.removeSuffix ".nix" (baseNameOf pkg);
-+        f = pkg: { name = pkgName pkg; value = call pkg; }; in
-+    builtins.listToAttrs (map f pks);
-+
-+  prePackage-defaults = pop { defaults = {
-+    gerbil = pkgs.gerbil-unstable;
-+    gambit-params = pkgs.gambit-support.unstable-params;
-+    gerbilPackages = gerbilPackages-unstable;
-+    git-version = "";
-+    version-path = "";
-+    gerbilInputs = [];
-+    buildInputs = [];
-+    buildScript = "./build.ss";
-+    postInstall = "";
-+    softwareName = "";
-+  };};
-+
-+  gerbilPackages-unstable =
-+    builtins.mapAttrs (_: gerbilPackage) (unpop prePackages-unstable);
-+
-+  resolve-pre-src = pre-src: pre-src.fun (removeAttrs pre-src ["fun"]);
-+
-+  gerbilVersionFromGit = pkg:
-+    let version-path = "${pkg.passthru.pre-pkg.version-path}.ss"; in
-+    if builtins.pathExists version-path then
-+      let m =
-+        builtins.match "\\(import :clan/versioning.*\\)\n\\(register-software \"([-_.A-Za-z0-9]+)\" \"([-_.A-Za-z0-9]+)\"\\) ;; ([-0-9]+)\n"
-+          (builtins.readFile version-path); in
-+          { version = builtins.elemAt m 2; git-version = builtins.elemAt m 1; }
-+     else { version = "0.0";
-+            git-version = let gitpath = "${toString pkg.src}/.git"; in
-+              if builtins.pathExists gitpath then lib.commitIdFromGitRepo gitpath else "0"; };
-+
-+  gerbilSkippableFiles = [".git" ".build" ".build_outputs" "run" "result" "dep" "BLAH"
-+                          "version.ss" "tmp.nix"];
-+
-+  gerbilSourceFilter = path: type:
-+    let baseName = baseNameOf path; in
-+      ! (builtins.elem baseName gerbilSkippableFiles || lib.hasSuffix "~" baseName);
-+
-+  gerbilFilterSource = builtins.filterSource gerbilSourceFilter;
+ # Note that according to a benchmark run by Marc Feeley on May 2018,
+@@ -26,6 +26,7 @@ gccStdenv.mkDerivation rec {
+   bootstrap = gambit-support.gambit-bootstrap;
  
-   # Use this function in any package that uses Gerbil libraries, to define the GERBIL_LOADPATH.
-   gerbilLoadPath =
--    gerbilInputs : builtins.concatStringsSep ":" (map (x : x + "/gerbil/lib") gerbilInputs);
-+    gerbilInputs: builtins.concatStringsSep ":" (map (x: x + "/gerbil/lib") gerbilInputs);
+   nativeBuildInputs = [ git autoconf ];
 +
-+  path-src = path: { fun = _: path; };
-+
-+  view = lib.debug.traceSeqN 4;
-+
-+  sha256-of-pre-src = pre-src: if pre-src ? sha256 then pre-src.sha256 else "none";
-+
-+  overrideSrcIfShaDiff = name: new-pre-src: super:
-+    let old-sha256 = sha256-of-pre-src super.${name}.pre-src;
-+        new-sha256 = sha256-of-pre-src new-pre-src; in
-+    if old-sha256 == new-sha256 then {} else
-+    view "Overriding ${name} old-sha256: ${old-sha256} new-sha256: ${new-sha256}"
-+    { ${name} = kxPop super.${name} {
-+        pre-src = new-pre-src;
-+        version = "override";
-+        git-version = if new-pre-src ? rev then lib.substring 0 7 new-pre-src.rev else "unknown";};};
-+
-+  pkgsOverrideGerbilPackageSrc = name: pre-src: pkgs: super: {
-+    gerbil-support = extendPop super.gerbil-support (_: super: {
-+      prePackages-unstable = extendPop super.prePackages-unstable (_:
-+        overrideSrcIfShaDiff name pre-src);});};
+   # TODO: if/when we can get all the library packages we depend on to have static versions,
+   # we could use something like (makeStaticLibraries openssl) to enable creation
+   # of statically linked binaries by gsc.
+@@ -43,7 +44,9 @@ gccStdenv.mkDerivation rec {
+     "--enable-shared"
+     "--enable-absolute-shared-libs" # Yes, NixOS will want an absolute path, and fix it.
+     "--enable-openssl"
++    "--enable-default-compile-options='(compactness 9)'" # Make life easier on the JS backend
+     "--enable-default-runtime-options=${gambit-params.defaultRuntimeOptions}"
++    # "--enable-rtlib-debug" # used by Geiser, but only on recent-enough gambit, and messes js runtime
+     # "--enable-debug" # Nope: enables plenty of good stuff, but also the costly console.log
+     # "--enable-multiple-versions" # Nope, NixOS already does version multiplexing
+     # "--enable-guide"
+@@ -58,9 +61,9 @@ gccStdenv.mkDerivation rec {
+     # "--enable-coverage"
+     # "--enable-inline-jumps"
+     # "--enable-char-size=1" # default is 4
+-  ] ++
+-    # due not enable poll on darwin due to https://github.com/gambit/gambit/issues/498
+-    lib.optional (!gccStdenv.isDarwin) "--enable-poll";
++  ] ++ gambit-params.extraOptions
++    # Do not enable poll on darwin due to https://github.com/gambit/gambit/issues/498
++    ++ lib.optional (!gccStdenv.isDarwin) "--enable-poll";
  
-   # Use this function to create a Gerbil library. See gerbil-utils as an example.
--  gerbilPackage = {
--    pname, version, src, meta, gerbil-package,
--    git-version ? "", version-path ? "",
--    gerbil ? pkgs.gerbil-unstable,
--    gambit-params ? pkgs.gambit-support.stable-params,
--    gerbilInputs ? [],
--    buildInputs ? [],
--    buildScript ? "./build.ss",
--    softwareName ? ""} :
--    let buildInputs_ = buildInputs; in
--    gccStdenv.mkDerivation rec {
--      inherit src meta pname version;
--      passthru = { inherit gerbil-package version-path ;};
-+  gerbilPackage = prePackage:
-+    let pre-pkg = mergePops [prePackage prePackage-defaults];
-+        inherit (pre-pkg) pname version pre-src git-version meta
-+          softwareName gerbil-package version-path gerbil gambit-params
-+          gerbilInputs buildInputs buildScript postInstall;
-+        buildInputs_ = buildInputs; in
-+    pkgs.gccStdenv.mkDerivation rec { # See ../gambit/build.nix regarding why we use gccStdenv
-+      inherit meta pname version postInstall;
-+      passthru = {
-+        inherit pre-pkg;
-+      };
-+      src = resolve-pre-src pre-src;
-       buildInputs = [ gerbil ] ++ gerbilInputs ++ buildInputs_;
-       postPatch = ''
-         set -e ;
--        if [ -n "${version-path}.ss" ] ; then
--          echo -e '(import :clan/versioning${builtins.concatStringsSep ""
--                     (map (x : lib.optionalString (x.passthru.version-path != "")
--                               " :${x.passthru.gerbil-package}/${x.passthru.version-path}")
-+        ${lib.optionalString (version-path != "")
-+          ''echo -e '(import :clan/versioning${builtins.concatStringsSep ""
-+                     (map (x: let px = x.passthru.pre-pkg; in
-+                              lib.optionalString (px.version-path != "")
-+                                " :${px.gerbil-package}/${px.version-path}")
-                           gerbilInputs)
--                     })\n(register-software "${softwareName}" "v${git-version}")\n' > "${passthru.version-path}.ss"
--        fi
-+                     })\n(register-software "${softwareName}" "v${git-version}")\n' > "${version-path}.ss"''}
-         patchShebangs . ;
-       '';
+   configurePhase = ''
+     export CC=${gccStdenv.cc}/bin/${gccStdenv.cc.targetPrefix}gcc \
+@@ -71,13 +74,14 @@ gccStdenv.mkDerivation rec {
+            XMKMF=${coreutils}/bin/false
+     unset CFLAGS LDFLAGS LIBS CPPFLAGS CXXFLAGS
  
-       postConfigure = ''
-         export GERBIL_BUILD_CORES=$NIX_BUILD_CORES
-         export GERBIL_PATH=$PWD/.build
--        export GERBIL_LOADPATH=${gerbilLoadPath gerbilInputs}
-+        export GERBIL_LOADPATH=${gerbilLoadPath (["$out"] ++ gerbilInputs)}
-         ${pkgs.gambit-support.export-gambopt gambit-params}
-       '';
+-    ${gambit-params.fix-stamp git-version}
++    ${gambit-params.fixStamp git-version stampYmd stampHms}
  
-@@ -59,18 +119,36 @@ rec {
+     ./configure --prefix=$out/gambit ${builtins.concatStringsSep " " configureFlags}
  
-       installPhase = ''
-         runHook preInstall
--        mkdir -p $out/gerbil/lib
--        cp -fa .build/lib $out/gerbil/
--        bins=(.build/bin/*)
--        if [ 0 -lt ''${#bins} ] ; then
--          cp -fa .build/bin $out/gerbil/
--          mkdir $out/bin
--          cd $out/bin
--          ln -s ../gerbil/bin/* .
-+        mkdir -p $out/gerbil
-+        cp -fa .build/* $out/gerbil/
-+        if [[ -d $out/gerbil/bin ]] ; then
-+          ( cd $out/gerbil
-+            bins=$(find ../gerbil/bin -type f)
-+            if [[ -n $bins ]] ; then
-+              ( mkdir -p ../bin
-+                cd ..
-+                ln -s $bins bin
-+              )
-+            fi
-+          )
-         fi
-         runHook postInstall
-       '';
+     # OS-specific paths are hardcoded in ./configure
+     substituteInPlace config.status \
+-      --replace "/usr/local/opt/openssl@1.1" "${openssl.out}" \
++      ${lib.optionalString (gccStdenv.isDarwin && !gambit-params.stable)
++         ''--replace "/usr/local/opt/openssl@1.1" "${openssl.out}"''} \
+       --replace "/usr/local/opt/openssl" "${openssl.out}"
  
-       dontFixup = true;
-+
-+      checkPhase = ''
-+        runHook preCheck
-+        if [[ -f unit-tests.ss ]] ; then
-+          export GERBIL_APPLICATION_HOME=$PWD
-+          ./unit-tests.ss version
-+          ./unit-tests.ss
-+        else
-+          echo "No gerbil-utils style unit-tests.ss detected for ${pname} ${version}.";
-+        fi
-+        runHook postCheck
-+      '';
-+
-+      doCheck = true;
-     };
--}
-+})
-diff --git a/pkgs/development/compilers/gerbil/gerbil-utils.nix b/pkgs/development/compilers/gerbil/gerbil-utils.nix
-index 6d89e1181f2d..9a31b6a96c74 100644
---- a/pkgs/development/compilers/gerbil/gerbil-utils.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-utils.nix
-@@ -1,6 +1,5 @@
- { lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
--
--gerbil-support.gerbilPackage {
-+{
-   pname = "gerbil-utils";
-   version = "unstable-2020-10-18";
-   git-version = "0.2-36-g8b481b7";
-@@ -9,7 +8,8 @@ gerbil-support.gerbilPackage {
+     ./config.status
+@@ -97,7 +101,7 @@ gccStdenv.mkDerivation rec {
+ 
+     # Now use the bootstrap compiler to build the real thing!
+     make -j$NIX_BUILD_CORES from-scratch
+-    ${lib.optionalString gambit-params.modules "make -j$NIX_BUILD_CORES modules"}
++    ${lib.optionalString gambit-params.modules "make -j$NIX_BUILD_CORES -k modules || :"}
+   '';
+ 
+   postInstall = ''
+diff --git a/pkgs/development/compilers/gambit/gambit-support.nix b/pkgs/development/compilers/gambit/gambit-support.nix
+index be745367ec03..ca2acaeeab72 100644
+--- a/pkgs/development/compilers/gambit/gambit-support.nix
++++ b/pkgs/development/compilers/gambit/gambit-support.nix
+@@ -5,35 +5,39 @@ rec {
+     stable = true;
+     defaultRuntimeOptions = "f8,-8,t8";
+     buildRuntimeOptions = "f8,-8,t8";
+-    fix-stamp = git-version : "";
+-    targets = "java,js,php,python,ruby";
++    fixStamp = _:_:_: "";
++    targets = "js"; # arm,java,js,php,python,riscv-32,riscv-64,ruby,x86,x86-64
+     modules = false;
++    extraOptions = [];
+   };
+ 
+   unstable-params = {
+     stable = false;
+     defaultRuntimeOptions = "iL,fL,-L,tL";
+     buildRuntimeOptions = "i8,f8,-8,t8";
+-    fix-stamp = git-version : ''
++    fixStamp = git-version: stampYmd: stampHms: ''
+       substituteInPlace configure \
+         --replace "$(grep '^PACKAGE_VERSION=.*$' configure)" 'PACKAGE_VERSION="v${git-version}"' \
+         --replace "$(grep '^PACKAGE_STRING=.*$' configure)" 'PACKAGE_STRING="Gambit v${git-version}"' ;
++      substituteInPlace include/makefile.in \
++        --replace "echo > stamp.h;" "(echo '#define ___STAMP_VERSION \"${git-version}\"'; echo '#define ___STAMP_YMD ${toString stampYmd}'; echo '#define ___STAMP_HMS ${toString stampHms}';) > stamp.h;";
+     '';
+-    targets = "arm,java,js,php,python,riscv-32,riscv-64,ruby,x86,x86-64"; # eats 100% cpu on _digest
+-    modules = false;
++    targets = "js"; # arm,java,js,php,python,riscv-32,riscv-64,ruby,x86,x86-64
++    modules = true;
++    extraOptions = ["--enable-c-opt-rts=-O2"];
+   };
+ 
+   export-gambopt = params : "export GAMBOPT=${params.buildRuntimeOptions} ;";
+ 
+   gambit-bootstrap = import ./bootstrap.nix ( pkgs );
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Optimizing Scheme to C compiler";
+     homepage    = "http://gambitscheme.org";
+-    license     = lib.licenses.lgpl21; # dual, also asl20
+-    # NB regarding platforms: continuously tested on Linux,
+-    # tested on macOS once in a while, *should* work everywhere.
+-    platforms   = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ thoughtpolice raskin fare ];
++    license     = licenses.lgpl21Only; # dual, also asl20
++    # NB regarding platforms: continuously tested on Linux x86_64 and regularly tested on macOS x86_64.
++    # *should* work everywhere.
++    platforms   = platforms.unix;
++    maintainers = with maintainers; [ thoughtpolice raskin fare ];
+   };
+ }
+diff --git a/pkgs/development/compilers/gambit/unstable.nix b/pkgs/development/compilers/gambit/unstable.nix
+index a689991a1e13..b65f94a51d48 100644
+--- a/pkgs/development/compilers/gambit/unstable.nix
++++ b/pkgs/development/compilers/gambit/unstable.nix
+@@ -1,13 +1,15 @@
+ { callPackage, fetchFromGitHub, gambit-support }:
+ 
+ callPackage ./build.nix {
+-  version = "unstable-2020-09-20";
+-  git-version = "4.9.3-1234-g6acd87df";
++  version = "unstable-2021-06-16";
++  git-version = "4.9.3-1447-gc0753ff1";
++  stampYmd = 20210616;
++  stampHms = 032740;
+   src = fetchFromGitHub {
+     owner = "feeley";
+     repo = "gambit";
+-    rev = "6acd87dfa95bfca33082a431e72f023345dc07ee";
+-    sha256 = "0a3dy4ij8hzlp3sjam4b6dp6yvyz5d7g2x784qm3gp89fi2ck56r";
++    rev = "c0753ff127baefebd00193a135f48f18c59c496a";
++    sha256 = "0d46hdmw6v7pvvq5am73dngrw3v5f2dinxdkca4n7995v8hlvjpj";
+   };
    gambit-params = gambit-support.unstable-params;
-   version-path = "version";
-   softwareName = "Gerbil-utils";
--  src = fetchFromGitHub {
-+  pre-src = {
-+    fun = fetchFromGitHub;
-     owner = "fare";
-     repo = "gerbil-utils";
-     rev = "8b481b787e13e07e14d0718d670aab016131a090";
-diff --git a/pkgs/development/compilers/gerbil/smug-gerbil.nix b/pkgs/development/compilers/gerbil/smug-gerbil.nix
-index 732cdb500b9b..1b6923451e68 100644
---- a/pkgs/development/compilers/gerbil/smug-gerbil.nix
-+++ b/pkgs/development/compilers/gerbil/smug-gerbil.nix
-@@ -1,6 +1,5 @@
- { pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
--
--gerbil-support.gerbilPackage {
-+{
-   pname = "smug-gerbil";
-   version = "unstable-2019-12-24";
-   git-version = "95d60d4";
-@@ -11,7 +10,8 @@ gerbil-support.gerbilPackage {
-   gambit-params = gambit-support.unstable-params;
-   version-path = ""; #"version";
-   softwareName = "Smug-Gerbil";
--  src = fetchFromGitHub {
-+  pre-src = {
-+    fun = fetchFromGitHub;
-     owner = "drewc";
-     repo = "smug-gerbil";
-     rev = "95d60d486c1603743c6d3c525e6d5f5761b984e5";
+ }
