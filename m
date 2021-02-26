@@ -1,62 +1,55 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] nixos/tests/elk: remove OSS ELK-7 test
-Date: Fri, 26 Feb 2021 11:31:15 +0000
-Message-ID: <114456.patch.35db6bc5543d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] elasticsearch7: remove manual elf patching
+Date: Fri, 26 Feb 2021 11:31:16 +0000
+Message-ID: <114456.patch.8fba8ef596a3@nixpkgs.nixlore.dev>
 In-Reply-To: <114456@nixpkgs.nixlore.dev>
 References: <114456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/35db6bc5543d352ea7e54375ba12acd70033a7f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/8fba8ef596a35142eda60ecd7f7355a04c0b6bee
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/elk.nix | 29 +++++++++++------------------
- 1 file changed, 11 insertions(+), 18 deletions(-)
+The options as specified were not a coherent set. There were three
+things to consider: autoPatchelfHook, the regular rpath
+fixup (controlled by dontPatchELF) and the elf interpreter rewrite in
+the postFixup hook.
 
-diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
-index 7225ae1f823d..f0ec06195a72 100644
---- a/nixos/tests/elk.nix
-+++ b/nixos/tests/elk.nix
-@@ -216,7 +216,7 @@ let
-           )
-     '';
-   }) { inherit pkgs system; };
--in pkgs.lib.mapAttrs mkElkTest {
-+in pkgs.lib.mapAttrs mkElkTest ({
-   ELK-6 =
-     if enableUnfree
-     then {
-@@ -233,20 +233,13 @@ in pkgs.lib.mapAttrs mkElkTest {
-       journalbeat   = pkgs.journalbeat6;
-       metricbeat    = pkgs.metricbeat6;
-     };
--  ELK-7 =
--    if enableUnfree
--    then {
--      elasticsearch = pkgs.elasticsearch7;
--      logstash      = pkgs.logstash7;
--      kibana        = pkgs.kibana7;
--      journalbeat   = pkgs.journalbeat7;
--      metricbeat    = pkgs.metricbeat7;
--    }
--    else {
--      elasticsearch = pkgs.elasticsearch7-oss;
--      logstash      = pkgs.logstash7-oss;
--      kibana        = pkgs.kibana7-oss;
--      journalbeat   = pkgs.journalbeat7;
--      metricbeat    = pkgs.metricbeat7;
--    };
--}
-+} // pkgs.lib.optionalAttrs enableUnfree {
-+    ELK-7 =
-+      {
-+        elasticsearch = pkgs.elasticsearch7;
-+        logstash      = pkgs.logstash7;
-+        kibana        = pkgs.kibana7;
-+        journalbeat   = pkgs.journalbeat7;
-+        metricbeat    = pkgs.metricbeat7;
-+      };
-+})
+The autoPatchelfHook will set the interpreter, so the explicit
+invocation of patchelf to do so in postFixup should not be required.
+
+The autoPatchelfHook will rewrite rpaths entirely, so disabling the
+rpath minimizing via dontPatchELF should have no effect.
+---
+ pkgs/servers/search/elasticsearch/7.x.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/servers/search/elasticsearch/7.x.nix b/pkgs/servers/search/elasticsearch/7.x.nix
+index 2bf2cc0833b4..c254b733837b 100644
+--- a/pkgs/servers/search/elasticsearch/7.x.nix
++++ b/pkgs/servers/search/elasticsearch/7.x.nix
+@@ -50,8 +50,6 @@ stdenv.mkDerivation rec {
+ 
+   runtimeDependencies = [ zlib ];
+ 
+-  dontPatchELF = true;
+-
+   installPhase = ''
+     mkdir -p $out
+     cp -R bin config lib modules plugins $out
+@@ -68,13 +66,6 @@ stdenv.mkDerivation rec {
+     wrapProgram $out/bin/elasticsearch-plugin --set JAVA_HOME "${jre_headless}"
+   '';
+ 
+-  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    for exe in $(find $out/modules/x-pack-ml/platform/${plat}-${arch}/bin -executable -type f); do
+-      echo "patching $exe..."
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$exe"
+-    done
+-  '';
+-
+   passthru = { enableUnfree = true; };
+ 
+   meta = {
