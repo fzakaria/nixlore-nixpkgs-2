@@ -1,55 +1,44 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] elasticsearch7: remove manual elf patching
-Date: Fri, 26 Feb 2021 11:31:16 +0000
-Message-ID: <114456.patch.8fba8ef596a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] elasticsearch/plugins: build with "modules" from elasticsearch
+Date: Fri, 26 Feb 2021 11:31:17 +0000
+Message-ID: <114456.patch.1faa5d5915d8@nixpkgs.nixlore.dev>
 In-Reply-To: <114456@nixpkgs.nixlore.dev>
 References: <114456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/8fba8ef596a35142eda60ecd7f7355a04c0b6bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/1faa5d5915d877d966e5b54a5a228694037122cf
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The options as specified were not a coherent set. There were three
-things to consider: autoPatchelfHook, the regular rpath
-fixup (controlled by dontPatchELF) and the elf interpreter rewrite in
-the postFixup hook.
+Fixes dependency error while building search-guard:
 
-The autoPatchelfHook will set the interpreter, so the explicit
-invocation of patchelf to do so in postFixup should not be required.
-
-The autoPatchelfHook will rewrite rpaths entirely, so disabling the
-rpath minimizing via dontPatchELF should have no effect.
+    Exception in thread "main" java.lang.IllegalArgumentException: Missing plugin [lang-painless], dependency of [search-guard-7]
 ---
- pkgs/servers/search/elasticsearch/7.x.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/servers/search/elasticsearch/plugins.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/search/elasticsearch/7.x.nix b/pkgs/servers/search/elasticsearch/7.x.nix
-index 2bf2cc0833b4..c254b733837b 100644
---- a/pkgs/servers/search/elasticsearch/7.x.nix
-+++ b/pkgs/servers/search/elasticsearch/7.x.nix
-@@ -50,8 +50,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
+index 38ca0b98f3b6..f05c5579dbb3 100644
+--- a/pkgs/servers/search/elasticsearch/plugins.nix
++++ b/pkgs/servers/search/elasticsearch/plugins.nix
+@@ -4,13 +4,14 @@ let
+   esVersion = elasticsearch.version;
  
-   runtimeDependencies = [ zlib ];
- 
--  dontPatchELF = true;
--
-   installPhase = ''
-     mkdir -p $out
-     cp -R bin config lib modules plugins $out
-@@ -68,13 +66,6 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/elasticsearch-plugin --set JAVA_HOME "${jre_headless}"
-   '';
- 
--  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
--    for exe in $(find $out/modules/x-pack-ml/platform/${plat}-${arch}/bin -executable -type f); do
--      echo "patching $exe..."
--      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$exe"
--    done
--  '';
--
-   passthru = { enableUnfree = true; };
- 
-   meta = {
+   esPlugin =
+-    a@{ pluginName
+-    , installPhase ? ''
++    a@{
++      pluginName,
++      installPhase ? ''
+         mkdir -p $out/config
+         mkdir -p $out/plugins
+-        ln -s ${elasticsearch}/lib $out/lib
++        ln -s ${elasticsearch}/lib ${elasticsearch}/modules $out
+         ES_HOME=$out ${elasticsearch}/bin/elasticsearch-plugin install --batch -v file://$src
+-        rm $out/lib
++        rm $out/lib $out/modules
+       ''
+     , ...
+     }:
