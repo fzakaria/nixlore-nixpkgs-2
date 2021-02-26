@@ -1,33 +1,46 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_11.openmp: make it compile on aarch64-darwin
-Date: Fri, 26 Feb 2021 17:24:22 +0000
-Message-ID: <114487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_11.openmp: make it compile on aarch64-darwin
+Date: Fri, 26 Feb 2021 17:24:23 +0000
+Message-ID: <114487.patch.f78f6cd33973@nixpkgs.nixlore.dev>
+In-Reply-To: <114487@nixpkgs.nixlore.dev>
+References: <114487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114487/commits/f78f6cd339730cf0a93b81056d8e7bb393cfb49a
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixing compilation failure for #105026.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS (aarch64
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114487
-base-commit: 74025ebf664e3d2fdc82155f34659c5c56645b21
+ pkgs/development/compilers/llvm/11/openmp.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/11/openmp.nix b/pkgs/development/compilers/llvm/11/openmp.nix
+index 86e3faee0909..c99358cd2878 100644
+--- a/pkgs/development/compilers/llvm/11/openmp.nix
++++ b/pkgs/development/compilers/llvm/11/openmp.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetch
++, fetchpatch
+ , cmake
+ , llvm
+ , perl
+@@ -13,6 +14,15 @@ stdenv.mkDerivation rec {
+ 
+   src = fetch pname "0bh5cswgpc79awlq8j5i7hp355adaac7s6zaz0zwp6mkflxli1yi";
+ 
++  patches = [
++    # Fix compilation on aarch64-darwin, remove after the next release.
++    (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/7b5254223acbf2ef9cd278070c5a84ab278d7e5f.patch";
++      sha256 = "sha256-A+9/IVIoazu68FK5H5CiXcOEYe1Hpp4xTx2mIw7m8Es=";
++      stripLen = 1;
++    })
++  ];
++
+   nativeBuildInputs = [ cmake perl ];
+   buildInputs = [ llvm ];
+ 
