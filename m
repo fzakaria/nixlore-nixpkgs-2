@@ -1,36 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.pyqtgraph: 0.11.0 -> 0.11.1
-Date: Fri, 26 Feb 2021 10:18:03 +0000
-Message-ID: <114452.patch.90482c17e166@nixpkgs.nixlore.dev>
-In-Reply-To: <114452@nixpkgs.nixlore.dev>
-References: <114452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.21.4.4054-bab510e86 -> 1.21.4.4079-1b7748a7b
+Date: Fri, 26 Feb 2021 10:26:21 +0000
+Message-ID: <114453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/90482c17e166b9fcd63dddfaa42c41ef0cbc5136
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114453
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqtgraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
-index f43bfb9aaa6e..fbc4853ab610 100644
---- a/pkgs/development/python-modules/pyqtgraph/default.nix
-+++ b/pkgs/development/python-modules/pyqtgraph/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyqtgraph";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0p5k73wjfh0zzjvby8b5107cx7x0c2rdj66zh1nc8y95i0anf2na";
-+    sha256 = "7d1417f36b5b92d1365671633a91711513e5afbcc82f32475d0690317607714e";
-   };
- 
-   propagatedBuildInputs = [ numpy pyopengl pyqt5 scipy ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114453
+base-commit: fdc872fa200a32456f12cc849d33b1fdbd6a933c
