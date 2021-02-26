@@ -1,17 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ksm: rewrite using systemd-tmpfiles
-Date: Fri, 26 Feb 2021 20:25:46 +0000
-Message-ID: <114464.c786875943@nixpkgs.nixlore.dev>
-In-Reply-To: <114464@nixpkgs.nixlore.dev>
-References: <114464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gst_all_1: Convert into a scope
+Date: Fri, 26 Feb 2021 20:26:56 +0000
+Message-ID: <114503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114464#issuecomment-786875943
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114503
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and every other time it'll try to create the underlying file structure by itself ;-)
+###### Motivation for this change
+This way things are easily overrideable in a coherent manner.
 
-According to `tmpfiles.d(5)` this should never happen: if the file does not exist it should simply fail, but ok I'll keep the script.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114503
+base-commit: d47ee0e7781d9c52864a5772b108bd3392419a3d
