@@ -1,61 +1,72 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linux-firmware: Unrecognized git object type: tag
-Date: Fri, 26 Feb 2021 06:26:19 +0000
-Message-ID: <114439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juno-theme: init at 0.0.1
+Date: Fri, 26 Feb 2021 06:49:54 +0000
+Message-ID: <114437.c786450661@nixpkgs.nixlore.dev>
+In-Reply-To: <114437@nixpkgs.nixlore.dev>
+References: <114437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114439
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114437#issuecomment-786450661
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building linux-firmware currently fails locally with:
+Result of `nixpkgs-review pr 114437` at 99cfed05 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-nitialized empty Git repository in /nix/store/m1rj36cajnh0nmrjlcj0m44ccj01ynxz-linux-firmware-2021020/.git/
-remote: Enumerating objects: 383, done.
-remote: Counting objects: 100% (383/383), done.
-remote: Compressing objects: 100% (374/374), done.
-remote: Total 10822 (delta 202), reused 1 (delta 1), pack-reused 10439
-Receiving objects: 100% (10822/10822), 367.12 MiB | 6.23 MiB/s, done.
-Resolving deltas: 100% (7037/7037), done.
-From https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware
- * [new branch]      main       -> origin/main
- * [new branch]      master     -> origin/master
- * [new tag]         20190312   -> 20190312
- * [new tag]         20190416   -> 20190416
- * [new tag]         20190514   -> 20190514
- * [new tag]         20190618   -> 20190618
- * [new tag]         20190717   -> 20190717
- * [new tag]         20190815   -> 20190815
- * [new tag]         20190923   -> 20190923
- * [new tag]         20191022   -> 20191022
- * [new tag]         20191215   -> 20191215
- * [new tag]         20200122   -> 20200122
- * [new tag]         20200316   -> 20200316
- * [new tag]         20200421   -> 20200421
- * [new tag]         20200519   -> 20200519
- * [new tag]         20200619   -> 20200619
- * [new tag]         20200721   -> 20200721
- * [new tag]         20200817   -> 20200817
- * [new tag]         20200918   -> 20200918
- * [new tag]         20201022   -> 20201022
- * [new tag]         20201118   -> 20201118
- * [new tag]         20201218   -> 20201218
- * [new tag]         20210208   -> 20210208
-Unrecognized git object type: tag
-Unable to checkout 20210208 from https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git.
-builder for '/nix/store/d3lj3ip1ypxl3iaww874s6xj80xgbb78-linux-firmware-2021020.drv' failed with exit code 1
-```
+  1 package built:
 
-To reproduce:
+- juno-theme <https://gist.github.com/02a7bee53ec4ca81809f4423ddef4e23>
 
-```
-ISO_DRV=$(nix-instantiate nixos/release-combined.nix -A nixos.iso_minimal.x86_64-linux)
-FIRMWARE_DRV=$(nix-store -q -R $ISO_DRV | grep linux-firmware)
-nix-build $FIRMWARE_DRV --option substitute false
-```
+  2 suggestions:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/114439
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/data/themes/juno/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/data/themes/juno/default.nix:39:5:
+```
+   |
+39 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 114437` at 99cfed05 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- juno-theme <https://gist.github.com/d803c11566cf045af9d077df316f61b9>
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/data/themes/juno/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/data/themes/juno/default.nix:39:5:
+```
+   |
+39 |     license = licenses.gpl3;
+   |     ^
+```
