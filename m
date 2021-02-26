@@ -1,34 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
-Date: Fri, 26 Feb 2021 15:30:50 +0000
-Message-ID: <114473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.diskcache: 5.1.0 -> 5.2.1
+Date: Fri, 26 Feb 2021 15:30:51 +0000
+Message-ID: <114473.patch.b1aee36c3854@nixpkgs.nixlore.dev>
+In-Reply-To: <114473@nixpkgs.nixlore.dev>
+References: <114473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473/commits/b1aee36c38547c607b17861d710d4407b20a180b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 5.2.1
-
-Commit log: https://github.com/grantjenks/python-diskcache/commits/v5.2.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114473
-base-commit: 4fcaf2b443f9279bcfee7920a51a19b24fa3ed55
+ pkgs/development/python-modules/diskcache/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/diskcache/default.nix b/pkgs/development/python-modules/diskcache/default.nix
+index 8b968c3272fb..ed6007f87ed2 100644
+--- a/pkgs/development/python-modules/diskcache/default.nix
++++ b/pkgs/development/python-modules/diskcache/default.nix
+@@ -7,18 +7,17 @@
+ , pytest_xdist
+ , pytest-django
+ , mock
+-, django
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "diskcache";
+-  version = "5.1.0";
++  version = "5.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "grantjenks";
+     repo = "python-diskcache";
+     rev = "v${version}";
+-    sha256 = "0xwqw60dbn1x2294galcs08vm6ydcr677lr8slqz8a3ry6sgkhn9";
++    sha256 = "sha256-dWtEyyWpg0rxEwyhBdPyApzgS9o60HVGbtY76ELHvX8=";
+   };
+ 
+   checkInputs = [
+@@ -31,6 +30,7 @@ buildPythonPackage rec {
+ 
+   # Darwin sandbox causes most tests to fail.
+   doCheck = !stdenv.isDarwin;
++  pythonImportsCheck = [ "diskcache" ];
+ 
+   meta = with lib; {
+     description = "Disk and file backed persistent cache";
