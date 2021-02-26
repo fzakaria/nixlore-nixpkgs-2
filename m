@@ -1,47 +1,100 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] logstash7: 7.5.1 -> 7.11.1
-Date: Fri, 26 Feb 2021 11:31:11 +0000
-Message-ID: <114456.patch.ce98cdc02d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] kibana7: 7.5.1 -> 7.11.1; drop enableUnfree
+Date: Fri, 26 Feb 2021 11:31:12 +0000
+Message-ID: <114456.patch.06f7b8b2ce87@nixpkgs.nixlore.dev>
 In-Reply-To: <114456@nixpkgs.nixlore.dev>
 References: <114456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/ce98cdc02d17792993096f0d09f48527a3ca4e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456/commits/06f7b8b2ce8758a68e6a9f66e8ed9a7ce448f1b1
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/logstash/7.x.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/kibana/7.x.nix | 23 +++++++++-------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  3 ---
+ 3 files changed, 10 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
-index c0c67b19b10a..1e69fbc976d9 100644
---- a/pkgs/tools/misc/logstash/7.x.nix
-+++ b/pkgs/tools/misc/logstash/7.x.nix
-@@ -17,17 +17,20 @@ let
-   shas =
-     if enableUnfree
-     then {
--      x86_64-linux = "sha256-5qv4fbFpLf6aduD7wyxXQ6FsCeUqrszRisNBx44vbMY=";
--      x86_64-darwin = "sha256-7H+Xpo8qF1ZZMkR5n92PVplEN4JsBEYar91zHQhE+Lo=";
-+      x86_64-linux  = "0yjaki7gjffrz86hvqgn1gzhd9dc9llcj50g2x1sgpyn88zk0z0p";
-+      x86_64-darwin = "0dqm66c89w1nvmbwqzphlqmf7avrycgv1nwd5b0k1z168fj0c3zm";
-+      aarch64-linux = "11hjhyb48mjagmvqyxb780n57kr619h6p4adl2vs1zm97g9gslx8";
-     }
-     else {
--      x86_64-linux = "sha256-jiV2yGPwPgZ5plo3ftImVDLSOsk/XBzFkeeALSObLhU=";
--      x86_64-darwin = "sha256-UYG+GGr23eAc2GgNX/mXaGU0WKMjiQMPpD1wUvAVz0A=";
-+      x86_64-linux  = "14b1649avjcalcsi0ffkgznq6d93qdk6m3j0i73mwfqka5d3dvy3";
-+      x86_64-darwin = "0ypgdfklr5rxvsnc3czh231pa1z2h70366j1c6q5g64b3xnxpphs";
-+      aarch64-linux = "01ainayr8fwwfix7dmxfhhmb23ji65dn4lbjwnj2w0pl0ym9h9w2";
-     };
-   this = stdenv.mkDerivation rec {
-     version = elk7Version;
-     pname = "logstash${optionalString (!enableUnfree) "-oss"}";
+diff --git a/pkgs/development/tools/misc/kibana/7.x.nix b/pkgs/development/tools/misc/kibana/7.x.nix
+index a2b6f740db4c..7a2e0d1d3647 100644
+--- a/pkgs/development/tools/misc/kibana/7.x.nix
++++ b/pkgs/development/tools/misc/kibana/7.x.nix
+@@ -4,32 +4,27 @@
+ , stdenv
+ , makeWrapper
+ , fetchurl
+-, nodejs-10_x
++, nodejs-14_x
+ , coreutils
+ , which
+ }:
  
-+
-     src = fetchurl {
-       url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}-${plat}-${arch}.tar.gz";
-       sha256 = shas.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
+ with lib;
+ let
+-  nodejs = nodejs-10_x;
++  nodejs = nodejs-14_x;
+   inherit (builtins) elemAt;
+   info = splitString "-" stdenv.hostPlatform.system;
+   arch = elemAt info 0;
+   plat = elemAt info 1;
+   shas =
+-    if enableUnfree
+-    then {
+-      x86_64-linux = "sha256-lTPBppKm51zgKSQtSdO0PgZ/aomvaStwqwYYGNPY4Bo=";
+-      x86_64-darwin = "sha256-d7xHmoASiywDlZCJX/CfUX1VIi4iOcDrqvK0su54MJc=";
+-    }
+-    else {
+-      x86_64-linux = "sha256-+pkKpiXBpLHs72KKNtMJbqipw6eu5XC1xu/iLFCHGRQ=";
+-      x86_64-darwin = "sha256-CyJ5iRXaPgXO2lyy+E24OcGtb9V3e1gMZRIu25bVyzk=";
++    {
++      x86_64-linux  = "19p9s4sir982bb1zcldrbphhwfs9i11p0q28vgc421iqg10kjlf1";
++      x86_64-darwin = "0qq557ngwwakifidyrccga4cadj9k9pzhjwy4msmbcgf5pb86qyc";
++      aarch64-linux = "183cp1h8d3n7xfcpcys4hf36palczxa409afyp62kzyzckngy0j8";
+     };
+ 
+-in
+-stdenv.mkDerivation rec {
+-  pname = "kibana${optionalString (!enableUnfree) "-oss"}";
++in stdenv.mkDerivation rec {
++  pname = "kibana";
+   version = elk7Version;
+ 
+   src = fetchurl {
+@@ -58,7 +53,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Visualize logs and time-stamped data";
+     homepage = "http://www.elasticsearch.org/overview/kibana";
+-    license = if enableUnfree then licenses.elastic else licenses.asl20;
++    license = licenses.elastic;
+     maintainers = with maintainers; [ offline basvandijk ];
+     platforms = with platforms; unix;
+   };
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c439e9fc02a7..38189f6ae296 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -377,6 +377,7 @@ mapAliases ({
+   json_glib = json-glib; # added 2018-02-25
+   kdecoration-viewer = throw "kdecoration-viewer has been removed from nixpkgs, as there is no upstream activity"; # 2020-06-16
+   k9copy = throw "k9copy has been removed from nixpkgs, as there is no upstream activity"; # 2020-11-06
++  kibana7-oss = throw "kibana7-oss has been removed, as the distribution is no longer provided by upstream. https://github.com/NixOS/nixpkgs/pull/114456"; # added 2021-06-09
+   kodiGBM = kodi-gbm;
+   kodiPlain = kodi;
+   kodiPlainWayland = kodi-wayland;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30428bfc743b..b7caf86fe49f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6699,9 +6699,6 @@ with pkgs;
+     enableUnfree = false;
+   };
+   kibana7 = callPackage ../development/tools/misc/kibana/7.x.nix { };
+-  kibana7-oss = callPackage ../development/tools/misc/kibana/7.x.nix {
+-    enableUnfree = false;
+-  };
+   kibana = kibana6;
+   kibana-oss = kibana6-oss;
+ 
