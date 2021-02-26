@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "alexanderwatanabe" <alexanderwatanabe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shouldn't environment.homeBinInPath put ~/bin at the end of $PATH instead?
-Date: Sun, 21 Feb 2021 23:07:36 +0000
-Message-ID: <93723.c782945528@nixpkgs.nixlore.dev>
-In-Reply-To: <93723@nixpkgs.nixlore.dev>
-References: <93723@nixpkgs.nixlore.dev>
+Subject: Re: Package DaVinci Resolve
+Date: Fri, 26 Feb 2021 02:04:14 +0000
+Message-ID: <94032.c786358059@nixpkgs.nixlore.dev>
+In-Reply-To: <94032@nixpkgs.nixlore.dev>
+References: <94032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93723#issuecomment-782945528
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-786358059
+X-GitHub-Login: alexanderwatanabe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+random thought here, but maybe it would be easier to package .deb version resolve rather than the original davinci release? https://www.danieltufvesson.com/makeresolvedeb
