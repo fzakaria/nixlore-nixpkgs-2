@@ -1,31 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.simplehound: init at 0.6
-Date: Fri, 26 Feb 2021 15:54:51 +0000
-Message-ID: <114472.c786731344@nixpkgs.nixlore.dev>
-In-Reply-To: <114472@nixpkgs.nixlore.dev>
-References: <114472@nixpkgs.nixlore.dev>
+Subject: python3Full.withPackages (ps: [ps.virtualenv]) no longer builds
+Date: Fri, 26 Feb 2021 15:58:11 +0000
+Message-ID: <114475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114472#issuecomment-786731344
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114475
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114472` at 19fac4d0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Python `withPackages` environments can no longer include `virtualenv` (and a whole lot of other packages). The command
 
-  3 packages built:
+> nix-build --no-out-link -E 'with (import <nixpkgs> {}); python3Full.withPackages (ps: [ps.virtualenv])'
 
-- python37Packages.simplehound <https://gist.github.com/690e00479adc5499897b8c5a295ba907>
-- python38Packages.simplehound <https://gist.github.com/226176e4f8f6481a2931d9e405d5e1ad>
-- python39Packages.simplehound <https://gist.github.com/b355f06630feeb85c328e77ee46e82c9>
+fails to build in current versions of `master` because of the following error:
 
---------
+~~~
+[...]
+Found duplicated packages in closure for dependency 'py':
+  py 1.9.0 (/nix/store/rng1bjykyyn9szqkjqp9l2cy4hflwkzy-python3.8-py-1.9.0/lib/python3.8/site-packages)
+  py 1.9.0 (/nix/store/scxn78yv6fgcjkxc3rxv5xbyrmh8bwin-python3.8-py-1.9.0/lib/python3.8/site-packages)
+Found duplicated packages in closure for dependency 'toml':
+  toml 0.10.2 (/nix/store/5z2vm93qapr07m3zwy0xyb3csndray1i-python3.8-toml-0.10.2/lib/python3.8/site-packages)
+  toml 0.10.2 (/nix/store/wq9j40q3zc9fps1pmm0xc89dk2wid5jw-python3.8-toml-0.10.2/lib/python3.8/site-packages)
+Found duplicated packages in closure for dependency 'wcwidth':
+  wcwidth 0.2.5 (/nix/store/47g8s5nhlv956yhpgyanqi5ybbmvk5jf-python3.8-wcwidth-0.2.5/lib/python3.8/site-packages)
+  wcwidth 0.2.5 (/nix/store/xk5h4z2ggf38bvj7344qqjv8kbbh1a7i-python3.8-wcwidth-0.2.5/lib/python3.8/site-packages)
 
-Result of `nixpkgs-review pr 114472` at 19fac4d0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
+~~~
 
-  3 packages built:
+According to `git bisect`, that issue was introduced in e975b7508269b2f487ffd4a2ecc0aded28ce0ec3 by @fabaff. I'm not sure whether it is really the cause of that issue, though, because I tried reverting it and that did not seem to fix the build.
 
-- python37Packages.simplehound <https://gist.github.com/10ff600edea47b2be20dd73e8f80b5b2>
-- python38Packages.simplehound <https://gist.github.com/5b13368379c0c1f986a5e799dd58b12c>
-- python39Packages.simplehound <https://gist.github.com/b9a5a0410f4aed45cf792db0c19d2f41>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/114475
