@@ -1,31 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqldiff, sqlite-analyzer: fix sha256
-Date: Fri, 26 Feb 2021 07:32:09 +0000
-Message-ID: <114441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqldiff, sqlite-analyzer: fix sha256
+Date: Fri, 26 Feb 2021 07:32:10 +0000
+Message-ID: <114441.patch.bb1dc390577b@nixpkgs.nixlore.dev>
+In-Reply-To: <114441@nixpkgs.nixlore.dev>
+References: <114441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114441/commits/bb1dc390577bc8e03de73edb834280657a3c5390
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+checksum wasn't actually updated in 049359d262cfbb7003b7997e0ff8250a2705e052
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114441
-base-commit: f2831e3cfec4e4c7e054acfbc38a6692e85fd198
+ pkgs/development/libraries/sqlite/tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index b423e557a56e..7e43fc7f5c32 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -8,7 +8,7 @@ let
+ 
+     src = assert version == sqlite.version; fetchurl {
+       url = "https://sqlite.org/2021/sqlite-src-${archiveVersion version}.zip";
+-      sha256 = "0giklai05shqalj1wwadi9hg5dx6vff8nrblqh9xxljnrq701h00";
++      sha256 = "0jgzaawf6vn15qyi15b6dlq80sk2gaiwfikingldx5mhjrwj7pfx";
+     };
+ 
+     nativeBuildInputs = [ unzip ];
