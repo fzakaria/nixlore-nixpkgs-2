@@ -1,33 +1,72 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.tqdm: 4.54.1 -> 4.58.0
-Date: Fri, 26 Feb 2021 19:47:01 +0000
-Message-ID: <114500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.tqdm: 4.54.1 -> 4.58.0
+Date: Fri, 26 Feb 2021 19:47:02 +0000
+Message-ID: <114500.patch.969b6dc4ab16@nixpkgs.nixlore.dev>
+In-Reply-To: <114500@nixpkgs.nixlore.dev>
+References: <114500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114500/commits/969b6dc4ab16fc83db01800ca54dd81693d5fc7d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-afdko 3.6.1 depends on tqdm >= 4.58
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Remove some now unnecessary checkInputs
+* add pandas, rich, numpy and tkinter to checkInput which enables tests
+  of optional tqdm features.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114500
-base-commit: 07b0c7bc4104b87cb5223ec10e32b863d10768ad
+ .../python-modules/tqdm/default.nix           | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index ba40723e7ddd..950a618a5275 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -1,28 +1,39 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, nose
+-, coverage
+-, glibcLocales
+-, flake8
+ , setuptools_scm
+ , pytestCheckHook
++, pytest-asyncio
++, pytest-timeout
++, numpy
++, pandas
++, rich
++, tkinter
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tqdm";
+-  version = "4.54.1";
++  version = "4.58.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1x9chlh3msikddmq8p8p5s5kgqqs48bclxgzz3vb9ygcwjimidiq";
++    sha256 = "1fjvaag1wy70gglxjkfnn0acrya7fbhzi4adbs1bpap8x03wffn2";
+   };
+ 
+   nativeBuildInputs = [
+     setuptools_scm
+   ];
+ 
+-  checkInputs = [ nose coverage glibcLocales flake8 pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-timeout
++    # tests of optional features
++    numpy
++    pandas
++    rich
++    tkinter
++  ];
+ 
+   # Remove performance testing.
+   # Too sensitive for on Hydra.
