@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.pdf-tools: Remove references to dev outputs in epdfinfo
-Date: Fri, 26 Feb 2021 18:58:36 +0000
-Message-ID: <114484.merged.1614365916@nixpkgs.nixlore.dev>
-In-Reply-To: <114484@nixpkgs.nixlore.dev>
-References: <114484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: refactor to build using app.asar
+Date: Fri, 26 Feb 2021 19:01:19 +0000
+Message-ID: <114322.rc583853761@nixpkgs.nixlore.dev>
+In-Reply-To: <114322.rc582695147@nixpkgs.nixlore.dev>
+References: <114322@nixpkgs.nixlore.dev> <114322.rc582695147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114484
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114322#discussion_r583853761
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 222e1a14b08a1e011b6748ac97118e999a6f3706.
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -34,23 +34,23 @@ in stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+>  
+>      makeWrapper ${electron}/bin/electron $out/bin/obsidian \
+> -      --add-flags $out/share/electron/obsidian.asar
+> +      --add-flags $out/share/electron/app.asar
+
+No worries and quite the opposite, thanks for contributing!
