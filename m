@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.bleach: 3.2.1 -> 3.2.3
-Date: Fri, 26 Feb 2021 10:16:31 +0000
-Message-ID: <114452.patch.8d34810f7edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.CairoSVG: 2.5.0 -> 2.5.1
+Date: Fri, 26 Feb 2021 10:16:32 +0000
+Message-ID: <114452.patch.06aee9396c13@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/8d34810f7edbf24294ce1f84496c0c2558c042a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/06aee9396c13d5dcb9e871fc9ca973c966e48a79
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bleach/default.nix | 4 ++--
+ pkgs/development/python-modules/cairosvg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
-index 1bdedde1cb4e..33523a680634 100644
---- a/pkgs/development/python-modules/bleach/default.nix
-+++ b/pkgs/development/python-modules/bleach/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
+index 53f3ebc0c088..0244f772be11 100644
+--- a/pkgs/development/python-modules/cairosvg/default.nix
++++ b/pkgs/development/python-modules/cairosvg/default.nix
+@@ -4,13 +4,13 @@
  
  buildPythonPackage rec {
-   pname = "bleach";
--  version = "3.2.1";
-+  version = "3.2.3";
+   pname = "CairoSVG";
+-  version = "2.5.0";
++  version = "2.5.1";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "52b5919b81842b1854196eaae5ca29679a2f2e378905c346d3ca8227c2c66080";
-+    sha256 = "c6ad42174219b64848e2e2cd434e44f56cd24a93a9b4f8bc52cfed55a1cd5aad";
+-    sha256 = "3fc50d10f0cbef53b3ee376a97a88d81bbd9e2f190f7e63de08431a1a08e9afa";
++    sha256 = "bfa0deea7fa0b9b2f29e41b747a915c249dbca731a4667c2917e47ff96e773e0";
    };
  
-   checkInputs = [ pytest pytestrunner ];
+   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
