@@ -1,18 +1,33 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-credential-gopass: init at 1.12.0
-Date: Fri, 26 Feb 2021 16:10:40 +0000
-Message-ID: <114457.c786740599@nixpkgs.nixlore.dev>
-In-Reply-To: <114457@nixpkgs.nixlore.dev>
-References: <114457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yabridge, yabridgectl: 3.0.0 -> 3.0.1
+Date: Fri, 26 Feb 2021 16:18:14 +0000
+Message-ID: <114476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#issuecomment-786740599
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114476
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks a lot for this! sparkles I legitimately thought it was just gone.
+###### Motivation for this change
+Upgrade to the latest version: https://github.com/robbert-vdh/yabridge/releases/tag/3.0.1
 
-Me too for a very sad, brief moment :sweat_smile: 
-I hope checks out now.
+Also replaces hashes with SRI hashes
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114476
+base-commit: 74025ebf664e3d2fdc82155f34659c5c56645b21
