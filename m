@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sbt-extras:_2021-02-04_=E2=86=92_2021-02-24?=
-Date: Fri, 26 Feb 2021 19:40:10 +0000
-Message-ID: <114396.merged.1614368410@nixpkgs.nixlore.dev>
-In-Reply-To: <114396@nixpkgs.nixlore.dev>
-References: <114396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: 1.19.12 -> 1.19.15
+Date: Fri, 26 Feb 2021 19:40:38 +0000
+Message-ID: <114398.rc583874966@nixpkgs.nixlore.dev>
+In-Reply-To: <114398.patch.b4ac1d78fa80@nixpkgs.nixlore.dev>
+References: <114398@nixpkgs.nixlore.dev> <114398.patch.b4ac1d78fa80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114398#discussion_r583874966
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8446a3f7782f493ab7bb49ea4b47a440e1e8c2b.
+> diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+> @@ -13,11 +13,11 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "boto3";
+> -  version = "1.17.12"; # N.B: if you change this, change botocore too
+> +  version = "1.17.16"; # N.B: if you change this, change botocore too
+
+```suggestion
+  version = "1.17.16"; # N.B: if you change this, change botocore and awscli to a matching version
+```
