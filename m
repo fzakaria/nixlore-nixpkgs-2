@@ -1,35 +1,62 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/getty: add services.getty.extraArgs
-Date: Fri, 26 Feb 2021 12:47:25 +0000
-Message-ID: <114465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/getty: add services.getty.extraArgs
+Date: Fri, 26 Feb 2021 12:47:26 +0000
+Message-ID: <114465.patch.302fcc467480@nixpkgs.nixlore.dev>
+In-Reply-To: <114465@nixpkgs.nixlore.dev>
+References: <114465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114465/commits/302fcc4674803169af9efdb247fd529e65853459
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allows passing extra arguments to agetty, like `--nohostname`.
-
-Also fixes the example for services.getty.loginOptions (`\u` → `\\u`).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114465
-base-commit: ed113c9bd58542d9a7782ec128272bf4d294bd1d
+ nixos/modules/services/ttys/getty.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index ecfabef5fb13..2480e681de8d 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -5,17 +5,16 @@ with lib;
+ let
+   cfg = config.services.getty;
+ 
+-  loginArgs = [
++  baseArgs = [
+     "--login-program" "${pkgs.shadow}/bin/login"
+   ] ++ optionals (cfg.autologinUser != null) [
+     "--autologin" cfg.autologinUser
+   ] ++ optionals (cfg.loginOptions != null) [
+     "--login-options" cfg.loginOptions
+-  ];
++  ] ++ cfg.extraArgs;
+ 
+-  gettyCmd = extraArgs:
+-    "@${pkgs.util-linux}/sbin/agetty agetty ${escapeShellArgs loginArgs} "
+-      + extraArgs;
++  gettyCmd = args:
++    "@${pkgs.util-linux}/sbin/agetty agetty ${escapeShellArgs baseArgs} ${args}";
+ 
+ in
+ 
+@@ -54,7 +53,16 @@ in
+           will not be invoked with a <option>--login-options</option>
+           option.
+         '';
+-        example = "-h darkstar -- \u";
++        example = "-h darkstar -- \\u";
++      };
++
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = ''
++          Additional arguments passed to agetty.
++        '';
++        example = [ "--nohostname" ];
+       };
+ 
+       greetingLine = mkOption {
