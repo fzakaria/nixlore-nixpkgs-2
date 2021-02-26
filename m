@@ -1,31 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.3.0 -> 3.4.0
-Date: Fri, 26 Feb 2021 18:37:58 +0000
-Message-ID: <114494.c786822767@nixpkgs.nixlore.dev>
-In-Reply-To: <114494@nixpkgs.nixlore.dev>
-References: <114494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libayatana-appindicator: Make multi output
+Date: Fri, 26 Feb 2021 18:38:13 +0000
+Message-ID: <114483.rc583840775@nixpkgs.nixlore.dev>
+In-Reply-To: <114483.patch.33f54b0ecaa1@nixpkgs.nixlore.dev>
+References: <114483@nixpkgs.nixlore.dev> <114483.patch.33f54b0ecaa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114494#issuecomment-786822767
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114483#discussion_r583840775
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114494` at ea3e9d55 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libayatana-appindicator/default.nix b/pkgs/development/libraries/libayatana-appindicator/default.nix
+> @@ -26,12 +26,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ];
+>  
+>    propagatedBuildInputs =
+> -    lib.lists.optionals (gtkVersion == "2") [ gtk2 libdbusmenu-gtk2 ]
+> -    ++ lib.lists.optionals (gtkVersion == "3") [ gtk3 libdbusmenu-gtk3 ];
+> +    lib.lists.optional (gtkVersion == "2") libdbusmenu-gtk2
+> +    lib.lists.optional (gtkVersion == "3") libdbusmenu-gtk3
+> +    ;
 
-  3 packages built:
-
-- python37Packages.slack-sdk <https://gist.github.com/f57ff9be5281cbe745618a9483b00855>
-- python38Packages.slack-sdk <https://gist.github.com/6411de204c34c31e4e99d6e883c72b70>
-- python39Packages.slack-sdk <https://gist.github.com/ce82880619817ea80579bfd8c9bc4288>
-
---------
-
-Result of `nixpkgs-review pr 114494` at ea3e9d55 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python37Packages.slack-sdk <https://gist.github.com/ddfd37695c44c304b35a5ec13b184350>
-- python38Packages.slack-sdk <https://gist.github.com/c475e141ae7a29197a0dd7b875ea32fd>
-- python39Packages.slack-sdk <https://gist.github.com/cdbe1a61b074e2cb8ae4b1e0ddde420d>
+```suggestion
+    lib.lists.optional (gtkVersion == "2") libdbusmenu-gtk2
+    ++ lib.lists.optional (gtkVersion == "3") libdbusmenu-gtk3;
+```
