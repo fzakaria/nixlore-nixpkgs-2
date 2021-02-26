@@ -1,40 +1,32 @@
-From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add dschrempf
-Date: Fri, 26 Feb 2021 21:01:10 +0000
-Message-ID: <114507.patch.e9b96bfaca29@nixpkgs.nixlore.dev>
-In-Reply-To: <114507@nixpkgs.nixlore.dev>
-References: <114507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: fix build
+Date: Fri, 26 Feb 2021 21:01:25 +0000
+Message-ID: <114508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114507/commits/e9b96bfaca290eec7d70496708c82f75660b0c30
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114508
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alphabetical maintainer list
----
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Use postInstall instead of installPhase to give the cargo hooks a chance
+to set $releaseDir.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2d122346fca5..9c98d9e0b027 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2473,6 +2473,16 @@
-     githubId = 10198051;
-     name = "Drew Risinger";
-   };
-+  dschrempf = {
-+    name = "Dominik Schrempf";
-+    email = "dominik.schrempf@gmail.com";
-+    github = "dschrempf";
-+    githubId = 5596239;
-+    keys = [{
-+      longkeyid = "rsa2048/0x875F2BCF163F1B29";
-+      fingerprint = "62BC E2BD 49DF ECC7 35C7  E153 875F 2BCF 163F 1B29";
-+    }];
-+  };
-   dsferruzza = {
-     email = "david.sferruzza@gmail.com";
-     github = "dsferruzza";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114508
+base-commit: d47ee0e7781d9c52864a5772b108bd3392419a3d
