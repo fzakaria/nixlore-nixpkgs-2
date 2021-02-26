@@ -1,17 +1,23 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MEGAsync - Segmentation fault
-Date: Fri, 26 Feb 2021 19:45:34 +0000
-Message-ID: <112572.c786856996@nixpkgs.nixlore.dev>
-In-Reply-To: <112572@nixpkgs.nixlore.dev>
-References: <112572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: support -m32 on ppc64le
+Date: Fri, 26 Feb 2021 19:45:40 +0000
+Message-ID: <112843.c786857049@nixpkgs.nixlore.dev>
+In-Reply-To: <112843@nixpkgs.nixlore.dev>
+References: <112843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112572#issuecomment-786856996
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112843#issuecomment-786857049
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone know how to specify an older version of cryptopp, as a stopgap until this is fixed upstream? I'm in desperate need of getting Megasync to work again. 
+> How do we compile grub2 on x86_64 then? Because a quick look indicates that
+>
+> ```
+> gcc  -x c -m32 - <<< 'void main() {}'
+> ```
+>
+> fails in `nix-shell -p stdenv`...
 
-The overlay above isn't working for me on Unstable.
+Maybe not required there? Boot-loaders are usually quite architecture specific. Also grub may not use libc.
