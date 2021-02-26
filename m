@@ -1,17 +1,27 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] pwntools: 4.2.1 -> 4.3.1
-Date: Fri, 26 Feb 2021 23:31:11 +0000
-Message-ID: <114174.r600025841@nixpkgs.nixlore.dev>
-In-Reply-To: <114174@nixpkgs.nixlore.dev>
-References: <114174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-credential-gopass: init at 1.12.0
+Date: Fri, 26 Feb 2021 23:32:26 +0000
+Message-ID: <114457.rc583981604@nixpkgs.nixlore.dev>
+In-Reply-To: <114457.rc583789328@nixpkgs.nixlore.dev>
+References: <114457@nixpkgs.nixlore.dev> <114457.rc583789328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114174#pullrequestreview-600025841
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#discussion_r583981604
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Manage git credentials using gopass";
+> +    homepage = "https://github.com/gopasspw/git-credential-gopass";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ benneti ];
+> +    platforms = platforms.unix;
 
-Reviewed-by: Pamplemousse <Pamplemousse@users.noreply.github.com>
+If you wish, but no one can *make you* if that makes sense.
