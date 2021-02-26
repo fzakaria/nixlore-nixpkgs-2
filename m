@@ -1,10 +1,12 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty: fix build
-Date: Fri, 26 Feb 2021 21:01:25 +0000
-Message-ID: <114508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty: fix build
+Date: Fri, 26 Feb 2021 21:01:26 +0000
+Message-ID: <114508.patch.5e401dcd2bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <114508@nixpkgs.nixlore.dev>
+References: <114508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114508/commits/5e401dcd2bdb769438ef4902faeea231beeaf67a
 X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,21 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Use postInstall instead of installPhase to give the cargo hooks a chance
 to set $releaseDir.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114508
-base-commit: d47ee0e7781d9c52864a5772b108bd3392419a3d
+ .../terminal-emulators/alacritty/default.nix             | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
+index b14b874d60cf..a7dcd0959d33 100644
+--- a/pkgs/applications/terminal-emulators/alacritty/default.nix
++++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
+@@ -90,12 +90,7 @@ rustPlatform.buildRustPackage rec {
+       --replace xdg-open ${xdg-utils}/bin/xdg-open
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D $releaseDir/alacritty $out/bin/alacritty
+-
+-  '' + (
++  postInstall = (
+     if stdenv.isDarwin then ''
+       mkdir $out/Applications
+       cp -r extra/osx/Alacritty.app $out/Applications
+@@ -126,8 +121,6 @@ rustPlatform.buildRustPackage rec {
+     tic -xe alacritty,alacritty-direct -o "$terminfo/share/terminfo" extra/alacritty.info
+     mkdir -p $out/nix-support
+     echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
+-
+-    runHook postInstall
+   '';
+ 
+   dontPatchELF = true;
