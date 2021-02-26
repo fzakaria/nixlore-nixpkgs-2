@@ -1,36 +1,31 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "Jappie Klooster" <jappieklooster@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.binary-search: unbreak
-Date: Fri, 26 Feb 2021 23:33:30 +0000
-Message-ID: <114518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.binary-search: unbreak
+Date: Fri, 26 Feb 2021 23:33:31 +0000
+Message-ID: <114518.patch.f6b58835d59d@nixpkgs.nixlore.dev>
+In-Reply-To: <114518@nixpkgs.nixlore.dev>
+References: <114518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114518/commits/f6b58835d59d16f433fb22556ede7efebfea0f78
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I maintain this package as of version 2.0.0.
-The setup file only had to be modified slightly to make it build again.
-
-The patch can be closed: https://github.com/NixOS/nixpkgs/pull/104426
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I maintain this as of version 2.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114518
-base-commit: 36126fdbfabe7aa34d4f84d1ee9ac06cd371aada
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 05454bd0b892..d292adab45d4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3547,7 +3547,6 @@ broken-packages:
+   - binary-indexed-tree
+   - binary-protocol
+   - binary-protocol-zmq
+-  - binary-search
+   - binary-streams
+   - binary-tagged
+   - binary-typed
