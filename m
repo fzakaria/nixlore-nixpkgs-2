@@ -1,27 +1,18 @@
 From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] git-credential-gopass: init at 1.12.0
-Date: Fri, 26 Feb 2021 16:08:25 +0000
-Message-ID: <114457.rc583747369@nixpkgs.nixlore.dev>
-In-Reply-To: <114457.rc583680425@nixpkgs.nixlore.dev>
-References: <114457@nixpkgs.nixlore.dev> <114457.rc583680425@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 16:10:40 +0000
+Message-ID: <114457.c786740599@nixpkgs.nixlore.dev>
+In-Reply-To: <114457@nixpkgs.nixlore.dev>
+References: <114457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#discussion_r583747369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114457#issuecomment-786740599
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10768,4 +10768,10 @@
-> [...]
->      githubId = 31761492;
->    };
-> +  benneti = {
-> +    name = "Benedikt Tissot";
-> +    email = "benedikt.tissot@googlemail.com";
-> +    github = "benneti";
-> +    githubId = 11725645;
-> +  };
+> Thanks a lot for this! sparkles I legitimately thought it was just gone.
 
-done
+Me too for a very sad, brief moment :sweat_smile: 
+I hope checks out now.
