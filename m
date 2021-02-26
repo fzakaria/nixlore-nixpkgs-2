@@ -1,65 +1,66 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gst_1_all.gst-plugins-good: Remove gstreamer dev output from closure
-Date: Fri, 26 Feb 2021 17:11:00 +0000
-Message-ID: <114486.patch.f55a0a749c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gst_1_all.gst-plugins-bad: Remove gstreamer dev output from closure
+Date: Fri, 26 Feb 2021 17:11:01 +0000
+Message-ID: <114486.patch.05c49ea8c3a7@nixpkgs.nixlore.dev>
 In-Reply-To: <114486@nixpkgs.nixlore.dev>
 References: <114486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114486/commits/f55a0a749c9639b1a330212cb22de242e8a8c451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114486/commits/05c49ea8c3a7cb6d01735fc8b59942011015d915
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/default.nix      | 2 +-
- pkgs/development/libraries/gstreamer/good/default.nix | 8 ++++++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix | 9 +++++++++
+ pkgs/development/libraries/gstreamer/default.nix     | 2 +-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-index 1fdd67d836e7..8a931e0e7ef0 100644
---- a/pkgs/development/libraries/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/default.nix
-@@ -7,7 +7,7 @@ rec {
- 
-   gst-plugins-base = callPackage ./base { inherit gstreamer; };
- 
--  gst-plugins-good = callPackage ./good { inherit gst-plugins-base; };
-+  gst-plugins-good = callPackage ./good { inherit gstreamer gst-plugins-base; };
- 
-   gst-plugins-bad = callPackage ./bad { inherit gst-plugins-base; };
- 
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 3ab25863a808..8c0702a455c9 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -42,6 +42,8 @@
- , xorg
- , libgudev
- , wavpack
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 178bf64f5c29..17081473191c 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -79,6 +79,8 @@
+ , x265
+ , libxml2
+ , srt
 +, gstreamer
 +, removeReferencesTo
  }:
  
- assert gtkSupport -> gtk3 != null;
-@@ -68,6 +70,7 @@ stdenv.mkDerivation rec {
-     ninja
+ assert faacSupport -> faac != null;
+@@ -108,6 +110,7 @@ in stdenv.mkDerivation rec {
+     python3
      gettext
-     nasm
+     gobject-introspection
 +    removeReferencesTo
    ] ++ optionals stdenv.isLinux [
-     wayland-protocols
+     wayland # for wayland-scanner
    ];
-@@ -147,6 +150,11 @@ stdenv.mkDerivation rec {
+@@ -285,6 +288,12 @@ in stdenv.mkDerivation rec {
        scripts/extract-release-date-from-doap-file.py
    '';
  
 +  # Remove references to gstreamer.dev
 +  postInstall = ''
-+    remove-references-to -t ${gstreamer.dev} $out/lib/gstreamer-1.0/libgstrtpmanager.so
++    remove-references-to -t ${gstreamer.dev} $out/lib/gstreamer-1.0/libgstdvbsubenc.so
++    remove-references-to -t ${gstreamer.dev} $out/lib/libgstcodecparsers-1.0.so.0.*.0
 +  '';
 +
-   NIX_LDFLAGS = [
-     # linking error on Darwin
-     # https://github.com/NixOS/nixpkgs/pull/70690#issuecomment-553694896
+   # This package has some `_("string literal")` string formats
+   # that trip up clang with format security enabled.
+   hardeningDisable = [ "format" ];
+diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+index 8a931e0e7ef0..d52b8aebecf9 100644
+--- a/pkgs/development/libraries/gstreamer/default.nix
++++ b/pkgs/development/libraries/gstreamer/default.nix
+@@ -9,7 +9,7 @@ rec {
+ 
+   gst-plugins-good = callPackage ./good { inherit gstreamer gst-plugins-base; };
+ 
+-  gst-plugins-bad = callPackage ./bad { inherit gst-plugins-base; };
++  gst-plugins-bad = callPackage ./bad { inherit gstreamer gst-plugins-base; };
+ 
+   gst-plugins-ugly = callPackage ./ugly { inherit gst-plugins-base; };
+ 
