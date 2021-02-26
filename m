@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eviefp" <eviefp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazarus: 2.0.10-2 -> 2.0.12
-Date: Fri, 26 Feb 2021 11:51:16 +0000
-Message-ID: <114460.patch.7c2dcbc467cb@nixpkgs.nixlore.dev>
-In-Reply-To: <114460@nixpkgs.nixlore.dev>
-References: <114460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8.10.x: update cabal-install version to 3.4.0.0
+Date: Fri, 26 Feb 2021 11:55:54 +0000
+Message-ID: <114344.c786602821@nixpkgs.nixlore.dev>
+In-Reply-To: <114344@nixpkgs.nixlore.dev>
+References: <114344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114460/commits/7c2dcbc467cb6cfe6161d5164bd0ff21635acca9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114344#issuecomment-786602821
+X-GitHub-Login: eviefp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fpc/lazarus.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
-index 0b7ac647529d..5cd0609960df 100644
---- a/pkgs/development/compilers/fpc/lazarus.nix
-+++ b/pkgs/development/compilers/fpc/lazarus.nix
-@@ -9,7 +9,7 @@
- #  1. the build date is embedded in the binary through `$I %DATE%` - we should dump that
- 
- let
--  version = "2.0.10-2";
-+  version = "2.0.12";
- 
-   # as of 2.0.10 a suffix is being added. That may or may not disappear and then
-   # come back, so just leave this here.
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/lazarus/Lazarus%20Zip%20_%20GZip/Lazarus%20${majorMinorPatch version}/lazarus-${version}.tar.gz";
--    sha256 = "sha256-ZNViZGjdJKMzKyBfOr0KWBq33hsGCi1X4hhkBmz9Q7c=";
-+    sha256 = "sha256-umzvf4I6LSgWYimYLvySYDnUIxPEDiL+DGd2wT0AFbI=";
-   };
- 
-   postPatch = ''
+Well, I'm either doing something wrong, or everything (8.x) is currently broken because of this assert, because `cabal-install` was updated to 3.4.0.0 on hackage.
