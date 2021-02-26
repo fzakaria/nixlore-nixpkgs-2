@@ -1,60 +1,60 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] gerbilPackages-unstable.gerbil-poo: 2020-10-17 -> 2021-05-21
-Date: Fri, 26 Feb 2021 09:47:35 +0000
-Message-ID: <114449.patch.ef6b60229948@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] gerbilPackages-unstable.gerbil-crypto: 2020-08-01 -> 2020-05-10
+Date: Fri, 26 Feb 2021 09:47:36 +0000
+Message-ID: <114449.patch.b6dbf95c6efc@nixpkgs.nixlore.dev>
 In-Reply-To: <114449@nixpkgs.nixlore.dev>
 References: <114449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449/commits/ef6b6022994815203d74403223d68853a046884d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449/commits/b6dbf95c6efc9050c44fc5e341577f9362c9d8e8
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gerbil/gerbil-poo.nix           | 29 ++++++++++---------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+ .../compilers/gerbil/gerbil-crypto.nix        | 28 ++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/gerbil/gerbil-poo.nix b/pkgs/development/compilers/gerbil/gerbil-poo.nix
-index fd9878015509..5ff01ab443b9 100644
---- a/pkgs/development/compilers/gerbil/gerbil-poo.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-poo.nix
-@@ -1,27 +1,28 @@
+diff --git a/pkgs/development/compilers/gerbil/gerbil-crypto.nix b/pkgs/development/compilers/gerbil/gerbil-crypto.nix
+index b519952b0f6d..d85324d7a986 100644
+--- a/pkgs/development/compilers/gerbil/gerbil-crypto.nix
++++ b/pkgs/development/compilers/gerbil/gerbil-crypto.nix
+@@ -1,27 +1,29 @@
 -{ pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
-+{ lib, fetchFromGitHub, gerbilPackages, ... }:
++{ pkgs, lib, fetchFromGitHub, gerbilPackages, ... }:
 +
  {
-   pname = "gerbil-poo";
-+  version = "unstable-2021-05-21";
-+  git-version = "0.0-96-g8ab28ef";
-+  softwareName = "Gerbil-POO";
-   gerbil-package = "clan/poo";
--  version = "unstable-2020-10-17";
--  git-version = "0.0-35-g44d490d";
+   pname = "gerbil-crypto";
+-  version = "unstable-2020-08-01";
+-  git-version = "0.0-6-ga228862";
++  version = "unstable-2021-05-10";
++  git-version = "0.0-16-g4c7c4a8";
+   gerbil-package = "clan/crypto";
 -  gerbil = gerbil-unstable;
--  gerbilInputs = with gerbil-support.gerbilPackages-unstable; [gerbil-utils gerbil-crypto];
--  buildInputs = [];
+-  gerbilInputs = [gerbil-support.gerbilPackages-unstable.gerbil-utils];
+-  buildInputs = [pkgs.secp256k1 pkgs.pkg-config];
 -  gambit-params = gambit-support.unstable-params;
++  gerbilInputs = with gerbilPackages; [ gerbil-utils gerbil-poo ];
    version-path = "version";
--  softwareName = "Gerbil-POO";
+   softwareName = "Gerbil-crypto";
 +
-+  gerbilInputs = with gerbilPackages; [ gerbil-utils ];
++  buildInputs = with pkgs; [ secp256k1 pkg-config ];
 +
    pre-src = {
      fun = fetchFromGitHub;
      owner = "fare";
-     repo = "gerbil-poo";
--    rev = "44d490d95b9d1b5d54eaedf2602419af8e086837";
--    sha256 = "082ndpy281saybcnp3bdidcibkk2ih6glrkbb5fdj1524ban4d0k";
-+    rev = "8ab28efe1dd828a0a83195d81164588a0fb404a0";
-+    sha256 = "04fgyjbn4mjqa8zhsck55bxbzbl1wpm1yzakabrsvgk2cx8rgibb";
+     repo = "gerbil-crypto";
+-    rev = "a22886260849ec92c3a34bfeedc1574e41e49e33";
+-    sha256 = "0qbanw2vnw2ymmr4pr1jap29cyc3icbhyq0apibpfnj2znns7w47";
++    rev = "4c7c4a852b1a13af91ba2b7435218cd9dd8b8b6e";
++    sha256 = "1k4bidi4anqwg0l58qzyqzgcwynhbas2s592fm7pga4akisbqzlz";
    };
 -  meta = {
 +
 +  meta = with lib; {
-     description = "Gerbil POO: Prototype Object Orientation for Gerbil Scheme";
-     homepage    = "https://github.com/fare/gerbil-poo";
+     description = "Gerbil Crypto: Extra Cryptographic Primitives for Gerbil";
+     homepage    = "https://github.com/fare/gerbil-crypto";
 -    license     = lib.licenses.asl20;
 -    platforms   = lib.platforms.unix;
 -    maintainers = with lib.maintainers; [ fare ];
