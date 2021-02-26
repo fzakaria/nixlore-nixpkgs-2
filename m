@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.mocket: 3.9.39 -> 3.9.40
-Date: Fri, 26 Feb 2021 10:17:22 +0000
-Message-ID: <114452.patch.6718b1f1ca87@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.murmurhash: 1.0.4 -> 1.0.5
+Date: Fri, 26 Feb 2021 10:17:23 +0000
+Message-ID: <114452.patch.cfcd5e0ebc2e@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/6718b1f1ca8778c23e9388cb24dd3a9fce429bbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/cfcd5e0ebc2e6c154c82f2b86b57ea2ec259bf89
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mocket/default.nix | 4 ++--
+ pkgs/development/python-modules/murmurhash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index 2102718ab6ef..6a9301d61e37 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/development/python-modules/murmurhash/default.nix b/pkgs/development/python-modules/murmurhash/default.nix
+index c2a7eb193377..ca2ffea183b7 100644
+--- a/pkgs/development/python-modules/murmurhash/default.nix
++++ b/pkgs/development/python-modules/murmurhash/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "mocket";
--  version = "3.9.39";
-+  version = "3.9.40";
+   pname = "murmurhash";
+-  version = "1.0.4";
++  version = "1.0.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1mbcgfy1vfwwzn54vkq8xmfzdyc28brfpqk4d55r3a6abwwsn6a4";
-+    sha256 = "dbe4349a0ed30ed0c5d04684dd5d98517f8d1e4585fe0da4832747e2f01f3c18";
+-    sha256 = "422084ac1fe994cb7c893689c600923dee4e2c3fc74e832f7d9a8d6fdcc362d5";
++    sha256 = "98ec9d727bd998a35385abd56b062cf0cca216725ea7ec5068604ab566f7e97f";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
