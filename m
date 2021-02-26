@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.fs: 2.4.11 -> 2.4.12
-Date: Fri, 26 Feb 2021 10:16:55 +0000
-Message-ID: <114452.patch.e177f38a8bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.geventhttpclient: 1.4.4 -> 1.4.5
+Date: Fri, 26 Feb 2021 10:16:56 +0000
+Message-ID: <114452.patch.8d8dda221a8d@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/e177f38a8bcc592cba402e0162b3d35deeee50e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/8d8dda221a8d2dbe82cee8ad876ef6401496a4fc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fs/default.nix | 4 ++--
+ pkgs/development/python-modules/geventhttpclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
-index 1f784a06e2ea..aa6831441d89 100644
---- a/pkgs/development/python-modules/fs/default.nix
-+++ b/pkgs/development/python-modules/fs/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/development/python-modules/geventhttpclient/default.nix b/pkgs/development/python-modules/geventhttpclient/default.nix
+index c82da3c8a98e..c6ccf881156d 100644
+--- a/pkgs/development/python-modules/geventhttpclient/default.nix
++++ b/pkgs/development/python-modules/geventhttpclient/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "fs";
--  version = "2.4.11";
-+  version = "2.4.12";
+   pname = "geventhttpclient";
+-  version = "1.4.4";
++  version = "1.4.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cc99d476b500f993df8ef697b96dc70928ca2946a455c396a566efe021126767";
-+    sha256 = "c10ba188b14d6213a1ca950efd004931abbfa64b294c80bbf1045753831bf42f";
+-    sha256 = "f59e5153f22e4a0be27b48aece8e45e19c1da294f8c49442b1c9e4d152c5c4c3";
++    sha256 = "3f0ab18d84ef26ba0c9df73ae2a41ba30a46072b447f2e36c740400de4a63d44";
    };
  
-   buildInputs = [ glibcLocales ];
+   buildInputs = [ pytest ];
