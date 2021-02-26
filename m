@@ -1,25 +1,33 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: reproducible squashfs images: hard links
-Date: Fri, 26 Feb 2021 05:53:03 +0000
-Message-ID: <114331.c786429452@nixpkgs.nixlore.dev>
-In-Reply-To: <114331@nixpkgs.nixlore.dev>
-References: <114331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] purescript: 0.13.8 -> 0.14.0
+Date: Fri, 26 Feb 2021 05:57:45 +0000
+Message-ID: <114435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114331#issuecomment-786429452
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114435
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if that's a complete solution because we have nix.autoOptimiseStore
+###### Motivation for this change
 
-Great point, I didn't realize that.
+A new version of the PureScript compiler was released: https://github.com/purescript/purescript/releases/tag/v0.14.0
 
-> This isn't really a Squashfs issue, as Mksquashfs does exactly what it is supposed to do
+###### Things done
 
-I agree
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> But, I can see a reason why the source might use hardlinks (saving space), and where it might be desirable to instead store them as duplicates in the Squashfs image, as Squashfs doesn't need to hardlink them to save space. So I have added a -no-hardlinks option here
-
-Awesome, thanks! With that we can go back to pretending hardlinks are an 'invisible' optimization, which probably makes most sense in the end.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114435
+base-commit: 74b9241e60c796ff68876f87916062d54c4aa0f5
