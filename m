@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.21 -> 0.3.23
-Date: Fri, 26 Feb 2021 17:46:51 +0000
-Message-ID: <114482.c786795658@nixpkgs.nixlore.dev>
-In-Reply-To: <114482@nixpkgs.nixlore.dev>
-References: <114482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
+Date: Fri, 26 Feb 2021 17:47:34 +0000
+Message-ID: <114297.rc583811747@nixpkgs.nixlore.dev>
+In-Reply-To: <114297.patch.61b7cab4811e@nixpkgs.nixlore.dev>
+References: <114297@nixpkgs.nixlore.dev> <114297.patch.61b7cab4811e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114482#issuecomment-786795658
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297#discussion_r583811747
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jansol Building and diffing is all you need. We already have some consistency checks:
+> diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+> @@ -38,11 +38,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -              ]}"
+> +
+> +      substituteInPlace $out/bin/xscreensaver-getimage-file \
+> +        --replace '${perl}' '${perl.withPackages (p: with p;
+> +          [ EncodeLocale HTTPDate HTTPMessage IOSocketSSL
+> +            LWP LWPProtocolHttps MozillaCA NetHTTP
+> +            NetSSLeay TryTiny URI
+> +          ])}'
 
-https://github.com/NixOS/nixpkgs/blob/3a2195b7501762b6f218aeb0b9090b4a22d82306/pkgs/development/libraries/pipewire/default.nix#L134-L143
-
-https://github.com/NixOS/nixpkgs/blob/3a2195b7501762b6f218aeb0b9090b4a22d82306/pkgs/development/libraries/pipewire/test-paths.nix#L3-L23
+Make sense / localised enough (to be honest, I am not sure I have ever tried to enable this functionality in runtime confg)
