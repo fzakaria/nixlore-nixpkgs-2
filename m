@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.ptpython: 3.0.7 -> 3.0.16
-Date: Fri, 26 Feb 2021 10:17:46 +0000
-Message-ID: <114452.patch.a3a2f113af7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.pyBigWig: 0.3.17 -> 0.3.18
+Date: Fri, 26 Feb 2021 10:17:47 +0000
+Message-ID: <114452.patch.b5940af10fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <114452@nixpkgs.nixlore.dev>
 References: <114452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/a3a2f113af7b11d7b1bc79cf1e12e7cb4ef639f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114452/commits/b5940af10fc1d1891ac63637a70f85e7fc0ec30b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ptpython/default.nix | 4 ++--
+ pkgs/development/python-modules/pybigwig/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ptpython/default.nix b/pkgs/development/python-modules/ptpython/default.nix
-index 2758c3a582ff..18e139bc3d80 100644
---- a/pkgs/development/python-modules/ptpython/default.nix
-+++ b/pkgs/development/python-modules/ptpython/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/python-modules/pybigwig/default.nix b/pkgs/development/python-modules/pybigwig/default.nix
+index be54a38cd996..cb1764b23b04 100644
+--- a/pkgs/development/python-modules/pybigwig/default.nix
++++ b/pkgs/development/python-modules/pybigwig/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "ptpython";
--  version = "3.0.7";
-+  version = "3.0.16";
-   disabled = !isPy3k;
+   pname = "pyBigWig";
+-  version = "0.3.17";
++  version = "0.3.18";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "34814eb410f854c823be4c4a34124e1dc8ca696da1c1fa611f9da606c5a8a609";
-+    sha256 = "4b0f6e381a8251ec8d6aa94fe12f3400bf6edf789f89c8a6099f8a91d4a5d2e1";
+-    sha256 = "157x6v48y299zm382krf1dw08fdxg95im8lnabhp5vc94s04zxj1";
++    sha256 = "4c2a8c571b4100ad7c4c318c142eb48558646be52aaab28215a70426f5be31bc";
    };
  
-   propagatedBuildInputs = [ appdirs prompt_toolkit docopt jedi pygments ]
+   buildInputs = [ zlib ];
