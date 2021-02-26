@@ -1,24 +1,15 @@
-From: "pdimov" <pdimov@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boost: fix cross-compile support
-Date: Fri, 26 Feb 2021 21:40:31 +0000
-Message-ID: <114411.rc583933700@nixpkgs.nixlore.dev>
-In-Reply-To: <114411.rc583448154@nixpkgs.nixlore.dev>
-References: <114411@nixpkgs.nixlore.dev> <114411.rc583448154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ksm: rewrite using systemd-tmpfiles
+Date: Fri, 26 Feb 2021 21:43:59 +0000
+Message-ID: <114464.merged.1614375839@nixpkgs.nixlore.dev>
+In-Reply-To: <114464@nixpkgs.nixlore.dev>
+References: <114464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114411#discussion_r583933700
-X-GitHub-Login: pdimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114464
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/cross-compile-175.patch b/pkgs/development/libraries/boost/cross-compile-175.patch
-> @@ -0,0 +1,7 @@
-> +--- a/bootstrap.sh
-> ++++ b/bootstrap.sh
-> +@@ -225,4 +225,4 @@
-> +   pwd=`pwd`
-> +-  (cd "$my_dir/tools/build/src/engine" && ./build.sh)
-> ++  (cd "$my_dir/tools/build/src/engine" && BUILD_CXX="$CXX_FOR_BUILD" ./build.sh cross-cxx)
-
-cc @grafikrobot
+Merged into master as d52d0a1d73640401400a8ae20fb91433bd06feda.
