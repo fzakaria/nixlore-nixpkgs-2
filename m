@@ -1,16 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustPackage: use checkType argument
-Date: Fri, 26 Feb 2021 10:59:13 +0000
-Message-ID: <114455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustPackage: use checkType argument
+Date: Fri, 26 Feb 2021 10:59:14 +0000
+Message-ID: <114455.patch.c50a347cb560@nixpkgs.nixlore.dev>
+In-Reply-To: <114455@nixpkgs.nixlore.dev>
+References: <114455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114455/commits/c50a347cb5604fe92173204872d2ebdb694075b1
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The `checkType` argument of buildRustPackage was not used anymore
 since the refactoring of `buildRustPackage` into hooks. This was
@@ -18,23 +18,53 @@ an oversight that is fixed by this change.
 
 The check type can also be passed directly to cargoCheckHook using the
 `cargoCheckType` environment variable.
-
-Fixes https://github.com/NixOS/nixpkgs/pull/113193#discussion_r582500899
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114455
-base-commit: 10f68493764e51957db10d6c997e93d2746b5931
+ doc/languages-frameworks/rust.section.md          | 7 ++++---
+ pkgs/build-support/rust/default.nix               | 2 ++
+ pkgs/build-support/rust/hooks/cargo-check-hook.sh | 2 +-
+ 3 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 94f94aaffe32..1a749d2c8476 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -320,9 +320,10 @@ attributes can also be used:
+   variable `buildAndTestSubdir` can be used to build a crate in a
+   Cargo workspace. Additional maturin flags can be passed through
+   `maturinBuildFlags`.
+-* `cargoCheckHook`: run tests using Cargo. Additional flags can be
+-  passed to Cargo using `checkFlags` and `checkFlagsArray`. By
+-  default, tests are run in parallel. This can be disabled by setting
++* `cargoCheckHook`: run tests using Cargo. The build type for checks
++  can be set using `cargoCheckType`. Additional flags can be passed to
++  the tests using `checkFlags` and `checkFlagsArray`. By default,
++  tests are run in parallel. This can be disabled by setting
+   `dontUseCargoParallelTests`.
+ * `cargoInstallHook`: install binaries and static/shared libraries
+   that were built using `cargoBuildHook`.
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index bfa6c0d17cd6..ff9ca642daad 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -103,6 +103,8 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
+ 
+   cargoBuildType = buildType;
+ 
++  cargoCheckType = checkType;
++
+   patchRegistryDeps = ./patch-registry-deps;
+ 
+   nativeBuildInputs = nativeBuildInputs ++ [
+diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+index 8c5b1a13219a..82e669af3a08 100644
+--- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+@@ -15,7 +15,7 @@ cargoCheckHook() {
+         threads=1
+     fi
+ 
+-    argstr="--${cargoBuildType} --target @rustTargetPlatformSpec@ --frozen";
++    argstr="--${cargoCheckType} --target @rustTargetPlatformSpec@ --frozen";
+ 
+     (
+         set -x
