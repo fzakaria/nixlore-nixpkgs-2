@@ -1,16 +1,16 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "Pavel Borzenkov" <pavel@borzenkov.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-cloud-sdk: fix searching for cloud_sql_proxy on the PATH
-Date: Fri, 26 Feb 2021 17:29:02 +0000
-Message-ID: <114488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-cloud-sdk: fix searching for cloud_sql_proxy on the PATH
+Date: Fri, 26 Feb 2021 17:29:03 +0000
+Message-ID: <114488.patch.e033c5a4244f@nixpkgs.nixlore.dev>
+In-Reply-To: <114488@nixpkgs.nixlore.dev>
+References: <114488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114488/commits/e033c5a4244f12f3fc72cd190608a32aad3ba79c
 X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 'gcloud sql connect' command allows to connect to a CloudSQL instance
 from a local machine. In order to do so, it starts local
@@ -29,23 +29,64 @@ falling back to the search on the PATH.
 With this patch it's now possible to use 'gcloud sql connect' on NixOS,
 provided that 'cloud_sql_proxy' is available either in user or system
 enviroment (available in nixpkgs).
-
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114488
-base-commit: 74025ebf664e3d2fdc82155f34659c5c56645b21
+ .../cloud_sql_proxy_path.patch                | 36 +++++++++++++++++++
+ pkgs/tools/admin/google-cloud-sdk/default.nix |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/admin/google-cloud-sdk/cloud_sql_proxy_path.patch
+
+diff --git a/pkgs/tools/admin/google-cloud-sdk/cloud_sql_proxy_path.patch b/pkgs/tools/admin/google-cloud-sdk/cloud_sql_proxy_path.patch
+new file mode 100644
+index 000000000000..aec4be2ec19a
+--- /dev/null
++++ b/pkgs/tools/admin/google-cloud-sdk/cloud_sql_proxy_path.patch
+@@ -0,0 +1,36 @@
++diff --git a/lib/googlecloudsdk/api_lib/sql/instances.py b/lib/googlecloudsdk/api_lib/sql/instances.py
++index 0d88ffe..814a436 100644
++--- a/lib/googlecloudsdk/api_lib/sql/instances.py
+++++ b/lib/googlecloudsdk/api_lib/sql/instances.py
++@@ -86,18 +86,19 @@ def GetRegionFromZone(gce_zone):
++ def _GetCloudSqlProxyPath():
++   """Determines the path to the cloud_sql_proxy binary."""
++   sdk_bin_path = config.Paths().sdk_bin_path
++-  if not sdk_bin_path:
++-    # Check if cloud_sql_proxy is located on the PATH.
++-    proxy_path = file_utils.FindExecutableOnPath('cloud_sql_proxy')
++-    if proxy_path:
++-      log.debug(
++-          'Using cloud_sql_proxy found at [{path}]'.format(path=proxy_path))
++-      return proxy_path
++-    else:
++-      raise exceptions.ToolException(
++-          'A Cloud SQL Proxy SDK root could not be found. Please check your '
++-          'installation.')
++-  return os.path.join(sdk_bin_path, 'cloud_sql_proxy')
+++  if sdk_bin_path and os.path.isfile(os.path.join(sdk_bin_path, 'cloud_sql_proxy')):
+++      return os.path.join(sdk_bin_path, 'cloud_sql_proxy')
+++
+++  # Check if cloud_sql_proxy is located on the PATH.
+++  proxy_path = file_utils.FindExecutableOnPath('cloud_sql_proxy')
+++  if proxy_path:
+++    log.debug(
+++        'Using cloud_sql_proxy found at [{path}]'.format(path=proxy_path))
+++    return proxy_path
+++
+++  raise exceptions.ToolException(
+++      'A Cloud SQL Proxy SDK root could not be found. Please check your '
+++      'installation.')
++ 
++ 
++ def _RaiseProxyError(error_msg=None):
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index 644bdedffe57..1d585514f7e0 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -45,6 +45,8 @@ in stdenv.mkDerivation rec {
+     ./gcloud-path.patch
+     # Disable checking for updates for the package
+     ./gsutil-disable-updates.patch
++    # Try to use cloud_sql_proxy from SDK only if it actually exists, otherwise, search for one in PATH
++    ./cloud_sql_proxy_path.patch
+   ];
+ 
+   installPhase = ''
