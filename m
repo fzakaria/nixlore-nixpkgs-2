@@ -1,80 +1,32 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exa: 0.9.0 -> unstable-2021-01-14
-Date: Sat, 27 Feb 2021 10:27:58 +0000
-Message-ID: <114550.patch.ed8a3061c5fb@nixpkgs.nixlore.dev>
-In-Reply-To: <114550@nixpkgs.nixlore.dev>
-References: <114550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide/php-packages: Drop pkgs from arguments to packages
+Date: Sat, 27 Feb 2021 10:30:47 +0000
+Message-ID: <114551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114550/commits/ed8a3061c5fb5d1fd9f4a75b498d426c3c63d005
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114551
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/exa/default.nix | 37 +++++++++++++--------------------
- 1 file changed, 14 insertions(+), 23 deletions(-)
+###### Motivation for this change
+It was suggested to a previous PR to clean this up, so here it comes.
 
-diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
-index f275d254677c..a9d2a7b122fe 100644
---- a/pkgs/tools/misc/exa/default.nix
-+++ b/pkgs/tools/misc/exa/default.nix
-@@ -1,43 +1,34 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, rustPlatform, cmake, perl, pkg-config, zlib
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, cmake, pandoc, perl, pkg-config, zlib
- , Security, libiconv, installShellFiles
- }:
- 
--with rustPlatform;
--
--buildRustPackage rec {
-+rustPlatform.buildRustPackage rec {
-   pname = "exa";
--  version = "0.9.0";
-+  version = "unstable-2021-01-14";
- 
--  cargoSha256 = "0nl106jlbr8gnnlbi20mrc6zyww7vxgmw6w34ibndxqh9ggxwfvr";
-+  cargoSha256 = "1lmjh0grpnx20y6raxnxgjkr92h395r6jk8mm2ypc4cxpxczdqvl";
- 
-   src = fetchFromGitHub {
-     owner = "ogham";
--    repo = "exa";
--    rev = "v${version}";
--    sha256 = "14qlm9zb9v22hxbbi833xaq2b7qsxnmh15s317200vz5f1305hhw";
-+    repo = pname;
-+    rev = "13b91cced4cab012413b25c9d3e30c63548639d0";
-+    sha256 = "18y4v1s102lh3gvgjwdd66qlsr75wpwpcj8zsk5y5r95a405dkfm";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # https://github.com/ogham/exa/pull/584
--      name = "fix-panic-on-broken-symlink-in-git-repository.patch";
--      url = "https://github.com/ogham/exa/pull/584/commits/a7a8e99cf3a15992afb2383435da0231917ffb54.patch";
--      sha256 = "0n5q483sz300jkp0sbb350hdinmkw7s6bmigdyr6ypz3fvygd9hx";
--    })
--  ];
--
--  nativeBuildInputs = [ cmake pkg-config perl installShellFiles ];
-+  nativeBuildInputs = [ cmake pkg-config perl installShellFiles pandoc ];
-   buildInputs = [ zlib ]
-     ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
-   outputs = [ "out" "man" ];
- 
-   postInstall = ''
--    installManPage contrib/man/exa.1
-+    pandoc --standalone -f markdown -t man man/exa.1.md > man/exa.1
-+    pandoc --standalone -f markdown -t man man/exa_colors.5.md > man/exa_colors.5
-+    installManPage man/exa.1 man/exa_colors.5
-     installShellCompletion \
--      --name exa contrib/completions.bash \
--      --name exa.fish contrib/completions.fish \
--      --name _exa contrib/completions.zsh
-+      --name exa completions/completions.bash \
-+      --name exa.fish completions/completions.fish \
-+      --name _exa completions/completions.zsh
-   '';
- 
-   # Some tests fail, but Travis ensures a proper build
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114551
+base-commit: 6ca5b8005f26ce1b4c6c6a8d668c410b051bd6c8
