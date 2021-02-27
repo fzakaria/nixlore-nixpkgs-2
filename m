@@ -1,30 +1,26 @@
 From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sub-batch: 0.3.0 -> 0.4.0
-Date: Sat, 27 Feb 2021 00:48:33 +0000
-Message-ID: <114520.rc584003566@nixpkgs.nixlore.dev>
-In-Reply-To: <114520.patch.09caeaeb3d93@nixpkgs.nixlore.dev>
-References: <114520@nixpkgs.nixlore.dev> <114520.patch.09caeaeb3d93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyberpunk-neon: init at unstable-2021-02-02
+Date: Sat, 27 Feb 2021 00:51:19 +0000
+Message-ID: <114522.rc584004308@nixpkgs.nixlore.dev>
+In-Reply-To: <114522.patch.9b5127408a01@nixpkgs.nixlore.dev>
+References: <114522@nixpkgs.nixlore.dev> <114522.patch.9b5127408a01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114520#discussion_r584003566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114522#discussion_r584004308
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/alass/default.nix b/pkgs/applications/video/alass/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/alass-cli" --prefix PATH : "${ffmpeg}/bin"
-> +  '';
+> diff --git a/pkgs/data/themes/cyberpunk-neon/default.nix b/pkgs/data/themes/cyberpunk-neon/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, stdenv, fetchFromGitHub }:
 > +
-> +  meta = with lib; {
-> +    description = "Automatic Language-Agnostic Subtitle Synchronization";
-> +    homepage = "https://github.com/kaegi/alass";
-> +    license = licenses.gpl3;
+> +stdenv.mkDerivation rec {
+> +    pname = "cyberpunk-neon";
+> +    version = "b4b293c";
 
 ```suggestion
-    license = licenses.gpl3Plus;
+    version = "2021-02-02";
 ```
-https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206
+https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
