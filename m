@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyiqvia: 0.3.2 -> 0.3.3
-Date: Sat, 27 Feb 2021 21:33:19 +0000
-Message-ID: <114596.c787150916@nixpkgs.nixlore.dev>
-In-Reply-To: <114596@nixpkgs.nixlore.dev>
-References: <114596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mons: rewrite xrandr path
+Date: Sat, 27 Feb 2021 21:36:42 +0000
+Message-ID: <114597.c787151284@nixpkgs.nixlore.dev>
+In-Reply-To: <114597@nixpkgs.nixlore.dev>
+References: <114597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114596#issuecomment-787150916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114597#issuecomment-787151284
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #114556
+You'll want to change your PR title to something like: `mons: rewrite xrandr path`
+you will also want to change your second commit to something like: `mons: declare xrandr explicitely ...` (the derivation you're altering is mons, not xrandr)
