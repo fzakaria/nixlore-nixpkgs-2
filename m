@@ -1,22 +1,29 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rst2html5: fix download now that it is a wheel
-Date: Sat, 27 Feb 2021 18:19:03 +0000
-Message-ID: <114536.rc584170263@nixpkgs.nixlore.dev>
-In-Reply-To: <114536.rc584148493@nixpkgs.nixlore.dev>
-References: <114536@nixpkgs.nixlore.dev> <114536.rc584148493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: use perl.withPackages when possible
+Date: Sat, 27 Feb 2021 19:02:01 +0000
+Message-ID: <114297.rc584175661@nixpkgs.nixlore.dev>
+In-Reply-To: <114297.patch.61b7cab4811e@nixpkgs.nixlore.dev>
+References: <114297@nixpkgs.nixlore.dev> <114297.patch.61b7cab4811e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114536#discussion_r584170263
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114297#discussion_r584175661
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/rst2html5/default.nix b/pkgs/tools/text/rst2html5/default.nix
-> @@ -9,6 +9,7 @@ in python3Packages.buildPythonPackage {
->  
->    src = python3Packages.fetchPypi {
->      inherit pname version;
-> +    format = "wheel";
+> diff --git a/pkgs/tools/backup/znapzend/default.nix b/pkgs/tools/backup/znapzend/default.nix
+> @@ -54,27 +59,9 @@ stdenv.mkDerivation {
+> [...]
+> -      -I${Mojolicious-8-35}/${perl.libPrefix} \
+> -      -I${perlPackages.TAPParserSourceHandlerpgTAP}/${perl.libPrefix} \
+> -      -I${MojoIOLoopForkCall-0-20}/${perl.libPrefix} \
+> -      -I${perlPackages.IOPipely}/${perl.libPrefix} \
+> -      "
+> +    substituteInPlace $out/bin/znapzend      --replace "${perl}/bin/perl" "${perl'}/bin/perl"
+> +    substituteInPlace $out/bin/znapzendzetup --replace "${perl}/bin/perl" "${perl'}/bin/perl"
+> +    substituteInPlace $out/bin/znapzendztatz --replace "${perl}/bin/perl" "${perl'}/bin/perl"
 
-Don't know how I managed to miss that, amended.
+I have not checked, but does `substituteInPlace` do anything here?
+Since we have `perl'` instead of `perl` in `buildInputs = [ ... ]`, how `${perl}/bin/perl` could appear inside the files?
+`patchShebang .` is to put `${perl'}/bin/perl` there, so `substituteInPlace` seems unnecessary
