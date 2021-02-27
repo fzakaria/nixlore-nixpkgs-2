@@ -1,34 +1,52 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/52] xfce.xfdesktop: 4.14.2 -> 4.16.0
-Date: Sat, 27 Feb 2021 15:31:50 +0000
-Message-ID: <114567.patch.ca861ebe022f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/52] xfce.libxfce4ui: 4.14.1 -> 4.16.0
+Date: Sat, 27 Feb 2021 15:31:51 +0000
+Message-ID: <114567.patch.ba4370211914@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/ca861ebe022f903f12e83bc57a044de6b651eafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/ba43702119146182bc17d12c308f943954aaeb4c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/core/xfdesktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/xfce/core/libxfce4ui/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/xfdesktop/default.nix b/pkgs/desktops/xfce/core/xfdesktop/default.nix
-index 75e9fc8cb653..a9e461a4e646 100644
---- a/pkgs/desktops/xfce/core/xfdesktop/default.nix
-+++ b/pkgs/desktops/xfce/core/xfdesktop/default.nix
-@@ -3,9 +3,9 @@
+diff --git a/pkgs/desktops/xfce/core/libxfce4ui/default.nix b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
+index 79c8ec74b626..e17880f1b1b0 100644
+--- a/pkgs/desktops/xfce/core/libxfce4ui/default.nix
++++ b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, mkXfceDerivation, gobject-introspection, gtk2, gtk3, libICE, libSM
+-, libstartup_notification, libxfce4util, xfconf }:
++{ lib, mkXfceDerivation, gobject-introspection, vala, gtk3, libICE, libSM
++, libstartup_notification, libgtop, epoxy, libxfce4util, xfconf }:
+ 
  mkXfceDerivation {
    category = "xfce";
-   pname = "xfdesktop";
--  version = "4.14.2";
+   pname = "libxfce4ui";
+-  version = "4.14.1";
 +  version = "4.16.0";
  
--  sha256 = "04fhm1pf9290sy3ymrmnfnm2x6fq5ldzvj5bjd9kz6zkx0nsq1za";
-+  sha256 = "1znbccr25wvizmzzgdcf719y3qc9gqdi1g4rasgrmi95427lvwn3";
+-  sha256 = "0fnncf30s51qhgixn57z4d021pjjhzgsg2x69w4dy68vff2347qy";
++  sha256 = "0a9wfdpsv83giwv6kcidvpd6c665aa7sv6f2l1q6qcq214vb0rk2";
  
-   buildInputs = [
-     exo
+-  nativeBuildInputs = [ gobject-introspection ];
+-  buildInputs =  [ gtk2 gtk3 libstartup_notification xfconf ];
++  nativeBuildInputs = [ gobject-introspection vala ];
++  buildInputs =  [ gtk3 libstartup_notification libgtop epoxy xfconf ];
+   propagatedBuildInputs = [ libxfce4util libICE libSM ];
+ 
+   configureFlags = [
+@@ -18,6 +18,6 @@ mkXfceDerivation {
+ 
+   meta = with lib; {
+     description = "Widgets library for Xfce";
+-    license = licenses.lgpl2Plus;
++    license = with licenses; [ lgpl2Plus lgpl21Plus ];
+   };
+ }
