@@ -1,36 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-gammu: init at 3.1
-Date: Sat, 27 Feb 2021 14:53:29 +0000
-Message-ID: <114564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-gammu: init at 3.1
+Date: Sat, 27 Feb 2021 14:53:30 +0000
+Message-ID: <114564.patch.418ba054f547@nixpkgs.nixlore.dev>
+In-Reply-To: <114564@nixpkgs.nixlore.dev>
+References: <114564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114564/commits/418ba054f547d5c06f972e5501aa7a9f5c84c91a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python bindings for Gammu
-
-https://github.com/gammu/python-gammu/
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114564
-base-commit: 3f110f988bc567af01d56838b52d567b49603b91
+ .../python-modules/python-gammu/default.nix   | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-gammu/default.nix
+
+diff --git a/pkgs/development/python-modules/python-gammu/default.nix b/pkgs/development/python-modules/python-gammu/default.nix
+new file mode 100644
+index 000000000000..1548a1389474
+--- /dev/null
++++ b/pkgs/development/python-modules/python-gammu/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++  #, pytestCheckHook
++, pythonOlder
++, pkg-config
++, gammu
++}:
++
++buildPythonPackage rec {
++  pname = "python-gammu";
++  version = "3.1";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "gammu";
++    repo = pname;
++    rev = version;
++    sha256 = "1hw2mfrps6wqfyi40p5mp9r59n1ick6pj4hw5njz0k822pbb33p0";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ gammu ];
++
++  # Check with the next release if tests could be run with pytest
++  # checkInputs = [ pytestCheckHook ];
++  # Don't run tests for now
++  doCheck = false;
++  pythonImportsCheck = [ "gammu" ];
++
++  meta = with lib; {
++    description = "Python bindings for Gammu";
++    homepage = "https://github.com/gammu/python-gammu/";
++    license = with licenses; [ gpl2Plus ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c8229a8c61bf..0fa42c8c7d06 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6361,6 +6361,8 @@ in {
+ 
+   python-frontmatter = callPackage ../development/python-modules/python-frontmatter { };
+ 
++  python-gammu = callPackage ../development/python-modules/python-gammu { };
++
+   python-gitlab = callPackage ../development/python-modules/python-gitlab { };
+ 
+   python-gnupg = callPackage ../development/python-modules/python-gnupg { };
