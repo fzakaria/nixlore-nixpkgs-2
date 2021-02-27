@@ -1,17 +1,31 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml: fix assembler detection for aarch64-darwin
-Date: Sat, 27 Feb 2021 08:25:00 +0000
-Message-ID: <114525.c787035662@nixpkgs.nixlore.dev>
-In-Reply-To: <114525@nixpkgs.nixlore.dev>
-References: <114525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.censys: 1.1.0 -> 1.1.1
+Date: Sat, 27 Feb 2021 08:35:58 +0000
+Message-ID: <114541.r600119108@nixpkgs.nixlore.dev>
+In-Reply-To: <114541@nixpkgs.nixlore.dev>
+References: <114541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114525#issuecomment-787035662
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114541#pullrequestreview-600119108
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both this and #114526 target staging in to increase the chances of being picked up by #105026 rebase.
+Approved.
 
-Is there something inherently bad about targeting `staging` with something that doesn't trigger a ton of rebuilds?
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/114541#issuecomment-787035582)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-114541]$ ./results/python38Packages.censys/bin/censys config
+Censys API ID: 2b53f53d-0000-1111-2222-810fbe51eef3
+Censys API Secret: De2cmi1o8MWWjPNXAAZBAkiua7BEPtge
+
+Successfully authenticated for fabian@12345.com
+```
+
+Update looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
