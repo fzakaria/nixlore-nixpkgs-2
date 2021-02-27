@@ -1,17 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiohttp: 3.7.3 -> 3.7.4
-Date: Sat, 27 Feb 2021 12:07:11 +0000
-Message-ID: <114556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiohttp: 3.7.3 -> 3.7.4
+Date: Sat, 27 Feb 2021 12:07:12 +0000
+Message-ID: <114556.patch.48ebb82c32b7@nixpkgs.nixlore.dev>
+In-Reply-To: <114556@nixpkgs.nixlore.dev>
+References: <114556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114556/commits/48ebb82c32b78c700adda413dc921529050a9eed
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 https://github.com/aio-libs/aiohttp/blob/master/CHANGES.rst#374-2021-02-25
 
@@ -19,21 +18,129 @@ Clean up package, reenable tests, allow local networking for darwin for
 loopback network tests, actually enable xdist, disable coverage.
 
 Fixes: CVE-2021-21330
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114556
-base-commit: 0c98cef61305a4f46f114de249498e307598eb0c
+ .../python-modules/aiohttp/default.nix        | 75 +++++++++----------
+ 1 file changed, 35 insertions(+), 40 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 514d1d308e12..c682423eec1d 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -3,82 +3,77 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, async-timeout
+ , attrs
+ , chardet
+-, multidict
+-, async-timeout
+-, yarl
+ , idna-ssl
++, multidict
+ , typing-extensions
+-, pytestrunner
+-, pytestCheckHook
+-, gunicorn
++, yarl
+ , async_generator
+-, pytest_xdist
+-, pytestcov
+-, pytest-mock
+-, trustme
+ , brotlipy
+ , freezegun
+-, isPy38
++, gunicorn
++, pytest-mock
++, pytest-xdist
++, pytestCheckHook
+ , re-assert
++, trustme
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.7.3";
+-  # https://github.com/aio-libs/aiohttp/issues/4525 python3.8 failures
+-  disabled = pythonOlder "3.5";
++  version = "3.7.4";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9c1a81af067e72261c9cbe33ea792893e83bc6aa987bfbd6fdc1e5e7b22777c4";
++    sha256 = "1pn79h8fng4xi5gl1f6saw31nxgmgyxl41yf3vba1l21673yr12x";
+   };
+ 
+-  checkInputs = [
+-    pytestrunner pytestCheckHook gunicorn async_generator pytest_xdist
+-    pytest-mock pytestcov trustme brotlipy freezegun
+-    re-assert
+-  ];
++  postPatch = ''
++    substituteInPlace setup.cfg --replace " --cov=aiohttp" ""
++  '';
+ 
+   propagatedBuildInputs = [
++    async-timeout
+     attrs
+     chardet
+     multidict
+-    async-timeout
+     typing-extensions
+     yarl
+   ] ++ lib.optionals (pythonOlder "3.7") [
+     idna-ssl
+   ];
+ 
++  checkInputs = [
++    async_generator
++    brotlipy
++    freezegun
++    gunicorn
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++    re-assert
++    trustme
++  ];
++
++  pytestFlagsArray = [
++    "-n auto"
++  ];
++
+   disabledTests = [
+-    # disable tests which attempt to do loopback connections
+-    "get_valid_log_format_exc"
+-    "test_access_logger_atoms"
+-    "aiohttp_request_coroutine"
+-    "server_close_keepalive_connection"
+-    "connector"
+-    "client_disconnect"
+-    "handle_keepalive_on_closed_connection"
+-    "proxy_https_bad_response"
+-    "partially_applied_handler"
+-    "middleware"
++    # Disable tests that require network access
+     "test_mark_formdata_as_processed"
+-    # no longer compatible with pytest>=6
+-    "aiohttp_plugin_async_fixture"
+   ] ++ lib.optionals stdenv.is32bit [
+     "test_cookiejar"
+-  ] ++ lib.optionals isPy38 [
+-    # Python 3.8  https://github.com/aio-libs/aiohttp/issues/4525
+-    "test_read_boundary_with_incomplete_chunk"
+-    "test_read_incomplete_chunk"
+-    "test_request_tracing_exception"
+   ] ++ lib.optionals stdenv.isDarwin [
+-    "test_addresses"  # https://github.com/aio-libs/aiohttp/issues/3572
++    "test_addresses"  # https://github.com/aio-libs/aiohttp/issues/3572, remove >= v4.0.0
+     "test_close"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   # aiohttp in current folder shadows installed version
+   # Probably because we run `python -m pytest` instead of `pytest` in the hook.
+   preCheck = ''
