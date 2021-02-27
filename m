@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfs: use -no-hardlinks for reproducible squashfs images
-Date: Sat, 27 Feb 2021 19:59:26 +0000
-Message-ID: <114454.c787127165@nixpkgs.nixlore.dev>
-In-Reply-To: <114454@nixpkgs.nixlore.dev>
-References: <114454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.diskcache: 5.1.0 -> 5.2.1, python3Packages.pandas: 1.2.2 -> 1.2.3
+Date: Sat, 27 Feb 2021 20:18:14 +0000
+Message-ID: <114473.rc584185891@nixpkgs.nixlore.dev>
+In-Reply-To: <114473.rc583869480@nixpkgs.nixlore.dev>
+References: <114473@nixpkgs.nixlore.dev> <114473.rc583869480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114454#issuecomment-787127165
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114473#discussion_r584185891
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -8,35 +9,41 @@
+> [...]
+>  , glibcLocales
+>  , hypothesis
+>  , pytestCheckHook
+> +, pytest-xdist
+> +, pytest-asyncio
+>  # Darwin inputs
+>  , runtimeShell
+>  , libcxx ? null
 
-https://discourse.nixos.org/t/what-are-your-goals-for-21-05/11559/4
+Thanks, updated.
