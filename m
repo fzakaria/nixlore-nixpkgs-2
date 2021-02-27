@@ -1,38 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.docloud: fix build
-Date: Sat, 27 Feb 2021 17:56:08 +0000
-Message-ID: <114579.patch.33f9e54720d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.ntlm-auth: fix build
+Date: Sat, 27 Feb 2021 17:56:09 +0000
+Message-ID: <114579.patch.1ccbd15b1022@nixpkgs.nixlore.dev>
 In-Reply-To: <114579@nixpkgs.nixlore.dev>
 References: <114579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/33f9e54720d8d04bc12ed41d5e0bf29688971fd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/1ccbd15b10220f51f9821d200a8c31425927b269
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/docloud/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/ntlm-auth/default.nix      | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docloud/default.nix b/pkgs/development/python-modules/docloud/default.nix
-index f1ec269f7cbb..2c92b32c748c 100644
---- a/pkgs/development/python-modules/docloud/default.nix
-+++ b/pkgs/development/python-modules/docloud/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/ntlm-auth/default.nix b/pkgs/development/python-modules/ntlm-auth/default.nix
+index 080734bd25e8..d56fccde051d 100644
+--- a/pkgs/development/python-modules/ntlm-auth/default.nix
++++ b/pkgs/development/python-modules/ntlm-auth/default.nix
+@@ -1,10 +1,10 @@
+ { lib
  , buildPythonPackage
- , fetchPypi
++, cryptography
+ , fetchFromGitHub
+ , mock
+-, pytest
++, pytestCheckHook
  , requests
-+, six
+-, unittest2
+ , six
  }:
  
- buildPythonPackage rec {
-@@ -15,6 +16,7 @@ buildPythonPackage rec {
+@@ -19,13 +19,18 @@ buildPythonPackage rec {
+     sha256 = "00dpf5bfsy07frsjihv1k10zmwcyq4bvkilbxha7h6nlwpcm2409";
+   };
  
-   propagatedBuildInputs = [
-     requests
+-  checkInputs = [ mock pytest requests unittest2 ];
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [
++    cryptography
 +    six
-   ];
++  ];
  
-   # Pypi's tarball doesn't contain tests. Source not available.
+-  # Functional tests require networking
+-  checkPhase = ''
+-    py.test --ignore=tests/functional/test_iis.py
+-  '';
++  checkInputs = [
++    mock
++    pytestCheckHook
++    requests
++  ];
++
++  pythonImportsCheck = [ "ntlm_auth" ];
+ 
+   meta = with lib; {
+     description = "Calculates NTLM Authentication codes";
