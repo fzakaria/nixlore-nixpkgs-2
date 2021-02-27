@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml: fix assembler detection for aarch64-darwin
-Date: Sat, 27 Feb 2021 08:20:52 +0000
-Message-ID: <114525.c787035173@nixpkgs.nixlore.dev>
-In-Reply-To: <114525@nixpkgs.nixlore.dev>
-References: <114525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.censys: 1.1.0 -> 1.1.1
+Date: Sat, 27 Feb 2021 08:24:25 +0000
+Message-ID: <114541.c787035582@nixpkgs.nixlore.dev>
+In-Reply-To: <114541@nixpkgs.nixlore.dev>
+References: <114541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114525#issuecomment-787035173
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114541#issuecomment-787035582
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does this target `staging`?
+Result of `nixpkgs-review pr 114541` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python37Packages.censys
+- python38Packages.censys
+- theharvester
