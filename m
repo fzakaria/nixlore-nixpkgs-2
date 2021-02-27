@@ -1,15 +1,24 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.binary-search: unbreak
-Date: Sat, 27 Feb 2021 02:28:35 +0000
-Message-ID: <114519.merged.1614392915@nixpkgs.nixlore.dev>
-In-Reply-To: <114519@nixpkgs.nixlore.dev>
-References: <114519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost: fix cross-compile support
+Date: Sat, 27 Feb 2021 02:39:22 +0000
+Message-ID: <114411.c786989776@nixpkgs.nixlore.dev>
+In-Reply-To: <114411@nixpkgs.nixlore.dev>
+References: <114411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114519
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114411#issuecomment-786989776
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 5287e91b9f91dba8724bc473942725523bacb400.
+@veprbl 
+> ... or have --with-bjam=${boost-build}/bin/b2
+
+I just realized that there is already `boost-build` in nixpkgs. I tried to upgrade it and it successfully builds `boost`.
+I prefer this approach, but it will cause a mass rebuild once `boost-build` is upgraded (if a new `boost` release requires a new `boost-build`).
+
+Otherwise, if we want to minimize rebuilds when adding a new `boost` version, maybe we should apply this:
+> `+    sed '2iexport CXX=$CXX_FOR_BUILD' -i ./tools/build/src/engine/build.sh`
+
+What do you think?
