@@ -1,59 +1,27 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "rpgwaiter" <rpgwaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poke: cross-compilation support
-Date: Sat, 27 Feb 2021 01:52:47 +0000
-Message-ID: <114523.patch.594b21479632@nixpkgs.nixlore.dev>
-In-Reply-To: <114523@nixpkgs.nixlore.dev>
-References: <114523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyberpunk-neon: init at unstable-2021-02-02
+Date: Sat, 27 Feb 2021 01:59:24 +0000
+Message-ID: <114522.rc584018587@nixpkgs.nixlore.dev>
+In-Reply-To: <114522.rc584004852@nixpkgs.nixlore.dev>
+References: <114522@nixpkgs.nixlore.dev> <114522.rc584004852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114523/commits/594b2147963248f82b93b7ac08491f70f6bcfae3
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114522#discussion_r584018587
+X-GitHub-Login: rpgwaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/poke/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/data/themes/cyberpunk-neon/default.nix b/pkgs/data/themes/cyberpunk-neon/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +        mkdir -p $out/share/konsole
+> +        cp terminal/konsole/cyberpunk-neon.colorscheme $out/share/konsole
+> +        mkdir -p $out/share/tilix/schemes
+> +        cp terminal/tilix/cyberpunk-neon.json $out/share/tilix/schemes
+> +    '';
+> +
+> +    meta = with lib; {
+> +        description = "Theme for GTK, plasma, konsole and tilix ";
 
-diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
-index 7b56fc03bdce..1c6f005863b0 100644
---- a/pkgs/applications/editors/poke/default.nix
-+++ b/pkgs/applications/editors/poke/default.nix
-@@ -15,7 +15,9 @@
- , dejagnu
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
-+in stdenv.mkDerivation rec {
-   pname = "poke";
-   version = "1.0";
- 
-@@ -37,11 +39,12 @@ stdenv.mkDerivation rec {
-     texinfo
-   ] ++ lib.optional guiSupport makeWrapper;
- 
--  buildInputs = [ boehmgc dejagnu readline ]
-+  buildInputs = [ boehmgc readline ]
-   ++ lib.optional guiSupport tk
-   ++ lib.optional miSupport json_c
-   ++ lib.optional nbdSupport libnbd
--  ++ lib.optional textStylingSupport gettext;
-+  ++ lib.optional textStylingSupport gettext
-+  ++ lib.optional (!isCross) dejagnu;
- 
-   configureFlags = lib.optionals guiSupport [
-     "--with-tcl=${tcl}/lib"
-@@ -51,8 +54,8 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = true;
--  checkInputs = [ dejagnu ];
-+  doCheck = !isCross;
-+  checkInputs = lib.optionals (!isCross) [ dejagnu ];
- 
-   postFixup = lib.optionalString guiSupport ''
-     wrapProgram "$out/bin/poke-gui" \
+Went through and edited the commit with your suggestions, thanks!
