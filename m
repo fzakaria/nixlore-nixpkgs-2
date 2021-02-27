@@ -1,37 +1,71 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adoptopenjdk-bin, zulu, graalvm11-ce: do not wrap jspawnhelper
-Date: Sat, 27 Feb 2021 10:25:04 +0000
-Message-ID: <114549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adoptopenjdk-bin, zulu, graalvm11-ce: do not wrap jspawnhelper
+Date: Sat, 27 Feb 2021 10:25:05 +0000
+Message-ID: <114549.patch.5ea6b9082242@nixpkgs.nixlore.dev>
+In-Reply-To: <114549@nixpkgs.nixlore.dev>
+References: <114549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114549/commits/5ea6b9082242eb804def178aaf8408ac4ff6bcb3
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fix #114495.
 
 Note that OpenJDK 8 does not have jspawnhelper.
-
-We can build `openjdk15` now.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114549
-base-commit: 7918f4b407a29a200abeaecb0b7047bfdb817a62
+ .../compilers/adoptopenjdk-bin/jdk-linux-base.nix            | 5 ++++-
+ pkgs/development/compilers/graalvm/community-edition.nix     | 5 ++++-
+ pkgs/development/compilers/zulu/default.nix                  | 5 ++++-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+index 1c5fd67f2d95..ed8935b00421 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+@@ -82,7 +82,10 @@ let result = stdenv.mkDerivation rec {
+     EOF
+ 
+     # We cannot use -exec since wrapProgram is a function but not a command.
+-    for bin in $( find "$out" -executable -type f ); do
++    #
++    # jspawnhelper is executed from JVM, so it doesn't need to wrap it, and it
++    # breaks building OpenJDK (#114495).
++    for bin in $( find "$out" -executable -type f -not -name jspawnhelper ); do
+       if patchelf --print-interpreter "$bin" &> /dev/null; then
+         wrapProgram "$bin" --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
+       fi
+diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+index ea18be562503..3a8fca2c1a05 100644
+--- a/pkgs/development/compilers/graalvm/community-edition.nix
++++ b/pkgs/development/compilers/graalvm/community-edition.nix
+@@ -189,7 +189,10 @@ let
+         preFixup = ''
+           # We cannot use -exec since wrapProgram is a function but not a
+           # command.
+-          for bin in $( find "$out" -executable -type f -not -path '*/languages/ruby/lib/gems/*' ); do
++          #
++          # jspawnhelper is executed from JVM, so it doesn't need to wrap it,
++          # and it breaks building OpenJDK (#114495).
++          for bin in $( find "$out" -executable -type f -not -path '*/languages/ruby/lib/gems/*' -not -name jspawnhelper ); do
+             if patchelf --print-interpreter "$bin" &> /dev/null || head -n 1 "$bin" | grep '^#!' -q; then
+               wrapProgram "$bin" \
+                 --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
+diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
+index 000530e66a74..c7b01877ad54 100644
+--- a/pkgs/development/compilers/zulu/default.nix
++++ b/pkgs/development/compilers/zulu/default.nix
+@@ -81,7 +81,10 @@ in stdenv.mkDerivation {
+     EOF
+   '' + lib.optionalString stdenv.isLinux ''
+     # We cannot use -exec since wrapProgram is a function but not a command.
+-    for bin in $( find "$out" -executable -type f ); do
++    #
++    # jspawnhelper is executed from JVM, so it doesn't need to wrap it, and it
++    # breaks building OpenJDK (#114495).
++    for bin in $( find "$out" -executable -type f -not -name jspawnhelper ); do
+       wrapProgram "$bin" --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
+     done
+   '';
