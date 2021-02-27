@@ -1,60 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.ntlm-auth: fix build
-Date: Sat, 27 Feb 2021 17:56:09 +0000
-Message-ID: <114579.patch.1ccbd15b1022@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.requests-kerberos: fix build
+Date: Sat, 27 Feb 2021 17:56:10 +0000
+Message-ID: <114579.patch.7e6569016577@nixpkgs.nixlore.dev>
 In-Reply-To: <114579@nixpkgs.nixlore.dev>
 References: <114579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/1ccbd15b10220f51f9821d200a8c31425927b269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/7e656901657741394fec75905c3cb11ffc7e269e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ntlm-auth/default.nix      | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ .../requests-kerberos/default.nix             | 30 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ntlm-auth/default.nix b/pkgs/development/python-modules/ntlm-auth/default.nix
-index 080734bd25e8..d56fccde051d 100644
---- a/pkgs/development/python-modules/ntlm-auth/default.nix
-+++ b/pkgs/development/python-modules/ntlm-auth/default.nix
-@@ -1,10 +1,10 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
+index 73272990e0f2..0a023dab8714 100644
+--- a/pkgs/development/python-modules/requests-kerberos/default.nix
++++ b/pkgs/development/python-modules/requests-kerberos/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, requests, pykerberos, mock }:
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
 +, cryptography
- , fetchFromGitHub
- , mock
--, pytest
++, requests
++, pykerberos
 +, pytestCheckHook
- , requests
--, unittest2
- , six
- }:
++, mock
++}:
  
-@@ -19,13 +19,18 @@ buildPythonPackage rec {
-     sha256 = "00dpf5bfsy07frsjihv1k10zmwcyq4bvkilbxha7h6nlwpcm2409";
+ buildPythonPackage rec {
+   pname = "requests-kerberos";
+@@ -12,16 +20,26 @@ buildPythonPackage rec {
+     sha256 = "1qw96aw84nljh9cip372mfv50p1yyirfgigavvavgpc3c5g278s6";
    };
  
--  checkInputs = [ mock pytest requests unittest2 ];
--  propagatedBuildInputs = [ six ];
+-  checkInputs = [ mock ];
+-  propagatedBuildInputs = [ requests pykerberos ];
 +  propagatedBuildInputs = [
 +    cryptography
-+    six
++    requests
++    pykerberos
 +  ];
- 
--  # Functional tests require networking
--  checkPhase = ''
--    py.test --ignore=tests/functional/test_iis.py
--  '';
++
 +  checkInputs = [
 +    mock
 +    pytestCheckHook
-+    requests
 +  ];
-+
-+  pythonImportsCheck = [ "ntlm_auth" ];
  
+   # they have a setup.py which mentions a test suite that doesn't exist...
+   patches = [ ./fix_setup.patch ];
+ 
++  pythonImportsCheck = [ "requests_kerberos" ];
++
    meta = with lib; {
-     description = "Calculates NTLM Authentication codes";
+-    description = "An authentication handler for using Kerberos with Python Requests.";
+-    homepage    = "https://github.com/requests/requests-kerberos";
+-    license     = licenses.isc;
++    description = "An authentication handler for using Kerberos with Python Requests";
++    homepage = "https://github.com/requests/requests-kerberos";
++    license = licenses.isc;
+     maintainers = with maintainers; [ catern ];
+   };
+ }
