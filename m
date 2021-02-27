@@ -1,19 +1,22 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "stevenroose" <stevenroose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ETH2 Validator node support
-Date: Fri, 26 Feb 2021 22:06:53 +0000
-Message-ID: <106063.c786918837@nixpkgs.nixlore.dev>
-In-Reply-To: <106063@nixpkgs.nixlore.dev>
-References: <106063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Second attempt at adding PeerTube package
+Date: Sat, 27 Feb 2021 20:18:37 +0000
+Message-ID: <106492.rc584185934@nixpkgs.nixlore.dev>
+In-Reply-To: <106492.rc582338477@nixpkgs.nixlore.dev>
+References: <106492@nixpkgs.nixlore.dev> <106492.rc582338477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106063#issuecomment-786918837
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106492#discussion_r584185934
+X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the rust update is intentional please move it into another PR.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -649,6 +650,7 @@ in
+>        #mailman = 316;  # removed 2019-08-30
+>        zigbee2mqtt = 317;
+>        shadow = 318;
+> +      peertube = 319;
 
-The rust update is required for lighthouse 1.1.3 to build. It's taken from https://github.com/NixOS/nixpkgs/pull/112792
-
-I think at this point it makes no sense yet to review this PR in to much detail. I will probaly split up the different pieces into separate PRs.
+I think in this case it would be hard, because the user needs to externally set the permission of some directories to be owned accessible by that user. I don't intend to do the full PeerTube configuration in the nixos module.
