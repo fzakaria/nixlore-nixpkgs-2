@@ -1,34 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libe-book: fix build after c0b3169d4a48bcd8da29157e1cc2c412873e51d6
-Date: Sat, 27 Feb 2021 21:31:34 +0000
-Message-ID: <114599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libe-book: fix build after c0b3169d4a48bcd8da29157e1cc2c412873e51d6
+Date: Sat, 27 Feb 2021 21:31:35 +0000
+Message-ID: <114599.patch.98fba66557a0@nixpkgs.nixlore.dev>
+In-Reply-To: <114599@nixpkgs.nixlore.dev>
+References: <114599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114599/commits/98fba66557a086e3742434148f191b31ceae7b07
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It doesn't build on master right now. Another solution might be patching, as was done for boost releases >= 1.59.
-
-cc @marsam
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114599
-base-commit: 5df05c902cde398e056eb6271d5fe13e418db4c6
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55e10c5334a8..3ca3c32a46a4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15036,7 +15036,9 @@ in
+ 
+   liblscp = callPackage ../development/libraries/liblscp { };
+ 
+-  libe-book = callPackage ../development/libraries/libe-book {};
++  libe-book = callPackage ../development/libraries/libe-book {
++    icu = icu67;
++  };
+ 
+   libechonest = callPackage ../development/libraries/libechonest { };
+ 
