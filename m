@@ -1,17 +1,17 @@
-From: "sylvainf911" <sylvainf911@users.noreply.github.com>
+From: "MrRacoon" <MrRacoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ec2_sd_config filters field not generated correctly in yaml
-Date: Sat, 27 Feb 2021 01:42:49 +0000
-Message-ID: <112919.c786980950@nixpkgs.nixlore.dev>
+Date: Sat, 27 Feb 2021 01:54:16 +0000
+Message-ID: <112919.c786983038@nixpkgs.nixlore.dev>
 In-Reply-To: <112919@nixpkgs.nixlore.dev>
 References: <112919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112919#issuecomment-786980950
-X-GitHub-Login: sylvainf911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112919#issuecomment-786983038
+X-GitHub-Login: MrRacoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes your are right, this commit fixes it in master. But it is still "value" (singular) in nixos-20.09.
+https://github.com/NixOS/nixpkgs/commit/3130543238aed25989010d6dab09244616214a0f
 
-Thank you.
+I believe it's on its way now
