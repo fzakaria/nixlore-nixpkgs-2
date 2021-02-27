@@ -1,33 +1,54 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.watchdog: fix flaky test on macOS
-Date: Sat, 27 Feb 2021 18:28:46 +0000
-Message-ID: <114580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.watchdog: fix flaky test on macOS
+Date: Sat, 27 Feb 2021 18:28:47 +0000
+Message-ID: <114580.patch.83d3f74babf8@nixpkgs.nixlore.dev>
+In-Reply-To: <114580@nixpkgs.nixlore.dev>
+References: <114580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114580/commits/83d3f74babf8131e0b6254cf8648e100c4d7c3d2
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes builds more reliable on Apple Silicon (#105026).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114580
-base-commit: 76e6896331db36434fde8fee7a5a880f4a8d4e94
+ .../development/python-modules/watchdog/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index 6930be7d65a9..31f41c50097a 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , argh
+ , pathtools
+ , pyyaml
+@@ -11,13 +12,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "watchdog";
+-  version = "2.0.0";
++  version = "2.0.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-/UtWz74NDZxPxDGs7KdXAKfxLTc33C6csuwrpkloBCU=";
++    sha256 = "sha256-Uy/t2ZPnVVRnH6o2zQTFgM7T+uCEJUp3mvu9iq8AVms=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fix test flakiness on Apple Silicon, remove after upgrade to 2.0.6.
++      url = "https://github.com/gorakhargosh/watchdog/commit/331fd7c2c819663be39bc146e78ce67553f265fa.patch";
++      sha256 = "sha256-pLkZmbPN3qRNHs53OP0HIyDxqYCPPo6yOcBLD3aO2YE=";
++    })
++  ];
++
+   buildInputs = lib.optionals stdenv.isDarwin
+     [ pkgs.darwin.apple_sdk.frameworks.CoreServices ];
+ 
