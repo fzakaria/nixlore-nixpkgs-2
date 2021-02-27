@@ -1,27 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.graphtage: init at 0.2.5
-Date: Sat, 27 Feb 2021 11:08:57 +0000
-Message-ID: <114546.rc584107436@nixpkgs.nixlore.dev>
-In-Reply-To: <114546.rc584104256@nixpkgs.nixlore.dev>
-References: <114546@nixpkgs.nixlore.dev> <114546.rc584104256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.libversion: 1.2.1 -> 1.2.2
+Date: Sat, 27 Feb 2021 11:09:03 +0000
+Message-ID: <114547.merged.1614424143@nixpkgs.nixlore.dev>
+In-Reply-To: <114547@nixpkgs.nixlore.dev>
+References: <114547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114546#discussion_r584107436
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114547
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/graphtage/default.nix b/pkgs/development/python-modules/graphtage/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    json5
-> +    pyyaml
-> +    scipy
-> +    tqdm
-> +    typing-extensions
-> +  ];
-> +
-> +  checkInputs = [ pytestCheckHook ];
-
-Added.
+Merged into master as fb4a196f8fab6f9f07ea8dba39a4b8cd706776cc.
