@@ -1,82 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.pymemcache: init at 3.4.0
-Date: Sat, 27 Feb 2021 17:56:05 +0000
-Message-ID: <114579.patch.011f0b78973b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.flask-limiter: enable tests
+Date: Sat, 27 Feb 2021 17:56:06 +0000
+Message-ID: <114579.patch.7bb0f30b7f92@nixpkgs.nixlore.dev>
 In-Reply-To: <114579@nixpkgs.nixlore.dev>
 References: <114579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/011f0b78973b7f48f5b743fa86fe76fb43c32e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/7bb0f30b7f92ec2271bfa5dc763ba663c9137188
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymemcache/default.nix     | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymemcache/default.nix
+ pkgs/development/python-modules/python-awair/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymemcache/default.nix b/pkgs/development/python-modules/pymemcache/default.nix
-new file mode 100644
-index 000000000000..d0089e8edbe6
---- /dev/null
-+++ b/pkgs/development/python-modules/pymemcache/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, future
-+, mock
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymemcache";
-+  version = "3.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "pinterest";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0xkw76y4059jg2a902wlpk6psyh2g4x6j6vlj9gzd5vqb7ihg2y7";
-+  };
-+
-+  checkInputs = [
-+    future
-+    mock
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    sed -i "/--cov/d" setup.cfg
-+  '';
-+
-+  disabledTests = [
-+    # python-memcached is not available (last release in 2017)
-+    "TestClientSocketConnect"
-+  ];
-+
-+  pythonImportsCheck = [ "pymemcache" ];
-+
-+  meta = with lib; {
-+    description = "Python memcached client";
-+    homepage = "https://pymemcache.readthedocs.io/";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3503c37f5e71..3ba1df2a198f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5956,6 +5956,8 @@ in {
+diff --git a/pkgs/development/python-modules/python-awair/default.nix b/pkgs/development/python-modules/python-awair/default.nix
+index 8489247399a5..b676a7a3de98 100644
+--- a/pkgs/development/python-modules/python-awair/default.nix
++++ b/pkgs/development/python-modules/python-awair/default.nix
+@@ -2,7 +2,7 @@
+ , aiohttp
+ , buildPythonPackage
+ , fetchFromGitHub
+-, poetry
++, poetry-core
+ , pytest-aiohttp
+ , pytestCheckHook
+ , pythonOlder
+@@ -12,7 +12,7 @@
  
-   pymeeus = callPackage ../development/python-modules/pymeeus { };
+ buildPythonPackage rec {
+   pname = "python-awair";
+-  version = "0.2.1";
++  version = "0.2.2";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
  
-+  pymemcache = callPackage ../development/python-modules/pymemcache { };
-+
-   pymemoize = callPackage ../development/python-modules/pymemoize { };
+@@ -20,10 +20,10 @@ buildPythonPackage rec {
+     owner = "ahayworth";
+     repo = "python_awair";
+     rev = version;
+-    sha256 = "1fqjigc1a0lr9q6bjjq3j8pa39wg1cbkb0l67w94a0i4dkdfri8r";
++    sha256 = "sha256-5+s1aSvt+rXyumvf/qZ58Uvmq0p45mu23Djbwgih3qI=";
+   };
  
-   pyment = callPackage ../development/python-modules/pyment { };
+-  nativeBuildInputs = [ poetry ];
++  nativeBuildInputs = [ poetry-core ];
+ 
+   propagatedBuildInputs = [
+     aiohttp
