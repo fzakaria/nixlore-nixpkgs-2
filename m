@@ -1,38 +1,49 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] php: various fixes
-Date: Sat, 27 Feb 2021 21:09:35 +0000
-Message-ID: <114592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] php: Add php package versions to extensions/packages pnames
+Date: Sat, 27 Feb 2021 21:09:36 +0000
+Message-ID: <114592.patch.a081dcf86de4@nixpkgs.nixlore.dev>
+In-Reply-To: <114592@nixpkgs.nixlore.dev>
+References: <114592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114592/commits/a081dcf86de4f100efe604a52b32df4b14892f44
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
- - Changes some `pname`'s, shouldn't break anything, just making things more descriptive by including the php version number as well in the pname to make it easy to identify which version of php said package or extension is built for.
- - Adds a missing comment to all-packages list and reduce the version hardcoding in all-packages list
- - Rename the extra init file and include version in it as well, then symlink it instead of copying it.
- - Declare php versions in all tests to make it possible to override the php version used in the tests
- - Declare the tests separately for each PHP version
- - Include the tests for the right PHP version in the `php.tests` attribute to run the tests for each version of php
- - Fix usage of `php80` with apache httpd because it simply didn't work due to naming and method naming change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114592
-base-commit: cd43a539477b1b7a5af4edb70b500184beaf240b
+ pkgs/build-support/build-pecl.nix | 4 ++--
+ pkgs/top-level/php-packages.nix   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/build-pecl.nix b/pkgs/build-support/build-pecl.nix
+index d75d3cf943a0..bc905ee84a06 100644
+--- a/pkgs/build-support/build-pecl.nix
++++ b/pkgs/build-support/build-pecl.nix
+@@ -16,10 +16,10 @@
+ }@args:
+ 
+ stdenv.mkDerivation (args // {
+-  name = "php-${pname}-${version}";
++  pname = "php-${php.version}-${pname}";
+   extensionName = pname;
+ 
+-  inherit src;
++  inherit version src;
+ 
+   nativeBuildInputs = [ autoreconfHook re2c ] ++ nativeBuildInputs;
+   buildInputs = [ php ] ++ peclDeps ++ buildInputs;
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index c9c4414f2fbf..3c8738565f60 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -16,7 +16,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   # Wrap mkDerivation to prepend pname with "php-" to make names consistent
+   # with how buildPecl does it and make the file easier to overview.
+   mkDerivation = { pname, ... }@args: pkgs.stdenv.mkDerivation (args // {
+-    pname = "php-${pname}";
++    pname = "php-${php.version}-${pname}";
+   });
+ 
+   pcre' = if (lib.versionAtLeast php.version "7.3") then pcre2 else pcre;
