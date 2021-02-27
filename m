@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] angr dependencies: 9.0.5739 -> 9.0.5903
-Date: Sat, 27 Feb 2021 17:27:23 +0000
-Message-ID: <114046.rc584163055@nixpkgs.nixlore.dev>
-In-Reply-To: <114046.patch.ddb855a66134@nixpkgs.nixlore.dev>
-References: <114046@nixpkgs.nixlore.dev> <114046.patch.ddb855a66134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] imagemagick7: 7.0.10-46 -> 7.0.10-61
+Date: Sat, 27 Feb 2021 17:39:32 +0000
+Message-ID: <113999.merged.1614447572@nixpkgs.nixlore.dev>
+In-Reply-To: <113999@nixpkgs.nixlore.dev>
+References: <113999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114046#discussion_r584163055
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113999
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-> @@ -28,5 +29,7 @@ buildPythonPackage rec {
->      homepage = "https://github.com/angr/ailment";
->      license = with licenses; [ bsd2 ];
->      maintainers = with maintainers; [ fab ];
-> +    # pyyex is not available for aarch64
-
-```suggestion
-    # pyvex is not available for aarch64
-```
+Merged into release-20.09 as d303eee16ce8dee5c0b5b8e5f6323f561c189ec5.
