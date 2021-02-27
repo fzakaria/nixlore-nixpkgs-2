@@ -1,23 +1,24 @@
-From: "vlulla" <vlulla@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 4.0.3 -> 4.0.4
-Date: Sat, 27 Feb 2021 15:27:49 +0000
-Message-ID: <114515.rc584141453@nixpkgs.nixlore.dev>
-In-Reply-To: <114515.rc584094991@nixpkgs.nixlore.dev>
-References: <114515@nixpkgs.nixlore.dev> <114515.rc584094991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simplejson: 3.17.0 -> 3.17.2
+Date: Sat, 27 Feb 2021 15:29:10 +0000
+Message-ID: <114496.c787090089@nixpkgs.nixlore.dev>
+In-Reply-To: <114496@nixpkgs.nixlore.dev>
+References: <114496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114515#discussion_r584141453
-X-GitHub-Login: vlulla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114496#issuecomment-787090089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -12,11 +12,11 @@
->  assert (!blas.isILP64) && (!lapack.isILP64);
->  
->  stdenv.mkDerivation rec {
-> -  name = "R-4.0.3";
-> +  name = "R-4.0.4";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-Sure! Since I'm very new at Nix I just changed minimal stuff and tried to ensure (but not entirely certain) that it didn't break anything.
+Result of `nixpkgs-review pr 114496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- python37Packages.simplejson
+- python38Packages.simplejson
+- python39Packages.simplejson
