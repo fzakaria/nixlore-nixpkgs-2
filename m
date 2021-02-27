@@ -1,22 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rst2html5: fix download now that it is a wheel
-Date: Sat, 27 Feb 2021 15:56:56 +0000
-Message-ID: <114536.rc584148493@nixpkgs.nixlore.dev>
-In-Reply-To: <114536.patch.20dba8a982b1@nixpkgs.nixlore.dev>
-References: <114536@nixpkgs.nixlore.dev> <114536.patch.20dba8a982b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Spotifyd rust packages
+Date: Sat, 27 Feb 2021 15:57:30 +0000
+Message-ID: <114309.c787094223@nixpkgs.nixlore.dev>
+In-Reply-To: <114309@nixpkgs.nixlore.dev>
+References: <114309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114536#discussion_r584148493
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114309#issuecomment-787094223
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/rst2html5/default.nix b/pkgs/tools/text/rst2html5/default.nix
-> @@ -9,6 +9,7 @@ in python3Packages.buildPythonPackage {
->  
->    src = python3Packages.fetchPypi {
->      inherit pname version;
-> +    format = "wheel";
-
-or `inherit format` ?
+As this requires a closed source backend I am not sure how to validate it outside of the sandbox.
