@@ -1,115 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acpid: clean up the module
-Date: Sat, 27 Feb 2021 15:51:33 +0000
-Message-ID: <114568.patch.8e016023f865@nixpkgs.nixlore.dev>
-In-Reply-To: <114568@nixpkgs.nixlore.dev>
-References: <114568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsh: 0.10.0 -> 0.11.0
+Date: Sat, 27 Feb 2021 15:56:34 +0000
+Message-ID: <114569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114568/commits/8e016023f865b6feb3cff4fac39c5e2315033074
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114569
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use --netlink to avoid systemd-udev-settle[1]
+###### Motivation for this change
 
-- Run daemon in foreground which is preferred with systemd
+###### Things done
 
-- Add unit documentation
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- Write ExecStart directly, no need for a script
-
-[1]: https://github.com/archlinux/svntogit-community/commit/52bbd2b80bea968ce95fbc52e80c5afddb771337
 ---
- nixos/modules/services/hardware/acpid.nix | 31 +++++++++++------------
- 1 file changed, 15 insertions(+), 16 deletions(-)
-
-diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
-index 4c97485d9726..3e619fe32ef1 100644
---- a/nixos/modules/services/hardware/acpid.nix
-+++ b/nixos/modules/services/hardware/acpid.nix
-@@ -3,21 +3,22 @@
- with lib;
- 
- let
-+  cfg = config.services.acpid;
- 
-   canonicalHandlers = {
-     powerEvent = {
-       event = "button/power.*";
--      action = config.services.acpid.powerEventCommands;
-+      action = cfg.powerEventCommands;
-     };
- 
-     lidEvent = {
-       event = "button/lid.*";
--      action = config.services.acpid.lidEventCommands;
-+      action = cfg.lidEventCommands;
-     };
- 
-     acEvent = {
-       event = "ac_adapter.*";
--      action = config.services.acpid.acEventCommands;
-+      action = cfg.acEventCommands;
-     };
-   };
- 
-@@ -33,7 +34,7 @@ let
-             echo "event=${handler.event}" > $fn
-             echo "action=${pkgs.writeShellScriptBin "${name}.sh" handler.action }/bin/${name}.sh '%e'" >> $fn
-           '';
--        in concatStringsSep "\n" (mapAttrsToList f (canonicalHandlers // config.services.acpid.handlers))
-+        in concatStringsSep "\n" (mapAttrsToList f (canonicalHandlers // cfg.handlers))
-       }
-     '';
- 
-@@ -47,11 +48,7 @@ in
- 
-     services.acpid = {
- 
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = "Whether to enable the ACPI daemon.";
--      };
-+      enable = mkEnableOption "the ACPI daemon";
- 
-       logEvents = mkOption {
-         type = types.bool;
-@@ -129,26 +126,28 @@ in
- 
-   ###### implementation
- 
--  config = mkIf config.services.acpid.enable {
-+  config = mkIf cfg.enable {
- 
-     systemd.services.acpid = {
-       description = "ACPI Daemon";
-+      documentation = [ "man:acpid(8)" ];
- 
-       wantedBy = [ "multi-user.target" ];
--      after = [ "systemd-udev-settle.service" ];
--
--      path = [ pkgs.acpid ];
- 
-       serviceConfig = {
--        Type = "forking";
-+        ExecStart = escapeShellArgs
-+          ([ "${pkgs.acpid}/bin/acpid"
-+             "--foreground"
-+             "--netlink"
-+             "--confdir" "${acpiConfDir}"
-+           ] ++ optional cfg.logEvents "--logevents"
-+          );
-       };
--
-       unitConfig = {
-         ConditionVirtualization = "!systemd-nspawn";
-         ConditionPathExists = [ "/proc/acpi" ];
-       };
- 
--      script = "acpid ${optionalString config.services.acpid.logEvents "--logevents"} --confdir ${acpiConfDir}";
-     };
- 
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/114569
+base-commit: 5240639ab6bc56824302d32e52753725aa9a963d
