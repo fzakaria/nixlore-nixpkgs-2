@@ -1,19 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: 0.4.2 -> 0.5.0
-Date: Sat, 27 Feb 2021 23:17:30 +0000
-Message-ID: <114528.c787202549@nixpkgs.nixlore.dev>
-In-Reply-To: <114528@nixpkgs.nixlore.dev>
-References: <114528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa: 0.9.0 -> unstable-2021-01-14
+Date: Sat, 27 Feb 2021 23:19:38 +0000
+Message-ID: <114550.c787202783@nixpkgs.nixlore.dev>
+In-Reply-To: <114550@nixpkgs.nixlore.dev>
+References: <114550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114528#issuecomment-787202549
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114550#issuecomment-787202783
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 Not sure what happened here, but I tried pulling master again a little bit ago and noticed the pandoc build completed.
-> 
-> I'm not sure if it's necessary for nixpkgs-review, but I went ahead and rebased against master, confirmed nixpkgs-review passed locally, and force-pushed.
+> Adding an exa-unstable would be fine IMO but regular exa should stay at the upstream-recommended stable release.
 
-That should not make a difference, nixpkgs-review tests the merge of your PR into master.
+Just update it to unstable. Maintaining two packages is not worth it here. Or why would you want to use the old version of exa?
