@@ -1,36 +1,60 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/52] xfce.xfdashboard: 0.7.7 -> 0.9.1
-Date: Sat, 27 Feb 2021 15:32:29 +0000
-Message-ID: <114567.patch.696dab76628f@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/52] xfce.xfce4-systemload-plugin: 1.2.4 -> 1.3.1
+Date: Sat, 27 Feb 2021 15:32:30 +0000
+Message-ID: <114567.patch.fe284838ec89@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/696dab76628f70d842fbb9169d71f83791ef818c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/fe284838ec8949506d4fe19000864a168c483627
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/applications/xfdashboard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../panel-plugins/xfce4-systemload-plugin/default.nix  | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfdashboard/default.nix b/pkgs/desktops/xfce/applications/xfdashboard/default.nix
-index a9610125b5b5..837361669480 100644
---- a/pkgs/desktops/xfce/applications/xfdashboard/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfdashboard/default.nix
-@@ -17,11 +17,11 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfdashboard";
--  version = "0.7.7";
-+  version = "0.9.1";
-   rev-prefix = "";
-   odd-unstable = false;
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
+index 13bce97fe33f..3c35297897b7 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
+@@ -3,10 +3,9 @@
+ , fetchurl
+ , pkg-config
+ , intltool
+-, libxfce4util
+ , xfce4-panel
+ , libxfce4ui
+-, gtk3
++, xfconf
+ , xfce
+ }:
  
--  sha256 = "0b9pl3k8wl7svwhb9knhvr86gjg2904n788l8cbczwy046ql7pyc";
-+  sha256 = "14k774wxbk3w0ci2mmm6bhq4i742qahd0j0dr40iwmld55473zgd";
+@@ -14,11 +13,11 @@ let
+   category = "panel-plugins";
+ in stdenv.mkDerivation rec {
+   pname  = "xfce4-systemload-plugin";
+-  version = "1.2.4";
++  version = "1.3.1";
+ 
+   src = fetchurl {
+     url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "BTG435I8ujvo0GTLi2OLlU33SRXlpEciiZlReEd4mDU=";
++    sha256 = "0lknh5l30qs5c69wwjcblbyhczvdbxs59fqkb8mpqbfm05w01lan";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,10 +26,9 @@ in stdenv.mkDerivation rec {
+   ];
  
    buildInputs = [
-     clutter
+-    libxfce4util
+     libxfce4ui
+     xfce4-panel
+-    gtk3
++    xfconf
+   ];
+ 
+   passthru.updateScript = xfce.updateScript {
