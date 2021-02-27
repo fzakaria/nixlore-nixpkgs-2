@@ -1,62 +1,52 @@
-From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sameboy: 0.14 -> 0.14.1
-Date: Sat, 27 Feb 2021 19:05:33 +0000
-Message-ID: <114583.patch.5a07a6900072@nixpkgs.nixlore.dev>
-In-Reply-To: <114583@nixpkgs.nixlore.dev>
-References: <114583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gollum: 5.1.2 -> 5.2.1 and maintainership transfer
+Date: Sat, 27 Feb 2021 19:08:08 +0000
+Message-ID: <114584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114583/commits/5a07a6900072eac36954f8b2c324c407ba469b01
-X-GitHub-Login: meithecatte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114584
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/sameboy/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/sameboy/default.nix b/pkgs/misc/emulators/sameboy/default.nix
-index 1253bd346a6c..6b2098401699 100644
---- a/pkgs/misc/emulators/sameboy/default.nix
-+++ b/pkgs/misc/emulators/sameboy/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sameboy";
--  version = "0.14";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "LIJI32";
-     repo = "SameBoy";
-     rev = "v${version}";
--    sha256 = "1faggrp0hka0dy97n4skdcxj1fcv8dy072fpbpiw7144x0byy5mn";
-+    sha256 = "0h42cixbf0m2qiwrqzygh0x166h9ikxa5dzi3jbqld2dygk932n7";
-   };
- 
-   enableParallelBuilding = true;
-@@ -18,22 +18,15 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [
-     "CONF=release"
--    "CAN_INSTALL=true"
-+    "FREEDESKTOP=true"
-     "PREFIX=$(out)"
--    "DATA_DIR=$(out)/share/sameboy/"
-   ];
- 
-   postPatch = ''
--    substituteInPlace Makefile \
--      --replace "-Werror " ""
-     substituteInPlace OpenDialog/gtk.c \
-       --replace '"libgtk-3.so"' '"${gtk3}/lib/libgtk-3.so"'
-   '';
- 
--  preInstall = ''
--    mkdir -p $out/bin
--  '';
--
-   meta = with lib; {
-     homepage = "https://sameboy.github.io";
-     description = "Game Boy, Game Boy Color, and Super Game Boy emulator";
+@erictapen: Thanks for offering to maintain it! :)
+
+In case it helps: I've used the following update script so far (not in Nixpkgs - it's a generic script that I've used for multiple Ruby pacakges but there might be a better way now (maybe https://github.com/Mic92/nix-update can already handle it)):
+```console
+$ cat pkgs/applications/misc/gollum/update.sh
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p bundix icu zlib cmake pkg-config openssl
+
+set -o errexit
+set -o nounset
+
+readonly BASEDIR="$(dirname $(readlink -f $0))"
+
+pushd "$BASEDIR"
+rm -f Gemfile.lock gemset.nix
+bundix --magic
+rm -rf .bundle vendor
+popd
+```
+**Edit:** Oops, seems like there's also this: https://github.com/NixOS/nixpkgs/blob/59f78c64d196eea739ebfcb8dfe640c4548380a0/pkgs/applications/misc/gollum/default.nix#L27
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114584
+base-commit: 76e6896331db36434fde8fee7a5a880f4a8d4e94
