@@ -1,20 +1,40 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "kvtb" <76634406+kvtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nix: fix "common.sh: line 94: unshare: command not found"
-Date: Sat, 27 Feb 2021 22:57:17 +0000
-Message-ID: <114602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nix: fix "common.sh: line 94: unshare: command not found"
+Date: Sat, 27 Feb 2021 22:57:18 +0000
+Message-ID: <114602.patch.4da5755bcfba@nixpkgs.nixlore.dev>
+In-Reply-To: <114602@nixpkgs.nixlore.dev>
+References: <114602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114602/commits/4da5755bcfbad9752ee839f2ca1ba48c6bf91fd8
 X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See
-https://github.com/NixOS/nixpkgs/pull/111871#issuecomment-773351871
-https://github.com/NixOS/nixpkgs/pull/95742#issuecomment-675472428
-https://github.com/NixOS/nixpkgs/issues/56106#issuecomment-492375471
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114602
-base-commit: 7ce72686a8f87e57e2b18839518df829219a02cf
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 50eb8d1a47e6..365e117f5ddd 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -10,7 +10,7 @@ let
+ 
+ common =
+   { lib, stdenv, perl, curl, bzip2, sqlite, openssl ? null, xz
+-  , bash, coreutils, gzip, gnutar
++  , bash, coreutils, utillinux, gzip, gnutar
+   , pkg-config, boehmgc, perlPackages, libsodium, brotli, boost, editline, nlohmann_json
+   , autoreconfHook, autoconf-archive, bison, flex
+   , jq, libarchive
+@@ -40,7 +40,7 @@ common =
+       outputs = [ "out" "dev" "man" "doc" ];
+ 
+       nativeBuildInputs =
+-        [ pkg-config ]
++        [ pkg-config utillinux ]
+         ++ lib.optionals is24
+           [ autoreconfHook
+             autoconf-archive
