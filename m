@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.gruntfuggly.todo-tree: 0.0.196 -> 0.0.198
-Date: Sat, 27 Feb 2021 23:36:01 +0000
-Message-ID: <114603.merged.1614468961@nixpkgs.nixlore.dev>
-In-Reply-To: <114603@nixpkgs.nixlore.dev>
-References: <114603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytest-sanic: 1.6.2 -> 1.7.0
+Date: Sat, 27 Feb 2021 23:37:06 +0000
+Message-ID: <114604.rc584205514@nixpkgs.nixlore.dev>
+In-Reply-To: <114604.patch.d7397e50dc5c@nixpkgs.nixlore.dev>
+References: <114604@nixpkgs.nixlore.dev> <114604.patch.d7397e50dc5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114604#discussion_r584205514
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cf436c6ab06f36f96e66043138f6f4cfd8b88cd.
+> diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
+> @@ -1,28 +1,33 @@
+> [...]
+>      aiohttp
+>      async_generator
+> +    httpx
+> +    pytest
+> +    websockets
+>    ];
+>  
+>    # circular dependency on sanic
+
+Maybe we can resolve this circular dependency by using a sanic without tests?
