@@ -1,31 +1,26 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml: 4.10.0 -> 4.10.2
-Date: Sat, 27 Feb 2021 04:26:56 +0000
-Message-ID: <114526.patch.86702daaf2dc@nixpkgs.nixlore.dev>
-In-Reply-To: <114526@nixpkgs.nixlore.dev>
-References: <114526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
+Date: Sat, 27 Feb 2021 04:36:17 +0000
+Message-ID: <114449.rc584037977@nixpkgs.nixlore.dev>
+In-Reply-To: <114449.rc583784769@nixpkgs.nixlore.dev>
+References: <114449@nixpkgs.nixlore.dev> <114449.rc583784769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114526/commits/86702daaf2dc49f455582bb55994ac0e116b308f
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#discussion_r584037977
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/gerbil/glow-lang.nix b/pkgs/development/compilers/gerbil/glow-lang.nix
+> @@ -0,0 +1,42 @@
+> +{ lib, fetchFromGitLab, gerbil-support, gerbilPackages, gerbil, ... }:
+> +rec {
+> +  pname = "glow-lang";
+> +  version = "unstable-2021-02-26";
+> +  git-version = "0.1.0";
+> +  softwareName = "Glow";
+> +  gerbil-package = "mukn/glow";
+> +  version-path = "version";
 
-diff --git a/pkgs/development/compilers/ocaml/4.10.nix b/pkgs/development/compilers/ocaml/4.10.nix
-index 955cc3bebe2a..78051040b571 100644
---- a/pkgs/development/compilers/ocaml/4.10.nix
-+++ b/pkgs/development/compilers/ocaml/4.10.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "10";
--  patch_version = "0";
--  sha256 = "1dzy7lbdapcmwn1wg8k87419khi54f8hb6n314bdv7v0gfqlswrh";
-+  patch_version = "2";
-+  sha256 = "sha256-locUYQeCgtXbAiB32JveJchfteN2YStE+MN9ToTwAOM=";
- }
+Not sure what whitespace you want where.
