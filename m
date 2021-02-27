@@ -1,25 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-web: 1.0.0 -> 2.0.0
-Date: Sat, 27 Feb 2021 17:19:49 +0000
-Message-ID: <114573.r600175445@nixpkgs.nixlore.dev>
-In-Reply-To: <114573@nixpkgs.nixlore.dev>
-References: <114573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] wolfssl: 4.5.0 -> 4.7.0
+Date: Sat, 27 Feb 2021 17:30:28 +0000
+Message-ID: <114576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114573#pullrequestreview-600175445
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114576
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/113508
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 114573 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- azure-cli
-- python37Packages.azure-mgmt-web
-- python38Packages.azure-mgmt-web
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114576
+base-commit: 97ae92956b4b0b5363334b16f58f03e088bfed65
