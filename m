@@ -1,79 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/52] xfce.xfce4-dev-tools: 4.14.0 -> 4.16.0
-Date: Sat, 27 Feb 2021 15:31:53 +0000
-Message-ID: <114567.patch.6998791baa9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/52] xfce.xfconf: 4.14.3 -> 4.16.0
+Date: Sat, 27 Feb 2021 15:31:54 +0000
+Message-ID: <114567.patch.2455e6503f54@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/6998791baa9da5388dac919f09fc5a550c721d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/2455e6503f54689e55db2f2af18f8fd6159b4b68
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce/core/xfce4-dev-tools/default.nix     | 28 ++++++++++++-------
- .../xfce/core/xfce4-dev-tools/setup-hook.sh   |  2 +-
- 2 files changed, 19 insertions(+), 11 deletions(-)
+ pkgs/desktops/xfce/core/xfconf/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/xfce4-dev-tools/default.nix b/pkgs/desktops/xfce/core/xfce4-dev-tools/default.nix
-index 38fe82ffb011..9b3f443ba38a 100644
---- a/pkgs/desktops/xfce/core/xfce4-dev-tools/default.nix
-+++ b/pkgs/desktops/xfce/core/xfce4-dev-tools/default.nix
-@@ -1,14 +1,27 @@
--{ mkXfceDerivation, autoreconfHook, autoconf, automake
--, glib, gtk-doc, intltool, libtool }:
-+{ mkXfceDerivation
-+, autoreconfHook
-+, libxslt
-+, docbook_xsl
-+, autoconf
-+, automake
-+, glib
-+, gtk-doc
-+, intltool
-+, libtool
-+}:
+diff --git a/pkgs/desktops/xfce/core/xfconf/default.nix b/pkgs/desktops/xfce/core/xfconf/default.nix
+index 357f4b234108..41af53c9cc21 100644
+--- a/pkgs/desktops/xfce/core/xfconf/default.nix
++++ b/pkgs/desktops/xfce/core/xfconf/default.nix
+@@ -1,11 +1,13 @@
+-{ mkXfceDerivation, libxfce4util }:
++{ mkXfceDerivation, libxfce4util, gobject-introspection, vala }:
  
  mkXfceDerivation {
    category = "xfce";
-   pname = "xfce4-dev-tools";
--  version = "4.14.0";
+   pname = "xfconf";
+-  version = "4.14.3";
 +  version = "4.16.0";
  
--  sha256 = "10hcj88784faqrk08xb538355cla26vdk9ckx158hqdqv38sb42f";
-+  sha256 = "0w47npi1np9vb7lhzjr680aa1xb8ch6kcbg0l0bqnpm0y0jmvgz6";
+-  sha256 = "0yxpdcyz81di7w9493jzps09bgrlgianjj5abnzahqmkpmpvb0rh";
++  sha256 = "00cp2cm1w5a6k7g0fjvqx7d2iwaqw196vii9jkx1aa7mb0f2gk63";
++
++  nativeBuildInputs = [ gobject-introspection vala ];
  
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    libxslt
-+    docbook_xsl
-+  ];
+   buildInputs = [ libxfce4util ];
  
-   propagatedBuildInputs = [
-     autoconf
-@@ -19,11 +32,6 @@ mkXfceDerivation {
-     libtool
-   ];
- 
--  preAutoreconf = ''
--    substitute configure.ac.in configure.ac \
--      --subst-var-by REVISION UNKNOWN
--  '';
--
-   setupHook = ./setup-hook.sh;
- 
-   meta = {
-diff --git a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-index 600bf47fd872..3abf3172ea66 100644
---- a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-+++ b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-@@ -1,5 +1,5 @@
- xdtEnvHook() {
--    addToSearchPath ACLOCAL_PATH $1/share/xfce4/dev-tools/m4macros
-+    addToSearchPath ACLOCAL_PATH $1/share/aclocal
- }
- 
- envHooks+=(xdtEnvHook)
