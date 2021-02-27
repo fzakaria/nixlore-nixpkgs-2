@@ -1,23 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 4.0.3 -> 4.0.4
-Date: Sat, 27 Feb 2021 09:17:53 +0000
-Message-ID: <114515.rc584094991@nixpkgs.nixlore.dev>
-In-Reply-To: <114515.patch.2c9d7ee3694e@nixpkgs.nixlore.dev>
-References: <114515@nixpkgs.nixlore.dev> <114515.patch.2c9d7ee3694e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyswitchbot: init at 0.9.1
+Date: Sat, 27 Feb 2021 09:24:05 +0000
+Message-ID: <114543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114515#discussion_r584094991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114543
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -12,11 +12,11 @@
->  assert (!blas.isILP64) && (!lapack.isILP64);
->  
->  stdenv.mkDerivation rec {
-> -  name = "R-4.0.3";
-> +  name = "R-4.0.4";
+###### Motivation for this change
+Python library to control Switchbot IoT devices
 
-This should be switched to pname and version.
+https://github.com/Danielhiversen/pySwitchbot
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114543
+base-commit: 062613abd52ee48187795c8da612b348f89fda4d
