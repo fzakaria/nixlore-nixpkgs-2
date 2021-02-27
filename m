@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-awair: init at 0.2.1
-Date: Sat, 27 Feb 2021 14:22:33 +0000
-Message-ID: <114470.c787080243@nixpkgs.nixlore.dev>
-In-Reply-To: <114470@nixpkgs.nixlore.dev>
-References: <114470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] salt: 3001.3 -> 3001.6
+Date: Sat, 27 Feb 2021 14:53:59 +0000
+Message-ID: <114511.r600152873@nixpkgs.nixlore.dev>
+In-Reply-To: <114511@nixpkgs.nixlore.dev>
+References: <114511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114470#issuecomment-787080243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114511#pullrequestreview-600152873
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads-up, @ahayworth.
+Approved.
 
-Thanks for the review, @SuperSandro2000
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
