@@ -1,39 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/52] xfce.xfce4-terminal: 0.8.9.2 -> 0.8.10
-Date: Sat, 27 Feb 2021 15:31:39 +0000
-Message-ID: <114567.patch.42f2f9912de7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/52] xfce.thunar-volman: 0.9.5 -> 4.16.0
+Date: Sat, 27 Feb 2021 15:31:40 +0000
+Message-ID: <114567.patch.b65a680c88bc@nixpkgs.nixlore.dev>
 In-Reply-To: <114567@nixpkgs.nixlore.dev>
 References: <114567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/42f2f9912de71e3310e207874db2ba1d5400d693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114567/commits/b65a680c88bc7130d2d35ab029b97d12bcf07847
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/xfce/applications/xfce4-terminal/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/desktops/xfce/core/thunar-volman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix b/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
-index 56de8d3bfb83..19d98f84e3ae 100644
---- a/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
-@@ -1,11 +1,13 @@
--{ mkXfceDerivation, gtk3, libxfce4ui, vte, xfconf, pcre2 }:
-+{ mkXfceDerivation, gtk3, libxfce4ui, vte, xfconf, pcre2, libxslt, docbook_xml_dtd_45, docbook_xsl }:
- 
+diff --git a/pkgs/desktops/xfce/core/thunar-volman/default.nix b/pkgs/desktops/xfce/core/thunar-volman/default.nix
+index ecc26ccb8fea..6ceca34b1bdd 100644
+--- a/pkgs/desktops/xfce/core/thunar-volman/default.nix
++++ b/pkgs/desktops/xfce/core/thunar-volman/default.nix
+@@ -3,11 +3,11 @@
  mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-terminal";
--  version = "0.8.9.2";
-+  version = "0.8.10";
+   category = "xfce";
+   pname = "thunar-volman";
+-  version = "0.9.5";
++  version = "4.16.0";
  
--  sha256 = "1vlpfsrdalqmsd86aj0kvvam5skzn6xngigjziwli6q6il6lb9fj";
-+  sha256 = "0v58qcrdpqpd2nbwlc4ra7j9nkvfzfhb1zcp1kggbn627q86i0ql";
-+
-+  nativeBuildInputs = [ libxslt docbook_xml_dtd_45 docbook_xsl ];
+   buildInputs = [ exo gtk3 libgudev libxfce4ui libxfce4util xfconf ];
  
-   buildInputs = [ gtk3 libxfce4ui vte xfconf pcre2 ];
+-  sha256 = "1qrlpn0q5g9psd41l6y80r3bvbg8jaic92m6r400zzwcvivf95z0";
++  sha256 = "002nkxsvcq384dgpj7lv3bmb21ks64hsq13l67z1dcjbj51hzl03";
+ 
+   odd-unstable = false;
  
