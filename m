@@ -1,36 +1,38 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thin-provisioning-tools: extraneous dependency on binutils
-Date: Sat, 27 Feb 2021 21:25:06 +0000
-Message-ID: <114595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thin-provisioning-tools: extraneous dependency on binutils
+Date: Sat, 27 Feb 2021 21:25:07 +0000
+Message-ID: <114595.patch.772aa5a94c5c@nixpkgs.nixlore.dev>
+In-Reply-To: <114595@nixpkgs.nixlore.dev>
+References: <114595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114595/commits/772aa5a94c5c0101ae22f21739e37c7aea5db11f
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/96010#discussion_r584189795
-cc @Ericson2314 
-
-I cant remember why I introduced the dependency in the first place, and it builds fine in static.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/114595
-base-commit: cf0e9da7aea2afce0815a0790bae8ba20b27ee80
+ pkgs/tools/misc/thin-provisioning-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/thin-provisioning-tools/default.nix b/pkgs/tools/misc/thin-provisioning-tools/default.nix
+index 794e0d4e2578..bff6c9c96887 100644
+--- a/pkgs/tools/misc/thin-provisioning-tools/default.nix
++++ b/pkgs/tools/misc/thin-provisioning-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, expat, libaio, boost, binutils }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, expat, libaio, boost }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "thin-provisioning-tools";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+-  buildInputs = [ expat libaio boost binutils ];
++  buildInputs = [ expat libaio boost ];
+ 
+   enableParallelBuilding = true;
+ 
