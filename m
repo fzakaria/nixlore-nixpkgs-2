@@ -1,33 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libayatana-appindicator: Make multi output
-Date: Sat, 27 Feb 2021 10:16:20 +0000
-Message-ID: <114483.c787049363@nixpkgs.nixlore.dev>
-In-Reply-To: <114483@nixpkgs.nixlore.dev>
-References: <114483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.influxdb: enable tests
+Date: Sat, 27 Feb 2021 10:23:01 +0000
+Message-ID: <114548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114483#issuecomment-787049363
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some data points:
-- The `gtk3` closure size:
-`/nix/store/nb9dx0v21kmp6xhhjqwsdd1gw11my7pq-gtk+3-3.24.24        302.4M`
+###### Motivation for this change
+Enable tests
 
-- The `gtk3.dev` closure size:
-`/nix/store/s8n7s3x5r3nzfgj8lzcxrl1zvryy2xrz-gtk+3-3.24.24-dev    930.5M`
+###### Things done
 
-And as for the `libayatana-appindicator` closure sizes:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- Before this PR:
-`/nix/store/05k80dpnfgz73awks4nrvgl64396dxpi-libayatana-appindicator-gtk3-0.5.5   931.9M`
-
-- After this PR
-`/nix/store/9h6rila84iz7z22i51ip18m3dki3h0fx-libayatana-appindicator-gtk3-0.5.5   303.8M`
-
-I think this goes to show that propagating inputs is clearly not an acceptable solution.
-
------
-cc @worldofpeace
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114548
+base-commit: 7918f4b407a29a200abeaecb0b7047bfdb817a62
