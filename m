@@ -1,33 +1,39 @@
 From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] erlangR21: 21.3.8.3 -> 21.3.8.21
-Date: Sat, 27 Feb 2021 20:37:27 +0000
-Message-ID: <114589.patch.7993fc70af9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] erlang: add missing AGL framework for aarch64-darwin
+Date: Sat, 27 Feb 2021 20:37:28 +0000
+Message-ID: <114589.patch.a026ea985602@nixpkgs.nixlore.dev>
 In-Reply-To: <114589@nixpkgs.nixlore.dev>
 References: <114589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589/commits/7993fc70af9e8e1b8b91ec93aecf3e98377d1e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114589/commits/a026ea9856021e8afb7dac044c010bb4af8b871f
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/R21.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Preventing this:
 
-diff --git a/pkgs/development/interpreters/erlang/R21.nix b/pkgs/development/interpreters/erlang/R21.nix
-index fdd034fc6075..2fe58a76b031 100644
---- a/pkgs/development/interpreters/erlang/R21.nix
-+++ b/pkgs/development/interpreters/erlang/R21.nix
-@@ -1,8 +1,8 @@
- { mkDerivation }:
+```
+ LD     ../priv/aarch64-apple-darwin20.3.0/wxe_driver.so
+ld: file not found: /System/Library/Frameworks/AGL.framework/Versions/A/AGL for architecture arm64
+clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [Makefile:176: ../priv/aarch64-apple-darwin20.3.0/wxe_driver.so] Error 1
+```
+---
+ pkgs/development/interpreters/erlang/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 110a93a3ba5a..ee9e173e8291 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -57,7 +57,7 @@ in stdenv.mkDerivation ({
+     ++ optionals odbcSupport odbcPackages
+     ++ optionals javacSupport javacPackages
+     ++ optional withSystemd systemd
+-    ++ optionals stdenv.isDarwin (with pkgs.darwin.apple_sdk.frameworks; [ Carbon Cocoa ]);
++    ++ optionals stdenv.isDarwin (with pkgs.darwin.apple_sdk.frameworks; [ AGL Carbon Cocoa ]);
  
- mkDerivation {
--  version = "21.3.8.3";
--  sha256 = "1szybirrcpqsl2nmlmpbkxjqnm6i7l7bma87m5cpwi0kpvlxwmcw";
-+  version = "21.3.8.21";
-+  sha256 = "sha256-zQCs2hOA66jxAaxl/B42EKCejAktIav2rpVQCNyKCh4=";
+   debugInfo = enableDebugInfo;
  
-   prePatch = ''
-     substituteInPlace configure.in --replace '`sw_vers -productVersion`' "''${MACOSX_DEPLOYMENT_TARGET:-10.12}"
