@@ -1,82 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.aws-adfs: fix build
-Date: Sat, 27 Feb 2021 17:56:11 +0000
-Message-ID: <114579.patch.1a4f4b884999@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.gradient: fix build
+Date: Sat, 27 Feb 2021 17:56:12 +0000
+Message-ID: <114579.patch.5f5ab8004e58@nixpkgs.nixlore.dev>
 In-Reply-To: <114579@nixpkgs.nixlore.dev>
 References: <114579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/1a4f4b884999f60d1f2518b7a3ea968285ada140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114579/commits/5f5ab8004e58a6deea34c3466cc8a383d47751ed
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aws-adfs/default.nix       | 41 +++++++++++++++----
- 1 file changed, 34 insertions(+), 7 deletions(-)
+ .../python-modules/gradient/default.nix       | 54 ++++++++++++++-----
+ 1 file changed, 42 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
-index efe4780c0a4f..2f9cd1a0b19c 100644
---- a/pkgs/development/python-modules/aws-adfs/default.nix
-+++ b/pkgs/development/python-modules/aws-adfs/default.nix
-@@ -1,6 +1,19 @@
--{ lib, buildPythonPackage, fetchPypi
--, pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, botocore
--, requests, requests-kerberos, click, configparser, fido2, isPy27 }:
+diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
+index c74501c621e7..1965e0d3aded 100644
+--- a/pkgs/development/python-modules/gradient/default.nix
++++ b/pkgs/development/python-modules/gradient/default.nix
+@@ -1,8 +1,23 @@
+-{ lib, fetchPypi, buildPythonPackage
+-, attrs, boto3, requests, gradient_statsd, terminaltables
+-, click-completion , click-didyoumean, click-help-colors
+-, colorama, requests_toolbelt, gradient-utils, halo, progressbar2
+-, marshmallow, pyyaml, websocket_client
 +{ lib
-+, botocore
++, attrs
++, boto3
 +, buildPythonPackage
-+, click
-+, configparser
++, click-completion
++, click-didyoumean
++, click-help-colors
++, colorama
 +, fetchPypi
-+, fido2
-+, glibcLocales
-+, isPy27
-+, lxml
-+, mock
++, gradient_statsd
++, gradient-utils
++, halo
++, marshmallow
++, progressbar2
 +, pyopenssl
-+, pytestCheckHook
++, pyyaml
 +, requests
-+, requests-kerberos
-+}:
++, requests_toolbelt
++, terminaltables
++, websocket_client
+ }:
  
  buildPythonPackage rec {
-   pname = "aws-adfs";
-@@ -12,8 +25,25 @@ buildPythonPackage rec {
-     sha256 = "6a78bd31477ea9988166215ae86abcbfe1413bee20373ecdf0dd170b7290db55";
-   };
+@@ -21,11 +36,26 @@ buildPythonPackage rec {
+       --replace 'PyYAML==' 'PyYAML>=' \
+       --replace 'marshmallow<' 'marshmallow>=' \
+       --replace 'websocket-client==' 'websocket-client>='
+-   '';
++  '';
  
+-  propagatedBuildInputs = [ attrs boto3 requests gradient_statsd terminaltables
+-    click-completion click-didyoumean click-help-colors requests_toolbelt
+-    colorama gradient-utils halo marshmallow progressbar2 pyyaml websocket_client
 +  propagatedBuildInputs = [
-+    botocore
-+    click
-+    configparser
-+    fido2
-+    lxml
++    attrs
++    boto3
++    click-completion
++    click-didyoumean
++    click-help-colors
++    colorama
++    gradient_statsd
++    gradient-utils
++    halo
++    marshmallow
++    progressbar2
 +    pyopenssl
++    pyyaml
 +    requests
-+    requests-kerberos
-+  ];
-+
-+  checkInputs = [
-+    glibcLocales
-+    mock
-+    pytestCheckHook
-+  ];
-+
-   # Relax version constraint
--  patchPhase = ''
-+  postPatch = ''
-     sed -i 's/coverage < 4/coverage/' setup.py
-   '';
++    requests_toolbelt
++    terminaltables
++    websocket_client
+   ];
  
-@@ -23,9 +53,6 @@ buildPythonPackage rec {
-   # Required for python3 tests, along with glibcLocales
-   LC_ALL = "en_US.UTF-8";
- 
--  checkInputs = [ glibcLocales pytest pytestrunner pytestcov mock ];
--  propagatedBuildInputs = [ botocore lxml requests requests-kerberos click configparser fido2 ];
--
-   pythonImportsCheck = [ "aws_adfs" ];
+   # tries to use /homeless-shelter to mimic container usage, etc
+@@ -33,9 +63,9 @@ buildPythonPackage rec {
  
    meta = with lib; {
+     description = "The command line interface for Gradient";
+-    homepage    = "https://github.com/Paperspace/gradient-cli";
+-    license     = licenses.isc;
+-    platforms   = platforms.unix;
++    homepage = "https://github.com/Paperspace/gradient-cli";
++    license = licenses.isc;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ thoughtpolice ];
+   };
+ }
