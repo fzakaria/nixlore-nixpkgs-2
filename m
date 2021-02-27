@@ -1,21 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytankerkoenig: init at 0.0.7
-Date: Sat, 27 Feb 2021 20:08:19 +0000
-Message-ID: <114587.c787128284@nixpkgs.nixlore.dev>
-In-Reply-To: <114587@nixpkgs.nixlore.dev>
-References: <114587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-firmware: use commit instead of tag
+Date: Sat, 27 Feb 2021 20:20:36 +0000
+Message-ID: <114588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114587#issuecomment-787128284
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114588
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 114587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built:
+Since the repo appears to be somewhat corrupted and switching to the tag
+from nix-build does not currently work consistently.
 
-- python37Packages.pytankerkoenig
-- python38Packages.pytankerkoenig
-- python39Packages.pytankerkoenig
+https://github.com/NixOS/nixpkgs/issues/114439
+
+###### Things done
+
+Tested with `nix-build` and the `--option substitute false` option to
+verify nix isn't using the sha256. Indeed this failed without the change
+and succeeded after the change.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/114588
+base-commit: 322e538df89e26cb5753aaf5f40fcc25821f3f4c
