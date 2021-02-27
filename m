@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.msldap: 0.3.25 -> 0.3.26
-Date: Sat, 27 Feb 2021 23:42:04 +0000
-Message-ID: <114600.merged.1614469324@nixpkgs.nixlore.dev>
-In-Reply-To: <114600@nixpkgs.nixlore.dev>
-References: <114600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thin-provisioning-tools: extraneous dependency on binutils
+Date: Sat, 27 Feb 2021 23:49:07 +0000
+Message-ID: <114595.c787205473@nixpkgs.nixlore.dev>
+In-Reply-To: <114595@nixpkgs.nixlore.dev>
+References: <114595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114600
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114595#issuecomment-787205473
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 476d202f40a1cbe68e0a126dbe446e67cfee508d.
+Thanks! And yeah staging is a good idea.
