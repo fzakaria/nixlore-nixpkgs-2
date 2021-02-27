@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjfx-modular-sdk, openjfx-sdk: add OpenJFX SDK
-Date: Sat, 27 Feb 2021 17:35:08 +0000
-Message-ID: <114559.rc584164299@nixpkgs.nixlore.dev>
-In-Reply-To: <114559.patch.3cb1d6633361@nixpkgs.nixlore.dev>
-References: <114559@nixpkgs.nixlore.dev> <114559.patch.3cb1d6633361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: use renamed native-compilation configure flag
+Date: Sat, 27 Feb 2021 17:38:36 +0000
+Message-ID: <114563.c787107968@nixpkgs.nixlore.dev>
+In-Reply-To: <114563@nixpkgs.nixlore.dev>
+References: <114563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559#discussion_r584164299
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114563#issuecomment-787107968
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-> @@ -67,47 +67,73 @@ let
-> [...]
-> +
-> +    installPhase = ''
-> +      cp -r build/sdk $out
-> +    '';
-> +
-> +    meta = with lib; {
-> +      homepage = "http://openjdk.java.net/projects/openjfx/";
-> +      license = licenses.gpl2;
+> Closing, sorry for the noise!
 
-gpl2Only or gpl2Plus?
+That's alright :) Thank you for trying to fix this!
