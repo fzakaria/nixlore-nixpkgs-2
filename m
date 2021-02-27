@@ -1,15 +1,25 @@
-From: "sylvainf911" <sylvainf911@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ec2_sd_config filters field not generated correctly in yaml
-Date: Sat, 27 Feb 2021 02:13:39 +0000
-Message-ID: <112919.closed.1614392019@nixpkgs.nixlore.dev>
-In-Reply-To: <112919@nixpkgs.nixlore.dev>
-References: <112919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skybellpy: init at 0.6.3
+Date: Sat, 27 Feb 2021 16:45:51 +0000
+Message-ID: <112991.rc584155831@nixpkgs.nixlore.dev>
+In-Reply-To: <112991.patch.1f005b14d016@nixpkgs.nixlore.dev>
+References: <112991@nixpkgs.nixlore.dev> <112991.patch.1f005b14d016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112919
-X-GitHub-Login: sylvainf911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112991#discussion_r584155831
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/skybellpy/default.nix b/pkgs/development/python-modules/skybellpy/default.nix
+> @@ -0,0 +1,49 @@
+> +{ lib
+> +, asynctest
+> +, buildPythonPackage
+> +, colorlog
+> +, fetchFromGitHub
+> +, pytest-cov
+> +, pytest-mock
+
+unused
