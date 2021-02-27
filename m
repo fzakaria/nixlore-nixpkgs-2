@@ -1,83 +1,60 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild --profile-name crashes with some special characters while creating systemd-boot entry
-Date: Sat, 27 Feb 2021 10:35:21 +0000
-Message-ID: <114552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.influxdb: enable tests
+Date: Sat, 27 Feb 2021 10:43:31 +0000
+Message-ID: <114548.c787052521@nixpkgs.nixlore.dev>
+In-Reply-To: <114548@nixpkgs.nixlore.dev>
+References: <114548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114552
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114548#issuecomment-787052521
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If the profile-name contains characters like `"` or `\` , the generation of the systemd-boot menu will fail. This can only be resolved by removing the destructive entry in `/nix/var/nix/profiles/system-profiles/` - otherwise every future rebuild (no matter the profile) will also fail with the same error.
+Result of `nixpkgs-review pr 114548` at 1d096ad3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Long story: When trying to deliberately break/test the output of a PR of me  (#105910, but later I realized that I don't even care about the profile-name for brakage...) I ran into the following issue:
-```
-$ sudo nixos-rebuild switch -p 'quote"me'
-Traceback (most recent call last):
-  File "/nix/store/mk9jsjnj6qdngbr458g9rp9f3agp1f30-systemd-boot-builder.py", line 256, in <module>
-    main()
-  File "/nix/store/mk9jsjnj6qdngbr458g9rp9f3agp1f30-systemd-boot-builder.py", line 225, in main
-    write_entry(*gen, machine_id)
-  File "/nix/store/mk9jsjnj6qdngbr458g9rp9f3agp1f30-systemd-boot-builder.py", line 108, in write_entry
-    with open(tmp_path, 'w') as f:
-OSError: [Errno 22] Invalid argument: '/boot/loader/entries/nixos-quote"me-generation-1.conf.tmp'
-```
-I tried to fix this in the `systemd-boot-builder.py` with `tmp_path = ("%s.tmp" % (entry_file)).encode('unicode_escape')`, using raw strings or using `os.path.realpath(tmp_path)` but they all failed (or maybe I didn't do it properly).
-The folders for the generation in `/nix/var/nix/profiles/system-profiles/` were created just fine, but on the vfat-formated `/boot` partition they are not written. Since the same seems to be true from the commandline, I guess it is a problem with the vfat file system, but I got lost a bit while reading about code pages... Interestingly non-ASCII texts like `汉语` work (the entry is shown in the menu, although the profile name is displayed as empty - see #9800)
+  6 packages built:
 
-**Minimum not working example**
-A short python script (to be executed as root):
-```python
-tmp_path = '/boot/loader/entries/nixos-quote"me-generation-1.conf.tmp'
+- python37Packages.influxdb <https://gist.github.com/9905f23003729cb90e5ad0b1790be111>
+- python37Packages.influxgraph <https://gist.github.com/c0f02ca4a4292c3ffd0e1bac2ade5da1>
+- python38Packages.influxdb <https://gist.github.com/f2d08683a9c155cdf3c5f8f24c0ab0f6>
+- python38Packages.influxgraph <https://gist.github.com/819f7651ddee17b10380ff9e155f4c9f>
+- python39Packages.influxdb <https://gist.github.com/7bd272ebc1f73a16dac6a48a893d2c93>
+- python39Packages.influxgraph <https://gist.github.com/fa52c33f5a5c07c8a42c92c7607a311a>
 
-with open(tmp_path, 'w') as f:
-    print("It works!")
-```
-**To Reproduce**
-```bash
-sudo nixos-rebuild switch -p 'quote"me'
-```
-or
-```bash
-sudo nixos-rebuild switch -p 'slash\'
-```
-**Expected behavior**
-It should either fail with a clear message before creating the entry in `/nix/var/nix/profiles/system-profiles/` or `systemd-boot-builder.py` should escape the entries properly. My first thought was that the profile-name should have a limited characterset only (maybe something like `alphanumeric`,`_`,`-` and `+`?), but e.g. the chinese characters at least don't fail catastrophically :thinking:
+  1 suggestion:
 
-**Additional context**
-```
-> df -Th
-Filesystem     Type      Size  Used Avail Use% Mounted on
-devtmpfs       devtmpfs  3.2G     0  3.2G   0% /dev
-tmpfs          tmpfs      32G  1.1G   31G   4% /dev/shm
-tmpfs          tmpfs      16G  6.5M   16G   1% /run
-tmpfs          tmpfs      32G  432K   32G   1% /run/wrappers
-/dev/nvme0n1p1 ext4      1.8T  312G  1.4T  19% /
-/dev/nvme0n1p3 vfat      510M  452M   59M  89% /boot
-tmpfs          tmpfs     6.3G   85M  6.2G   2% /run/user/1000
-```
-**Notify maintainers**
-@KaiHa added the profile support for the systemd-boot menu
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.0, NixOS, 21.05.19700101.dirty (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(private): `""`
- - channels(root): `"nixos-21.03pre260787.56bb1b0f7a3, nixos-unstable-21.03pre260232.733e537a8ad, nixos-stable-20.09.2468.c6b23ba64ae, nixos-hardware"`
- - channels(michael): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-module:
-    - nixos-rebuild
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/influxdb/default.nix:45:5:
 ```
+   |
+45 |     (fetchpatch {
+   |     ^
+```
+--------
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/114552
+Result of `nixpkgs-review pr 114548` at 1d096ad3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages failed to build:
+
+- python37Packages.influxdb <https://gist.github.com/a53ddf12f4920cf09b6dea6605950115>
+- python37Packages.influxgraph <https://gist.github.com/2ccc226d122055ad58d038942fce6b00>
+- python38Packages.influxdb <https://gist.github.com/6b8eb06b5cfb4d90f9307d8277bef0c5>
+- python38Packages.influxgraph <https://gist.github.com/e21b797c02ae1adec791ec09e53c6fca>
+- python39Packages.influxdb <https://gist.github.com/480e5b8e2522ac6ab7193e8502cbcea4>
+- python39Packages.influxgraph <https://gist.github.com/0df0441fc59fc1805dea8d32ecb87826>
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/influxdb/default.nix:45:5:
+```
+   |
+45 |     (fetchpatch {
+   |     ^
+```
