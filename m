@@ -1,55 +1,33 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: initrd.secrets of previous generations prevent to switch to new generation
-Date: Sat, 27 Feb 2021 21:21:48 +0000
-Message-ID: <114594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asteval: 0.9.22 -> 0.9.23
+Date: Sat, 27 Feb 2021 21:23:42 +0000
+Message-ID: <114591.c787149848@nixpkgs.nixlore.dev>
+In-Reply-To: <114591@nixpkgs.nixlore.dev>
+References: <114591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114594
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114591#issuecomment-787149848
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 114591` at b4ce0e16 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have a FDE with luks. Grub prompts me for my passphrase, reads /boot, and then linux boots. To type my passphrase only once, my luks partition can also be opened by a keyfile:
-```
-initrd.secrets = {
-      "/key" = "/boot/custom/key";
-    };
-    initrd.luks.devices = {
-      cleartext = {
-        device="/dev/disk/by-uuid/fc78a593-1003-4542-94b5-a12bd668720d";
-        keyFile="/key";
-        fallbackToPassword=true;
-      };
-```
-This keyfile is optional.
+  4 packages built:
 
-I accidentally wiped /boot and had to recreate a keyfile. For some reason I put the new keyfile at a different path, but then I could not switch to the new generation, because grub could only be installed if the keyfile of old generations was available as well. I was forced to copy the keyfile at the old location as well to switch. In this case the two files are interchangeable, to it does not harm, but in some other situation, if a secret is irrevocably lost, there should be a way to ignore the missing secret, even if this makes generations unbootable.
+- jrnl <https://gist.github.com/c6e2a05733e518e13bfedbe01fbcdc49>
+- python37Packages.asteval <https://gist.github.com/0b751f2c6a85a74ca3f9f0acc2f28afe>
+- python38Packages.asteval <https://gist.github.com/67e6a3356ef305b0899db989d634e3c9>
+- python39Packages.asteval <https://gist.github.com/57326d8e2950bcc4e11aa0eafb0c06a9>
 
-### Steps to reproduce
-Create `/boot/foo`
-Switch to a generation with `initrd.secrets."/filename" = "/boot/foo"`
-Move `/boot/foo` to `/boot/bar`
-Switch to a generation with `initrd.secrets."/filename" = "/boot/bar"`
+--------
 
-Switching fails because it requires both `/boot/foo` and `/boot/bar`.
+Result of `nixpkgs-review pr 114591` at b4ce0e16 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-## Technical details
+  4 packages built:
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.16, NixOS, 20.09.2750.85abeab48b5 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.2750.85abeab48b5, nixos-hardware, nixos-unstable-21.03pre265961.891f607d530"`
- - channels(symphorien): `"home-manager-20.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Related to https://github.com/NixOS/nixpkgs/issues/101462
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/114594
+- jrnl <https://gist.github.com/8ffeb429fff4fc9f91471f8938c2c5b4>
+- python37Packages.asteval <https://gist.github.com/eecc096fb79f987ea2cdb63041ec9e4a>
+- python38Packages.asteval <https://gist.github.com/7e6e21a886d0ab13cc3c71e28851b675>
+- python39Packages.asteval <https://gist.github.com/9ff4cb2ebd68cd734336d29e0873323a>
